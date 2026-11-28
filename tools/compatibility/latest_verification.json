@@ -2283,7 +2283,7 @@
       "Editor flood-fill and .HI table semantics are now shared and directly compared; placement/paste/stat mutation side effects and other Editor.PAS state changes remain outside the platform-neutral API.",
       "F05 and F08 each counted 834 Pascal and 835 production identical-value redraws; that one-count same-value output cadence remains classified under the existing poll/render environment rule. In F05 state-transition T3, the cumulative effective-cell counter is Pascal 6003 versus production 6004 even though the complete ordered 6006-write stream and every logical-cycle counter match; this derived counter is excluded only at intermediate T checkpoints in F05/F08 and remains recorded for E2-03 transition acceptance. Undefined and process-pointer bytes follow the checklist contract.",
       "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo’s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
-      "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields match. Original BoardOpen dereferences the zero-length pointer without a length check; opening an absent board was not invoked and its defined compatibility envelope remains unresolved. See tools/compatibility/evidence/2026-11-28-e2-02-pascal-zzt-missing-trailing-boards.md."
+      "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic then called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned, set CurrentBoard=1, and produced the same zero-valued sampled fields. Because BoardOpen reads outside the zero-length serialized record, these bytes receive no DP equality credit and do not close AC001/AC003/AC004. The full GameTitleLoop/BoardChange route remains unverified; see tools/compatibility/evidence/2026-11-28-e2-02-missing-board-open-heap.md."
     ],
     "remaining_mandatory_work": [
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
@@ -2296,7 +2296,8 @@
     "non_blocking_limitations": [
       "Physical Android device testing, UI rendering, platform audio, and frontend adapters are outside Engine 2.0 scope.",
       "Allocator reuse, unread destination tails, BIOS time, and physical sound output follow the explicit environment-dependent compatibility contract in ENGINE_2.0_CHECKLIST.md.",
-      "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement."
+      "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.",
+      "Opening an absent zero-length board reads beyond the Pascal serialized allocation. Five direct DOSBox-X histories returned with the same sampled zero fields and CurrentBoard=1, but this D-only observation is not a portable heap-content contract; production keeps empty-record reads bounded."
     ],
     "recent_progress": [
       "E2-07-AC003 remains partial. SoundInitDrumTable direct caller comparison matched all 50 RNG range/value calls and final state words, and all four played patterns (56 frequencies); the hidden drum-5 Data[16] RNG step was also captured. Direct caller inventory is now 26/29, with GAME.PAS:1515, :1564, and :1699 still lacking direct D/DP evidence. Clean suite: 156 Pascal sessions (59 standard, 97 standalone), 81/81 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Runtime suite exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
@@ -2371,7 +2372,8 @@
       "E2-07-AC004 handoff verified: SOUNDCNT matched six direct BIOS/PIT selector cases to the shared logical clock (12/12 elapsed/counter fields); full clean suite passed 159 Pascal sessions, 85/85 differentials, and F01-F10 (238 checkpoints, 824,821 fields, 169 cycles), zero unexplained mismatches. Timed-board countdown and editor cursor timer scope remain open; frozen inventory stays at 54 cases.",
       "E2-07-AC004 BIOS/PIT handoff checkpoint published to kerryhigh/zzt-port at remote mirror c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc; local source/test commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b has matching tree 1be68ed310c67c29db559381fa64233e89affede.",
       "E2-07-AC004 complete: TIMLIM directly compared the original Player tick against production at 16 timed-board countdown checkpoints / 1,584 captured fields, including warning, each second threshold, exact-limit/over-limit damage, disabled limit, and dead-player cases. The editor cursor timer is classified as presentation pacing (S), with cell-write effects retained under E2-08; DOS joystick port/PIT latency remains environment-dependent. Clean source run ce85df835b2a17278740258a4d8cbade931c054c (8705467a6e869803d74b6de0974e0e563bdf1d2c): 161 direct Pascal sessions, 85/85 direct comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches. Remote code mirror: 95f378d563925d7865250a69b48b38c11d02b7fc. Frozen acceptance inventory remains 54 cases.",
-      "E2-07-AC005 and blocker closed on 05d15023eed608a0c4598fcb65456294ce821203 (published mirror a0748d28fe9965b768a0b14fbc5c275112b75c5d): five direct Pascal/production keyboard tap/hold cases matched 50/50 movement/queue fields across ten updates; the pre-fix latch-priority mismatch was reproduced then resolved. The existing five-cycle F07 GamePlayLoop/InputUpdate replay supplies integrated state coverage. Clean Pascal verification passed 161 sessions, 85/85 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches; runtime, Android debug build, and Windows x64 CTest 3/3 passed. The frozen inventory remains at 54 cases."
+      "E2-07-AC005 and blocker closed on 05d15023eed608a0c4598fcb65456294ce821203 (published mirror a0748d28fe9965b768a0b14fbc5c275112b75c5d): five direct Pascal/production keyboard tap/hold cases matched 50/50 movement/queue fields across ten updates; the pre-fix latch-priority mismatch was reproduced then resolved. The existing five-cycle F07 GamePlayLoop/InputUpdate replay supplies integrated state coverage. Clean Pascal verification passed 161 sessions, 85/85 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches; runtime, Android debug build, and Windows x64 CTest 3/3 passed. The frozen inventory remains at 54 cases.",
+      "E2-02/E2-03 bounded missing-board diagnostic: compiled original BoardOpen(1) returned in 5/5 DOSBox-X 2026.10.01 run-only sessions after retained heap fills of 0, 64, 256, 1,024, and 4,096 bytes. It set CurrentBoard=1 and the sampled fields were zero each time. This is D-only evidence for bytes read outside a zero-length record, not a Pascal/production differential or acceptance closure; the full title/gameplay transition remains unverified."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2406,7 +2408,7 @@
     },
     "unresolved_compatibility_questions": [
       "Do any supported ZZT operation cases expose materially different serialized or editor state across the remaining controlled allocator histories and truncation boundaries? The single-byte 03 short-header behavior is now directly captured for one documented allocator setup; broader matrix comparisons will determine whether further mandatory cases are needed.",
-      "When the original GamePlayLoop reaches a board whose WorldLoad record was absent and BoardLen is zero, does controlled Turbo Pascal heap state yield any stable board-entry behavior that production must preserve, or is the BoardOpen read outside the zero-length allocation environment-dependent?"
+      "Does the original full GameTitleLoop/BoardChange route produce stable defined state when selecting a board whose trailing record was absent? Five direct BoardOpen(1) probes after WorldLoad returned with the same sampled zero fields and CurrentBoard=1 under documented DOSBox-X 2026.10.01 heap fills, but the complete title/gameplay route and cross-environment heap behavior remain untested; arbitrary bytes read outside the record are not a compatibility target."
     ],
     "production_only_regression_results": {
       "configured_targeted_cases": 2,
@@ -5707,10 +5709,32 @@
           0
         ],
         "repeated_pascal_sessions": 3,
-        "downstream_absent_board_open": "unverified",
-        "classification": "D-only allocation diagnostic; pointer identity/value is not compared and gets no equality credit"
+        "downstream_absent_board_open": {
+          "probe": "tools/pascal-compat/MISSOPEN.PAS",
+          "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-board-open-heap.md",
+          "evidence_class": "D only",
+          "configured_runs": 5,
+          "returned_runs": 5,
+          "allocator_fill_bytes": [
+            0,
+            64,
+            256,
+            1024,
+            4096
+          ],
+          "sampled_snapshots": [
+            "opened 1 0 0 0 0 0 0",
+            "opened 1 0 0 0 0 0 0",
+            "opened 1 0 0 0 0 0 0",
+            "opened 1 0 0 0 0 0 0",
+            "opened 1 0 0 0 0 0 0"
+          ],
+          "production_differential": false,
+          "classification": "Observed values are outside the serialized record and remain environment-dependent; not compared for byte/state equality."
+        },
+        "classification": "D-only zero-length allocation and BoardOpen diagnostics; pointer identity and bytes outside the serialized record receive no equality credit."
       },
-      "verification_result": "Partial D/DP. Seven deterministic fields and all 1,135 current-board file-record bytes matched in the 2026-11-28 clean run (150 direct Pascal sessions; 75/75 comparisons; F01-F10: 238 checkpoints, 824821 fields, 169 logical cycles; exit 0). GetMem(0) presence differs under the recorded allocator history; opening an absent board remains unverified. AC001/AC002 remain partial.",
+      "verification_result": "Partial D/DP. Seven deterministic fields and all 1,135 current-board file-record bytes matched in the 2026-11-28 clean run (150 direct Pascal sessions; 75/75 comparisons; F01-F10: 238 checkpoints, 824821 fields, 169 logical cycles; exit 0). GetMem(0) presence differs under the recorded allocator history; opening an absent board remains unverified. AC001/AC002 remain partial. Supplemental BoardOpen diagnostic: the original routine returned in 5/5 controlled run-only histories and captured the same zero-valued sample; D-only and excluded from clean-suite counts.",
       "unexplained_comparable_differences": 0,
       "full_clean_runner_exit_code": 0,
       "direct_pascal_sessions": 150,
@@ -5719,7 +5743,7 @@
       "source_revision": "d76e4b4581e9f2ba85e17b2909b791f1c9c0f0e1",
       "local_source_revision": "8d19daab7532f629e058ac95f723034c947dcc40",
       "source_tree_sha": "65b666e72e559115628494e046c41816ac5efab8",
-      "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-pascal-zzt-missing-trailing-boards.md"
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-pascal-zzt-missing-trailing-boards.md; tools/compatibility/evidence/2026-11-28-e2-02-missing-board-open-heap.md"
     },
     "input_buffer_differential": {
       "acceptance_case": "E2-07-AC001",
@@ -6947,6 +6971,72 @@
         "tick duration",
         "sound blocking"
       ]
+    },
+    "missing_board_open_heap_diagnostic": {
+      "acceptance_cases": [
+        "E2-02-AC001",
+        "E2-02-AC003",
+        "E2-03-AC001",
+        "E2-03-AC004"
+      ],
+      "evidence_class": "D",
+      "result": "completed; direct Pascal only, exploratory heap diagnostic, not a clean-suite pass gate",
+      "probe_source": "tools/pascal-compat/MISSOPEN.PAS",
+      "runner": "tools/pascal-compat/inspect-missing-board-open.ps1",
+      "tested_production_source_revision": "05d15023eed608a0c4598fcb65456294ce821203",
+      "tested_production_source_tree": "6d09ea2b408394d2ac273018a59aa2e7b2544bce",
+      "reference_input_pas_sha256": "7b36ff4a6c3f607db86bef210a7ed8a924b25fafa3acb13c5553702ce933bcea",
+      "probe_source_sha256": "25be842138a79d76e37207313923a244cc0090fc376f4aed9f8aa9d8ab44705f",
+      "fixture": "build/pascal-compat-verification/FULLFILE.ZZT",
+      "fixture_size_bytes": 1649,
+      "fixture_sha256": "82a6352e96c1cbe5f09f1f23bdc5696b9e63445191fb38159240b57e6ae22cdf",
+      "dosbox_x_version": "2026.10.01",
+      "dosbox_x_sha256": "b8d6a5d0fb7c6c3bb4ce18bb3e306eed77f0865b898e262322ac94c7d11971d3",
+      "configured_run_only_sessions": 5,
+      "completed_run_only_sessions": 5,
+      "board_open_returned_sessions": 5,
+      "allocator_fill_bytes": [
+        0,
+        64,
+        256,
+        1024,
+        4096
+      ],
+      "allocator_fill_patterns": [
+        "unused",
+        "A",
+        "B",
+        "Z",
+        "Q"
+      ],
+      "pre_open_snapshot": "pre 15 0 0 1",
+      "board_open_snapshots": [
+        "opened 1 0 0 0 0 0 0",
+        "opened 1 0 0 0 0 0 0",
+        "opened 1 0 0 0 0 0 0",
+        "opened 1 0 0 0 0 0 0",
+        "opened 1 0 0 0 0 0 0"
+      ],
+      "fields_captured": [
+        "current board",
+        "stat count",
+        "tile[1][1].element",
+        "tile[1][1].color",
+        "stat[0].x",
+        "stat[0].y",
+        "time limit"
+      ],
+      "production_differential": "none; no DP credit",
+      "integrated_replay_credit": "none",
+      "interpretation": "BoardOpen reads past a zero-length serialized board allocation. The sampled values matched across these five DOSBox-X histories but are not a portable heap-content contract; production must keep the empty-record read bounded.",
+      "last_run_utc": "2026-11-28T20:53:00Z",
+      "tpc_version": "Borland Turbo Pascal 5.5 (TPC.EXE/TURBO.TPL; external, not redistributed)",
+      "oracle_output": {
+        "path": "build/missing-board-open-diagnostic/results.json",
+        "size_bytes": 2944,
+        "sha256": "3eebfcc541f9da2d80e7fd048f65245c624280c5e8880531de0604e4e7e207fb",
+        "retained_in_repository": false
+      }
     }
   }
 }
