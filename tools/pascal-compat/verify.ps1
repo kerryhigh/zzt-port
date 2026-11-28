@@ -309,6 +309,7 @@ $probeFiles = @(
     @{ Source = 'CENTIRNG.PAS'; DosName = 'CENTIRNG.PAS'; Program = 'CENTIRNG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRAWRNG.PAS'; DosName = 'DRAWRNG.PAS'; Program = 'DRAWRNG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRUMRNG.PAS'; DosName = 'DRUMRNG.PAS'; Program = 'DRUMRNG'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'REGMSG.PAS'; DosName = 'REGMSG.PAS'; Program = 'REGMSG'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'DRAWPRB.PAS'; DosName = 'DRAWPRB.PAS'; Program = 'DRAWPRB'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'MSGTIK.PAS'; DosName = 'MSGTIK.PAS'; Program = 'MSGTIK'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'PUSHDUP.PAS'; DosName = 'PUSHDUP.PAS'; Program = 'PUSHDUP'; CompileFlags = '/B /EBIN /ISRC /USRC' },
@@ -756,6 +757,15 @@ if ([regex]::Matches($stagedGame, [regex]::Escape($emptyRestoreReadAnchor)).Coun
 }
 $stagedGame = $stagedGame.Replace($emptyRestoreReadAnchor,
     $emptyRestoreReadAnchor + "`r`n`t`t`t`tif GameLoopProbeTitleRestoreEmptyEnabled then TextWindowProbeInjectEscape := true;")
+$registerMessageRandomAnchor = "s := 'END' + Chr(49 + Random(4)) + '.MSG';"
+if ([regex]::Matches($stagedGame, [regex]::Escape($registerMessageRandomAnchor)).Count -ne 1) {
+    throw 'Could not uniquely locate GamePrintRegisterMessage random selection for output capture.'
+}
+# Oracle-only output capture: retain the original Random(4) and string expression,
+# then emit the selected resource name for the caller differential. The probe sets
+# EntryCount=0 so the DOS resource-file and key-wait presentation path is not run.
+$stagedGame = $stagedGame.Replace($registerMessageRandomAnchor,
+    $registerMessageRandomAnchor + "`r`n`t`tWriteLn('REGISTER ', s);")
 [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
 
 Set-TitleRestoreEscapeInputHook
@@ -924,11 +934,40 @@ foreach ($probe in $probeFiles) {
     }
 }
 
+$registerMessageOutputPath = Join-Path $stageRoot 'REGMSG.OUT'
+if (-not (Test-Path -LiteralPath $registerMessageOutputPath -PathType Leaf)) {
+    throw 'Turbo Pascal GamePrintRegisterMessage caller probe did not create REGMSG.OUT.'
+}
+$registerMessageRows = [IO.File]::ReadAllLines($registerMessageOutputPath)
+if ($registerMessageRows.Count -ne 32) {
+    throw "GamePrintRegisterMessage probe should contain 32 selection/state rows; found $($registerMessageRows.Count)."
+}
+$registerMessageResults = [Collections.Generic.HashSet[int]]::new()
+for ($caseId = 0; $caseId -lt 16; $caseId++) {
+    $selectionRow = $registerMessageRows[$caseId * 2]
+    $stateRow = $registerMessageRows[$caseId * 2 + 1]
+    if ($selectionRow -notmatch '^REGISTER END([1-4])\.MSG$') {
+        throw "Unexpected GamePrintRegisterMessage selection for seed $caseId`: $selectionRow"
+    }
+    [void]$registerMessageResults.Add([int]$Matches[1])
+    if ($stateRow -notmatch ('^STATE {0} (?:\d+) (?:\d+)$' -f $caseId)) {
+        throw "Unexpected GamePrintRegisterMessage RandSeed capture for seed $caseId`: $stateRow"
+    }
+}
+if ($registerMessageResults.Count -ne 4) {
+    throw "GamePrintRegisterMessage probe did not cover all four resource names; observed $($registerMessageResults.Count)."
+}
+
 Write-Host 'Comparing direct Turbo Pascal seeded RNG vectors with the production primitive...'
 & node 'tools/pascal-compat/compare-rng-vector.js' `
     (Join-Path $stageRoot 'RNGVEC.OUT') `
     (Join-Path $repoRoot 'build\runtime-compatibility\rng.wasm')
 if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production seeded RNG vector comparison failed with exit code $LASTEXITCODE." }
+Write-Host 'Comparing the GamePrintRegisterMessage Random(4) caller with the shared production PRNG...'
+& node 'tools/pascal-compat/compare-register-message.js' `
+    $registerMessageOutputPath `
+    (Join-Path $repoRoot 'build\runtime-compatibility\rng.wasm')
+if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production register-message RNG caller comparison failed with exit code $LASTEXITCODE." }
 
 Write-Host 'Compiling and running isolated direct Turbo Pascal OOP #IF cases: OOPIFPRB'
 $oopIfCommands = [Collections.Generic.List[string]]::new()
@@ -3290,5 +3329,5 @@ finally {
 }
 
 $directProbeCount = $probeFiles.Count + 97 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, and ABORTREF compile plus No/Escape sessions.
-Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
+Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"
