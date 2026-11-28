@@ -2458,6 +2458,10 @@ try {
         (Join-Path $stageRoot 'SOUNDCLK.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\game_clock.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production system-clock comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-sound-tick.js' `
+        (Join-Path $stageRoot 'SOUNDTIK.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\sound_tick.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production sound-timer comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-zero-speed-loop.js' `
         (Join-Path $stageRoot 'ZEROSPD.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\tick_exit.wasm')
