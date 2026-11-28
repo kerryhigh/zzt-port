@@ -1,5 +1,5 @@
 program ElementDrawProbe;
-uses Crt, Video, GameVars, Elements, Game;
+uses Crt, Video, GameVars, Elements, Game, Input;
 var
 	output: text;
 	phase, direction: integer;
