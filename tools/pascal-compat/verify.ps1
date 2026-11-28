@@ -308,6 +308,7 @@ $probeFiles = @(
     @{ Source = 'CENTIPR.PAS'; DosName = 'CENTIPR.PAS'; Program = 'CENTIPR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'CENTIRNG.PAS'; DosName = 'CENTIRNG.PAS'; Program = 'CENTIRNG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRAWRNG.PAS'; DosName = 'DRAWRNG.PAS'; Program = 'DRAWRNG'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'DRUMRNG.PAS'; DosName = 'DRUMRNG.PAS'; Program = 'DRUMRNG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRAWPRB.PAS'; DosName = 'DRAWPRB.PAS'; Program = 'DRAWPRB'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'MSGTIK.PAS'; DosName = 'MSGTIK.PAS'; Program = 'MSGTIK'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'PUSHDUP.PAS'; DosName = 'PUSHDUP.PAS'; Program = 'PUSHDUP'; CompileFlags = '/B /EBIN /ISRC /USRC' },
@@ -2047,6 +2048,14 @@ $expectedOutputs = [ordered]@{
         'seed-5 5 0 1 7 6 37914 10282 23 15 21 90',
         'seed-7 7 0 1 7 3 39972 14395 23 12 21 90'
     )
+    'DRUMRNG.OUT' = @(
+        'drum-4 14 500 2556 1929 3776 3386 4517 1385 1103 4895 3396 874 1616 5124 606',
+        'drum-5 14 1600 1514 1600 821 1600 1715 1600 911 1600 1968 1600 1490 1600 1722 unused16 1723',
+        'drum-8 14 1207 1224 1163 1127 1159 1236 1269 1314 1127 1224 1320 1332 1257 1327',
+        'drum-9 14 378 331 316 230 224 384 480 320 358 412 376 621 554 426',
+        'random-calls 50',
+        'randseed 32598 46406'
+    )
     'PUSHDUP.OUT' = @(
         'dup-tick 1 2 10 10 1 0 21 5 2 0 -1 -1 0 112 11 10 -1 1 4 6 7 8 -1 -1 0 112 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 112 12 14 36 42 0 0 0 0 0 0 -1 0 0 -1 -1 -1 -1 -1 -1 -1 -1',
         'dup-tick 2 3 10 10 1 0 21 0 2 0 -1 -1 0 112 11 10 -1 1 4 6 7 8 -1 -1 0 112 9 10 -1 1 4 6 7 8 -1 -1 0 112 36 42 12 14 36 42 0 0 0 0 0 0 3 1 10 48 2 50 2 52 2 53 2',
@@ -2521,6 +2530,10 @@ try {
         (Join-Path $stageRoot 'DRAWRNG.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings RNG comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-drum-table.js' `
+        (Join-Path $stageRoot 'DRUMRNG.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\sound_tick.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production SoundInitDrumTable RNG comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-element-draw.js' `
         (Join-Path $stageRoot 'DRAWPRB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')

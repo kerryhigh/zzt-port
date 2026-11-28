@@ -180,6 +180,46 @@ function pascalSoundParse(input) {
     throw new Error('Sound pitch-table capture did not return the 72 supported Pascal note frequencies');
   }
   console.log('Sound pitch table: production note dispatch captures all 72 supported octave/note positions');
+  const soundDrumResult = soundTickInstance.exports.run_sound_drum_table_checks();
+  if (soundDrumResult !== 0) throw new Error(`Sound drum-table check returned ${soundDrumResult}`);
+  const drumOutputPtr = soundTickInstance.exports.sound_drum_dispatch_output_ptr();
+  const drumOutput = new Int32Array(soundTickInstance.exports.memory.buffer, drumOutputPtr, 4 * 15);
+  const expectedDrums = [
+    [500, 2556, 1929, 3776, 3386, 4517, 1385, 1103, 4895, 3396, 874, 1616, 5124, 606],
+    [1600, 1514, 1600, 821, 1600, 1715, 1600, 911, 1600, 1968, 1600, 1490, 1600, 1722],
+    [1207, 1224, 1163, 1127, 1159, 1236, 1269, 1314, 1127, 1224, 1320, 1332, 1257, 1327],
+    [378, 331, 316, 230, 224, 384, 480, 320, 358, 412, 376, 621, 554, 426]
+  ];
+  for (let drum = 0; drum < expectedDrums.length; drum++) {
+    const base = drum * 15;
+    if (drumOutput[base] !== 14) throw new Error(`Production drum ${drum} length ${drumOutput[base]} != 14`);
+    for (let i = 0; i < 14; i++) {
+      if (drumOutput[base + 1 + i] !== expectedDrums[drum][i]) {
+        throw new Error(`Production drum ${drum} frequency ${i + 1}: ${drumOutput[base + 1 + i]} != ${expectedDrums[drum][i]}`);
+      }
+    }
+  }
+  const drumRngPtr = soundTickInstance.exports.sound_drum_rng_output_ptr();
+  const drumRng = new Int32Array(soundTickInstance.exports.memory.buffer, drumRngPtr, 102);
+  const expectedDrumRanges = [
+    ...Array(14).fill(5000), ...Array(8).fill(1600),
+    ...Array.from({length: 14}, (_, i) => (i + 1) * 40), ...Array(14).fill(440)
+  ];
+  const expectedDrumDraws = [
+    0, 2056, 1429, 3276, 2886, 4017, 885, 603, 4395, 2896, 374, 1116, 4624, 106,
+    714, 21, 915, 111, 1168, 690, 922, 923,
+    13, 16, 97, 153, 141, 84, 71, 46, 253, 176, 100, 108, 203, 153,
+    158, 111, 96, 10, 4, 164, 260, 100, 138, 192, 156, 401, 334, 206
+  ];
+  for (let i = 0; i < expectedDrumRanges.length; i++) {
+    if (drumRng[i * 2] !== expectedDrumRanges[i] || drumRng[i * 2 + 1] !== expectedDrumDraws[i]) {
+      throw new Error(`Production drum RNG call ${i + 1}: range/value ${drumRng[i * 2]}/${drumRng[i * 2 + 1]} != ${expectedDrumRanges[i]}/${expectedDrumDraws[i]}`);
+    }
+  }
+  if (drumRng[100] !== 32598 || drumRng[101] !== 46406) {
+    throw new Error(`Production drum RNG final seed ${drumRng[100]}/${drumRng[101]} != 32598/46406`);
+  }
+  console.log('Sound drums: production dispatch matches four 14-frequency drum patterns and all 50 seeded RNG calls');
 
   const oopModule = await WebAssembly.compile(fs.readFileSync(process.argv[6]));
   const oopInstance = await WebAssembly.instantiate(oopModule, {

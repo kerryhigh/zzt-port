@@ -136,7 +136,9 @@ $soundTickArgs = @(
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-Wl,--no-entry', '-Wl,--export=run_sound_tick_checks', '-Wl,--export=run_sound_pitch_table_checks',
-    '-Wl,--export=sound_pitch_output_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
+    '-Wl,--export=sound_pitch_output_ptr', '-Wl,--export=run_sound_drum_table_checks',
+    '-Wl,--export=sound_drum_dispatch_output_ptr', '-Wl,--export=sound_drum_rng_output_ptr',
+    '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     $soundTickSource, '-o', $soundTickWasm
 )

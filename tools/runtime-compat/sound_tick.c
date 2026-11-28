@@ -2,11 +2,15 @@
 #include <stdint.h>
 #include <string.h>
 #include "../../third_party/libzoo/src/libzoo/zoo_sound.c"
+#include "../../third_party/libzoo/src/libzoo/zoo_random.h"
 
 static zoo_sound_driver sound_driver;
 static zoo_sound_state sound_state;
 static uint16_t recorded_pitch_freqs[72];
 static uint16_t recorded_pitch_count;
+static int32_t recorded_drum_dispatch[4 * 15];
+static int32_t recorded_drum_rng[50 * 2 + 2];
+static int recorded_drum_capture_index = -1;
 
 void *memset(void *dest, int value, size_t count) {
 	uint8_t *bytes = (uint8_t *) dest;
@@ -41,6 +45,13 @@ void *memmove(void *dest, const void *src, size_t count) {
 static void test_play_freqs(zoo_sound_driver *driver, const uint16_t *freqs,
 		uint16_t len, bool clear) {
 	(void) driver;
+	if (clear && freqs != NULL && recorded_drum_capture_index >= 0) {
+		int32_t *out = &recorded_drum_dispatch[recorded_drum_capture_index * 15];
+		uint16_t i;
+		if (len > 14) len = 14;
+		*out++ = len;
+		for (i = 0; i < 14; i++) *out++ = i < len ? freqs[i] : -1;
+	}
 	if (!clear && freqs != NULL) {
 		uint16_t i;
 		for (i = 0; i < len && recorded_pitch_count < 72; i++) {
@@ -125,4 +136,57 @@ int run_sound_pitch_table_checks(void) {
 
 uint32_t sound_pitch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) recorded_pitch_freqs;
+}
+
+int run_sound_drum_table_checks(void) {
+	static const uint8_t drum_indices[4] = {4, 5, 8, 9};
+	uint8_t pattern[2];
+	uint32_t seed = 0;
+	int32_t *out = recorded_drum_rng;
+	int32_t case_index;
+	int32_t i;
+	int16_t range;
+
+	for (i = 0; i < 14; i++) {
+		range = 5000;
+		*out++ = range;
+		*out++ = zoo_random_next(&seed, range);
+	}
+	for (i = 0; i < 8; i++) {
+		range = 1600;
+		*out++ = range;
+		*out++ = zoo_random_next(&seed, range);
+	}
+	for (i = 1; i <= 14; i++) {
+		range = (int16_t) (i * 40);
+		*out++ = range;
+		*out++ = zoo_random_next(&seed, range);
+	}
+	for (i = 0; i < 14; i++) {
+		range = 440;
+		*out++ = range;
+		*out++ = zoo_random_next(&seed, range);
+	}
+	*out++ = (int32_t) (seed & 0xFFFFu);
+	*out++ = (int32_t) (seed >> 16);
+	if (out != recorded_drum_rng + (50 * 2 + 2)) return 1;
+
+	for (case_index = 0; case_index < 4; case_index++) {
+		pattern[0] = (uint8_t) (240 + drum_indices[case_index]);
+		pattern[1] = 1;
+		reset_sound(pattern, sizeof(pattern));
+		recorded_drum_capture_index = case_index;
+		zoo_sound_tick(&sound_state);
+		recorded_drum_capture_index = -1;
+		if (recorded_drum_dispatch[case_index * 15] != 14) return 2 + case_index;
+	}
+	return 0;
+}
+
+uint32_t sound_drum_dispatch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) recorded_drum_dispatch;
+}
+
+uint32_t sound_drum_rng_output_ptr(void) {
+	return (uint32_t) (uintptr_t) recorded_drum_rng;
 }
