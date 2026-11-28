@@ -288,6 +288,7 @@ function Set-TitleRestoreEscapeInputHook {
 $probeFiles = @(
     @{ Source = 'VALPROBE.PAS'; DosName = 'VALPROBE.PAS'; Program = 'VALPROBE'; CompileFlags = '/B /EBIN' },
     @{ Source = 'RNGVEC.PAS'; DosName = 'RNGVEC.PAS'; Program = 'RNGVEC'; CompileFlags = '/B /EBIN' },
+    @{ Source = 'RANDTIM.PAS'; DosName = 'RANDTIM.PAS'; Program = 'RANDTIM'; CompileFlags = '/B /EBIN' },
     @{ Source = 'INPUTBUF.PAS'; DosName = 'INPUTBUF.PAS'; Program = 'INPUTBUF'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ELDEFPRB.PAS'; DosName = 'ELDEFPRB.PAS'; Program = 'ELDEFPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'WORLDSAV.PAS'; DosName = 'WORLDSAV.PAS'; Program = 'WORLDSAV'; CompileFlags = '/B /EBIN /UBIN' },
@@ -2426,6 +2427,11 @@ try {
     if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw "High-score compatibility suite failed with exit code $LASTEXITCODE." }
     & '.\tools\runtime-compat\verify.ps1'
     if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+    Write-Host 'Comparing direct Turbo Pascal Randomize DOS-time seeds with the shared production conversion...'
+    & node 'tools/pascal-compat/compare-randomize-time.js' `
+        (Join-Path $stageRoot 'RNDMTIME.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\rng.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Randomize DOS-time comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-board-edge.js' `
         (Join-Path $stageRoot 'BOARDENT.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\board_edge.wasm') `

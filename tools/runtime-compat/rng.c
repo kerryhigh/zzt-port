@@ -7,6 +7,12 @@ void rng_vector_set_seed(uint32_t seed) {
 	rng_vector_seed = seed;
 }
 
+uint32_t rng_vector_seed_from_dos_time(uint32_t hour, uint32_t minute, uint32_t second, uint32_t hundredth) {
+	return zoo_random_seed_from_dos_time(
+		(uint8_t) hour, (uint8_t) minute, (uint8_t) second, (uint8_t) hundredth
+	);
+}
+
 int16_t rng_vector_next(int16_t max) {
 	return zoo_random_next(&rng_vector_seed, max);
 }
