@@ -18,7 +18,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | E2-04 | open | 0/5 | 0 | 5 | 0.0% |
 | E2-05 | open | 0/5 | 0 | 5 | 0.0% |
 | E2-06 | open | 0/5 | 0 | 5 | 0.0% |
-| E2-07 | partial | 3/5 | 1 | 1 | 60.0% |
+| E2-07 | partial | 4/5 | 1 | 0 | 80.0% |
 | E2-08 | partial | 0/5 | 1 | 4 | 0.0% |
 | E2-09 | partial | 1/5 | 3 | 1 | 20.0% |
 | E2-10 | closed | 5/5 | 0 | 0 | 100.0% |
@@ -28,17 +28,17 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **12**; partial: **11**; pending: **31**; failing: **0**.
+- Passing/complete: **13**; partial: **11**; pending: **30**; failing: **0**.
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **30**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC003, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-07-AC005, E2-08-AC001, E2-08-AC002, E2-08-AC004, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1423**; explicitly excluded adapter/presentation entries: **17**.
+- Acceptance cases without an evidence classification: **29**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC003, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC001, E2-08-AC002, E2-08-AC004, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Unclassified source inventory entries: **1412**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
 
-- Direct compiled-Pascal probe sessions in the last completed full suite: **159** (61 standard programs; 98 standalone sessions).
-- Direct Pascal-to-production differential invocations in the last completed full suite: **85/85** passed; failed: **0**; last complete result: **85/85 configured direct Pascal-to-production comparison invocations passed on local source commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b (tree 1be68ed310c67c29db559381fa64233e89affede). SOUNDCNT matched six elapsed decisions and six updated caller counters across normalized PIT/BIOS logical-clock cases; SOUNDTIK matched 8 TimerHandler checkpoints / 24 sound-state fields; RANDTIM matched 10 DOS-time seed states / 20 words; REGMSG matched 16/16 filename choices / 32 seed words; GAMESCHD matched nine scheduler rows / 117 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch**.
+- Direct compiled-Pascal probe sessions in the last completed full suite: **161** (61 standard programs; 100 standalone sessions).
+- Direct Pascal-to-production differential invocations in the last completed full suite: **85/85** passed; failed: **0**; last complete result: **85/85 configured direct Pascal-to-production comparison invocations passed on local source commit ce85df835b2a17278740258a4d8cbade931c054c (tree 8705467a6e869803d74b6de0974e0e563bdf1d2c). TIMLIM matched 16 timed-board checkpoints / 1,584 captured fields through the actual production Player tick; SOUNDCNT matched six elapsed decisions and caller counters; SOUNDTIK matched 8 checkpoints / 24 sound-state fields; RANDTIM matched 10 DOS-time seed states / 20 words; REGMSG matched 16/16 filename choices / 32 seed words; GAMESCHD matched nine scheduler rows / 117 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch**.
 - Direct `.HI` Pascal-to-shared-engine byte comparisons: **1606/1606** passed (1 save, 1598 load/reset, 7 insertion cases); source-model rows: **256**.
 - Direct `.HI` incomplete-prefix sweep: **1590/1590** lengths (0–1589); **2528100/2528100** table bytes matched; matrix SHA-256 `B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983`.
 - Direct input-buffer differential for E2-07-AC001: **256/256** lengths; **512/512** transitions / 3584 fields; differences: 0; wrapped ring result: passed; `INPUTMAT.OUT` SHA-256 `e295f5a2e375916e174f22b1a8263b934f5410d0c0790a68e339a0474dfc0185` (D+DP; included in existing probe/comparison counts).
@@ -84,9 +84,9 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
-| Input paths requiring core/adapter mapping | 11 | 0 | 0 | 11 |
+| Input paths requiring core/adapter mapping | 11 | 11 | 10 | -10 |
 
-Total unclassified source inventory entries: **1423**; explicitly excluded: **17**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1412**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -370,7 +370,7 @@ Total unclassified source inventory entries: **1423**; explicitly excluded: **17
 - E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.
 - E2-02: complete the frozen byte/error boundary matrix for all four formats, including per-field serialization cases, applicable truncation boundaries, returned errors, reset/preservation, and untouched-buffer suffix comparisons. The six-case empty/one-byte-header and 0-3-byte-payload EditorTransferBoard matrix, five-value signed .BRD and nine-field .SAV boundary differentials, .BRD stat counts 0/1/149/150 (10,660 payload bytes matched) and .SAV/.ZZT WorldSave board counts 0/1/99/100 (8 full files / 467,992 bytes matched), strings, Boolean/reserved records, and one shared-script DataLen=-2 alias record (2,025 bytes matched), .SAV Boolean/reserved records, embedded NUL and CP437 00/80/82/FF bytes in all 13 WorldSave strings per .SAV/.ZZT file, including all ten flags, and .SAV/.ZZT stale-tail records covering four strings each (26,465 bytes matched per file), now have D/DP evidence; keep E2-02 open until the remaining frozen matrix passes.
 - E2-03: finish lifecycle-transition cases and the exact transition pass gate. Player-abort decisions, accepted-abort boundary (22/22), refused No/Escape aftermath (44/44), the title-P refused-abort/zero-speed-cycle/accepted-abort/return-to-title route (3 checkpoints / 10,242 fields), six edge-callback outcomes (60/60 under service stubs) plus six full production board-edge routes (60/60 through actual BoardChange, serialized BoardClose/Open, call-stack continuation, and BoardEnter), title quit, unsupported-version refusal, empty-file refusal, cancel/retry, and missing-world reload now have partial D/DP evidence; remaining save/return outcomes and the broader successful/refused board/world transition matrix remain mandatory.
-- E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has direct evidence for all 29/29 Random call sites and DOS-time Randomize seed conversion. AC004 is partial: direct SOUNDCLK, SOUNDCNT, GAMESCHD, ZEROSPD, and SOUNDTIK comparisons pass; a controlled timed-board countdown remains mandatory, while editor cursor timer scope needs classification. The Centipede aligned-axis branches, register-message Random(4) selection, and DrawPlayerSurroundings caller now have direct D/DP evidence; integrated-only support remains credited only under E2-10.
+- E2-04 through E2-08: close the remaining element, OOP, allocator/alias, virtual-cell/text-window, and sound producer cases. E2-07-AC004 is complete with direct D/DP timer, scheduler, and timed-board coverage; the 11 frozen input source paths are now mapped. E2-07-AC005 remains partial because the existing checklist still calls for review of simultaneous-action ordering beyond AC002 and the broader multi-cycle normalized-event/player-state matrix with E2-10; confirm those are covered before closing E2-07. All 29/29 RNG call sites and DOS-time Randomize are direct D/DP covered; integrated-only support remains credited only under E2-10.
 - E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.
 - E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record.
 
@@ -378,6 +378,7 @@ Total unclassified source inventory entries: **1423**; explicitly excluded: **17
 
 - Physical Android device testing, UI rendering, platform audio, and frontend adapters are outside Engine 2.0 scope.
 - Allocator reuse, unread destination tails, BIOS time, and physical sound output follow the explicit environment-dependent compatibility contract in ENGINE_2.0_CHECKLIST.md.
+- Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.
 
 ## Known discrepancies and unresolved questions
 
@@ -394,13 +395,12 @@ Total unclassified source inventory entries: **1423**; explicitly excluded: **17
 - Latest integrated Pascal differential `E2-10-F10`: exit 0; 24015 snapshot fields, 0 logical sound events, 29 ordered playfield cell writes, 610/610 generated-save stable bytes, and 858/858 loaded-file round-trip stable bytes matched.
 - Toolchain: Borland Turbo Pascal 5.5 (TPC.EXE and TURBO.TPL; excluded from repository); DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; external tool, not redistributed.
 - Platform build toolchains: Windows: Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, x64; CTest 3/3 passed; Android: Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64.
-- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `7ad5cdf8b28584c68cfbd03dbc36725ff122c13b`; published GitHub mirror: [`c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc`](https://github.com/kerryhigh/zzt-port/commit/c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc).
+- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `ce85df835b2a17278740258a4d8cbade931c054c`; published GitHub mirror: [`95f378d563925d7865250a69b48b38c11d02b7fc`](https://github.com/kerryhigh/zzt-port/commit/95f378d563925d7865250a69b48b38c11d02b7fc).
 - Last completed full Pascal suite exit code: 0; command recorded: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0`.
 - Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).
 
 ## Recent progress (latest 8 recorded entries)
 
-- E2-02 full .ZZT WorldLoad short-payload D/DP case passed in the clean 2026-11-27 run on published commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7: SHORTRD.PAS and shared zoo_world_load matched ten deterministic values using PARTIAL.ZZT (1655 bytes; SHA-256 e682eccedf1bb6dbd4c13a5d53eaf710dd0fb5c19be3eb747f444c32e2f083eb). The allocator-dependent unread tail was excluded. Full runner: 150 direct sessions, 75/75 configured comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Existing E2-02-AC001/AC002 only; no blocker or fixture-corpus completion credit. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-short-payload.md.
 - E2-07: the existing F07 compiled-Pascal replay now directly verifies the GamePlayLoop Random(100) callers at GAME.PAS:1515 and :1564 (CurrentTick 17 and 59) against shared production state. Full clean verification passed on local commit c5618476a04efd47040073cd075521fa108f6bde (published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51): 156 sessions, 81/81 comparisons, F01-F10 / 238 checkpoints / 824,821 state fields / 169 cycles, zero unexplained differences. Direct RNG caller coverage is 28/29; GAME.PAS:1699 and DOS-time Randomize remain open. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md.
 - E2-07: compiled-Pascal GamePrintRegisterMessage Random(4) selection at GAME.PAS:1699 matched the shared production PRNG for 16/16 seeds, all four END resource names, and 32/32 resulting RandSeed words. The full clean run passed 157 direct sessions, 82/82 comparisons, F01-F10 / 238 checkpoints / 824,821 fields / 169 cycles, zero unexplained differences; direct caller coverage is now 29/29. The shutdown text/file/key-wait adapter is explicitly out of Engine 2.0 scope; DOS-time Randomize remains open. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md.
 - E2-07-AC003 complete: direct Turbo Pascal 5.5 Randomize probe under ten controlled DOS guest times matched the shared production conversion for 10/10 seeds and 20/20 words (8 distinct seeds due DOSBox-X hundredth quantization). Clean suite: 158 sessions (61 standard, 97 standalone), 83/83 comparisons, F01-F10 / 238 checkpoints / 824,821 fields / 169 cycles, zero unexplained differences. E2-07 remains open for AC004/AC005. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-randomize-time-seed.md.
@@ -408,5 +408,6 @@ Total unclassified source inventory entries: **1423**; explicitly excluded: **17
 - E2-07-AC004 implementation checkpoint published to kerryhigh/zzt-port at remote mirror 4496ef7be84ec9e64f71cfde6280f472a3ba8283; local source/test commit 757278d045b301c0ffb20908d75b9e44fd183da4 has matching tree d1fbd21a31dc5b3ebdd71fdb9d1b900400211f67.
 - E2-07-AC004 handoff verified: SOUNDCNT matched six direct BIOS/PIT selector cases to the shared logical clock (12/12 elapsed/counter fields); full clean suite passed 159 Pascal sessions, 85/85 differentials, and F01-F10 (238 checkpoints, 824,821 fields, 169 cycles), zero unexplained mismatches. Timed-board countdown and editor cursor timer scope remain open; frozen inventory stays at 54 cases.
 - E2-07-AC004 BIOS/PIT handoff checkpoint published to kerryhigh/zzt-port at remote mirror c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc; local source/test commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b has matching tree 1be68ed310c67c29db559381fa64233e89affede.
+- E2-07-AC004 complete: TIMLIM directly compared the original Player tick against production at 16 timed-board countdown checkpoints / 1,584 captured fields, including warning, each second threshold, exact-limit/over-limit damage, disabled limit, and dead-player cases. The editor cursor timer is classified as presentation pacing (S), with cell-write effects retained under E2-08; DOS joystick port/PIT latency remains environment-dependent. Clean source run ce85df835b2a17278740258a4d8cbade931c054c (8705467a6e869803d74b6de0974e0e563bdf1d2c): 161 direct Pascal sessions, 85/85 direct comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches. Remote code mirror: 95f378d563925d7865250a69b48b38c11d02b7fc. Frozen acceptance inventory remains 54 cases.
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

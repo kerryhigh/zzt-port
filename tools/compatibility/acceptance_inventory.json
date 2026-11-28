@@ -1745,12 +1745,13 @@
       "kind": "acceptance_requirement",
       "requirement": "Exercise existing tick speed/clock cases plus any unresolved timer callers surfaced by the call-site inventory. Use injected BIOS time and logical ticks.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:209",
-      "status": "partial",
+      "status": "complete",
       "evidence_class": "D+DP",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_tick",
         "third_party/libzoo/src/libzoo/zoo.c::zoo_has_hsecs_elapsed",
-        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick"
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
       ],
       "test_fixture": [
         "tools/pascal-compat/SOUNDTIK.PAS",
@@ -1761,7 +1762,10 @@
         "tools/runtime-compat/game_clock.c::run_sound_handoff_checks",
         "tools/pascal-compat/GAMESCHD.PAS and compare-game-schedule.js",
         "tools/pascal-compat/ZEROSPD.PAS and compare-zero-speed-loop.js",
-        "E2-10-F06 and E2-10-F07 integrated cross-support (not counted twice)"
+        "E2-10-F06 and E2-10-F07 integrated cross-support (not counted twice)",
+        "tools/pascal-compat/TIMLIM.PAS",
+        "tools/pascal-compat/compare-player-tick.js::compareTimedBoardProbe",
+        "tools/runtime-compat/oop_movement.c::run_player_time_limit_checks"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/SOUNDTIK.OUT",
@@ -1769,7 +1773,7 @@
         "sha256": "7472646541EC6092E763781513B00991BB7956E18F3A2F1053DD12D1BAA2E10C",
         "retained_in_repository": false
       },
-      "verification_result": "Partial D/DP evidence: SOUNDTIK matched production at 8/8 TimerHandler checkpoints and 24/24 sound-state fields, including the zero-duration 256-tick wrap. SOUNDCNT directly exercised six SoundTimeCheckCounter phases and matched shared logical-clock elapsed/counter results in 6/6 cases / 12/12 fields. The clean 2026-11-28 run passed 159 direct Pascal sessions and 85/85 configured comparisons; SOUNDCLK matched seven clock boundaries, GAMESCHD matched nine five-cycle GamePlayLoop rows / 117 fields, and ZEROSPD matched five actual zero-speed cycles. F06/F07 provide integrated timer cross-support only under E2-10. The timed-board caller remains unverified and editor cursor timer scope remains to be classified.",
+      "verification_result": "Complete D/DP evidence: SOUNDTIK matched 8/8 TimerHandler checkpoints and 24/24 sound-state fields, including the zero-duration 256-tick wrap. SOUNDCNT directly exercised six SoundTimeCheckCounter phases and matched shared logical-clock elapsed/counter results in 6/6 cases / 12/12 fields. SOUNDCLK matched seven clock boundaries; GAMESCHD matched nine five-cycle GamePlayLoop rows / 117 fields; ZEROSPD matched five actual zero-speed cycles. TIMLIM directly called the original Player element tick with controlled BIOS time and matched production at 16/16 timed-board countdown checkpoints / 1,584 captured fields, including the 100-centisecond warning, second increments, exact-limit and over-limit damage boundary, disabled limit, and already-dead state. The clean 2026-11-28 run passed 161 direct Pascal sessions (61 standard, 100 standalone), 85/85 configured direct Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles), with zero unexplained comparable mismatches. EDITOR.PAS:651 is classified from source as presentation pacing (S): the 15-centisecond cursor pulse chooses cursor glyph output/sidebar refresh; any logical cell writes remain under E2-08. INPUT.PAS:95-102 remains a DOS hardware/PIT-dependent adapter path under the explicit timeout contract.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1788,7 +1792,8 @@
         "SOUNDCNT.PAS seeds SoundTimeCheckCounter, SoundTimeCheckHsec, TimerTicks, and the caller counter, then invokes the original SoundTimerHandler wrapper only for the even-to-odd case.",
         "compare-sound-handoff.js normalizes each controlled Pascal source clock to a shared logical centisecond timestamp and compares only elapsed Boolean and updated caller counter; it does not equate the Pascal clock-source selector fields with production state.",
         "Production calls the shared zoo_sound_tick routine and captures buffer position, duration counter, and playing state after corresponding logical steps.",
-        "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
+        "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match.",
+        "TIMLIM.PAS sets up deterministic board/player/time state and calls the original Player element tick. The verifier injects controlled BIOS GetTime values at the staged clock hook; timer, warning, damage, and sound semantics are unchanged."
       ],
       "additional_oracle_outputs": [
         {
@@ -1797,20 +1802,27 @@
           "sha256": "315E13AD075FD98C49F1252FCD00B8BE39ECD75B2AEDF8E20D4B16957E06C10",
           "retained_in_repository": false,
           "production_comparison": "6 elapsed decisions and 6 updated caller counters matched; Pascal-only selector fields are pinned by the direct output expectation"
+        },
+        {
+          "path": "build/pascal-compat-verification/TIMLIM.OUT",
+          "size_bytes": 1606,
+          "sha256": "3D4621A7A59A5969CAC44DBF0901495B5F48A6B07983509CB285C8E6BED8D815",
+          "retained_in_repository": false,
+          "production_comparison": "16 timed-board checkpoints / 1,584 captured fields matched the actual production Player element tick; no differences"
         }
       ],
       "unverified_paths": [
         {
-          "source": "ELEMENTS.PAS:1482",
-          "issue": "No direct time-controlled board countdown case yet covers BoardTimeSec threshold, warning, and damage."
-        },
-        {
-          "source": "EDITOR.PAS:651",
-          "issue": "The 15-hundredth editor cursor blink has no direct comparison; determine whether its virtual-cell update is shared engine behavior or presentation-only."
-        },
-        {
           "source": "INPUT.PAS:95-102",
-          "issue": "DOS joystick port timeout is hardware- and PIT-dependent; record as an environment-dependent adapter path rather than requiring cross-platform hardware timing equality."
+          "issue": "The DOS joystick timeout polls physical port pins and TimerTicks. Preserve the reconstructed timeout contract where that DOS adapter exists; device readings and physical polling latency are environment-dependent and are not required to match across host platforms."
+        }
+      ],
+      "scope_resolutions": [
+        {
+          "source": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:651",
+          "evidence_class": "S",
+          "resolution": "The 15-centisecond cursor timer selects BoardDrawTile or VideoWriteText(#197) and refreshes the sidebar. This is presentation pacing; logical text-cell writes remain E2-08 acceptance scope and are not claimed as verified by this AC004 timer probe.",
+          "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md"
         }
       ]
     },
@@ -1819,18 +1831,68 @@
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
       "requirement": "100% input mutation paths and RNG call sites accounted, exact queue/residual bytes and seeded random decisions match, and no OS event timing is used as a substitute for logical semantics.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:210",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:81,210",
+      "status": "partial",
+      "evidence_class": "D+S+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_input.c::zoo_input_update",
+        "third_party/libzoo/src/libzoo/zoo_input.c::zoo_input_key_press",
+        "third_party/libzoo/src/ui/zoo_ui_input.c::zoo_ui_input_key",
+        "third_party/libzoo/src/ui/zoo_ui_input.c::zoo_ui_input_key_pop"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/INPUTBUF.PAS",
+        "tools/pascal-compat/compare-input-buffer.js",
+        "tools/pascal-compat/compare-player-tick.js",
+        "tools/pascal-compat/compare-player-abort.js",
+        "tools/compatibility/evidence/2026-11-28-e2-07-input-buffer-matrix.md",
+        "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+        "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md"
+      ],
+      "oracle_output": {
+        "path": "build/pascal-compat-verification/INPUTMAT.OUT",
+        "size_bytes": 13127,
+        "sha256": "e295f5a2e375916e174f22b1a8263b934f5410d0c0790a68e339a0474dfc0185",
+        "retained_in_repository": false
+      },
+      "verification_result": "Partial D+S+DP evidence: all 11 frozen source input paths are now classified, including the split between InputUpdate buffered-key/shared action consumption and its excluded physical keyboard/joystick/mouse acquisition; ten other BIOS/console/device/wait paths are documented as platform input adapters. Direct InputUpdate queue comparison covers 256/256 lengths, 512/512 transitions, 3,584/3,584 fields with zero differences; AC002 action/prompt comparators match 350/350 fields; AC003 directly verifies all 29/29 RNG call sites and the seeded PRNG. Deterministic input and logical-clock tapes are used instead of OS event timing. However, the existing Engine 2.0 checklist still requires review/coverage of simultaneous-action ordering outside AC002 and the broader multi-cycle normalized-event/player-state matrix with E2-10. Keep AC005 partial until that existing checklist scope is accounted for; no new acceptance case was added.",
       "required_evidence_classes": [
         "D",
         "S",
         "DP"
-      ]
+      ],
+      "source_inventory_case_ids": [
+        "E2-07-ROUTINE-INPUT-INPUTCALIBRATEJOYSTICK",
+        "E2-07-ROUTINE-INPUT-INPUTCALIBRATEJOYSTICKPOSITION",
+        "E2-07-ROUTINE-INPUT-INPUTCONFIGURE",
+        "E2-07-ROUTINE-INPUT-INPUTINITDEVICES",
+        "E2-07-ROUTINE-INPUT-INPUTINITJOYSTICK",
+        "E2-07-ROUTINE-INPUT-INPUTINITMOUSE",
+        "E2-07-ROUTINE-INPUT-INPUTISJOYSTICKBUTTONPRESSED",
+        "E2-07-ROUTINE-INPUT-INPUTJOYSTICKGETCOORDS",
+        "E2-07-ROUTINE-INPUT-INPUTREADWAITKEY",
+        "E2-07-ROUTINE-INPUT-INPUTUPDATE",
+        "E2-07-ROUTINE-KEYS-KEYSUPDATEMODIFIERS"
+      ],
+      "source_locations": [
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:149",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:108",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:72",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:345",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:70",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:339",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:135",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:329",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:84",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:89",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:71",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:384",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:69",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:193",
+        "third_party/reconstruction-of-zzt/SRC/KEYS.PAS:36",
+        "third_party/reconstruction-of-zzt/SRC/KEYS.PAS:41"
+      ],
+      "scope_resolution": "Source path inventory is fully mapped (11/11), but the parent E2-07 checklist keeps the broader simultaneous-action and multi-cycle normalized-event matrix open; this roll-up remains partial pending that existing scope."
     },
     {
       "id": "E2-08-AC001",
@@ -24558,9 +24620,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "Interactive DOS joystick calibration and its keyboard prompts; device handling is a platform input adapter."
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTCALIBRATEJOYSTICKPOSITION",
@@ -24573,9 +24636,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "Polls physical joystick pins, keyboard escape, and DOS delays during calibration; no shared gameplay state."
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTCONFIGURE",
@@ -24589,9 +24653,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "DOS console selection of keyboard, joystick, or mouse and adapter calibration; engine action semantics are covered after normalization."
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTINITDEVICES",
@@ -24605,9 +24670,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "Initializes joystick and mouse adapters and writes their availability flags."
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTINITJOYSTICK",
@@ -24620,9 +24686,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "Samples physical port timing to establish the joystick center; host hardware behavior is environment-dependent."
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTINITMOUSE",
@@ -24635,9 +24702,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "Calls the DOS mouse interrupt to reset/detect the physical device; output is adapter setup."
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTISJOYSTICKBUTTONPRESSED",
@@ -24650,9 +24718,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "Reads physical joystick port bits; readings are hardware-dependent."
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTJOYSTICKGETCOORDS",
@@ -24665,9 +24734,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "Reads physical joystick port timing and TimerTicks; retain the >3 tick source timeout contract without requiring host hardware equality."
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTREADWAITKEY",
@@ -24681,9 +24751,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "Blocks by repeatedly polling InputUpdate until a physical key arrives; wait/event scheduling is a platform adapter."
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTUPDATE",
@@ -24694,12 +24765,30 @@
           "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:69",
           "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:193"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_input.c::zoo_input_update",
+          "third_party/libzoo/src/libzoo/zoo_input.c::zoo_input_key_press",
+          "third_party/libzoo/src/ui/zoo_ui_input.c::zoo_ui_input_key",
+          "third_party/libzoo/src/ui/zoo_ui_input.c::zoo_ui_input_key_pop"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/INPUTBUF.PAS",
+          "tools/pascal-compat/compare-input-buffer.js",
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-buffer-matrix.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/INPUTMAT.OUT",
+          "size_bytes": 13127,
+          "sha256": "e295f5a2e375916e174f22b1a8263b934f5410d0c0790a68e339a0474dfc0185",
+          "retained_in_repository": false,
+          "matched_buffer_lengths": 256,
+          "matched_transitions": 512,
+          "compared_fields": 3584
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "The buffered-key consumer and queue mutation are directly compared through InputUpdate and the shared production input update path (256 queue lengths, 512 transitions, 3,584 fields); action semantics are directly compared downstream. DOS keyboard/joystick/mouse event acquisition and device-specific key-to-action mapping remain platform adapters.",
+        "scope_status": "mapped_shared_core_with_excluded_physical_acquisition",
+        "scope_resolution": "Split the source routine at its boundary: the shared buffered-key consumption and action state are D/DP compared; keyboard, BIOS, joystick-port, and mouse-driver acquisition is excluded as a platform input adapter."
       },
       {
         "id": "E2-07-ROUTINE-KEYS-KEYSUPDATEMODIFIERS",
@@ -24713,9 +24802,10 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_core_or_adapter_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-reviewed and classified at the E2-07 normalized-input boundary; physical acquisition/configuration/wait behavior is an excluded platform adapter.",
+        "scope_status": "excluded_platform_input_adapter",
+        "scope_resolution": "Reads BIOS keyboard modifier flags; the normalized shift action is tested through E2-07-AC002, while BIOS scan status is adapter behavior."
       }
     ]
   },

@@ -4,10 +4,10 @@
   ],
   "verification": {
     "date": "2026-11-28",
-    "root_revision": "7ad5cdf8b28584c68cfbd03dbc36725ff122c13b",
+    "root_revision": "ce85df835b2a17278740258a4d8cbade931c054c",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run passed on local source commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b (tree 1be68ed310c67c29db559381fa64233e89affede): 159 direct Pascal sessions (61 standard, 98 standalone), 85/85 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). SOUNDTIK matched 8 TimerHandler checkpoints / 24 sound-state fields; SOUNDCNT matched six BIOS/PIT handoff cases / 12 elapsed and caller-counter fields. SOUNDCLK, GAMESCHD, and ZEROSPD passed; zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run passed on local source commit ce85df835b2a17278740258a4d8cbade931c054c (tree 8705467a6e869803d74b6de0974e0e563bdf1d2c): 161 direct Pascal sessions (61 standard, 100 standalone), 85/85 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). TIMLIM matched 16 timed-board checkpoints / 1,584 captured fields; SOUNDTIK matched 8 TimerHandler checkpoints / 24 sound-state fields; SOUNDCNT matched six BIOS/PIT handoff cases / 12 elapsed and caller-counter fields. SOUNDCLK, GAMESCHD, and ZEROSPD passed; zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
     "brd_short_read_probe": {
@@ -244,16 +244,16 @@
       "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64."
     },
     "direct_pascal": {
-      "sessions": 159,
+      "sessions": 161,
       "standard_programs": 61,
-      "standalone_sessions": 98,
-      "session_result": "159 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b (tree 1be68ed310c67c29db559381fa64233e89affede): 61 standard probes plus 98 standalone sessions, including SOUNDCNT BIOS/PIT handoff, SOUNDTIK sound-timer state, RANDTIM controlled DOS-time Randomize, and REGMSG caller comparison."
+      "standalone_sessions": 100,
+      "session_result": "161 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit ce85df835b2a17278740258a4d8cbade931c054c (tree 8705467a6e869803d74b6de0974e0e563bdf1d2c): 61 standard probes plus 100 standalone sessions, including TIMLIM timed-board countdown, SOUNDCNT BIOS/PIT handoff, SOUNDTIK sound-timer state, RANDTIM controlled DOS-time Randomize, and REGMSG caller comparison."
     },
     "direct_differential_comparisons": {
       "configured": 85,
       "passed": 85,
       "failed": 0,
-      "result": "85/85 configured direct Pascal-to-production comparison invocations passed on local source commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b (tree 1be68ed310c67c29db559381fa64233e89affede). SOUNDCNT matched six elapsed decisions and six updated caller counters across normalized PIT/BIOS logical-clock cases; SOUNDTIK matched 8 TimerHandler checkpoints / 24 sound-state fields; RANDTIM matched 10 DOS-time seed states / 20 words; REGMSG matched 16/16 filename choices / 32 seed words; GAMESCHD matched nine scheduler rows / 117 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
+      "result": "85/85 configured direct Pascal-to-production comparison invocations passed on local source commit ce85df835b2a17278740258a4d8cbade931c054c (tree 8705467a6e869803d74b6de0974e0e563bdf1d2c). TIMLIM matched 16 timed-board checkpoints / 1,584 captured fields through the actual production Player tick; SOUNDCNT matched six elapsed decisions and caller counters; SOUNDTIK matched 8 checkpoints / 24 sound-state fields; RANDTIM matched 10 DOS-time seed states / 20 words; REGMSG matched 16/16 filename choices / 32 seed words; GAMESCHD matched nine scheduler rows / 117 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2263,9 +2263,9 @@
         "fixture_corpus_completion_credit": 0
       },
       "fixture_manifest": "tools/compatibility/integrated_replay_fixture_manifest.json",
-      "verification_source_revision": "7ad5cdf8b28584c68cfbd03dbc36725ff122c13b",
-      "verification_published_revision": "c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc",
-      "verification_source_tree_sha": "1be68ed310c67c29db559381fa64233e89affede"
+      "verification_source_revision": "ce85df835b2a17278740258a4d8cbade931c054c",
+      "verification_published_revision": "95f378d563925d7865250a69b48b38c11d02b7fc",
+      "verification_source_tree_sha": "8705467a6e869803d74b6de0974e0e563bdf1d2c"
     },
     "other_suites": {
       "serializer": "Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open.",
@@ -2288,13 +2288,14 @@
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
       "E2-02: complete the frozen byte/error boundary matrix for all four formats, including per-field serialization cases, applicable truncation boundaries, returned errors, reset/preservation, and untouched-buffer suffix comparisons. The six-case empty/one-byte-header and 0-3-byte-payload EditorTransferBoard matrix, five-value signed .BRD and nine-field .SAV boundary differentials, .BRD stat counts 0/1/149/150 (10,660 payload bytes matched) and .SAV/.ZZT WorldSave board counts 0/1/99/100 (8 full files / 467,992 bytes matched), strings, Boolean/reserved records, and one shared-script DataLen=-2 alias record (2,025 bytes matched), .SAV Boolean/reserved records, embedded NUL and CP437 00/80/82/FF bytes in all 13 WorldSave strings per .SAV/.ZZT file, including all ten flags, and .SAV/.ZZT stale-tail records covering four strings each (26,465 bytes matched per file), now have D/DP evidence; keep E2-02 open until the remaining frozen matrix passes.",
       "E2-03: finish lifecycle-transition cases and the exact transition pass gate. Player-abort decisions, accepted-abort boundary (22/22), refused No/Escape aftermath (44/44), the title-P refused-abort/zero-speed-cycle/accepted-abort/return-to-title route (3 checkpoints / 10,242 fields), six edge-callback outcomes (60/60 under service stubs) plus six full production board-edge routes (60/60 through actual BoardChange, serialized BoardClose/Open, call-stack continuation, and BoardEnter), title quit, unsupported-version refusal, empty-file refusal, cancel/retry, and missing-world reload now have partial D/DP evidence; remaining save/return outcomes and the broader successful/refused board/world transition matrix remain mandatory.",
-      "E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has direct evidence for all 29/29 Random call sites and DOS-time Randomize seed conversion. AC004 is partial: direct SOUNDCLK, SOUNDCNT, GAMESCHD, ZEROSPD, and SOUNDTIK comparisons pass; a controlled timed-board countdown remains mandatory, while editor cursor timer scope needs classification. The Centipede aligned-axis branches, register-message Random(4) selection, and DrawPlayerSurroundings caller now have direct D/DP evidence; integrated-only support remains credited only under E2-10.",
+      "E2-04 through E2-08: close the remaining element, OOP, allocator/alias, virtual-cell/text-window, and sound producer cases. E2-07-AC004 is complete with direct D/DP timer, scheduler, and timed-board coverage; the 11 frozen input source paths are now mapped. E2-07-AC005 remains partial because the existing checklist still calls for review of simultaneous-action ordering beyond AC002 and the broader multi-cycle normalized-event/player-state matrix with E2-10; confirm those are covered before closing E2-07. All 29/29 RNG call sites and DOS-time Randomize are direct D/DP covered; integrated-only support remains credited only under E2-10.",
       "E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.",
       "E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record."
     ],
     "non_blocking_limitations": [
       "Physical Android device testing, UI rendering, platform audio, and frontend adapters are outside Engine 2.0 scope.",
-      "Allocator reuse, unread destination tails, BIOS time, and physical sound output follow the explicit environment-dependent compatibility contract in ENGINE_2.0_CHECKLIST.md."
+      "Allocator reuse, unread destination tails, BIOS time, and physical sound output follow the explicit environment-dependent compatibility contract in ENGINE_2.0_CHECKLIST.md.",
+      "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement."
     ],
     "recent_progress": [
       "E2-07-AC003 remains partial. SoundInitDrumTable direct caller comparison matched all 50 RNG range/value calls and final state words, and all four played patterns (56 frequencies); the hidden drum-5 Data[16] RNG step was also captured. Direct caller inventory is now 26/29, with GAME.PAS:1515, :1564, and :1699 still lacking direct D/DP evidence. Clean suite: 156 Pascal sessions (59 standard, 97 standalone), 81/81 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Runtime suite exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
@@ -2367,7 +2368,8 @@
       "E2-07-AC004 partial: compiled SOUNDTIK matched eight SoundTimerHandler checkpoints / 24 sound-state fields, including the 256-tick zero-duration wrap. SOUNDCLK seven-row clock, GAMESCHD nine-row actual GamePlayLoop scheduler, and ZEROSPD five-cycle zero-speed comparisons passed in the clean 158-session / 84-of-84 suite; F01-F10 passed with zero unexplained mismatches. Remaining AC004 paths: SoundTimeCheckCounter BIOS/PIT handoff, timed-board countdown, and editor cursor timer scope. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md.",
       "E2-07-AC004 implementation checkpoint published to kerryhigh/zzt-port at remote mirror 4496ef7be84ec9e64f71cfde6280f472a3ba8283; local source/test commit 757278d045b301c0ffb20908d75b9e44fd183da4 has matching tree d1fbd21a31dc5b3ebdd71fdb9d1b900400211f67.",
       "E2-07-AC004 handoff verified: SOUNDCNT matched six direct BIOS/PIT selector cases to the shared logical clock (12/12 elapsed/counter fields); full clean suite passed 159 Pascal sessions, 85/85 differentials, and F01-F10 (238 checkpoints, 824,821 fields, 169 cycles), zero unexplained mismatches. Timed-board countdown and editor cursor timer scope remain open; frozen inventory stays at 54 cases.",
-      "E2-07-AC004 BIOS/PIT handoff checkpoint published to kerryhigh/zzt-port at remote mirror c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc; local source/test commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b has matching tree 1be68ed310c67c29db559381fa64233e89affede."
+      "E2-07-AC004 BIOS/PIT handoff checkpoint published to kerryhigh/zzt-port at remote mirror c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc; local source/test commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b has matching tree 1be68ed310c67c29db559381fa64233e89affede.",
+      "E2-07-AC004 complete: TIMLIM directly compared the original Player tick against production at 16 timed-board countdown checkpoints / 1,584 captured fields, including warning, each second threshold, exact-limit/over-limit damage, disabled limit, and dead-player cases. The editor cursor timer is classified as presentation pacing (S), with cell-write effects retained under E2-08; DOS joystick port/PIT latency remains environment-dependent. Clean source run ce85df835b2a17278740258a4d8cbade931c054c (8705467a6e869803d74b6de0974e0e563bdf1d2c): 161 direct Pascal sessions, 85/85 direct comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches. Remote code mirror: 95f378d563925d7865250a69b48b38c11d02b7fc. Frozen acceptance inventory remains 54 cases."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2437,7 +2439,7 @@
     "latest_attempt": {
       "date": "2026-11-28",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
-      "source_revision": "7ad5cdf8b28584c68cfbd03dbc36725ff122c13b",
+      "source_revision": "ce85df835b2a17278740258a4d8cbade931c054c",
       "full_pascal_runner_exit_code": 0,
       "direct_pascal_sessions_passed": 159,
       "configured_differentials_passed": 85,
@@ -3511,7 +3513,7 @@
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "The prior short-header run printed 149 because the former standalone count formula used +94. The formula is now +95, and this clean run printed the manifest-backed total of 150 (55 standard + 95 standalone); no test behavior or expected result changed.",
       "local_source_revision": "7ad5cdf8b28584c68cfbd03dbc36725ff122c13b",
-      "source_tree_sha": "1be68ed310c67c29db559381fa64233e89affede",
+      "source_tree_sha": "8705467a6e869803d74b6de0974e0e563bdf1d2c",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -5492,7 +5494,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "1be68ed310c67c29db559381fa64233e89affede",
+    "source_tree_sha": "8705467a6e869803d74b6de0974e0e563bdf1d2c",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5552,7 +5554,7 @@
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
     "local_source_revision": "757278d045b301c0ffb20908d75b9e44fd183da4",
-    "verified_tree_sha": "1be68ed310c67c29db559381fa64233e89affede",
+    "verified_tree_sha": "8705467a6e869803d74b6de0974e0e563bdf1d2c",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -6788,7 +6790,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc",
+    "published_revision": "95f378d563925d7865250a69b48b38c11d02b7fc",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -6796,7 +6798,68 @@
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md; tools/pascal-compat/SOUNDCNT.PAS; tools/pascal-compat/compare-sound-handoff.js",
         "resolved_date": "2026-11-28",
         "evidence_class": "D+DP"
+      },
+      {
+        "question": "Does the 15-centisecond timer at EDITOR.PAS:651 advance shared editor/game state or only pace the cursor indication?",
+        "resolution": "Source review shows it updates cursorBlinker and selects BoardDrawTile or VideoWriteText(#197), then refreshes the sidebar. This is presentation pacing; any logical cell writes remain in E2-08 cell-write scope and are not claimed as verified by the AC004 timer differential.",
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md",
+        "resolved_date": "2026-11-28",
+        "evidence_class": "S"
       }
-    ]
+    ],
+    "timed_board_countdown_differential": {
+      "acceptance_case": "E2-07-AC004",
+      "evidence_class": "D+DP",
+      "result": "passed",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1482",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+      ],
+      "probe": "tools/pascal-compat/TIMLIM.PAS",
+      "production_comparator": "tools/pascal-compat/compare-player-tick.js::compareTimedBoardProbe",
+      "production_capture": "tools/runtime-compat/oop_movement.c::run_player_time_limit_checks",
+      "checkpoints_configured": 16,
+      "checkpoints_matched": 16,
+      "captured_field_positions": 1584,
+      "field_differences": 0,
+      "checkpoint_labels": [
+        "below-99",
+        "warn-at-100",
+        "below-next-199",
+        "advance-at-200",
+        "advance-at-300",
+        "advance-at-400",
+        "advance-at-500",
+        "advance-at-600",
+        "advance-at-700",
+        "advance-at-800",
+        "advance-at-900",
+        "advance-at-1000",
+        "exact-limit-1100",
+        "over-limit-1200",
+        "disabled-limit",
+        "already-dead"
+      ],
+      "oracle_output": {
+        "path": "build/pascal-compat-verification/TIMLIM.OUT",
+        "size_bytes": 1606,
+        "sha256": "3D4621A7A59A5969CAC44DBF0901495B5F48A6B07983509CB285C8E6BED8D815",
+        "retained_in_repository": false
+      },
+      "oracle_interventions": [
+        "Controlled deterministic BIOS GetTime values are supplied by the staged test clock hook.",
+        "TIMLIM.PAS initializes board/player state and invokes the original ElementDefs[E_PLAYER].TickProc(0); the timed-board branch and Player element callback are unmodified."
+      ],
+      "compared_state": [
+        "BoardTimeSec",
+        "BoardTimeHsec",
+        "health",
+        "player stat/tile state",
+        "stat count and warning message timer/text",
+        "sound priority/play state/queued bytes",
+        "tick duration",
+        "sound blocking"
+      ]
+    }
   }
 }
