@@ -1240,7 +1240,12 @@
         "tools/pascal-compat/DRAWRNG.PAS",
         "tools/pascal-compat/compare-draw-surroundings-rng.js",
         "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
-        "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md"
+        "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+        "tools/pascal-compat/DRUMRNG.PAS",
+        "tools/pascal-compat/compare-drum-table.js",
+        "tools/runtime-compat/sound_tick.c::run_sound_drum_table_checks",
+        "tools/runtime-compat/rng.c::run_rng_checks",
+        "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/RNGVEC.OUT",
@@ -1250,7 +1255,7 @@
         "draws_matched": 224,
         "numeric_fields_matched": 1344,
         "field_differences": 0,
-        "caller_output_note": "Direct caller evidence now covers 22/29 sites; 7 still lack direct D/DP evidence. Two of those 7 have integrated-only F06/F07 support counted only under E2-10. The X-aligned and Y-aligned Centipede head Random(10) branches at ELEMENTS.PAS:205/:208 match 34/34 fields; DrawPlayerSurroundings at ELEMENTS.PAS:1290 exercises all seven Random(7) outcomes and matches 77/77 fields. GenerateTransitionTable directly matched all 1,500 coordinates and both final RandSeed words.",
+        "caller_output_note": "Direct caller evidence now covers 26/29 sites; 3 still lack direct D/DP evidence: E2-07-RNG-GAME-1515, E2-07-RNG-GAME-1564, and E2-07-RNG-GAME-1699. Two of those have integrated-only F06/F07 support counted only under E2-10. The aligned-axis Centipede branches match 34/34 fields; DrawPlayerSurroundings exercises all Random(7) outcomes and matches 77/77 fields; SoundInitDrumTable matches all 50 RNG draws/final state words and all four played drum patterns (56/56 frequencies). GenerateTransitionTable directly matched all 1,500 coordinates and both final RandSeed words.",
         "oop_random_direction_callers": {
           "path": "build/pascal-compat-verification/OOPRND.OUT",
           "size_bytes": 173,
@@ -1469,9 +1474,131 @@
           "published_code_revision": "313d27f6d5b8ecd2c2cf902e4b7573b396cce83f",
           "tree_sha": "c0a44290ba7d5d857902634434d3e3d4acf76a1c",
           "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md"
+        },
+        "sound_drum_initialization_differential": {
+          "acceptance_cases": [
+            "E2-07-RNG-SOUNDS-0118",
+            "E2-07-RNG-SOUNDS-0121",
+            "E2-07-RNG-SOUNDS-0128",
+            "E2-07-RNG-SOUNDS-0130"
+          ],
+          "evidence_class": "D+DP+S",
+          "result": "passed",
+          "direct_compiled_pascal_probe": "tools/pascal-compat/DRUMRNG.PAS; original Sounds unit initialization executes SoundInitDrumTable before the probe body",
+          "reference_source_locations": [
+            "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:118",
+            "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:121",
+            "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:128",
+            "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:130",
+            "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:343",
+            "third_party/reconstruction-of-zzt/SRC/ZZT.PAS:146"
+          ],
+          "reference_source_hash_sha256": "9a24453f13ea86cf832719f204bef135b41a0fd6fed4c1d80657551516406378",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_drums",
+            "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_tick",
+            "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_next"
+          ],
+          "production_harness": "tools/runtime-compat/sound_tick.c::run_sound_drum_table_checks",
+          "production_comparator": "tools/pascal-compat/compare-drum-table.js",
+          "calls": [
+            {
+              "source_id": "E2-07-RNG-SOUNDS-0118",
+              "range": 5000,
+              "count": 14,
+              "formula": "Random(5000) + 500"
+            },
+            {
+              "source_id": "E2-07-RNG-SOUNDS-0121",
+              "range": 1600,
+              "count": 8,
+              "formula": "Random(1600) + 800",
+              "unplayed_data_index": 16,
+              "unplayed_value": 1723
+            },
+            {
+              "source_id": "E2-07-RNG-SOUNDS-0128",
+              "ranges": [
+                40,
+                80,
+                120,
+                160,
+                200,
+                240,
+                280,
+                320,
+                360,
+                400,
+                440,
+                480,
+                520,
+                560
+              ],
+              "count": 14,
+              "formula": "(i * 20 + 1200) - Random(i * 40)"
+            },
+            {
+              "source_id": "E2-07-RNG-SOUNDS-0130",
+              "range": 440,
+              "count": 14,
+              "formula": "Random(440) + 220"
+            }
+          ],
+          "random_calls_matched": 50,
+          "rng_numeric_fields_compared": 102,
+          "rng_numeric_fields_matched": 102,
+          "final_randseed_low_high": [
+            32598,
+            46406
+          ],
+          "pre_initialization_randseed": {
+            "value": 0,
+            "evidence": "inferred from the directly captured final state by reversing the verified 50-step Turbo Pascal LCG recurrence; the probe did not instrument or alter the unit initializer"
+          },
+          "played_drum_pattern_count": 4,
+          "played_frequency_fields_compared": 56,
+          "played_frequency_fields_matched": 56,
+          "oracle_output_path": "build/pascal-compat-verification/DRUMRNG.OUT",
+          "oracle_output_size_bytes": 358,
+          "oracle_output_sha256": "4f1782149134871f431e21f462072c3c70ffaf6c7ad71bcbfae4c7d128ad1c37",
+          "oracle_output_retained_in_repository": false,
+          "oracle_interventions": [
+            "Compiled and ran the original reconstructed Sounds unit; the test uses unit initialization to execute original SoundInitDrumTable before the probe body.",
+            "Did not modify reference gameplay semantics, inject a seed, replace Random, or call sound hardware.",
+            "Production capture calls zoo_sound_tick with drum note IDs 244, 245, 248, and 249 and captures the actual production frequency callback.",
+            "The production RNG capture starts from seed zero and executes the same 50 source-mapped ranges, including the value written to Pascal Data[16] outside drum Len=14."
+          ],
+          "toolchain": {
+            "compiler": "Borland Turbo Pascal 5.5",
+            "dosbox_x": "2026.10.01",
+            "node": "22.19.0"
+          },
+          "full_suite_local_revision": "94c5a7157b6add21e7d4c6885f54722020fc3acf",
+          "full_suite_published_revision": "e41c2ad0525ce4b7016a59b251f7368322ce48a7",
+          "tree_sha": "b5bb4ec30177876907e835c82cd9464f3055fb60",
+          "full_suite": {
+            "exit_code": 0,
+            "direct_pascal_sessions": 156,
+            "standard_probes": 59,
+            "standalone_sessions": 97,
+            "direct_differentials_passed": 81,
+            "direct_differentials_configured": 81,
+            "integrated_fixtures": "F01-F10",
+            "integrated_checkpoints": 238,
+            "integrated_state_fields": 824821,
+            "integrated_logical_cycles": 169,
+            "unexplained_mismatches": 0
+          },
+          "focused_post_suite_comparator": {
+            "command": "node tools/pascal-compat/compare-drum-table.js build/pascal-compat-verification/DRUMRNG.OUT build/runtime-compatibility/sound_tick.wasm",
+            "result": "passed",
+            "exit_code": 0,
+            "scope": "Confirmed the added reverse-state inference recovers startup RandSeed zero; this focused rerun is not counted as an additional full-suite comparison."
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
         }
       },
-      "verification_result": "Partial, 2026-11-28: 224/224 direct seeded primitive draws and 1,344/1,344 numeric fields matched across 16 seeds and 14 ranges. Direct caller evidence covers 22/29 sites; DrawPlayerSurroundings at ELEMENTS.PAS:1290 matched all seven Random(7) outcomes and 77/77 fields, and the aligned-axis Centipede Random(10) branches at ELEMENTS.PAS:205/:208 matched 34/34 fields. Both branches of OOP RNDNS, RNDNE, and RNDP NORTH matched 66/66 fields; GenerateTransitionTable matched all 1,500 coordinates and both final seed words. Seven caller sites remain without direct D/DP evidence; two have integrated-only F06/F07 support under E2-10. Randomize/time seeding and the unresolved GAME.PAS:1699 register-message path remain pending. The clean suite passed 155 direct Pascal sessions, 80/80 configured differentials, and F01-F10 at 238 checkpoints, 824,821 state fields, and 169 cycles, with zero unexplained comparable mismatches. See tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md.",
+      "verification_result": "Partial, 2026-11-28: the direct seeded primitive vector matched 224/224 draws and 1,344/1,344 fields across 16 seeds and 14 ranges. Direct caller evidence covers 26/29 sites. Directly compared all 50 SoundInitDrumTable calls and final RandSeed words, four production drum patterns / 56 played frequencies, all seven DrawPlayerSurroundings Random(7) outcomes / 77 fields, both aligned-axis Centipede Random(10) branches / 34 fields, six OOP random-direction snapshots / 66 fields, and GenerateTransitionTable / 3,002 fields. Three caller sites remain without direct D/DP evidence: GAME.PAS:1515, GAME.PAS:1564, and GAME.PAS:1699; F06/F07 provide integrated-only support for two under E2-10. Randomize/time seeding and the register-message path remain pending. The clean suite passed 156 direct Pascal sessions, 81/81 configured differentials, and F01-F10 at 238 checkpoints, 824,821 state fields, and 169 cycles, with zero unexplained comparable mismatches. See tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -23491,13 +23618,27 @@
         "routine": "SoundInitDrumTable",
         "source_location": "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:118",
         "source_text": "SoundDrumTable[4].Data[i] := Random(5000) + 500;",
-        "evidence_class": "S",
+        "evidence_class": "D+DP+S",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_drums"
         ],
-        "test_fixture": [],
-        "verification_result": "Source-derived mapping only. Caller range, conditional call order, resulting RNG state, and gameplay result remain pending direct comparison. Reconcile the original randomized drum-table assignment with LibZoo's static drum table, including RNG state effects.",
-        "oracle_output": null
+        "test_fixture": [
+          "tools/pascal-compat/DRUMRNG.PAS",
+          "tools/pascal-compat/compare-drum-table.js",
+          "tools/runtime-compat/sound_tick.c::run_sound_drum_table_checks",
+          "tools/runtime-compat/rng.c::run_rng_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        ],
+        "verification_result": "Passed 2026-11-28: the direct compiled Turbo Pascal Sounds unit initialization and shared production comparison matched all 50 source-ordered Random ranges/results and final RandSeed words; all four 14-frequency production drum patterns matched (56/56 played frequencies). The drum-5 Random(1600) value stored at Data[16] is not played because Len=14, but its RNG step and later state effects were compared. See tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/DRUMRNG.OUT",
+          "size_bytes": 358,
+          "sha256": "4f1782149134871f431e21f462072c3c70ffaf6c7ad71bcbfae4c7d128ad1c37",
+          "retained_in_repository": false,
+          "rng_numeric_fields_matched": 102,
+          "played_frequency_fields_matched": 56,
+          "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        }
       },
       {
         "id": "E2-07-RNG-SOUNDS-0121",
@@ -23506,13 +23647,27 @@
         "routine": "SoundInitDrumTable",
         "source_location": "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:121",
         "source_text": "SoundDrumTable[5].Data[i * 2] := Random(1600) + 800;",
-        "evidence_class": "S",
+        "evidence_class": "D+DP+S",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_drums"
         ],
-        "test_fixture": [],
-        "verification_result": "Source-derived mapping only. Caller range, conditional call order, resulting RNG state, and gameplay result remain pending direct comparison. Reconcile the original randomized drum-table assignment with LibZoo's static drum table, including RNG state effects.",
-        "oracle_output": null
+        "test_fixture": [
+          "tools/pascal-compat/DRUMRNG.PAS",
+          "tools/pascal-compat/compare-drum-table.js",
+          "tools/runtime-compat/sound_tick.c::run_sound_drum_table_checks",
+          "tools/runtime-compat/rng.c::run_rng_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        ],
+        "verification_result": "Passed 2026-11-28: the direct compiled Turbo Pascal Sounds unit initialization and shared production comparison matched all 50 source-ordered Random ranges/results and final RandSeed words; all four 14-frequency production drum patterns matched (56/56 played frequencies). The drum-5 Random(1600) value stored at Data[16] is not played because Len=14, but its RNG step and later state effects were compared. See tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/DRUMRNG.OUT",
+          "size_bytes": 358,
+          "sha256": "4f1782149134871f431e21f462072c3c70ffaf6c7ad71bcbfae4c7d128ad1c37",
+          "retained_in_repository": false,
+          "rng_numeric_fields_matched": 102,
+          "played_frequency_fields_matched": 56,
+          "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        }
       },
       {
         "id": "E2-07-RNG-SOUNDS-0128",
@@ -23521,13 +23676,27 @@
         "routine": "SoundInitDrumTable",
         "source_location": "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:128",
         "source_text": "SoundDrumTable[8].Data[i] := (i * 20 + 1200) - Random(i * 40);",
-        "evidence_class": "S",
+        "evidence_class": "D+DP+S",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_drums"
         ],
-        "test_fixture": [],
-        "verification_result": "Source-derived mapping only. Caller range, conditional call order, resulting RNG state, and gameplay result remain pending direct comparison. Reconcile the original randomized drum-table assignment with LibZoo's static drum table, including RNG state effects.",
-        "oracle_output": null
+        "test_fixture": [
+          "tools/pascal-compat/DRUMRNG.PAS",
+          "tools/pascal-compat/compare-drum-table.js",
+          "tools/runtime-compat/sound_tick.c::run_sound_drum_table_checks",
+          "tools/runtime-compat/rng.c::run_rng_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        ],
+        "verification_result": "Passed 2026-11-28: the direct compiled Turbo Pascal Sounds unit initialization and shared production comparison matched all 50 source-ordered Random ranges/results and final RandSeed words; all four 14-frequency production drum patterns matched (56/56 played frequencies). The drum-5 Random(1600) value stored at Data[16] is not played because Len=14, but its RNG step and later state effects were compared. See tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/DRUMRNG.OUT",
+          "size_bytes": 358,
+          "sha256": "4f1782149134871f431e21f462072c3c70ffaf6c7ad71bcbfae4c7d128ad1c37",
+          "retained_in_repository": false,
+          "rng_numeric_fields_matched": 102,
+          "played_frequency_fields_matched": 56,
+          "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        }
       },
       {
         "id": "E2-07-RNG-SOUNDS-0130",
@@ -23536,13 +23705,27 @@
         "routine": "SoundInitDrumTable",
         "source_location": "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:130",
         "source_text": "SoundDrumTable[9].Data[i] := Random(440) + 220;",
-        "evidence_class": "S",
+        "evidence_class": "D+DP+S",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_drums"
         ],
-        "test_fixture": [],
-        "verification_result": "Source-derived mapping only. Caller range, conditional call order, resulting RNG state, and gameplay result remain pending direct comparison. Reconcile the original randomized drum-table assignment with LibZoo's static drum table, including RNG state effects.",
-        "oracle_output": null
+        "test_fixture": [
+          "tools/pascal-compat/DRUMRNG.PAS",
+          "tools/pascal-compat/compare-drum-table.js",
+          "tools/runtime-compat/sound_tick.c::run_sound_drum_table_checks",
+          "tools/runtime-compat/rng.c::run_rng_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        ],
+        "verification_result": "Passed 2026-11-28: the direct compiled Turbo Pascal Sounds unit initialization and shared production comparison matched all 50 source-ordered Random ranges/results and final RandSeed words; all four 14-frequency production drum patterns matched (56/56 played frequencies). The drum-5 Random(1600) value stored at Data[16] is not played because Len=14, but its RNG step and later state effects were compared. See tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/DRUMRNG.OUT",
+          "size_bytes": 358,
+          "sha256": "4f1782149134871f431e21f462072c3c70ffaf6c7ad71bcbfae4c7d128ad1c37",
+          "retained_in_repository": false,
+          "rng_numeric_fields_matched": 102,
+          "played_frequency_fields_matched": 56,
+          "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        }
       }
     ],
     "editor_routines_requiring_scope_or_mutation_mapping": [

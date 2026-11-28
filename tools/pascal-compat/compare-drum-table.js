@@ -73,6 +73,15 @@ if (draws.length !== 50) throw new Error(`Expected 50 recovered Pascal draws; go
   if (productionSeed[0] !== pascalSeed[0] || productionSeed[1] !== pascalSeed[1]) {
     throw new Error(`SoundInitDrumTable final RandSeed differs: Pascal ${pascalSeed.join('/')}, production ${productionSeed.join('/')}`);
   }
+  const modulus = 1n << 32n;
+  const multiplierInverse = 0xd94fa8cdn;
+  let recoveredInitialSeed = (BigInt(pascalSeed[1]) << 16n) | BigInt(pascalSeed[0]);
+  for (let i = 0; i < 50; i++) {
+    recoveredInitialSeed = ((recoveredInitialSeed - 1n + modulus) * multiplierInverse) % modulus;
+  }
+  if (recoveredInitialSeed !== 0n) {
+    throw new Error(`SoundInitDrumTable pre-initialization RandSeed inferred as ${recoveredInitialSeed}, expected Turbo Pascal startup seed 0`);
+  }
 
   const dispatchPtr = instance.exports.sound_drum_dispatch_output_ptr();
   const productionDrums = new Int32Array(instance.exports.memory.buffer, dispatchPtr, 4 * 15);
@@ -86,7 +95,7 @@ if (draws.length !== 50) throw new Error(`Expected 50 recovered Pascal draws; go
     }
   }
 
-  console.log('Turbo Pascal SoundInitDrumTable versus production: all 50 ranges, draws and final seed words matched; all four 14-frequency drum dispatches matched (102 RNG fields, 56 sound fields).');
+  console.log('Turbo Pascal SoundInitDrumTable versus production: all 50 ranges/draws and final seed words matched (startup seed inferred as zero); all four 14-frequency drum dispatches matched (102 RNG fields, 56 sound fields).');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
