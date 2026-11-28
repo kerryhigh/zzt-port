@@ -4,10 +4,10 @@
   ],
   "verification": {
     "date": "2026-11-28",
-    "root_revision": "d7aa1239c1898ae0a78bd92e9240a38d5c4cf359",
+    "root_revision": "313d27f6d5b8ecd2c2cf902e4b7573b396cce83f",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run on published mirror d7aa1239c1898ae0a78bd92e9240a38d5c4cf359 (local tested source commit 9354bbb831a7e667c2cb053d5324f7280219def1; tree 68fadd96b618fff08974512131986913face247b): 154 direct Pascal sessions (57 standard, 97 standalone), 79/79 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). The 224-draw seeded RNG primitive vector, six OOP random-direction cases, 1,500-entry GenerateTransitionTable differential, and both aligned-axis Centipede RNG callers (34/34 fields) passed; zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run on local tested source commit 414e4e6de2405d3aa857e976703928fd95a68ee5 (tree c0a44290ba7d5d857902634434d3e3d4acf76a1c), published mirror 313d27f6d5b8ecd2c2cf902e4b7573b396cce83f: 155 direct Pascal sessions (58 standard, 97 standalone), 80/80 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). DrawPlayerSurroundings Random(7) caller comparison matched 77/77 fields across all seven RNG outcomes; the 224-draw RNG primitive, OOP random-direction callers, 1,500-entry GenerateTransitionTable differential, and aligned-axis Centipede callers also passed. Zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
     "brd_short_read_probe": {
@@ -244,16 +244,16 @@
       "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64."
     },
     "direct_pascal": {
-      "sessions": 154,
-      "standard_programs": 57,
+      "sessions": 155,
+      "standard_programs": 58,
       "standalone_sessions": 97,
-      "session_result": "154 direct Turbo Pascal 5.5 compile/run sessions passed on published mirror d7aa1239c1898ae0a78bd92e9240a38d5c4cf359 (local tested source commit 9354bbb831a7e667c2cb053d5324f7280219def1; tree 68fadd96b618fff08974512131986913face247b)."
+      "session_result": "155 direct Turbo Pascal 5.5 compile/run sessions passed on published mirror 313d27f6d5b8ecd2c2cf902e4b7573b396cce83f (local tested source commit 414e4e6de2405d3aa857e976703928fd95a68ee5; tree c0a44290ba7d5d857902634434d3e3d4acf76a1c)."
     },
     "direct_differential_comparisons": {
-      "configured": 79,
-      "passed": 79,
+      "configured": 80,
+      "passed": 80,
       "failed": 0,
-      "result": "79/79 configured direct Pascal-to-production comparison invocations passed on published mirror d7aa1239c1898ae0a78bd92e9240a38d5c4cf359 (local tested source commit 9354bbb831a7e667c2cb053d5324f7280219def1). The seeded RNG primitive matched 224 draws / 1,344 fields; OOP random direction callers matched 66/66 fields; GenerateTransitionTable matched 1,500 coordinates and both final seed words (3,002/3,002 numeric fields); aligned-axis Centipede callers matched 34/34 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
+      "result": "80/80 configured direct Pascal-to-production comparison invocations passed on published mirror 313d27f6d5b8ecd2c2cf902e4b7573b396cce83f (local tested source commit 414e4e6de2405d3aa857e976703928fd95a68ee5). DrawPlayerSurroundings Random(7) caller matched all seven outcomes and 77/77 fields; seeded RNG primitive matched 224 draws / 1,344 fields; OOP random direction callers matched 66/66 fields; GenerateTransitionTable matched 1,500 coordinates and both final seed words (3,002/3,002 numeric fields); aligned-axis Centipede callers matched 34/34 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2288,7 +2288,7 @@
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
       "E2-02: complete the frozen byte/error boundary matrix for all four formats, including per-field serialization cases, applicable truncation boundaries, returned errors, reset/preservation, and untouched-buffer suffix comparisons. The six-case empty/one-byte-header and 0-3-byte-payload EditorTransferBoard matrix, five-value signed .BRD and nine-field .SAV boundary differentials, .BRD stat counts 0/1/149/150 (10,660 payload bytes matched) and .SAV/.ZZT WorldSave board counts 0/1/99/100 (8 full files / 467,992 bytes matched), strings, Boolean/reserved records, and one shared-script DataLen=-2 alias record (2,025 bytes matched), .SAV Boolean/reserved records, embedded NUL and CP437 00/80/82/FF bytes in all 13 WorldSave strings per .SAV/.ZZT file, including all ten flags, and .SAV/.ZZT stale-tail records covering four strings each (26,465 bytes matched per file), now have D/DP evidence; keep E2-02 open until the remaining frozen matrix passes.",
       "E2-03: finish lifecycle-transition cases and the exact transition pass gate. Player-abort decisions, accepted-abort boundary (22/22), refused No/Escape aftermath (44/44), the title-P refused-abort/zero-speed-cycle/accepted-abort/return-to-title route (3 checkpoints / 10,242 fields), six edge-callback outcomes (60/60 under service stubs) plus six full production board-edge routes (60/60 through actual BoardChange, serialized BoardClose/Open, call-stack continuation, and BoardEnter), title quit, unsupported-version refusal, empty-file refusal, cancel/retry, and missing-world reload now have partial D/DP evidence; remaining save/return outcomes and the broader successful/refused board/world transition matrix remain mandatory.",
-      "E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has 29/29 RNG source sites mapped and 21/29 directly verified; 8 caller cases, Randomize/time seeding, and the unresolved GAME.PAS:1699 register-message path remain mandatory. The Centipede aligned-axis branches at ELEMENTS.PAS:205/:208 now have direct D/DP evidence; two of the eight remaining sites have integrated-only support under E2-10.",
+      "E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has 29/29 RNG source sites mapped and 22/29 directly verified; 7 caller cases, Randomize/time seeding, and the unresolved GAME.PAS:1699 register-message path remain mandatory. The Centipede aligned-axis branches at ELEMENTS.PAS:205/:208 now have direct D/DP evidence; two of the eight remaining sites have integrated-only support under E2-10.",
       "E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.",
       "E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record."
     ],
@@ -2297,6 +2297,7 @@
       "Allocator reuse, unread destination tails, BIOS time, and physical sound output follow the explicit environment-dependent compatibility contract in ENGINE_2.0_CHECKLIST.md."
     ],
     "recent_progress": [
+      "E2-07-AC003 remains partial. Direct DrawPlayerSurroundings caller evidence now covers all seven Random(7) outcomes and matches 77/77 fields; the frozen direct caller inventory is 22/29, with 7 sites still lacking D/DP evidence (two have integrated-only F06/F07 support). Clean suite: 155 direct Pascal sessions (58 standard, 97 standalone), 80/80 comparisons, and F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Runtime compatibility suite exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md.",
       "E2-07-AC003 remains partial. Direct caller evidence increased to 21/29 RNG source sites: both aligned-axis Centipede Random(10) branches at ELEMENTS.PAS:205/:208 matched 34/34 numeric fields, with 8 caller sites still lacking direct D/DP evidence and two of those carrying integrated-only E2-10 support. The seeded primitive matched 224/224 draws / 1,344 fields; OOP direction callers matched 66/66; GenerateTransitionTable matched 1,500 coordinates and both final seed words. Clean suite: 154 direct Pascal sessions, 79/79 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-centipede-aligned-rng.md.",
       "Platform regression after shared-source commit 29522c73662c1e8b029fff23ba29d5fc01297769: Android CP437/key suite passed; offline Gradle debug and Android-test APK build passed for arm64-v8a/x86_64; Windows Release x64 build and CTest 3/3 passed. No Android device was connected.",
       "E2-07-AC003 remains partial. The direct Pascal/production RNG vector matched 224/224 draws and 1,344/1,344 numeric fields; the new OOPRND probe matched six OopExecute snapshots / 66 fields for RNDNS, RNDNE, and both RNDP branches. Frozen call-site inventory: 18/29 direct D/DP, 3/29 integrated-only support (credited under E2-10), 11 pending direct. Clean suite: 152 direct Pascal sessions, 77/77 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-oop-random-directions.md.",
@@ -2431,10 +2432,10 @@
     "latest_attempt": {
       "date": "2026-11-28",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
-      "source_revision": "b204b95708cc0d69cac582e2b7106bf678265695",
+      "source_revision": "414e4e6de2405d3aa857e976703928fd95a68ee5",
       "full_pascal_runner_exit_code": 0,
-      "direct_pascal_sessions_passed": 150,
-      "configured_differentials_passed": 75,
+      "direct_pascal_sessions_passed": 155,
+      "configured_differentials_passed": 80,
       "configured_differentials_failed": 0,
       "failure": null,
       "staging_boundary_intervention": "BRDXFER uses original ZZT {$M 49152,163840,655360} memory limits. Staged EDITOR.PAS supplies prompt values and, only for SHORTHD, allocates a 60,000-byte sink before import then frees it just after BoardClose within the original EditorTransferBoard routine to control allocator reuse. Staged GAME.PAS substitutes only the post-Escape state at the TextWindowSelect acknowledgement boundary. The original file reads, IOResult behavior, DisplayIOError to acknowledgement, BoardOpen, and editor cleanup remain. The controlled short-header output is included among the 150 manifest-counted sessions (the runner printed 149 before its count formula was corrected). WORLDSAV additionally copies serialized board 0 into unique Pascal allocations for board IDs 1..100 before the WorldSave count-boundary cases, because the original save frees and replaces its current board buffer. WORLDSAV also writes ZZT files from the same raw Boolean Move values used by the SAV cases; production checks raw IsSave/Keys bytes and the reserved pattern without normalizing them. WORLDSAV additionally writes CP437.ZZT with raw 80/82/FF bytes in the world name, first flag, current board name, and message; the original WorldSave routine writes the file without gameplay hooks. WORLDSAV additionally writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true, each containing raw 80/82/FF bytes in the world name, first flag, current board name, and message; both are emitted by the original WorldSave routine. WORLDSAV writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true; both files contain embedded NUL and CP437 bytes 00/80/82/FF in the world name, all ten flags, current board name, and message, produced by the original WorldSave routine. TITLEIN mode T writes a 511-byte .SAV and runs the original GameTitleLoop R path; the staged TextWindow hook injects Escape only at the existing error-dialog acknowledgement. SHORTLEN.PAS initializes board 1 with prior length 0x0100 and an allocated buffer, then calls original WorldLoad with the generated one-byte-short length fixture. The production wrapper seeds equivalent state and receives the exact Pascal-generated PARTLEN.ZZT; only output capture is added. FULLLOAD.PAS initializes BoardData[1..MAX_BOARD] to nil, runs the unmodified original WorldLoad on the generated FULLFILE.ZZT, and captures deterministic state plus pointer-presence flags; no Pascal gameplay routine is patched. FULLLOAD.PAS additionally captures the full Pascal BoardClose board-0 record. The production comparator calls zoo_world_load then zoo_world_save and compares the external board-0 record from the saved world; LibZoo's private internal buffer is not treated as a DOS file record.",
@@ -3608,7 +3609,12 @@
       "probe_boundary_note": "The first expanded comparison inspected LibZoo's 1,159-byte private in-memory board buffer against Pascal's file-format record. That compared different representations. The corrected probe uses production WorldSave output and matches all 1,135 file-format bytes; no engine change or oracle-output adjustment was made.",
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
-      "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983"
+      "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
+      "published_revision": "313d27f6d5b8ecd2c2cf902e4b7573b396cce83f",
+      "tree_sha": "c0a44290ba7d5d857902634434d3e3d4acf76a1c",
+      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "draw_surroundings_rng_fields_matched": 77,
+      "draw_surroundings_rng_fields_compared": 77
     },
     "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. This public record omits its user-specific absolute path; identify the executable by the version and SHA-256 in toolchain.",
     "integrated_f08_fixture": {
@@ -5270,7 +5276,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "68fadd96b618fff08974512131986913face247b",
+    "source_tree_sha": "c0a44290ba7d5d857902634434d3e3d4acf76a1c",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5329,8 +5335,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "9354bbb831a7e667c2cb053d5324f7280219def1",
-    "verified_tree_sha": "68fadd96b618fff08974512131986913face247b",
+    "local_source_revision": "414e4e6de2405d3aa857e976703928fd95a68ee5",
+    "verified_tree_sha": "c0a44290ba7d5d857902634434d3e3d4acf76a1c",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5625,9 +5631,9 @@
     "rng_seed_vector_differential": {
       "acceptance_case": "E2-07-AC003",
       "verification_date": "2026-11-28",
-      "source_revision": "9354bbb831a7e667c2cb053d5324f7280219def1",
-      "published_code_revision": "d7aa1239c1898ae0a78bd92e9240a38d5c4cf359",
-      "tree_sha": "68fadd96b618fff08974512131986913face247b",
+      "source_revision": "414e4e6de2405d3aa857e976703928fd95a68ee5",
+      "published_code_revision": "313d27f6d5b8ecd2c2cf902e4b7573b396cce83f",
+      "tree_sha": "c0a44290ba7d5d857902634434d3e3d4acf76a1c",
       "evidence_class": "D+DP",
       "result": "passed",
       "seed_count": 16,
@@ -5923,7 +5929,125 @@
         "tested_local_source_revision": "9354bbb831a7e667c2cb053d5324f7280219def1",
         "published_source_revision": "d7aa1239c1898ae0a78bd92e9240a38d5c4cf359",
         "tree_sha": "68fadd96b618fff08974512131986913face247b"
-      }
-    }
+      },
+      "draw_surroundings_rng_caller_differential": {
+        "acceptance_case": "E2-07-RNG-ELEMENTS-1290",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1290",
+        "source_hash_sha256": "9850c7c2f3b8bfa16b2d4842a8a7b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "probe": "tools/pascal-compat/DRAWRNG.PAS",
+        "production_comparator": "tools/pascal-compat/compare-draw-surroundings-rng.js",
+        "production_harness": "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings",
+        "seeds": [
+          {
+            "seed": 0,
+            "draw": 0,
+            "randseed_low_high": [
+              1,
+              0
+            ],
+            "resulting_color": 9
+          },
+          {
+            "seed": 1,
+            "draw": 5,
+            "randseed_low_high": [
+              33798,
+              2056
+            ],
+            "resulting_color": 14
+          },
+          {
+            "seed": 2,
+            "draw": 4,
+            "randseed_low_high": [
+              2059,
+              4113
+            ],
+            "resulting_color": 13
+          },
+          {
+            "seed": 3,
+            "draw": 2,
+            "randseed_low_high": [
+              35856,
+              6169
+            ],
+            "resulting_color": 11
+          },
+          {
+            "seed": 4,
+            "draw": 1,
+            "randseed_low_high": [
+              4117,
+              8226
+            ],
+            "resulting_color": 10
+          },
+          {
+            "seed": 5,
+            "draw": 6,
+            "randseed_low_high": [
+              37914,
+              10282
+            ],
+            "resulting_color": 15
+          },
+          {
+            "seed": 7,
+            "draw": 3,
+            "randseed_low_high": [
+              39972,
+              14395
+            ],
+            "resulting_color": 12
+          }
+        ],
+        "random_range": 7,
+        "random_outcomes_observed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "calls_per_case_matched": 7,
+        "numeric_fields_compared": 77,
+        "numeric_fields_matched": 77,
+        "field_differences": 0,
+        "target_tile_element": 23,
+        "sentinel_tile_element": 21,
+        "sentinel_tile_color": 90,
+        "oracle_output_path": "build/pascal-compat-verification/DRAWRNG.OUT",
+        "oracle_output_size_bytes": 279,
+        "oracle_output_sha256": "67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005",
+        "oracle_output_retained_in_repository": false,
+        "oracle_interventions": [
+          "Directly compiled the reconstructed Turbo Pascal units and called original DrawPlayerSurroundings; no reference gameplay routine was changed.",
+          "Called New(IoTmpBuf) before WorldCreate to match original startup allocation order.",
+          "Installed QuietWrite as VideoWriteText only to suppress display output; random and board semantics remain original.",
+          "Initialized a deterministic board with a player at (30,12), one exposed empty tile at (31,12), and solid neighboring cells.",
+          "Used initial RandSeed values 0,1,2,3,4,5,7; previewed Random(7) to record its result and restored the same seed before the original caller.",
+          "Production capture supplied zoo_random_next through the deterministic test random callback and invoked the real shared zoo_draw_player_surroundings routine."
+        ],
+        "toolchain": {
+          "compiler": "Borland Turbo Pascal 5.5",
+          "dosbox_x": "2026.10.01",
+          "node": "22.19.0"
+        },
+        "source_revision": "414e4e6de2405d3aa857e976703928fd95a68ee5",
+        "published_code_revision": "313d27f6d5b8ecd2c2cf902e4b7573b396cce83f",
+        "tree_sha": "c0a44290ba7d5d857902634434d3e3d4acf76a1c",
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md"
+      },
+      "direct_caller_sites_matched": 22,
+      "direct_caller_sites_total": 29,
+      "pending_direct_caller_sites": 7
+    },
+    "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"
   }
 }

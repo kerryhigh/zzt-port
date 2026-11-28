@@ -1236,7 +1236,11 @@
         "tools/pascal-compat/CENTIRNG.PAS",
         "tools/pascal-compat/compare-centipede-rng.js",
         "tools/runtime-compat/oop_movement.c::run_centipede_rng_caller_checks",
-        "tools/compatibility/evidence/2026-11-28-e2-07-centipede-aligned-rng.md"
+        "tools/compatibility/evidence/2026-11-28-e2-07-centipede-aligned-rng.md",
+        "tools/pascal-compat/DRAWRNG.PAS",
+        "tools/pascal-compat/compare-draw-surroundings-rng.js",
+        "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+        "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/RNGVEC.OUT",
@@ -1246,7 +1250,7 @@
         "draws_matched": 224,
         "numeric_fields_matched": 1344,
         "field_differences": 0,
-        "caller_output_note": "Direct caller evidence covers 21/29 sites; 8 still lack direct D/DP evidence. Two of those 8 have integrated-only F06/F07 support counted only under E2-10. The X-aligned and Y-aligned Centipede head Random(10) branches at ELEMENTS.PAS:205/:208 now match 34/34 numeric fields; GenerateTransitionTable directly matched all 1,500 coordinates and both final RandSeed words.",
+        "caller_output_note": "Direct caller evidence now covers 22/29 sites; 7 still lack direct D/DP evidence. Two of those 7 have integrated-only F06/F07 support counted only under E2-10. The X-aligned and Y-aligned Centipede head Random(10) branches at ELEMENTS.PAS:205/:208 match 34/34 fields; DrawPlayerSurroundings at ELEMENTS.PAS:1290 exercises all seven Random(7) outcomes and matches 77/77 fields. GenerateTransitionTable directly matched all 1,500 coordinates and both final RandSeed words.",
         "oop_random_direction_callers": {
           "path": "build/pascal-compat-verification/OOPRND.OUT",
           "size_bytes": 173,
@@ -1351,9 +1355,123 @@
           "tested_local_source_revision": "9354bbb831a7e667c2cb053d5324f7280219def1",
           "published_source_revision": "d7aa1239c1898ae0a78bd92e9240a38d5c4cf359",
           "tree_sha": "68fadd96b618fff08974512131986913face247b"
+        },
+        "draw_surroundings_rng_caller_differential": {
+          "acceptance_case": "E2-07-RNG-ELEMENTS-1290",
+          "evidence_class": "D+DP",
+          "result": "passed",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1290",
+          "source_hash_sha256": "9850c7c2f3b8bfa16b2d4842a8a7b1fe5100630c3c7d3c73c5007ebc095c4f71",
+          "probe": "tools/pascal-compat/DRAWRNG.PAS",
+          "production_comparator": "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "production_harness": "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings",
+          "seeds": [
+            {
+              "seed": 0,
+              "draw": 0,
+              "randseed_low_high": [
+                1,
+                0
+              ],
+              "resulting_color": 9
+            },
+            {
+              "seed": 1,
+              "draw": 5,
+              "randseed_low_high": [
+                33798,
+                2056
+              ],
+              "resulting_color": 14
+            },
+            {
+              "seed": 2,
+              "draw": 4,
+              "randseed_low_high": [
+                2059,
+                4113
+              ],
+              "resulting_color": 13
+            },
+            {
+              "seed": 3,
+              "draw": 2,
+              "randseed_low_high": [
+                35856,
+                6169
+              ],
+              "resulting_color": 11
+            },
+            {
+              "seed": 4,
+              "draw": 1,
+              "randseed_low_high": [
+                4117,
+                8226
+              ],
+              "resulting_color": 10
+            },
+            {
+              "seed": 5,
+              "draw": 6,
+              "randseed_low_high": [
+                37914,
+                10282
+              ],
+              "resulting_color": 15
+            },
+            {
+              "seed": 7,
+              "draw": 3,
+              "randseed_low_high": [
+                39972,
+                14395
+              ],
+              "resulting_color": 12
+            }
+          ],
+          "random_range": 7,
+          "random_outcomes_observed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "calls_per_case_matched": 7,
+          "numeric_fields_compared": 77,
+          "numeric_fields_matched": 77,
+          "field_differences": 0,
+          "target_tile_element": 23,
+          "sentinel_tile_element": 21,
+          "sentinel_tile_color": 90,
+          "oracle_output_path": "build/pascal-compat-verification/DRAWRNG.OUT",
+          "oracle_output_size_bytes": 279,
+          "oracle_output_sha256": "67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005",
+          "oracle_output_retained_in_repository": false,
+          "oracle_interventions": [
+            "Directly compiled the reconstructed Turbo Pascal units and called original DrawPlayerSurroundings; no reference gameplay routine was changed.",
+            "Called New(IoTmpBuf) before WorldCreate to match original startup allocation order.",
+            "Installed QuietWrite as VideoWriteText only to suppress display output; random and board semantics remain original.",
+            "Initialized a deterministic board with a player at (30,12), one exposed empty tile at (31,12), and solid neighboring cells.",
+            "Used initial RandSeed values 0,1,2,3,4,5,7; previewed Random(7) to record its result and restored the same seed before the original caller.",
+            "Production capture supplied zoo_random_next through the deterministic test random callback and invoked the real shared zoo_draw_player_surroundings routine."
+          ],
+          "toolchain": {
+            "compiler": "Borland Turbo Pascal 5.5",
+            "dosbox_x": "2026.10.01",
+            "node": "22.19.0"
+          },
+          "source_revision": "414e4e6de2405d3aa857e976703928fd95a68ee5",
+          "published_code_revision": "313d27f6d5b8ecd2c2cf902e4b7573b396cce83f",
+          "tree_sha": "c0a44290ba7d5d857902634434d3e3d4acf76a1c",
+          "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md"
         }
       },
-      "verification_result": "Partial, 2026-11-28: 224/224 direct seeded primitive draws and 1,344/1,344 numeric fields matched across 16 seeds and 14 ranges. Direct caller evidence covers 21/29 sites; the two aligned-axis Centipede Random(10) branches at ELEMENTS.PAS:205/:208 matched 34/34 numeric fields. Both branches of OOP RNDNS, RNDNE, and RNDP NORTH matched 66/66 fields; GenerateTransitionTable matched all 1,500 coordinates and both final seed words (3,002/3,002 fields). Eight caller sites remain without direct D/DP evidence, including two with integrated-only F06/F07 support under E2-10. Randomize/time seeding and the unresolved GAME.PAS:1699 register-message path remain pending. The clean suite passed 154 direct Pascal sessions, 79/79 configured differentials, and F01-F10 at 238 checkpoints, 824,821 state fields, and 169 cycles, with zero unexplained comparable mismatches. See tools/compatibility/evidence/2026-11-28-e2-07-centipede-aligned-rng.md.",
+      "verification_result": "Partial, 2026-11-28: 224/224 direct seeded primitive draws and 1,344/1,344 numeric fields matched across 16 seeds and 14 ranges. Direct caller evidence covers 22/29 sites; DrawPlayerSurroundings at ELEMENTS.PAS:1290 matched all seven Random(7) outcomes and 77/77 fields, and the aligned-axis Centipede Random(10) branches at ELEMENTS.PAS:205/:208 matched 34/34 fields. Both branches of OOP RNDNS, RNDNE, and RNDP NORTH matched 66/66 fields; GenerateTransitionTable matched all 1,500 coordinates and both final seed words. Seven caller sites remain without direct D/DP evidence; two have integrated-only F06/F07 support under E2-10. Randomize/time seeding and the unresolved GAME.PAS:1699 register-message path remain pending. The clean suite passed 155 direct Pascal sessions, 80/80 configured differentials, and F01-F10 at 238 checkpoints, 824,821 state fields, and 169 cycles, with zero unexplained comparable mismatches. See tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -23064,13 +23182,25 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1290",
         "source_text": "Color := $09 + Random(7);",
-        "evidence_class": "S",
+        "evidence_class": "D+DP+S",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings"
         ],
-        "test_fixture": [],
-        "verification_result": "Source-derived mapping only. Caller range, conditional call order, resulting RNG state, and gameplay result remain pending direct comparison.",
-        "oracle_output": null
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks"
+        ],
+        "verification_result": "Passed 2026-11-28: the direct Turbo Pascal DrawPlayerSurroundings caller and shared production routine matched all seven Random(7) results, final RandSeed words, and board tile outcomes (77/77 fields). The seven seeds exercised every Random(7) outcome 0 through 6; see tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md.",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+          "size_bytes": 279,
+          "sha256": "67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005",
+          "retained_in_repository": false,
+          "numeric_fields_matched": 77,
+          "field_differences": 0,
+          "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md"
+        }
       },
       {
         "id": "E2-07-RNG-OOP-0143",
