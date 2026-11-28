@@ -1757,6 +1757,8 @@
         "tools/pascal-compat/compare-sound-tick.js",
         "tools/runtime-compat/sound_tick.c::sound_tick_state_output_ptr",
         "tools/pascal-compat/SOUNDCLK.PAS and compare-game-clock.js",
+        "tools/pascal-compat/SOUNDCNT.PAS and compare-sound-handoff.js",
+        "tools/runtime-compat/game_clock.c::run_sound_handoff_checks",
         "tools/pascal-compat/GAMESCHD.PAS and compare-game-schedule.js",
         "tools/pascal-compat/ZEROSPD.PAS and compare-zero-speed-loop.js",
         "E2-10-F06 and E2-10-F07 integrated cross-support (not counted twice)"
@@ -1767,7 +1769,7 @@
         "sha256": "7472646541EC6092E763781513B00991BB7956E18F3A2F1053DD12D1BAA2E10C",
         "retained_in_repository": false
       },
-      "verification_result": "Partial D/DP evidence: SOUNDTIK matched production at 8/8 TimerHandler checkpoints and 24/24 sound-state fields, including the zero-duration 256-tick wrap. In the same clean 2026-11-28 run SOUNDCLK matched seven clock boundaries; GAMESCHD matched all nine five-cycle GamePlayLoop rows / 117 fields; ZEROSPD matched five actual zero-speed cycles. F06/F07 provide integrated timer cross-support only under E2-10. The BIOS/PIT handoff and timed-board caller remain unverified; editor cursor timer scope remains to be classified.",
+      "verification_result": "Partial D/DP evidence: SOUNDTIK matched production at 8/8 TimerHandler checkpoints and 24/24 sound-state fields, including the zero-duration 256-tick wrap. SOUNDCNT directly exercised six SoundTimeCheckCounter phases and matched shared logical-clock elapsed/counter results in 6/6 cases / 12/12 fields. The clean 2026-11-28 run passed 159 direct Pascal sessions and 85/85 configured comparisons; SOUNDCLK matched seven clock boundaries, GAMESCHD matched nine five-cycle GamePlayLoop rows / 117 fields, and ZEROSPD matched five actual zero-speed cycles. F06/F07 provide integrated timer cross-support only under E2-10. The timed-board caller remains unverified and editor cursor timer scope remains to be classified.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1782,14 +1784,22 @@
       "oracle_interventions": [
         "A staged verifier copy removes only the interrupt directive from SoundTimerHandler and adds SoundProbeTick as a deterministic wrapper that calls the original handler body.",
         "The compiled Pascal SOUNDTIK.PAS fixture supplies fixed sound patterns and calls the wrapper a fixed number of times; no reference gameplay code is modified.",
+        "A staged verifier copy injects the controlled GetTime tuple at the original GetTime calls in SoundCheckTimeIntr and SoundHasTimeElapsed; the Pascal BIOS/PIT branch logic and elapsed routine remain unchanged.",
+        "SOUNDCNT.PAS seeds SoundTimeCheckCounter, SoundTimeCheckHsec, TimerTicks, and the caller counter, then invokes the original SoundTimerHandler wrapper only for the even-to-odd case.",
+        "compare-sound-handoff.js normalizes each controlled Pascal source clock to a shared logical centisecond timestamp and compares only elapsed Boolean and updated caller counter; it does not equate the Pascal clock-source selector fields with production state.",
         "Production calls the shared zoo_sound_tick routine and captures buffer position, duration counter, and playing state after corresponding logical steps.",
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ],
-      "unverified_paths": [
+      "additional_oracle_outputs": [
         {
-          "source": "SOUNDS.PAS:148-189",
-          "issue": "SoundTimeCheckCounter odd/even BIOS/PIT detection and handoff are not driven; current clock/scheduler probes initialize the counter to zero."
-        },
+          "path": "build/pascal-compat-verification/SOUNDCNT.OUT",
+          "size_bytes": 274,
+          "sha256": "315E13AD075FD98C49F1252FCD00B8BE39ECD75B2AEDF8E20D4B16957E06C10",
+          "retained_in_repository": false,
+          "production_comparison": "6 elapsed decisions and 6 updated caller counters matched; Pascal-only selector fields are pinned by the direct output expectation"
+        }
+      ],
+      "unverified_paths": [
         {
           "source": "ELEMENTS.PAS:1482",
           "issue": "No direct time-controlled board countdown case yet covers BoardTimeSec threshold, warning, and damage."
