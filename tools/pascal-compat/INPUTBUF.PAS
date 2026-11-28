@@ -40,6 +40,32 @@ begin
 	end;
 end;
 
+procedure RunDirectionOrderCase(labelText: string; key1, key2: char; callCount: integer);
+var
+	callIndex: integer;
+	keyBuffer: string;
+	remaining: string;
+	remainingKey: integer;
+begin
+	InputLastDeltaX := 0;
+	InputLastDeltaY := 0;
+	keyBuffer := '';
+	keyBuffer := keyBuffer + key1;
+	keyBuffer := keyBuffer + key2;
+	InputProbeSetKeyBuffer(keyBuffer);
+	for callIndex := 1 to callCount do begin
+		InputUpdate;
+		remaining := InputProbeGetKeyBuffer;
+		remainingKey := 0;
+		if Length(remaining) <> 0 then
+			remainingKey := Ord(remaining[1]);
+		WriteLn(output, labelText, '-', callIndex, ' ', Ord(InputKeyPressed),
+			' ', Length(remaining), ' ', remainingKey,
+			' ', InputDeltaX, ' ', InputDeltaY,
+			' ', InputLastDeltaX, ' ', InputLastDeltaY);
+	end;
+end;
+
 procedure RunWrappedBurstCase(labelText: string; keyBuffer: string; callCount: integer);
 var
 	callIndex: integer;
@@ -109,6 +135,11 @@ begin
 	RunDirectionCase('arrow-right', KEY_RIGHT);
 	RunDirectionCase('arrow-down', KEY_DOWN);
 	RunDirectionBurstCase('arrow-right-burst', KEY_RIGHT, 3);
+	RunDirectionOrderCase('order-tap-down-up', KEY_DOWN, KEY_UP, 2);
+	RunDirectionOrderCase('order-tap-up-down', KEY_UP, KEY_DOWN, 2);
+	RunDirectionOrderCase('order-held-up-down', KEY_UP, KEY_DOWN, 2);
+	RunDirectionOrderCase('order-held-down-up', KEY_DOWN, KEY_UP, 2);
+	RunDirectionOrderCase('order-nondirection-held-right', 'P', KEY_RIGHT, 2);
 	RunDirectionCase('numeric-up', '8');
 	RunDirectionCase('numeric-left', '4');
 	RunDirectionCase('numeric-right', '6');

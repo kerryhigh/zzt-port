@@ -66,6 +66,29 @@ const expectedWrapped = wrappedRows.flatMap((line) => {
   }
   return fields;
 });
+const directionOrderCases = [
+  ['order-tap-down-up', 0],
+  ['order-tap-up-down', 1],
+  ['order-held-up-down', 2],
+  ['order-held-down-up', 3],
+  ['order-nondirection-held-right', 4]
+];
+const directionOrderRows = directionOrderCases.flatMap(([label, caseIndex]) => {
+  const rows = pascalLines.filter((line) => line.startsWith(`${label}-`));
+  if (rows.length !== 2) {
+    throw new Error(`Expected two Pascal ${label} rows, found ${rows.length}`);
+  }
+  return rows.map((line, stageIndex) => {
+    const fields = line.trim().split(/\s+/);
+    const values = fields.slice(1).map(Number);
+    const expectedLabel = `${label}-${stageIndex + 1}`;
+    if (fields[0] !== expectedLabel || values.length !== 7
+        || values.some((value) => !Number.isInteger(value))) {
+      throw new Error(`Malformed Pascal direction-order row: ${line}`);
+    }
+    return { caseIndex, stage: stageIndex + 1, values };
+  });
+});
 
 const inputMatrixLines = fs.readFileSync(pascalMatrixPath, 'utf8')
   .split(/\r?\n/)
@@ -135,7 +158,27 @@ const expectedMatrix = inputMatrixLines.flatMap((line, index) => {
       throw new Error(`Input queue first divergence at length ${Math.floor(row / 2)}, stage ${(row % 2) + 1}, ${fieldNames[field]}: Pascal=${expectedMatrix[i]}, production=${actualMatrix[i]}`);
     }
   }
-  console.log('Turbo Pascal versus production input: key bursts, ring wrap, and CP437 bytes match; all 256 buffer lengths (0..255), 512 Update transitions and residual buffers match.');
+  const actionOrderPointer = instance.exports.player_input_action_order_output_ptr();
+  const actualActionOrder = Array.from(new Int16Array(
+    instance.exports.memory.buffer, actionOrderPointer, directionOrderRows.length * 7));
+  const actionOrderFields = ['key_pressed', 'buffer_count', 'residual_byte', 'delta_x', 'delta_y'];
+  for (let row = 0; row < directionOrderRows.length; row++) {
+    const expectedRow = directionOrderRows[row];
+    const actualOffset = row * 7;
+    const actualCase = actualActionOrder[actualOffset];
+    const actualStage = actualActionOrder[actualOffset + 1];
+    if (actualCase !== expectedRow.caseIndex || actualStage !== expectedRow.stage) {
+      throw new Error(`Input ordering row ${row} identity differs: production=${actualCase}/${actualStage}, Pascal=${expectedRow.caseIndex}/${expectedRow.stage}`);
+    }
+    for (let field = 0; field < actionOrderFields.length; field++) {
+      const actualValue = actualActionOrder[actualOffset + field + 2];
+      const expectedValue = expectedRow.values[field];
+      if (actualValue !== expectedValue) {
+        throw new Error(`Input ordering first divergence in ${expectedRow.stage === 1 ? 'first' : 'second'} update, ${directionOrderCases[expectedRow.caseIndex][0]}, ${actionOrderFields[field]}: Pascal=${expectedValue}, production=${actualValue}`);
+      }
+    }
+  }
+  console.log('Turbo Pascal versus production input: key bursts, ring wrap, CP437 bytes, 256 buffer lengths, and five two-cycle keyboard/action ordering cases match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

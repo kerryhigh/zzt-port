@@ -2,10 +2,18 @@
 #include <zoo.h>
 #include <zoo_ui_input.h>
 
+void *memset(void *memory, int value, size_t length) {
+	uint8_t *bytes = (uint8_t *) memory;
+	size_t i;
+	for (i = 0; i < length; i++) bytes[i] = (uint8_t) value;
+	return memory;
+}
+
 static int16_t arrow_burst_output[11];
 static int16_t key_burst_output[14];
 static int16_t wrapped_burst_output[10];
 static int16_t input_length_matrix_output[256 * 2 * 7];
+static int16_t action_order_output[5 * 2 * 7];
 static zoo_input_state key_burst_inputs[5];
 static int key_burst_output_count;
 
@@ -23,6 +31,70 @@ uint32_t player_input_wrapped_burst_output_ptr(void) {
 
 uint32_t player_input_length_matrix_output_ptr(void) {
 	return (uint32_t) (uintptr_t) input_length_matrix_output;
+}
+
+uint32_t player_input_action_order_output_ptr(void) {
+	return (uint32_t) (uintptr_t) action_order_output;
+}
+
+static void input_action_tap(zoo_state *zoo, zoo_ui_input_state *ui, uint16_t key) {
+	zoo_ui_input_key(zoo, ui, key, true);
+	zoo_ui_input_key(zoo, ui, key, false);
+}
+
+static void input_zero_bytes(void *memory, size_t length) {
+	uint8_t *bytes = (uint8_t *) memory;
+	size_t i;
+	for (i = 0; i < length; i++) bytes[i] = 0;
+}
+
+static int run_action_order_matrix(void) {
+	static zoo_state state;
+	static zoo_ui_input_state ui;
+	static const uint16_t up_down[] = { ZOO_KEY_UP, ZOO_KEY_DOWN };
+	static const uint16_t down_up[] = { ZOO_KEY_DOWN, ZOO_KEY_UP };
+	int case_index, stage;
+	int16_t *row = action_order_output;
+	for (case_index = 0; case_index < 5; case_index++) {
+		input_zero_bytes(&state, sizeof(state));
+		input_zero_bytes(&ui, sizeof(ui));
+		zoo_ui_input_init(&ui);
+		switch (case_index) {
+			case 0:
+				input_action_tap(&state, &ui, down_up[0]);
+				input_action_tap(&state, &ui, down_up[1]);
+				break;
+			case 1:
+				input_action_tap(&state, &ui, up_down[0]);
+				input_action_tap(&state, &ui, up_down[1]);
+				break;
+			case 2:
+				zoo_ui_input_key(&state, &ui, up_down[0], true);
+				zoo_ui_input_key(&state, &ui, up_down[1], true);
+				break;
+			case 3:
+				zoo_ui_input_key(&state, &ui, down_up[0], true);
+				zoo_ui_input_key(&state, &ui, down_up[1], true);
+				break;
+			case 4:
+				input_action_tap(&state, &ui, 'P');
+				zoo_ui_input_key(&state, &ui, ZOO_KEY_RIGHT, true);
+				break;
+		}
+		for (stage = 1; stage <= 2; stage++) {
+			zoo_input_update(&state.input);
+			*row++ = (int16_t) case_index;
+			*row++ = (int16_t) stage;
+			*row++ = (int16_t) state.input.key_pressed;
+			*row++ = (int16_t) state.input.key_buffer_count;
+			*row++ = state.input.key_buffer_count > 0
+				? (int16_t) state.input.key_buffer[state.input.key_buffer_head] : 0;
+			*row++ = state.input.delta_x;
+			*row++ = state.input.delta_y;
+			zoo_input_clear(&state.input);
+		}
+	}
+	return row == action_order_output + (5 * 2 * 7) ? 0 : 1;
 }
 
 int run_input_length_matrix_checks(void) {
@@ -157,6 +229,7 @@ int run_player_input_checks(void) {
 	zoo_input_update(&wrapped_input);
 	if (wrapped_input.key_pressed != 'C' || wrapped_input.key_buffer_count != 0) return 16;
 	if (run_wrapped_burst_check() != 0) return 23;
+	if (run_action_order_matrix() != 0) return 24;
 
 	// A rapid pair of arrow taps is a two-byte Pascal InputKeyBuffer burst.
 	// The action latch services the first press; the queued second byte must

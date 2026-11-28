@@ -47,24 +47,24 @@ void zoo_input_update(zoo_input_state *state) {
 		}
 	}
 
-	for (i = ZOO_ACTION_UP; i <= ZOO_ACTION_DOWN; i++) {
-		if (state->actions_down[i] && state->actions_order[i] > max_order) {
-			max_order = state->actions_order[i];
-			move_action = i;
-		}
-	}
-	/* Keyboard arrows are queued as well as mapped to held actions by the UI
-	   adapter. The action latch handles the first press; if multiple taps were
-	   queued before a game cycle, later key bytes must still move the player
-	   after the one-shot action latch has been cleared. This matches Pascal's
-	   InputUpdate, which consumes a direction byte from its key buffer each
-	   time it runs. */
-	if (move_action == ZOO_ACTION_MAX) {
+	/* InputUpdate consumes a queued keyboard byte before consulting the
+	   joystick or mouse. Keyboard arrows also set UI action latches, but those
+	   latches must not override the byte's order (or turn a queued non-direction
+	   key into movement). Non-keyboard frontends have no byte queued, so they
+	   continue to use the most recently pressed movement action. */
+	if (state->key_pressed != 0) {
 		switch (state->key_pressed) {
 			case ZOO_KEY_UP: case '8': move_action = ZOO_ACTION_UP; break;
 			case ZOO_KEY_DOWN: case '2': move_action = ZOO_ACTION_DOWN; break;
 			case ZOO_KEY_LEFT: case '4': move_action = ZOO_ACTION_LEFT; break;
 			case ZOO_KEY_RIGHT: case '6': move_action = ZOO_ACTION_RIGHT; break;
+		}
+	} else {
+		for (i = ZOO_ACTION_UP; i <= ZOO_ACTION_DOWN; i++) {
+			if (state->actions_down[i] && state->actions_order[i] > max_order) {
+				max_order = state->actions_order[i];
+				move_action = i;
+			}
 		}
 	}
 
