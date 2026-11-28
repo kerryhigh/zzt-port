@@ -4,10 +4,10 @@
   ],
   "verification": {
     "date": "2026-11-28",
-    "root_revision": "e41c2ad0525ce4b7016a59b251f7368322ce48a7",
+    "root_revision": "c5d838c06c46bea9685f15b94dfef55a79a39f51",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run on local tested source commit 94c5a7157b6add21e7d4c6885f54722020fc3acf (tree b5bb4ec30177876907e835c82cd9464f3055fb60), published mirror e41c2ad0525ce4b7016a59b251f7368322ce48a7: 156 direct Pascal sessions (59 standard, 97 standalone), 81/81 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). SoundInitDrumTable matched all 50 source-ordered RNG ranges/results, final RandSeed words, and 56 played production frequencies; DrawPlayerSurroundings matched 77/77 fields. Zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run on local tested source commit c5618476a04efd47040073cd075521fa108f6bde (tree b5b5c3f17f17fb678d0942412eca9fca4547e254), published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51: 156 direct Pascal sessions (59 standard, 97 standalone), 81/81 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). F07 directly checked GAME.PAS:1515 and :1564 Random(100) callers (results 17 and 59); all F07 checkpoints matched production. SoundInitDrumTable matched all 50 source-ordered RNG ranges/results, final RandSeed words, and 56 played production frequencies; DrawPlayerSurroundings matched 77/77 fields. Zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
     "brd_short_read_probe": {
@@ -247,13 +247,13 @@
       "sessions": 156,
       "standard_programs": 59,
       "standalone_sessions": 97,
-      "session_result": "156 direct Turbo Pascal 5.5 compile/run sessions passed on published mirror e41c2ad0525ce4b7016a59b251f7368322ce48a7 (local tested source commit 94c5a7157b6add21e7d4c6885f54722020fc3acf; tree b5bb4ec30177876907e835c82cd9464f3055fb60)."
+      "session_result": "156 direct Turbo Pascal 5.5 compile/run sessions passed on published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51 (local tested source commit c5618476a04efd47040073cd075521fa108f6bde; tree b5b5c3f17f17fb678d0942412eca9fca4547e254)."
     },
     "direct_differential_comparisons": {
       "configured": 81,
       "passed": 81,
       "failed": 0,
-      "result": "81/81 configured direct Pascal-to-production comparison invocations passed on published mirror e41c2ad0525ce4b7016a59b251f7368322ce48a7 (local tested source commit 94c5a7157b6add21e7d4c6885f54722020fc3acf). SoundInitDrumTable matched all 50 RNG range/value calls and both final RandSeed words, plus four production drum patterns / 56 played frequencies; DrawPlayerSurroundings matched all seven Random(7) outcomes / 77 fields; seeded RNG primitive matched 224 draws / 1,344 fields; OOP random direction callers matched 66/66 fields; GenerateTransitionTable matched 1,500 coordinates and both final seed words (3,002/3,002 fields); aligned-axis Centipede callers matched 34/34 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
+      "result": "81/81 configured direct Pascal-to-production comparison invocations passed on published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51 (local tested source commit c5618476a04efd47040073cd075521fa108f6bde, tree b5b5c3f17f17fb678d0942412eca9fca4547e254). The existing F07 comparison additionally asserts GAME.PAS:1515 and :1564 Random(100) caller values (17 and 59) against their compiled-Pascal state snapshots and production state. SoundInitDrumTable matched all 50 RNG range/value calls and both final RandSeed words plus four production drum patterns / 56 played frequencies; DrawPlayerSurroundings matched all seven Random(7) outcomes / 77 fields; seeded RNG primitive matched 224 draws / 1,344 fields; OOP random direction callers matched 66/66 fields; GenerateTransitionTable matched 1,500 coordinates and both final seed words (3,002/3,002 fields); aligned-axis Centipede callers matched 34/34 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2288,7 +2288,7 @@
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
       "E2-02: complete the frozen byte/error boundary matrix for all four formats, including per-field serialization cases, applicable truncation boundaries, returned errors, reset/preservation, and untouched-buffer suffix comparisons. The six-case empty/one-byte-header and 0-3-byte-payload EditorTransferBoard matrix, five-value signed .BRD and nine-field .SAV boundary differentials, .BRD stat counts 0/1/149/150 (10,660 payload bytes matched) and .SAV/.ZZT WorldSave board counts 0/1/99/100 (8 full files / 467,992 bytes matched), strings, Boolean/reserved records, and one shared-script DataLen=-2 alias record (2,025 bytes matched), .SAV Boolean/reserved records, embedded NUL and CP437 00/80/82/FF bytes in all 13 WorldSave strings per .SAV/.ZZT file, including all ten flags, and .SAV/.ZZT stale-tail records covering four strings each (26,465 bytes matched per file), now have D/DP evidence; keep E2-02 open until the remaining frozen matrix passes.",
       "E2-03: finish lifecycle-transition cases and the exact transition pass gate. Player-abort decisions, accepted-abort boundary (22/22), refused No/Escape aftermath (44/44), the title-P refused-abort/zero-speed-cycle/accepted-abort/return-to-title route (3 checkpoints / 10,242 fields), six edge-callback outcomes (60/60 under service stubs) plus six full production board-edge routes (60/60 through actual BoardChange, serialized BoardClose/Open, call-stack continuation, and BoardEnter), title quit, unsupported-version refusal, empty-file refusal, cancel/retry, and missing-world reload now have partial D/DP evidence; remaining save/return outcomes and the broader successful/refused board/world transition matrix remain mandatory.",
-      "E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has 29/29 RNG source sites mapped and 26/29 directly verified; 3 caller cases, Randomize/time seeding, and the unresolved GAME.PAS:1699 register-message path remain mandatory. The Centipede aligned-axis branches at ELEMENTS.PAS:205/:208 now have direct D/DP evidence; two of these three remaining sites have integrated-only support under E2-10.",
+      "E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has 29/29 RNG source sites mapped and 28/29 directly verified; GAME.PAS:1699, DOS-time Randomize seeding, and the register-message production mapping remain mandatory. The Centipede aligned-axis branches at ELEMENTS.PAS:205/:208 now have direct D/DP evidence; two of these three remaining sites have integrated-only support under E2-10.",
       "E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.",
       "E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record."
     ],
@@ -2360,7 +2360,8 @@
       "E2-02 short-read matrix passed in the clean 2026-11-27 run on published source commit 07cbb562b392ac53361575210386c80098407062: direct Pascal captured empty/one-byte length reads and declared four-byte payloads with 0-3 bytes present; six original EditorTransferBoard cases passed D/DP state comparisons. Full runner: 149 direct Pascal sessions, 74/74 configured comparisons, F01-F10 at 238 checkpoints / 824,821 fields / 169 cycles, exit 0. The frozen 54-case inventory is unchanged; E2-02 remains partial. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-brd-truncation-matrix.md.",
       "E2-02 .SAV header truncation follow-up passed in the clean 2026-11-27 run: direct compiled Pascal GameTitleLoop R rejected a 511-byte RESTORE.SAV; production returned ZOO_ERROR_INVAL (-2), 3,384/3,386 comparable fields matched, and there were zero unexplained differences. The new comparator is the 75th configured differential. The 54-case inventory is unchanged and E2-02 remains partial. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md.",
       "E2-02 direct .ZZT partial board-length D/DP comparison passed in the clean 2026-11-27 Turbo Pascal 5.5/DOSBox-X run on source commit b617c48eb25969a03add95f887ae0aca1a115b76: SHORTLEN.PAS and shared zoo_world_load matched all six captured values (load=1, BoardCount=15, CurrentBoard=0, IsSave=0, BoardLen[1]=0x0110, data present) using the exact 1,650-byte PARTLEN.ZZT (SHA-256 76ec912c33de4d742133a6f6016270f106295ad86033c9235f029dbdfde6ac5f). Full run: 150 sessions, 75/75 configured comparisons, F01-F10, exit 0. Existing 54-case inventory unchanged; E2-02 remains partial. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md.",
-      "E2-02 full .ZZT WorldLoad short-payload D/DP case passed in the clean 2026-11-27 run on published commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7: SHORTRD.PAS and shared zoo_world_load matched ten deterministic values using PARTIAL.ZZT (1655 bytes; SHA-256 e682eccedf1bb6dbd4c13a5d53eaf710dd0fb5c19be3eb747f444c32e2f083eb). The allocator-dependent unread tail was excluded. Full runner: 150 direct sessions, 75/75 configured comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Existing E2-02-AC001/AC002 only; no blocker or fixture-corpus completion credit. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-short-payload.md."
+      "E2-02 full .ZZT WorldLoad short-payload D/DP case passed in the clean 2026-11-27 run on published commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7: SHORTRD.PAS and shared zoo_world_load matched ten deterministic values using PARTIAL.ZZT (1655 bytes; SHA-256 e682eccedf1bb6dbd4c13a5d53eaf710dd0fb5c19be3eb747f444c32e2f083eb). The allocator-dependent unread tail was excluded. Full runner: 150 direct sessions, 75/75 configured comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Existing E2-02-AC001/AC002 only; no blocker or fixture-corpus completion credit. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-short-payload.md.",
+      "E2-07: the existing F07 compiled-Pascal replay now directly verifies the GamePlayLoop Random(100) callers at GAME.PAS:1515 and :1564 (CurrentTick 17 and 59) against shared production state. Full clean verification passed on local commit c5618476a04efd47040073cd075521fa108f6bde (published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51): 156 sessions, 81/81 comparisons, F01-F10 / 238 checkpoints / 824,821 state fields / 169 cycles, zero unexplained differences. Direct RNG caller coverage is 28/29; GAME.PAS:1699 and DOS-time Randomize remain open. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2433,7 +2434,7 @@
     "latest_attempt": {
       "date": "2026-11-28",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'",
-      "source_revision": "94c5a7157b6add21e7d4c6885f54722020fc3acf",
+      "source_revision": "c5618476a04efd47040073cd075521fa108f6bde",
       "full_pascal_runner_exit_code": 0,
       "direct_pascal_sessions_passed": 156,
       "configured_differentials_passed": 81,
@@ -3489,7 +3490,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-cp437-strings.md"
       },
-      "verified_tree_sha": "76b97997d67d1e8dfc3e3bc676f19e3b042d2ba3",
+      "verified_tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
       "brd_transfer_cases_passed": 6,
       "integrated_fixture_ids_completed": [
         "E2-10-F01",
@@ -3507,7 +3508,7 @@
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "The prior short-header run printed 149 because the former standalone count formula used +94. The formula is now +95, and this clean run printed the manifest-backed total of 150 (55 standard + 95 standalone); no test behavior or expected result changed.",
       "local_source_revision": "7b3fe1c643e777363364a36699c42141e05ec33c",
-      "source_tree_sha": "76b97997d67d1e8dfc3e3bc676f19e3b042d2ba3",
+      "source_tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -3611,8 +3612,8 @@
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
       "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
-      "published_revision": "e41c2ad0525ce4b7016a59b251f7368322ce48a7",
-      "tree_sha": "b5bb4ec30177876907e835c82cd9464f3055fb60",
+      "published_revision": "c5d838c06c46bea9685f15b94dfef55a79a39f51",
+      "tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
       "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
       "draw_surroundings_rng_fields_matched": 77,
       "draw_surroundings_rng_fields_compared": 77,
@@ -3623,6 +3624,26 @@
         "result": "passed",
         "exit_code": 0,
         "scope": "Confirmed the added reverse-state inference recovers startup RandSeed zero; this focused rerun is not counted as an additional full-suite comparison."
+      },
+      "integrated_cycle_count": 169,
+      "gameplay_rng_caller_differential": {
+        "acceptance_cases": [
+          "E2-07-RNG-GAME-1515",
+          "E2-07-RNG-GAME-1564"
+        ],
+        "result": "passed",
+        "source_revision": "c5618476a04efd47040073cd075521fa108f6bde",
+        "tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
+        "caller_results": {
+          "GAME.PAS:1515": 17,
+          "GAME.PAS:1564": 59
+        },
+        "F07_checkpoints_matched": 13,
+        "F07_state_fields_matched": 44226,
+        "F07_state_differences": 0,
+        "focused_rerun_exit_code": 0,
+        "focused_rerun_not_counted_as_extra_full_suite_comparison": true,
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md"
       }
     },
     "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. This public record omits its user-specific absolute path; identify the executable by the version and SHA-256 in toolchain.",
@@ -5285,7 +5306,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "b5bb4ec30177876907e835c82cd9464f3055fb60",
+    "source_tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5344,8 +5365,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "94c5a7157b6add21e7d4c6885f54722020fc3acf",
-    "verified_tree_sha": "b5bb4ec30177876907e835c82cd9464f3055fb60",
+    "local_source_revision": "c5618476a04efd47040073cd075521fa108f6bde",
+    "verified_tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5640,9 +5661,9 @@
     "rng_seed_vector_differential": {
       "acceptance_case": "E2-07-AC003",
       "verification_date": "2026-11-28",
-      "source_revision": "94c5a7157b6add21e7d4c6885f54722020fc3acf",
-      "published_code_revision": "e41c2ad0525ce4b7016a59b251f7368322ce48a7",
-      "tree_sha": "b5bb4ec30177876907e835c82cd9464f3055fb60",
+      "source_revision": "c5618476a04efd47040073cd075521fa108f6bde",
+      "published_code_revision": "c5d838c06c46bea9685f15b94dfef55a79a39f51",
+      "tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
       "evidence_class": "D+DP",
       "result": "passed",
       "seed_count": 16,
@@ -5696,8 +5717,8 @@
       "call_site_inventory": {
         "source_mapped": 29,
         "total": 29,
-        "direct_D_DP": 21,
-        "pending_direct": 8,
+        "direct_D_DP": 28,
+        "pending_direct": 1,
         "direct_ids": [
           "E2-07-RNG-ELEMENTS-0090",
           "E2-07-RNG-ELEMENTS-0113",
@@ -5713,23 +5734,23 @@
           "E2-07-RNG-ELEMENTS-0426",
           "E2-07-RNG-ELEMENTS-0427",
           "E2-07-RNG-ELEMENTS-0785",
+          "E2-07-RNG-ELEMENTS-1290",
           "E2-07-RNG-GAME-0140",
           "E2-07-RNG-GAME-1276",
           "E2-07-RNG-GAME-1279",
           "E2-07-RNG-GAME-1289",
-          "E2-07-RNG-OOP-0143",
-          "E2-07-RNG-OOP-0145",
-          "E2-07-RNG-OOP-0158"
-        ],
-        "pending_ids": [
-          "E2-07-RNG-ELEMENTS-1290",
           "E2-07-RNG-GAME-1515",
           "E2-07-RNG-GAME-1564",
-          "E2-07-RNG-GAME-1699",
+          "E2-07-RNG-OOP-0143",
+          "E2-07-RNG-OOP-0145",
+          "E2-07-RNG-OOP-0158",
           "E2-07-RNG-SOUNDS-0118",
           "E2-07-RNG-SOUNDS-0121",
           "E2-07-RNG-SOUNDS-0128",
           "E2-07-RNG-SOUNDS-0130"
+        ],
+        "pending_ids": [
+          "E2-07-RNG-GAME-1699"
         ],
         "evidence": "tools/compatibility/acceptance_inventory.json source_inventory.rng_call_sites",
         "integrated_support": 2,
@@ -5737,14 +5758,14 @@
           "E2-07-RNG-GAME-1515",
           "E2-07-RNG-GAME-1564"
         ],
-        "integrated_credit_blocker": "E2-10 only; no extra fixture credit or direct D/DP callsite count",
+        "integrated_credit_blocker": "F07 remains counted under E2-10; the two direct D/DP caller cases are credited under E2-07 without adding a fixture or comparison count.",
         "oop_direct_case_ids": [
           "E2-07-RNG-OOP-0143",
           "E2-07-RNG-OOP-0145",
           "E2-07-RNG-OOP-0158"
         ]
       },
-      "limitations": "The primitive vector verifies fixed-seed RNG math; direct caller evidence covers 21/29 sites, with 8 still pending. Two of the pending sites have integrated-only F06/F07 support, credited only under E2-10. The aligned-axis CENTIPR fixtures now reach ELEMENTS.PAS:205 and :208 directly. GAME.PAS:1699 has no production routine mapped. Four SOUNDS.PAS drum assignments remain structurally unreconciled with the production static table. Randomize/time-seed behavior remains pending.",
+      "limitations": "The fixed-seed primitive vector passes. Direct caller evidence now covers 28/29 frozen sites; only GAME.PAS:1699 remains without D/DP evidence and it has no mapped LibZoo production routine. F07 directly checks the original GamePlayLoop start/resume calls. The four SoundInitDrumTable assignments now match the randomized Pascal initialization's draws, final RandSeed words, and played production frequencies. DOS-time Randomize seeding remains pending.",
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-rng-seed-vector.md",
       "oop_random_direction_caller_differential": {
         "acceptance_cases": [
@@ -6053,9 +6074,11 @@
         "tree_sha": "c0a44290ba7d5d857902634434d3e3d4acf76a1c",
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md"
       },
-      "direct_caller_sites_matched": 26,
+      "direct_caller_sites_matched": 28,
       "direct_caller_sites_total": 29,
-      "pending_direct_caller_sites": 3,
+      "pending_direct_caller_sites": [
+        "E2-07-RNG-GAME-1699"
+      ],
       "sound_drum_initialization_differential": {
         "acceptance_cases": [
           "E2-07-RNG-SOUNDS-0118",
@@ -6177,6 +6200,73 @@
           "scope": "Confirmed the added reverse-state inference recovers startup RandSeed zero; this focused rerun is not counted as an additional full-suite comparison."
         },
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+      },
+      "gameplay_loop_start_resume_caller_differential": {
+        "acceptance_cases": [
+          "E2-07-RNG-GAME-1515",
+          "E2-07-RNG-GAME-1564"
+        ],
+        "evidence_class": "D+DP+I+S",
+        "result": "passed",
+        "pascal_probe": "tools/pascal-compat/PAUSEIN.PAS (actual compiled GamePlayLoop)",
+        "production_comparator": "tools/pascal-compat/compare-integrated-gameplay.js (F07 direct caller assertions)",
+        "caller_results": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1515",
+            "routine": "GamePlayLoop",
+            "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_start",
+            "checkpoint": "L0->S0",
+            "range": 100,
+            "result": 17,
+            "seed_before": 604981188,
+            "seed_after": 4084037333,
+            "seed_before_capture": "direct L0 snapshot"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1564",
+            "routine": "GamePlayLoop",
+            "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_tick",
+            "checkpoint": "resume T3, first T3 record",
+            "range": 100,
+            "result": 59,
+            "seed_before": 2433820202,
+            "seed_after": 777217747,
+            "seed_before_capture": "inferred by inverting the 32-bit LCG from the direct post-call T3 snapshot"
+          }
+        ],
+        "integrated_comparison": {
+          "fixture": "E2-10-F07",
+          "checkpoints_matched": 13,
+          "state_fields_matched": 44226,
+          "state_differences": 0,
+          "logical_cycles": 5,
+          "cell_write_fields_matched": 16,
+          "cell_write_differences": 0
+        },
+        "focused_post_suite_rerun": {
+          "dosbox_x_exit_code": 0,
+          "comparator_exit_code": 0,
+          "extra_full_suite_comparison_counted": false,
+          "oracle_output_path": "build/pascal-compat-verification/INTEGPR.OUT",
+          "oracle_output_size_bytes": 93098,
+          "oracle_output_sha256": "1d06ef50758b805fad6a15d53e5ead6a10c559032c235b95a4e154f1d2372006"
+        },
+        "full_clean_suite": {
+          "exit_code": 0,
+          "direct_pascal_sessions": 156,
+          "configured_differentials": 81,
+          "configured_differentials_passed": 81,
+          "integrated_fixtures": "F01-F10",
+          "checkpoints": 238,
+          "state_fields": 824821,
+          "logical_cycles": 169,
+          "unexplained_mismatches": 0
+        },
+        "oracle_source_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "source_revision": "c5618476a04efd47040073cd075521fa108f6bde",
+        "published_code_revision": "c5d838c06c46bea9685f15b94dfef55a79a39f51",
+        "tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md"
       }
     },
     "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"

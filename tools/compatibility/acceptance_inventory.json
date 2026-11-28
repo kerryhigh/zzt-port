@@ -1245,7 +1245,9 @@
         "tools/pascal-compat/compare-drum-table.js",
         "tools/runtime-compat/sound_tick.c::run_sound_drum_table_checks",
         "tools/runtime-compat/rng.c::run_rng_checks",
-        "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md",
+        "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md",
+        "tools/pascal-compat/compare-integrated-gameplay.js (F07 caller assertions)"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/RNGVEC.OUT",
@@ -1255,7 +1257,7 @@
         "draws_matched": 224,
         "numeric_fields_matched": 1344,
         "field_differences": 0,
-        "caller_output_note": "Direct caller evidence now covers 26/29 sites; 3 still lack direct D/DP evidence: E2-07-RNG-GAME-1515, E2-07-RNG-GAME-1564, and E2-07-RNG-GAME-1699. Two of those have integrated-only F06/F07 support counted only under E2-10. The aligned-axis Centipede branches match 34/34 fields; DrawPlayerSurroundings exercises all Random(7) outcomes and matches 77/77 fields; SoundInitDrumTable matches all 50 RNG draws/final state words and all four played drum patterns (56/56 frequencies). GenerateTransitionTable directly matched all 1,500 coordinates and both final RandSeed words.",
+        "caller_output_note": "Direct caller evidence now covers 28/29 sites; only E2-07-RNG-GAME-1699 lacks direct D/DP evidence. The F07 start/resume sites at GAME.PAS:1515 and :1564 have both direct caller checks and integrated support; F07 is still counted only once under E2-10. The aligned-axis Centipede branches match 34/34 fields; DrawPlayerSurroundings exercises all Random(7) outcomes and matches 77/77 fields; SoundInitDrumTable matches all 50 RNG draws/final state words and all four played drum patterns (56/56 frequencies). GenerateTransitionTable directly matched all 1,500 coordinates and both final RandSeed words.",
         "oop_random_direction_callers": {
           "path": "build/pascal-compat-verification/OOPRND.OUT",
           "size_bytes": 173,
@@ -1598,7 +1600,7 @@
           "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
         }
       },
-      "verification_result": "Partial, 2026-11-28: the direct seeded primitive vector matched 224/224 draws and 1,344/1,344 fields across 16 seeds and 14 ranges. Direct caller evidence covers 26/29 sites. Directly compared all 50 SoundInitDrumTable calls and final RandSeed words, four production drum patterns / 56 played frequencies, all seven DrawPlayerSurroundings Random(7) outcomes / 77 fields, both aligned-axis Centipede Random(10) branches / 34 fields, six OOP random-direction snapshots / 66 fields, and GenerateTransitionTable / 3,002 fields. Three caller sites remain without direct D/DP evidence: GAME.PAS:1515, GAME.PAS:1564, and GAME.PAS:1699; F06/F07 provide integrated-only support for two under E2-10. Randomize/time seeding and the register-message path remain pending. The clean suite passed 156 direct Pascal sessions, 81/81 configured differentials, and F01-F10 at 238 checkpoints, 824,821 state fields, and 169 cycles, with zero unexplained comparable mismatches. See tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
+      "verification_result": "Partial, 2026-11-28: the fixed-seed primitive matched 224/224 draws and 1,344/1,344 numeric fields. Direct caller evidence covers 28/29 frozen sites. F07 directly verified GAME.PAS:1515 (CurrentTick 17) and :1564 (CurrentTick 59) from the original compiled GamePlayLoop; both caller results and RandSeed state match the complete production differential. Direct caller evidence also covers all 50 SoundInitDrumTable RNG calls/final words and four production patterns / 56 frequencies, all seven DrawPlayerSurroundings Random(7) outcomes / 77 fields, both aligned-axis Centipede Random(10) branches / 34 fields, six OOP random-direction snapshots / 66 fields, and GenerateTransitionTable / 3,002 fields. Only GAME.PAS:1699 lacks direct D/DP caller evidence and has no production mapping. DOS-time Randomize seeding remains separately pending. The clean suite passed 156 direct Pascal sessions, 81/81 configured differentials, and F01-F10 at 238 checkpoints, 824,821 state fields, and 169 logical cycles, with zero unexplained comparable mismatches. See the per-caller evidence documents.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -22841,58 +22843,126 @@
         "id": "E2-07-RNG-GAME-1515",
         "blocker": "E2-07",
         "kind": "pascal_random_call_site",
-        "routine": "GameDrawSidebar",
+        "routine": "GamePlayLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1515",
         "source_text": "CurrentTick := Random(100);",
-        "evidence_class": "I+S",
+        "evidence_class": "D+DP+I+S",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_start"
         ],
         "test_fixture": [
           "tools/pascal-compat/PAUSEIN.PAS",
-          "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md"
+          "tools/pascal-compat/compare-integrated-gameplay.js (F07 caller assertions)",
+          "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md"
         ],
-        "verification_result": "Integrated evidence only (E2-10-F07); latest clean record matched 13 checkpoints and 44226 state fields with zero state differences. This does not close the direct D/DP caller criterion.",
+        "verification_result": "Passed direct compiled-Pascal and production caller comparison at GAME.PAS:1515: Random(100) produced CurrentTick=17 and RandSeed 604981188 -> 4084037333 (direct L0 snapshot). The full F07 differential matched 13 checkpoints / 44,226 state fields, with zero state differences; the complete clean suite passed 156 sessions and 81/81 configured comparisons.",
         "oracle_output": {
           "integrated_fixture": "E2-10-F07",
-          "reference_evidence": "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md",
-          "reference_output_file": "INTEGPR.OUT",
-          "reference_output_size_bytes": 93020,
-          "reference_output_sha256": "b428274a4cdf8011b2d2c7e65e621ce5d4069b42bff2a10390dbfec6b15603e7",
-          "latest_verification_checkpoints": 13,
-          "latest_verification_state_fields": 44226,
-          "latest_verification_logical_cycles": 5,
-          "latest_verification_cycle_fields": 17010,
-          "scope_note": "PAUSEIN runs the original GamePlayLoop start path at positive speed and compares scheduler/RNG state in the integrated replay. This is E2-10 integrated support, not direct AC003 caller credit."
+          "reference_evidence": "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md",
+          "reference_output_file": "build/pascal-compat-verification/INTEGPR.OUT",
+          "reference_output_size_bytes": 93098,
+          "reference_output_sha256": "1d06ef50758b805fad6a15d53e5ead6a10c559032c235b95a4e154f1d2372006",
+          "caller_source_line": 1515,
+          "caller_checkpoint": "L0->S0",
+          "random_range": 100,
+          "current_tick_result": 17,
+          "randseed_before": 604981188,
+          "randseed_after": 4084037333,
+          "randseed_before_low_high": [
+            18372,
+            9231
+          ],
+          "randseed_after_low_high": [
+            30421,
+            62317
+          ],
+          "randseed_before_method": "direct L0 snapshot",
+          "production_comparison": {
+            "checkpoints_matched": 13,
+            "state_fields_matched": 44226,
+            "state_differences": 0,
+            "logical_cycles": 5,
+            "cell_write_fields_matched": 16,
+            "cell_write_differences": 0
+          },
+          "full_clean_suite": {
+            "date": "2026-11-28",
+            "direct_pascal_sessions": 156,
+            "standard_sessions": 59,
+            "standalone_sessions": 97,
+            "configured_comparisons": 81,
+            "configured_comparisons_passed": 81,
+            "integrated_fixtures": "F01-F10",
+            "integrated_checkpoints": 238,
+            "integrated_state_fields": 824821,
+            "integrated_logical_cycles": 169,
+            "unexplained_comparable_mismatches": 0,
+            "exit_code": 0
+          },
+          "scope_note": "F07 is credited once under E2-10. The D/DP caller evidence closes these two existing E2-07 rows; no additional integrated fixture or comparator invocation is counted."
         }
       },
       {
         "id": "E2-07-RNG-GAME-1564",
         "blocker": "E2-07",
         "kind": "pascal_random_call_site",
-        "routine": "GameDrawSidebar",
+        "routine": "GamePlayLoop",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1564",
         "source_text": "CurrentTick := Random(100);",
-        "evidence_class": "I+S",
+        "evidence_class": "D+DP+I+S",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_start"
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_tick"
         ],
         "test_fixture": [
           "tools/pascal-compat/PAUSEIN.PAS",
-          "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md"
+          "tools/pascal-compat/compare-integrated-gameplay.js (F07 caller assertions)",
+          "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md"
         ],
-        "verification_result": "Integrated evidence only (E2-10-F07); latest clean record matched 13 checkpoints and 44226 state fields with zero state differences. This does not close the direct D/DP caller criterion.",
+        "verification_result": "Passed direct compiled-Pascal and production caller comparison at GAME.PAS:1564: Random(100) produced CurrentTick=59 and RandSeed 2433820202 -> 777217747 (recovered by inverting the 32-bit TP 5.5 LCG from captured post-call state). The full F07 differential matched 13 checkpoints / 44,226 state fields, with zero state differences; the complete clean suite passed 156 sessions and 81/81 configured comparisons.",
         "oracle_output": {
           "integrated_fixture": "E2-10-F07",
-          "reference_evidence": "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md",
-          "reference_output_file": "INTEGPR.OUT",
-          "reference_output_size_bytes": 93020,
-          "reference_output_sha256": "b428274a4cdf8011b2d2c7e65e621ce5d4069b42bff2a10390dbfec6b15603e7",
-          "latest_verification_checkpoints": 13,
-          "latest_verification_state_fields": 44226,
-          "latest_verification_logical_cycles": 5,
-          "latest_verification_cycle_fields": 17010,
-          "scope_note": "PAUSEIN runs the original GamePlayLoop resume path after delayed pause input and compares scheduler/RNG state in the integrated replay. This is E2-10 integrated support, not direct AC003 caller credit."
+          "reference_evidence": "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md",
+          "reference_output_file": "build/pascal-compat-verification/INTEGPR.OUT",
+          "reference_output_size_bytes": 93098,
+          "reference_output_sha256": "1d06ef50758b805fad6a15d53e5ead6a10c559032c235b95a4e154f1d2372006",
+          "caller_source_line": 1564,
+          "caller_checkpoint": "resume T3 (first T3 record)",
+          "random_range": 100,
+          "current_tick_result": 59,
+          "randseed_before": 2433820202,
+          "randseed_after": 777217747,
+          "randseed_before_low_high": [
+            9770,
+            37137
+          ],
+          "randseed_after_low_high": [
+            26323,
+            11859
+          ],
+          "randseed_before_method": "recovered by inverting the 32-bit TP 5.5 LCG from captured post-call state",
+          "production_comparison": {
+            "checkpoints_matched": 13,
+            "state_fields_matched": 44226,
+            "state_differences": 0,
+            "logical_cycles": 5,
+            "cell_write_fields_matched": 16,
+            "cell_write_differences": 0
+          },
+          "full_clean_suite": {
+            "date": "2026-11-28",
+            "direct_pascal_sessions": 156,
+            "standard_sessions": 59,
+            "standalone_sessions": 97,
+            "configured_comparisons": 81,
+            "configured_comparisons_passed": 81,
+            "integrated_fixtures": "F01-F10",
+            "integrated_checkpoints": 238,
+            "integrated_state_fields": 824821,
+            "integrated_logical_cycles": 169,
+            "unexplained_comparable_mismatches": 0,
+            "exit_code": 0
+          },
+          "scope_note": "F07 is credited once under E2-10. The D/DP caller evidence closes these two existing E2-07 rows; no additional integrated fixture or comparator invocation is counted."
         }
       },
       {
