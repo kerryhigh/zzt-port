@@ -54,6 +54,9 @@ static int16_t player_shoot_outputs[5 * 24];
 static int16_t player_key_outputs[2 * 12];
 static int16_t player_death_outputs[2 * 18];
 static int16_t player_paused_move_output[3 * 14];
+#define PLAYER_TIME_LIMIT_CASE_COUNT 16
+#define PLAYER_TIME_LIMIT_STRIDE 99
+static int16_t player_time_limit_outputs[PLAYER_TIME_LIMIT_CASE_COUNT * PLAYER_TIME_LIMIT_STRIDE];
 static uint8_t message_row_chars[60];
 static uint8_t message_row_colors[60];
 static bool capture_scroll_touch_lines;
@@ -4161,6 +4164,128 @@ int32_t run_oop_bind_text_window_reuse_checks(void) {
 	return 0;
 }
 
+static void reset_player_time_limit_state(int16_t time_limit_sec, int16_t health) {
+	memset(&video, 0, sizeof(video));
+	video.func_write = test_video_write;
+	state.d_video = &video;
+	state.func_draw_sidebar = test_sidebar_update;
+	state.func_random = test_zero_random;
+	state.game_state = GS_PLAY;
+	zoo_world_create(&state);
+	state.game_state = GS_PLAY;
+	state.board.tiles[30][12] = state.board.stats[0].under;
+	state.board.stats[0].x = 10;
+	state.board.stats[0].y = 10;
+	state.board.stats[0].under.element = ZOO_E_EMPTY;
+	state.board.stats[0].under.color = 0;
+	state.board.tiles[10][10].element = ZOO_E_PLAYER;
+	state.board.tiles[10][10].color = 0x1F;
+	state.board.info.time_limit_sec = time_limit_sec;
+	state.board.info.reenter_when_zapped = false;
+	state.world.info.health = health;
+	state.world.info.board_time_sec = 0;
+	state.world.info.board_time_hsec = 0;
+	state.world.info.torch_ticks = 0;
+	state.world.info.energizer_ticks = 0;
+	state.current_tick = 0;
+	state.current_stat_tick = 0;
+	state.tick_speed = 4;
+	state.tick_duration = 4;
+	state.tick_counter = 0;
+	state.game_paused = false;
+	state.game_play_exit_requested = false;
+	state.input.delta_x = 0;
+	state.input.delta_y = 0;
+	state.input.key_pressed = 0;
+	state.input.shoot_tap = false;
+	state.player_dir_x = 0;
+	state.player_dir_y = 0;
+	state.player_character = '\x02';
+	memset(&state.sound, 0, sizeof(state.sound));
+	state.sound.current_priority = -1;
+	sidebar_update_count = 0;
+	sidebar_update_flags = 0;
+}
+
+static void capture_player_time_limit_state(int case_index) {
+	int16_t *output = player_time_limit_outputs + case_index * PLAYER_TIME_LIMIT_STRIDE;
+	int message_length = 0;
+	int index;
+	output[0] = state.world.info.board_time_sec;
+	output[1] = state.world.info.board_time_hsec;
+	output[2] = state.world.info.health;
+	output[3] = state.board.stats[0].x;
+	output[4] = state.board.stats[0].y;
+	output[5] = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].element;
+	output[6] = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].color;
+	output[7] = state.board.stat_count;
+	output[8] = state.board.stat_count > 0 ? state.board.stats[1].p2 : 0;
+	while (message_length < ZOO_LEN_MESSAGE
+		&& state.board.info.message[message_length] != '\0') message_length++;
+	output[9] = (int16_t) message_length;
+	for (index = 0; index < ZOO_LEN_MESSAGE; index++) {
+		output[10 + index] = index < message_length
+			? (uint8_t) state.board.info.message[index] : 0;
+	}
+	output[68] = state.sound.current_priority;
+	output[69] = state.sound.is_playing ? 1 : 0;
+	output[70] = state.sound.buffer_len;
+	for (index = 0; index < 26; index++) {
+		output[71 + index] = index < state.sound.buffer_len
+			? state.sound.buffer[index] : 0;
+	}
+	output[97] = state.tick_duration;
+	output[98] = state.sound.block_queueing ? 1 : 0;
+}
+
+static void run_player_time_limit_tick(int case_index, int16_t hsecs) {
+	integrated_fixed_clock_hsecs = hsecs;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_time_limit_state(case_index);
+}
+
+static int check_player_time_limit_ticks(void) {
+	int case_index = 0;
+	int16_t hsecs;
+	memset(player_time_limit_outputs, 0, sizeof(player_time_limit_outputs));
+	force_elapsed_for_tick_check = true;
+	integrated_fixed_clock_enabled = true;
+	reset_player_time_limit_state(11, 100);
+	run_player_time_limit_tick(case_index++, 99);
+	run_player_time_limit_tick(case_index++, 100);
+	run_player_time_limit_tick(case_index++, 199);
+	run_player_time_limit_tick(case_index++, 200);
+	for (hsecs = 300; hsecs <= 1100; hsecs = (int16_t) (hsecs + 100)) {
+		run_player_time_limit_tick(case_index++, hsecs);
+	}
+	run_player_time_limit_tick(case_index++, 1200);
+	reset_player_time_limit_state(0, 100);
+	run_player_time_limit_tick(case_index++, 100);
+	reset_player_time_limit_state(11, 0);
+	run_player_time_limit_tick(case_index++, 100);
+	force_elapsed_for_tick_check = false;
+	integrated_fixed_clock_enabled = false;
+	if (case_index != PLAYER_TIME_LIMIT_CASE_COUNT) return 1;
+	if (player_time_limit_outputs[0] != 0 || player_time_limit_outputs[1] != 0) return 2;
+	if (player_time_limit_outputs[PLAYER_TIME_LIMIT_STRIDE] != 1
+		|| player_time_limit_outputs[PLAYER_TIME_LIMIT_STRIDE + 1] != 100) return 3;
+	if (player_time_limit_outputs[13 * PLAYER_TIME_LIMIT_STRIDE] != 0
+		|| player_time_limit_outputs[13 * PLAYER_TIME_LIMIT_STRIDE + 2] != 90) return 4;
+	if (player_time_limit_outputs[14 * PLAYER_TIME_LIMIT_STRIDE] != 0
+		|| player_time_limit_outputs[14 * PLAYER_TIME_LIMIT_STRIDE + 1] != 0) return 5;
+	if (player_time_limit_outputs[15 * PLAYER_TIME_LIMIT_STRIDE + 0] != 0
+		|| player_time_limit_outputs[15 * PLAYER_TIME_LIMIT_STRIDE + 1] != 0) return 6;
+	return 0;
+}
+
+int32_t run_player_time_limit_checks(void) {
+	return check_player_time_limit_ticks();
+}
+
+uint32_t player_time_limit_output_ptr(void) {
+	return (uint32_t) (uintptr_t) player_time_limit_outputs;
+}
+
 int32_t run_player_tick_capture_checks(void) {
 	int result;
 	memset(player_movement_outputs, 0, sizeof(player_movement_outputs));
@@ -4180,6 +4305,8 @@ int32_t run_player_tick_capture_checks(void) {
 	if (result != 0) return result + 400;
 	result = check_player_death_tick();
 	if (result != 0) return result + 500;
+	result = check_player_time_limit_ticks();
+	if (result != 0) return result + 600;
 	return 0;
 }
 

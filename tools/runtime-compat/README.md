@@ -92,6 +92,8 @@ The Message Timer differential uses seven direct Pascal ticks and compares its 2
 
 A production player-fire tick check compares `ElementPlayerTick` with the direct Turbo Pascal 5.5 `PLAYERST.PAS` oracle for held Fire plus aim, a Space tap using remembered aim, blocked shots, the live-shot limit, and Space with no remembered direction. Assertions cover ammo, input deltas, aim, bullet stats and under-tiles, target state, and exact sound bytes.
 
+The timed-board production check calls the real Player element callback with a deterministic logical-centisecond clock. Its 16 checkpoints match the direct Turbo Pascal `TIMLIM.PAS` capture across warning, exact-limit, damage, disabled-limit, and already-dead paths; it compares the timer counter, health/tile state, message timer and text, and queued sound state/bytes.
+
 The black-key touch regressions exercise Pascal's `TWorldInfo` layout: `Gems` is a 16-bit field immediately before `Keys[1..7]`, so unchecked `Keys[0]` aliases the high byte of `Gems`. Production handlers are checked for collection (+256 while preserving the low byte), duplicate-key response, locked Black door, and successful Black door clearing only the high byte, including a noncanonical value of 2. The same production touch harness iterates all seven regular key colors and matching door colors to verify Pascal's one-based `Keys[1..7]` mapping, messages, sound, and sidebar flags.
 
  moving two-stat chain follow, boxed-in three-stat reversal, pending segment state, and segment-to-head conversion, including random-call order, stat links, and affected tiles/colors.

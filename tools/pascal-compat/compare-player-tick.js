@@ -50,6 +50,63 @@ function compareProbe(instance, probe) {
   }
 }
 
+function readTimedBoardProbe(filename, expectedLabels) {
+  const rows = fs.readFileSync(path.join(pascalDirectory, filename), 'ascii')
+    .trim().split(/\r?\n/);
+  if (rows.length !== expectedLabels.length) {
+    throw new Error(`${filename} should contain ${expectedLabels.length} cases; got ${rows.length}`);
+  }
+  return rows.map((row, rowIndex) => {
+    const match = row.match(/^([^\s]+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) (-?\d+) "([^"]*)" (-?\d+) (-?\d+) (-?\d+)(?: (.*))?$/);
+    if (!match) throw new Error(`${filename} row ${rowIndex + 1} has an invalid timed-board record: ${row}`);
+    if (match[1] !== expectedLabels[rowIndex]) {
+      throw new Error(`${filename} row ${rowIndex + 1} should be ${expectedLabels[rowIndex]}; got ${match[1]}`);
+    }
+    const values = Array.from({ length: 99 }, () => 0);
+    for (let field = 0; field < 9; field++) values[field] = Number(match[field + 2]);
+    const message = match[11];
+    values[9] = message.length;
+    for (let index = 0; index < message.length; index++) values[10 + index] = message.charCodeAt(index);
+    values[68] = Number(match[12]);
+    values[69] = Number(match[13]);
+    const soundLength = Number(match[14]);
+    values[70] = soundLength;
+    const tail = match[15] ? match[15].trim().split(/\s+/).map(Number) : [];
+    if (tail.length !== soundLength + 2) {
+      throw new Error(`${filename} ${match[1]} has ${tail.length} trailing fields; expected ${soundLength + 2}`);
+    }
+    for (let index = 0; index < soundLength; index++) values[71 + index] = tail[index];
+    values[97] = tail[soundLength];
+    values[98] = tail[soundLength + 1];
+    return { label: match[1], values };
+  });
+}
+
+function compareTimedBoardProbe(instance) {
+  const labels = [
+    'below-99', 'warn-at-100', 'below-next-199', 'advance-at-200',
+    'advance-at-300', 'advance-at-400', 'advance-at-500', 'advance-at-600',
+    'advance-at-700', 'advance-at-800', 'advance-at-900', 'advance-at-1000',
+    'exact-limit-1100', 'over-limit-1200', 'disabled-limit', 'already-dead'
+  ];
+  const expectedRows = readTimedBoardProbe('TIMLIM.OUT', labels);
+  const status = instance.exports.run_player_time_limit_checks();
+  if (status !== 0) throw new Error(`Production timed-board player tick returned ${status}`);
+  const actual = new Int16Array(instance.exports.memory.buffer,
+    instance.exports.player_time_limit_output_ptr(), labels.length * 99);
+  for (let rowIndex = 0; rowIndex < expectedRows.length; rowIndex++) {
+    const expected = expectedRows[rowIndex].values;
+    for (let field = 0; field < expected.length; field++) {
+      const actualValue = actual[rowIndex * 99 + field];
+      if (actualValue !== expected[field]) {
+        const name = field >= 10 && field < 68 ? `message-byte-${field - 10}`
+          : field >= 71 && field < 97 ? `sound-byte-${field - 71}` : `field-${field}`;
+        throw new Error(`TIMLIM.OUT ${expectedRows[rowIndex].label} ${name} differs: production ${actualValue}, Turbo Pascal ${expected[field]}`);
+      }
+    }
+  }
+}
+
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
   const instance = await WebAssembly.instantiate(module, {
@@ -97,5 +154,6 @@ function compareProbe(instance, probe) {
     }
   ];
   for (const probe of probes) compareProbe(instance, probe);
-  console.log('Turbo Pascal versus production player ticks: movement, open and blocked paused moves, the following neutral player tick, five shooting cases, pause/sound keys, and both death cases match field-for-field.');
+  compareTimedBoardProbe(instance);
+  console.log('Turbo Pascal versus production player ticks: movement, open and blocked paused moves, the following neutral player tick, five shooting cases, pause/sound keys, both death cases, and all 16 timed-board countdown checkpoints match field-for-field.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

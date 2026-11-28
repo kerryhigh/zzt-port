@@ -314,6 +314,7 @@ $oopMovementArgs = @(
     '-Wl,--export=player_movement_output_ptr', '-Wl,--export=player_shoot_output_ptr',
     '-Wl,--export=player_key_output_ptr', '-Wl,--export=player_death_output_ptr',
     '-Wl,--export=player_paused_move_output_ptr',
+	'-Wl,--export=run_player_time_limit_checks', '-Wl,--export=player_time_limit_output_ptr',
     '-Wl,--export=run_oop_bind_reuse_addstat_checks',
 	'-Wl,--export=run_oop_bind_text_window_reuse_checks',
     '-Wl,--export=run_slime_tick_capture_checks', '-Wl,--export=slime_tick_output_ptr',

@@ -1595,6 +1595,7 @@ $stagedGame = $stagedGame.Replace(
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDTIK.PAS') -Destination (Join-Path $stageRoot 'SOUNDTIK.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDCLK.PAS') -Destination (Join-Path $stageRoot 'SOUNDCLK.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDCNT.PAS') -Destination (Join-Path $stageRoot 'SOUNDCNT.PAS')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TIMLIM.PAS') -Destination (Join-Path $stageRoot 'TIMLIM.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'GAMESCHD.PAS') -Destination (Join-Path $stageRoot 'GAMESCHD.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'INTEGPRB.PAS') -Destination (Join-Path $stageRoot 'INTEGPRB.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TITLEIN.PAS') -Destination (Join-Path $stageRoot 'TITLEIN.PAS')
@@ -1603,6 +1604,14 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'MOTIONIN.PAS') -Destination (Jo
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'COMBATIN.PAS') -Destination (Join-Path $stageRoot 'COMBATIN.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STATORD.PAS') -Destination (Join-Path $stageRoot 'STATORD.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BOARDPASSIN.PAS') -Destination (Join-Path $stageRoot 'BRDPASS.PAS')
+Write-Host 'Compiling and running the direct Turbo Pascal time-limit countdown probe: TIMLIM'
+Invoke-DosboxSession 'TIMLIM-COMPILE' @(
+    'TPC.EXE /B /EBIN /ISRC /USRC TIMLIM.PAS > TIMLIM-COMPILE.LOG'
+) 'max'
+if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'TIMLIM.EXE') -PathType Leaf)) {
+    throw "Turbo Pascal did not produce BIN\TIMLIM.EXE. See $stageRoot\TIMLIM-COMPILE.LOG."
+}
+Invoke-DosboxSession 'TIMLIM' @('BIN\TIMLIM.EXE') 'max'
 Write-Host 'Compiling and running direct Turbo Pascal sound-tick probe: SOUNDTIK'
 Invoke-DosboxSession 'SOUNDTIK' @(
     'TPC.EXE /B /EBIN /ISRC /USRC SOUNDTIK.PAS > SOUNDTIK.LOG',
@@ -2056,6 +2065,24 @@ $expectedOutputs = [ordered]@{
     'PLAYERDE.OUT' = @(
         'dead-space player 10 10 health 0 ammo 1 input 0 0 shift FALSE dir 1 0 stats 2 tick 0 block TRUE sound -1 0 tile0 2 0 p2 0 shot 18',
         'dead-existing-stat player 10 10 health 0 ammo 2 input 0 0 shift FALSE dir 0 0 stats 1 tick 0 block TRUE sound -1 0 tile0 36 255 p2 0 shot 0'
+    )
+    'TIMLIM.OUT' = @(
+        'below-99 0 0 100 10 10 4 31 0 0 "" -1 0 0 4 0',
+        'warn-at-100 1 100 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'below-next-199 1 100 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'advance-at-200 2 200 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'advance-at-300 3 300 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'advance-at-400 4 400 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'advance-at-500 5 500 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'advance-at-600 6 600 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'advance-at-700 7 700 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'advance-at-800 8 800 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'advance-at-900 9 900 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'advance-at-1000 10 1000 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'exact-limit-1100 11 1100 100 10 10 4 31 1 40 "Running out of time!" 3 1 14 64 6 69 6 64 6 53 6 64 6 69 6 64 10 4 0',
+        'over-limit-1200 0 1200 90 10 10 4 127 1 20 "Ouch!" 4 1 8 16 1 32 1 19 1 35 1 4 0',
+        'disabled-limit 0 0 100 10 10 4 31 0 0 "" -1 0 0 4 0',
+        'already-dead 0 0 0 10 10 4 31 1 0 " Game over  -  Press ESCAPE" -1 0 0 0 1'
     )
     'BEARPROB.OUT' = @('11 10 0 112', '10 11 0 112', '10 10 34 6')
     'MONPRB.OUT' = @(
@@ -3373,6 +3400,6 @@ finally {
     Pop-Location
 }
 
-$directProbeCount = $probeFiles.Count + 98 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, and the BIOS/PIT handoff probe.
-Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
+$directProbeCount = $probeFiles.Count + 100 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
+Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"
