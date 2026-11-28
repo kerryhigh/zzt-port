@@ -4,10 +4,10 @@
   ],
   "verification": {
     "date": "2026-11-28",
-    "root_revision": "c5d838c06c46bea9685f15b94dfef55a79a39f51",
+    "root_revision": "29a84a4a359581bc44a75a570f93bcefaee5aa27",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run on local tested source commit c5618476a04efd47040073cd075521fa108f6bde (tree b5b5c3f17f17fb678d0942412eca9fca4547e254), published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51: 156 direct Pascal sessions (59 standard, 97 standalone), 81/81 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). F07 directly checked GAME.PAS:1515 and :1564 Random(100) callers (results 17 and 59); all F07 checkpoints matched production. SoundInitDrumTable matched all 50 source-ordered RNG ranges/results, final RandSeed words, and 56 played production frequencies; DrawPlayerSurroundings matched 77/77 fields. Zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run on local tested source commit 73679f6dbc128ce8a027466af57ce75c6421046a (tree cfae3aeae5e9fd912bbe8fa973f0dc7857961a68), published mirror 29a84a4a359581bc44a75a570f93bcefaee5aa27: 157 direct Pascal sessions (60 standard, 97 standalone), 82/82 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). The direct GamePrintRegisterMessage RNG caller matched 16/16 message choices and 32/32 seed words across seeds 0..15. F07 directly checked GAME.PAS:1515 and :1564 Random(100) callers (results 17 and 59); all integrated checkpoints matched production. Zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
     "brd_short_read_probe": {
@@ -244,16 +244,16 @@
       "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64."
     },
     "direct_pascal": {
-      "sessions": 156,
-      "standard_programs": 59,
+      "sessions": 157,
+      "standard_programs": 60,
       "standalone_sessions": 97,
-      "session_result": "156 direct Turbo Pascal 5.5 compile/run sessions passed on published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51 (local tested source commit c5618476a04efd47040073cd075521fa108f6bde; tree b5b5c3f17f17fb678d0942412eca9fca4547e254)."
+      "session_result": "157 direct Turbo Pascal 5.5 compile/run sessions passed on published mirror 29a84a4a359581bc44a75a570f93bcefaee5aa27 (local tested source commit 73679f6dbc128ce8a027466af57ce75c6421046a; tree cfae3aeae5e9fd912bbe8fa973f0dc7857961a68), including the direct GamePrintRegisterMessage Random(4) caller probe."
     },
     "direct_differential_comparisons": {
-      "configured": 81,
-      "passed": 81,
+      "configured": 82,
+      "passed": 82,
       "failed": 0,
-      "result": "81/81 configured direct Pascal-to-production comparison invocations passed on published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51 (local tested source commit c5618476a04efd47040073cd075521fa108f6bde, tree b5b5c3f17f17fb678d0942412eca9fca4547e254). The existing F07 comparison additionally asserts GAME.PAS:1515 and :1564 Random(100) caller values (17 and 59) against their compiled-Pascal state snapshots and production state. SoundInitDrumTable matched all 50 RNG range/value calls and both final RandSeed words plus four production drum patterns / 56 played frequencies; DrawPlayerSurroundings matched all seven Random(7) outcomes / 77 fields; seeded RNG primitive matched 224 draws / 1,344 fields; OOP random direction callers matched 66/66 fields; GenerateTransitionTable matched 1,500 coordinates and both final seed words (3,002/3,002 fields); aligned-axis Centipede callers matched 34/34 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
+      "result": "82/82 configured direct Pascal-to-production comparison invocations passed on published mirror 29a84a4a359581bc44a75a570f93bcefaee5aa27 (local tested source commit 73679f6dbc128ce8a027466af57ce75c6421046a, tree cfae3aeae5e9fd912bbe8fa973f0dc7857961a68). REGMSG directly checked 16 GamePrintRegisterMessage choices and 32 RandSeed words against the shared production PRNG. F07 still checks GAME.PAS:1515 and :1564 Random(100) callers (17 and 59) against complete production state. Existing SoundInitDrumTable, DrawPlayerSurroundings, RNG-vector, OOP random-direction, transition-table, and Centipede caller comparisons remain green. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2288,7 +2288,7 @@
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
       "E2-02: complete the frozen byte/error boundary matrix for all four formats, including per-field serialization cases, applicable truncation boundaries, returned errors, reset/preservation, and untouched-buffer suffix comparisons. The six-case empty/one-byte-header and 0-3-byte-payload EditorTransferBoard matrix, five-value signed .BRD and nine-field .SAV boundary differentials, .BRD stat counts 0/1/149/150 (10,660 payload bytes matched) and .SAV/.ZZT WorldSave board counts 0/1/99/100 (8 full files / 467,992 bytes matched), strings, Boolean/reserved records, and one shared-script DataLen=-2 alias record (2,025 bytes matched), .SAV Boolean/reserved records, embedded NUL and CP437 00/80/82/FF bytes in all 13 WorldSave strings per .SAV/.ZZT file, including all ten flags, and .SAV/.ZZT stale-tail records covering four strings each (26,465 bytes matched per file), now have D/DP evidence; keep E2-02 open until the remaining frozen matrix passes.",
       "E2-03: finish lifecycle-transition cases and the exact transition pass gate. Player-abort decisions, accepted-abort boundary (22/22), refused No/Escape aftermath (44/44), the title-P refused-abort/zero-speed-cycle/accepted-abort/return-to-title route (3 checkpoints / 10,242 fields), six edge-callback outcomes (60/60 under service stubs) plus six full production board-edge routes (60/60 through actual BoardChange, serialized BoardClose/Open, call-stack continuation, and BoardEnter), title quit, unsupported-version refusal, empty-file refusal, cancel/retry, and missing-world reload now have partial D/DP evidence; remaining save/return outcomes and the broader successful/refused board/world transition matrix remain mandatory.",
-      "E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has 29/29 RNG source sites mapped and 28/29 directly verified; GAME.PAS:1699, DOS-time Randomize seeding, and the register-message production mapping remain mandatory. The Centipede aligned-axis branches at ELEMENTS.PAS:205/:208 now have direct D/DP evidence; two of these three remaining sites have integrated-only support under E2-10.",
+      "E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has direct evidence for all 29/29 Random call sites; DOS-time Randomize seeding and unresolved timer callers remain mandatory. The Centipede aligned-axis branches, register-message Random(4) selection, and DrawPlayerSurroundings caller now have direct D/DP evidence; integrated-only support remains credited only under E2-10.",
       "E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.",
       "E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record."
     ],
@@ -2361,7 +2361,8 @@
       "E2-02 .SAV header truncation follow-up passed in the clean 2026-11-27 run: direct compiled Pascal GameTitleLoop R rejected a 511-byte RESTORE.SAV; production returned ZOO_ERROR_INVAL (-2), 3,384/3,386 comparable fields matched, and there were zero unexplained differences. The new comparator is the 75th configured differential. The 54-case inventory is unchanged and E2-02 remains partial. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md.",
       "E2-02 direct .ZZT partial board-length D/DP comparison passed in the clean 2026-11-27 Turbo Pascal 5.5/DOSBox-X run on source commit b617c48eb25969a03add95f887ae0aca1a115b76: SHORTLEN.PAS and shared zoo_world_load matched all six captured values (load=1, BoardCount=15, CurrentBoard=0, IsSave=0, BoardLen[1]=0x0110, data present) using the exact 1,650-byte PARTLEN.ZZT (SHA-256 76ec912c33de4d742133a6f6016270f106295ad86033c9235f029dbdfde6ac5f). Full run: 150 sessions, 75/75 configured comparisons, F01-F10, exit 0. Existing 54-case inventory unchanged; E2-02 remains partial. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md.",
       "E2-02 full .ZZT WorldLoad short-payload D/DP case passed in the clean 2026-11-27 run on published commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7: SHORTRD.PAS and shared zoo_world_load matched ten deterministic values using PARTIAL.ZZT (1655 bytes; SHA-256 e682eccedf1bb6dbd4c13a5d53eaf710dd0fb5c19be3eb747f444c32e2f083eb). The allocator-dependent unread tail was excluded. Full runner: 150 direct sessions, 75/75 configured comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Existing E2-02-AC001/AC002 only; no blocker or fixture-corpus completion credit. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-short-payload.md.",
-      "E2-07: the existing F07 compiled-Pascal replay now directly verifies the GamePlayLoop Random(100) callers at GAME.PAS:1515 and :1564 (CurrentTick 17 and 59) against shared production state. Full clean verification passed on local commit c5618476a04efd47040073cd075521fa108f6bde (published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51): 156 sessions, 81/81 comparisons, F01-F10 / 238 checkpoints / 824,821 state fields / 169 cycles, zero unexplained differences. Direct RNG caller coverage is 28/29; GAME.PAS:1699 and DOS-time Randomize remain open. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md."
+      "E2-07: the existing F07 compiled-Pascal replay now directly verifies the GamePlayLoop Random(100) callers at GAME.PAS:1515 and :1564 (CurrentTick 17 and 59) against shared production state. Full clean verification passed on local commit c5618476a04efd47040073cd075521fa108f6bde (published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51): 156 sessions, 81/81 comparisons, F01-F10 / 238 checkpoints / 824,821 state fields / 169 cycles, zero unexplained differences. Direct RNG caller coverage is 28/29; GAME.PAS:1699 and DOS-time Randomize remain open. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md.",
+      "E2-07: compiled-Pascal GamePrintRegisterMessage Random(4) selection at GAME.PAS:1699 matched the shared production PRNG for 16/16 seeds, all four END resource names, and 32/32 resulting RandSeed words. The full clean run passed 157 direct sessions, 82/82 comparisons, F01-F10 / 238 checkpoints / 824,821 fields / 169 cycles, zero unexplained differences; direct caller coverage is now 29/29. The shutdown text/file/key-wait adapter is explicitly out of Engine 2.0 scope; DOS-time Randomize remains open. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2397,9 +2398,7 @@
     "unresolved_compatibility_questions": [
       "Do any supported ZZT operation cases expose materially different serialized or editor state across the remaining controlled allocator histories and truncation boundaries? The single-byte 03 short-header behavior is now directly captured for one documented allocator setup; broader matrix comparisons will determine whether further mandatory cases are needed.",
       "When the original GamePlayLoop reaches a board whose WorldLoad record was absent and BoardLen is zero, does controlled Turbo Pascal heap state yield any stable board-entry behavior that production must preserve, or is the BoardOpen read outside the zero-length allocation environment-dependent?",
-      "What deterministic BIOS-time input and initial RandSeed does the original Randomize/time-seed path produce under controlled DOS conditions, and how should production compare that environment-dependent seed while preserving gameplay decisions?",
-      "Does GAME.PAS:1699 GamePrintRegisterMessage exist in the intended shared production behavior, or is it an unimplemented compatibility path? No matching LibZoo production routine is currently mapped.",
-      "How do the randomized SOUNDS.PAS drum-table assignments at lines 118, 121, 128, and 130 correspond to LibZoo's static zoo_sound_drums table, including their RNG state effects?"
+      "What deterministic BIOS-time input and initial RandSeed does the original Randomize/time-seed path produce under controlled DOS conditions, and how should production compare that environment-dependent seed while preserving gameplay decisions?"
     ],
     "production_only_regression_results": {
       "configured_targeted_cases": 2,
@@ -2434,19 +2433,19 @@
     "latest_attempt": {
       "date": "2026-11-28",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'",
-      "source_revision": "c5618476a04efd47040073cd075521fa108f6bde",
+      "source_revision": "73679f6dbc128ce8a027466af57ce75c6421046a",
       "full_pascal_runner_exit_code": 0,
-      "direct_pascal_sessions_passed": 156,
-      "configured_differentials_passed": 81,
+      "direct_pascal_sessions_passed": 157,
+      "configured_differentials_passed": 82,
       "configured_differentials_failed": 0,
       "failure": null,
-      "staging_boundary_intervention": "BRDXFER uses original ZZT {$M 49152,163840,655360} memory limits. Staged EDITOR.PAS supplies prompt values and, only for SHORTHD, allocates a 60,000-byte sink before import then frees it just after BoardClose within the original EditorTransferBoard routine to control allocator reuse. Staged GAME.PAS substitutes only the post-Escape state at the TextWindowSelect acknowledgement boundary. The original file reads, IOResult behavior, DisplayIOError to acknowledgement, BoardOpen, and editor cleanup remain. The controlled short-header output is included among the 150 manifest-counted sessions (the runner printed 149 before its count formula was corrected). WORLDSAV additionally copies serialized board 0 into unique Pascal allocations for board IDs 1..100 before the WorldSave count-boundary cases, because the original save frees and replaces its current board buffer. WORLDSAV also writes ZZT files from the same raw Boolean Move values used by the SAV cases; production checks raw IsSave/Keys bytes and the reserved pattern without normalizing them. WORLDSAV additionally writes CP437.ZZT with raw 80/82/FF bytes in the world name, first flag, current board name, and message; the original WorldSave routine writes the file without gameplay hooks. WORLDSAV additionally writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true, each containing raw 80/82/FF bytes in the world name, first flag, current board name, and message; both are emitted by the original WorldSave routine. WORLDSAV writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true; both files contain embedded NUL and CP437 bytes 00/80/82/FF in the world name, all ten flags, current board name, and message, produced by the original WorldSave routine. TITLEIN mode T writes a 511-byte .SAV and runs the original GameTitleLoop R path; the staged TextWindow hook injects Escape only at the existing error-dialog acknowledgement. SHORTLEN.PAS initializes board 1 with prior length 0x0100 and an allocated buffer, then calls original WorldLoad with the generated one-byte-short length fixture. The production wrapper seeds equivalent state and receives the exact Pascal-generated PARTLEN.ZZT; only output capture is added. FULLLOAD.PAS initializes BoardData[1..MAX_BOARD] to nil, runs the unmodified original WorldLoad on the generated FULLFILE.ZZT, and captures deterministic state plus pointer-presence flags; no Pascal gameplay routine is patched. FULLLOAD.PAS additionally captures the full Pascal BoardClose board-0 record. The production comparator calls zoo_world_load then zoo_world_save and compares the external board-0 record from the saved world; LibZoo's private internal buffer is not treated as a DOS file record.",
+      "staging_boundary_intervention": "BRDXFER uses original ZZT {$M 49152,163840,655360} memory limits. Staged EDITOR.PAS supplies prompt values and, only for SHORTHD, allocates a 60,000-byte sink before import then frees it just after BoardClose within the original EditorTransferBoard routine to control allocator reuse. Staged GAME.PAS substitutes only the post-Escape state at the TextWindowSelect acknowledgement boundary. The original file reads, IOResult behavior, DisplayIOError to acknowledgement, BoardOpen, and editor cleanup remain. The controlled short-header output is included among the 150 manifest-counted sessions (the runner printed 149 before its count formula was corrected). WORLDSAV additionally copies serialized board 0 into unique Pascal allocations for board IDs 1..100 before the WorldSave count-boundary cases, because the original save frees and replaces its current board buffer. WORLDSAV also writes ZZT files from the same raw Boolean Move values used by the SAV cases; production checks raw IsSave/Keys bytes and the reserved pattern without normalizing them. WORLDSAV additionally writes CP437.ZZT with raw 80/82/FF bytes in the world name, first flag, current board name, and message; the original WorldSave routine writes the file without gameplay hooks. WORLDSAV additionally writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true, each containing raw 80/82/FF bytes in the world name, first flag, current board name, and message; both are emitted by the original WorldSave routine. WORLDSAV writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true; both files contain embedded NUL and CP437 bytes 00/80/82/FF in the world name, all ten flags, current board name, and message, produced by the original WorldSave routine. TITLEIN mode T writes a 511-byte .SAV and runs the original GameTitleLoop R path; the staged TextWindow hook injects Escape only at the existing error-dialog acknowledgement. SHORTLEN.PAS initializes board 1 with prior length 0x0100 and an allocated buffer, then calls original WorldLoad with the generated one-byte-short length fixture. The production wrapper seeds equivalent state and receives the exact Pascal-generated PARTLEN.ZZT; only output capture is added. FULLLOAD.PAS initializes BoardData[1..MAX_BOARD] to nil, runs the unmodified original WorldLoad on the generated FULLFILE.ZZT, and captures deterministic state plus pointer-presence flags; no Pascal gameplay routine is patched. FULLLOAD.PAS additionally captures the full Pascal BoardClose board-0 record. The production comparator calls zoo_world_load then zoo_world_save and compares the external board-0 record from the saved world; LibZoo's private internal buffer is not treated as a DOS file record. REGMSG adds a staging-only WriteLn capture after the original GamePrintRegisterMessage Random(4) expression; the direct probe sets EntryCount=0 so no DOS resource-file/display/key-wait behavior is substituted or exercised.",
       "integrated_pascal_probe": "F10IN.PAS; direct malformed WorldLoad, fallback WorldCreate, HighScoresLoad/Add/Save, original GamePlayLoop, and SAV reload",
       "integrated_differential_command": "Run compare-integrated-gameplay.js for F10 against the shared malformed-world/gameplay/high-score replay harness.",
       "integrated_differential_exit_code": 0,
       "integrated_diagnostic_negative_control_exit_code": 0,
       "runtime_compatibility_exit_code": 0,
-      "status": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run on published source commit b204b95708cc0d69cac582e2b7106bf678265695 (local 7b3fe1c643e777363364a36699c42141e05ec33c; tree 76b97997d67d1e8dfc3e3bc676f19e3b042d2ba3): 150 direct Pascal sessions (55 standard, 95 standalone), 75/75 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). The .HI high-score verifier matched all 1,590 prefix lengths 0..1,589 and all 2,528,100 resulting table bytes; high-score comparisons total 1,606 with zero differences. The full-load missing-trailing-board case matched seven deterministic WorldLoad fields and all 1,135 on-disk current-board bytes through production WorldSave; GetMem(0) presence remains a separate allocation observation. The 511-byte title-R .SAV refusal matched 3,384/3,386 comparable fields. Serialization, runtime, lifecycle, editor, and integrated checks passed; no unexplained comparable mismatch; full runner exit code 0.",
+      "status": "passed",
       "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. The public record omits the user-specific absolute path and records the observed tool version and executable SHA-256.",
       "integrated_checkpoint_count": 238,
       "integrated_state_fields_compared": 824821,
@@ -3039,8 +3038,8 @@
       "accepted_abort_loop_fields_compared": 22,
       "accepted_abort_loop_differences": 0,
       "accepted_abort_loop_comparison_exit_code": 0,
-      "direct_pascal_standalone_sessions_passed": 95,
-      "direct_pascal_standard_programs_passed": 55,
+      "direct_pascal_standalone_sessions_passed": 97,
+      "direct_pascal_standard_programs_passed": 60,
       "title_refused_abort_return_comparison_exit_code": 0,
       "title_refused_abort_return_checkpoints": 3,
       "title_refused_abort_return_state_fields_compared": 10242,
@@ -3436,7 +3435,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-brd-boolean-reserved.md"
       },
-      "configured_comparator_invocations": 75,
+      "configured_comparator_invocations": 82,
       "integrated_fixtures_completed": 10,
       "integrated_checkpoint_total": 238,
       "integrated_state_field_total": 824821,
@@ -3490,7 +3489,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-cp437-strings.md"
       },
-      "verified_tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
+      "verified_tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
       "brd_transfer_cases_passed": 6,
       "integrated_fixture_ids_completed": [
         "E2-10-F01",
@@ -3507,8 +3506,8 @@
       "integrated_logical_cycles": 169,
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "The prior short-header run printed 149 because the former standalone count formula used +94. The formula is now +95, and this clean run printed the manifest-backed total of 150 (55 standard + 95 standalone); no test behavior or expected result changed.",
-      "local_source_revision": "7b3fe1c643e777363364a36699c42141e05ec33c",
-      "source_tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
+      "local_source_revision": "73679f6dbc128ce8a027466af57ce75c6421046a",
+      "source_tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -3612,8 +3611,8 @@
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
       "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
-      "published_revision": "c5d838c06c46bea9685f15b94dfef55a79a39f51",
-      "tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
+      "published_revision": "29a84a4a359581bc44a75a570f93bcefaee5aa27",
+      "tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
       "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
       "draw_surroundings_rng_fields_matched": 77,
       "draw_surroundings_rng_fields_compared": 77,
@@ -3644,6 +3643,122 @@
         "focused_rerun_exit_code": 0,
         "focused_rerun_not_counted_as_extra_full_suite_comparison": true,
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md"
+      },
+      "register_message_rng_caller_differential": {
+        "acceptance_case": "E2-07-RNG-GAME-1699",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1699",
+        "source_text": "s := 'END' + Chr(49 + Random(4)) + '.MSG';",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_next via tools/runtime-compat/rng.c::rng_vector_next",
+        "probe": "tools/pascal-compat/REGMSG.PAS",
+        "production_comparator": "tools/pascal-compat/compare-register-message.js",
+        "seed_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "message_names_compared": 16,
+        "message_names_matched": 16,
+        "seed_words_compared": 32,
+        "seed_words_matched": 32,
+        "field_differences": 0,
+        "unique_message_names": [
+          "END1.MSG",
+          "END2.MSG",
+          "END3.MSG",
+          "END4.MSG"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/REGMSG.OUT",
+          "size_bytes": 630,
+          "sha256": "3a594bcd51793fa1a81d1d09a1414a4ea19bdf887f6d169be003cab1a4d3d675",
+          "retained_in_repository": false,
+          "seed_values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "message_names_compared": 16,
+          "message_names_matched": 16,
+          "seed_words_compared": 32,
+          "seed_words_matched": 32,
+          "field_differences": 0,
+          "unique_message_names": [
+            "END1.MSG",
+            "END2.MSG",
+            "END3.MSG",
+            "END4.MSG"
+          ],
+          "representative_results": [
+            {
+              "seed": 0,
+              "message": "END1.MSG",
+              "randseed_low_high": [
+                1,
+                0
+              ]
+            },
+            {
+              "seed": 2,
+              "message": "END2.MSG",
+              "randseed_low_high": [
+                2059,
+                4113
+              ]
+            },
+            {
+              "seed": 4,
+              "message": "END3.MSG",
+              "randseed_low_high": [
+                4117,
+                8226
+              ]
+            },
+            {
+              "seed": 6,
+              "message": "END4.MSG",
+              "randseed_low_high": [
+                6175,
+                12339
+              ]
+            }
+          ],
+          "oracle_interventions": [
+            "The direct probe calls the compiled original GamePrintRegisterMessage for RandSeed values 0 through 15; the original Random(4) call and filename expression are unchanged.",
+            "The verifier applies a staging-only WriteLn output-capture hook immediately after the original expression.",
+            "The probe sets ResourceDataHeader.EntryCount=0 so the DOS resource-file, VideoWriteText, and key-wait presentation path is not entered; this isolates the caller selection and RNG state transition.",
+            "The production comparator invokes the shared zoo_random_next primitive with max=4 and checks the same resource-name mapping and resulting seed words; it does not substitute a UI model."
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md",
+        "scope_note": "This call runs after SoundUninstall/VideoUninstall and only chooses a shutdown registration resource. The RNG choice is checked; resource-file reading, cell rendering, and key wait are presentation-adapter behavior outside Engine 2.0."
       }
     },
     "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. This public record omits its user-specific absolute path; identify the executable by the version and SHA-256 in toolchain.",
@@ -5306,7 +5421,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
+    "source_tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5365,8 +5480,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "c5618476a04efd47040073cd075521fa108f6bde",
-    "verified_tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
+    "local_source_revision": "73679f6dbc128ce8a027466af57ce75c6421046a",
+    "verified_tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5661,9 +5776,9 @@
     "rng_seed_vector_differential": {
       "acceptance_case": "E2-07-AC003",
       "verification_date": "2026-11-28",
-      "source_revision": "c5618476a04efd47040073cd075521fa108f6bde",
-      "published_code_revision": "c5d838c06c46bea9685f15b94dfef55a79a39f51",
-      "tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
+      "source_revision": "73679f6dbc128ce8a027466af57ce75c6421046a",
+      "published_code_revision": "29a84a4a359581bc44a75a570f93bcefaee5aa27",
+      "tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
       "evidence_class": "D+DP",
       "result": "passed",
       "seed_count": 16,
@@ -5717,8 +5832,8 @@
       "call_site_inventory": {
         "source_mapped": 29,
         "total": 29,
-        "direct_D_DP": 28,
-        "pending_direct": 1,
+        "direct_D_DP": 29,
+        "pending_direct": 0,
         "direct_ids": [
           "E2-07-RNG-ELEMENTS-0090",
           "E2-07-RNG-ELEMENTS-0113",
@@ -5741,6 +5856,7 @@
           "E2-07-RNG-GAME-1289",
           "E2-07-RNG-GAME-1515",
           "E2-07-RNG-GAME-1564",
+          "E2-07-RNG-GAME-1699",
           "E2-07-RNG-OOP-0143",
           "E2-07-RNG-OOP-0145",
           "E2-07-RNG-OOP-0158",
@@ -5749,9 +5865,7 @@
           "E2-07-RNG-SOUNDS-0128",
           "E2-07-RNG-SOUNDS-0130"
         ],
-        "pending_ids": [
-          "E2-07-RNG-GAME-1699"
-        ],
+        "pending_ids": [],
         "evidence": "tools/compatibility/acceptance_inventory.json source_inventory.rng_call_sites",
         "integrated_support": 2,
         "integrated_ids": [
@@ -5765,7 +5879,7 @@
           "E2-07-RNG-OOP-0158"
         ]
       },
-      "limitations": "The fixed-seed primitive vector passes. Direct caller evidence now covers 28/29 frozen sites; only GAME.PAS:1699 remains without D/DP evidence and it has no mapped LibZoo production routine. F07 directly checks the original GamePlayLoop start/resume calls. The four SoundInitDrumTable assignments now match the randomized Pascal initialization's draws, final RandSeed words, and played production frequencies. DOS-time Randomize seeding remains pending.",
+      "limitations": "The fixed-seed primitive vector passes, and direct caller evidence covers all 29/29 frozen Random call sites. The GAME.PAS:1699 Random(4) resource-name choice directly matches the shared production PRNG; its final DOS text/resource/key-wait presentation is excluded from Engine 2.0. DOS-time Randomize seeding remains pending.",
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-rng-seed-vector.md",
       "oop_random_direction_caller_differential": {
         "acceptance_cases": [
@@ -6074,11 +6188,9 @@
         "tree_sha": "c0a44290ba7d5d857902634434d3e3d4acf76a1c",
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md"
       },
-      "direct_caller_sites_matched": 28,
+      "direct_caller_sites_matched": 29,
       "direct_caller_sites_total": 29,
-      "pending_direct_caller_sites": [
-        "E2-07-RNG-GAME-1699"
-      ],
+      "pending_direct_caller_sites": 0,
       "sound_drum_initialization_differential": {
         "acceptance_cases": [
           "E2-07-RNG-SOUNDS-0118",
@@ -6182,7 +6294,7 @@
         "tree_sha": "b5bb4ec30177876907e835c82cd9464f3055fb60",
         "full_suite": {
           "exit_code": 0,
-          "direct_pascal_sessions": 156,
+          "direct_pascal_sessions": 157,
           "standard_probes": 59,
           "standalone_sessions": 97,
           "direct_differentials_passed": 81,
@@ -6191,7 +6303,11 @@
           "integrated_checkpoints": 238,
           "integrated_state_fields": 824821,
           "integrated_logical_cycles": 169,
-          "unexplained_mismatches": 0
+          "unexplained_mismatches": 0,
+          "standard_sessions": 60,
+          "configured_comparisons": 82,
+          "configured_comparisons_passed": 82,
+          "unexplained_comparable_mismatches": 0
         },
         "focused_post_suite_comparator": {
           "command": "node tools/pascal-compat/compare-drum-table.js build/pascal-compat-verification/DRUMRNG.OUT build/runtime-compatibility/sound_tick.wasm",
@@ -6253,20 +6369,144 @@
         },
         "full_clean_suite": {
           "exit_code": 0,
-          "direct_pascal_sessions": 156,
+          "direct_pascal_sessions": 157,
           "configured_differentials": 81,
           "configured_differentials_passed": 81,
           "integrated_fixtures": "F01-F10",
           "checkpoints": 238,
           "state_fields": 824821,
           "logical_cycles": 169,
-          "unexplained_mismatches": 0
+          "unexplained_mismatches": 0,
+          "standard_sessions": 60,
+          "standalone_sessions": 97,
+          "configured_comparisons": 82,
+          "configured_comparisons_passed": 82,
+          "integrated_checkpoints": 238,
+          "integrated_state_fields": 824821,
+          "integrated_logical_cycles": 169,
+          "unexplained_comparable_mismatches": 0
         },
         "oracle_source_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
         "source_revision": "c5618476a04efd47040073cd075521fa108f6bde",
         "published_code_revision": "c5d838c06c46bea9685f15b94dfef55a79a39f51",
         "tree_sha": "b5b5c3f17f17fb678d0942412eca9fca4547e254",
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md"
+      },
+      "register_message_caller_differential": {
+        "acceptance_case": "E2-07-RNG-GAME-1699",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1699",
+        "source_text": "s := 'END' + Chr(49 + Random(4)) + '.MSG';",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_next via tools/runtime-compat/rng.c::rng_vector_next",
+        "probe": "tools/pascal-compat/REGMSG.PAS",
+        "production_comparator": "tools/pascal-compat/compare-register-message.js",
+        "seed_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "message_names_compared": 16,
+        "message_names_matched": 16,
+        "seed_words_compared": 32,
+        "seed_words_matched": 32,
+        "field_differences": 0,
+        "unique_message_names": [
+          "END1.MSG",
+          "END2.MSG",
+          "END3.MSG",
+          "END4.MSG"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/REGMSG.OUT",
+          "size_bytes": 630,
+          "sha256": "3a594bcd51793fa1a81d1d09a1414a4ea19bdf887f6d169be003cab1a4d3d675",
+          "retained_in_repository": false,
+          "seed_values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "message_names_compared": 16,
+          "message_names_matched": 16,
+          "seed_words_compared": 32,
+          "seed_words_matched": 32,
+          "field_differences": 0,
+          "unique_message_names": [
+            "END1.MSG",
+            "END2.MSG",
+            "END3.MSG",
+            "END4.MSG"
+          ],
+          "representative_results": [
+            {
+              "seed": 0,
+              "message": "END1.MSG",
+              "randseed_low_high": [
+                1,
+                0
+              ]
+            },
+            {
+              "seed": 2,
+              "message": "END2.MSG",
+              "randseed_low_high": [
+                2059,
+                4113
+              ]
+            },
+            {
+              "seed": 4,
+              "message": "END3.MSG",
+              "randseed_low_high": [
+                4117,
+                8226
+              ]
+            },
+            {
+              "seed": 6,
+              "message": "END4.MSG",
+              "randseed_low_high": [
+                6175,
+                12339
+              ]
+            }
+          ],
+          "oracle_interventions": [
+            "The direct probe calls the compiled original GamePrintRegisterMessage for RandSeed values 0 through 15; the original Random(4) call and filename expression are unchanged.",
+            "The verifier applies a staging-only WriteLn output-capture hook immediately after the original expression.",
+            "The probe sets ResourceDataHeader.EntryCount=0 so the DOS resource-file, VideoWriteText, and key-wait presentation path is not entered; this isolates the caller selection and RNG state transition.",
+            "The production comparator invokes the shared zoo_random_next primitive with max=4 and checks the same resource-name mapping and resulting seed words; it does not substitute a UI model."
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md",
+        "scope_note": "This call runs after SoundUninstall/VideoUninstall and only chooses a shutdown registration resource. The RNG choice is checked; resource-file reading, cell rendering, and key wait are presentation-adapter behavior outside Engine 2.0."
       }
     },
     "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"

@@ -1247,7 +1247,10 @@
         "tools/runtime-compat/rng.c::run_rng_checks",
         "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md",
         "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md",
-        "tools/pascal-compat/compare-integrated-gameplay.js (F07 caller assertions)"
+        "tools/pascal-compat/compare-integrated-gameplay.js (F07 caller assertions)",
+        "tools/pascal-compat/REGMSG.PAS",
+        "tools/pascal-compat/compare-register-message.js",
+        "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/RNGVEC.OUT",
@@ -1257,7 +1260,7 @@
         "draws_matched": 224,
         "numeric_fields_matched": 1344,
         "field_differences": 0,
-        "caller_output_note": "Direct caller evidence now covers 28/29 sites; only E2-07-RNG-GAME-1699 lacks direct D/DP evidence. The F07 start/resume sites at GAME.PAS:1515 and :1564 have both direct caller checks and integrated support; F07 is still counted only once under E2-10. The aligned-axis Centipede branches match 34/34 fields; DrawPlayerSurroundings exercises all Random(7) outcomes and matches 77/77 fields; SoundInitDrumTable matches all 50 RNG draws/final state words and all four played drum patterns (56/56 frequencies). GenerateTransitionTable directly matched all 1,500 coordinates and both final RandSeed words.",
+        "caller_output_note": "Direct caller evidence covers all 29/29 frozen sites. GAME.PAS:1699 now directly compares 16 GamePrintRegisterMessage END resource choices and 32 resulting RandSeed words with the shared production PRNG; the resource-file/display/key-wait adapter is excluded from Engine 2.0. F07 caller assertions are supported by integrated state and remain credited under E2-10 only. The aligned-axis Centipede branches, DrawPlayerSurroundings, SoundInitDrumTable, GenerateTransitionTable, and OOP random-direction sites retain their direct evidence. DOS-time Randomize seeding remains pending.",
         "oop_random_direction_callers": {
           "path": "build/pascal-compat-verification/OOPRND.OUT",
           "size_bytes": 173,
@@ -1598,15 +1601,90 @@
             "scope": "Confirmed the added reverse-state inference recovers startup RandSeed zero; this focused rerun is not counted as an additional full-suite comparison."
           },
           "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md"
+        },
+        "register_message_caller_differential": {
+          "path": "build/pascal-compat-verification/REGMSG.OUT",
+          "size_bytes": 630,
+          "sha256": "3a594bcd51793fa1a81d1d09a1414a4ea19bdf887f6d169be003cab1a4d3d675",
+          "retained_in_repository": false,
+          "seed_values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "message_names_compared": 16,
+          "message_names_matched": 16,
+          "seed_words_compared": 32,
+          "seed_words_matched": 32,
+          "field_differences": 0,
+          "unique_message_names": [
+            "END1.MSG",
+            "END2.MSG",
+            "END3.MSG",
+            "END4.MSG"
+          ],
+          "representative_results": [
+            {
+              "seed": 0,
+              "message": "END1.MSG",
+              "randseed_low_high": [
+                1,
+                0
+              ]
+            },
+            {
+              "seed": 2,
+              "message": "END2.MSG",
+              "randseed_low_high": [
+                2059,
+                4113
+              ]
+            },
+            {
+              "seed": 4,
+              "message": "END3.MSG",
+              "randseed_low_high": [
+                4117,
+                8226
+              ]
+            },
+            {
+              "seed": 6,
+              "message": "END4.MSG",
+              "randseed_low_high": [
+                6175,
+                12339
+              ]
+            }
+          ],
+          "oracle_interventions": [
+            "The direct probe calls the compiled original GamePrintRegisterMessage for RandSeed values 0 through 15; the original Random(4) call and filename expression are unchanged.",
+            "The verifier applies a staging-only WriteLn output-capture hook immediately after the original expression.",
+            "The probe sets ResourceDataHeader.EntryCount=0 so the DOS resource-file, VideoWriteText, and key-wait presentation path is not entered; this isolates the caller selection and RNG state transition.",
+            "The production comparator invokes the shared zoo_random_next primitive with max=4 and checks the same resource-name mapping and resulting seed words; it does not substitute a UI model."
+          ]
         }
       },
-      "verification_result": "Partial, 2026-11-28: the fixed-seed primitive matched 224/224 draws and 1,344/1,344 numeric fields. Direct caller evidence covers 28/29 frozen sites. F07 directly verified GAME.PAS:1515 (CurrentTick 17) and :1564 (CurrentTick 59) from the original compiled GamePlayLoop; both caller results and RandSeed state match the complete production differential. Direct caller evidence also covers all 50 SoundInitDrumTable RNG calls/final words and four production patterns / 56 frequencies, all seven DrawPlayerSurroundings Random(7) outcomes / 77 fields, both aligned-axis Centipede Random(10) branches / 34 fields, six OOP random-direction snapshots / 66 fields, and GenerateTransitionTable / 3,002 fields. Only GAME.PAS:1699 lacks direct D/DP caller evidence and has no production mapping. DOS-time Randomize seeding remains separately pending. The clean suite passed 156 direct Pascal sessions, 81/81 configured differentials, and F01-F10 at 238 checkpoints, 824,821 state fields, and 169 logical cycles, with zero unexplained comparable mismatches. See the per-caller evidence documents.",
+      "verification_result": "Partial, 2026-11-28: the fixed-seed primitive matched 224/224 draws and 1,344/1,344 numeric fields. Direct caller evidence now covers 29/29 frozen RNG sites, including 16/16 direct compiled-Pascal GamePrintRegisterMessage resource-name selections and both resulting RandSeed words against the shared production PRNG. The file/display/key-wait portion of GamePrintRegisterMessage is a post-shutdown presentation adapter excluded from Engine 2.0; its RNG draw remains covered. F07 directly verifies GAME.PAS:1515 and :1564; SoundInitDrumTable, DrawPlayerSurroundings, both aligned-axis Centipede branches, OOP random-direction callers, and GenerateTransitionTable retain their direct evidence. DOS-time Randomize seeding remains pending. The clean suite passed 157 direct Pascal sessions, 82/82 configured differentials, and F01-F10 at 238 checkpoints, 824,821 state fields, and 169 logical cycles, with zero unexplained comparable mismatches. See the per-caller evidence documents.",
       "required_evidence_classes": [
         "D",
         "S",
         "DP"
       ],
-      "oracle_instrumentation": "RNGVEC.PAS assigns RandSeed and calls unmodified Turbo Pascal 5.5 Random; it writes text output. Production comparison invokes the shared zoo_random_next wrapper. No reference gameplay semantics are patched for this vector."
+      "oracle_instrumentation": "RNGVEC.PAS assigns RandSeed and calls unmodified Turbo Pascal 5.5 Random; it writes text output. Production comparison invokes the shared zoo_random_next wrapper. No reference gameplay semantics are patched for this vector. REGMSG.PAS calls the compiled original GamePrintRegisterMessage for 16 controlled seeds; a verifier-only output hook captures the local resource filename immediately after the original Random(4) expression. EntryCount=0 bypasses the out-of-scope resource-file and terminal/key-wait path. The production side invokes the shared zoo_random_next with max=4 and compares the selected filename mapping plus both resulting seed words."
     },
     {
       "id": "E2-07-AC004",
@@ -2669,11 +2747,15 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1688"
         ],
         "production_implementation": [],
-        "test_fixture": [],
+        "test_fixture": [
+          "tools/pascal-compat/REGMSG.PAS (directly covers only the in-scope Random(4) selection)",
+          "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source-audited as a post-shutdown presentation adapter; display and key-wait branches are excluded from Engine 2.0. Its RNG call at GAME.PAS:1699 is directly verified under E2-07.",
+        "scope_status": "excluded_presentation_adapter",
+        "scope_reason": "ZZT.PAS calls this routine after SoundUninstall and VideoUninstall. It reads ZZT.DAT, writes the final ENDn.MSG text through DOS video routines, waits for a physical key, and restores DOS text state. Engine 2.0 excludes this display/file-presentation adapter. Its Random(4) choice remains in the frozen E2-07 inventory and has separate direct Pascal/production RNG evidence."
       },
       {
         "id": "E2-03-ROUTINE-GAME-GAMETITLELOOP",
@@ -9674,9 +9756,11 @@
         "routine": "GamePrintRegisterMessage",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1703",
         "source_text": "for i := 1 to ResourceDataHeader.EntryCount do begin",
-        "evidence_class": null,
+        "evidence_class": "S",
         "test_fixture": [],
-        "verification_result": "unclassified"
+        "verification_result": "Source-audited and explicitly excluded presentation behavior; no display-path compatibility claim is made.",
+        "scope_status": "excluded_presentation_adapter",
+        "scope_reason": "The source branch reads and presents the final ENDn.MSG resource after DOS video teardown; the file/display/key-wait behavior is a presentation adapter outside Engine 2.0. The Random(4) selection itself is covered separately by E2-07 D/DP evidence."
       },
       {
         "id": "E2-03-BR-GAME-1704",
@@ -9688,9 +9772,11 @@
         "routine": "GamePrintRegisterMessage",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1704",
         "source_text": "if ResourceDataHeader.Name[i] = s then begin",
-        "evidence_class": null,
+        "evidence_class": "S",
         "test_fixture": [],
-        "verification_result": "unclassified"
+        "verification_result": "Source-audited and explicitly excluded presentation behavior; no display-path compatibility claim is made.",
+        "scope_status": "excluded_presentation_adapter",
+        "scope_reason": "The source branch reads and presents the final ENDn.MSG resource after DOS video teardown; the file/display/key-wait behavior is a presentation adapter outside Engine 2.0. The Random(4) selection itself is covered separately by E2-07 D/DP evidence."
       },
       {
         "id": "E2-03-BR-GAME-1710",
@@ -9702,9 +9788,11 @@
         "routine": "GamePrintRegisterMessage",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1710",
         "source_text": "while (IOResult = 0) and isReading do begin",
-        "evidence_class": null,
+        "evidence_class": "S",
         "test_fixture": [],
-        "verification_result": "unclassified"
+        "verification_result": "Source-audited and explicitly excluded presentation behavior; no display-path compatibility claim is made.",
+        "scope_status": "excluded_presentation_adapter",
+        "scope_reason": "The source branch reads and presents the final ENDn.MSG resource after DOS video teardown; the file/display/key-wait behavior is a presentation adapter outside Engine 2.0. The Random(4) selection itself is covered separately by E2-07 D/DP evidence."
       },
       {
         "id": "E2-03-BR-GAME-1713",
@@ -9716,9 +9804,11 @@
         "routine": "GamePrintRegisterMessage",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1713",
         "source_text": "if Length(s) = 0 then begin",
-        "evidence_class": null,
+        "evidence_class": "S",
         "test_fixture": [],
-        "verification_result": "unclassified"
+        "verification_result": "Source-audited and explicitly excluded presentation behavior; no display-path compatibility claim is made.",
+        "scope_status": "excluded_presentation_adapter",
+        "scope_reason": "The source branch reads and presents the final ENDn.MSG resource after DOS video teardown; the file/display/key-wait behavior is a presentation adapter outside Engine 2.0. The Random(4) selection itself is covered separately by E2-07 D/DP evidence."
       },
       {
         "id": "E2-03-BR-GAME-1717",
@@ -9730,9 +9820,11 @@
         "routine": "GamePrintRegisterMessage",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1717",
         "source_text": "if s <> '@' then",
-        "evidence_class": null,
+        "evidence_class": "S",
         "test_fixture": [],
-        "verification_result": "unclassified"
+        "verification_result": "Source-audited and explicitly excluded presentation behavior; no display-path compatibility claim is made.",
+        "scope_status": "excluded_presentation_adapter",
+        "scope_reason": "The source branch reads and presents the final ENDn.MSG resource after DOS video teardown; the file/display/key-wait behavior is a presentation adapter outside Engine 2.0. The Random(4) selection itself is covered separately by E2-07 D/DP evidence."
       },
       {
         "id": "E2-03-BR-GAME-1729",
@@ -9744,9 +9836,11 @@
         "routine": "GamePrintRegisterMessage",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1729",
         "source_text": "repeat until KeyPressed;",
-        "evidence_class": null,
+        "evidence_class": "S",
         "test_fixture": [],
-        "verification_result": "unclassified"
+        "verification_result": "Source-audited and explicitly excluded presentation behavior; no display-path compatibility claim is made.",
+        "scope_status": "excluded_presentation_adapter",
+        "scope_reason": "The source branch reads and presents the final ENDn.MSG resource after DOS video teardown; the file/display/key-wait behavior is a presentation adapter outside Engine 2.0. The Random(4) selection itself is covered separately by E2-07 D/DP evidence."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0019",
@@ -22855,7 +22949,7 @@
           "tools/pascal-compat/compare-integrated-gameplay.js (F07 caller assertions)",
           "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md"
         ],
-        "verification_result": "Passed direct compiled-Pascal and production caller comparison at GAME.PAS:1515: Random(100) produced CurrentTick=17 and RandSeed 604981188 -> 4084037333 (direct L0 snapshot). The full F07 differential matched 13 checkpoints / 44,226 state fields, with zero state differences; the complete clean suite passed 156 sessions and 81/81 configured comparisons.",
+        "verification_result": "Passed direct compiled-Pascal and production caller comparison at GAME.PAS:1515: Random(100) produced CurrentTick=17 and RandSeed 604981188 -> 4084037333 (direct L0 snapshot). The full F07 differential matched 13 checkpoints / 44,226 state fields, with zero state differences; the latest clean suite passed 157 sessions and 82/82 configured comparisons.",
         "oracle_output": {
           "integrated_fixture": "E2-10-F07",
           "reference_evidence": "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md",
@@ -22887,11 +22981,11 @@
           },
           "full_clean_suite": {
             "date": "2026-11-28",
-            "direct_pascal_sessions": 156,
-            "standard_sessions": 59,
+            "direct_pascal_sessions": 157,
+            "standard_sessions": 60,
             "standalone_sessions": 97,
-            "configured_comparisons": 81,
-            "configured_comparisons_passed": 81,
+            "configured_comparisons": 82,
+            "configured_comparisons_passed": 82,
             "integrated_fixtures": "F01-F10",
             "integrated_checkpoints": 238,
             "integrated_state_fields": 824821,
@@ -22918,7 +23012,7 @@
           "tools/pascal-compat/compare-integrated-gameplay.js (F07 caller assertions)",
           "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md"
         ],
-        "verification_result": "Passed direct compiled-Pascal and production caller comparison at GAME.PAS:1564: Random(100) produced CurrentTick=59 and RandSeed 2433820202 -> 777217747 (recovered by inverting the 32-bit TP 5.5 LCG from captured post-call state). The full F07 differential matched 13 checkpoints / 44,226 state fields, with zero state differences; the complete clean suite passed 156 sessions and 81/81 configured comparisons.",
+        "verification_result": "Passed direct compiled-Pascal and production caller comparison at GAME.PAS:1564: Random(100) produced CurrentTick=59 and RandSeed 2433820202 -> 777217747 (recovered by inverting the 32-bit TP 5.5 LCG from captured post-call state). The full F07 differential matched 13 checkpoints / 44,226 state fields, with zero state differences; the latest clean suite passed 157 sessions and 82/82 configured comparisons.",
         "oracle_output": {
           "integrated_fixture": "E2-10-F07",
           "reference_evidence": "tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md",
@@ -22950,11 +23044,11 @@
           },
           "full_clean_suite": {
             "date": "2026-11-28",
-            "direct_pascal_sessions": 156,
-            "standard_sessions": 59,
+            "direct_pascal_sessions": 157,
+            "standard_sessions": 60,
             "standalone_sessions": 97,
-            "configured_comparisons": 81,
-            "configured_comparisons_passed": 81,
+            "configured_comparisons": 82,
+            "configured_comparisons_passed": 82,
             "integrated_fixtures": "F01-F10",
             "integrated_checkpoints": 238,
             "integrated_state_fields": 824821,
@@ -22972,11 +23066,93 @@
         "routine": "GamePrintRegisterMessage",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1699",
         "source_text": "s := 'END' + Chr(49 + Random(4)) + '.MSG';",
-        "evidence_class": "S",
-        "production_implementation": [],
-        "test_fixture": [],
-        "verification_result": "Source-derived mapping only. Caller range, conditional call order, resulting RNG state, and gameplay result remain pending direct comparison. No corresponding LibZoo production routine is mapped; confirm whether this is an intentional omission or compatibility defect.",
-        "oracle_output": null
+        "evidence_class": "D+DP+S",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_next (called through tools/runtime-compat/rng.c::rng_vector_next; the shared draw used by zoo.c::zoo_default_random)",
+          "GamePrintRegisterMessage resource-file reading and DOS text/key output are presentation-adapter behavior excluded from Engine 2.0"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/REGMSG.PAS",
+          "tools/pascal-compat/compare-register-message.js",
+          "tools/runtime-compat/rng.c::rng_vector_next",
+          "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md"
+        ],
+        "verification_result": "Passed direct caller differential: 16/16 compiled-Pascal GamePrintRegisterMessage selections and resulting 32-bit RandSeed states matched the shared production zoo_random_next(..., 4); all END1.MSG through END4.MSG names observed. This routine runs after SoundUninstall/VideoUninstall and selects only the final registration resource; its file reading, text drawing, and key wait are explicitly excluded presentation behavior. DOS-time Randomize seeding remains pending.",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/REGMSG.OUT",
+          "size_bytes": 630,
+          "sha256": "3a594bcd51793fa1a81d1d09a1414a4ea19bdf887f6d169be003cab1a4d3d675",
+          "retained_in_repository": false,
+          "seed_values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "message_names_compared": 16,
+          "message_names_matched": 16,
+          "seed_words_compared": 32,
+          "seed_words_matched": 32,
+          "field_differences": 0,
+          "unique_message_names": [
+            "END1.MSG",
+            "END2.MSG",
+            "END3.MSG",
+            "END4.MSG"
+          ],
+          "representative_results": [
+            {
+              "seed": 0,
+              "message": "END1.MSG",
+              "randseed_low_high": [
+                1,
+                0
+              ]
+            },
+            {
+              "seed": 2,
+              "message": "END2.MSG",
+              "randseed_low_high": [
+                2059,
+                4113
+              ]
+            },
+            {
+              "seed": 4,
+              "message": "END3.MSG",
+              "randseed_low_high": [
+                4117,
+                8226
+              ]
+            },
+            {
+              "seed": 6,
+              "message": "END4.MSG",
+              "randseed_low_high": [
+                6175,
+                12339
+              ]
+            }
+          ],
+          "oracle_interventions": [
+            "The direct probe calls the compiled original GamePrintRegisterMessage for RandSeed values 0 through 15; the original Random(4) call and filename expression are unchanged.",
+            "The verifier applies a staging-only WriteLn output-capture hook immediately after the original expression.",
+            "The probe sets ResourceDataHeader.EntryCount=0 so the DOS resource-file, VideoWriteText, and key-wait presentation path is not entered; this isolates the caller selection and RNG state transition.",
+            "The production comparator invokes the shared zoo_random_next primitive with max=4 and checks the same resource-name mapping and resulting seed words; it does not substitute a UI model."
+          ]
+        }
       },
       {
         "id": "E2-07-RNG-ELEMENTS-0090",

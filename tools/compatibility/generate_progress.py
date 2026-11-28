@@ -371,10 +371,12 @@ def main() -> None:
         f"- Last completed full Pascal suite exit code: {runner.get('pascal_exit_code', 'not recorded')}; command recorded: `{runner.get('command', 'not recorded')}`.",
         f"- Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).",
         "",
-        "## Recent progress",
+        "## Recent progress (latest 8 recorded entries)",
         "",
     ])
-    for item in runner.get("recent_progress", []):
+    # Keep the published summary readable while preserving the full append-only
+    # checkpoint history in latest_verification.json.
+    for item in runner.get("recent_progress", [])[-8:]:
         lines.append(f"- {item}")
     if not runner.get("recent_progress"):
         lines.append("- Compatibility reporting and the frozen source/checklist inventory are being established; Engine 2.0 remains open.")
