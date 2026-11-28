@@ -3222,6 +3222,23 @@ end;
         (Join-Path $titleWorldSelectRoot 'DEMO.ZZT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production title-W world-select differential failed with exit code $LASTEXITCODE." }
 
+    $titleMissingTrailingRoot = Join-Path $stageRoot 'TITLMIS'
+    New-Item -ItemType Directory -Force -Path $titleMissingTrailingRoot | Out-Null
+    $titleMissingTrailingWorld = Join-Path $titleMissingTrailingRoot 'DEMO.ZZT'
+    Copy-Item -LiteralPath (Join-Path $stageRoot 'FULLFILE.ZZT') -Destination $titleMissingTrailingWorld -Force
+    Write-Host 'Running the original GameTitleLoop W/P route on a world with absent trailing board records: TITLMIS'
+    Invoke-DosboxSession 'TITLEIN-MISSING-TRAILING-SELECT-PLAY' @('CD \TITLMIS', '..\BIN\TITLEIN.EXE M')
+    $titleMissingTrailingOutput = Join-Path $titleMissingTrailingRoot 'INTEGPR.OUT'
+    if (-not (Test-Path -LiteralPath $titleMissingTrailingOutput -PathType Leaf)) {
+        throw "Pascal missing-trailing-board title route did not write INTEGPR.OUT. See $stageRoot\TITLEIN-MISSING-TRAILING-SELECT-PLAY.LOG."
+    }
+    & node 'tools/pascal-compat/compare-title-lifecycle.js' `
+        $titleMissingTrailingOutput `
+        (Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm') `
+        '--world-select-play' `
+        $titleMissingTrailingWorld
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production missing-trailing-board title W/P route differential failed with exit code $LASTEXITCODE." }
+
     $titleRestoreRoot = Join-Path $stageRoot 'TITLER'
     New-Item -ItemType Directory -Force -Path $titleRestoreRoot | Out-Null
     Copy-Item -LiteralPath (Join-Path $stageRoot 'DEMO.ZZT') -Destination (Join-Path $titleRestoreRoot 'DEMO.ZZT') -Force
@@ -3410,6 +3427,6 @@ finally {
     Pop-Location
 }
 
-$directProbeCount = $probeFiles.Count + 100 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
+$directProbeCount = $probeFiles.Count + 101 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, missing-trailing-board W/P play and return, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"

@@ -18,7 +18,8 @@ begin
 	badRestoreScenario := (ParamCount > 0) and (ParamStr(1) = 'B');
 	cancelRetryScenario := (ParamCount > 0) and (ParamStr(1) = 'C');
 	savedWorldPlayScenario := (ParamCount > 0) and (ParamStr(1) = 'S');
-	worldSelectPlayScenario := (ParamCount > 0) and (ParamStr(1) = 'W');
+	worldSelectPlayScenario := (ParamCount > 0) and
+		((ParamStr(1) = 'W') or (ParamStr(1) = 'M'));
 	emptyRestoreScenario := (ParamCount > 0) and (ParamStr(1) = 'E');
 	refusedAbortReturnScenario := (ParamCount > 0) and (ParamStr(1) = 'A');
 	shortHeaderRestoreScenario := (ParamCount > 0) and (ParamStr(1) = 'T');
