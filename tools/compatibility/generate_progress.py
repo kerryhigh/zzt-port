@@ -118,6 +118,12 @@ def main() -> None:
     probes = runner.get("direct_pascal", {})
     differential = runner.get("direct_differential_comparisons", {})
     integrated = runner.get("integrated_replay", {})
+    published_revision = runner.get("published_revision")
+    published_revision_display = (
+        f"[`{published_revision}`](https://github.com/kerryhigh/zzt-port/commit/{published_revision})"
+        if published_revision
+        else "not yet published"
+    )
     completed_fixture_results = [
         item for item in integrated.get("per_cycle_results", [])
         if item.get("result") == "passed"
@@ -370,7 +376,7 @@ def main() -> None:
         f"- Latest integrated Pascal differential `{latest_integrated.get('fixture_id', 'not recorded')}`: exit {runner.get('latest_attempt', {}).get('integrated_differential_exit_code', 'not recorded')}; {latest_integrated.get('state_fields_compared', 'not recorded')} snapshot fields, {latest_integrated.get('sound_events', 'not recorded')} logical sound events, {latest_integrated.get('cell_writes', 'not recorded')} ordered playfield cell writes, {latest_integrated.get('generated_save_stable_bytes_matched', 'not recorded')}/{latest_integrated.get('generated_save_stable_bytes_total', 'not recorded')} generated-save stable bytes, and {latest_integrated.get('roundtrip_stable_bytes_matched', 'not recorded')}/{latest_integrated.get('roundtrip_stable_bytes_total', 'not recorded')} loaded-file round-trip stable bytes matched.",
         f"- Toolchain: {runner.get('toolchain', {}).get('pascal', 'not recorded')}; {runner.get('toolchain', {}).get('dosbox_x', 'DOSBox-X version not recorded')}.",
         f"- Platform build toolchains: Windows: {runner.get('toolchain', {}).get('windows_build', 'not recorded').rstrip().rstrip('.')}; Android: {runner.get('toolchain', {}).get('android_gradle', 'not recorded').rstrip().rstrip('.')}.",
-        f"- Source revision: LibZoo baseline `{inv['baseline']['libzoo_commit']}`; local LibZoo overlay `{runner.get('libzoo_local_commit', 'not recorded')}`; Pascal source hashes in the manifest; root Git revision: {runner.get('root_revision', 'not yet recorded')}.",
+        f"- Source revision: LibZoo baseline `{inv['baseline']['libzoo_commit']}`; local LibZoo overlay `{runner.get('libzoo_local_commit', 'not recorded')}`; Pascal source hashes in the manifest; tested local root revision: `{runner.get('root_revision', 'not yet recorded')}`; published GitHub mirror: {published_revision_display}.",
         f"- Last completed full Pascal suite exit code: {runner.get('pascal_exit_code', 'not recorded')}; command recorded: `{runner.get('command', 'not recorded')}`.",
         f"- Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).",
         "",

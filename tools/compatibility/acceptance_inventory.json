@@ -1731,7 +1731,7 @@
           ]
         }
       },
-      "verification_result": "Passed direct compiled-Pascal and production RNG verification. The fixed seed vector matched 224/224 draws and 1,344/1,344 fields; direct D/DP callers cover all 29/29 frozen Random sites. Startup Randomize DOS-time seed matched shared production conversion for 10/10 controlled clock cases and 20/20 seed words, with zero differences; DOSBox-X quantized two adjacent-hundredth pairs, yielding eight distinct seeds. Latest clean suite passed 158 direct Pascal sessions, 83/83 configured differentials, and F01-F10 at 238 checkpoints, 824,821 fields, and 169 logical cycles, with zero unexplained comparable mismatches. AC003 is complete; see linked per-caller and Randomize evidence.",
+      "verification_result": "Passed direct compiled-Pascal and production RNG verification. The fixed seed vector matched 224/224 draws and 1,344/1,344 fields; direct D/DP callers cover all 29/29 frozen Random sites. Startup Randomize DOS-time seed matched shared production conversion for 10/10 controlled clock cases and 20/20 seed words, with zero differences; DOSBox-X quantized two adjacent-hundredth pairs, yielding eight distinct seeds. Latest clean suite passed 158 direct Pascal sessions, 84/84 configured differentials, and F01-F10 at 238 checkpoints, 824,821 fields, and 169 logical cycles, with zero unexplained comparable mismatches. AC003 is complete; see linked per-caller and Randomize evidence.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -1745,15 +1745,63 @@
       "kind": "acceptance_requirement",
       "requirement": "Exercise existing tick speed/clock cases plus any unresolved timer callers surfaced by the call-site inventory. Use injected BIOS time and logical ticks.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:209",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_tick",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_has_hsecs_elapsed",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/SOUNDTIK.PAS",
+        "tools/pascal-compat/compare-sound-tick.js",
+        "tools/runtime-compat/sound_tick.c::sound_tick_state_output_ptr",
+        "tools/pascal-compat/SOUNDCLK.PAS and compare-game-clock.js",
+        "tools/pascal-compat/GAMESCHD.PAS and compare-game-schedule.js",
+        "tools/pascal-compat/ZEROSPD.PAS and compare-zero-speed-loop.js",
+        "E2-10-F06 and E2-10-F07 integrated cross-support (not counted twice)"
+      ],
+      "oracle_output": {
+        "path": "build/pascal-compat-verification/SOUNDTIK.OUT",
+        "size_bytes": 155,
+        "sha256": "7472646541EC6092E763781513B00991BB7956E18F3A2F1053DD12D1BAA2E10C",
+        "retained_in_repository": false
+      },
+      "verification_result": "Partial D/DP evidence: SOUNDTIK matched production at 8/8 TimerHandler checkpoints and 24/24 sound-state fields, including the zero-duration 256-tick wrap. In the same clean 2026-11-28 run SOUNDCLK matched seven clock boundaries; GAMESCHD matched all nine five-cycle GamePlayLoop rows / 117 fields; ZEROSPD matched five actual zero-speed cycles. F06/F07 provide integrated timer cross-support only under E2-10. The BIOS/PIT handoff and timed-board caller remain unverified; editor cursor timer scope remains to be classified.",
       "required_evidence_classes": [
         "D",
         "DP"
+      ],
+      "source_locations": [
+        "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:148-189 (SoundCheckTimeIntr, SoundHasTimeElapsed, SoundTimerHandler)",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1511,1520,1582 (game tick, message timer, and tick deadline)",
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1482 (timed-board elapsed counter)",
+        "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:651 (editor cursor blink)",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:95-102 (DOS joystick timeout using TimerTicks)"
+      ],
+      "oracle_interventions": [
+        "A staged verifier copy removes only the interrupt directive from SoundTimerHandler and adds SoundProbeTick as a deterministic wrapper that calls the original handler body.",
+        "The compiled Pascal SOUNDTIK.PAS fixture supplies fixed sound patterns and calls the wrapper a fixed number of times; no reference gameplay code is modified.",
+        "Production calls the shared zoo_sound_tick routine and captures buffer position, duration counter, and playing state after corresponding logical steps.",
+        "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
+      ],
+      "unverified_paths": [
+        {
+          "source": "SOUNDS.PAS:148-189",
+          "issue": "SoundTimeCheckCounter odd/even BIOS/PIT detection and handoff are not driven; current clock/scheduler probes initialize the counter to zero."
+        },
+        {
+          "source": "ELEMENTS.PAS:1482",
+          "issue": "No direct time-controlled board countdown case yet covers BoardTimeSec threshold, warning, and damage."
+        },
+        {
+          "source": "EDITOR.PAS:651",
+          "issue": "The 15-hundredth editor cursor blink has no direct comparison; determine whether its virtual-cell update is shared engine behavior or presentation-only."
+        },
+        {
+          "source": "INPUT.PAS:95-102",
+          "issue": "DOS joystick port timeout is hardware- and PIT-dependent; record as an environment-dependent adapter path rather than requiring cross-platform hardware timing equality."
+        }
       ]
     },
     {
