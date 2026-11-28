@@ -5,7 +5,9 @@ param(
     [string]$PascalShortPayloadFixture,
     [string]$PascalMissingTrailingOutput,
     [string]$PascalMissingTrailingFixture,
-    [string]$PascalMissingTrailingBoardOutput
+    [string]$PascalMissingTrailingBoardOutput,
+    [string]$PascalMissingTrailingOpenOutput,
+    [string]$PascalMissingTrailingOpenFixture
 )
 
 $ErrorActionPreference = 'Stop'
@@ -50,7 +52,7 @@ $clangArgs = @(
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-I', $buildDir,
     '-Wl,--no-entry', '-Wl,--export=input_ptr', '-Wl,--export=output_ptr', '-Wl,--export=output_len',
-    '-Wl,--export=run_roundtrip', '-Wl,--export=run_signed_serialization_codec', '-Wl,--export=run_pascal_boardclose_worldsave', '-Wl,--export=run_game_save_roundtrip', '-Wl,--export=run_world_signed_field_read', '-Wl,--export=run_game_signed_world_save', '-Wl,--export=run_world_read', '-Wl,--export=run_world_read_preserves_tail', '-Wl,--export=run_world_read_title_only', '-Wl,--export=run_world_load_missing_trailing', '-Wl,--export=run_world_load_partial_length', '-Wl,--export=run_world_load_short_payload', '-Wl,--export=run_world_load_unsigned_board_length', '-Wl,--export=run_flag_save_roundtrip', '-Wl,--export=run_repeated_pstring_assignment_roundtrip', '-Wl,--export=run_pstring_matches_pascal_checks', '-Wl,--export=run_world_reset_string_roundtrip', '-Wl,--export=run_board_roundtrip',
+    '-Wl,--export=run_roundtrip', '-Wl,--export=run_signed_serialization_codec', '-Wl,--export=run_pascal_boardclose_worldsave', '-Wl,--export=run_game_save_roundtrip', '-Wl,--export=run_world_signed_field_read', '-Wl,--export=run_game_signed_world_save', '-Wl,--export=run_world_read', '-Wl,--export=run_world_read_preserves_tail', '-Wl,--export=run_world_read_title_only', '-Wl,--export=run_world_load_missing_trailing', '-Wl,--export=run_world_load_missing_trailing_open', '-Wl,--export=run_world_load_partial_length', '-Wl,--export=run_world_load_short_payload', '-Wl,--export=run_world_load_unsigned_board_length', '-Wl,--export=run_flag_save_roundtrip', '-Wl,--export=run_repeated_pstring_assignment_roundtrip', '-Wl,--export=run_pstring_matches_pascal_checks', '-Wl,--export=run_world_reset_string_roundtrip', '-Wl,--export=run_board_roundtrip',
     '-Wl,--export=run_zero_count_rle', '-Wl,--export=run_final_rle_overrun', '-Wl,--export=run_board_rle_count',
     '-Wl,--export=run_board_rle_writer_boundary',
     '-Wl,--export=run_editor_brd_roundtrip', '-Wl,--export=run_editor_brd_record_roundtrip', '-Wl,--export=run_editor_brd_chained_alias_topology',
@@ -95,6 +97,17 @@ if ($PascalMissingTrailingOutput -or $PascalMissingTrailingFixture -or $PascalMi
         }
     }
     $runArgs += @('--pascal-missing-trailing', $PascalMissingTrailingOutput, $PascalMissingTrailingFixture, $PascalMissingTrailingBoardOutput)
+}
+if ($PascalMissingTrailingOpenOutput -or $PascalMissingTrailingOpenFixture) {
+    if (-not $PascalMissingTrailingOpenOutput -or -not $PascalMissingTrailingOpenFixture) {
+        throw 'Pass both PascalMissingTrailingOpenOutput and PascalMissingTrailingOpenFixture for the supplemental direct BoardOpen control-flow comparison.'
+    }
+    foreach ($path in @($PascalMissingTrailingOpenOutput, $PascalMissingTrailingOpenFixture)) {
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+            throw "Pascal missing-trailing BoardOpen input is missing: $path"
+        }
+    }
+    $runArgs += @('--pascal-missing-trailing-open', $PascalMissingTrailingOpenOutput, $PascalMissingTrailingOpenFixture)
 }
 & $node.Source (Join-Path $PSScriptRoot 'run.js') @runArgs
 if ($LASTEXITCODE -ne 0) { throw "Serializer compatibility checks failed with exit code $LASTEXITCODE." }

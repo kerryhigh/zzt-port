@@ -10,6 +10,9 @@ const missingTrailingOption = process.argv.indexOf('--pascal-missing-trailing');
 const pascalMissingTrailingOutputPath = missingTrailingOption >= 0 ? process.argv[missingTrailingOption + 1] : null;
 const pascalMissingTrailingFixturePath = missingTrailingOption >= 0 ? process.argv[missingTrailingOption + 2] : null;
 const pascalMissingTrailingBoardOutputPath = missingTrailingOption >= 0 ? process.argv[missingTrailingOption + 3] : null;
+const missingTrailingOpenOption = process.argv.indexOf('--pascal-missing-trailing-open');
+const pascalMissingTrailingOpenOutputPath = missingTrailingOpenOption >= 0 ? process.argv[missingTrailingOpenOption + 1] : null;
+const pascalMissingTrailingOpenFixturePath = missingTrailingOpenOption >= 0 ? process.argv[missingTrailingOpenOption + 2] : null;
 if (shortLengthOption >= 0 && (!pascalShortLengthOutputPath || !pascalShortLengthFixturePath)) {
   throw new Error('Usage: run.js <world_roundtrip.wasm> [--pascal-short-length SHORTLEN.OUT PARTLEN.ZZT] [--pascal-short-payload SHORTRD.OUT PARTIAL.ZZT] [--pascal-missing-trailing FULLLOAD.OUT FULLFILE.ZZT FULLBORD.BIN]');
 }
@@ -18,6 +21,9 @@ if (shortPayloadOption >= 0 && (!pascalShortPayloadOutputPath || !pascalShortPay
 }
 if (missingTrailingOption >= 0 && (!pascalMissingTrailingOutputPath || !pascalMissingTrailingFixturePath || !pascalMissingTrailingBoardOutputPath)) {
   throw new Error('Usage: run.js <world_roundtrip.wasm> [--pascal-short-length SHORTLEN.OUT PARTLEN.ZZT] [--pascal-short-payload SHORTRD.OUT PARTIAL.ZZT] [--pascal-missing-trailing FULLLOAD.OUT FULLFILE.ZZT FULLBORD.BIN]');
+}
+if (missingTrailingOpenOption >= 0 && (!pascalMissingTrailingOpenOutputPath || !pascalMissingTrailingOpenFixturePath)) {
+  throw new Error('Usage: run.js <world_roundtrip.wasm> [--pascal-missing-trailing-open OPEN.DON FULLFILE.ZZT]');
 }
 function parseBoard(bytes, start) {
   let p = start + 51, cells = 0;
@@ -33,7 +39,7 @@ function parseBoard(bytes, start) {
   const module = await WebAssembly.compile(fs.readFileSync(path.resolve(process.argv[2] || path.join(__dirname, 'world_roundtrip.wasm'))));
   const instance = await WebAssembly.instantiate(module, {});
   const { memory, input_ptr, output_ptr, output_len, run_roundtrip, run_signed_serialization_codec, run_game_save_roundtrip, run_world_read, run_world_read_preserves_tail, run_world_read_title_only, run_world_load_missing_trailing, run_world_load_partial_length, run_world_load_short_payload, run_world_load_unsigned_board_length, run_flag_save_roundtrip, run_repeated_pstring_assignment_roundtrip, run_pstring_matches_pascal_checks, run_world_reset_string_roundtrip,
-    run_board_roundtrip, run_zero_count_rle, run_final_rle_overrun, run_board_rle_writer_boundary,
+    run_world_load_missing_trailing_open, run_board_roundtrip, run_zero_count_rle, run_final_rle_overrun, run_board_rle_writer_boundary,
     run_editor_brd_roundtrip, run_editor_brd_record_roundtrip, run_editor_brd_zero_count_rle,
     run_editor_brd_reject_truncated, run_shared_stat_data_alias } = instance.exports;
   function roundTrip(input, expected, label, log = true) {
@@ -214,6 +220,28 @@ function parseBoard(bytes, start) {
     console.log(`Direct Pascal/production .ZZT WorldLoad and production WorldSave with absent trailing board records matched seven deterministic world fields and the full current-board file-format record (${pascalBoardLength}/${productionBoardLength} bytes). Zero-length BoardData[1]/[15] presence was Pascal=${pascalZeroLengthPresence.join('/')}, production=${productionZeroLengthPresence.join('/')}; it remains a separate allocation observation, not part of the equality claim.`);
   } else {
     console.log('Production full-world load opens the valid current board and retains the declared count when trailing board records are absent');
+  }
+  if (pascalMissingTrailingOpenOutputPath) {
+    const pascalFixture = fs.readFileSync(path.resolve(pascalMissingTrailingOpenFixturePath));
+    if (!pascalFixture.equals(fullLoadFixture)) {
+      throw new Error('Pascal BoardOpen diagnostic fixture does not match the expected missing-trailing-board fixture.');
+    }
+    const pascalText = fs.readFileSync(path.resolve(pascalMissingTrailingOpenOutputPath), 'utf8').trim();
+    const match = /^opened (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)$/.exec(pascalText);
+    if (!match) throw new Error(`Pascal BoardOpen did not reach its post-call output record: ${pascalText}`);
+    const pascalCurrentBoard = Number(match[1]);
+    if (pascalCurrentBoard !== 1) throw new Error(`Pascal BoardOpen(1) completed with CurrentBoard=${pascalCurrentBoard}.`);
+    new Uint8Array(memory.buffer, input_ptr(), fullLoadFixture.length).set(fullLoadFixture);
+    const openResult = run_world_load_missing_trailing_open(fullLoadFixture.length);
+    if (openResult !== 0) throw new Error(`Production missing-trailing zoo_board_open harness returned ${openResult}.`);
+    const openSnapshot = Buffer.from(new Uint8Array(memory.buffer, output_ptr(), output_len()).slice());
+    if (openSnapshot.length !== 4) throw new Error(`Production missing-trailing BoardOpen snapshot has ${openSnapshot.length} bytes; expected 4.`);
+    const productionOpenResult = openSnapshot.readInt16LE(0);
+    const productionCurrentBoard = openSnapshot.readInt16LE(2);
+    if (productionOpenResult !== 0 || productionCurrentBoard !== pascalCurrentBoard) {
+      throw new Error(`Missing-trailing BoardOpen control-flow mismatch: Pascal completed with CurrentBoard=${pascalCurrentBoard}; production return=${productionOpenResult}, CurrentBoard=${productionCurrentBoard}.`);
+    }
+    console.log(`Supplemental direct Pascal/production missing-trailing BoardOpen control comparison: Pascal completed BoardOpen(1) with CurrentBoard=${pascalCurrentBoard}; production returned ${productionOpenResult} with CurrentBoard=${productionCurrentBoard}. Two control outcomes matched; no bytes beyond the zero-length serialized record were read for this comparison.`);
   }
   const expectedPartialLengthFixture = Buffer.concat([fullLoadFixture, Buffer.from([0x10])]);
   const partialLengthFixture = pascalShortLengthFixturePath

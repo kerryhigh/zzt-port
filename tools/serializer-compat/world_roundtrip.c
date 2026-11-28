@@ -281,6 +281,37 @@ int run_world_load_missing_trailing(uint32_t input_len) {
     return 0;
 }
 
+static void record_u16_le(uint8_t *buffer, size_t offset, uint16_t value) {
+    buffer[offset] = (uint8_t) value;
+    buffer[offset + 1] = (uint8_t) (value >> 8);
+}
+
+int run_world_load_missing_trailing_open(uint32_t input_len) {
+    int ret;
+    zoo_io_handle in_handle;
+    uint16_t value;
+    size_t offset = 0;
+    if (input_len > FIXTURE_CAP) return -90;
+    heap_used = 0;
+    memset(&state, 0, sizeof(state));
+    output_size = 0;
+    zoo_world_create(&state);
+    in_handle = zoo_io_open_file_mem(input_data, input_len, MODE_READ);
+    ret = zoo_world_load(&state, &in_handle, false);
+    if (ret != 0) return ret;
+    if (state.world.board_count != 15 || state.world.info.current_board != 0
+            || state.world.board_len[1] != 0 || state.world.board_data[1] != NULL) return -91;
+
+    /* Direct counterpart to Pascal BoardOpen(1); do not BoardClose first. */
+    ret = zoo_board_open(&state, 1);
+    value = (uint16_t) ret;
+    record_u16_le(output_data, offset, value); offset += 2;
+    value = (uint16_t) state.world.info.current_board;
+    record_u16_le(output_data, offset, value); offset += 2;
+    output_size = offset;
+    return 0;
+}
+
 int run_world_load_partial_length(uint32_t input_len) {
     int ret;
     zoo_io_handle in_handle;
