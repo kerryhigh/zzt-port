@@ -1203,7 +1203,7 @@
       "kind": "acceptance_requirement",
       "requirement": "Inventory every Pascal `Random` call site. Compare the PRNG primitive over a fixed documented seed vector including zero, wrap/high-bit and existing gameplay seeds; compare every call site's `Random(n)` range, call order, resulting RNG state, and gameplay decision against direct Pascal probes with identical initial seed.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:208",
-      "status": "partial",
+      "status": "complete",
       "evidence_class": "D+DP+I+S",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_next",
@@ -1211,7 +1211,9 @@
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd / zoo_calc_direction_seek / zoo_game_start",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_lion_tick / zoo_e_tiger_tick / zoo_e_ruffian_tick / zoo_e_centipede_head_tick / zoo_e_spinning_gun_tick / zoo_e_shark_tick / zoo_draw_player_surroundings",
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
-        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_drums"
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_drums",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_randomize_seed",
+        "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_seed_from_dos_time"
       ],
       "test_fixture": [
         "tools/pascal-compat/RNGVEC.PAS",
@@ -1250,7 +1252,11 @@
         "tools/pascal-compat/compare-integrated-gameplay.js (F07 caller assertions)",
         "tools/pascal-compat/REGMSG.PAS",
         "tools/pascal-compat/compare-register-message.js",
-        "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md"
+        "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md",
+        "tools/pascal-compat/RANDTIM.PAS",
+        "tools/pascal-compat/compare-randomize-time.js",
+        "tools/runtime-compat/rng.c::rng_vector_seed_from_dos_time",
+        "tools/compatibility/evidence/2026-11-28-e2-07-randomize-time-seed.md"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/RNGVEC.OUT",
@@ -1260,7 +1266,7 @@
         "draws_matched": 224,
         "numeric_fields_matched": 1344,
         "field_differences": 0,
-        "caller_output_note": "Direct caller evidence covers all 29/29 frozen sites. GAME.PAS:1699 now directly compares 16 GamePrintRegisterMessage END resource choices and 32 resulting RandSeed words with the shared production PRNG; the resource-file/display/key-wait adapter is excluded from Engine 2.0. F07 caller assertions are supported by integrated state and remain credited under E2-10 only. The aligned-axis Centipede branches, DrawPlayerSurroundings, SoundInitDrumTable, GenerateTransitionTable, and OOP random-direction sites retain their direct evidence. DOS-time Randomize seeding remains pending.",
+        "caller_output_note": "Direct caller evidence covers all 29/29 frozen Random sites. GAME.PAS:1699 directly compares 16 GamePrintRegisterMessage END resource choices and 32 resulting RandSeed words with the shared production PRNG; its resource-file/display/key-wait adapter is excluded. Startup Randomize at ZZT.PAS:146 directly matched production DOS-time seed conversion for 10/10 controlled clock cases and 20/20 seed words (8 distinct seeds because DOSBox-X quantized two adjacent-hundredth pairs). F07 caller assertions remain credited only under E2-10. The fixed-seed primitive, all caller ranges/order/results, transition-table shuffle, SoundInitDrumTable, DrawPlayerSurroundings, Centipede branches, and OOP random-direction callers retain direct evidence.",
         "oop_random_direction_callers": {
           "path": "build/pascal-compat-verification/OOPRND.OUT",
           "size_bytes": 173,
@@ -1676,15 +1682,62 @@
             "The probe sets ResourceDataHeader.EntryCount=0 so the DOS resource-file, VideoWriteText, and key-wait presentation path is not entered; this isolates the caller selection and RNG state transition.",
             "The production comparator invokes the shared zoo_random_next primitive with max=4 and checks the same resource-name mapping and resulting seed words; it does not substitute a UI model."
           ]
+        },
+        "randomize_time_seed_differential": {
+          "acceptance_cases": [
+            "E2-07-AC003"
+          ],
+          "evidence_class": "D+DP+S",
+          "result": "passed",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/ZZT.PAS:146",
+          "source_text": "Randomize;",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo.c::zoo_randomize_seed",
+            "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_seed_from_dos_time"
+          ],
+          "probe": "tools/pascal-compat/RANDTIM.PAS",
+          "production_comparator": "tools/pascal-compat/compare-randomize-time.js",
+          "production_harness": "tools/runtime-compat/rng.c::rng_vector_seed_from_dos_time",
+          "cases_configured": 10,
+          "cases_matched": 10,
+          "seed_words_compared": 20,
+          "seed_words_matched": 20,
+          "field_differences": 0,
+          "distinct_seeds": 8,
+          "quantized_requested_time_groups": [
+            [
+              "00:00:00.00",
+              "00:00:00.01"
+            ],
+            [
+              "08:09:10.45",
+              "08:09:10.46"
+            ]
+          ],
+          "max_clock_interval_hundredths": 10,
+          "max_control_distance_hundredths": 50,
+          "oracle_output": {
+            "path": "build/pascal-compat-verification/RNDMTIME.OUT",
+            "size_bytes": 433,
+            "sha256": "9AC44C8D5901C80306B88913FD6DFCEC02E80E5005FF97F8EE1368D6886FFF93",
+            "retained_in_repository": false
+          },
+          "oracle_interventions": [
+            "The direct Pascal probe uses original Dos.SetTime and GetTime to supply ten DOS guest clock inputs and capture time immediately before and after the compiled System.Randomize call.",
+            "Turbo Pascal Randomize and RandSeed storage are unchanged; no reference gameplay source is patched.",
+            "Production comparison calls a test export that directly invokes the shared zoo_random_seed_from_dos_time helper used by zoo_randomize_seed.",
+            "DOSBox-X quantized two adjacent-hundredth pairs; each seed is compared with a production conversion for a time within the measured before/after interval.",
+            "Independently sampled host and DOSBox clock instants are environment-dependent and are not required to equal."
+          ]
         }
       },
-      "verification_result": "Partial, 2026-11-28: the fixed-seed primitive matched 224/224 draws and 1,344/1,344 numeric fields. Direct caller evidence now covers 29/29 frozen RNG sites, including 16/16 direct compiled-Pascal GamePrintRegisterMessage resource-name selections and both resulting RandSeed words against the shared production PRNG. The file/display/key-wait portion of GamePrintRegisterMessage is a post-shutdown presentation adapter excluded from Engine 2.0; its RNG draw remains covered. F07 directly verifies GAME.PAS:1515 and :1564; SoundInitDrumTable, DrawPlayerSurroundings, both aligned-axis Centipede branches, OOP random-direction callers, and GenerateTransitionTable retain their direct evidence. DOS-time Randomize seeding remains pending. The clean suite passed 157 direct Pascal sessions, 82/82 configured differentials, and F01-F10 at 238 checkpoints, 824,821 state fields, and 169 logical cycles, with zero unexplained comparable mismatches. See the per-caller evidence documents.",
+      "verification_result": "Passed direct compiled-Pascal and production RNG verification. The fixed seed vector matched 224/224 draws and 1,344/1,344 fields; direct D/DP callers cover all 29/29 frozen Random sites. Startup Randomize DOS-time seed matched shared production conversion for 10/10 controlled clock cases and 20/20 seed words, with zero differences; DOSBox-X quantized two adjacent-hundredth pairs, yielding eight distinct seeds. Latest clean suite passed 158 direct Pascal sessions, 83/83 configured differentials, and F01-F10 at 238 checkpoints, 824,821 fields, and 169 logical cycles, with zero unexplained comparable mismatches. AC003 is complete; see linked per-caller and Randomize evidence.",
       "required_evidence_classes": [
         "D",
         "S",
         "DP"
       ],
-      "oracle_instrumentation": "RNGVEC.PAS assigns RandSeed and calls unmodified Turbo Pascal 5.5 Random; it writes text output. Production comparison invokes the shared zoo_random_next wrapper. No reference gameplay semantics are patched for this vector. REGMSG.PAS calls the compiled original GamePrintRegisterMessage for 16 controlled seeds; a verifier-only output hook captures the local resource filename immediately after the original Random(4) expression. EntryCount=0 bypasses the out-of-scope resource-file and terminal/key-wait path. The production side invokes the shared zoo_random_next with max=4 and compares the selected filename mapping plus both resulting seed words."
+      "oracle_instrumentation": "RNGVEC.PAS assigns RandSeed and calls unmodified Turbo Pascal 5.5 Random; it writes text output. Production comparison invokes the shared zoo_random_next wrapper. No reference gameplay semantics are patched for this vector. REGMSG.PAS calls the compiled original GamePrintRegisterMessage for 16 controlled seeds; a verifier-only output hook captures the local resource filename immediately after the original Random(4) expression. EntryCount=0 bypasses the out-of-scope resource-file and terminal/key-wait path. The production side invokes the shared zoo_random_next with max=4 and compares the selected filename mapping plus both resulting seed words. RANDTIM.PAS directly calls original Dos.SetTime/GetTime around compiled Turbo Pascal 5.5 System.Randomize; it captures RandSeed without patching Pascal source. The production comparator invokes the shared zoo_random_seed_from_dos_time helper through a test export."
     },
     {
       "id": "E2-07-AC004",

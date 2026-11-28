@@ -4,10 +4,10 @@
   ],
   "verification": {
     "date": "2026-11-28",
-    "root_revision": "29a84a4a359581bc44a75a570f93bcefaee5aa27",
+    "root_revision": "841c7aea4759789c5c7e9972574a4870450537c6",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run on local tested source commit 73679f6dbc128ce8a027466af57ce75c6421046a (tree cfae3aeae5e9fd912bbe8fa973f0dc7857961a68), published mirror 29a84a4a359581bc44a75a570f93bcefaee5aa27: 157 direct Pascal sessions (60 standard, 97 standalone), 82/82 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). The direct GamePrintRegisterMessage RNG caller matched 16/16 message choices and 32/32 seed words across seeds 0..15. F07 directly checked GAME.PAS:1515 and :1564 Random(100) callers (results 17 and 59); all integrated checkpoints matched production. Zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run on tested local source commit 841c7aea4759789c5c7e9972574a4870450537c6 (tree 18fe9e1aa0541fa6418badc2bcc616a1fbba01db): 158 direct Pascal sessions (61 standard, 97 standalone), 83/83 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). Controlled-time RANDTIM directly checked 10 Pascal Randomize seeds / 20 seed words against the shared production DOS-time conversion; DOSBox-X quantized two adjacent-hundredth pairs, leaving eight distinct seeds. Zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
     "brd_short_read_probe": {
@@ -244,16 +244,16 @@
       "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64."
     },
     "direct_pascal": {
-      "sessions": 157,
-      "standard_programs": 60,
+      "sessions": 158,
+      "standard_programs": 61,
       "standalone_sessions": 97,
-      "session_result": "157 direct Turbo Pascal 5.5 compile/run sessions passed on published mirror 29a84a4a359581bc44a75a570f93bcefaee5aa27 (local tested source commit 73679f6dbc128ce8a027466af57ce75c6421046a; tree cfae3aeae5e9fd912bbe8fa973f0dc7857961a68), including the direct GamePrintRegisterMessage Random(4) caller probe."
+      "session_result": "158 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 841c7aea4759789c5c7e9972574a4870450537c6 (tree 18fe9e1aa0541fa6418badc2bcc616a1fbba01db): 61 standard probes plus 97 standalone sessions, including RANDTIM controlled DOS-time Randomize and REGMSG caller comparisons."
     },
     "direct_differential_comparisons": {
-      "configured": 82,
-      "passed": 82,
+      "configured": 83,
+      "passed": 83,
       "failed": 0,
-      "result": "82/82 configured direct Pascal-to-production comparison invocations passed on published mirror 29a84a4a359581bc44a75a570f93bcefaee5aa27 (local tested source commit 73679f6dbc128ce8a027466af57ce75c6421046a, tree cfae3aeae5e9fd912bbe8fa973f0dc7857961a68). REGMSG directly checked 16 GamePrintRegisterMessage choices and 32 RandSeed words against the shared production PRNG. F07 still checks GAME.PAS:1515 and :1564 Random(100) callers (17 and 59) against complete production state. Existing SoundInitDrumTable, DrawPlayerSurroundings, RNG-vector, OOP random-direction, transition-table, and Centipede caller comparisons remain green. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
+      "result": "83/83 configured direct Pascal-to-production comparison invocations passed on local source commit 841c7aea4759789c5c7e9972574a4870450537c6 (tree 18fe9e1aa0541fa6418badc2bcc616a1fbba01db). RANDTIM matched all 10 captured DOS-time seed states / 20 words; REGMSG matched 16/16 filename choices and 32/32 seed words; F07 still directly checks GAME.PAS:1515 and :1564 Random(100) callers. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2288,7 +2288,7 @@
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
       "E2-02: complete the frozen byte/error boundary matrix for all four formats, including per-field serialization cases, applicable truncation boundaries, returned errors, reset/preservation, and untouched-buffer suffix comparisons. The six-case empty/one-byte-header and 0-3-byte-payload EditorTransferBoard matrix, five-value signed .BRD and nine-field .SAV boundary differentials, .BRD stat counts 0/1/149/150 (10,660 payload bytes matched) and .SAV/.ZZT WorldSave board counts 0/1/99/100 (8 full files / 467,992 bytes matched), strings, Boolean/reserved records, and one shared-script DataLen=-2 alias record (2,025 bytes matched), .SAV Boolean/reserved records, embedded NUL and CP437 00/80/82/FF bytes in all 13 WorldSave strings per .SAV/.ZZT file, including all ten flags, and .SAV/.ZZT stale-tail records covering four strings each (26,465 bytes matched per file), now have D/DP evidence; keep E2-02 open until the remaining frozen matrix passes.",
       "E2-03: finish lifecycle-transition cases and the exact transition pass gate. Player-abort decisions, accepted-abort boundary (22/22), refused No/Escape aftermath (44/44), the title-P refused-abort/zero-speed-cycle/accepted-abort/return-to-title route (3 checkpoints / 10,242 fields), six edge-callback outcomes (60/60 under service stubs) plus six full production board-edge routes (60/60 through actual BoardChange, serialized BoardClose/Open, call-stack continuation, and BoardEnter), title quit, unsupported-version refusal, empty-file refusal, cancel/retry, and missing-world reload now have partial D/DP evidence; remaining save/return outcomes and the broader successful/refused board/world transition matrix remain mandatory.",
-      "E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has direct evidence for all 29/29 Random call sites; DOS-time Randomize seeding and unresolved timer callers remain mandatory. The Centipede aligned-axis branches, register-message Random(4) selection, and DrawPlayerSurroundings caller now have direct D/DP evidence; integrated-only support remains credited only under E2-10.",
+      "E2-04 through E2-08: close remaining element, OOP, allocator/alias, input/RNG, virtual-cell/text-window, and broader sound producer/timer cases. E2-07 has direct evidence for all 29/29 Random call sites; DOS-time Randomize seed conversion is directly verified; remaining E2-07 BIOS-time/logical-tick timer paths remain mandatory. The Centipede aligned-axis branches, register-message Random(4) selection, and DrawPlayerSurroundings caller now have direct D/DP evidence; integrated-only support remains credited only under E2-10.",
       "E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.",
       "E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record."
     ],
@@ -2362,7 +2362,8 @@
       "E2-02 direct .ZZT partial board-length D/DP comparison passed in the clean 2026-11-27 Turbo Pascal 5.5/DOSBox-X run on source commit b617c48eb25969a03add95f887ae0aca1a115b76: SHORTLEN.PAS and shared zoo_world_load matched all six captured values (load=1, BoardCount=15, CurrentBoard=0, IsSave=0, BoardLen[1]=0x0110, data present) using the exact 1,650-byte PARTLEN.ZZT (SHA-256 76ec912c33de4d742133a6f6016270f106295ad86033c9235f029dbdfde6ac5f). Full run: 150 sessions, 75/75 configured comparisons, F01-F10, exit 0. Existing 54-case inventory unchanged; E2-02 remains partial. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md.",
       "E2-02 full .ZZT WorldLoad short-payload D/DP case passed in the clean 2026-11-27 run on published commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7: SHORTRD.PAS and shared zoo_world_load matched ten deterministic values using PARTIAL.ZZT (1655 bytes; SHA-256 e682eccedf1bb6dbd4c13a5d53eaf710dd0fb5c19be3eb747f444c32e2f083eb). The allocator-dependent unread tail was excluded. Full runner: 150 direct sessions, 75/75 configured comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Existing E2-02-AC001/AC002 only; no blocker or fixture-corpus completion credit. Evidence: tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-short-payload.md.",
       "E2-07: the existing F07 compiled-Pascal replay now directly verifies the GamePlayLoop Random(100) callers at GAME.PAS:1515 and :1564 (CurrentTick 17 and 59) against shared production state. Full clean verification passed on local commit c5618476a04efd47040073cd075521fa108f6bde (published mirror c5d838c06c46bea9685f15b94dfef55a79a39f51): 156 sessions, 81/81 comparisons, F01-F10 / 238 checkpoints / 824,821 state fields / 169 cycles, zero unexplained differences. Direct RNG caller coverage is 28/29; GAME.PAS:1699 and DOS-time Randomize remain open. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-gameplay-rng-callers.md.",
-      "E2-07: compiled-Pascal GamePrintRegisterMessage Random(4) selection at GAME.PAS:1699 matched the shared production PRNG for 16/16 seeds, all four END resource names, and 32/32 resulting RandSeed words. The full clean run passed 157 direct sessions, 82/82 comparisons, F01-F10 / 238 checkpoints / 824,821 fields / 169 cycles, zero unexplained differences; direct caller coverage is now 29/29. The shutdown text/file/key-wait adapter is explicitly out of Engine 2.0 scope; DOS-time Randomize remains open. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md."
+      "E2-07: compiled-Pascal GamePrintRegisterMessage Random(4) selection at GAME.PAS:1699 matched the shared production PRNG for 16/16 seeds, all four END resource names, and 32/32 resulting RandSeed words. The full clean run passed 157 direct sessions, 82/82 comparisons, F01-F10 / 238 checkpoints / 824,821 fields / 169 cycles, zero unexplained differences; direct caller coverage is now 29/29. The shutdown text/file/key-wait adapter is explicitly out of Engine 2.0 scope; DOS-time Randomize remains open. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md.",
+      "E2-07-AC003 complete: direct Turbo Pascal 5.5 Randomize probe under ten controlled DOS guest times matched the shared production conversion for 10/10 seeds and 20/20 words (8 distinct seeds due DOSBox-X hundredth quantization). Clean suite: 158 sessions (61 standard, 97 standalone), 83/83 comparisons, F01-F10 / 238 checkpoints / 824,821 fields / 169 cycles, zero unexplained differences. E2-07 remains open for AC004/AC005. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-randomize-time-seed.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2432,14 +2433,14 @@
     },
     "latest_attempt": {
       "date": "2026-11-28",
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'",
-      "source_revision": "73679f6dbc128ce8a027466af57ce75c6421046a",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
+      "source_revision": "841c7aea4759789c5c7e9972574a4870450537c6",
       "full_pascal_runner_exit_code": 0,
-      "direct_pascal_sessions_passed": 157,
-      "configured_differentials_passed": 82,
+      "direct_pascal_sessions_passed": 158,
+      "configured_differentials_passed": 83,
       "configured_differentials_failed": 0,
       "failure": null,
-      "staging_boundary_intervention": "BRDXFER uses original ZZT {$M 49152,163840,655360} memory limits. Staged EDITOR.PAS supplies prompt values and, only for SHORTHD, allocates a 60,000-byte sink before import then frees it just after BoardClose within the original EditorTransferBoard routine to control allocator reuse. Staged GAME.PAS substitutes only the post-Escape state at the TextWindowSelect acknowledgement boundary. The original file reads, IOResult behavior, DisplayIOError to acknowledgement, BoardOpen, and editor cleanup remain. The controlled short-header output is included among the 150 manifest-counted sessions (the runner printed 149 before its count formula was corrected). WORLDSAV additionally copies serialized board 0 into unique Pascal allocations for board IDs 1..100 before the WorldSave count-boundary cases, because the original save frees and replaces its current board buffer. WORLDSAV also writes ZZT files from the same raw Boolean Move values used by the SAV cases; production checks raw IsSave/Keys bytes and the reserved pattern without normalizing them. WORLDSAV additionally writes CP437.ZZT with raw 80/82/FF bytes in the world name, first flag, current board name, and message; the original WorldSave routine writes the file without gameplay hooks. WORLDSAV additionally writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true, each containing raw 80/82/FF bytes in the world name, first flag, current board name, and message; both are emitted by the original WorldSave routine. WORLDSAV writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true; both files contain embedded NUL and CP437 bytes 00/80/82/FF in the world name, all ten flags, current board name, and message, produced by the original WorldSave routine. TITLEIN mode T writes a 511-byte .SAV and runs the original GameTitleLoop R path; the staged TextWindow hook injects Escape only at the existing error-dialog acknowledgement. SHORTLEN.PAS initializes board 1 with prior length 0x0100 and an allocated buffer, then calls original WorldLoad with the generated one-byte-short length fixture. The production wrapper seeds equivalent state and receives the exact Pascal-generated PARTLEN.ZZT; only output capture is added. FULLLOAD.PAS initializes BoardData[1..MAX_BOARD] to nil, runs the unmodified original WorldLoad on the generated FULLFILE.ZZT, and captures deterministic state plus pointer-presence flags; no Pascal gameplay routine is patched. FULLLOAD.PAS additionally captures the full Pascal BoardClose board-0 record. The production comparator calls zoo_world_load then zoo_world_save and compares the external board-0 record from the saved world; LibZoo's private internal buffer is not treated as a DOS file record. REGMSG adds a staging-only WriteLn capture after the original GamePrintRegisterMessage Random(4) expression; the direct probe sets EntryCount=0 so no DOS resource-file/display/key-wait behavior is substituted or exercised.",
+      "staging_boundary_intervention": "BRDXFER uses original ZZT {$M 49152,163840,655360} memory limits. Staged EDITOR.PAS supplies prompt values and, only for SHORTHD, allocates a 60,000-byte sink before import then frees it just after BoardClose within the original EditorTransferBoard routine to control allocator reuse. Staged GAME.PAS substitutes only the post-Escape state at the TextWindowSelect acknowledgement boundary. The original file reads, IOResult behavior, DisplayIOError to acknowledgement, BoardOpen, and editor cleanup remain. The controlled short-header output is included among the 150 manifest-counted sessions (the runner printed 149 before its count formula was corrected). WORLDSAV additionally copies serialized board 0 into unique Pascal allocations for board IDs 1..100 before the WorldSave count-boundary cases, because the original save frees and replaces its current board buffer. WORLDSAV also writes ZZT files from the same raw Boolean Move values used by the SAV cases; production checks raw IsSave/Keys bytes and the reserved pattern without normalizing them. WORLDSAV additionally writes CP437.ZZT with raw 80/82/FF bytes in the world name, first flag, current board name, and message; the original WorldSave routine writes the file without gameplay hooks. WORLDSAV additionally writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true, each containing raw 80/82/FF bytes in the world name, first flag, current board name, and message; both are emitted by the original WorldSave routine. WORLDSAV writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true; both files contain embedded NUL and CP437 bytes 00/80/82/FF in the world name, all ten flags, current board name, and message, produced by the original WorldSave routine. TITLEIN mode T writes a 511-byte .SAV and runs the original GameTitleLoop R path; the staged TextWindow hook injects Escape only at the existing error-dialog acknowledgement. SHORTLEN.PAS initializes board 1 with prior length 0x0100 and an allocated buffer, then calls original WorldLoad with the generated one-byte-short length fixture. The production wrapper seeds equivalent state and receives the exact Pascal-generated PARTLEN.ZZT; only output capture is added. FULLLOAD.PAS initializes BoardData[1..MAX_BOARD] to nil, runs the unmodified original WorldLoad on the generated FULLFILE.ZZT, and captures deterministic state plus pointer-presence flags; no Pascal gameplay routine is patched. FULLLOAD.PAS additionally captures the full Pascal BoardClose board-0 record. The production comparator calls zoo_world_load then zoo_world_save and compares the external board-0 record from the saved world; LibZoo's private internal buffer is not treated as a DOS file record. REGMSG adds a staging-only WriteLn capture after the original GamePrintRegisterMessage Random(4) expression; the direct probe sets EntryCount=0 so no DOS resource-file/display/key-wait behavior is substituted or exercised. RANDTIM.PAS controls only the DOS guest clock using original Dos.SetTime, captures GetTime before and after compiled System.Randomize, and does not modify Randomize or gameplay semantics. The production side calls the shared DOS-time conversion helper. Clock quantization is observed and recorded; independently sampled host/guest instants are not compared.",
       "integrated_pascal_probe": "F10IN.PAS; direct malformed WorldLoad, fallback WorldCreate, HighScoresLoad/Add/Save, original GamePlayLoop, and SAV reload",
       "integrated_differential_command": "Run compare-integrated-gameplay.js for F10 against the shared malformed-world/gameplay/high-score replay harness.",
       "integrated_differential_exit_code": 0,
@@ -3039,7 +3040,7 @@
       "accepted_abort_loop_differences": 0,
       "accepted_abort_loop_comparison_exit_code": 0,
       "direct_pascal_standalone_sessions_passed": 97,
-      "direct_pascal_standard_programs_passed": 60,
+      "direct_pascal_standard_programs_passed": 61,
       "title_refused_abort_return_comparison_exit_code": 0,
       "title_refused_abort_return_checkpoints": 3,
       "title_refused_abort_return_state_fields_compared": 10242,
@@ -3435,7 +3436,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-brd-boolean-reserved.md"
       },
-      "configured_comparator_invocations": 82,
+      "configured_comparator_invocations": 83,
       "integrated_fixtures_completed": 10,
       "integrated_checkpoint_total": 238,
       "integrated_state_field_total": 824821,
@@ -3506,8 +3507,8 @@
       "integrated_logical_cycles": 169,
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "The prior short-header run printed 149 because the former standalone count formula used +94. The formula is now +95, and this clean run printed the manifest-backed total of 150 (55 standard + 95 standalone); no test behavior or expected result changed.",
-      "local_source_revision": "73679f6dbc128ce8a027466af57ce75c6421046a",
-      "source_tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
+      "local_source_revision": "841c7aea4759789c5c7e9972574a4870450537c6",
+      "source_tree_sha": "18fe9e1aa0541fa6418badc2bcc616a1fbba01db",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -3606,13 +3607,13 @@
         "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-short-payload.md"
       },
-      "integrated_fixture_count": "10/10",
+      "integrated_fixture_count": 10,
       "probe_boundary_note": "The first expanded comparison inspected LibZoo's 1,159-byte private in-memory board buffer against Pascal's file-format record. That compared different representations. The corrected probe uses production WorldSave output and matches all 1,135 file-format bytes; no engine change or oracle-output adjustment was made.",
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
       "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
-      "published_revision": "29a84a4a359581bc44a75a570f93bcefaee5aa27",
-      "tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
+      "published_revision": null,
+      "tree_sha": "18fe9e1aa0541fa6418badc2bcc616a1fbba01db",
       "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
       "draw_surroundings_rng_fields_matched": 77,
       "draw_surroundings_rng_fields_compared": 77,
@@ -3759,6 +3760,53 @@
         },
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md",
         "scope_note": "This call runs after SoundUninstall/VideoUninstall and only chooses a shutdown registration resource. The RNG choice is checked; resource-file reading, cell rendering, and key wait are presentation-adapter behavior outside Engine 2.0."
+      },
+      "randomize_time_seed_differential": {
+        "acceptance_cases": [
+          "E2-07-AC003"
+        ],
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/ZZT.PAS:146",
+        "source_text": "Randomize;",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_randomize_seed",
+          "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_seed_from_dos_time"
+        ],
+        "probe": "tools/pascal-compat/RANDTIM.PAS",
+        "production_comparator": "tools/pascal-compat/compare-randomize-time.js",
+        "production_harness": "tools/runtime-compat/rng.c::rng_vector_seed_from_dos_time",
+        "cases_configured": 10,
+        "cases_matched": 10,
+        "seed_words_compared": 20,
+        "seed_words_matched": 20,
+        "field_differences": 0,
+        "distinct_seeds": 8,
+        "quantized_requested_time_groups": [
+          [
+            "00:00:00.00",
+            "00:00:00.01"
+          ],
+          [
+            "08:09:10.45",
+            "08:09:10.46"
+          ]
+        ],
+        "max_clock_interval_hundredths": 10,
+        "max_control_distance_hundredths": 50,
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/RNDMTIME.OUT",
+          "size_bytes": 433,
+          "sha256": "9AC44C8D5901C80306B88913FD6DFCEC02E80E5005FF97F8EE1368D6886FFF93",
+          "retained_in_repository": false
+        },
+        "oracle_interventions": [
+          "The direct Pascal probe uses original Dos.SetTime and GetTime to supply ten DOS guest clock inputs and capture time immediately before and after the compiled System.Randomize call.",
+          "Turbo Pascal Randomize and RandSeed storage are unchanged; no reference gameplay source is patched.",
+          "Production comparison calls a test export that directly invokes the shared zoo_random_seed_from_dos_time helper used by zoo_randomize_seed.",
+          "DOSBox-X quantized two adjacent-hundredth pairs; each seed is compared with a production conversion for a time within the measured before/after interval.",
+          "Independently sampled host and DOSBox clock instants are environment-dependent and are not required to equal."
+        ]
       }
     },
     "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. This public record omits its user-specific absolute path; identify the executable by the version and SHA-256 in toolchain.",
@@ -5421,7 +5469,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
+    "source_tree_sha": "18fe9e1aa0541fa6418badc2bcc616a1fbba01db",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5480,8 +5528,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "73679f6dbc128ce8a027466af57ce75c6421046a",
-    "verified_tree_sha": "cfae3aeae5e9fd912bbe8fa973f0dc7857961a68",
+    "local_source_revision": "841c7aea4759789c5c7e9972574a4870450537c6",
+    "verified_tree_sha": "18fe9e1aa0541fa6418badc2bcc616a1fbba01db",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -6509,6 +6557,53 @@
         "scope_note": "This call runs after SoundUninstall/VideoUninstall and only chooses a shutdown registration resource. The RNG choice is checked; resource-file reading, cell rendering, and key wait are presentation-adapter behavior outside Engine 2.0."
       }
     },
-    "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"
+    "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+    "randomize_time_seed_differential": {
+      "acceptance_cases": [
+        "E2-07-AC003"
+      ],
+      "evidence_class": "D+DP+S",
+      "result": "passed",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/ZZT.PAS:146",
+      "source_text": "Randomize;",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_randomize_seed",
+        "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_seed_from_dos_time"
+      ],
+      "probe": "tools/pascal-compat/RANDTIM.PAS",
+      "production_comparator": "tools/pascal-compat/compare-randomize-time.js",
+      "production_harness": "tools/runtime-compat/rng.c::rng_vector_seed_from_dos_time",
+      "cases_configured": 10,
+      "cases_matched": 10,
+      "seed_words_compared": 20,
+      "seed_words_matched": 20,
+      "field_differences": 0,
+      "distinct_seeds": 8,
+      "quantized_requested_time_groups": [
+        [
+          "00:00:00.00",
+          "00:00:00.01"
+        ],
+        [
+          "08:09:10.45",
+          "08:09:10.46"
+        ]
+      ],
+      "max_clock_interval_hundredths": 10,
+      "max_control_distance_hundredths": 50,
+      "oracle_output": {
+        "path": "build/pascal-compat-verification/RNDMTIME.OUT",
+        "size_bytes": 433,
+        "sha256": "9AC44C8D5901C80306B88913FD6DFCEC02E80E5005FF97F8EE1368D6886FFF93",
+        "retained_in_repository": false
+      },
+      "oracle_interventions": [
+        "The direct Pascal probe uses original Dos.SetTime and GetTime to supply ten DOS guest clock inputs and capture time immediately before and after the compiled System.Randomize call.",
+        "Turbo Pascal Randomize and RandSeed storage are unchanged; no reference gameplay source is patched.",
+        "Production comparison calls a test export that directly invokes the shared zoo_random_seed_from_dos_time helper used by zoo_randomize_seed.",
+        "DOSBox-X quantized two adjacent-hundredth pairs; each seed is compared with a production conversion for a time within the measured before/after interval.",
+        "Independently sampled host and DOSBox clock instants are environment-dependent and are not required to equal."
+      ]
+    }
   }
 }
