@@ -1,13 +1,14 @@
 {
   "closed_blockers": [
+    "E2-07",
     "E2-10"
   ],
   "verification": {
     "date": "2026-11-28",
-    "root_revision": "ce85df835b2a17278740258a4d8cbade931c054c",
+    "root_revision": "05d15023eed608a0c4598fcb65456294ce821203",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run passed on local source commit ce85df835b2a17278740258a4d8cbade931c054c (tree 8705467a6e869803d74b6de0974e0e563bdf1d2c): 161 direct Pascal sessions (61 standard, 100 standalone), 85/85 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle snapshots). TIMLIM matched 16 timed-board checkpoints / 1,584 captured fields; SOUNDTIK matched 8 TimerHandler checkpoints / 24 sound-state fields; SOUNDCNT matched six BIOS/PIT handoff cases / 12 elapsed and caller-counter fields. SOUNDCLK, GAMESCHD, and ZEROSPD passed; zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run passed on local source commit 05d15023eed608a0c4598fcb65456294ce821203 (tree 6d09ea2b408394d2ac273018a59aa2e7b2544bce): 161 direct Pascal sessions (61 standard, 100 standalone), 85/85 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). The input ordering matrix matched five scenarios over ten Update checkpoints and 50 comparable fields. TIMLIM matched 16 timed-board checkpoints / 1,584 fields; SOUNDTIK matched 8 checkpoints / 24 fields; SOUNDCNT matched six BIOS/PIT handoff cases / 12 fields. Zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
     "brd_short_read_probe": {
@@ -240,20 +241,20 @@
       "node": "v22.19.0",
       "python": "3.13.7",
       "msbuild": "17.14.19+164abd434; Visual Studio 2022 v143 x64",
-      "windows_build": "Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, x64; CTest 3/3 passed.",
+      "windows_build": "Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, x64; CTest 3/3 passed on current shared-engine source.",
       "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64."
     },
     "direct_pascal": {
       "sessions": 161,
       "standard_programs": 61,
       "standalone_sessions": 100,
-      "session_result": "161 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit ce85df835b2a17278740258a4d8cbade931c054c (tree 8705467a6e869803d74b6de0974e0e563bdf1d2c): 61 standard probes plus 100 standalone sessions, including TIMLIM timed-board countdown, SOUNDCNT BIOS/PIT handoff, SOUNDTIK sound-timer state, RANDTIM controlled DOS-time Randomize, and REGMSG caller comparison."
+      "session_result": "161 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 05d15023eed608a0c4598fcb65456294ce821203 (tree 6d09ea2b408394d2ac273018a59aa2e7b2544bce): 61 standard probes plus 100 standalone sessions, including the INPUTBUF simultaneous-order matrix, TIMLIM timed-board countdown, SOUNDCNT BIOS/PIT handoff, SOUNDTIK sound-timer state, RANDTIM controlled DOS-time Randomize, REGMSG caller comparison, and E2-10 F01-F10."
     },
     "direct_differential_comparisons": {
       "configured": 85,
       "passed": 85,
       "failed": 0,
-      "result": "85/85 configured direct Pascal-to-production comparison invocations passed on local source commit ce85df835b2a17278740258a4d8cbade931c054c (tree 8705467a6e869803d74b6de0974e0e563bdf1d2c). TIMLIM matched 16 timed-board checkpoints / 1,584 captured fields through the actual production Player tick; SOUNDCNT matched six elapsed decisions and caller counters; SOUNDTIK matched 8 checkpoints / 24 sound-state fields; RANDTIM matched 10 DOS-time seed states / 20 words; REGMSG matched 16/16 filename choices / 32 seed words; GAMESCHD matched nine scheduler rows / 117 fields. E2-10 remained 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
+      "result": "85/85 configured direct Pascal-to-production comparison invocations passed on local source commit 05d15023eed608a0c4598fcb65456294ce821203 (tree 6d09ea2b408394d2ac273018a59aa2e7b2544bce). The existing INPUTBUF differential now also compares five simultaneous keyboard tap/hold cases over ten updates and 50 fields; TIMLIM matched 16 timed-board checkpoints / 1,584 fields; SOUNDCNT matched six elapsed decisions and caller counters; SOUNDTIK matched 8 checkpoints / 24 sound-state fields; RANDTIM matched 10 DOS-time seed states / 20 words; REGMSG matched 16/16 filename choices / 32 seed words; GAMESCHD matched nine scheduler rows / 117 fields. E2-10 matched F01-F10 at 238 checkpoints, 824,821 state fields, and 169 logical-cycle snapshots. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2263,17 +2264,17 @@
         "fixture_corpus_completion_credit": 0
       },
       "fixture_manifest": "tools/compatibility/integrated_replay_fixture_manifest.json",
-      "verification_source_revision": "ce85df835b2a17278740258a4d8cbade931c054c",
-      "verification_published_revision": "95f378d563925d7865250a69b48b38c11d02b7fc",
-      "verification_source_tree_sha": "8705467a6e869803d74b6de0974e0e563bdf1d2c"
+      "verification_source_revision": "05d15023eed608a0c4598fcb65456294ce821203",
+      "verification_published_revision": "a0748d28fe9965b768a0b14fbc5c275112b75c5d",
+      "verification_source_tree_sha": "6d09ea2b408394d2ac273018a59aa2e7b2544bce"
     },
     "other_suites": {
       "serializer": "Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open.",
       "highscore": "passed; shared LibZoo table code compared against 16 direct Pascal outputs (one save, eight load/reset, seven add); 256 source-derived model rows; five Android CP437 adapter assertions",
-      "runtime": "Passed fresh on local source commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b; tools/runtime-compat/verify.ps1 exited 0. The production clock harness now includes the shared logical-clock comparisons used by the six-case SOUNDCNT BIOS/PIT handoff differential.",
+      "runtime": "Passed fresh on local source commit 05d15023eed608a0c4598fcb65456294ce821203; tools/runtime-compat/verify.ps1 exited 0 after rebuilding the NDK clang WASM production harnesses.",
       "android_compat": "Passed after shared-source revision 29522c73662c1e8b029fff23ba29d5fc01297769; powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1 exited 0; all 256 CP437 bytes, colors, blink phases, monochrome mapping, and DOS keyboard mapping passed.",
-      "android_build": "Passed after shared-source revision 29522c73662c1e8b029fff23ba29d5fc01297769; .\\gradlew.bat --gradle-user-home build\\gradle-home --no-daemon --offline :app:assembleDebug :app:assembleDebugAndroidTest; exit 0; 64 actionable tasks (4 executed, 60 up-to-date); CMake completed arm64-v8a and x86_64 builds. No device test. The sandbox denied Android metrics settings access and the installed SDK tools warned about SDK XML version 4; neither prevented the build.",
-      "windows_ctest": "Passed after shared-source revision 29522c73662c1e8b029fff23ba29d5fc01297769; powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1; exit 0; Release x64 targets built; CTest 3/3 passed: Win32 engine I/O/80x25, sharp-bilinear integer/fractional scaling, and Pascal drum timing."
+      "android_build": "Passed on source commit 05d15023eed608a0c4598fcb65456294ce821203; gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug; exit 0; 38 actionable tasks (7 executed, 31 up-to-date); CMake built arm64-v8a and x86_64. No device test. Non-fatal sandbox metrics-settings permission and Android SDK XML-version warnings did not prevent the build.",
+      "windows_ctest": "Passed on source commit 05d15023eed608a0c4598fcb65456294ce821203; powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1; exit 0; Release x64 targets built; CTest 3/3 passed: Win32 engine I/O/80x25, sharp-bilinear integer/fractional scaling, and Pascal drum timing."
     },
     "known_unexplained_mismatches": [],
     "known_discrepancies": [
@@ -2288,7 +2289,7 @@
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
       "E2-02: complete the frozen byte/error boundary matrix for all four formats, including per-field serialization cases, applicable truncation boundaries, returned errors, reset/preservation, and untouched-buffer suffix comparisons. The six-case empty/one-byte-header and 0-3-byte-payload EditorTransferBoard matrix, five-value signed .BRD and nine-field .SAV boundary differentials, .BRD stat counts 0/1/149/150 (10,660 payload bytes matched) and .SAV/.ZZT WorldSave board counts 0/1/99/100 (8 full files / 467,992 bytes matched), strings, Boolean/reserved records, and one shared-script DataLen=-2 alias record (2,025 bytes matched), .SAV Boolean/reserved records, embedded NUL and CP437 00/80/82/FF bytes in all 13 WorldSave strings per .SAV/.ZZT file, including all ten flags, and .SAV/.ZZT stale-tail records covering four strings each (26,465 bytes matched per file), now have D/DP evidence; keep E2-02 open until the remaining frozen matrix passes.",
       "E2-03: finish lifecycle-transition cases and the exact transition pass gate. Player-abort decisions, accepted-abort boundary (22/22), refused No/Escape aftermath (44/44), the title-P refused-abort/zero-speed-cycle/accepted-abort/return-to-title route (3 checkpoints / 10,242 fields), six edge-callback outcomes (60/60 under service stubs) plus six full production board-edge routes (60/60 through actual BoardChange, serialized BoardClose/Open, call-stack continuation, and BoardEnter), title quit, unsupported-version refusal, empty-file refusal, cancel/retry, and missing-world reload now have partial D/DP evidence; remaining save/return outcomes and the broader successful/refused board/world transition matrix remain mandatory.",
-      "E2-04 through E2-08: close the remaining element, OOP, allocator/alias, virtual-cell/text-window, and sound producer cases. E2-07-AC004 is complete with direct D/DP timer, scheduler, and timed-board coverage; the 11 frozen input source paths are now mapped. E2-07-AC005 remains partial because the existing checklist still calls for review of simultaneous-action ordering beyond AC002 and the broader multi-cycle normalized-event/player-state matrix with E2-10; confirm those are covered before closing E2-07. All 29/29 RNG call sites and DOS-time Randomize are direct D/DP covered; integrated-only support remains credited only under E2-10.",
+      "E2-04 through E2-06 and E2-08: close the remaining element, OOP, allocator/alias, virtual-cell/text-window, and sound producer cases. E2-07 is closed: AC005 completes the frozen input-path accounting and simultaneous keyboard order matrix; all 29/29 RNG call sites and DOS-time Randomize are direct D/DP covered. Integrated-only support remains credited only under E2-10.",
       "E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.",
       "E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record."
     ],
@@ -2369,7 +2370,8 @@
       "E2-07-AC004 implementation checkpoint published to kerryhigh/zzt-port at remote mirror 4496ef7be84ec9e64f71cfde6280f472a3ba8283; local source/test commit 757278d045b301c0ffb20908d75b9e44fd183da4 has matching tree d1fbd21a31dc5b3ebdd71fdb9d1b900400211f67.",
       "E2-07-AC004 handoff verified: SOUNDCNT matched six direct BIOS/PIT selector cases to the shared logical clock (12/12 elapsed/counter fields); full clean suite passed 159 Pascal sessions, 85/85 differentials, and F01-F10 (238 checkpoints, 824,821 fields, 169 cycles), zero unexplained mismatches. Timed-board countdown and editor cursor timer scope remain open; frozen inventory stays at 54 cases.",
       "E2-07-AC004 BIOS/PIT handoff checkpoint published to kerryhigh/zzt-port at remote mirror c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc; local source/test commit 7ad5cdf8b28584c68cfbd03dbc36725ff122c13b has matching tree 1be68ed310c67c29db559381fa64233e89affede.",
-      "E2-07-AC004 complete: TIMLIM directly compared the original Player tick against production at 16 timed-board countdown checkpoints / 1,584 captured fields, including warning, each second threshold, exact-limit/over-limit damage, disabled limit, and dead-player cases. The editor cursor timer is classified as presentation pacing (S), with cell-write effects retained under E2-08; DOS joystick port/PIT latency remains environment-dependent. Clean source run ce85df835b2a17278740258a4d8cbade931c054c (8705467a6e869803d74b6de0974e0e563bdf1d2c): 161 direct Pascal sessions, 85/85 direct comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches. Remote code mirror: 95f378d563925d7865250a69b48b38c11d02b7fc. Frozen acceptance inventory remains 54 cases."
+      "E2-07-AC004 complete: TIMLIM directly compared the original Player tick against production at 16 timed-board countdown checkpoints / 1,584 captured fields, including warning, each second threshold, exact-limit/over-limit damage, disabled limit, and dead-player cases. The editor cursor timer is classified as presentation pacing (S), with cell-write effects retained under E2-08; DOS joystick port/PIT latency remains environment-dependent. Clean source run ce85df835b2a17278740258a4d8cbade931c054c (8705467a6e869803d74b6de0974e0e563bdf1d2c): 161 direct Pascal sessions, 85/85 direct comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches. Remote code mirror: 95f378d563925d7865250a69b48b38c11d02b7fc. Frozen acceptance inventory remains 54 cases.",
+      "E2-07-AC005 and blocker closed on 05d15023eed608a0c4598fcb65456294ce821203 (published mirror a0748d28fe9965b768a0b14fbc5c275112b75c5d): five direct Pascal/production keyboard tap/hold cases matched 50/50 movement/queue fields across ten updates; the pre-fix latch-priority mismatch was reproduced then resolved. The existing five-cycle F07 GamePlayLoop/InputUpdate replay supplies integrated state coverage. Clean Pascal verification passed 161 sessions, 85/85 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches; runtime, Android debug build, and Windows x64 CTest 3/3 passed. The frozen inventory remains at 54 cases."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2439,9 +2441,9 @@
     "latest_attempt": {
       "date": "2026-11-28",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
-      "source_revision": "ce85df835b2a17278740258a4d8cbade931c054c",
+      "source_revision": "05d15023eed608a0c4598fcb65456294ce821203",
       "full_pascal_runner_exit_code": 0,
-      "direct_pascal_sessions_passed": 159,
+      "direct_pascal_sessions_passed": 161,
       "configured_differentials_passed": 85,
       "configured_differentials_failed": 0,
       "failure": null,
@@ -3044,7 +3046,7 @@
       "accepted_abort_loop_fields_compared": 22,
       "accepted_abort_loop_differences": 0,
       "accepted_abort_loop_comparison_exit_code": 0,
-      "direct_pascal_standalone_sessions_passed": 98,
+      "direct_pascal_standalone_sessions_passed": 100,
       "direct_pascal_standard_programs_passed": 61,
       "title_refused_abort_return_comparison_exit_code": 0,
       "title_refused_abort_return_checkpoints": 3,
@@ -3495,7 +3497,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-cp437-strings.md"
       },
-      "verified_tree_sha": "1be68ed310c67c29db559381fa64233e89affede",
+      "verified_tree_sha": "6d09ea2b408394d2ac273018a59aa2e7b2544bce",
       "brd_transfer_cases_passed": 6,
       "integrated_fixture_ids_completed": [
         "E2-10-F01",
@@ -3512,8 +3514,8 @@
       "integrated_logical_cycles": 169,
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "The prior short-header run printed 149 because the former standalone count formula used +94. The formula is now +95, and this clean run printed the manifest-backed total of 150 (55 standard + 95 standalone); no test behavior or expected result changed.",
-      "local_source_revision": "7ad5cdf8b28584c68cfbd03dbc36725ff122c13b",
-      "source_tree_sha": "8705467a6e869803d74b6de0974e0e563bdf1d2c",
+      "local_source_revision": "05d15023eed608a0c4598fcb65456294ce821203",
+      "source_tree_sha": "6d09ea2b408394d2ac273018a59aa2e7b2544bce",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -3617,9 +3619,9 @@
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
       "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
-      "published_revision": "c47e9e79f0ef35bcb753c0a4e2c0eed77b8660fc",
-      "tree_sha": "1be68ed310c67c29db559381fa64233e89affede",
-      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "published_revision": "a0748d28fe9965b768a0b14fbc5c275112b75c5d",
+      "tree_sha": "6d09ea2b408394d2ac273018a59aa2e7b2544bce",
+      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (ANDROID_SDK_ROOT configured)",
       "draw_surroundings_rng_fields_matched": 77,
       "draw_surroundings_rng_fields_compared": 77,
       "sound_drum_rng_calls_matched": 50,
@@ -3832,7 +3834,11 @@
         "oracle_output_size_bytes": 274,
         "oracle_output_sha256": "315E13AD075FD98C49F1252FCD00B8BE39ECD75B2AEDF8E20D4B16957E06C10",
         "result": "passed"
-      }
+      },
+      "android_build_command": "gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug",
+      "android_build_exit_code": 0,
+      "windows_build_command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+      "windows_build_exit_code": 0
     },
     "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. This public record omits its user-specific absolute path; identify the executable by the version and SHA-256 in toolchain.",
     "integrated_f08_fixture": {
@@ -4422,18 +4428,18 @@
       "evidence": "tools/compatibility/evidence/2026-11-26-e2-03-empty-save-refusal.md"
     },
     "platform_build_checks": {
-      "source_revision": "29522c73662c1e8b029fff23ba29d5fc01297769",
+      "source_revision": "05d15023eed608a0c4598fcb65456294ce821203",
       "android_compat": {
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1",
         "exit_code": 0,
         "result": "256 CP437 bytes, colors, blink phases, monochrome mapping, and DOS keyboard mapping passed"
       },
       "android_build": {
-        "command": ".\\gradlew.bat --gradle-user-home build\\gradle-home --no-daemon --offline :app:assembleDebug :app:assembleDebugAndroidTest",
+        "command": "gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug",
         "exit_code": 0,
-        "actionable_tasks": 64,
-        "executed_tasks": 4,
-        "up_to_date_tasks": 60,
+        "actionable_tasks": 38,
+        "executed_tasks": 7,
+        "up_to_date_tasks": 31,
         "native_abis": [
           "arm64-v8a",
           "x86_64"
@@ -4442,9 +4448,11 @@
         "non_fatal_environment_warnings": [
           "Android metrics settings file was not writable in the sandbox.",
           "The installed SDK processing tools reported an SDK XML version mismatch."
-        ]
+        ],
+        "source_revision": "05d15023eed608a0c4598fcb65456294ce821203"
       },
       "windows_build": {
+        "source_revision": "05d15023eed608a0c4598fcb65456294ce821203",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
         "exit_code": 0,
         "configuration": "Release x64",
@@ -5494,7 +5502,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "8705467a6e869803d74b6de0974e0e563bdf1d2c",
+    "source_tree_sha": "6d09ea2b408394d2ac273018a59aa2e7b2544bce",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5553,8 +5561,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "757278d045b301c0ffb20908d75b9e44fd183da4",
-    "verified_tree_sha": "8705467a6e869803d74b6de0974e0e563bdf1d2c",
+    "local_source_revision": "05d15023eed608a0c4598fcb65456294ce821203",
+    "verified_tree_sha": "6d09ea2b408394d2ac273018a59aa2e7b2544bce",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5716,8 +5724,8 @@
     "input_buffer_differential": {
       "acceptance_case": "E2-07-AC001",
       "verification_date": "2026-11-28",
-      "source_revision": "d88c5e9a3ccf72e8222ba932175f504ac334a159",
-      "published_revision": "52484d447aabc9ace8965e67d24a2a159f84ef99",
+      "source_revision": "05d15023eed608a0c4598fcb65456294ce821203",
+      "published_revision": "a0748d28fe9965b768a0b14fbc5c275112b75c5d",
       "evidence_class": "D+DP",
       "result": "passed",
       "configured_buffer_lengths": 256,
@@ -5738,8 +5746,8 @@
       "oracle_outputs": [
         {
           "path": "build/pascal-compat-verification/INPUTBUF.OUT",
-          "size_bytes": 548,
-          "sha256": "1fc3eb4e65f445b474ea84f858470cb62eb0ef1c9ef78740a41efc8853cc2f6c"
+          "size_bytes": 961,
+          "sha256": "e55ab641e90c1ee327174a9bd132985eced520c60efb6ecd14e6831a5bfa0f9f"
         },
         {
           "path": "build/pascal-compat-verification/INPUTMAT.OUT",
@@ -5747,7 +5755,79 @@
           "sha256": "e295f5a2e375916e174f22b1a8263b934f5410d0c0790a68e339a0474dfc0185"
         }
       ],
-      "included_in_existing_probe_and_comparison_counts": true
+      "included_in_existing_probe_and_comparison_counts": true,
+      "action_order_matrix": {
+        "acceptance_case": "E2-07-AC005",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "scenarios_configured": 5,
+        "scenarios_matched": 5,
+        "updates_per_scenario": 2,
+        "update_checkpoints_configured": 10,
+        "update_checkpoints_matched": 10,
+        "fields_per_update": 5,
+        "fields_compared": 50,
+        "fields_matched": 50,
+        "field_differences": 0,
+        "production_event_path": "tools/runtime-compat/player_input.c::run_action_order_matrix -> zoo_ui_input_key",
+        "direct_pascal_probe": "tools/pascal-compat/INPUTBUF.PAS::RunDirectionOrderCase -> original INPUT.PAS::InputUpdate",
+        "cases": [
+          {
+            "id": "tap-down-up",
+            "events": "tap Down then tap Up before update",
+            "first_key": 208,
+            "movement": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "tap-up-down",
+            "events": "tap Up then tap Down before update",
+            "first_key": 200,
+            "movement": [
+              0,
+              -1
+            ]
+          },
+          {
+            "id": "held-up-down",
+            "events": "hold Up then hold Down before update",
+            "first_key": 200,
+            "movement": [
+              0,
+              -1
+            ]
+          },
+          {
+            "id": "held-down-up",
+            "events": "hold Down then hold Up before update",
+            "first_key": 208,
+            "movement": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "nondirection-held-right",
+            "events": "tap P then hold Right before update",
+            "first_key": 80,
+            "movement": [
+              0,
+              0
+            ]
+          }
+        ],
+        "pre_fix_first_divergence": {
+          "result": "reproduced-and-resolved",
+          "case": "tap-down-up",
+          "update": 1,
+          "field": "delta_y",
+          "pascal": 1,
+          "pre_fix_production": -1
+        },
+        "oracle_only_uncompared_values": "InputLastDeltaX/Y were recorded by Pascal but are not shared per-update engine fields; source review found no gameplay consumer beyond InputUpdate write/reset."
+      }
     },
     "player_action_differential": {
       "acceptance_case": "E2-07-AC002",
@@ -6582,7 +6662,7 @@
         "scope_note": "This call runs after SoundUninstall/VideoUninstall and only chooses a shutdown registration resource. The RNG choice is checked; resource-file reading, cell rendering, and key wait are presentation-adapter behavior outside Engine 2.0."
       }
     },
-    "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+    "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (ANDROID_SDK_ROOT configured)",
     "randomize_time_seed_differential": {
       "acceptance_cases": [
         "E2-07-AC003"
@@ -6790,7 +6870,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "95f378d563925d7865250a69b48b38c11d02b7fc",
+    "published_revision": "a0748d28fe9965b768a0b14fbc5c275112b75c5d",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -6805,6 +6885,13 @@
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md",
         "resolved_date": "2026-11-28",
         "evidence_class": "S"
+      },
+      {
+        "question": "When keyboard arrow events arrive before one game update, should the shared movement action latch override the first queued keyboard byte?",
+        "resolution": "No. The original Pascal InputUpdate consumes the first queued byte before updating movement. Direct pre-fix comparison reproduced latch-first Up movement for a Down-then-Up tap sequence; shared production now gives a queued byte priority and matches the five tap/hold cases across ten updates.",
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-simultaneous-input-order.md; tools/pascal-compat/INPUTBUF.PAS; tools/pascal-compat/compare-input-buffer.js; tools/runtime-compat/player_input.c",
+        "resolved_date": "2026-11-28",
+        "evidence_class": "D+DP"
       }
     ],
     "timed_board_countdown_differential": {

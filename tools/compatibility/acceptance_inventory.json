@@ -1832,7 +1832,7 @@
       "kind": "acceptance_requirement",
       "requirement": "100% input mutation paths and RNG call sites accounted, exact queue/residual bytes and seeded random decisions match, and no OS event timing is used as a substitute for logical semantics.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:81,210",
-      "status": "partial",
+      "status": "complete",
       "evidence_class": "D+S+DP",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_input.c::zoo_input_update",
@@ -1847,7 +1847,8 @@
         "tools/pascal-compat/compare-player-abort.js",
         "tools/compatibility/evidence/2026-11-28-e2-07-input-buffer-matrix.md",
         "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
-        "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md"
+        "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md",
+        "tools/compatibility/evidence/2026-11-28-e2-07-simultaneous-input-order.md"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/INPUTMAT.OUT",
@@ -1855,7 +1856,7 @@
         "sha256": "e295f5a2e375916e174f22b1a8263b934f5410d0c0790a68e339a0474dfc0185",
         "retained_in_repository": false
       },
-      "verification_result": "Partial D+S+DP evidence: all 11 frozen source input paths are now classified, including the split between InputUpdate buffered-key/shared action consumption and its excluded physical keyboard/joystick/mouse acquisition; ten other BIOS/console/device/wait paths are documented as platform input adapters. Direct InputUpdate queue comparison covers 256/256 lengths, 512/512 transitions, 3,584/3,584 fields with zero differences; AC002 action/prompt comparators match 350/350 fields; AC003 directly verifies all 29/29 RNG call sites and the seeded PRNG. Deterministic input and logical-clock tapes are used instead of OS event timing. However, the existing Engine 2.0 checklist still requires review/coverage of simultaneous-action ordering outside AC002 and the broader multi-cycle normalized-event/player-state matrix with E2-10. Keep AC005 partial until that existing checklist scope is accounted for; no new acceptance case was added.",
+      "verification_result": "Complete D+S+DP evidence: all 11/11 frozen input source paths are classified; the existing queue matrix matches 256/256 lengths and 512/512 transitions (3,584 fields), AC002 matches 350/350 player/prompt fields, and AC003 directly verifies all 29/29 RNG call sites. Five simultaneous tap/hold sequences were driven through the real production zoo_ui_input_key route and original Pascal InputUpdate for two updates each; consumed key, residual queue count/byte, and movement matched in 50/50 fields. A pre-fix differential reproduced and then resolved the latch-first mismatch. E2-10 F07 additionally matches five normalized-input cycles through the real GamePlayLoop/InputUpdate. The clean run passed 161 Pascal sessions, 85/85 configured comparisons, F01-F10 at 238 checkpoints / 824,821 fields / 169 logical cycles, and reported zero unexplained mismatches. Deterministic input and logical-clock tapes replace OS timing; no new acceptance ID was added.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -1892,7 +1893,16 @@
         "third_party/reconstruction-of-zzt/SRC/KEYS.PAS:36",
         "third_party/reconstruction-of-zzt/SRC/KEYS.PAS:41"
       ],
-      "scope_resolution": "Source path inventory is fully mapped (11/11), but the parent E2-07 checklist keeps the broader simultaneous-action and multi-cycle normalized-event matrix open; this roll-up remains partial pending that existing scope."
+      "scope_resolution": "The frozen 11-path source inventory, direct simultaneous-action ordering matrix, and the existing five-cycle F07 normalized-input/player-state replay account for the remaining E2-07/E2-10 input scope. The keyboard queue-before-action-latch priority now matches the original InputUpdate order. Physical key repeat, touch conversion, and BIOS/joystick/mouse acquisition remain platform adapters; they are not engine blockers.",
+      "additional_oracle_outputs": [
+        {
+          "path": "build/pascal-compat-verification/INPUTBUF.OUT",
+          "size_bytes": 961,
+          "sha256": "e55ab641e90c1ee327174a9bd132985eced520c60efb6ecd14e6831a5bfa0f9f",
+          "retained_in_repository": false,
+          "note": "Contains the five-case simultaneous keyboard ordering matrix; the per-case comparable fields are recorded in action_order_matrix."
+        }
+      ]
     },
     {
       "id": "E2-08-AC001",
