@@ -179,6 +179,56 @@
       },
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
       "scope_note": "The route remains on complete board 0. It does not open absent board 1, compare out-of-record heap bytes, test DOS directory/path behavior, add an E2-10 fixture, or close an acceptance case."
+    },
+    {
+      "probe": "tools/pascal-compat/TITLEIN.PAS mode N / FULLBRD1.ZZT",
+      "acceptance_cases": [
+        "E2-02-AC001",
+        "E2-02-AC003",
+        "E2-02-AC004",
+        "E2-03-AC001"
+      ],
+      "evidence_class": "D+DP",
+      "fixture": {
+        "size_bytes": 1649,
+        "sha256": "16DFA254B93AAAB39E73CC3BF1A99ED2A367FCBE859D2CED24DEB4F2CB00A344",
+        "format_state": "15 boards declared; current board 1 selected; only full board 0 record present"
+      },
+      "pascal_output": {
+        "file": "build/pascal-compat-verification/TITLBRD1/INTEGPR.OUT",
+        "size_bytes": 75846,
+        "sha256": "C041514D6706466041EEC6E43CEA14223951B5B8C03D3BD47F2A19C4DA44D3AB"
+      },
+      "comparison": {
+        "route": "GameTitleLoop W selection; WorldLoad/BoardOpen on missing current board; P play; one paused cycle; return to title",
+        "checkpoints_matched": 3,
+        "defined_fields_matched": 36,
+        "defined_fields_total": 36,
+        "defined_field_differences": 0,
+        "snapshot_total_fields_by_checkpoint": {
+          "P": {
+            "pascal": 3418,
+            "production": 3406
+          },
+          "C": {
+            "pascal": 3418,
+            "production": 3406
+          },
+          "T": {
+            "pascal": 3426,
+            "production": 3426
+          }
+        },
+        "allocator_dependent_differences_excluded": [
+          "Pascal Board.Name `Title screen` (12 bytes) at P/C versus production empty name",
+          "Board.StatCount and board/stat/tile/script state read beyond the absent zero-length serialized record"
+        ],
+        "clean_suite_count_credit": true,
+        "integrated_E2_10_credit": false,
+        "acceptance_case_closure_credit": false
+      },
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md",
+      "scope_note": "Included in the clean runner as one direct Pascal session and one configured direct comparison. Confirms only defined in-record/world fields for this route; no portable expected out-of-record memory image, no full truncation matrix, no new E2-10 fixture, and no acceptance closure."
     }
   ],
   "remaining": [
