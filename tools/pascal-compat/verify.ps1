@@ -3239,6 +3239,28 @@ end;
         $titleMissingTrailingWorld
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production missing-trailing-board title W/P route differential failed with exit code $LASTEXITCODE." }
 
+    $missingCurrentBoardBytes = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'FULLFILE.ZZT'))
+    $missingCurrentBoardBytes[17] = 1
+    $missingCurrentBoardBytes[18] = 0
+    $missingCurrentBoardFixture = Join-Path $stageRoot 'FULLBRD1.ZZT'
+    [IO.File]::WriteAllBytes($missingCurrentBoardFixture, $missingCurrentBoardBytes)
+    $titleMissingCurrentBoardRoot = Join-Path $stageRoot 'TITLBRD1'
+    New-Item -ItemType Directory -Force -Path $titleMissingCurrentBoardRoot | Out-Null
+    $titleMissingCurrentBoardWorld = Join-Path $titleMissingCurrentBoardRoot 'DEMO.ZZT'
+    Copy-Item -LiteralPath $missingCurrentBoardFixture -Destination $titleMissingCurrentBoardWorld -Force
+    Write-Host 'Running the original GameTitleLoop W/P route on a truncated world whose header names absent board 1: TITLBRD1'
+    Invoke-DosboxSession 'TITLEIN-MISSING-CURRENT-BOARD-SELECT-PLAY' @('CD \TITLBRD1', '..\BIN\TITLEIN.EXE N')
+    $titleMissingCurrentBoardOutput = Join-Path $titleMissingCurrentBoardRoot 'INTEGPR.OUT'
+    if (-not (Test-Path -LiteralPath $titleMissingCurrentBoardOutput -PathType Leaf)) {
+        throw "Pascal missing-current-board title route did not write INTEGPR.OUT. See $stageRoot\TITLEIN-MISSING-CURRENT-BOARD-SELECT-PLAY.LOG."
+    }
+    & node 'tools/pascal-compat/compare-title-lifecycle.js' `
+        $titleMissingCurrentBoardOutput `
+        (Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm') `
+        '--world-select-play-empty' `
+        $titleMissingCurrentBoardWorld
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production missing-current-board title W/P route differential failed with exit code $LASTEXITCODE." }
+
     $titleRestoreRoot = Join-Path $stageRoot 'TITLER'
     New-Item -ItemType Directory -Force -Path $titleRestoreRoot | Out-Null
     Copy-Item -LiteralPath (Join-Path $stageRoot 'DEMO.ZZT') -Destination (Join-Path $titleRestoreRoot 'DEMO.ZZT') -Force
@@ -3427,6 +3449,6 @@ finally {
     Pop-Location
 }
 
-$directProbeCount = $probeFiles.Count + 101 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, missing-trailing-board W/P play and return, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
+$directProbeCount = $probeFiles.Count + 102 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, missing-trailing-board W/P play and return, missing-current-board W/P play and return, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"

@@ -4,6 +4,7 @@ const pascalPath = process.argv[2];
 const wasmPath = process.argv[3];
 const savedWorldPlayWorldPath = process.argv[4] === '--saved-world-play' ? process.argv[5] || null : null;
 const worldSelectPlayWorldPath = process.argv[4] === '--world-select-play' ? process.argv[5] || null : null;
+const emptyInitialWorldSelectPath = process.argv[4] === '--world-select-play-empty' ? process.argv[5] || null : null;
 const titleAbortReturn = process.argv[4] === '--player-abort-return';
 const restoreFailureEmpty = process.argv[4] === '--restore-empty';
 const restoreFailureShortHeader = process.argv[4] === '--restore-short-header';
@@ -11,12 +12,12 @@ const restoreFailureSavePath = process.argv[4] === '--restore-failure' || restor
   ? process.argv[5] || null
   : null;
 const restoreRetrySavePath = process.argv[4] === '--restore-retry' ? process.argv[5] || null : null;
-const restoreSavePath = savedWorldPlayWorldPath || worldSelectPlayWorldPath || restoreFailureSavePath || restoreRetrySavePath
+const restoreSavePath = savedWorldPlayWorldPath || worldSelectPlayWorldPath || emptyInitialWorldSelectPath || restoreFailureSavePath || restoreRetrySavePath
 	|| titleAbortReturn
   ? null
   : process.argv[4] || null;
 if (!pascalPath || !wasmPath) {
-  throw new Error('Usage: compare-title-lifecycle.js <INTEGPR.OUT|TITLEFAIL.OUT> <integrated_gameplay.wasm> [--saved-world-play world.ZZT|--world-select-play world.ZZT|restore.SAV|--restore-failure malformed.SAV|--restore-empty empty.SAV|--restore-short-header partial.SAV|--restore-retry restore.SAV]');
+  throw new Error('Usage: compare-title-lifecycle.js <INTEGPR.OUT|TITLEFAIL.OUT> <integrated_gameplay.wasm> [--saved-world-play world.ZZT|--world-select-play world.ZZT|--world-select-play-empty world.ZZT|restore.SAV|--restore-failure malformed.SAV|--restore-empty empty.SAV|--restore-short-header partial.SAV|--restore-retry restore.SAV]');
 }
 
 const scalarNames = [
@@ -125,6 +126,32 @@ function readProductionSnapshots(instance, expectedCount) {
     id: headers[index * 2 + 1],
     values: Array.from(flat.slice(index * stride, index * stride + lengths[index])),
   }));
+}
+
+function snapshotBoardNameSummary(values) {
+  const statCount = values[11];
+  if (!Number.isInteger(statCount) || statCount < 0 || statCount > 150) return null;
+  const statSlots = statCount + 1;
+  let scriptBytes = 0;
+  for (let stat = 0; stat < statSlots; stat++) {
+    const length = values[13 + (stat * 14) + 13];
+    if (!Number.isInteger(length) || length < 0) return null;
+    scriptBytes += length;
+  }
+  const soundStart = 13 + (14 * statSlots) + 11 + (62 * 27 * 2) + 2
+    + (statSlots * statSlots) + scriptBytes;
+  const bufferLength = values[soundStart + 2];
+  if (!Number.isInteger(bufferLength) || bufferLength < 0 || bufferLength > 255) return null;
+  const worldNameLengthIndex = soundStart + 8 + bufferLength + 3;
+  const worldNameLength = values[worldNameLengthIndex];
+  if (!Number.isInteger(worldNameLength) || worldNameLength < 0 || worldNameLength > 20) return null;
+  const boardNameLengthIndex = worldNameLengthIndex + 1 + worldNameLength;
+  const boardNameLength = values[boardNameLengthIndex];
+  if (!Number.isInteger(boardNameLength) || boardNameLength < 0 || boardNameLength > 50) return null;
+  return {
+    length: boardNameLength,
+    cp437Bytes: values.slice(boardNameLengthIndex + 1, boardNameLengthIndex + 1 + boardNameLength),
+  };
 }
 
 (async () => {
@@ -236,6 +263,13 @@ function readProductionSnapshots(instance, expectedCount) {
     const pointer = instance.exports.integrated_demo_world_bytes_ptr();
     new Uint8Array(instance.exports.memory.buffer, pointer, world.length).set(world);
     result = instance.exports.run_integrated_title_world_select_play_checks(world.length);
+  } else if (emptyInitialWorldSelectPath) {
+    const world = fs.readFileSync(emptyInitialWorldSelectPath);
+    const capacity = instance.exports.integrated_demo_world_bytes_capacity();
+    if (world.length > capacity) throw new Error(`World fixture exceeds production harness capacity: ${world.length}/${capacity}`);
+    const pointer = instance.exports.integrated_demo_world_bytes_ptr();
+    new Uint8Array(instance.exports.memory.buffer, pointer, world.length).set(world);
+    result = instance.exports.run_integrated_title_world_select_play_empty_start_checks(world.length);
   } else if (restoreRetrySavePath) {
     const save = fs.readFileSync(restoreRetrySavePath);
     const capacity = instance.exports.integrated_demo_world_bytes_capacity();
@@ -258,16 +292,23 @@ function readProductionSnapshots(instance, expectedCount) {
   if (result !== 0) throw new Error(`Production title lifecycle returned ${result}`);
   const actual = readProductionSnapshots(instance, expected.length);
   let comparedFields = 0;
+  const definedFields = emptyInitialWorldSelectPath
+    ? [...Array.from({ length: 11 }, (_, index) => index), 12]
+    : null;
   for (let checkpoint = 0; checkpoint < expected.length; checkpoint++) {
     const want = expected[checkpoint];
     const got = actual[checkpoint];
     if (got.kind !== want.kind || got.id !== want.id) {
       throw new Error(`Checkpoint ${checkpoint + 1} identity differs: Pascal=${want.kind}/${want.id}, production=${got.kind}/${got.id}`);
     }
-    if (got.values.length !== want.values.length) {
+    if (got.values.length !== want.values.length && !emptyInitialWorldSelectPath) {
       throw new Error(`Checkpoint ${want.kind}/${want.id} field count differs: Pascal=${want.values.length}, production=${got.values.length}`);
     }
-    for (let field = 0; field < want.values.length; field++) {
+    const fields = definedFields || Array.from({ length: want.values.length }, (_, index) => index);
+    for (const field of fields) {
+      if (field >= want.values.length || field >= got.values.length) {
+        throw new Error(`Checkpoint ${want.kind}/${want.id} is missing selected comparable field ${field}`);
+      }
       if (want.values[field] !== got.values[field]) {
         const from = Math.max(0, field - 2);
         const to = Math.min(want.values.length - 1, field + 2);
@@ -288,8 +329,23 @@ function readProductionSnapshots(instance, expectedCount) {
     ? 'title-P reload of the backing Pascal .ZZT, one real paused cycle, and return-to-title'
     : worldSelectPlayWorldPath
     ? 'title-W selection of the Pascal .ZZT, title-P play, one real paused cycle, and return-to-title'
+    : emptyInitialWorldSelectPath
+    ? 'created-world title-W selection of a missing-current-board .ZZT, title-P play, one real paused cycle, and return-to-title'
     : titleAbortReturn
     ? 'title P, refused end-play prompt, actual zero-speed boundary, accepted abort, and return-to-title'
     : 'P-to-play, one real paused cycle, and return-to-title';
-  console.log(`Title lifecycle replay: ${scenario} matched at ${expected.length} checkpoints (${comparedFields} state fields); first-divergence context includes neighboring fields.`);
+  if (emptyInitialWorldSelectPath) {
+    const allocationNotes = expected.map((want, index) => ({
+      checkpoint: `${want.kind}/${want.id}`,
+      pascalStatCount: want.values[11],
+      productionStatCount: actual[index].values[11],
+      pascalBoardName: snapshotBoardNameSummary(want.values),
+      productionBoardName: snapshotBoardNameSummary(actual[index].values),
+      pascalSnapshotFields: want.values.length,
+      productionSnapshotFields: actual[index].values.length,
+    }));
+    console.log(`Title lifecycle replay: ${scenario} matched ${comparedFields} defined world-header/game-state fields at ${expected.length} checkpoints. Board.StatCount and all board/stat/tile/script state read beyond the zero-length serialized record are excluded as allocator-dependent; observations=${JSON.stringify(allocationNotes)}.`);
+  } else {
+    console.log(`Title lifecycle replay: ${scenario} matched at ${expected.length} checkpoints (${comparedFields} state fields); first-divergence context includes neighboring fields.`);
+  }
 })().catch(error => { console.error(error); process.exitCode = 1; });

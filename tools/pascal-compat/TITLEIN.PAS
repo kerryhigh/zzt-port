@@ -5,7 +5,8 @@ uses Crt, Video, GameVars, Elements, Sounds, Game, Input;
 var
 	output: text;
 	restoreScenario, generateRestoreSave, badRestoreScenario, cancelRetryScenario,
-	savedWorldPlayScenario, worldSelectPlayScenario, emptyRestoreScenario,
+	savedWorldPlayScenario, worldSelectPlayScenario, emptyInitialWorldSelectScenario,
+	emptyRestoreScenario,
 	refusedAbortReturnScenario, shortHeaderRestoreScenario: boolean;
 	fixtureFile: file;
 	malformedHeader: array[1..512] of byte;
@@ -18,8 +19,9 @@ begin
 	badRestoreScenario := (ParamCount > 0) and (ParamStr(1) = 'B');
 	cancelRetryScenario := (ParamCount > 0) and (ParamStr(1) = 'C');
 	savedWorldPlayScenario := (ParamCount > 0) and (ParamStr(1) = 'S');
+	emptyInitialWorldSelectScenario := (ParamCount > 0) and (ParamStr(1) = 'N');
 	worldSelectPlayScenario := (ParamCount > 0) and
-		((ParamStr(1) = 'W') or (ParamStr(1) = 'M'));
+		((ParamStr(1) = 'W') or (ParamStr(1) = 'M') or emptyInitialWorldSelectScenario);
 	emptyRestoreScenario := (ParamCount > 0) and (ParamStr(1) = 'E');
 	refusedAbortReturnScenario := (ParamCount > 0) and (ParamStr(1) = 'A');
 	shortHeaderRestoreScenario := (ParamCount > 0) and (ParamStr(1) = 'T');
@@ -50,7 +52,8 @@ begin
 		Close(fixtureFile);
 	end;
 	if restoreScenario or generateRestoreSave or cancelRetryScenario
-		or savedWorldPlayScenario or worldSelectPlayScenario then begin
+		or savedWorldPlayScenario or
+		(worldSelectPlayScenario and not emptyInitialWorldSelectScenario) then begin
 		if not WorldLoad('DEMO', '.ZZT', true) then RunError(258);
 		if savedWorldPlayScenario or worldSelectPlayScenario then
 			World.Info.Name := 'DEMO'

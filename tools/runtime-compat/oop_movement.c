@@ -5104,7 +5104,7 @@ int32_t run_integrated_title_saved_world_play_checks(int32_t world_length) {
 	return 0;
 }
 
-int32_t run_integrated_title_world_select_play_checks(int32_t world_length) {
+static int32_t run_integrated_title_world_select_play_internal(int32_t world_length, bool empty_initial_world) {
 	int32_t calls;
 	int16_t previous_tick;
 	zoo_tick_retval tick_result;
@@ -5128,16 +5128,32 @@ int32_t run_integrated_title_world_select_play_checks(int32_t world_length) {
 	zoo_world_create(&state);
 	state.func_random = integrated_gameplay_random;
 	state.random_seed = 0;
-	title_handle = zoo_io_open_file_mem(integrated_demo_world_bytes,
-		(size_t) world_length, MODE_READ);
-	result = zoo_world_load(&state, &title_handle, true);
-	if (title_handle.func_close != NULL) title_handle.func_close(&title_handle);
-	if (result != 0 || state.error_value != 0) return 43 - (result != 0 ? result : state.error_value);
+	if (!empty_initial_world) {
+		title_handle = zoo_io_open_file_mem(integrated_demo_world_bytes,
+			(size_t) world_length, MODE_READ);
+		result = zoo_world_load(&state, &title_handle, true);
+		if (title_handle.func_close != NULL) title_handle.func_close(&title_handle);
+		if (result != 0 || state.error_value != 0) return 43 - (result != 0 ? result : state.error_value);
+	}
 	zoo_io_pstring_assign_pascal(state.world.info.name, sizeof(state.world.info.name) - 1,
 		state.world.info.io_name_data, &state.world.info.io_name_length,
 		&state.world.info.io_name_valid, "DEMO", 4);
-	state.world.info.health = 1;
-	state.world.info.ammo = 99;
+	if (empty_initial_world) {
+		state.world.info.is_save = true;
+		state.world.info.health = 37;
+		state.world.info.ammo = 8;
+		state.world.info.gems = 4;
+		state.world.info.torches = 2;
+		state.world.info.torch_ticks = 123;
+		state.world.info.energizer_ticks = 43;
+		state.world.info.score = 777;
+		state.world.info.board_time_sec = 17;
+		state.world.info.board_time_hsec = 23;
+		state.world.info.keys[0] = true;
+	} else {
+		state.world.info.health = 1;
+		state.world.info.ammo = 99;
+	}
 	zoo_board_change(&state, 0);
 	if (state.error_value != 0) return 44 - state.error_value;
 	zoo_game_start(&state, GS_TITLE);
@@ -5253,6 +5269,14 @@ int32_t run_integrated_title_world_select_play_checks(int32_t world_length) {
 	force_elapsed_for_tick_check = false;
 	integrated_schedule_enabled = false;
 	return 0;
+}
+
+int32_t run_integrated_title_world_select_play_checks(int32_t world_length) {
+	return run_integrated_title_world_select_play_internal(world_length, false);
+}
+
+int32_t run_integrated_title_world_select_play_empty_start_checks(int32_t world_length) {
+	return run_integrated_title_world_select_play_internal(world_length, true);
 }
 
 int32_t run_integrated_end_play_checks(void) {
