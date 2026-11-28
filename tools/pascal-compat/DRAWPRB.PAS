@@ -78,10 +78,6 @@ begin
 	PlayerDirY := 0;
 	GamePaused := false;
 	GamePlayExitRequested := false;
-	SoundEnabled := false;
-	SoundIsPlaying := false;
-	SoundBlockQueueing := false;
-	SoundBuffer := '';
 	writeCount := 0;
 	capturePlayerWrites := true;
 	ElementDefs[E_PLAYER].TickProc(0);
