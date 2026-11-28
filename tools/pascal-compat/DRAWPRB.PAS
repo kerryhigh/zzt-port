@@ -5,6 +5,8 @@ var
 	phase, direction: integer;
 	ch: byte;
 	writeCount, lastWriteX, lastWriteY, lastWriteColor, lastWriteChar: integer;
+	capturePlayerWrites: boolean;
+	playerWriteValues: array[1..4, 1..4] of integer;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
@@ -16,6 +18,12 @@ begin
 		lastWriteChar := Ord(text[1])
 	else
 		lastWriteChar := -1;
+	if capturePlayerWrites and (writeCount <= 4) then begin
+		playerWriteValues[writeCount, 1] := x;
+		playerWriteValues[writeCount, 2] := y;
+		playerWriteValues[writeCount, 3] := color;
+		playerWriteValues[writeCount, 4] := lastWriteChar;
+	end;
 end;
 {$F-}
 
@@ -37,6 +45,53 @@ begin
 	Board.Stats[1].Cycle := cycle;
 	Board.Tiles[10][10].Element := element;
 	Board.Tiles[10][10].Color := color;
+end;
+
+procedure CapturePlayerTick(labelText: string; energizerTicks, tick, initialCharacter, initialColor: integer);
+var
+	i: integer;
+begin
+	BoardCreate;
+	Board.StatCount := 0;
+	Board.Stats[0].X := 10;
+	Board.Stats[0].Y := 10;
+	Board.Stats[0].Under.Element := E_EMPTY;
+	Board.Stats[0].Under.Color := $70;
+	Board.Tiles[10][10].Element := E_PLAYER;
+	Board.Tiles[10][10].Color := initialColor;
+	ElementDefs[E_PLAYER].Character := Chr(initialCharacter);
+	World.Info.Health := 100;
+	World.Info.Ammo := 0;
+	World.Info.Torches := 0;
+	World.Info.TorchTicks := 0;
+	World.Info.EnergizerTicks := energizerTicks;
+	Board.Info.TimeLimitSec := 0;
+	CurrentTick := tick;
+	TickSpeed := 4;
+	TickTimeDuration := 4;
+	InputDeltaX := 0;
+	InputDeltaY := 0;
+	InputShiftPressed := false;
+	InputShiftAccepted := false;
+	InputKeyPressed := #0;
+	PlayerDirX := 0;
+	PlayerDirY := 0;
+	GamePaused := false;
+	GamePlayExitRequested := false;
+	SoundEnabled := false;
+	SoundIsPlaying := false;
+	SoundBlockQueueing := false;
+	SoundBuffer := '';
+	writeCount := 0;
+	capturePlayerWrites := true;
+	ElementDefs[E_PLAYER].TickProc(0);
+	capturePlayerWrites := false;
+	Write(output, 'player ', labelText, ' ', Ord(ElementDefs[E_PLAYER].Character),
+		' ', Board.Tiles[10][10].Color, ' ', World.Info.EnergizerTicks, ' ', writeCount);
+	for i := 1 to writeCount do
+		Write(output, ' ', playerWriteValues[i, 1], ' ', playerWriteValues[i, 2],
+			' ', playerWriteValues[i, 3], ' ', playerWriteValues[i, 4]);
+	WriteLn(output);
 end;
 
 procedure CaptureStar(labelText: string; startColor: byte);
@@ -78,6 +133,7 @@ end;
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
+	capturePlayerWrites := false;
 	TickSpeed := 4;
 	WorldCreate;
 	Assign(output, 'DRAWPRB.OUT');
@@ -109,6 +165,12 @@ begin
 	for direction := 0 to 3 do
 		for phase := 0 to 3 do
 			CaptureTransporterTick(direction, phase);
+
+	CapturePlayerTick('energized-even', 2, 0, 2, $1F);
+	CapturePlayerTick('energized-odd', 2, 1, 2, $1F);
+	CapturePlayerTick('energized-expires', 1, 0, 2, $1F);
+	CapturePlayerTick('normal-reset', 0, 3, 1, $1F);
+	CapturePlayerTick('normal-stable', 0, 3, 2, $1F);
 
 	Close(output);
 end.

@@ -38,6 +38,19 @@ for (let direction = 0; direction < transporterChars.length; direction++) {
     pascalValues.push(direction, phase, 1, 9, 9, 15, character);
   }
 }
+const playerGlyphCases = [
+  { name: 'energized-even', character: 1, color: 31, remaining: 1, writes: [[9, 9, 31, 1]] },
+  { name: 'energized-odd', character: 1, color: 15, remaining: 1, writes: [[9, 9, 15, 1]] },
+  { name: 'energized-expires', character: 1, color: 31, remaining: 0, writes: [[9, 9, 31, 1], [9, 9, 31, 1]] },
+  { name: 'normal-reset', character: 2, color: 31, remaining: 0, writes: [[9, 9, 31, 2]] },
+  { name: 'normal-stable', character: 2, color: 31, remaining: 0, writes: [] },
+];
+for (const playerCase of playerGlyphCases) {
+  const fields = [playerCase.character, playerCase.color, playerCase.remaining, playerCase.writes.length,
+    ...playerCase.writes.flat()];
+  expectedRows.push(`player ${playerCase.name} ${fields.join(' ')}`);
+  pascalValues.push(...fields);
+}
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 if (rows.length !== expectedRows.length) {
@@ -65,7 +78,7 @@ for (let i = 0; i < rows.length; i++) {
     }
   }
 
-  console.log('Turbo Pascal versus production element drawing: Star glyph/color frames, Transporter directions, and all 16 Transporter tick redraws match.');
+  console.log('Turbo Pascal versus production element drawing: Star frames, Transporter draws/ticks, and five actual Player tick draw routes match, including energizer expiry and duplicate writes.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

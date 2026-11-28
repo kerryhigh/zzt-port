@@ -37,7 +37,11 @@ static int16_t shark_tick_outputs[2 * 7];
 static int16_t lion_tick_outputs[3 * 12];
 static int16_t pusher_tick_outputs[2 * 61];
 static int16_t duplicator_tick_outputs[5 * 61];
-static int16_t element_draw_outputs[34 + (4 * 4 * 7)];
+#define PLAYER_GLYPH_CASE_COUNT 5
+#define PLAYER_GLYPH_WRITE_CAPACITY 4
+static int16_t element_draw_outputs[34 + (4 * 4 * 7) + 40];
+static int16_t player_glyph_write_count;
+static int16_t player_glyph_write_events[PLAYER_GLYPH_WRITE_CAPACITY * 4];
 static int16_t object_tick_outputs[4 * 9];
 static int16_t object_touch_outputs[4 * 8];
 static int16_t transporter_tick_write_count;
@@ -268,6 +272,20 @@ static void test_transporter_tick_write(zoo_video_driver *driver, int16_t x, int
 	transporter_tick_write_y = y;
 	transporter_tick_write_color = color;
 	transporter_tick_write_character = character;
+}
+
+static void test_player_glyph_tick_write(zoo_video_driver *driver, int16_t x, int16_t y,
+	uint8_t color, uint8_t character) {
+	int offset;
+	(void) driver;
+	offset = player_glyph_write_count * 4;
+	if (player_glyph_write_count < PLAYER_GLYPH_WRITE_CAPACITY) {
+		player_glyph_write_events[offset] = x;
+		player_glyph_write_events[offset + 1] = y;
+		player_glyph_write_events[offset + 2] = color;
+		player_glyph_write_events[offset + 3] = character;
+	}
+	player_glyph_write_count++;
 }
 
 static void test_message_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
@@ -1713,6 +1731,12 @@ static void capture_star_draws(uint8_t start_color, int16_t phases, int16_t offs
 int32_t run_element_draw_capture_checks(void) {
 	static const int8_t direction_x[4] = { 0, 0, -1, 1 };
 	static const int8_t direction_y[4] = { -1, 1, 0, 0 };
+	static const int16_t player_energizer_ticks[PLAYER_GLYPH_CASE_COUNT] = { 2, 2, 1, 0, 0 };
+	static const int16_t player_ticks[PLAYER_GLYPH_CASE_COUNT] = { 0, 1, 0, 3, 3 };
+	static const int16_t player_initial_characters[PLAYER_GLYPH_CASE_COUNT] = { 2, 2, 2, 1, 2 };
+	static const uint8_t player_initial_colors[PLAYER_GLYPH_CASE_COUNT] = { 0x1F, 0x1F, 0x1F, 0x1F, 0x1F };
+	static const int16_t player_expected_write_counts[PLAYER_GLYPH_CASE_COUNT] = { 1, 1, 2, 1, 0 };
+	int16_t player_case, write;
 	int16_t index = 0, direction, phase;
 	uint8_t ch;
 
@@ -1757,6 +1781,42 @@ int32_t run_element_draw_capture_checks(void) {
 			element_draw_outputs[index++] = transporter_tick_write_y;
 			element_draw_outputs[index++] = transporter_tick_write_color;
 			element_draw_outputs[index++] = transporter_tick_write_character;
+		}
+	}
+	for (player_case = 0; player_case < PLAYER_GLYPH_CASE_COUNT; player_case++) {
+		reset_movement_state("");
+		state.board.stat_count = 0;
+		state.board.stats[0].x = 10;
+		state.board.stats[0].y = 10;
+		state.board.stats[0].under.element = ZOO_E_EMPTY;
+		state.board.stats[0].under.color = 0x70;
+		state.board.tiles[10][10].element = ZOO_E_PLAYER;
+		state.board.tiles[10][10].color = player_initial_colors[player_case];
+		state.world.info.health = 100;
+		state.world.info.ammo = 0;
+		state.world.info.torches = 0;
+		state.world.info.torch_ticks = 0;
+		state.world.info.energizer_ticks = player_energizer_ticks[player_case];
+		state.board.info.time_limit_sec = 0;
+		state.current_tick = player_ticks[player_case];
+		state.tick_duration = 4;
+		state.player_character = (uint8_t) player_initial_characters[player_case];
+		state.board.info.max_shots = 0;
+		player_glyph_write_count = 0;
+		memset(player_glyph_write_events, 0, sizeof(player_glyph_write_events));
+		video.func_write = test_player_glyph_tick_write;
+		zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+		element_draw_outputs[index++] = state.player_character;
+		element_draw_outputs[index++] = state.board.tiles[10][10].color;
+		element_draw_outputs[index++] = state.world.info.energizer_ticks;
+		element_draw_outputs[index++] = player_glyph_write_count;
+		if (player_glyph_write_count != player_expected_write_counts[player_case]) return 2 + player_case;
+		for (write = 0; write < player_glyph_write_count; write++) {
+			int event_offset = write * 4;
+			element_draw_outputs[index++] = player_glyph_write_events[event_offset];
+			element_draw_outputs[index++] = player_glyph_write_events[event_offset + 1];
+			element_draw_outputs[index++] = player_glyph_write_events[event_offset + 2];
+			element_draw_outputs[index++] = player_glyph_write_events[event_offset + 3];
 		}
 	}
 	return index == (int16_t) (sizeof(element_draw_outputs) / sizeof(element_draw_outputs[0])) ? 0 : 1;
