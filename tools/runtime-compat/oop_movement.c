@@ -27,6 +27,10 @@ static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
 static int16_t centipede_tick_outputs[4 * 38];
 static int32_t centipede_rng_outputs[2 * 17];
+static int draw_surroundings_random_count;
+static int16_t draw_surroundings_random_max[2];
+static int16_t draw_surroundings_random_value[2];
+static int32_t draw_surroundings_rng_outputs[7 * 11];
 static int16_t ruffian_tick_outputs[3 * 22];
 static int16_t bear_tick_outputs[3 * 5];
 static int16_t shark_tick_outputs[2 * 7];
@@ -178,6 +182,16 @@ static int16_t centipede_seeded_random(zoo_state *test_state, int16_t max) {
 	if (index < (int) (sizeof(centipede_random_max) / sizeof(centipede_random_max[0]))) {
 		centipede_random_max[index] = max;
 		centipede_random_value[index] = value;
+	}
+	return value;
+}
+
+static int16_t draw_surroundings_seeded_random(zoo_state *test_state, int16_t max) {
+	int index = draw_surroundings_random_count++;
+	int16_t value = (int16_t) zoo_random_next(&test_state->random_seed, max);
+	if (index < (int) (sizeof(draw_surroundings_random_max) / sizeof(draw_surroundings_random_max[0]))) {
+		draw_surroundings_random_max[index] = max;
+		draw_surroundings_random_value[index] = value;
 	}
 	return value;
 }
@@ -1614,6 +1628,68 @@ int32_t run_centipede_rng_caller_checks(void) {
 
 uint32_t centipede_rng_output_ptr(void) {
 	return (uint32_t) (uintptr_t) centipede_rng_outputs;
+}
+
+static void reset_draw_surroundings_rng_state(uint32_t initial_seed) {
+	int16_t x, y;
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	video.func_write = test_video_write;
+	state.d_video = &video;
+	state.func_random = draw_surroundings_seeded_random;
+	state.random_seed = initial_seed;
+	state.board.stat_count = 1;
+	state.board.stats[0].x = 30;
+	state.board.stats[0].y = 12;
+	state.board.stats[0].under.element = ZOO_E_EMPTY;
+	state.board.stats[0].under.color = 0x70;
+	for (x = 1; x <= ZOO_BOARD_WIDTH; x++) {
+		for (y = 1; y <= ZOO_BOARD_HEIGHT; y++) {
+			state.board.tiles[x][y].element = ZOO_E_SOLID;
+			state.board.tiles[x][y].color = 0x17;
+		}
+	}
+	state.board.tiles[30][12].element = ZOO_E_PLAYER;
+	state.board.tiles[30][12].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	state.board.tiles[31][12].element = ZOO_E_EMPTY;
+	state.board.tiles[31][12].color = 0x70;
+	state.board.tiles[31][13].element = ZOO_E_SOLID;
+	state.board.tiles[31][13].color = 0x5A;
+	draw_surroundings_random_count = 0;
+	memset(draw_surroundings_random_max, 0, sizeof(draw_surroundings_random_max));
+	memset(draw_surroundings_random_value, 0, sizeof(draw_surroundings_random_value));
+	video_write_count = 0;
+}
+
+static void capture_draw_surroundings_rng_state(int case_index, uint32_t initial_seed) {
+	int32_t *out = &draw_surroundings_rng_outputs[(case_index - 1) * 11];
+	int index = draw_surroundings_random_count > 0 ? 0 : -1;
+	*out++ = (int32_t) (initial_seed & 0xFFFFu);
+	*out++ = (int32_t) (initial_seed >> 16);
+	*out++ = draw_surroundings_random_count;
+	*out++ = index >= 0 ? draw_surroundings_random_max[index] : -1;
+	*out++ = index >= 0 ? draw_surroundings_random_value[index] : -1;
+	*out++ = (int32_t) (state.random_seed & 0xFFFFu);
+	*out++ = (int32_t) (state.random_seed >> 16);
+	*out++ = state.board.tiles[31][12].element;
+	*out++ = state.board.tiles[31][12].color;
+	*out++ = state.board.tiles[31][13].element;
+	*out++ = state.board.tiles[31][13].color;
+}
+
+int32_t run_draw_surroundings_rng_caller_checks(void) {
+	static const uint32_t seeds[7] = { 0, 1, 2, 3, 4, 5, 7 };
+	int case_index;
+	for (case_index = 0; case_index < 7; case_index++) {
+		reset_draw_surroundings_rng_state(seeds[case_index]);
+		zoo_draw_player_surroundings(&state, 30, 12, 1);
+		capture_draw_surroundings_rng_state(case_index + 1, seeds[case_index]);
+	}
+	return 0;
+}
+
+uint32_t draw_surroundings_rng_output_ptr(void) {
+	return (uint32_t) (uintptr_t) draw_surroundings_rng_outputs;
 }
 
 static void capture_star_draws(uint8_t start_color, int16_t phases, int16_t offset) {

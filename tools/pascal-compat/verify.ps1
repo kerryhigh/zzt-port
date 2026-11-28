@@ -307,6 +307,7 @@ $probeFiles = @(
     @{ Source = 'TIGRPRB.PAS'; DosName = 'TIGRPRB.PAS'; Program = 'TIGRPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'CENTIPR.PAS'; DosName = 'CENTIPR.PAS'; Program = 'CENTIPR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'CENTIRNG.PAS'; DosName = 'CENTIRNG.PAS'; Program = 'CENTIRNG'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'DRAWRNG.PAS'; DosName = 'DRAWRNG.PAS'; Program = 'DRAWRNG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRAWPRB.PAS'; DosName = 'DRAWPRB.PAS'; Program = 'DRAWPRB'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'MSGTIK.PAS'; DosName = 'MSGTIK.PAS'; Program = 'MSGTIK'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'PUSHDUP.PAS'; DosName = 'PUSHDUP.PAS'; Program = 'PUSHDUP'; CompileFlags = '/B /EBIN /ISRC /USRC' },
@@ -2037,6 +2038,15 @@ $expectedOutputs = [ordered]@{
         'x-aligned 0 0 1 10 0 1 0 10 9 0 -1 0 112 10 9 44 15',
         'y-aligned 0 0 1 10 0 1 0 9 10 -1 0 0 112 9 10 44 15'
     )
+    'DRAWRNG.OUT' = @(
+        'seed-0 0 0 1 7 0 1 0 23 9 21 90',
+        'seed-1 1 0 1 7 5 33798 2056 23 14 21 90',
+        'seed-2 2 0 1 7 4 2059 4113 23 13 21 90',
+        'seed-3 3 0 1 7 2 35856 6169 23 11 21 90',
+        'seed-4 4 0 1 7 1 4117 8226 23 10 21 90',
+        'seed-5 5 0 1 7 6 37914 10282 23 15 21 90',
+        'seed-7 7 0 1 7 3 39972 14395 23 12 21 90'
+    )
     'PUSHDUP.OUT' = @(
         'dup-tick 1 2 10 10 1 0 21 5 2 0 -1 -1 0 112 11 10 -1 1 4 6 7 8 -1 -1 0 112 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 112 12 14 36 42 0 0 0 0 0 0 -1 0 0 -1 -1 -1 -1 -1 -1 -1 -1',
         'dup-tick 2 3 10 10 1 0 21 0 2 0 -1 -1 0 112 11 10 -1 1 4 6 7 8 -1 -1 0 112 9 10 -1 1 4 6 7 8 -1 -1 0 112 36 42 12 14 36 42 0 0 0 0 0 0 3 1 10 48 2 50 2 52 2 53 2',
@@ -2507,6 +2517,10 @@ try {
         (Join-Path $stageRoot 'CENTIRNG.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Centipede aligned-axis RNG comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-draw-surroundings-rng.js' `
+        (Join-Path $stageRoot 'DRAWRNG.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings RNG comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-element-draw.js' `
         (Join-Path $stageRoot 'DRAWPRB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
