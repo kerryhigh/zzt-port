@@ -488,6 +488,7 @@ $gameClockArgs = @(
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
     '-Wl,--no-entry', '-Wl,--export=run_game_clock_checks', '-Wl,--export=game_clock_output_ptr',
+    '-Wl,--export=run_sound_handoff_checks', '-Wl,--export=sound_handoff_output_ptr',
     '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     $gameClockSource, '-o', $gameClockWasm

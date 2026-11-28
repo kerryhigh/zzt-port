@@ -1458,6 +1458,23 @@ $stagedSound = $stagedSound.Substring(0, $soundQueueImplementationStart) +
 $elapsedRoutineAnchor = 'function SoundHasTimeElapsed(var counter: integer; duration: integer): boolean;'
 $elapsedRoutineStart = $stagedSound.LastIndexOf($elapsedRoutineAnchor, [StringComparison]::Ordinal)
 if ($elapsedRoutineStart -lt 0) { throw 'Could not locate SoundHasTimeElapsed for deterministic clock injection.' }
+$soundCheckRoutineStart = $stagedSound.LastIndexOf('procedure SoundCheckTimeIntr;', $elapsedRoutineStart, [StringComparison]::Ordinal)
+if ($soundCheckRoutineStart -lt 0) { throw 'Could not locate SoundCheckTimeIntr for deterministic clock injection.' }
+$soundCheckGetTimeIndex = $stagedSound.IndexOf($soundTimeCallAnchor, $soundCheckRoutineStart, [StringComparison]::Ordinal)
+if ($soundCheckGetTimeIndex -lt 0) { throw 'Could not locate the BIOS/PIT handoff GetTime call for deterministic injection.' }
+$soundCheckProbeGetTime = @'
+if SoundProbeTimeEnabled then begin
+                hour := SoundProbeHour;
+                minute := SoundProbeMinute;
+                sec := SoundProbeSecond;
+                hSec := SoundProbeHsec;
+            end else GetTime(hour, minute, sec, hSec);
+'@
+$stagedSound = $stagedSound.Remove($soundCheckGetTimeIndex, $soundTimeCallAnchor.Length).Insert(
+    $soundCheckGetTimeIndex, $soundCheckProbeGetTime.TrimEnd()
+)
+$elapsedRoutineStart = $stagedSound.LastIndexOf($elapsedRoutineAnchor, [StringComparison]::Ordinal)
+if ($elapsedRoutineStart -lt 0) { throw 'Could not relocate SoundHasTimeElapsed after injecting its paired clock source.' }
 $elapsedGetTimeIndex = $stagedSound.IndexOf($soundTimeCallAnchor, $elapsedRoutineStart, [StringComparison]::Ordinal)
 if ($elapsedGetTimeIndex -lt 0) { throw 'Could not locate the elapsed-check GetTime call for deterministic injection.' }
 $soundProbeGetTime = @'
@@ -1577,6 +1594,7 @@ $stagedGame = $stagedGame.Replace(
 [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDTIK.PAS') -Destination (Join-Path $stageRoot 'SOUNDTIK.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDCLK.PAS') -Destination (Join-Path $stageRoot 'SOUNDCLK.PAS')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDCNT.PAS') -Destination (Join-Path $stageRoot 'SOUNDCNT.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'GAMESCHD.PAS') -Destination (Join-Path $stageRoot 'GAMESCHD.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'INTEGPRB.PAS') -Destination (Join-Path $stageRoot 'INTEGPRB.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TITLEIN.PAS') -Destination (Join-Path $stageRoot 'TITLEIN.PAS')
@@ -1594,6 +1612,11 @@ Write-Host 'Compiling and running the direct Turbo Pascal sound-clock probe: SOU
 Invoke-DosboxSession 'SOUNDCLK' @(
     'TPC.EXE /EBIN /ISRC /USRC SOUNDCLK.PAS > SOUNDCLK.LOG',
     'BIN\SOUNDCLK.EXE'
+)
+Write-Host 'Compiling and running the direct Turbo Pascal BIOS/PIT clock-handoff probe: SOUNDCNT'
+Invoke-DosboxSession 'SOUNDCNT' @(
+    'TPC.EXE /EBIN /ISRC /USRC SOUNDCNT.PAS > SOUNDCNT.LOG',
+    'BIN\SOUNDCNT.EXE'
 )
 Write-Host 'Compiling and running direct Turbo Pascal game-scheduler probe: GAMESCHD'
 Invoke-DosboxSession 'GAMESCHD-COMPILE' @(
@@ -1942,6 +1965,14 @@ $expectedOutputs = [ordered]@{
         'at-threshold 1 6',
         'zero-duration 1 1',
         'backward-clock-step 1 90'
+    )
+    'SOUNDCNT.OUT' = @(
+        'first-sample-pit 1 600 2 0 30 100',
+        'same-hundredth-pit 1 606 2 0 30 101',
+        'seconds-change-same-hundredth-pit 1 1800 2 0 30 300',
+        'even-tick-odd-handoff-system 1 1260 0 1 60 208',
+        'changed-hundredth-below-threshold 0 1259 0 1 60 208',
+        'hundredth-wrap-handoff-system 1 2000 0 1 0 333'
     )
     'GAMESCHD.OUT' = @(
         'speed 0 start 0 stall 0 extra 0 cycles 5 delta 5 stat 0 counter 21 times 0 5 10 16 21',
@@ -2458,6 +2489,10 @@ try {
         (Join-Path $stageRoot 'SOUNDCLK.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\game_clock.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production system-clock comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-sound-handoff.js' `
+        (Join-Path $stageRoot 'SOUNDCNT.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\game_clock.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BIOS/PIT sound-clock handoff comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-sound-tick.js' `
         (Join-Path $stageRoot 'SOUNDTIK.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\sound_tick.wasm')
@@ -3338,6 +3373,6 @@ finally {
     Pop-Location
 }
 
-$directProbeCount = $probeFiles.Count + 97 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, and ABORTREF compile plus No/Escape sessions.
-Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
+$directProbeCount = $probeFiles.Count + 98 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, and the BIOS/PIT handoff probe.
+Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"
