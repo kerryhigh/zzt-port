@@ -148,6 +148,37 @@
       },
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-pascal-hi-truncation-matrix.md",
       "scope_note": "All .HI prefix lengths 0 through 1,589 pass D/DP. Other .HI malformed/read-error cases and the remaining .ZZT/.SAV/.BRD matrix remain open; this does not complete AC003/AC004 or E2-02."
+    },
+    {
+      "probe": "tools/pascal-compat/TITLEIN.PAS mode M / FULLFILE.ZZT",
+      "acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004",
+        "E2-03-AC001"
+      ],
+      "evidence_class": "D+DP",
+      "fixture": {
+        "size_bytes": 1649,
+        "sha256": "82a6352e96c1cbe5f09f1f23bdc5696b9e63445191fb38159240b57e6ae22cdf",
+        "format_state": "15 boards declared; board 0 complete; trailing boards absent"
+      },
+      "pascal_output": {
+        "file": "build/pascal-compat-verification/TITLMIS/INTEGPR.OUT",
+        "size_bytes": 89517,
+        "sha256": "066f0d665d57567d5c9765cfe673d5dfbc97fed2b4c72dfa161271b85940e7ec"
+      },
+      "comparison": {
+        "route": "title-W world selection, full WorldLoad, title-P play, one paused cycle, return-to-title",
+        "checkpoints_matched": 3,
+        "state_fields_matched": 10278,
+        "state_fields_total": 10278,
+        "state_field_differences": 0,
+        "exit_code": 0,
+        "clean_suite_count_credit": false,
+        "integrated_E2_10_credit": false
+      },
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
+      "scope_note": "The route remains on complete board 0. It does not open absent board 1, compare out-of-record heap bytes, test DOS directory/path behavior, add an E2-10 fixture, or close an acceptance case."
     }
   ],
   "remaining": [

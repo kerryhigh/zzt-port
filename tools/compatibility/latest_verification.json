@@ -2283,7 +2283,7 @@
       "Editor flood-fill and .HI table semantics are now shared and directly compared; placement/paste/stat mutation side effects and other Editor.PAS state changes remain outside the platform-neutral API.",
       "F05 and F08 each counted 834 Pascal and 835 production identical-value redraws; that one-count same-value output cadence remains classified under the existing poll/render environment rule. In F05 state-transition T3, the cumulative effective-cell counter is Pascal 6003 versus production 6004 even though the complete ordered 6006-write stream and every logical-cycle counter match; this derived counter is excluded only at intermediate T checkpoints in F05/F08 and remains recorded for E2-03 transition acceptance. Undefined and process-pointer bytes follow the checklist contract.",
       "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo’s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
-      "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic then called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator now matches only procedure completion/success and CurrentBoard=1 (2/2 outcomes). It does not compare tile/stat/timer bytes read beyond the zero-length record, and it does not close AC001/AC003/AC004. The full GameTitleLoop/BoardChange route remains unverified; see tools/compatibility/evidence/2026-11-28-e2-02-missing-board-open-heap.md."
+      "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic then called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator now matches only procedure completion/success and CurrentBoard=1 (2/2 outcomes). It does not compare tile/stat/timer bytes read beyond the zero-length record, and it does not close AC001/AC003/AC004. A supplemental W/P replay on this truncated file now matches 10,278 state fields through the original GameTitleLoop and production world-play route while using complete board 0; selecting or opening absent board 1 through GameTitleLoop/BoardChange remains unverified; see tools/compatibility/evidence/2026-11-28-e2-02-missing-board-open-heap.md."
     ],
     "remaining_mandatory_work": [
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
@@ -2374,7 +2374,8 @@
       "E2-07-AC004 complete: TIMLIM directly compared the original Player tick against production at 16 timed-board countdown checkpoints / 1,584 captured fields, including warning, each second threshold, exact-limit/over-limit damage, disabled limit, and dead-player cases. The editor cursor timer is classified as presentation pacing (S), with cell-write effects retained under E2-08; DOS joystick port/PIT latency remains environment-dependent. Clean source run ce85df835b2a17278740258a4d8cbade931c054c (8705467a6e869803d74b6de0974e0e563bdf1d2c): 161 direct Pascal sessions, 85/85 direct comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches. Remote code mirror: 95f378d563925d7865250a69b48b38c11d02b7fc. Frozen acceptance inventory remains 54 cases.",
       "E2-07-AC005 and blocker closed on 05d15023eed608a0c4598fcb65456294ce821203 (published mirror a0748d28fe9965b768a0b14fbc5c275112b75c5d): five direct Pascal/production keyboard tap/hold cases matched 50/50 movement/queue fields across ten updates; the pre-fix latch-priority mismatch was reproduced then resolved. The existing five-cycle F07 GamePlayLoop/InputUpdate replay supplies integrated state coverage. Clean Pascal verification passed 161 sessions, 85/85 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), zero unexplained mismatches; runtime, Android debug build, and Windows x64 CTest 3/3 passed. The frozen inventory remains at 54 cases.",
       "E2-02/E2-03 bounded missing-board diagnostic: compiled original BoardOpen(1) returned in 5/5 DOSBox-X 2026.10.01 run-only sessions after retained heap fills of 0, 64, 256, 1,024, and 4,096 bytes. It set CurrentBoard=1 and the sampled fields were zero each time. This is D-only evidence for bytes read outside a zero-length record, not a Pascal/production differential or acceptance closure; the full title/gameplay transition remains unverified.",
-      "Supplemental E2-02/E2-03 BoardOpen control differential passed on local harness commit 48240809719795df254485fa14be69e2222c5704 (published mirror 46a8be30874afe0a6044b562e0d1dc9dc67cc83a): two defined control outcomes matched on the existing missing-trailing-board fixture (Pascal procedure completed with CurrentBoard=1; production zoo_board_open returned 0 with CurrentBoard=1). No out-of-record bytes were compared; no clean-suite/differential totals or acceptance statuses changed; the 54-case inventory remains frozen."
+      "Supplemental E2-02/E2-03 BoardOpen control differential passed on local harness commit 48240809719795df254485fa14be69e2222c5704 (published mirror 46a8be30874afe0a6044b562e0d1dc9dc67cc83a): two defined control outcomes matched on the existing missing-trailing-board fixture (Pascal procedure completed with CurrentBoard=1; production zoo_board_open returned 0 with CurrentBoard=1). No out-of-record bytes were compared; no clean-suite/differential totals or acceptance statuses changed; the 54-case inventory remains frozen.",
+      "Supplemental E2-02/E2-03 missing-trailing-board title route passed on local harness commit 56591f28d6d8b739de8b09a8f690ac2124ddf2a2 (published mirror 1b2960a6fd702b45a4e3c67e85fe50fa417783e6): original GameTitleLoop W selection, WorldLoad, P play, one paused cycle, and return-to-title matched 10,278/10,278 state fields across three checkpoints against production on the same 1,649-byte fixture. Current board 0 is complete; absent board 1 is not opened. Focused run used DOSBox-X file version 2022.09.0; it is separate from the last clean suite and adds no clean-suite, E2-10, or acceptance closure credit."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2409,7 +2410,7 @@
     },
     "unresolved_compatibility_questions": [
       "Do any supported ZZT operation cases expose materially different serialized or editor state across the remaining controlled allocator histories and truncation boundaries? The single-byte 03 short-header behavior is now directly captured for one documented allocator setup; broader matrix comparisons will determine whether further mandatory cases are needed.",
-      "Does the original full GameTitleLoop/BoardChange route produce stable defined state when selecting a board whose trailing record was absent? Five direct BoardOpen(1) probes returned the same sampled zero fields under documented DOSBox-X 2026.10.01 heap fills; a supplemental control comparison now matches procedure completion/success and CurrentBoard=1, but the complete title/gameplay route and cross-environment heap behavior remain untested; arbitrary bytes read outside the record are not a compatibility target."
+      "Does selecting or opening an absent trailing board through the original GameTitleLoop/BoardChange route produce stable defined state? A supplemental W/P title route on the missing-trailing-board fixture matched 10,278 state fields while staying on complete board 0; the absent-board-1 route and cross-environment heap behavior remain untested. Arbitrary bytes read beyond the serialized record are not a compatibility target."
     ],
     "production_only_regression_results": {
       "configured_targeted_cases": 2,
@@ -7098,6 +7099,76 @@
       "published_harness_revision": "46a8be30874afe0a6044b562e0d1dc9dc67cc83a",
       "production_wrapper_capture_result": 0,
       "verification_date": "2026-11-28"
+    },
+    "missing_trailing_title_world_select_play": {
+      "acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004",
+        "E2-03-AC001"
+      ],
+      "evidence_class": "supplemental D+DP; not an E2-10 I fixture or acceptance closure",
+      "result": "passed",
+      "acceptance_statuses_changed": false,
+      "fixture": {
+        "path": "build/pascal-compat-verification/TITLMIS/DEMO.ZZT",
+        "source_fixture": "build/pascal-compat-verification/FULLFILE.ZZT",
+        "size_bytes": 1649,
+        "sha256": "82a6352e96c1cbe5f09f1f23bdc5696b9e63445191fb38159240b57e6ae22cdf",
+        "format_state": "header declares 15 boards; current board is 0; only complete board record 0 is present"
+      },
+      "pascal_probe": "tools/pascal-compat/TITLEIN.PAS mode M",
+      "pascal_probe_sha256": "4988b9970d9d4656ce6b7b72da359b0ed52a6db617257bcad197255321fb0f3d",
+      "pascal_output": {
+        "path": "build/pascal-compat-verification/TITLMIS/INTEGPR.OUT",
+        "size_bytes": 89517,
+        "sha256": "066f0d665d57567d5c9765cfe673d5dfbc97fed2b4c72dfa161271b85940e7ec"
+      },
+      "production_comparator": "tools/pascal-compat/compare-title-lifecycle.js --world-select-play",
+      "production_harness": "tools/runtime-compat/oop_movement.c::run_integrated_title_world_select_play_checks",
+      "production_engine_source_tree": "6d09ea2b408394d2ac273018a59aa2e7b2544bce",
+      "checkpoints": 3,
+      "state_fields_compared": 10278,
+      "state_fields_matched": 10278,
+      "state_field_differences": 0,
+      "production_result": 0,
+      "same_fixture_bytes_supplied": true,
+      "routes": [
+        "original Pascal GameTitleLoop W world selection and WorldLoad of the missing-trailing-board file",
+        "title-P play, one actual paused gameplay cycle, and return-to-title",
+        "shared production zoo_world_load/title world-play route over the exact same fixture bytes"
+      ],
+      "staging_interventions": [
+        "TITLEIN mode M reuses the existing mode-W deterministic world-select setup; it changes only the test scenario selector.",
+        "Existing temporary staged GAME.PAS hooks inject Enter at the original GameWorldLoad('.ZZT') selector boundary and queue P after successful load.",
+        "Original GameWorldLoad, TextWindowSelect, WorldLoad, BoardChange/BoardEnter, GamePlayLoop, and GameTitleLoop bodies execute.",
+        "Production receives the exact file bytes through the memory I/O driver; DOS directory enumeration and host filesystem path handling are not compared."
+      ],
+      "excluded_from_equality_or_credit": [
+        "opening absent board 1; the title route selects the complete board 0",
+        "out-of-record heap bytes and zero-length allocation pointer identity",
+        "DOS path and directory enumeration",
+        "sound-device output",
+        "E2-10 integrated replay fixture count"
+      ],
+      "clean_suite_count_credit": false,
+      "direct_full_suite_differential_count_credit": false,
+      "integrated_replay_credit": false,
+      "full_clean_suite_rerun": false,
+      "focused_command": "Compile TITLEIN.PAS with the staged Turbo Pascal 5.5 units, run BIN\\TITLEIN.EXE M from TITLMIS, then invoke tools/pascal-compat/compare-title-lifecycle.js --world-select-play with TITLMIS\\DEMO.ZZT.",
+      "focused_result_exit_code": 0,
+      "toolchain": {
+        "tpc_version": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_file_version": "2022.09.0",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "previous_clean_suite_dosbox_x_version": "2026.10.01",
+        "previous_clean_suite_tool_hash_is_different": true
+      },
+      "local_harness_revision": "56591f28d6d8b739de8b09a8f690ac2124ddf2a2",
+      "local_harness_tree": "7ebf4375f666da3a68410fcb6eb3193b08e07b55",
+      "published_harness_revision": "1b2960a6fd702b45a4e3c67e85fe50fa417783e6",
+      "verification_date": "2026-11-28",
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md"
     }
   }
 }
