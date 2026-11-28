@@ -854,6 +854,52 @@ function compareSerializedSave(label, pascalSave, productionSave, loadedFromFile
         || final[schedulerStartFor(final) + 5] !== 0) {
       throw new Error(`F07 coverage assertion failed: expected healthy resumed final player at (7,5), observed health=${final[2]}, player=(${playerX(final)},${playerY(final)}), paused=${final[schedulerStartFor(final) + 5]}`);
     }
+    const seedFromWords = (low, high) => (BigInt(high) << 16n) | BigInt(low);
+    const seedAt = values => {
+      const seedIndex = scalarNames.length + (values[11] + 1) * statFieldCount
+        + schedulerFieldCount + tileFieldCount;
+      return seedFromWords(values[seedIndex], values[seedIndex + 1]);
+    };
+    const tickAt = values => values[schedulerStartFor(values)];
+    const advanceRandom = seed => {
+      const nextSeed = (seed * 134775813n + 1n) & 0xFFFFFFFFn;
+      return { seed: nextSeed, value: Number((nextSeed >> 16n) % 100n) };
+    };
+    const reverseRandomSeed = seedAfter => {
+      const modulus = 1n << 32n;
+      let coefficient = 0n;
+      let nextCoefficient = 1n;
+      let remainder = modulus;
+      let nextRemainder = 134775813n;
+      while (nextRemainder !== 0n) {
+        const quotient = remainder / nextRemainder;
+        [coefficient, nextCoefficient] = [nextCoefficient, coefficient - quotient * nextCoefficient];
+        [remainder, nextRemainder] = [nextRemainder, remainder - quotient * nextRemainder];
+      }
+      const inverse = ((coefficient % modulus) + modulus) % modulus;
+      return (((seedAfter - 1n) * inverse) % modulus + modulus) % modulus;
+    };
+    const snapshotFor = (kind, id) => {
+      const index = checkpointSpecs.findIndex(spec => spec.kind === kind && spec.id === id);
+      if (index < 0) throw new Error(`F07 direct caller evidence is missing checkpoint ${kind}${id}`);
+      return expectedSnapshots[index].values;
+    };
+    const directCallers = [
+      { sourceLine: 1515, kind: 'S', id: 0, before: snapshotFor('L', 0), after: snapshotFor('S', 0) },
+      { sourceLine: 1564, kind: 'T', id: 3, after: snapshotFor('T', 3) },
+    ];
+    const startDraw = advanceRandom(seedAt(directCallers[0].before));
+    const startAfterSeed = seedAt(directCallers[0].after);
+    if (startDraw.value !== tickAt(directCallers[0].after) || startDraw.seed !== startAfterSeed) {
+      throw new Error(`F07 E2-07 direct caller GAME.PAS:1515 diverged: source checkpoint current_tick/seed=${tickAt(directCallers[0].after)}/${startAfterSeed}, single Random(100) from the pre-loop snapshot yields ${startDraw.value}/${startDraw.seed}`);
+    }
+    const resumeBeforeSeed = reverseRandomSeed(seedAt(directCallers[1].after));
+    const resumeDraw = advanceRandom(resumeBeforeSeed);
+    if (resumeDraw.value !== tickAt(directCallers[1].after)
+        || resumeDraw.seed !== seedAt(directCallers[1].after)) {
+      throw new Error(`F07 E2-07 direct caller GAME.PAS:1564 diverged: source checkpoint current_tick/seed=${tickAt(directCallers[1].after)}/${seedAt(directCallers[1].after)}, recovered single Random(100) step yields ${resumeDraw.value}/${resumeDraw.seed}`);
+    }
+    console.log(`E2-07 direct Pascal/production RNG callers: GAME.PAS:1515 produced ${startDraw.value}; GAME.PAS:1564 produced ${resumeDraw.value}. Existing compiled-Pascal GamePlayLoop checkpoints matched a single Random(100) transition and the complete production differential.`);
   }
   if (scenario === 'save-restore-world-reload-board-change') {
     const checkpoint = name => {
