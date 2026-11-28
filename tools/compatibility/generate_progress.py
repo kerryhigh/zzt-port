@@ -118,6 +118,7 @@ def main() -> None:
     probes = runner.get("direct_pascal", {})
     differential = runner.get("direct_differential_comparisons", {})
     missing_board_open = runner.get("missing_board_open_heap_diagnostic", {})
+    missing_board_open_control = runner.get("missing_board_open_control_differential", {})
     integrated = runner.get("integrated_replay", {})
     published_revision = runner.get("published_revision")
     published_revision_display = (
@@ -261,7 +262,7 @@ def main() -> None:
         "## Evidence inventory",
         "",
         f"- Direct compiled-Pascal probe sessions in the last completed full suite: **{probes.get('sessions', 'not recorded')}** ({probes.get('standard_programs', 'not recorded')} standard programs; {probes.get('standalone_sessions', 'not recorded')} standalone sessions).",
-        f"- Supplemental missing-board `BoardOpen` diagnostic: **{missing_board_open.get('board_open_returned_sessions', 'not recorded')}/{missing_board_open.get('configured_run_only_sessions', 'not recorded')}** direct Pascal runs returned under controlled heap fills; D-only, outside the clean-suite and differential counts, with no acceptance closure.",
+        f"- Supplemental missing-board `BoardOpen` evidence: **{missing_board_open.get('board_open_returned_sessions', 'not recorded')}/{missing_board_open.get('configured_run_only_sessions', 'not recorded')}** direct Pascal runs returned under controlled heap fills; the separate Pascal/production control comparison matched **{missing_board_open_control.get('control_outcomes_matched', 'not recorded')}/{missing_board_open_control.get('control_outcomes_compared', 'not recorded')}** defined outcomes. Both are outside clean-suite totals; out-of-record heap bytes are excluded, with no acceptance closure.",
         f"- Direct Pascal-to-production differential invocations in the last completed full suite: **{differential.get('passed', 'not recorded')}/{differential.get('configured', len(compare_calls))}** passed; failed: **{differential.get('failed', 'not recorded')}**; last complete result: **{differential.get('result', runner.get('pascal_suite_result', 'not recorded')).rstrip().rstrip('.')}**.",
         f"- Direct `.HI` Pascal-to-shared-engine byte comparisons: **{high_score.get('passed', 'not recorded')}/{high_score.get('configured', 'not recorded')}** passed ({high_score.get('save_cases', 'not recorded')} save, {high_score.get('load_reset_cases', 'not recorded')} load/reset, {high_score.get('add_cases', 'not recorded')} insertion cases); source-model rows: **{high_score.get('source_derived_model_rows', 'not recorded')}**.",
         f"- Direct `.HI` incomplete-prefix sweep: **{high_score.get('truncation_sweep', {}).get('cases_matched', 'not recorded')}/{high_score.get('truncation_sweep', {}).get('cases_configured', 'not recorded')}** lengths ({high_score.get('truncation_sweep', {}).get('first_length', 'not recorded')}–{high_score.get('truncation_sweep', {}).get('last_length', 'not recorded')}); **{high_score.get('truncation_sweep', {}).get('bytes_matched', 'not recorded')}/{high_score.get('truncation_sweep', {}).get('bytes_total', 'not recorded')}** table bytes matched; matrix SHA-256 `{high_score.get('truncation_sweep', {}).get('pascal_matrix_sha256', high_score.get('truncation_sweep', {}).get('sha256', 'not recorded'))}`.",

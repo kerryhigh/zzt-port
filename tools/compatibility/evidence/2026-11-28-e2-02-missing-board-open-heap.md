@@ -1,7 +1,7 @@
 # E2-02/E2-03: zero-length missing-board open under controlled heap histories
 
 **Date:** 2026-11-28 (America/Chicago)  
-**Evidence:** direct compiled Pascal (**D**) only; no Pascal/production differential or integrated-fixture credit.  
+**Evidence:** the controlled heap observation below is direct compiled Pascal (**D**) only; a separate narrow control-flow comparison adds supplemental **D/DP** evidence. Neither is a clean-suite pass gate or integrated-fixture credit.  
 **Inventory:** existing E2-02-AC001/AC003 and E2-03-AC001/AC004 only. The frozen inventory remains at 54 cases; no acceptance ID or fixture was added or closed.  
 **Diagnostic source:** [`MISSOPEN.PAS`](../../pascal-compat/MISSOPEN.PAS); runner: [`inspect-missing-board-open.ps1`](../../pascal-compat/inspect-missing-board-open.ps1).  
 **Reference source:** reconstructed `GAME.PAS` is unchanged (SHA-256 `38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596`); all recorded oracle source hashes remain in [`reference_source_hashes.sha256`](../reference_source_hashes.sha256).  
@@ -34,3 +34,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/inspect-
   -FixturePath 'build/pascal-compat-verification/FULLFILE.ZZT' `
   -DosboxExecutable '<DOSBox-X 2026.10.01 executable>'
 ```
+
+## Supplemental direct production control comparison
+
+The serializer harness now optionally consumes a completed Pascal `MISSOPEN.PAS` output record and the exact `FULLFILE.ZZT` fixture:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1 `
+  -PascalMissingTrailingOpenOutput 'build/pascal-compat-run/Z/D205201.DON' `
+  -PascalMissingTrailingOpenFixture 'build/pascal-compat-verification/FULLFILE.ZZT'
+```
+
+This focused invocation passed on 2026-11-28 (exit code 0). The direct Pascal record confirms that the `BoardOpen(1)` procedure returned and set `CurrentBoard=1`; production `zoo_board_open(1)` returned success (`0`) and also set `CurrentBoard=1`. The comparator checks only those two deterministic control outcomes. It does not compare the Pascal procedure to a Pascal return code, and it reads no production tile, stat, or timer bytes from the zero-length record. The captured heap samples above remain D-only; this narrow comparison is supplemental D/DP, receives no clean-suite differential count, does not close any acceptance case, and does not cover the full `GameTitleLoop`/`BoardChange` transition path.
