@@ -2007,13 +2007,20 @@
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
       "requirement": "Check the element-4 Player callback difference against resulting logical cell writes; the metadata waiver alone is insufficient.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:203",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:E2-08 Player callback item",
+      "status": "complete",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_draw",
+        "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerTick (18 Player routes)",
+        "tools/pascal-compat/compare-element-draw.js"
+      ],
+      "oracle_output": "build/pascal-compat-verification/DRAWPRB.OUT; 1702 bytes; SHA-256 63E3664E6E6927296612723F1D4250646E506E440BF658AFA58B76B0CBA82895; generated in ignored build staging",
+      "verification_result": "passed: all 144 Player state and virtual-cell write fields matched; 18 Player routes cover CurrentTick residues 0..13, expiry duplicate writes, both normal-reset predicates, and stable no-redraw. Included in the 2026-11-28 clean suite (163 direct Pascal sessions, 87/87 configured comparisons); no integrated fixture credit.",
       "required_evidence_classes": [
         "D",
         "DP"
