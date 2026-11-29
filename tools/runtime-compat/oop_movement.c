@@ -116,6 +116,7 @@ static int scroll_window_case_index;
 static bool scroll_window_capture_enabled;
 static int16_t player_movement_outputs[4 * 17];
 static int16_t player_shoot_outputs[5 * 24];
+static int16_t player_branch_outputs[9 * 82];
 static int16_t player_key_outputs[2 * 12];
 static int16_t player_death_outputs[2 * 18];
 static int16_t player_paused_move_output[3 * 14];
@@ -4902,6 +4903,132 @@ static int check_player_shoot_tick(void) {
 		|| state.board.stat_count != 0 || state.sound.current_priority != -1) return 12;
 
 	return 0;
+}
+
+static void capture_player_branch_state(int case_index) {
+	int16_t *out = &player_branch_outputs[case_index * 82];
+	int16_t timer_stat_id = zoo_stat_get_id(&state, 0, 0);
+	int16_t message_length = state.board.info.io_message_valid
+		? state.board.info.io_message_length : 0;
+	int index;
+	*out++ = state.world.info.health;
+	*out++ = state.world.info.ammo;
+	*out++ = state.world.info.torches;
+	*out++ = state.world.info.torch_ticks;
+	*out++ = state.world.info.energizer_ticks;
+	*out++ = state.input.delta_x;
+	*out++ = state.input.delta_y;
+	*out++ = state.input.actions_held[ZOO_ACTION_SHOOT] ? 1 : 0;
+	*out++ = state.input.key_pressed;
+	*out++ = state.player_dir_x;
+	*out++ = state.player_dir_y;
+	*out++ = state.msg_flags.no_shooting ? 1 : 0;
+	*out++ = state.msg_flags.out_of_ammo ? 1 : 0;
+	*out++ = state.msg_flags.room_not_dark ? 1 : 0;
+	*out++ = state.msg_flags.out_of_torches ? 1 : 0;
+	*out++ = state.board.stat_count;
+	*out++ = timer_stat_id;
+	*out++ = timer_stat_id < 0 ? -1 : state.board.stats[timer_stat_id].x;
+	*out++ = timer_stat_id < 0 ? -1 : state.board.stats[timer_stat_id].y;
+	*out++ = timer_stat_id < 0 ? -1 : state.board.stats[timer_stat_id].p2;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	*out++ = state.board.tiles[0][0].element;
+	*out++ = message_length;
+	for (index = 0; index < ZOO_LEN_MESSAGE; index++)
+		*out++ = index < message_length ? state.board.info.io_message_data[index] : 0;
+}
+
+static void setup_player_branch_state(void) {
+	reset_player_shoot_state();
+	state.world.info.torches = 1;
+	state.board.tiles[0][0].element = ZOO_E_BOARD_EDGE;
+	memset(&state.msg_flags, 1, sizeof(state.msg_flags));
+}
+
+static int check_player_branch_routes(void) {
+	setup_player_branch_state();
+	state.board.info.max_shots = 0;
+	state.input.actions_held[ZOO_ACTION_SHOOT] = true;
+	state.input.delta_x = 1;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(0);
+
+	setup_player_branch_state();
+	state.board.info.max_shots = 0;
+	state.msg_flags.no_shooting = false;
+	state.input.actions_held[ZOO_ACTION_SHOOT] = true;
+	state.input.delta_x = 1;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(1);
+
+	setup_player_branch_state();
+	state.world.info.ammo = 0;
+	state.input.actions_held[ZOO_ACTION_SHOOT] = true;
+	state.input.delta_x = 1;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(2);
+
+	setup_player_branch_state();
+	state.world.info.ammo = 0;
+	state.msg_flags.out_of_ammo = false;
+	state.input.actions_held[ZOO_ACTION_SHOOT] = true;
+	state.input.delta_x = 1;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(3);
+
+	setup_player_branch_state();
+	state.world.info.torches = 1;
+	state.input.key_pressed = 't';
+	state.input.actions_down[ZOO_ACTION_TORCH] = true;
+	state.board.info.is_dark = false;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(4);
+
+	setup_player_branch_state();
+	state.world.info.torches = 1;
+	state.msg_flags.room_not_dark = false;
+	state.input.key_pressed = 't';
+	state.input.actions_down[ZOO_ACTION_TORCH] = true;
+	state.board.info.is_dark = false;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(5);
+
+	setup_player_branch_state();
+	state.world.info.torches = 0;
+	state.input.key_pressed = 't';
+	state.input.actions_down[ZOO_ACTION_TORCH] = true;
+	state.board.info.is_dark = true;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(6);
+
+	setup_player_branch_state();
+	state.world.info.torches = 0;
+	state.msg_flags.out_of_torches = false;
+	state.input.key_pressed = 't';
+	state.input.actions_down[ZOO_ACTION_TORCH] = true;
+	state.board.info.is_dark = true;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(7);
+
+	setup_player_branch_state();
+	state.world.info.torches = 1;
+	state.world.info.torch_ticks = 2;
+	state.input.key_pressed = 't';
+	state.input.actions_down[ZOO_ACTION_TORCH] = true;
+	state.board.info.is_dark = true;
+	zoo_element_defs[ZOO_E_PLAYER].tick_func(&state, 0);
+	capture_player_branch_state(8);
+	return 0;
+}
+
+int32_t run_player_branch_capture_checks(void) {
+	memset(player_branch_outputs, 0, sizeof(player_branch_outputs));
+	return check_player_branch_routes();
+}
+
+uint32_t player_branch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) player_branch_outputs;
 }
 
 static int check_player_death_tick(void) {

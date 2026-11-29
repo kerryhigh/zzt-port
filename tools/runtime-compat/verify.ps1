@@ -354,6 +354,7 @@ $oopMovementArgs = @(
     '-I', $buildDir,
     '-Wl,--no-entry', '-Wl,--export=run_oop_production_movement_checks',
     '-Wl,--export=run_player_tick_capture_checks',
+    '-Wl,--export=run_player_branch_capture_checks', '-Wl,--export=player_branch_output_ptr',
     '-Wl,--export=player_movement_output_ptr', '-Wl,--export=player_shoot_output_ptr',
     '-Wl,--export=player_key_output_ptr', '-Wl,--export=player_death_output_ptr',
     '-Wl,--export=player_paused_move_output_ptr',

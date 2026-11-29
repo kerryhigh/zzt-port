@@ -6,6 +6,7 @@ param(
 	[switch]$SharkTickOnly,
 	[switch]$LionTickOnly,
 	[switch]$RuffianTickOnly,
+	[switch]$PlayerBranchesOnly,
 	[switch]$SoundPlayOnly,
 	[switch]$SoundShootOnly,
 	[switch]$BulletSoundOnly,
@@ -46,7 +47,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -381,6 +382,7 @@ $probeFiles = @(
     @{ Source = 'WORLDSAV.PAS'; DosName = 'WORLDSAV.PAS'; Program = 'WORLDSAV'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLRTORCH.PAS'; DosName = 'PLRTORCH.PAS'; Program = 'PLRTORCH'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERST.PAS'; DosName = 'PLAYERST.PAS'; Program = 'PLAYERST'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'PLAYERBR.PAS'; DosName = 'PLAYERBR.PAS'; Program = 'PLAYERBR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERMV.PAS'; DosName = 'PLAYERMV.PAS'; Program = 'PLAYERMV'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERKEY.PAS'; DosName = 'PLAYERKY.PAS'; Program = 'PLAYERKY'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PAUSEMV.PAS'; DosName = 'PAUSEMV.PAS'; Program = 'PAUSEMV'; CompileFlags = '/B /EBIN /UBIN' },
@@ -606,6 +608,39 @@ if ($SoundShootOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused OOP #SHOOT producer direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($PlayerBranchesOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERBR.PAS') -Destination (Join-Path $stageRoot 'PLAYERBR.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused PlayerTick message-branch probe.'
+	Invoke-DosboxSession 'PLAYERBR-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal PLAYERBR probe.'
+	Invoke-DosboxSession 'PLAYERBR-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN PLAYERBR.PAS > PLAYERBR.LOG',
+		'BIN\PLAYERBR.EXE'
+	) '5000'
+	$playerBranchOutput = Join-Path $stageRoot 'PLAYERBR.OUT'
+	if (-not (Test-Path -LiteralPath $playerBranchOutput -PathType Leaf)) {
+		throw "Focused PlayerTick message-branch probe did not write PLAYERBR.OUT. See $stageRoot\PLAYERBR-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-player-branches.js' `
+			$playerBranchOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick branch comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused PlayerTick message-branch direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -2791,6 +2826,17 @@ $expectedOutputs = [ordered]@{
         'shoot-limit ammo 2 input 1 0 dir 1 0 stats 1 target 0 0 sound -1 0',
         'shoot-space-no-direction ammo 2 input 0 0 dir 0 0 stats 0 target 0 0 sound -1 0'
     )
+    'PLAYERBR.OUT' = @(
+        'no-shoot-message 100 2 1 0 0 1 0 1 0 1 0 0 1 1 1 1 1 0 0 40 -1 0 2 26 67 97 110 39 116 32 115 104 111 111 116 32 105 110 32 116 104 105 115 32 112 108 97 99 101 33 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',
+        'no-shoot-hidden 100 2 1 0 0 1 0 1 0 1 0 0 1 1 1 0 -1 -1 -1 -1 -1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',
+        'no-ammo-message 100 0 1 0 0 1 0 1 0 1 0 1 0 1 1 1 1 0 0 40 -1 0 2 24 89 111 117 32 100 111 110 39 116 32 104 97 118 101 32 97 110 121 32 97 109 109 111 33 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',
+        'no-ammo-hidden 100 0 1 0 0 1 0 1 0 1 0 1 0 1 1 0 -1 -1 -1 -1 -1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',
+        'torch-light-message 100 2 1 0 0 0 0 0 116 0 0 1 1 0 1 1 1 0 0 40 -1 0 2 36 68 111 110 39 116 32 110 101 101 100 32 116 111 114 99 104 32 45 32 114 111 111 109 32 105 115 32 110 111 116 32 100 97 114 107 33 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',
+        'torch-light-hidden 100 2 1 0 0 0 0 0 116 0 0 1 1 0 1 0 -1 -1 -1 -1 -1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',
+        'torch-empty-message 100 2 0 0 0 0 0 0 116 0 0 1 1 1 0 1 1 0 0 40 -1 0 2 27 89 111 117 32 100 111 110 39 116 32 104 97 118 101 32 97 110 121 32 116 111 114 99 104 101 115 33 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',
+        'torch-empty-hidden 100 2 0 0 0 0 0 0 116 0 0 1 1 1 0 0 -1 -1 -1 -1 -1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',
+        'torch-already-active 100 2 1 1 0 0 0 0 116 0 0 1 1 1 1 0 -1 -1 -1 -1 -1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0'
+    )
     'PLAYERMV.OUT' = @(
         'move-empty player 11 10 delta 1 0 dir 1 0 stats 0 t0 0 23 t1 4 31 t2 0 0 under 0 71 sound -1 0',
         'move-blocked player 10 10 delta 1 0 dir 1 0 stats 0 t0 4 31 t1 21 95 t2 0 0 under 0 23 sound -1 0',
@@ -3284,6 +3330,10 @@ try {
         $stageRoot `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production player-tick comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-player-branches.js' `
+        (Join-Path $stageRoot 'PLAYERBR.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick message-branch comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-game-clock.js' `
         (Join-Path $stageRoot 'SOUNDCLK.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\game_clock.wasm')
