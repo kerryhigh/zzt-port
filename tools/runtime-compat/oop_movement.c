@@ -33,6 +33,7 @@ static int16_t terrain_touch_outputs[70];
 static int16_t door_touch_sound_outputs[17 * 23];
 static int16_t door_touch_message_outputs[17 * 62];
 static int16_t black_key_message_outputs[2 * 63];
+static int16_t key_touch_message_outputs[16 * 65];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
@@ -3983,6 +3984,57 @@ int32_t run_black_key_message_capture_checks(void) {
 
 uint32_t black_key_message_output_ptr(void) {
 	return (uint32_t) (uintptr_t) black_key_message_outputs;
+}
+
+static void capture_key_touch_message_case(int16_t *out, int case_id, int key_index, int duplicate) {
+	int16_t dx = 0;
+	int16_t dy = 0;
+	int16_t gems = key_index == 0 ? (duplicate ? 257 : 1) : 42;
+	int16_t key_owned;
+	int i;
+
+	reset_movement_state("");
+	state.world.info.gems = gems;
+	if (duplicate && key_index > 0) {
+		state.world.info.keys[key_index - 1] = true;
+		state.world.info.io_key_bytes[key_index - 1] = 1;
+	}
+	state.board.tiles[10][10].element = ZOO_E_KEY;
+	state.board.tiles[10][10].color = (uint8_t) key_index;
+	state.func_draw_sidebar = test_sidebar_update;
+	zoo_element_defs[ZOO_E_KEY].touch_func(&state, 10, 10, 0, &dx, &dy);
+	key_owned = key_index == 0
+		? (int16_t) (((state.world.info.gems >> 8) & 0xFF) != 0)
+		: (int16_t) state.world.info.keys[key_index - 1];
+	*out++ = (int16_t) case_id;
+	*out++ = (int16_t) key_index;
+	*out++ = (int16_t) duplicate;
+	*out++ = state.world.info.gems;
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = key_owned;
+	*out++ = state.board.info.io_message_length;
+	for (i = 0; i < 58; i++) {
+		*out++ = i < state.board.info.io_message_length
+			? (uint8_t) state.board.info.message[i] : 0;
+	}
+}
+
+int32_t run_key_touch_message_capture_checks(void) {
+	int16_t *out = key_touch_message_outputs;
+	int key;
+	int case_id = 1;
+
+	for (key = 0; key <= 7; key++) {
+		capture_key_touch_message_case(out, case_id++, key, 0);
+		out += 65;
+		capture_key_touch_message_case(out, case_id++, key, 1);
+		out += 65;
+	}
+	return 0;
+}
+
+uint32_t key_touch_message_output_ptr(void) {
+	return (uint32_t) (uintptr_t) key_touch_message_outputs;
 }
 
 static int check_scroll_touch_default_title(void) {

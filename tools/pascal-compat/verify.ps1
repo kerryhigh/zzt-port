@@ -661,22 +661,30 @@ if ($DoorSoundOnly) {
 	if (-not (Test-Path -LiteralPath $blackKeyTextOutput -PathType Leaf)) {
 		throw "Focused Black-key probe did not write BLKKEY.OUT. See $stageRoot\DOOR-ONLY.LOG."
 	}
+	$keyTouchTextOutput = Join-Path $stageRoot 'KEYTXT.OUT'
+	if (-not (Test-Path -LiteralPath $keyTouchTextOutput -PathType Leaf)) {
+		throw "Focused key-touch probe did not write KEYTXT.OUT. See $stageRoot\DOOR-ONLY.LOG."
+	}
 	$firstDoorSoundHash = (Get-FileHash -LiteralPath $doorSoundOutput -Algorithm SHA256).Hash
 	$firstDoorTextHash = (Get-FileHash -LiteralPath $doorTextOutput -Algorithm SHA256).Hash
 	$firstBlackKeyTextHash = (Get-FileHash -LiteralPath $blackKeyTextOutput -Algorithm SHA256).Hash
+	$firstKeyTouchTextHash = (Get-FileHash -LiteralPath $keyTouchTextOutput -Algorithm SHA256).Hash
 	$doorTextFirstOutput = Join-Path $stageRoot 'DOORTXT-FIRST.OUT'
 	$blackKeyTextFirstOutput = Join-Path $stageRoot 'BLKKEY-FIRST.OUT'
+	$keyTouchTextFirstOutput = Join-Path $stageRoot 'KEYTXT-FIRST.OUT'
 	Copy-Item -LiteralPath $doorTextOutput -Destination $doorTextFirstOutput
 	Copy-Item -LiteralPath $blackKeyTextOutput -Destination $blackKeyTextFirstOutput
+	Copy-Item -LiteralPath $keyTouchTextOutput -Destination $keyTouchTextFirstOutput
 	Write-Host 'Repeating the compiled-Pascal key/door probes in a fresh DOSBox-X session to check message-byte stability.'
 	Invoke-DosboxSession 'DOOR-REPEAT' @('BIN\DOORPRB.EXE') '5000'
 	$repeatDoorSoundHash = (Get-FileHash -LiteralPath $doorSoundOutput -Algorithm SHA256).Hash
 	$repeatDoorTextHash = (Get-FileHash -LiteralPath $doorTextOutput -Algorithm SHA256).Hash
 	$repeatBlackKeyTextHash = (Get-FileHash -LiteralPath $blackKeyTextOutput -Algorithm SHA256).Hash
-	if ($firstDoorSoundHash -ne $repeatDoorSoundHash -or $firstDoorTextHash -ne $repeatDoorTextHash -or $firstBlackKeyTextHash -ne $repeatBlackKeyTextHash) {
-		throw "Repeated Pascal key/door probe output changed between fresh sessions (sound $firstDoorSoundHash/$repeatDoorSoundHash; door text $firstDoorTextHash/$repeatDoorTextHash; key text $firstBlackKeyTextHash/$repeatBlackKeyTextHash)."
+	$repeatKeyTouchTextHash = (Get-FileHash -LiteralPath $keyTouchTextOutput -Algorithm SHA256).Hash
+	if ($firstDoorSoundHash -ne $repeatDoorSoundHash -or $firstDoorTextHash -ne $repeatDoorTextHash -or $firstBlackKeyTextHash -ne $repeatBlackKeyTextHash -or $firstKeyTouchTextHash -ne $repeatKeyTouchTextHash) {
+		throw "Repeated Pascal key/door probe output changed between fresh sessions (sound $firstDoorSoundHash/$repeatDoorSoundHash; door text $firstDoorTextHash/$repeatDoorTextHash; Black-key text $firstBlackKeyTextHash/$repeatBlackKeyTextHash; colored-key text $firstKeyTouchTextHash/$repeatKeyTouchTextHash)."
 	}
-	Write-Host "Key/door probe outputs repeated exactly in separate DOSBox-X sessions (door text SHA-256 $firstDoorTextHash; key text SHA-256 $firstBlackKeyTextHash)."
+	Write-Host "Key/door probe outputs repeated exactly in separate DOSBox-X sessions (door text SHA-256 $firstDoorTextHash; Black-key text SHA-256 $firstBlackKeyTextHash; colored-key text SHA-256 $firstKeyTouchTextHash)."
 
 	Push-Location $repoRoot
 	try {
@@ -695,6 +703,11 @@ if ($DoorSoundOnly) {
 			$blackKeyTextFirstOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Black-key message comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-key-touch-message.js' `
+			$keyTouchTextFirstOutput `
+			$keyTouchTextOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production key-touch message comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}

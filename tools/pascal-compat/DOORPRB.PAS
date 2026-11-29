@@ -10,11 +10,13 @@ var
 	doorSoundOutput: text;
 	doorTextOutput: text;
 	blackKeyTextOutput: text;
+	keyTouchTextOutput: text;
 	key, wrongKey, deltaX, deltaY: integer;
 	targetHeld, wrongHeld: integer;
 	doorSoundCase: integer;
 	doorTextCase: integer;
 	blackKeyTextCase: integer;
+	keyTouchTextCase: integer;
 
 procedure ResetDoorSound;
 begin
@@ -70,6 +72,53 @@ procedure WriteBlackKeyTextCase(duplicate, element: integer);
 				Write(blackKeyTextOutput, ' 0');
 		WriteLn(blackKeyTextOutput);
 	end;
+
+procedure WriteKeyTouchTextCase(keyIndex, duplicate: integer);
+	var
+		i, keyOwned: integer;
+	begin
+		Inc(keyTouchTextCase);
+		keyOwned := 0;
+		if keyIndex = 0 then begin
+			if World.Info.Gems div 256 <> 0 then keyOwned := 1
+		end else if World.Info.Keys[keyIndex] then keyOwned := 1;
+		Write(keyTouchTextOutput, 'key-text ', keyTouchTextCase, ' ', keyIndex, ' ', duplicate, ' ',
+			World.Info.Gems, ' ', Board.Tiles[10][10].Element, ' ', keyOwned, ' ', Length(Board.Info.Message));
+		for i := 1 to 58 do
+			if i <= Length(Board.Info.Message) then
+				Write(keyTouchTextOutput, ' ', Ord(Board.Info.Message[i]))
+			else
+				Write(keyTouchTextOutput, ' 0');
+		WriteLn(keyTouchTextOutput);
+	end;
+
+procedure RunKeyTouchMessageCases;
+begin
+	for key := 0 to 7 do begin
+		WorldCreate;
+		if key = 0 then World.Info.Gems := 1 else World.Info.Gems := 42;
+		Board.Tiles[10][10].Element := E_KEY;
+		Board.Tiles[10][10].Color := key;
+		deltaX := 0;
+		deltaY := 0;
+		ElementDefs[E_KEY].TouchProc(10, 10, 0, deltaX, deltaY);
+		WriteKeyTouchTextCase(key, 0);
+
+		WorldCreate;
+		if key = 0 then begin
+			World.Info.Gems := 257
+		end else begin
+			World.Info.Gems := 42;
+			World.Info.Keys[key] := true;
+		end;
+		Board.Tiles[10][10].Element := E_KEY;
+		Board.Tiles[10][10].Color := key;
+		deltaX := 0;
+		deltaY := 0;
+		ElementDefs[E_KEY].TouchProc(10, 10, 0, deltaX, deltaY);
+		WriteKeyTouchTextCase(key, 1);
+	end;
+end;
 
 procedure RunBlackCase(gems, expectedElement, expectedGems: integer);
 begin
@@ -129,14 +178,18 @@ begin
 	Rewrite(doorTextOutput);
 	Assign(blackKeyTextOutput, 'BLKKEY.OUT');
 	Rewrite(blackKeyTextOutput);
+	Assign(keyTouchTextOutput, 'KEYTXT.OUT');
+	Rewrite(keyTouchTextOutput);
 	doorSoundCase := 0;
 	doorTextCase := 0;
 	blackKeyTextCase := 0;
+	keyTouchTextCase := 0;
 
 	RunBlackCase(1, E_DOOR, 1);
 	RunBlackCase(257, E_EMPTY, 1);
 	RunBlackCase(513, E_EMPTY, 1);
 	RunBlackKeyPickup;
+	RunKeyTouchMessageCases;
 
 	for key := 1 to 7 do begin
 		wrongKey := (key mod 7) + 1;
@@ -175,4 +228,5 @@ begin
 	Close(doorSoundOutput);
 	Close(doorTextOutput);
 	Close(blackKeyTextOutput);
+	Close(keyTouchTextOutput);
 end.
