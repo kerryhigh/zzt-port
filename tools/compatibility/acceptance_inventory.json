@@ -881,16 +881,46 @@
       "kind": "acceptance_requirement",
       "requirement": "Preserve and compare RNG call order, signed wrap, sound bytes/priority, tile element/color, stat order/fields, under-tile, deltas, messages/flags, and draw writes for each callback case.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:170",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_display_pascal_color_zero_message",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DOORPRB.PAS",
+        "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
+        "tools/runtime-compat/oop_movement.c::run_black_key_message_capture_checks",
+        "tools/pascal-compat/compare-door-message.js",
+        "tools/pascal-compat/compare-black-key-message.js",
+        "tools/pascal-compat/compare-door-sound.js"
+      ],
+      "oracle_output": {
+        "door_messages": {
+          "cases": "17/17",
+          "fields": "1054/1054",
+          "sha256": "D94116931428A1D11B1C1D04D6DC534CCDC4A6744CEED5FDC891EC65D3641D59"
+        },
+        "black_key_messages": {
+          "cases": "2/2",
+          "fields": "126/126",
+          "sha256": "AED5CF6403DC524122B86800A4A723471F79126FA4452B10968A9461CD8A2B20"
+        },
+        "door_sound_and_full_callback": {
+          "sound_fields": "272/272",
+          "callback_fields": "391/391"
+        },
+        "direct_output_repeat_sessions": 2
+      },
+      "verification_result": "Partial D/DP evidence: the reconstructed Turbo Pascal 5.5 outputs repeat in two fresh DOSBox-X sessions; production matches all captured Black-key and door message bytes, door sound fields, and full door callback fields. S explains the 1-based ColorNames declaration but does not define the out-of-range bytes. An authentic shipped ZZT.EXE comparison, remaining callback cases, and the complete E2-04 interaction gate remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
-      ]
+      ],
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
+      "last_evidence_date": "2026-11-29"
     },
     {
       "id": "E2-04-AC004",
@@ -7156,9 +7186,31 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1097"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_DOOR].TouchProc (17 routes)",
+          "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
+          "tools/pascal-compat/compare-door-message.js",
+          "tools/pascal-compat/compare-door-sound.js"
+        ],
+        "verification_result": "partial: directly compiled reconstructed Pascal and production match 17/17 locked/open routes, 1,054/1,054 message fields, 272/272 sound fields, and 391/391 full door callback fields. Other callback interactions and the authentic shipped executable remain unverified.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_display_pascal_color_zero_message",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-door-sound/DOORTXT.OUT",
+          "bytes": 3091,
+          "sha256": "D94116931428A1D11B1C1D04D6DC534CCDC4A6744CEED5FDC891EC65D3641D59",
+          "repeat_sessions": 2,
+          "repeat_fields_matched": 1054,
+          "production_fields_matched": 1054,
+          "sound_fields_matched": 272,
+          "full_door_callback_fields_matched": 391
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDUPLICATORDRAW",
@@ -7252,9 +7304,28 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1042"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_KEY].TouchProc (Black first pickup and duplicate)",
+          "tools/runtime-compat/oop_movement.c::run_black_key_message_capture_checks",
+          "tools/pascal-compat/compare-black-key-message.js"
+        ],
+        "verification_result": "partial: the directly compiled reconstructed Pascal and production Black-key first-pickup/duplicate messages match 2/2 branches and 126/126 fields, including Gems and tile state. Other key colors/interaction routes and the authentic shipped executable remain unverified.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_display_pascal_color_zero_message",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-door-sound/BLKKEY.OUT",
+          "bytes": 415,
+          "sha256": "AED5CF6403DC524122B86800A4A723471F79126FA4452B10968A9461CD8A2B20",
+          "repeat_sessions": 2,
+          "branches_matched": 2,
+          "production_fields_matched": 126
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTLINEDRAW",

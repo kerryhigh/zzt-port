@@ -15,7 +15,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | E2-01 | partial | 1/5 | 0 | 4 | 20.0% |
 | E2-02 | partial | 0/5 | 5 | 0 | 0.0% |
 | E2-03 | partial | 2/4 | 1 | 1 | 50.0% |
-| E2-04 | open | 0/5 | 0 | 5 | 0.0% |
+| E2-04 | partial | 0/5 | 1 | 4 | 0.0% |
 | E2-05 | open | 0/5 | 0 | 5 | 0.0% |
 | E2-06 | open | 0/5 | 0 | 5 | 0.0% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
@@ -28,11 +28,11 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **16**; partial: **11**; pending: **27**; failing: **0**.
+- Passing/complete: **16**; partial: **12**; pending: **26**; failing: **0**.
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **26**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC003, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1412**; explicitly excluded adapter/presentation entries: **27**.
+- Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Unclassified source inventory entries: **1410**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,7 +84,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 7 | 3 | 213 |
-| Element callback routines | 58 | 0 | 0 | 58 |
+| Element callback routines | 58 | 2 | 0 | 56 |
 | Pascal branch sites | 991 | 18 | 12 | 961 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
@@ -92,7 +92,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 11 | 10 | -10 |
 
-Total unclassified source inventory entries: **1412**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1410**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 

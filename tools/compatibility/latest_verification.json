@@ -9326,13 +9326,20 @@
           "non_fatal_warning": "The external Android metrics settings file was not writable in the sandbox."
         }
       },
-      "acceptance_case_status_changed": false,
+      "acceptance_case_status_changed": true,
       "frozen_acceptance_case_count": 54,
       "closed_blocker_count": 2,
       "integrated_fixture_credit": false,
       "complete_clean_suite_credit": false,
       "official_shipped_executable_verified": false,
-      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md"
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
+      "acceptance_case_status_transition": {
+        "case": "E2-04-AC003",
+        "from": "pending",
+        "to": "partial"
+      },
+      "inventory_scope_changed": false,
+      "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
       "windows": {
