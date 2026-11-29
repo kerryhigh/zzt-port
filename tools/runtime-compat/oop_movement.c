@@ -30,6 +30,9 @@ static int16_t torch_touch_repeat_outputs[16];
 static int16_t energizer_touch_state_outputs[2 * 18];
 static int16_t energizer_touch_message_outputs[2 * 30];
 static int16_t energizer_touch_sound_outputs[2 * 112];
+static int16_t energizer_touch_broadcast_state_outputs[22];
+static int16_t energizer_touch_broadcast_message_outputs[30];
+static int16_t energizer_touch_broadcast_sound_outputs[112];
 static int16_t terrain_touch_outputs[70];
 static int16_t door_touch_sound_outputs[17 * 23];
 static int16_t door_touch_message_outputs[17 * 62];
@@ -3199,12 +3202,95 @@ static void capture_energizer_touch_outputs(int row, int16_t x, int16_t y, int16
 
 static int check_energizer_touch(void) {
 	static char object_script[] = "@TARGET\r:ENERGIZE\r#CYCLE 5\r";
+	static char broadcast_script_one[] = "@ONE\r:ENERGIZE\r#CYCLE 5\r";
+	static char broadcast_script_two[] = "@TWO\r:ENERGIZE\r#CYCLE 3\r";
+	static char broadcast_script_locked[] = "@LOCKED\r:ENERGIZE\r";
+	static char broadcast_script_other[] = "@OTHER\r:TOUCH\r";
 	static const char expected_message[] = "Energizer - You are invincible";
 	int16_t dx = 3;
 	int16_t dy = -2;
 	int16_t repeat_dx = -4;
 	int16_t repeat_dy = 7;
+	int16_t broadcast_dx = 2;
+	int16_t broadcast_dy = 1;
 	int i;
+	int16_t *out;
+	reset_movement_state(broadcast_script_one);
+	state.board.stat_count = 4;
+	state.board.stats[1].data_pos = 41;
+	state.board.stats[1].p2 = 0;
+	state.board.stats[2].x = 20;
+	state.board.stats[2].y = 10;
+	state.board.stats[2].data = broadcast_script_two;
+	state.board.stats[2].data_len = (int16_t) strlen(broadcast_script_two);
+	state.board.stats[2].data_pos = 52;
+	state.board.stats[2].p2 = 0;
+	state.board.stats[3].x = 30;
+	state.board.stats[3].y = 10;
+	state.board.stats[3].data = broadcast_script_locked;
+	state.board.stats[3].data_len = (int16_t) strlen(broadcast_script_locked);
+	state.board.stats[3].data_pos = 63;
+	state.board.stats[3].p2 = 1;
+	state.board.stats[4].x = 40;
+	state.board.stats[4].y = 10;
+	state.board.stats[4].data = broadcast_script_other;
+	state.board.stats[4].data_len = (int16_t) strlen(broadcast_script_other);
+	state.board.stats[4].data_pos = 74;
+	state.board.stats[4].p2 = 0;
+	state.board.tiles[20][10].element = ZOO_E_OBJECT;
+	state.board.tiles[30][10].element = ZOO_E_OBJECT;
+	state.board.tiles[40][10].element = ZOO_E_OBJECT;
+	state.board.tiles[11][10].element = ZOO_E_ENERGIZER;
+	state.board.tiles[11][10].color = 0x3F;
+	state.world.info.energizer_ticks = 1;
+	state.tick_duration = 8;
+	state.msg_flags.energizer = false;
+	state.board.info.io_message_length = 4;
+	memcpy(state.board.info.message, "KEEP", 4);
+	state.sound.current_priority = -1;
+	state.sound.buffer_len = 0;
+	state.func_draw_sidebar = test_sidebar_update;
+	sidebar_update_count = 0;
+	sidebar_update_flags = 0;
+	zoo_element_defs[ZOO_E_ENERGIZER].touch_func(&state, 11, 10, 0, &broadcast_dx, &broadcast_dy);
+	if (state.board.tiles[11][10].element != ZOO_E_EMPTY
+		|| state.board.tiles[11][10].color != 0x3F) return 21;
+	if (state.world.info.energizer_ticks != 75 || state.board.stat_count != 4) return 22;
+	if (state.board.info.io_message_length != 4
+		|| memcmp(state.board.info.message, "KEEP", 4) != 0
+		|| state.board.info.message[4] != '\0' || state.msg_flags.energizer) return 23;
+	if (sidebar_update_count != 1 || sidebar_update_flags != ZOO_SIDEBAR_UPDATE_ALL) return 24;
+	if (state.sound.current_priority != 9 || state.sound.buffer_len != 112) return 25;
+	if (state.board.stats[1].data_pos == 41 || state.board.stats[2].data_pos == 52) return 26;
+	if (state.board.stats[3].data_pos != 63 || state.board.stats[3].p2 != 1) return 27;
+	if (state.board.stats[4].data_pos != 74) return 28;
+	if (broadcast_dx != 2 || broadcast_dy != 1) return 29;
+	out = energizer_touch_broadcast_state_outputs;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.world.info.energizer_ticks;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	*out++ = state.sound.buffer[0];
+	*out++ = state.sound.buffer[1];
+	*out++ = state.sound.buffer[110];
+	*out++ = state.sound.buffer[111];
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.msg_flags.energizer;
+	*out++ = state.board.stat_count;
+	for (i = 1; i <= 4; i++) {
+		*out++ = state.board.stats[i].p2;
+		*out++ = state.board.stats[i].data_pos;
+	}
+	*out++ = broadcast_dx;
+	*out++ = broadcast_dy;
+	for (i = 0; i < 30; i++) {
+		energizer_touch_broadcast_message_outputs[i] = (uint8_t) state.board.info.message[i];
+	}
+	for (i = 0; i < 112; i++) {
+		energizer_touch_broadcast_sound_outputs[i] = state.sound.buffer[i];
+	}
+
 	reset_movement_state(object_script);
 	state.board.stats[0].x = 3;
 	state.board.stats[0].y = 3;
@@ -3282,6 +3368,18 @@ uint32_t energizer_touch_message_output_ptr(void) {
 
 uint32_t energizer_touch_sound_output_ptr(void) {
 	return (uint32_t) (uintptr_t) energizer_touch_sound_outputs;
+}
+
+uint32_t energizer_touch_broadcast_state_output_ptr(void) {
+	return (uint32_t) (uintptr_t) energizer_touch_broadcast_state_outputs;
+}
+
+uint32_t energizer_touch_broadcast_message_output_ptr(void) {
+	return (uint32_t) (uintptr_t) energizer_touch_broadcast_message_outputs;
+}
+
+uint32_t energizer_touch_broadcast_sound_output_ptr(void) {
+	return (uint32_t) (uintptr_t) energizer_touch_broadcast_sound_outputs;
 }
 
 static int check_torch_touch(void) {

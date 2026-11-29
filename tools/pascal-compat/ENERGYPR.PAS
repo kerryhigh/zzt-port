@@ -11,8 +11,11 @@ var
 	quietX, quietY: integer;
 	deltaX, deltaY: integer;
 	repeatDeltaX, repeatDeltaY: integer;
+	broadcastDeltaX, broadcastDeltaY: integer;
 	i: integer;
 	objectScript: string[255];
+	broadcastScriptOne, broadcastScriptTwo: string[255];
+	broadcastScriptLocked, broadcastScriptOther: string[255];
 
 procedure Mark(stage: string);
 begin
@@ -42,6 +45,76 @@ begin
 	Mark('after-init');
 	WriteLn(output, 'energizer-state');
 	Flush(output);
+
+	{ A player-origin touch broadcasts ALL:ENERGIZE to every unlocked matching stat. }
+	broadcastScriptOne := '@ONE'#13':ENERGIZE'#13'#CYCLE 5'#13;
+	broadcastScriptTwo := '@TWO'#13':ENERGIZE'#13'#CYCLE 3'#13;
+	broadcastScriptLocked := '@LOCKED'#13':ENERGIZE'#13;
+	broadcastScriptOther := '@OTHER'#13':TOUCH'#13;
+	Board.StatCount := 4;
+	Board.Stats[1].X := 10;
+	Board.Stats[1].Y := 10;
+	Board.Stats[1].P2 := 0;
+	Board.Stats[1].Data := Ptr(Seg(broadcastScriptOne), Ofs(broadcastScriptOne) + 1);
+	Board.Stats[1].DataPos := 41;
+	Board.Stats[1].DataLen := Length(broadcastScriptOne);
+	Board.Stats[2].X := 20;
+	Board.Stats[2].Y := 10;
+	Board.Stats[2].P2 := 0;
+	Board.Stats[2].Data := Ptr(Seg(broadcastScriptTwo), Ofs(broadcastScriptTwo) + 1);
+	Board.Stats[2].DataPos := 52;
+	Board.Stats[2].DataLen := Length(broadcastScriptTwo);
+	Board.Stats[3].X := 30;
+	Board.Stats[3].Y := 10;
+	Board.Stats[3].P2 := 1;
+	Board.Stats[3].Data := Ptr(Seg(broadcastScriptLocked), Ofs(broadcastScriptLocked) + 1);
+	Board.Stats[3].DataPos := 63;
+	Board.Stats[3].DataLen := Length(broadcastScriptLocked);
+	Board.Stats[4].X := 40;
+	Board.Stats[4].Y := 10;
+	Board.Stats[4].P2 := 0;
+	Board.Stats[4].Data := Ptr(Seg(broadcastScriptOther), Ofs(broadcastScriptOther) + 1);
+	Board.Stats[4].DataPos := 74;
+	Board.Stats[4].DataLen := Length(broadcastScriptOther);
+	Board.Tiles[10][10].Element := E_OBJECT;
+	Board.Tiles[20][10].Element := E_OBJECT;
+	Board.Tiles[30][10].Element := E_OBJECT;
+	Board.Tiles[40][10].Element := E_OBJECT;
+	Board.Tiles[11][10].Element := E_ENERGIZER;
+	Board.Tiles[11][10].Color := $3F;
+	World.Info.EnergizerTicks := 1;
+	MessageEnergizerNotShown := false;
+	FillChar(Board.Info.Message, SizeOf(Board.Info.Message), 0);
+	Board.Info.Message := 'KEEP';
+	broadcastDeltaX := 2;
+	broadcastDeltaY := 1;
+	ElementDefs[E_ENERGIZER].TouchProc(11, 10, 0, broadcastDeltaX, broadcastDeltaY);
+	WriteLn(output, 'energizer-broadcast ',
+		Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color, ' ',
+		World.Info.EnergizerTicks, ' ', SoundCurrentPriority, ' ', Length(SoundBuffer), ' ',
+		Ord(SoundBuffer[1]), ' ', Ord(SoundBuffer[2]), ' ',
+		Ord(SoundBuffer[Length(SoundBuffer)-1]), ' ', Ord(SoundBuffer[Length(SoundBuffer)]), ' ',
+		Length(Board.Info.Message), ' ', Ord(MessageEnergizerNotShown), ' ', Board.StatCount, ' ',
+		Board.Stats[1].P2, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[2].P2, ' ', Board.Stats[2].DataPos, ' ',
+		Board.Stats[3].P2, ' ', Board.Stats[3].DataPos, ' ',
+		Board.Stats[4].P2, ' ', Board.Stats[4].DataPos, ' ',
+		broadcastDeltaX, ' ', broadcastDeltaY);
+	Write(output, 'energizer-broadcast-message');
+	for i := 1 to 30 do Write(output, ' ', Ord(Board.Info.Message[i]));
+	WriteLn(output);
+	Write(output, 'energizer-broadcast-sound');
+	for i := 1 to Length(SoundBuffer) do Write(output, ' ', Ord(SoundBuffer[i]));
+	WriteLn(output);
+
+	Board.StatCount := 1;
+	for i := 1 to 4 do
+		FillChar(Board.Stats[i], SizeOf(Board.Stats[i]), 0);
+	FillChar(Board.Info.Message, SizeOf(Board.Info.Message), 0);
+	SoundBuffer := '';
+	SoundCurrentPriority := -1;
+	SoundIsPlaying := false;
+	SoundBlockQueueing := false;
 
 	objectScript := '@TARGET'#13':ENERGIZE'#13'#CYCLE 5'#13;
 	Board.StatCount := 1;

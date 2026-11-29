@@ -624,7 +624,7 @@ function pascalSoundParse(input) {
   console.log('Torch touch: first-time and repeat pickup state and priority-3 sound queues captured from the production callback');
   const energizerTouchCaptureResult = oopMovementInstance.exports.run_energizer_touch_capture_checks();
   if (energizerTouchCaptureResult !== 0) throw new Error(`Energizer touch capture returned ${energizerTouchCaptureResult}`);
-  console.log('Energizer touch: first and repeat pickup state, preserved message, and both 112-byte priority-9 queues captured from the production callback');
+  console.log('Energizer touch: two ALL:ENERGIZE recipients, locked/nonmatching recipient skips, and first/repeat pickup state, messages, and all three 112-byte priority-9 queues captured from the production callback');
   const terrainTouchCaptureResult = oopMovementInstance.exports.run_terrain_touch_capture_checks();
   if (terrainTouchCaptureResult !== 0) throw new Error(`Terrain touch capture returned ${terrainTouchCaptureResult}`);
   console.log('Terrain touch: invisible, forest, fake, and water branches capture their logical sound queues');

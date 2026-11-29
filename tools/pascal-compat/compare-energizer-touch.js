@@ -28,11 +28,22 @@ const expectedSound = [
   ...parseRow('energizer-sound', 112),
   ...parseRow('energizer-repeat-sound', 112)
 ];
+const expectedBroadcastState = parseRow('energizer-broadcast', 22);
+const expectedBroadcastMessage = parseRow('energizer-broadcast-message', 30);
+const expectedBroadcastSound = parseRow('energizer-broadcast-sound', 112);
 const stateNames = [
   'tile element', 'tile color', 'energizer ticks', 'sound priority', 'sound queue length',
   'first sound byte', 'second sound byte', 'penultimate sound byte', 'last sound byte',
   'message length', 'first-message flag', 'stat count', 'message timer x', 'message timer y',
   'message timer p2', 'object script position', 'delta x', 'delta y'
+];
+const broadcastStateNames = [
+  'tile element', 'tile color', 'energizer ticks', 'sound priority', 'sound queue length',
+  'first sound byte', 'second sound byte', 'penultimate sound byte', 'last sound byte',
+  'message length', 'first-message flag', 'stat count',
+  'stat 1 lock', 'stat 1 script position', 'stat 2 lock', 'stat 2 script position',
+  'stat 3 lock', 'stat 3 script position', 'stat 4 lock', 'stat 4 script position',
+  'delta x', 'delta y'
 ];
 
 (async () => {
@@ -74,7 +85,28 @@ const stateNames = [
       }
     }
   }
-  console.log('Turbo Pascal versus production ElementEnergizerTouch: first and repeat pickups match 320/320 state, message, and sound fields, including both 112-byte priority-9 payloads.');
+  const broadcastStatePointer = instance.exports.energizer_touch_broadcast_state_output_ptr();
+  const actualBroadcastState = new Int16Array(instance.exports.memory.buffer, broadcastStatePointer, 22);
+  for (let i = 0; i < broadcastStateNames.length; i++) {
+    if (actualBroadcastState[i] !== expectedBroadcastState[i]) {
+      throw new Error(`Energizer-touch broadcast ${broadcastStateNames[i]} differs: production=${actualBroadcastState[i]}, Turbo Pascal=${expectedBroadcastState[i]}`);
+    }
+  }
+  const broadcastMessagePointer = instance.exports.energizer_touch_broadcast_message_output_ptr();
+  const actualBroadcastMessage = new Int16Array(instance.exports.memory.buffer, broadcastMessagePointer, 30);
+  for (let i = 0; i < 30; i++) {
+    if (actualBroadcastMessage[i] !== expectedBroadcastMessage[i]) {
+      throw new Error(`Energizer-touch broadcast message byte ${i + 1} differs: production=${actualBroadcastMessage[i]}, Turbo Pascal=${expectedBroadcastMessage[i]}`);
+    }
+  }
+  const broadcastSoundPointer = instance.exports.energizer_touch_broadcast_sound_output_ptr();
+  const actualBroadcastSound = new Int16Array(instance.exports.memory.buffer, broadcastSoundPointer, 112);
+  for (let i = 0; i < 112; i++) {
+    if (actualBroadcastSound[i] !== expectedBroadcastSound[i]) {
+      throw new Error(`Energizer-touch broadcast sound byte ${i + 1} differs: production=${actualBroadcastSound[i]}, Turbo Pascal=${expectedBroadcastSound[i]}`);
+    }
+  }
+  console.log('Turbo Pascal versus production ElementEnergizerTouch: two broadcast recipients, locked/nonmatching recipients, first pickup, and repeat pickup match 484/484 state, message, and sound fields, including all three 112-byte priority-9 payloads.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

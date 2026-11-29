@@ -369,6 +369,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_key_touch_message_capture_checks', '-Wl,--export=key_touch_message_output_ptr',
 	'-Wl,--export=run_torch_touch_capture_checks', '-Wl,--export=torch_touch_message_output_ptr', '-Wl,--export=torch_touch_repeat_output_ptr',
 	'-Wl,--export=run_energizer_touch_capture_checks', '-Wl,--export=energizer_touch_state_output_ptr', '-Wl,--export=energizer_touch_message_output_ptr', '-Wl,--export=energizer_touch_sound_output_ptr',
+	'-Wl,--export=energizer_touch_broadcast_state_output_ptr', '-Wl,--export=energizer_touch_broadcast_message_output_ptr', '-Wl,--export=energizer_touch_broadcast_sound_output_ptr',
 	'-Wl,--export=run_terrain_touch_capture_checks', '-Wl,--export=terrain_touch_output_ptr',
 	'-Wl,--export=run_conveyor_tick_capture_checks', '-Wl,--export=conveyor_tick_output_ptr',
 	'-Wl,--export=run_star_tick_capture_checks', '-Wl,--export=star_tick_output_ptr',
