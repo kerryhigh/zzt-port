@@ -86,6 +86,29 @@ begin
 	WriteLn(output);
 end;
 
+procedure WriteBombTouchState(caseName: string);
+var
+	i: integer;
+begin
+	Write(output, caseName, ' ', Board.Stats[1].P1, ' ', Board.StatCount, ' ',
+		Board.Stats[1].X, ' ', Board.Stats[1].Y, ' ',
+		Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color, ' ',
+		Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color, ' ',
+		Board.Stats[1].Under.Element, ' ', Board.Stats[1].Under.Color, ' ',
+		Length(Board.Info.Message), ' ');
+	if Board.StatCount > 1 then
+		Write(output, Board.Stats[2].X, ' ', Board.Stats[2].Y, ' ', Board.Stats[2].P2, ' ')
+	else
+		Write(output, '-1 -1 -1 ');
+	Write(output, SoundCurrentPriority, ' ', Length(SoundBuffer));
+	for i := 1 to 10 do
+		if i <= Length(SoundBuffer) then
+			Write(output, ' ', Ord(SoundBuffer[i]))
+		else
+			Write(output, ' -1');
+	WriteLn(output, ' ', deltaX, ' ', deltaY);
+end;
+
 begin
 	VideoWriteText := QuietWrite;
 	TickSpeed := 4;
@@ -123,6 +146,8 @@ begin
 	Board.Stats[1].DataLen := 0;
 	Board.Tiles[10][10].Element := E_BOMB;
 	Board.Tiles[10][10].Color := $28;
+	Board.Tiles[11][10].Element := E_EMPTY;
+	Board.Tiles[11][10].Color := $31;
 	deltaX := 1;
 	deltaY := 0;
 	Mark('before-touch');
@@ -149,16 +174,7 @@ begin
 		or (Ord(SoundBuffer[7]) <> 69) or (Ord(SoundBuffer[8]) <> 1)
 		or (Ord(SoundBuffer[9]) <> 80) or (Ord(SoundBuffer[10]) <> 1) then Halt(8);
 	Mark('sound-data-ok');
-	WriteLn(output, 'bomb-start ', Board.Stats[1].P1, ' ',
-		Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color, ' ',
-		Length(Board.Info.Message), ' ', Board.StatCount, ' ',
-		Board.Stats[2].X, ' ', Board.Stats[2].Y, ' ', Board.Stats[2].P2, ' ',
-		SoundCurrentPriority, ' ', Length(SoundBuffer), ' ',
-		Ord(SoundBuffer[1]), ' ', Ord(SoundBuffer[2]), ' ',
-		Ord(SoundBuffer[3]), ' ', Ord(SoundBuffer[4]), ' ',
-		Ord(SoundBuffer[5]), ' ', Ord(SoundBuffer[6]), ' ',
-		Ord(SoundBuffer[7]), ' ', Ord(SoundBuffer[8]), ' ',
-		Ord(SoundBuffer[9]), ' ', Ord(SoundBuffer[10]), ' ', deltaX, ' ', deltaY);
+	WriteBombTouchState('bomb-start');
 	Flush(output);
 
 	BoardCreate;
@@ -192,11 +208,7 @@ begin
 	if Board.Tiles[11][10].Color <> $08 then Halt(14);
 	if (Board.Stats[1].Under.Element <> E_EMPTY) or (Board.Stats[1].Under.Color <> $31) then Halt(15);
 	if (SoundCurrentPriority <> -1) or (Length(SoundBuffer) <> 0) then Halt(16);
-	WriteLn(output, 'bomb-push ', Board.Stats[1].P1, ' ', Board.Stats[1].X, ' ', Board.Stats[1].Y, ' ',
-		Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color, ' ',
-		Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color, ' ',
-		Board.Stats[1].Under.Element, ' ', Board.Stats[1].Under.Color, ' ',
-		SoundCurrentPriority, ' ', Length(SoundBuffer), ' ', deltaX, ' ', deltaY);
+	WriteBombTouchState('bomb-push');
 	Flush(output);
 
 	BoardCreate;
@@ -225,10 +237,7 @@ begin
 	if (Board.Tiles[10][10].Element <> E_BOMB) or (Board.Tiles[10][10].Color <> $28) then Halt(19);
 	if (Board.Tiles[11][10].Element <> E_NORMAL) or (Board.Tiles[11][10].Color <> $0E) then Halt(20);
 	if (SoundCurrentPriority <> -1) or (Length(SoundBuffer) <> 0) then Halt(21);
-	WriteLn(output, 'bomb-blocked ', Board.Stats[1].P1, ' ', Board.Stats[1].X, ' ', Board.Stats[1].Y, ' ',
-		Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color, ' ',
-		Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color, ' ',
-		SoundCurrentPriority, ' ', Length(SoundBuffer), ' ', deltaX, ' ', deltaY);
+	WriteBombTouchState('bomb-blocked');
 
 	bombSeed := FindRandom7ZeroSeed;
 	if bombSeed < 0 then Halt(22);

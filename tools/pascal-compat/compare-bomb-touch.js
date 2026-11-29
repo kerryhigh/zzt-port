@@ -5,13 +5,25 @@ if (!pascalPath || !wasmPath) {
   throw new Error('Usage: node compare-bomb-touch.js BOMB.OUT oop_movement.wasm');
 }
 
-const row = fs.readFileSync(pascalPath, 'ascii').split(/\r?\n/)
-  .find((line) => line.startsWith('bomb-start '));
-if (!row) throw new Error('Turbo Pascal Bomb output is missing the bomb-start touch row');
-const expectedFields = row.trim().split(/\s+/).slice(1).map(Number);
-if (expectedFields.length !== 22 || expectedFields.some((value) => !Number.isInteger(value))) {
-  throw new Error(`Malformed Turbo Pascal bomb-start row: ${row}`);
-}
+const caseNames = ['bomb-start', 'bomb-push', 'bomb-blocked'];
+const fieldNames = [
+  'bomb fuse', 'stat count', 'bomb stat x', 'bomb stat y',
+  'bomb tile element', 'bomb tile color', 'destination element', 'destination color',
+  'under element', 'under color', 'message length', 'message timer x',
+  'message timer y', 'message timer p2', 'sound priority', 'sound length',
+  ...Array.from({ length: 10 }, (_, i) => 'sound byte ' + (i + 1)),
+  'delta x', 'delta y'
+];
+const lines = fs.readFileSync(pascalPath, 'ascii').split(/\r?\n/);
+const expectedRows = caseNames.map((name) => {
+  const row = lines.find((line) => line.startsWith(name + ' '));
+  if (!row) throw new Error('Turbo Pascal Bomb output is missing the ' + name + ' touch row');
+  const values = row.trim().split(/\s+/).slice(1).map(Number);
+  if (values.length !== fieldNames.length || values.some((value) => !Number.isInteger(value))) {
+    throw new Error('Malformed Turbo Pascal ' + name + ' row: ' + row);
+  }
+  return values;
+});
 
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
@@ -19,22 +31,24 @@ if (expectedFields.length !== 22 || expectedFields.some((value) => !Number.isInt
     env: new Proxy({}, { get: () => () => 0 })
   });
   const status = instance.exports.run_bomb_touch_capture_checks();
-  if (status !== 0) throw new Error(`Production Bomb-touch capture returned ${status}`);
+  if (status !== 0) throw new Error('Production Bomb-touch capture returned ' + status);
   const pointer = instance.exports.bomb_touch_output_ptr();
-  const actual = new Int16Array(instance.exports.memory.buffer, pointer, expectedFields.length);
-  const names = [
-    'bomb fuse', 'tile element', 'tile color', 'message length', 'stat count',
-    'message timer x', 'message timer y', 'message timer p2', 'sound priority',
-    'sound queue length', 'sound byte 1', 'sound byte 2', 'sound byte 3', 'sound byte 4',
-    'sound byte 5', 'sound byte 6', 'sound byte 7', 'sound byte 8', 'sound byte 9',
-    'sound byte 10', 'delta x', 'delta y'
-  ];
-  for (let i = 0; i < expectedFields.length; i++) {
-    if (actual[i] !== expectedFields[i]) {
-      throw new Error(`Bomb-touch ${names[i]} differs: production=${actual[i]}, Turbo Pascal=${expectedFields[i]}`);
+  const actual = new Int16Array(instance.exports.memory.buffer, pointer, caseNames.length * fieldNames.length);
+  let matchingFields = 0;
+  for (let row = 0; row < caseNames.length; row++) {
+    for (let i = 0; i < fieldNames.length; i++) {
+      const actualValue = actual[row * fieldNames.length + i];
+      const expectedValue = expectedRows[row][i];
+      if (actualValue !== expectedValue) {
+        throw new Error('Bomb-touch ' + caseNames[row] + ' ' + fieldNames[i]
+          + ' differs: production=' + actualValue + ', Turbo Pascal=' + expectedValue);
+      }
+      matchingFields++;
     }
   }
-  console.log('Turbo Pascal versus production ElementBombTouch: activation state, priority-4 melody, and touch deltas match 22/22 fields.');
+  console.log('Turbo Pascal versus production ElementBombTouch: ' + caseNames.length + '/'
+    + caseNames.length + ' cases and ' + matchingFields + '/' + matchingFields
+    + ' fields match across activation, push, and blocked routes.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
