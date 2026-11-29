@@ -404,6 +404,7 @@ $probeFiles = @(
     @{ Source = 'DOORPRB.PAS'; DosName = 'DOORPRB.PAS'; Program = 'DOORPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ITEMPRB.PAS'; DosName = 'ITEMPRB.PAS'; Program = 'ITEMPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ITEMDIF.PAS'; DosName = 'ITEMDIF.PAS'; Program = 'ITEMDIF'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'ITEMMSG.PAS'; DosName = 'ITEMMSG.PAS'; Program = 'ITEMMSG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ENERGYPR.PAS'; DosName = 'ENERGYPR.PAS'; Program = 'ENERGYPR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'TORCHPR.PAS'; DosName = 'TORCHPR.PAS'; Program = 'TORCHPR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOMBPRB.PAS'; DosName = 'BOMBPRB.PAS'; Program = 'BOMBPRB'; CompileFlags = '/B /EBIN /UBIN' },
@@ -893,6 +894,7 @@ if ($BombTouchOnly) {
 
 if ($ItemTouchOnly) {
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ITEMDIF.PAS') -Destination (Join-Path $stageRoot 'ITEMDIF.PAS')
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ITEMMSG.PAS') -Destination (Join-Path $stageRoot 'ITEMMSG.PAS')
 	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Ammo/Gem-touch probe.'
 	Invoke-DosboxSession 'ITEM-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
 	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
@@ -909,6 +911,14 @@ if ($ItemTouchOnly) {
 	if (-not (Test-Path -LiteralPath $itemOutput -PathType Leaf)) {
 		throw "Focused Ammo/Gem-touch probe did not write ITEMDIF.OUT. See $stageRoot\ITEM-ONLY.LOG."
 	}
+	Invoke-DosboxSession 'ITEM-MESSAGE-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN ITEMMSG.PAS > ITEMMSG.LOG',
+		'BIN\ITEMMSG.EXE'
+	) '3000'
+	$itemMessageOutput = Join-Path $stageRoot 'ITEMMSG.OUT'
+	if (-not (Test-Path -LiteralPath $itemMessageOutput -PathType Leaf)) {
+		throw "Focused Ammo/Gem first-use-message probe did not write ITEMMSG.OUT. See $stageRoot\ITEM-MESSAGE-ONLY.LOG."
+	}
 
 	Push-Location $repoRoot
 	try {
@@ -918,6 +928,10 @@ if ($ItemTouchOnly) {
 			$itemOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Ammo/Gem-touch comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-item-message.js' `
+			$itemMessageOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Ammo/Gem first-use-message comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}
@@ -2931,6 +2945,12 @@ $expectedOutputs = [ordered]@{
         'gem 0 8 101 60 0 47 0 2 8 64 1 55 1 52 1 48 1 0 0',
         'gem-overflow 0 -32768 0 -32766 0 47 0 2 8 64 1 55 1 52 1 48 1 0 0'
     )
+    'ITEMMSG.OUT' = @(
+        'ammo-message 12 0 100 50 0 47 0 2 6 48 1 49 1 50 1 0 0 35 2 0 0 0 40 3 -2',
+        'ammo-message-text 35 65 109 109 117 110 105 116 105 111 110 32 45 32 53 32 115 104 111 116 115 32 112 101 114 32 99 111 110 116 97 105 110 101 114 46',
+        'gem-message 0 8 101 60 0 47 0 2 8 64 1 55 1 52 1 48 1 21 2 0 0 0 40 -4 7',
+        'gem-message-text 21 71 101 109 115 32 103 105 118 101 32 121 111 117 32 72 101 97 108 116 104 33'
+    )
     'ENERGY.OUT' = @('energizer-state', 'energizer 0 63 75 9 112 32 3 32 3 30 0 2 0 0 22 7 3 -2')
     'TORCH.OUT' = @(
         'torch-state',
@@ -3411,6 +3431,10 @@ try {
         (Join-Path $stageRoot 'ITEMDIF.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Ammo/Gem touch comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-item-message.js' `
+        (Join-Path $stageRoot 'ITEMMSG.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Ammo/Gem first-use-message comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-blink-wall-tick.js' `
         (Join-Path $stageRoot 'BLINKPRB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
