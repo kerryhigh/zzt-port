@@ -622,6 +622,9 @@ function pascalSoundParse(input) {
   const energizerTouchCaptureResult = oopMovementInstance.exports.run_energizer_touch_capture_checks();
   if (energizerTouchCaptureResult !== 0) throw new Error(`Energizer touch capture returned ${energizerTouchCaptureResult}`);
   console.log('Energizer touch: first-use state and all 112 priority-9 sound bytes captured from the production callback');
+  const terrainTouchCaptureResult = oopMovementInstance.exports.run_terrain_touch_capture_checks();
+  if (terrainTouchCaptureResult !== 0) throw new Error(`Terrain touch capture returned ${terrainTouchCaptureResult}`);
+  console.log('Terrain touch: invisible, forest, fake, and water branches capture their logical sound queues');
   const conveyorTickCaptureResult = oopMovementInstance.exports.run_conveyor_tick_capture_checks();
   if (conveyorTickCaptureResult !== 0) throw new Error(`Conveyor tick capture returned ${conveyorTickCaptureResult}`);
   const starTickCaptureResult = oopMovementInstance.exports.run_star_tick_capture_checks();

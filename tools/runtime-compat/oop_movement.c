@@ -28,6 +28,7 @@ static int16_t torch_touch_message_outputs[19];
 static int16_t torch_touch_repeat_outputs[16];
 static int16_t energizer_touch_state_outputs[18];
 static int16_t energizer_touch_sound_outputs[112];
+static int16_t terrain_touch_outputs[70];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
@@ -3271,6 +3272,7 @@ static int check_terrain_touches(void) {
 	static const uint8_t water_sound[] = { 64, 1, 80, 1 };
 	int16_t dx = 2;
 	int16_t dy = -1;
+	int16_t *out = terrain_touch_outputs;
 	int i;
 
 	reset_terrain_touch_scene(ZOO_E_INVISIBLE, 0x2A);
@@ -3285,6 +3287,18 @@ static int check_terrain_touches(void) {
 		if (state.sound.buffer[i] != invisible_sound[i]) return 4 + i;
 	}
 	if (dx != 2 || dy != -1) return 8;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].x;
+	*out++ = state.board.stats[1].y;
+	*out++ = state.board.stats[1].p2;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < (int) sizeof(invisible_sound); i++) *out++ = state.sound.buffer[i];
+	*out++ = dx;
+	*out++ = dy;
 
 	dx = 2;
 	dy = -1;
@@ -3298,6 +3312,17 @@ static int check_terrain_touches(void) {
 	if (state.sound.current_priority != 3 || state.sound.buffer_len != sizeof(forest_sound)
 		|| state.sound.buffer[0] != forest_sound[0] || state.sound.buffer[1] != forest_sound[1]) return 12;
 	if (dx != 2 || dy != -1) return 13;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.msg_flags.forest;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].p2;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < (int) sizeof(forest_sound); i++) *out++ = state.sound.buffer[i];
+	*out++ = dx;
+	*out++ = dy;
 
 	dx = 2;
 	dy = -1;
@@ -3310,6 +3335,16 @@ static int check_terrain_touches(void) {
 	if (state.sound.current_priority != 3 || state.sound.buffer_len != sizeof(forest_sound)
 		|| state.sound.buffer[0] != forest_sound[0] || state.sound.buffer[1] != forest_sound[1]) return 16;
 	if (dx != 2 || dy != -1) return 17;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.msg_flags.forest;
+	*out++ = state.board.stat_count;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < (int) sizeof(forest_sound); i++) *out++ = state.sound.buffer[i];
+	*out++ = dx;
+	*out++ = dy;
 
 	dx = 2;
 	dy = -1;
@@ -3322,6 +3357,16 @@ static int check_terrain_touches(void) {
 		|| state.board.stat_count != 1 || state.board.stats[1].p2 != 30) return 19;
 	if (state.sound.current_priority != -1 || state.sound.buffer_len != 0) return 20;
 	if (dx != 2 || dy != -1) return 21;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.msg_flags.fake;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].p2;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	*out++ = dx;
+	*out++ = dy;
 
 	dx = 2;
 	dy = -1;
@@ -3333,6 +3378,15 @@ static int check_terrain_touches(void) {
 	if (state.board.info.io_message_length != 0 || state.board.stat_count != 0
 		|| state.sound.current_priority != -1 || state.sound.buffer_len != 0) return 23;
 	if (dx != 2 || dy != -1) return 24;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.msg_flags.fake;
+	*out++ = state.board.stat_count;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	*out++ = dx;
+	*out++ = dy;
 
 	dx = 2;
 	dy = -1;
@@ -3347,7 +3401,25 @@ static int check_terrain_touches(void) {
 		if (state.sound.buffer[i] != water_sound[i]) return 28 + i;
 	}
 	if (dx != 2 || dy != -1) return 32;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].p2;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < (int) sizeof(water_sound); i++) *out++ = state.sound.buffer[i];
+	*out++ = dx;
+	*out++ = dy;
 	return 0;
+}
+
+int32_t run_terrain_touch_capture_checks(void) {
+	return check_terrain_touches();
+}
+
+uint32_t terrain_touch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) terrain_touch_outputs;
 }
 
 static int check_shared_damage_and_slime_touch(void) {
