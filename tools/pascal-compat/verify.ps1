@@ -3,6 +3,7 @@ param(
     [string]$DosboxExecutable,
     [switch]$SoundQueueOnly,
 	[switch]$BearTickOnly,
+	[switch]$SharkTickOnly,
 	[switch]$SoundPlayOnly,
 	[switch]$SoundShootOnly,
 	[switch]$BulletSoundOnly,
@@ -42,7 +43,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -632,6 +633,39 @@ if ($BearTickOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused Bear-tick direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($SharkTickOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SHARKPRB.PAS') -Destination (Join-Path $stageRoot 'SHARKPRB.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Shark-tick probe.'
+	Invoke-DosboxSession 'SHARK-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal SHARKPRB probe.'
+	Invoke-DosboxSession 'SHARK-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN SHARKPRB.PAS > SHARKPRB.LOG',
+		'BIN\SHARKPRB.EXE'
+	) '5000'
+	$sharkOutput = Join-Path $stageRoot 'SHARK.OUT'
+	if (-not (Test-Path -LiteralPath $sharkOutput -PathType Leaf)) {
+		throw "Focused Shark-tick probe did not write SHARK.OUT. See $stageRoot\SHARK-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-shark-tick.js' `
+			$sharkOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Shark-tick comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused Shark-tick direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -2701,7 +2735,12 @@ $expectedOutputs = [ordered]@{
         'vertical-star stats 2 player 10 20 gun 12 10 rng -596792289 projectile 15 13 10 step 1 0 p1 1 p2 100 under 0 0',
         'fire-rate-zero stats 1 player 10 20 gun 12 10 rng 1 no-projectile'
     )
-    'SHARK.OUT' = @('Seed-zero Random(10)=0', '11 10 0 38 19 19', '10 10 38 0 0 112')
+    'SHARK.OUT' = @(
+        '1 9 2 -2059928495 11 10 0 112 38 23 19 19 15 1 31 0 0 0 0 0 0 1 7 2 10 3 -1 9 2 -1',
+        '2 0 0 134775814 11 10 0 112 38 23 19 19 15 1 31 0 0 0 0 0 0 1 7 2 10 2 -1 0 0 -1',
+        '3 0 0 134775814 10 10 38 7 0 49 0 112 15 1 31 0 0 0 0 0 0 1 7 2 10 2 -1 0 0 -1',
+        '4 0 0 134775814 0 0 0 112 4 127 1 0 5 1 127 5 79 117 99 104 33 0 0 2 10 2 -1 0 0 -1'
+    )
     'LION.OUT' = @('seed 3 draws 9 2 tick 11 10 0 0', 'seed 26 draws 9 1 1 tick 10 11 0 0', 'seed 0 draws 0 0 tick 11 10 0 0')
     'RUFFIAN.OUT' = @(
         'seeds 1 85 454',

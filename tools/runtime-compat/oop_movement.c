@@ -60,7 +60,13 @@ static int16_t bear_tick_outputs[4 * 7];
 #define BEAR_ATTACK_CASE_COUNT 2
 #define BEAR_ATTACK_OUTPUT_STRIDE 29
 static int16_t bear_attack_outputs[BEAR_ATTACK_CASE_COUNT * BEAR_ATTACK_OUTPUT_STRIDE];
-static int16_t shark_tick_outputs[2 * 7];
+#define SHARK_TICK_CASE_COUNT 4
+#define SHARK_TICK_OUTPUT_STRIDE 31
+static int16_t shark_tick_outputs[SHARK_TICK_CASE_COUNT * SHARK_TICK_OUTPUT_STRIDE];
+static uint32_t shark_random_seed;
+static int shark_random_count;
+static int16_t shark_random_max[3];
+static int16_t shark_random_value[3];
 static int16_t lion_tick_outputs[3 * 12];
 static int16_t pusher_tick_outputs[2 * 61];
 static int16_t duplicator_tick_outputs[5 * 61];
@@ -259,6 +265,21 @@ static int16_t test_creature_random(zoo_state *test_state, int16_t max) {
 		return creature_random_value[index];
 	}
 	return 0;
+}
+
+static int16_t test_shark_random(zoo_state *test_state, int16_t max) {
+	int index = shark_random_count++;
+	int16_t value = (int16_t) zoo_random_next(&shark_random_seed, max);
+	(void) test_state;
+	if (index < (int) (sizeof(shark_random_max) / sizeof(shark_random_max[0]))) {
+		shark_random_max[index] = max;
+		shark_random_value[index] = value;
+	}
+	return value;
+}
+
+static int16_t shark_signed_word(uint16_t value) {
+	return value <= INT16_MAX ? (int16_t) value : (int16_t) ((int32_t) value - 65536);
 }
 
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
@@ -2750,9 +2771,14 @@ uint32_t bear_attack_output_ptr(void) {
 }
 
 static void reset_shark_state(int16_t player_x, int16_t player_y, int16_t shark_x,
-	int16_t shark_y) {
+	int16_t shark_y, uint32_t seed) {
 	reset_movement_state("");
-	state.func_random = test_zero_random;
+	state.func_random = test_shark_random;
+	state.func_draw_sidebar = test_sidebar_update;
+	shark_random_seed = seed;
+	shark_random_count = 0;
+	memset(shark_random_max, 0, sizeof(shark_random_max));
+	memset(shark_random_value, 0, sizeof(shark_random_value));
 	state.board.stats[0].x = (uint8_t) player_x;
 	state.board.stats[0].y = (uint8_t) player_y;
 	state.board.tiles[player_x][player_y].element = ZOO_E_PLAYER;
@@ -2764,10 +2790,19 @@ static void reset_shark_state(int16_t player_x, int16_t player_y, int16_t shark_
 	state.board.stats[1].under.color = 0x70;
 	state.board.tiles[shark_x][shark_y].element = ZOO_E_SHARK;
 	state.board.tiles[shark_x][shark_y].color = zoo_element_defs[ZOO_E_SHARK].color;
+	state.board.tiles[0][0].element = ZOO_E_BOARD_EDGE;
+	state.board.tiles[0][0].color = 0;
+	state.board.stats[1].cycle = 1;
+	state.current_stat_tick = 1;
+	state.world.info.health = 15;
+	state.world.info.board_time_sec = 7;
+	state.world.info.energizer_ticks = 0;
+	state.board.info.reenter_when_zapped = false;
+	state.tick_duration = 4;
 }
 
 static int check_shark_water_only_movement(void) {
-	reset_shark_state(13, 10, 10, 10);
+	reset_shark_state(13, 10, 10, 10, 0);
 	state.board.tiles[11][10].element = ZOO_E_WATER;
 	state.board.tiles[11][10].color = 0x13;
 	zoo_element_defs[ZOO_E_SHARK].tick_func(&state, 1);
@@ -2777,7 +2812,7 @@ static int check_shark_water_only_movement(void) {
 	if (state.board.stats[1].under.element != ZOO_E_WATER
 		|| state.board.stats[1].under.color != 0x13) return 3;
 
-	reset_shark_state(13, 10, 10, 10);
+	reset_shark_state(13, 10, 10, 10, 0);
 	state.board.tiles[11][10].element = ZOO_E_EMPTY;
 	state.board.tiles[11][10].color = 0x31;
 	zoo_element_defs[ZOO_E_SHARK].tick_func(&state, 1);
@@ -2788,28 +2823,59 @@ static int check_shark_water_only_movement(void) {
 }
 
 static void capture_shark_tick_state(int16_t case_id) {
-	int16_t *out = &shark_tick_outputs[(case_id - 1) * 7];
+	int16_t *out = &shark_tick_outputs[(case_id - 1) * SHARK_TICK_OUTPUT_STRIDE];
+	int16_t message_length = (int16_t) strlen(state.board.info.message);
+	int16_t i;
+	uint32_t random_seed = shark_random_seed;
 	*out++ = case_id;
+	*out++ = shark_random_count > 0 ? shark_random_value[0] : -1;
+	*out++ = shark_random_count > 1 ? shark_random_value[1] : -1;
+	*out++ = shark_signed_word((uint16_t) random_seed);
+	*out++ = shark_signed_word((uint16_t) (random_seed >> 16));
 	*out++ = state.board.stats[1].x;
 	*out++ = state.board.stats[1].y;
 	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
 	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
 	*out++ = state.board.stats[1].under.element;
 	*out++ = state.board.stats[1].under.color;
+	*out++ = state.world.info.health;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].color;
+	*out++ = message_length;
+	for (i = 0; i < 5; i++) *out++ = i < message_length ? (uint8_t) state.board.info.message[i] : 0;
+	*out++ = state.current_stat_tick;
+	*out++ = state.world.info.board_time_sec;
+	*out++ = shark_random_count;
+	for (i = 0; i < 3; i++) *out++ = i < shark_random_count ? shark_random_max[i] : -1;
+	for (i = 0; i < 3; i++) *out++ = i < shark_random_count ? shark_random_value[i] : -1;
 }
 
 int32_t run_shark_tick_capture_checks(void) {
-	reset_shark_state(13, 10, 10, 10);
+	reset_shark_state(13, 10, 10, 10, 3);
 	state.board.tiles[11][10].element = ZOO_E_WATER;
 	state.board.tiles[11][10].color = 0x13;
 	zoo_element_defs[ZOO_E_SHARK].tick_func(&state, 1);
 	capture_shark_tick_state(1);
 
-	reset_shark_state(13, 10, 10, 10);
+	reset_shark_state(13, 10, 10, 10, 0);
+	state.board.tiles[11][10].element = ZOO_E_WATER;
+	state.board.tiles[11][10].color = 0x13;
+	zoo_element_defs[ZOO_E_SHARK].tick_func(&state, 1);
+	capture_shark_tick_state(2);
+
+	reset_shark_state(13, 10, 10, 10, 0);
 	state.board.tiles[11][10].element = ZOO_E_EMPTY;
 	state.board.tiles[11][10].color = 0x31;
 	zoo_element_defs[ZOO_E_SHARK].tick_func(&state, 1);
-	capture_shark_tick_state(2);
+	capture_shark_tick_state(3);
+
+	reset_shark_state(11, 10, 10, 10, 0);
+	state.board.tiles[11][10].element = ZOO_E_PLAYER;
+	state.board.tiles[11][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	zoo_element_defs[ZOO_E_SHARK].tick_func(&state, 1);
+	capture_shark_tick_state(4);
 	return 0;
 }
 

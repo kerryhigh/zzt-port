@@ -2407,7 +2407,8 @@
       "2026-11-29 E2-04: direct BombTouch D/DP capture now matches activation, successful push, and blocked push in 3/3 cases and 84/84 fields. One first attempt exposed an unequal pre-callback tile color in the test fixtures; the direct Pascal fixture was aligned and two corrected comparisons pass, including the tested committed code. No engine gameplay source, acceptance IDs, clean-suite status, integrated fixture count, or blocker closure changed.",
       "2026-11-29 E2-04: expanded the existing ElementEnergizerTouch direct-Pascal/production probe to first and repeat pickup in one controlled game state. Both routes match 320/320 state, active-message, and logical sound fields, including the MessageEnergizerNotShown false branch and both 112-byte priority-9 queues. One initial comparison stopped before field comparison because the new test WASM message-buffer export was missing; the export was added and two corrected comparisons pass, including the tested committed code. The nine-callback focused aggregate is now 29/29 cases and 976/976 fields; E2-04 and E2-08 remain partial, with no clean-suite or E2-10 credit.",
       "2026-11-29 E2-04/E2-08: committed and published Energizer ALL:ENERGIZE broadcast-recipient D/DP probe (local 735692f5, mirror ac15218a); compiled Pascal and production matched 3/3 routes and 484/484 state/message/sound fields, including two unlocked recipients plus locked/nonmatching skips. Shared runtime suite passed; callback subset is 31/31 cases and 1,163/1,163 fields with 16/16 comparable focused differentials. Frozen 54 IDs and blocker statuses unchanged; no clean-suite or E2-10 credit.",
-      "2026-11-29 E2-04: expanded the existing ElementBearTick D/DP probe with a solid obstruction and destination-tile capture. Horizontal-first chase, aligned vertical chase, range stop, and solid-block stop match 4/4 cases and 28/28 captured integers (24 behavioral fields plus four route identifiers); the shared runtime suite exits 0. Player/breakable attack branches remain open. The frozen 54 acceptance IDs and blocker statuses are unchanged; no clean-suite or E2-10 credit."
+      "2026-11-29 E2-04: expanded the existing ElementBearTick D/DP probe with a solid obstruction and destination-tile capture. Horizontal-first chase, aligned vertical chase, range stop, and solid-block stop match 4/4 cases and 28/28 captured integers (24 behavioral fields plus four route identifiers); the shared runtime suite exits 0. Player/breakable attack branches remain open. The frozen 54 acceptance IDs and blocker statuses are unchanged; no clean-suite or E2-10 credit.",
+      "2026-11-29 E2-04: expanded the existing Shark direct Pascal/production probe to all three callback branch sites: random versus seek, Water versus non-Water, and player versus non-player. Four cases match 124/124 captured fields; the player route also matches damage, message-timer, color, RNG, and current-stat state. The shared runtime suite and focused comparator exit 0. Initial fixture-only color and board-edge differences were corrected; no gameplay engine edit, acceptance ID change, integrated fixture credit, or blocker closure."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -10398,6 +10399,54 @@
         "lethal player attack through this Bear callback path",
         "authentic shipped ZZT.EXE comparison"
       ]
-    }
+    },
+    "focused_differentials": [
+      {
+        "id": "2026-11-29-e2-04-shark-tick-branches",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementSharkTick",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 4,
+        "cases_total": 4,
+        "fields_matched": 124,
+        "fields_total": 124,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "source_revision": "37d54c4a1c5ac1036ab3753e0e949772f56a4565 plus the listed working-tree probe changes; tree revision to be recorded in the follow-up commit",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SharkTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+        "oracle_output": {
+          "path": "build/pascal-compat-shark-tick/SHARK.OUT",
+          "bytes": 331,
+          "sha256": "A3BA221D30F7D19431271EB598400504563791B1186B13CBCE9874C2BCE2FA7E"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 198217,
+          "sha256": "A72D26CE37F696E23A291F78DFF896F45147130DD676B3EB1D891DC27160E7D5"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "fixture_names": [
+          "random_direction_water",
+          "seek_water",
+          "seek_empty_block",
+          "seek_player_attack"
+        ],
+        "fixture_setup_corrections": "Aligned Shark/Player tile colors to Pascal element definitions and the (0,0) E_BOARD_EDGE sentinel. These were probe setup mismatches, not production gameplay differences."
+      }
+    ]
   }
 }
