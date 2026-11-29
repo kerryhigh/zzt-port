@@ -4,6 +4,7 @@ param(
     [switch]$SoundQueueOnly,
 	[switch]$SoundPlayOnly,
 	[switch]$SoundShootOnly,
+	[switch]$BombTouchOnly,
     [switch]$ScrollTouchOnly,
     [switch]$TextWindowLabelOnly,
     [switch]$TextWindowAppendOnly,
@@ -35,7 +36,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -593,6 +594,41 @@ if ($SoundShootOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused OOP #SHOOT producer direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($BombTouchOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BOMBPRB.PAS') -Destination (Join-Path $stageRoot 'BOMBPRB.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Bomb-touch probe.'
+	Invoke-DosboxSession 'BOMB-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the focused direct Turbo Pascal Bomb-touch probe.'
+	Invoke-DosboxSession 'BOMBTCH' @(
+		'TPC.EXE /B /EBIN /UBIN BOMBPRB.PAS > BOMB.LOG',
+		'BIN\BOMBPRB.EXE'
+	) '5000'
+
+	$bombOutput = Join-Path $stageRoot 'BOMB.OUT'
+	if (-not (Test-Path -LiteralPath $bombOutput -PathType Leaf)) {
+		throw "Focused Bomb-touch probe did not write BOMB.OUT. See $stageRoot\BOMB.LOG."
+	}
+
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-bomb-touch.js' `
+			$bombOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Bomb-touch comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused Bomb-touch direct Pascal and D/DP comparison passed.'
 	return
 }
 

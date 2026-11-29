@@ -23,6 +23,7 @@ static bool integrated_fixed_clock_enabled;
 static int16_t integrated_fixed_clock_hsecs;
 static int16_t slime_compat_outputs[5 * 40];
 static int16_t bomb_tick_outputs[5 * 23];
+static int16_t bomb_touch_outputs[22];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
@@ -1402,6 +1403,22 @@ static int check_bomb_touch(void) {
 		if (state.sound.buffer[i] != expected_sound[i]) return 50 + i;
 	}
 	if (dx != 1 || dy != 0) return 5;
+	{
+		int16_t *out = bomb_touch_outputs;
+		*out++ = state.board.stats[1].p1;
+		*out++ = state.board.tiles[10][10].element;
+		*out++ = state.board.tiles[10][10].color;
+		*out++ = state.board.info.io_message_length;
+		*out++ = state.board.stat_count;
+		*out++ = state.board.stats[2].x;
+		*out++ = state.board.stats[2].y;
+		*out++ = state.board.stats[2].p2;
+		*out++ = state.sound.current_priority;
+		*out++ = state.sound.buffer_len;
+		for (i = 0; i < (int) sizeof(expected_sound); i++) *out++ = state.sound.buffer[i];
+		*out++ = dx;
+		*out++ = dy;
+	}
 
 	reset_movement_state("");
 	state.board.stats[1].p1 = 9;
@@ -1451,6 +1468,14 @@ static int check_bomb_touch(void) {
 	if (state.sound.current_priority != -1 || state.sound.buffer_len != 0) return 15;
 	if (dx != 1 || dy != 0) return 16;
 	return 0;
+}
+
+int32_t run_bomb_touch_capture_checks(void) {
+	return check_bomb_touch();
+}
+
+uint32_t bomb_touch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) bomb_touch_outputs;
 }
 
 static int check_slime_reproduction_interval(void) {
