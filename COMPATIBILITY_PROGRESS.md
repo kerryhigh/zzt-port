@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1277**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1276**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,7 +84,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 18 | 3 | 202 |
-| Element callback routines | 58 | 38 | 0 | 20 |
+| Element callback routines | 58 | 39 | 0 | 19 |
 | Pascal branch sites | 991 | 97 | 12 | 882 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
@@ -92,7 +92,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1277**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1276**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -517,7 +517,6 @@ Total unclassified source inventory entries: **1277**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-29: Cross-referenced existing E2-10-F03 I evidence for first-time player Gem/Ammo pickups: actual Pascal GamePlayLoop and production zoo_tick, 12 checkpoints / 41,158 state fields, 7 sound events / 186 fields, 664 ordered cell writes / 2,656 fields, zero comparable differences. No fixture or acceptance credit added.
 - 2026-11-29 E2-04 inventory audit: mapped 27 frozen ElementPlayerTick branch rows to existing direct D/DP probes and F06/F07 integrated evidence, and linked the shared production callback. Thirteen PlayerTick branch rows remain unclassified. This is an evidence cross-reference only: no probe rerun, new acceptance case, fixture credit, or blocker closure.
 - 2026-11-29 E2-04: added PLAYERBR direct Pascal/production evidence for MaxShots=0, no-ammo, light-room Torch, zero-torch, and active-Torch message branches. The focused run passed 9/9 routes and 738/738 fields; runtime suite exit 0. Added the probe and pinned output to the default clean manifest. Six previously unclassified branch rows now have D/DP evidence; seven of 40 PlayerTick rows remain unclassified. Frozen 54 acceptance IDs, integrated fixture count, and blocker status are unchanged; full clean manifest rerun remains pending.
 - 2026-11-29 E2-04 inventory cross-reference: mapped the four ElementPlayerTick time-limit branch rows to existing E2-07-AC004 direct D/DP evidence (16/16 checkpoints, 1,584/1,584 fields). No probe rerun or new comparison count was added. Three of 40 PlayerTick branch rows remain unclassified, all sound-gated movement; the frozen 54 acceptance IDs and blocker status are unchanged.
@@ -525,6 +524,7 @@ Total unclassified source inventory entries: **1277**; explicitly excluded: **27
 - 2026-11-29: Full clean Turbo Pascal 5.5/DOSBox-X verification passed at local source c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct sessions, 81/81 output pins, 87/87 configured comparisons, and all ten E2-10 fixtures (238 checkpoints / 824,821 state fields / 169 cycles). High-score, serializer, runtime, and expected-negative-control checks passed; zero unexplained comparable mismatches. No acceptance inventory status or blocker closure changed. See tools/compatibility/evidence/2026-11-29-clean-suite-c785d2a.md.
 - 2026-11-29 E2-04: direct compiled Turbo Pascal probe invokes Empty’s default tick, touch, and draw table entries and snapshots after each. Tick/touch/draw state canaries, unchanged touch deltas, `?`, and HasDrawProc=false match production in 1/1 case and 13/13 fields. Runtime suite passed; no clean-suite or E2-10 credit; broader callback and integrated interactions remain open. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md.
 - 2026-11-29 E2-04: Reused five direct compiled-Pascal outputs pinned in clean run 2026-11-29-c785d2a-clean-suite and reran five existing production callback comparators against the current WASM. Slime 5/5 cases and 200/200 fields; Star 4/4 and 52/52; Tiger 2/2 and 46/46; clockwise/counterclockwise Conveyor 2/2 and 44/44; Duplicator/Pusher 7/7 and 427/427. Eight existing callback inventory rows now carry partial D+DP evidence. No new Pascal sessions, acceptance IDs, clean-suite run, E2-10 fixture, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md.
+- 2026-11-29 E2-04: Reused BLINKPRB output from the 2026-11-29 clean run and reran its current-production comparator; 2/2 routes and 42/42 fields matched, including the original left-check/right-move quirk. This maps one existing callback row as partial D+DP; no Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md.
 
 ## Supplemental focused direct runs
 
@@ -542,5 +542,7 @@ Total unclassified source inventory entries: **1277**; explicitly excluded: **27
 - 2026-11-29 E2-04 `[ElementCentipedeHeadTick aligned-axis routes (reused D output; fresh DP comparison)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 2/2 cases and 34/34 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md).
 - 2026-11-29 E2-04 `[ElementCentipedeHeadTick and ElementCentipedeSegmentTick (reused D output; fresh DP comparison)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 4/4 cases and 152/152 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md).
 - 2026-11-29 E2-04 `[ElementStarDraw, ElementTransporterDraw, ElementTransporterTick (reused D output; fresh DP comparison)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 59/59 cases and 290/290 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-star-transporter-draw-cross-reference.md).
+- 2026-11-29 E2-04 `[ElementSlimeTick, ElementStarTick, ElementTigerTick, both Conveyor directions/shared tick, ElementDuplicatorTick, ElementPusherTick (reused D outputs; fresh DP comparisons)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 5/5 passed; 20/20 cases and 769/769 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP 5.5 (output reused from clean run); DOSBox-X 2026.10.01 (output reused from clean run); NDK/Clang not used for this differential; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md).
+- 2026-11-29 E2-04 `[ElementBlinkWallTick (reused D output; fresh DP comparison)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 2/2 cases and 42/42 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP 5.5 (output reused from clean run); DOSBox-X 2026.10.01 (output reused from clean run); NDK/Clang not used for this differential; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

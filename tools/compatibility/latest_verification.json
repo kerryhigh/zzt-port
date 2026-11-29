@@ -2424,7 +2424,8 @@
       "E2-04: added PLAYERMS direct Pascal/output-boundary D/DP evidence; 3/3 movement routes and 66/66 fields matched, runtime suite exit 0. All 40 PlayerTick branch rows now have classified evidence; frozen 54 cases and 2/11 blocker closure unchanged; clean manifest pending.",
       "2026-11-29: Full clean Turbo Pascal 5.5/DOSBox-X verification passed at local source c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct sessions, 81/81 output pins, 87/87 configured comparisons, and all ten E2-10 fixtures (238 checkpoints / 824,821 state fields / 169 cycles). High-score, serializer, runtime, and expected-negative-control checks passed; zero unexplained comparable mismatches. No acceptance inventory status or blocker closure changed. See tools/compatibility/evidence/2026-11-29-clean-suite-c785d2a.md.",
       "2026-11-29 E2-04: direct compiled Turbo Pascal probe invokes Empty’s default tick, touch, and draw table entries and snapshots after each. Tick/touch/draw state canaries, unchanged touch deltas, `?`, and HasDrawProc=false match production in 1/1 case and 13/13 fields. Runtime suite passed; no clean-suite or E2-10 credit; broader callback and integrated interactions remain open. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md.",
-      "2026-11-29 E2-04: Reused five direct compiled-Pascal outputs pinned in clean run 2026-11-29-c785d2a-clean-suite and reran five existing production callback comparators against the current WASM. Slime 5/5 cases and 200/200 fields; Star 4/4 and 52/52; Tiger 2/2 and 46/46; clockwise/counterclockwise Conveyor 2/2 and 44/44; Duplicator/Pusher 7/7 and 427/427. Eight existing callback inventory rows now carry partial D+DP evidence. No new Pascal sessions, acceptance IDs, clean-suite run, E2-10 fixture, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md."
+      "2026-11-29 E2-04: Reused five direct compiled-Pascal outputs pinned in clean run 2026-11-29-c785d2a-clean-suite and reran five existing production callback comparators against the current WASM. Slime 5/5 cases and 200/200 fields; Star 4/4 and 52/52; Tiger 2/2 and 46/46; clockwise/counterclockwise Conveyor 2/2 and 44/44; Duplicator/Pusher 7/7 and 427/427. Eight existing callback inventory rows now carry partial D+DP evidence. No new Pascal sessions, acceptance IDs, clean-suite run, E2-10 fixture, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md.",
+      "2026-11-29 E2-04: Reused BLINKPRB output from the 2026-11-29 clean run and reran its current-production comparator; 2/2 routes and 42/42 fields matched, including the original left-check/right-move quirk. This maps one existing callback row as partial D+DP; no Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -11505,6 +11506,165 @@
         "release_blockers_closed": 0,
         "coverage_limitation": "The direct DRAWPRB output was already counted in the clean suite; this record adds one DP invocation only. It verifies the listed phase matrices but not every draw caller, all Star/Transporter interactions, or full integrated gameplay. No new Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit.",
         "source_revision_note": "Production and capture harness source is local commit 53986ed22d14bd05818142592dc670d29ab816e2 (published code mirror 665a50902cc661288fb76b51ab10335cc8c61893). The Pascal output was present in the later clean source commit c785d2a46b359879cbfacc6fda45af4d128beb6d."
+      },
+      {
+        "id": "2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementSlimeTick, ElementStarTick, ElementTigerTick, both Conveyor directions/shared tick, ElementDuplicatorTick, ElementPusherTick (reused D outputs; fresh DP comparisons)",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_differential_comparisons": 5,
+        "cases_matched": 20,
+        "cases_total": 20,
+        "fields_matched": 769,
+        "fields_total": 769,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "prior same-build production compatibility run; runtime suite not rerun for these focused comparisons",
+        "differential_exit_code": 0,
+        "source_revision": "53986ed22d14bd05818142592dc670d29ab816e2",
+        "source_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
+        "command": "Five existing Node comparators: compare-slime-tick, compare-star-tick, compare-tiger-tick, compare-conveyor-tick, and compare-pusher-duplicator-tick; all exit 0.",
+        "oracle_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "oracle_output": {
+          "comparison_class": "D+DP",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/SLIMEPRB.OUT",
+              "bytes": 557,
+              "sha256": "ec6ce0fac5793ea8605ec23e57baa7387e7e896534cdd950a0ecdc21c52440de",
+              "cases": 5,
+              "fields": 200
+            },
+            {
+              "path": "build/pascal-compat-verification/STARPRB.OUT",
+              "bytes": 266,
+              "sha256": "d021d8f7ffc66f05d5dd9a39191ddd9259fc544325ff3007cd5a7e6a7902bf6d",
+              "cases": 4,
+              "fields": 52
+            },
+            {
+              "path": "build/pascal-compat-verification/TIGER.OUT",
+              "bytes": 236,
+              "sha256": "1d5fc0b04b50f58895f29ec8ad0ecb89fdbccda1cc5616811726d9b0e23a7181",
+              "cases": 2,
+              "fields": 46
+            },
+            {
+              "path": "build/pascal-compat-verification/CONVPRB.OUT",
+              "bytes": 156,
+              "sha256": "11a5fdbc051fecdf2cc6bcebbb24404dbada387b9698cc92b07418111b589c0c",
+              "cases": 2,
+              "fields": 44
+            },
+            {
+              "path": "build/pascal-compat-verification/PUSHDUP.OUT",
+              "bytes": 1199,
+              "sha256": "4eaf53f954f3bf49be7934d70e2066766f0de1e60d83a805084d8280996eb2c5",
+              "cases": 7,
+              "fields": 427
+            }
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 207058,
+          "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 (output reused from clean run)",
+          "dosbox_x_file_version": "2026.10.01 (output reused from clean run)",
+          "android_ndk": "not used for this differential",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-CALLBACK-ELEMENTSLIMETICK",
+          "E2-04-CALLBACK-ELEMENTSTARTICK",
+          "E2-04-CALLBACK-ELEMENTTIGERTICK",
+          "E2-04-CALLBACK-ELEMENTCONVEYORTICK",
+          "E2-04-CALLBACK-ELEMENTCONVEYORCWTICK",
+          "E2-04-CALLBACK-ELEMENTCONVEYORCCWTICK",
+          "E2-04-CALLBACK-ELEMENTDUPLICATORTICK",
+          "E2-04-CALLBACK-ELEMENTPUSHERTICK"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "coverage_limitation": "Focused callback routes only. No full behavior or integrated-gameplay completion; no Pascal sessions, clean-suite, E2-10 fixture, acceptance-case, or blocker-closure credit.",
+        "source_revision_note": "Production source/harness checkpoint 53986ed22d14bd05818142592dc670d29ab816e2; current production WASM hash recorded above."
+      },
+      {
+        "id": "2026-11-29-e2-04-blink-wall-tick-cross-reference",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementBlinkWallTick (reused D output; fresh DP comparison)",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 42,
+        "fields_total": 42,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "prior same-build production compatibility run; runtime suite not rerun for this focused comparison",
+        "differential_exit_code": 0,
+        "source_revision": "53986ed22d14bd05818142592dc670d29ab816e2",
+        "source_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
+        "command": "node tools/pascal-compat/compare-blink-wall-tick.js build/pascal-compat-verification/BLINKPRB.OUT build/runtime-compatibility/oop_movement.wasm; exit 0",
+        "oracle_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/BLINKPRB.OUT",
+          "bytes": 253,
+          "sha256": "278e02c2c58852d592cce8f62183d2881d6998af606529e52f8a58a03ea6e4c5",
+          "comparison_class": "D+DP",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 42,
+          "production_fields_total": 42
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 207058,
+          "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 (output reused from clean run)",
+          "dosbox_x_file_version": "2026.10.01 (output reused from clean run)",
+          "android_ndk": "not used for this differential",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-CALLBACK-ELEMENTBLINKWALLTICK"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "coverage_limitation": "Two focused routes only. Other Blink Wall phases, ray colors/lengths, board edges, remaining collision paths, sound state, and integrated gameplay remain open; no new Pascal session, clean-suite, E2-10, acceptance-case, or blocker-closure credit.",
+        "source_revision_note": "Production source/harness checkpoint 53986ed22d14bd05818142592dc670d29ab816e2; current production WASM hash recorded above."
       }
     ],
     "clean_verification_runs": [
