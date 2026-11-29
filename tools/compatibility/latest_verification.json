@@ -2406,7 +2406,8 @@
       "2026-11-29 E2-04: expanded the existing BulletTick direct Pascal/production probe to 11 cases and 352/352 state/sound fields, covering breakable and scored targets plus Object/Scroll SHOT dispatch and a missing-SHOT control. Updated four existing branch rows only; focused callback subset now totals 26/26 cases and 724/724 fields across nine callbacks. One preliminary runtime test-harness setup failure (null sidebar callback on score path) was corrected; the latest committed focused run passes. No acceptance ID, clean-suite, integrated replay, or blocker-closure credit changed.",
       "2026-11-29 E2-04: direct BombTouch D/DP capture now matches activation, successful push, and blocked push in 3/3 cases and 84/84 fields. One first attempt exposed an unequal pre-callback tile color in the test fixtures; the direct Pascal fixture was aligned and two corrected comparisons pass, including the tested committed code. No engine gameplay source, acceptance IDs, clean-suite status, integrated fixture count, or blocker closure changed.",
       "2026-11-29 E2-04: expanded the existing ElementEnergizerTouch direct-Pascal/production probe to first and repeat pickup in one controlled game state. Both routes match 320/320 state, active-message, and logical sound fields, including the MessageEnergizerNotShown false branch and both 112-byte priority-9 queues. One initial comparison stopped before field comparison because the new test WASM message-buffer export was missing; the export was added and two corrected comparisons pass, including the tested committed code. The nine-callback focused aggregate is now 29/29 cases and 976/976 fields; E2-04 and E2-08 remain partial, with no clean-suite or E2-10 credit.",
-      "2026-11-29 E2-04/E2-08: committed and published Energizer ALL:ENERGIZE broadcast-recipient D/DP probe (local 735692f5, mirror ac15218a); compiled Pascal and production matched 3/3 routes and 484/484 state/message/sound fields, including two unlocked recipients plus locked/nonmatching skips. Shared runtime suite passed; callback subset is 31/31 cases and 1,163/1,163 fields with 16/16 comparable focused differentials. Frozen 54 IDs and blocker statuses unchanged; no clean-suite or E2-10 credit."
+      "2026-11-29 E2-04/E2-08: committed and published Energizer ALL:ENERGIZE broadcast-recipient D/DP probe (local 735692f5, mirror ac15218a); compiled Pascal and production matched 3/3 routes and 484/484 state/message/sound fields, including two unlocked recipients plus locked/nonmatching skips. Shared runtime suite passed; callback subset is 31/31 cases and 1,163/1,163 fields with 16/16 comparable focused differentials. Frozen 54 IDs and blocker statuses unchanged; no clean-suite or E2-10 credit.",
+      "2026-11-29 E2-04: expanded the existing ElementBearTick D/DP probe with a solid obstruction and destination-tile capture. Horizontal-first chase, aligned vertical chase, range stop, and solid-block stop match 4/4 cases and 28/28 captured integers (24 behavioral fields plus four route identifiers); the shared runtime suite exits 0. Player/breakable attack branches remain open. The frozen 54 acceptance IDs and blocker statuses are unchanged; no clean-suite or E2-10 credit."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -10335,6 +10336,63 @@
       ],
       "related_acceptance_case": "E2-08-AC003",
       "branch_site": "E2-04-BR-ELEMENTS-0573"
+    },
+    "e2_04_bear_tick_solid_block_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-04-AC003",
+      "callback": "ElementBearTick",
+      "result": "passed on committed tested source revision c2ec35c0fda1682b8febdef511a76ec865941fb8",
+      "evidence_class": "D+DP",
+      "production_only_suite_class": "P",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_exit_code": 0,
+      "engine_unit_build_exit_code": 0,
+      "runtime_suite_exit_code": 0,
+      "differential_invocations": 1,
+      "differential_exit_codes": [
+        0
+      ],
+      "cases_matched": 4,
+      "cases_total": 4,
+      "captured_integers_matched": 28,
+      "captured_integers_total": 28,
+      "behavior_fields_matched": 24,
+      "behavior_fields_total": 24,
+      "case_identifier_fields": 4,
+      "unexplained_differences": 0,
+      "case_names": [
+        "horizontal_first",
+        "aligned_vertical",
+        "range_stop",
+        "solid_block"
+      ],
+      "direct_pascal_output": {
+        "path": "build/pascal-compat-bear-tick/BEARPROB.OUT",
+        "bytes": 69,
+        "sha256": "C7E40BD4BBFB00120C297C24F9309197C8AE7C7D9EEFB4FD4C6C10B06C173596"
+      },
+      "tested_source_revision": "c2ec35c0fda1682b8febdef511a76ec865941fb8",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BearTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "DOSBox-X build 2026.10.01; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "clang": "Android NDK clang 18.0.3; SHA-256 DCDDC0336730B1053998E305CC41B93614C62209ACB96B4875D44FC3A2B2D522"
+      },
+      "open_branches": [
+        "player attack",
+        "breakable attack"
+      ],
+      "blocker_closed": false,
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "production_harness_module": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 196497,
+        "sha256": "D33F10494D5CAEF1798853A4DC38073619CA1B4E7E58603AF50C410CBC7C813E"
+      },
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md"
     }
   }
 }

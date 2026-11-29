@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1372**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1371**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,7 +84,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 15 | 3 | 205 |
-| Element callback routines | 58 | 11 | 0 | 47 |
+| Element callback routines | 58 | 12 | 0 | 46 |
 | Pascal branch sites | 991 | 32 | 12 | 947 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
@@ -92,7 +92,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1372**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1371**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -437,6 +437,12 @@ Total unclassified source inventory entries: **1372**; explicitly excluded: **27
 - Tested source `735692f5ad1287416f42009a6266ee360936d7f9` (tree `f4f329d970b76609e81747a3fd23e68e799af9e0`); the equivalent published source tree was available at [`ac15218a23df24517084741d9288842ef90d0f8c`](https://github.com/kerryhigh/zzt-port/commit/ac15218a23df24517084741d9288842ef90d0f8c).
 - The focused rerun does not add acceptance IDs, clean-suite credit, integrated replay credit, or blocker closure. See [`2026-11-29-e2-04-touch-producer-refresh.md`](tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md) and [`tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md`](tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md).
 
+### Supplemental E2-04-AC003 Bear tick differential
+
+- Focused D/DP comparison: 4/4 cases and 28/28 captured integers (24 behavior fields plus 4 route identifiers); unexplained differences: 0. Runtime suite exit: 0.
+- Tested source revision: `c2ec35c0fda1682b8febdef511a76ec865941fb8`. Result: passed on committed tested source revision c2ec35c0fda1682b8febdef511a76ec865941fb8. Player and breakable attack branches remain open; this probe adds no acceptance ID, clean-suite credit, E2-10 fixture credit, or blocker closure.
+- Evidence: [`tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md`](tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md).
+
 ### Supplemental E2-08-AC003 SoundQueue matrix
 
 - Focused direct Pascal/production differential (2026-11-29): 12/12 queue-state cases; 634/634 fields; 538/538 active buffer bytes. Result: passed (D+DP); direct Pascal sessions 1, runtime exit 0, differential exit 0; AC003 remains partial and no E2-10 credit is claimed.
@@ -510,7 +516,6 @@ Total unclassified source inventory entries: **1372**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- Follow-up E2-08-AC003 D/DP Bomb-tick comparison passed 5/5 cases and 115/115 fields with the warning sound isolated from prior playback. The complete six-note priority-1 warning melody [96,1,80,1,64,1,48,1,32,1,16,1] now matches; the negative byte input still wraps to 254 and queues [248,1]. Focused direct Pascal, runtime suite, and comparator passed. No engine gameplay source changed; AC003 stays partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local test commit f3a240dd756f19af60dc306f1a2016eed887c6a4 (tree e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5), published mirror 80fbd31a1c0c59fc9971310f30b01e5f73346735. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.
 - E2-08-AC003 supplemental door-sound D/DP probe passed all 17 locked/open routes and 272/272 sound priority, length, and cue-byte fields. The broader capture matched 388/391 fields; three Black-door message-length differences (direct Pascal 58, LibZoo 25/27) remain open under E2-04-AC003 because ColorNames is indexed at 0 outside its declared 1..7 range. Focused direct Pascal compile/run, full runtime suite, and scoped sound comparator exited 0; no clean-suite or E2-10 credit. Local test commit ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9 was published as 7ccbb91a02707a27beee2bfffaeda12361d390c6 and line-ending synchronized at 323291da021ad2bd7febbb4600bbad204329d4bb with the same local tree. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md.
 - E2-04-AC003 follow-up: direct TP 5.5/production evidence now includes 16/16 ElementKeyTouch first-pickup/duplicate cases across key indices 0..7, with 1,040/1,040 state and message fields and byte-identical output across two fresh DOSBox-X sessions. Existing door (17/17 branches, 1,054/1,054 message fields, 272/272 sound fields, 391/391 full callback fields) and Black-key (2/2, 126/126 fields) comparisons remain green. Focused direct Pascal, runtime suite, and differential exited 0; this adds neither clean-suite nor E2-10 credit. The authentic shipped ZZT.EXE check and broader callback inventory remain open. Local probe commit e7a0290db269260151e230efe65ef7ba436cdf98 (tree a95e617acd52c1043b2d842a7193cc019ef3f36f) is published as mirror 164edc00d40e952b95adc0ba93f430a6224c6dad. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.
 - 2026-11-29: refreshed nine E2-04 callbacks against the current shared build: 21/21 focused cases and 504/504 fields, five direct Pascal sessions, six D/DP comparisons, and five runtime suite runs passed; broader callback coverage remains partial.
@@ -518,5 +523,6 @@ Total unclassified source inventory entries: **1372**; explicitly excluded: **27
 - 2026-11-29 E2-04: direct BombTouch D/DP capture now matches activation, successful push, and blocked push in 3/3 cases and 84/84 fields. One first attempt exposed an unequal pre-callback tile color in the test fixtures; the direct Pascal fixture was aligned and two corrected comparisons pass, including the tested committed code. No engine gameplay source, acceptance IDs, clean-suite status, integrated fixture count, or blocker closure changed.
 - 2026-11-29 E2-04: expanded the existing ElementEnergizerTouch direct-Pascal/production probe to first and repeat pickup in one controlled game state. Both routes match 320/320 state, active-message, and logical sound fields, including the MessageEnergizerNotShown false branch and both 112-byte priority-9 queues. One initial comparison stopped before field comparison because the new test WASM message-buffer export was missing; the export was added and two corrected comparisons pass, including the tested committed code. The nine-callback focused aggregate is now 29/29 cases and 976/976 fields; E2-04 and E2-08 remain partial, with no clean-suite or E2-10 credit.
 - 2026-11-29 E2-04/E2-08: committed and published Energizer ALL:ENERGIZE broadcast-recipient D/DP probe (local 735692f5, mirror ac15218a); compiled Pascal and production matched 3/3 routes and 484/484 state/message/sound fields, including two unlocked recipients plus locked/nonmatching skips. Shared runtime suite passed; callback subset is 31/31 cases and 1,163/1,163 fields with 16/16 comparable focused differentials. Frozen 54 IDs and blocker statuses unchanged; no clean-suite or E2-10 credit.
+- 2026-11-29 E2-04: expanded the existing ElementBearTick D/DP probe with a solid obstruction and destination-tile capture. Horizontal-first chase, aligned vertical chase, range stop, and solid-block stop match 4/4 cases and 28/28 captured integers (24 behavioral fields plus four route identifiers); the shared runtime suite exits 0. Player/breakable attack branches remain open. The frozen 54 acceptance IDs and blocker statuses are unchanged; no clean-suite or E2-10 credit.
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

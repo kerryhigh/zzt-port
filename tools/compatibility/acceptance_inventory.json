@@ -889,7 +889,8 @@
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_display_pascal_color_zero_message",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick",
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch"
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bear_tick"
       ],
       "test_fixture": [
         "tools/pascal-compat/DOORPRB.PAS",
@@ -914,7 +915,12 @@
         "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
         "tools/pascal-compat/compare-bomb-tick.js",
         "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks",
-        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md",
+        "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+        "tools/pascal-compat/compare-bear-tick.js",
+        "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
+        "tools/pascal-compat/verify.ps1::BearTickOnly",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -1246,9 +1252,36 @@
           "tree_sha": "f4f329d970b76609e81747a3fd23e68e799af9e0",
           "clean_suite_credit": false,
           "integrated_fixture_credit": false
+        },
+        "bear_tick_solid_block_differential": {
+          "cases": "4/4",
+          "captured_integers": "28/28",
+          "behavior_fields": "24/24",
+          "row_identifiers": "4/4",
+          "case_names": [
+            "horizontal_first",
+            "aligned_vertical",
+            "range_stop",
+            "solid_block"
+          ],
+          "solid_tile_after_tick": {
+            "element": 21,
+            "color": 47
+          },
+          "output_bytes": 69,
+          "output_sha256": "C7E40BD4BBFB00120C297C24F9309197C8AE7C7D9EEFB4FD4C6C10B06C173596",
+          "tested_source_revision": "c2ec35c0fda1682b8febdef511a76ec865941fb8",
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": false,
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
+          "production_harness_module": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 196497,
+            "sha256": "D33F10494D5CAEF1798853A4DC38073619CA1B4E7E58603AF50C410CBC7C813E"
+          }
         }
       },
-      "verification_result": "Partial D/DP evidence: the focused callback subset compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks. ElementBombTick compares 6/6 and 138/138; BulletTick 11/11 and 352/352; BombTouch 3/3 and 84/84; Energizer broadcast/first/repeat 3/3 and 484/484, including multiple ALL:ENERGIZE recipients and all three logical sound queues. Two fixture setup issues and one test-export issue are disclosed and corrected; all 16 comparable focused differentials pass with zero unexplained engine differences. Callback origin behavior is source-derived, and duplicator/board-edge chains remain for integrated verification. Authentic shipped ZZT.EXE comparison, remaining callbacks, and integrated interaction coverage remain open. E2-04-AC003 remains partial; no clean-suite or E2-10 credit is added.",
+      "verification_result": "Partial D/DP evidence: the focused callback subset compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks. ElementBombTick compares 6/6 and 138/138; BulletTick 11/11 and 352/352; BombTouch 3/3 and 84/84; Energizer broadcast/first/repeat 3/3 and 484/484, including multiple ALL:ENERGIZE recipients and all three logical sound queues. Two fixture setup issues and one test-export issue are disclosed and corrected; all 16 comparable focused differentials pass with zero unexplained engine differences. Callback origin behavior is source-derived, and duplicator/board-edge chains remain for integrated verification. Authentic shipped ZZT.EXE comparison, remaining callbacks, and integrated interaction coverage remain open. A separate Bear tick D/DP probe now matches 4/4 routes and 28/28 captured integers (24 behavioral fields plus row IDs); player/breakable attacks remain open. No clean-suite or E2-10 credit is added. E2-04-AC003 remains partial; no clean-suite or E2-10 credit is added.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1259,7 +1292,8 @@
         "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
-        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md"
       ],
       "supplemental_callback_refresh": {
         "date": "2026-11-29",
@@ -7888,9 +7922,40 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:165"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+          "tools/pascal-compat/compare-bear-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BearTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md"
+        ],
+        "verification_result": "partial: four direct reconstructed-Pascal/production cases match 28/28 captured integers (24 behavioral fields plus four row identifiers), covering horizontal-first chase, aligned vertical chase, out-of-range stop, and solid-block stop. Player-attack and breakable-attack branches, other interactions, integrated replay, and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bear_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-bear-tick/BEARPROB.OUT",
+          "bytes": 69,
+          "sha256": "C7E40BD4BBFB00120C297C24F9309197C8AE7C7D9EEFB4FD4C6C10B06C173596",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 28,
+          "production_fields_total": 28,
+          "behavior_fields_matched": 24,
+          "behavior_fields_total": 24,
+          "case_identifier_fields": 4,
+          "case_names": [
+            "horizontal_first",
+            "aligned_vertical",
+            "range_stop",
+            "solid_block"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "Selected Bear stat coordinates, original tile element/color, and right-adjacent tile element/color only. Player and breakable attack branches and integrated interaction remain untested."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBLINKWALLDRAW",

@@ -473,6 +473,17 @@ def main() -> None:
             f"- Tested source `{touch_refresh.get('tested_source_revision', 'not recorded')}` (tree `{touch_refresh.get('tested_source_tree_sha', 'not recorded')}`); the equivalent published source tree was available at [`{touch_refresh.get('published_equivalent_source_commit_before_documentation_checkpoint', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{touch_refresh.get('published_equivalent_source_commit_before_documentation_checkpoint', 'not recorded')}).",
             f"- The focused rerun does not add acceptance IDs, clean-suite credit, integrated replay credit, or blocker closure. See [`2026-11-29-e2-04-touch-producer-refresh.md`](tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md) and [`{touch_refresh.get('evidence', 'tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md')}`]({touch_refresh.get('evidence', 'tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md')}).",
         ])
+    bear_tick = runner.get("e2_04_bear_tick_solid_block_differential", {})
+    if bear_tick:
+        lines.extend([
+            "",
+            "### Supplemental E2-04-AC003 Bear tick differential",
+            "",
+            f"- Focused D/DP comparison: {bear_tick.get('cases_matched', 'not recorded')}/{bear_tick.get('cases_total', 'not recorded')} cases and {bear_tick.get('captured_integers_matched', 'not recorded')}/{bear_tick.get('captured_integers_total', 'not recorded')} captured integers ({bear_tick.get('behavior_fields_matched', 'not recorded')} behavior fields plus {bear_tick.get('case_identifier_fields', 'not recorded')} route identifiers); unexplained differences: {bear_tick.get('unexplained_differences', 'not recorded')}. Runtime suite exit: {bear_tick.get('runtime_suite_exit_code', 'not recorded')}.",
+            f"- Tested source revision: `{bear_tick.get('tested_source_revision', 'not recorded')}`. Result: {bear_tick.get('result', 'not recorded')}. Player and breakable attack branches remain open; this probe adds no acceptance ID, clean-suite credit, E2-10 fixture credit, or blocker closure.",
+            f"- Evidence: [`{bear_tick.get('evidence', 'tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md')}`]({bear_tick.get('evidence', 'tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md')}).",
+        ])
+
     sound_queue = runner.get("e2_08_sound_queue_matrix_differential", {})
     if sound_queue:
         lines.extend([
