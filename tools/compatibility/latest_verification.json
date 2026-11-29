@@ -2394,7 +2394,8 @@
       "E2-08-AC003 supplemental D/DP Bomb-touch activation comparison passed 1/1 case and 22/22 fields, including the priority-4 ten-byte melody. Focused direct Pascal build/run, full runtime compatibility suite, and comparator exited 0. The Pascal probe also exercises push/blocked touch outcomes, but those branches receive no D/DP count. AC003 remains partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local code commit 9d4eb3d7cb7d477051d424ca6d0494fddfe0ffe2 (tree 6d211e29b95e3e745b62347d9e4cf29ae0278b84) is published as c20c3569b9ecd643b9669cadc25a884ad67161c0. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-touch-producer.md.",
       "E2-08-AC003 supplemental D/DP Torch-touch comparison passed first-use and repeat branches in 2/2 cases and 35/35 fields, including signed counter wrap and priority-3 queue data. The focused TORCHPR compiler/run sessions, full runtime suite, and comparator exited 0. The oracle disables hardware sound while retaining logical SoundBuffer output; production sidebar output is asserted separately and excluded from the field count. AC003 remains partial, the 54-case inventory is unchanged, and no E2-10 credit is added. Local code commit 80674b39221adce318d5fb535ca49b4ff680ce76 (tree 5d2351c6f66287f8c55a4f802c21c4be82d3647d) is published as 60c26cedf3bf72d4a128b3483572c473da449a35. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-torch-touch-producer.md.",
       "E2-08-AC003 supplemental D/DP Energizer-touch comparison matched 130/130 fields, including the full 112-byte priority-9 tune, timer/message state, and ALL:ENERGIZE script-position effect. Focused direct Pascal build/run, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals remain unchanged, and no E2-10 credit is added. Local code commit 1773b11043ed81d58e7b869727e6dc356c8539fa (tree b70b0c9d59377f275be76746e77b4c78e0d9962b) is published as 7220ed35363ac8a7716ca8b8b6c0e4bbb609e4f6. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md.",
-      "E2-08-AC003 supplemental terrain-touch D/DP comparison passed 6/6 Invisible/Forest/Fake/Water cases and 70/70 state/sound fields. This checks Invisible, Forest, and Water sound events plus Fake's no-sound branches and message timer states. Focused direct Pascal, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals are unchanged, and no E2-10 credit is added. Local code commit 41ecb7373dfecc2e600a578f48b397511240743e (tree 07ec66967e92fbafe68fdb5f10f467eef8b76cb0) is published as 7df3cb1c79b466a6d30c3ab2d969347700b339c1. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md."
+      "E2-08-AC003 supplemental terrain-touch D/DP comparison passed 6/6 Invisible/Forest/Fake/Water cases and 70/70 state/sound fields. This checks Invisible, Forest, and Water sound events plus Fake's no-sound branches and message timer states. Focused direct Pascal, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals are unchanged, and no E2-10 credit is added. Local code commit 41ecb7373dfecc2e600a578f48b397511240743e (tree 07ec66967e92fbafe68fdb5f10f467eef8b76cb0) is published as 7df3cb1c79b466a6d30c3ab2d969347700b339c1. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md.",
+      "E2-08-AC003 supplemental D/DP bullet-tick comparison passed 6/6 paths and 132/132 state/sound fields. Direct and both side ricochets match the priority-1 [249,1] cue; movement, water, and blocked paths remain silent. The focused direct Pascal probe, full runtime compatibility suite, and comparator exited 0. A first comparison exposed only missing adjacent-cell color initialization in the test harness; the fixture was aligned to Pascal and the final comparison passed. AC003 remains partial, the frozen 54-case inventory and last clean-suite totals are unchanged, and no E2-10 credit is added. Local test commit dc42e3ef4df433dda92e7aba8349149c379c499a (tree b235c83ae87b1a8661237777c5e591f35e4ec619) is published as 11da7ae58b371c54fa2959d44708e087a9f620d2. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bullet-tick-sound.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -8869,6 +8870,92 @@
       "integrated_fixture_credit": false,
       "complete_clean_suite_credit": false,
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
+    },
+    "e2_08_bullet_tick_sound_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed",
+      "evidence_class": "D+DP",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_exit_code": 0,
+      "engine_unit_build_exit_code": 0,
+      "runtime_suite_exit_code": 0,
+      "differential_exit_code": 0,
+      "cases_matched": 6,
+      "cases_total": 6,
+      "fields_matched": 132,
+      "fields_total": 132,
+      "unexplained_differences": 0,
+      "cases": [
+        "bullet-move",
+        "bullet-water",
+        "bullet-direct-ricochet",
+        "bullet-side-down",
+        "bullet-side-up",
+        "bullet-blocked"
+      ],
+      "sound_priority": 1,
+      "sound_bytes": [
+        249,
+        1
+      ],
+      "sound_producing_cases": 3,
+      "silent_cases": 3,
+      "probe": "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+      "production_routine": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bullet_tick",
+      "production_harness": "tools/runtime-compat/oop_movement.c::check_bullet_tick",
+      "comparator": "tools/pascal-compat/compare-bullet-sound.js",
+      "output": {
+        "path": "build/pascal-compat-bullet-sound/BULLETPR.OUT",
+        "bytes": 800,
+        "sha256": "488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7",
+        "retained": false
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 187975,
+        "sha256": "7509A533B7CF43DC98052C493EA2E814305212B6E9FD10C5EF075C11CAC857C1",
+        "retained": false
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BulletSoundOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_pascal_invocation": "TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\\ZZT.PAS > ENGINE.LOG; TPC.EXE /B /EBIN /UBIN BULLETPR.PAS > BULLETPR.LOG; BIN\\BULLETPR.EXE",
+      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018",
+        "android_ndk_clang": "18.0.3"
+      },
+      "source_sha256": {
+        "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "clean_production_zoo_elements_c": "02DB24F38E1EA76383CA0847AFC7D2AD86650FA792999E2691D651EADA030EEF",
+        "BULLETPR_PAS": "B5578729293DABB500AF7375DB8514E041AB69EF48A1B9AE125986A786A36188",
+        "compare_bullet_sound_js": "3076698F00770AF1E21C7267619040F3D5CED58B948D4B9B4FDACFD8BB2D424E",
+        "oop_movement_c": "6C4F2AF0FB6610EA3378E283158FF3F57740F196FC8E6ACCEEB26738004F83F1",
+        "runtime_run_js": "9A151EA1FA2B3680C667A7C46CBBEE34D60EB4B8306C51342E6D5760B23FFC4F",
+        "pascal_verify_ps1": "F6610B405C865EBF2CFA913819F4BDEFC4B3FB0902458546624EAE4C4622D62A",
+        "runtime_verify_ps1": "4C530B93AFA7754184EEB39EE65A0D5E4395E96DE0452BBF18B5D9C9929021D2"
+      },
+      "staging_interventions": [
+        "The focused runner staged the reconstructed sources under ignored build output; no reference gameplay semantics were patched.",
+        "BULLETPR directly invoked the original ElementDefs[E_BULLET].TickProc(1) with deterministic board state.",
+        "The production capture invoked the actual LibZoo bullet tick callback.",
+        "The production test fixture seeded neighboring up/down empty cells with Pascal color 112 after the first comparison identified fixture-only zero-color defaults; engine source remained unchanged.",
+        "Only deterministic output capture and fixture initialization were changed; logical sound queue bytes are compared and physical sound is excluded."
+      ],
+      "tested_source_revision": "dc42e3ef4df433dda92e7aba8349149c379c499a",
+      "tested_source_tree_sha": "b235c83ae87b1a8661237777c5e591f35e4ec619",
+      "published_source_commit": "11da7ae58b371c54fa2959d44708e087a9f620d2",
+      "published_source_tree_sha": "b235c83ae87b1a8661237777c5e591f35e4ec619",
+      "publication_verified_through_github_integration": true,
+      "acceptance_case_status_changed": false,
+      "integrated_fixture_credit": false,
+      "complete_clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-bullet-tick-sound.md"
     }
   }
 }
