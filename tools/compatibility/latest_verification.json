@@ -2401,7 +2401,7 @@
       "E2-08-AC003 supplemental D/DP Bomb-tick comparison passed five cases and 115/115 captured state/sound fields on local source 807d7e7a9286b7ac8005c95633bd9ec36282ce64 (tree 5528a91041eea5c569804bb7fc40923d1e14d323), published mirror 2cc5763eaa2300dc37e76bf89fcc385fe87fc118. Negative byte input wraps to 254 and queues [248,1]; the warning melody is unverified because this probe retains SoundIsPlaying=true and the sound queue rejects it. Focused direct Pascal build/run, runtime suite, and comparator passed. AC003 remains partial; frozen 54-case count, last full-clean totals, and E2-10 fixture count are unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.",
       "Follow-up E2-08-AC003 D/DP Bomb-tick comparison passed 5/5 cases and 115/115 fields with the warning sound isolated from prior playback. The complete six-note priority-1 warning melody [96,1,80,1,64,1,48,1,32,1,16,1] now matches; the negative byte input still wraps to 254 and queues [248,1]. Focused direct Pascal, runtime suite, and comparator passed. No engine gameplay source changed; AC003 stays partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local test commit f3a240dd756f19af60dc306f1a2016eed887c6a4 (tree e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5), published mirror 80fbd31a1c0c59fc9971310f30b01e5f73346735. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.",
       "E2-08-AC003 supplemental door-sound D/DP probe passed all 17 locked/open routes and 272/272 sound priority, length, and cue-byte fields. The broader capture matched 388/391 fields; three Black-door message-length differences (direct Pascal 58, LibZoo 25/27) remain open under E2-04-AC003 because ColorNames is indexed at 0 outside its declared 1..7 range. Focused direct Pascal compile/run, full runtime suite, and scoped sound comparator exited 0; no clean-suite or E2-10 credit. Local test commit ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9 was published as 7ccbb91a02707a27beee2bfffaeda12361d390c6 and line-ending synchronized at 323291da021ad2bd7febbb4600bbad204329d4bb with the same local tree. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md.",
-      "E2-04-AC003 follow-up: the direct TP 5.5/production message differential now matches all 17 door branches (1,054/1,054 fields) and both Black-key branches (126/126); door sound/callback capture matches 391/391 fields including 272/272 sound fields. Captures repeat in two fresh DOSBox-X sessions. Windows x64 build and CTest pass 3/3; Android assembleDebug succeeds. The authentic shipped ZZT.EXE check remains open, the frozen inventory stays at 54, blockers stay 2/11, and no clean-suite or E2-10 credit is added. Local commit eafe64c619953a6fafd4fd39b5bfd5ff694158f8 (tree ed7e7272a4cac272e2c76286d13bf4fef3ef9149) is published as GitHub mirror e95c8bc217ffaa06046b80eb0995d0c4f67fac54. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md."
+      "E2-04-AC003 follow-up: direct TP 5.5/production evidence now includes 16/16 ElementKeyTouch first-pickup/duplicate cases across key indices 0..7, with 1,040/1,040 state and message fields and byte-identical output across two fresh DOSBox-X sessions. Existing door (17/17 branches, 1,054/1,054 message fields, 272/272 sound fields, 391/391 full callback fields) and Black-key (2/2, 126/126 fields) comparisons remain green. Focused direct Pascal, runtime suite, and differential exited 0; this adds neither clean-suite nor E2-10 credit. The authentic shipped ZZT.EXE check and broader callback inventory remain open. Local probe commit e7a0290db269260151e230efe65ef7ba436cdf98 (tree a95e617acd52c1043b2d842a7193cc019ef3f36f) is published as mirror 164edc00d40e952b95adc0ba93f430a6224c6dad. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -9239,6 +9239,17 @@
         "fields_total": 126,
         "fresh_session_repeat_bytes_identical": true
       },
+      "all_key_color_messages": {
+        "probe": "ElementDefs[E_KEY].TouchProc",
+        "key_indices": "0..7",
+        "branches": ["first pickup", "already-owned duplicate"],
+        "cases_matched": 16,
+        "cases_total": 16,
+        "fields_matched": 1040,
+        "fields_total": 1040,
+        "fresh_session_repeat_fields_matched": 1040,
+        "result": "passed"
+      },
       "door_sound_and_callback": {
         "cases_matched": 17,
         "cases_total": 17,
@@ -9263,10 +9274,15 @@
           "bytes": 415,
           "sha256": "AED5CF6403DC524122B86800A4A723471F79126FA4452B10968A9461CD8A2B20"
         },
+        "all_key_color_messages": {
+          "path": "build/pascal-compat-door-sound/KEYTXT.OUT",
+          "bytes": 3033,
+          "sha256": "13B93D7A9EC297E22CA1C1F166D89C3693AF6F0513A4A4142CBCA91BFD771C9B"
+        },
         "production_wasm": {
           "path": "build/runtime-compatibility/oop_movement.wasm",
           "bytes": 189960,
-          "sha256": "08D432C760082B080C9544B9C2C737B3725AA385029C87E0B726EDFEBEF46E4D"
+          "sha256": "83F4D3E92149953B4C9B30D5FF922EFD14A8E9DDA314E0ED1E4B6CA03F057AA3"
         },
         "repeat_outputs_identical": true
       },
@@ -9291,21 +9307,28 @@
         "compare-black-key-message.js": "072ABC412A48D700ACCA232445362FE9CDFC5B04811EA9461E051B4E81BAEA19",
         "oop_movement.c": "3A8EB7836D76CA1A740818CF4717AB8BE65A0F442679DAD9CBBD018D888ED5B4"
       },
+      "key_touch_probe_source_sha256": {
+        "DOORPRB.PAS": "A7DD3B7D561CDC188489DE35C182CF7E9C880AA333F66328364A423E9D759A6C",
+        "compare-key-touch-message.js": "63504A16AB892F776F77A7C7A61EB7DEB4467C82D6F4C178ECC8882E3C6BA030",
+        "oop_movement.c": "12C109E9CB56C0590C2D26F27E1EFDA075BD8986FC02DD7C5DE5B1BCF9B11DC2",
+        "runtime-compat-verify.ps1": "0D0DBBFEB82C4238F289C2012D38A17D31958351D2E5BABBA67AB75CB70DC311",
+        "pascal-compat-verify.ps1": "A4D0FA9A2E83A61B8BB4E38D4FAE87960B9CE46074A832D40D8D198951F4A707"
+      },
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DoorSoundOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
       "direct_pascal_invocation": "TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\\ZZT.PAS; TPC.EXE /B /EBIN /UBIN DOORPRB.PAS; BIN\\DOORPRB.EXE in two fresh DOSBox-X sessions",
       "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
       "staging_interventions": [
         "The probe directly calls the original reconstructed ElementDefs[E_DOOR].TouchProc and ElementDefs[E_KEY].TouchProc routines; Pascal gameplay units were not modified.",
-        "The probe controls key index, Gems, tile, board, and logical sound queue inputs to reach each branch, then writes message length and all 58 bytes to capture files.",
+        "The probe controls key index 0..7, Gems, key ownership, tile, board, and logical sound queue inputs to reach each first-pickup and already-owned branch, then writes state, message length, and all 58 bytes to capture files.",
         "The same compiled probe binary was run in two fresh DOSBox-X sessions; the message capture outputs were byte-identical.",
         "Production uses matching fixture state and logical sound queue state. The exact bytes are measured as compiled behavior, not inferred from source alone.",
         "No authentic shipped ZZT.EXE was run, so the compiled alias remains unverified against the original release binary."
       ],
-      "source_revision": "eafe64c619953a6fafd4fd39b5bfd5ff694158f8",
-      "source_tree_sha": "ed7e7272a4cac272e2c76286d13bf4fef3ef9149",
-      "published_source_commit": "e95c8bc217ffaa06046b80eb0995d0c4f67fac54",
-      "published_source_tree_sha": "ed7e7272a4cac272e2c76286d13bf4fef3ef9149",
-      "remote_parent": "da96664d8f87d9a27725fae41ff51e3df3ca9e47",
+      "source_revision": "e7a0290db269260151e230efe65ef7ba436cdf98",
+      "source_tree_sha": "a95e617acd52c1043b2d842a7193cc019ef3f36f",
+      "published_source_commit": "164edc00d40e952b95adc0ba93f430a6224c6dad",
+      "published_source_tree_sha": "a95e617acd52c1043b2d842a7193cc019ef3f36f",
+      "remote_parent": "33f4a92e6a5afc9fd159f1ba39b791183c3b047a",
       "publication_verified_through_github_integration": true,
       "platform_builds": {
         "windows": {
@@ -9338,6 +9361,7 @@
         "from": "pending",
         "to": "partial"
       },
+      "latest_probe_changed_acceptance_status": false,
       "inventory_scope_changed": false,
       "inventory_case_count_before_and_after": 54
     },

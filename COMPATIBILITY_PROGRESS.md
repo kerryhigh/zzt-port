@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1410**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1409**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -85,14 +85,14 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 7 | 3 | 213 |
 | Element callback routines | 58 | 2 | 0 | 56 |
-| Pascal branch sites | 991 | 18 | 12 | 961 |
+| Pascal branch sites | 991 | 19 | 12 | 960 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 11 | 10 | -10 |
 
-Total unclassified source inventory entries: **1410**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1409**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -412,8 +412,9 @@ Total unclassified source inventory entries: **1410**; explicitly excluded: **27
 ### Current development attempt
 
 - Focused `E2-04-AC003` D/DP comparison: door messages 17/17 branches and 1054/1054 fields; Black-key messages 2/2 branches and 126/126 fields. Result: passed_reconstructed_pascal_and_production; shipped_dos_executable_pending.
+- `ElementKeyTouch` all-color differential: 16/16 first-pickup/duplicate branches and 1040/1040 state/message fields match; fresh-session repeat fields 1040/1040.
 - Direct Pascal output repeated across 2 fresh DOSBox-X sessions; door sounds 272/272 fields and full door callbacks 391/391 fields. The authentic shipped DOS executable remains unverified; no clean-suite or E2-10 credit.
-- Shared API builds: Windows CTest 3/3 passed; Android assembleDebug exit 0. Local source `eafe64c619953a6fafd4fd39b5bfd5ff694158f8`; published mirror [`e95c8bc217ffaa06046b80eb0995d0c4f67fac54`](https://github.com/kerryhigh/zzt-port/commit/e95c8bc217ffaa06046b80eb0995d0c4f67fac54).
+- Shared API builds: Windows CTest 3/3 passed at `eafe64c619953a6fafd4fd39b5bfd5ff694158f8`; Android assembleDebug exit 0 at `eafe64c619953a6fafd4fd39b5bfd5ff694158f8`. Current focused-probe code `e7a0290db269260151e230efe65ef7ba436cdf98` is published as [`164edc00d40e952b95adc0ba93f430a6224c6dad`](https://github.com/kerryhigh/zzt-port/commit/164edc00d40e952b95adc0ba93f430a6224c6dad).
 - Evidence: [`tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md`](tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md).
 
 ### Supplemental E2-08-AC003 SoundQueue matrix
@@ -496,6 +497,6 @@ Total unclassified source inventory entries: **1410**; explicitly excluded: **27
 - E2-08-AC003 supplemental D/DP Bomb-tick comparison passed five cases and 115/115 captured state/sound fields on local source 807d7e7a9286b7ac8005c95633bd9ec36282ce64 (tree 5528a91041eea5c569804bb7fc40923d1e14d323), published mirror 2cc5763eaa2300dc37e76bf89fcc385fe87fc118. Negative byte input wraps to 254 and queues [248,1]; the warning melody is unverified because this probe retains SoundIsPlaying=true and the sound queue rejects it. Focused direct Pascal build/run, runtime suite, and comparator passed. AC003 remains partial; frozen 54-case count, last full-clean totals, and E2-10 fixture count are unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.
 - Follow-up E2-08-AC003 D/DP Bomb-tick comparison passed 5/5 cases and 115/115 fields with the warning sound isolated from prior playback. The complete six-note priority-1 warning melody [96,1,80,1,64,1,48,1,32,1,16,1] now matches; the negative byte input still wraps to 254 and queues [248,1]. Focused direct Pascal, runtime suite, and comparator passed. No engine gameplay source changed; AC003 stays partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local test commit f3a240dd756f19af60dc306f1a2016eed887c6a4 (tree e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5), published mirror 80fbd31a1c0c59fc9971310f30b01e5f73346735. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.
 - E2-08-AC003 supplemental door-sound D/DP probe passed all 17 locked/open routes and 272/272 sound priority, length, and cue-byte fields. The broader capture matched 388/391 fields; three Black-door message-length differences (direct Pascal 58, LibZoo 25/27) remain open under E2-04-AC003 because ColorNames is indexed at 0 outside its declared 1..7 range. Focused direct Pascal compile/run, full runtime suite, and scoped sound comparator exited 0; no clean-suite or E2-10 credit. Local test commit ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9 was published as 7ccbb91a02707a27beee2bfffaeda12361d390c6 and line-ending synchronized at 323291da021ad2bd7febbb4600bbad204329d4bb with the same local tree. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md.
-- E2-04-AC003 follow-up: the direct TP 5.5/production message differential now matches all 17 door branches (1,054/1,054 fields) and both Black-key branches (126/126); door sound/callback capture matches 391/391 fields including 272/272 sound fields. Captures repeat in two fresh DOSBox-X sessions. Windows x64 build and CTest pass 3/3; Android assembleDebug succeeds. The authentic shipped ZZT.EXE check remains open, the frozen inventory stays at 54, blockers stay 2/11, and no clean-suite or E2-10 credit is added. Local commit eafe64c619953a6fafd4fd39b5bfd5ff694158f8 (tree ed7e7272a4cac272e2c76286d13bf4fef3ef9149) is published as GitHub mirror e95c8bc217ffaa06046b80eb0995d0c4f67fac54. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.
+- E2-04-AC003 follow-up: direct TP 5.5/production evidence now includes 16/16 ElementKeyTouch first-pickup/duplicate cases across key indices 0..7, with 1,040/1,040 state and message fields and byte-identical output across two fresh DOSBox-X sessions. Existing door (17/17 branches, 1,054/1,054 message fields, 272/272 sound fields, 391/391 full callback fields) and Black-key (2/2, 126/126 fields) comparisons remain green. Focused direct Pascal, runtime suite, and differential exited 0; this adds neither clean-suite nor E2-10 credit. The authentic shipped ZZT.EXE check and broader callback inventory remain open. Local probe commit e7a0290db269260151e230efe65ef7ba436cdf98 (tree a95e617acd52c1043b2d842a7193cc019ef3f36f) is published as mirror 164edc00d40e952b95adc0ba93f430a6224c6dad. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

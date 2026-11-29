@@ -398,14 +398,19 @@ def main() -> None:
     if colorname_alias:
         door_messages = colorname_alias.get("door_messages", {})
         key_messages = colorname_alias.get("black_key_messages", {})
+        all_key_messages = colorname_alias.get("all_key_color_messages", {})
         door_sound = colorname_alias.get("door_sound_and_callback", {})
+        platform_builds = colorname_alias.get("platform_builds", {})
+        windows_build = platform_builds.get("windows", {})
+        android_build = platform_builds.get("android", {})
         lines.extend([
             "",
             "### Current development attempt",
             "",
             f"- Focused `{colorname_alias.get('acceptance_case', 'unclassified')}` D/DP comparison: door messages {door_messages.get('cases_matched', 'not recorded')}/{door_messages.get('cases_total', 'not recorded')} branches and {door_messages.get('fields_matched', 'not recorded')}/{door_messages.get('fields_total', 'not recorded')} fields; Black-key messages {key_messages.get('cases_matched', 'not recorded')}/{key_messages.get('cases_total', 'not recorded')} branches and {key_messages.get('fields_matched', 'not recorded')}/{key_messages.get('fields_total', 'not recorded')} fields. Result: {colorname_alias.get('result', 'not recorded')}.",
+            f"- `ElementKeyTouch` all-color differential: {all_key_messages.get('cases_matched', 'not recorded')}/{all_key_messages.get('cases_total', 'not recorded')} first-pickup/duplicate branches and {all_key_messages.get('fields_matched', 'not recorded')}/{all_key_messages.get('fields_total', 'not recorded')} state/message fields match; fresh-session repeat fields {all_key_messages.get('fresh_session_repeat_fields_matched', 'not recorded')}/{all_key_messages.get('fields_total', 'not recorded')}.",
             f"- Direct Pascal output repeated across {colorname_alias.get('direct_pascal_sessions', 'not recorded')} fresh DOSBox-X sessions; door sounds {door_sound.get('sound_fields_matched', 'not recorded')}/{door_sound.get('sound_fields_total', 'not recorded')} fields and full door callbacks {door_sound.get('callback_fields_matched', 'not recorded')}/{door_sound.get('callback_fields_total', 'not recorded')} fields. The authentic shipped DOS executable remains unverified; no clean-suite or E2-10 credit.",
-            f"- Shared API builds: Windows CTest {colorname_alias.get('platform_builds', {}).get('windows', {}).get('ctest_passed', 'not recorded')}/{colorname_alias.get('platform_builds', {}).get('windows', {}).get('ctest_total', 'not recorded')} passed; Android assembleDebug exit {colorname_alias.get('platform_builds', {}).get('android', {}).get('exit_code', 'not recorded')}. Local source `{colorname_alias.get('source_revision', 'not recorded')}`; published mirror [`{colorname_alias.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{colorname_alias.get('published_source_commit', 'not recorded')}).",
+            f"- Shared API builds: Windows CTest {windows_build.get('ctest_passed', 'not recorded')}/{windows_build.get('ctest_total', 'not recorded')} passed at `{windows_build.get('source_revision', 'source revision not recorded')}`; Android assembleDebug exit {android_build.get('exit_code', 'not recorded')} at `{android_build.get('source_revision', 'source revision not recorded')}`. Current focused-probe code `{colorname_alias.get('source_revision', 'not recorded')}` is published as [`{colorname_alias.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{colorname_alias.get('published_source_commit', 'not recorded')}).",
             f"- Evidence: [`{colorname_alias.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md).",
         ])
     elif development_attempt:

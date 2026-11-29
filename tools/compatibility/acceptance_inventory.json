@@ -893,8 +893,10 @@
         "tools/pascal-compat/DOORPRB.PAS",
         "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
         "tools/runtime-compat/oop_movement.c::run_black_key_message_capture_checks",
+        "tools/runtime-compat/oop_movement.c::run_key_touch_message_capture_checks",
         "tools/pascal-compat/compare-door-message.js",
         "tools/pascal-compat/compare-black-key-message.js",
+        "tools/pascal-compat/compare-key-touch-message.js",
         "tools/pascal-compat/compare-door-sound.js"
       ],
       "oracle_output": {
@@ -908,13 +910,18 @@
           "fields": "126/126",
           "sha256": "AED5CF6403DC524122B86800A4A723471F79126FA4452B10968A9461CD8A2B20"
         },
+        "all_key_color_messages": {
+          "cases": "16/16",
+          "fields": "1040/1040",
+          "sha256": "13B93D7A9EC297E22CA1C1F166D89C3693AF6F0513A4A4142CBCA91BFD771C9B"
+        },
         "door_sound_and_full_callback": {
           "sound_fields": "272/272",
           "callback_fields": "391/391"
         },
         "direct_output_repeat_sessions": 2
       },
-      "verification_result": "Partial D/DP evidence: the reconstructed Turbo Pascal 5.5 outputs repeat in two fresh DOSBox-X sessions; production matches all captured Black-key and door message bytes, door sound fields, and full door callback fields. S explains the 1-based ColorNames declaration but does not define the out-of-range bytes. An authentic shipped ZZT.EXE comparison, remaining callback cases, and the complete E2-04 interaction gate remain open.",
+      "verification_result": "Partial D/DP evidence: the reconstructed Turbo Pascal 5.5 outputs repeat in two fresh DOSBox-X sessions; production matches all 16 first-pickup/duplicate key-color branches, captured Black-key and door message bytes, door sound fields, and full door callback fields. S explains the 1-based ColorNames declaration but does not define the out-of-range bytes. An authentic shipped ZZT.EXE comparison, remaining callback cases, and the complete E2-04 interaction gate remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -7308,9 +7315,12 @@
         "test_fixture": [
           "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_KEY].TouchProc (Black first pickup and duplicate)",
           "tools/runtime-compat/oop_movement.c::run_black_key_message_capture_checks",
-          "tools/pascal-compat/compare-black-key-message.js"
+          "tools/pascal-compat/compare-black-key-message.js",
+          "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_KEY].TouchProc (indices 0..7, first pickup and duplicate)",
+          "tools/runtime-compat/oop_movement.c::run_key_touch_message_capture_checks",
+          "tools/pascal-compat/compare-key-touch-message.js"
         ],
-        "verification_result": "partial: the directly compiled reconstructed Pascal and production Black-key first-pickup/duplicate messages match 2/2 branches and 126/126 fields, including Gems and tile state. Other key colors/interaction routes and the authentic shipped executable remain unverified.",
+        "verification_result": "partial: direct reconstructed-Pascal and production comparisons match all eight key indices (0..7), both first-pickup/duplicate outcomes, and 1040/1040 captured state/message fields; Black-key bytes also match separately in 2/2 cases. Broader touch interactions and the authentic shipped executable remain unverified.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch",
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_display_pascal_color_zero_message",
@@ -7323,6 +7333,14 @@
           "repeat_sessions": 2,
           "branches_matched": 2,
           "production_fields_matched": 126
+        },
+        "additional_oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-door-sound/KEYTXT.OUT",
+          "bytes": 3033,
+          "sha256": "13B93D7A9EC297E22CA1C1F166D89C3693AF6F0513A4A4142CBCA91BFD771C9B",
+          "repeat_sessions": 2,
+          "branches_matched": 16,
+          "production_fields_matched": 1040
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
         "last_evidence_date": "2026-11-29"
@@ -12938,9 +12956,14 @@
         "routine": "ElementKeyTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1048",
         "source_text": "if World.Info.Keys[key] then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_KEY].TouchProc indices 0..7, first-pickup and duplicate outcomes",
+          "tools/pascal-compat/compare-key-touch-message.js"
+        ],
+        "verification_result": "Both outcomes directly execute for every key index 0..7; 16/16 cases and 1040/1040 recorded fields match the production callback. Broader interactions and authentic shipped-binary behavior remain open.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1068",
