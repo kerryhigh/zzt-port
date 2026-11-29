@@ -9480,9 +9480,52 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1090"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/PASSAGE.PAS",
+          "tools/pascal-compat/BOARDPASSIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::board-neighbors-passages",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_neighbor_passage_checks",
+          "tools/compatibility/integrated_replay_fixture_manifest.json::E2-10-F05",
+          "tools/compatibility/evidence/2026-11-29-e2-04-passage-touch-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-25-e2-10-board-neighbor-passages.md"
+        ],
+        "verification_result": "Partial: existing direct Pascal PASSAGE.PAS invokes ElementPassageTouch for a matching-color last-match transition. Existing E2-10-F05 drives the callback through the real GamePlayLoop and production zoo_tick: 15 checkpoints / 51,562 fields, six logical cycles / 20,693 fields, 66 sound fields, 24,024 ordered effective cell-write fields, 896 stable save bytes, and 1,556 stable round-trip bytes all match. The separate 834/835 redundant same-value redraw count is classified under the existing cadence contract. Other colors, no-match behavior, boundary/destination edge cases, and broader interactions remain open. Existing clean-run evidence was reused; no new D, DP, or I credit.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_passage_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_passage_teleport/zoo_board_change/zoo_board_enter/zoo_tick",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_neighbor_passage_checks"
+        ],
+        "oracle_probe": "tools/pascal-compat/PASSAGE.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/PASSAGE.OUT",
+          "bytes": 181,
+          "sha256": "8508b27f6f2086311489d3594e12c30de551001d7617e75058a9bf7666bcfc82",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_class": "D+DP+I",
+          "integrated_fixture": "E2-10-F05",
+          "integrated_checkpoints": 15,
+          "integrated_state_fields_matched": 51562,
+          "integrated_state_field_differences": 0,
+          "logical_cycles_matched": 6,
+          "logical_cycle_fields_matched": 20693,
+          "logical_cycle_field_differences": 0,
+          "sound_event_fields_matched": 66,
+          "sound_event_field_differences": 0,
+          "ordered_cell_write_fields_matched": 24024,
+          "ordered_cell_write_field_differences": 0,
+          "stable_save_bytes_matched": 896,
+          "stable_save_byte_differences": 0,
+          "stable_roundtrip_bytes_matched": 1556,
+          "stable_roundtrip_byte_differences": 0,
+          "redundant_same_value_writes": {
+            "pascal": 834,
+            "production": 835,
+            "classification": "environment-dependent polling/render cadence; no cell-state difference"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-passage-touch-cross-reference.md"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTPLAYERTICK",
