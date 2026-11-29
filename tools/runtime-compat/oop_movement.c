@@ -27,6 +27,7 @@ static int16_t bullet_tick_outputs[11 * 32];
 static int16_t bomb_touch_outputs[3 * 28];
 static int16_t torch_touch_message_outputs[19];
 static int16_t torch_touch_repeat_outputs[16];
+static int16_t item_touch_outputs[4 * 19];
 static int16_t energizer_touch_state_outputs[2 * 18];
 static int16_t energizer_touch_message_outputs[2 * 30];
 static int16_t energizer_touch_sound_outputs[2 * 112];
@@ -3831,6 +3832,72 @@ uint32_t torch_touch_message_output_ptr(void) {
 
 uint32_t torch_touch_repeat_output_ptr(void) {
 	return (uint32_t) (uintptr_t) torch_touch_repeat_outputs;
+}
+
+static int capture_item_touch_case(int row, uint8_t element, int16_t ammo,
+	int16_t gems, int16_t health, int16_t score, uint16_t expected_sidebar_flags) {
+	int16_t dx = 0;
+	int16_t dy = 0;
+	int16_t *out = &item_touch_outputs[row * 19];
+	int i;
+
+	reset_movement_state("");
+	state.game_state = GS_PLAY;
+	state.func_draw_sidebar = test_sidebar_update;
+	state.world.info.ammo = ammo;
+	state.world.info.gems = gems;
+	state.world.info.health = health;
+	state.world.info.score = score;
+	state.board.tiles[10][10].element = element;
+	state.board.tiles[10][10].color = 0x2F;
+	state.msg_flags.ammo = false;
+	state.msg_flags.gem = false;
+	state.sound.current_priority = -1;
+	state.sound.buffer_len = 0;
+	sidebar_update_count = 0;
+	sidebar_update_flags = 0;
+
+	zoo_element_defs[element].touch_func(&state, 10, 10, 0, &dx, &dy);
+
+	*out++ = state.world.info.ammo;
+	*out++ = state.world.info.gems;
+	*out++ = state.world.info.health;
+	*out++ = state.world.info.score;
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	*out++ = (element == ZOO_E_AMMO) ? state.msg_flags.ammo : state.msg_flags.gem;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < 8; i++) {
+		*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
+	}
+	*out++ = dx;
+	*out++ = dy;
+
+	if (state.board.tiles[10][10].element != ZOO_E_EMPTY
+		|| state.board.tiles[10][10].color != 0x2F) return 1;
+	if (sidebar_update_count != 1 || sidebar_update_flags != expected_sidebar_flags) return 2;
+	if (dx != 0 || dy != 0 || state.sound.current_priority != 2) return 3;
+	return 0;
+}
+
+int32_t run_item_touch_capture_checks(void) {
+	int result;
+	result = capture_item_touch_case(0, ZOO_E_AMMO, 7, 0, 100, 50, ZOO_SIDEBAR_UPDATE_AMMO);
+	if (result != 0) return 10 + result;
+	result = capture_item_touch_case(1, ZOO_E_AMMO, 32765, 0, 100, 50, ZOO_SIDEBAR_UPDATE_AMMO);
+	if (result != 0) return 20 + result;
+	result = capture_item_touch_case(2, ZOO_E_GEM, 0, 7, 100, 50,
+		ZOO_SIDEBAR_UPDATE_GEMS | ZOO_SIDEBAR_UPDATE_HEALTH | ZOO_SIDEBAR_UPDATE_SCORE);
+	if (result != 0) return 30 + result;
+	result = capture_item_touch_case(3, ZOO_E_GEM, 0, 32767, -2, 32760,
+		ZOO_SIDEBAR_UPDATE_GEMS | ZOO_SIDEBAR_UPDATE_HEALTH | ZOO_SIDEBAR_UPDATE_SCORE);
+	if (result != 0) return 40 + result;
+	return 0;
+}
+
+uint32_t item_touch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) item_touch_outputs;
 }
 
 static void reset_terrain_touch_scene(int element, uint8_t color) {

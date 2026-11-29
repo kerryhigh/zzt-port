@@ -11,6 +11,7 @@ param(
 	[switch]$BulletSoundOnly,
 	[switch]$DoorSoundOnly,
 	[switch]$BombTouchOnly,
+	[switch]$ItemTouchOnly,
 	[switch]$TorchTouchOnly,
 	[switch]$EnergizerTouchOnly,
 	[switch]$TerrainTouchOnly,
@@ -886,6 +887,40 @@ if ($BombTouchOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused Bomb touch and tick direct Pascal and D/DP comparisons passed.'
+	return
+}
+
+if ($ItemTouchOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ITEMDIF.PAS') -Destination (Join-Path $stageRoot 'ITEMDIF.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Ammo/Gem-touch probe.'
+	Invoke-DosboxSession 'ITEM-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the focused direct Turbo Pascal Ammo/Gem-touch probe.'
+	Invoke-DosboxSession 'ITEM-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN ITEMDIF.PAS > ITEMDIF.LOG',
+		'BIN\ITEMDIF.EXE'
+	) '3000'
+	$itemOutput = Join-Path $stageRoot 'ITEMDIF.OUT'
+	if (-not (Test-Path -LiteralPath $itemOutput -PathType Leaf)) {
+		throw "Focused Ammo/Gem-touch probe did not write ITEMDIF.OUT. See $stageRoot\ITEM-ONLY.LOG."
+	}
+
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-item-touch.js' `
+			$itemOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Ammo/Gem-touch comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused Ammo/Gem-touch direct Pascal and D/DP comparison passed.'
 	return
 }
 
