@@ -7991,7 +7991,7 @@
           "tools/pascal-compat/compare-item-message.js",
           "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks"
         ],
-        "verification_result": "partial: three direct reconstructed-Pascal/production routes match 98/98 fields for normal, signed-wrap, and first-use-message Ammo pickup. The first-use route matches 60/60 fields including message bytes and timer-stat insertion. Repeated touch through a live message lifecycle, ordered sidebar cell writes, and integrated gameplay interactions remain open.",
+        "verification_result": "partial: four direct reconstructed-Pascal/production routes match 158/158 fields for normal, signed-wrap, first-use-message, and repeated-pickup Ammo behavior. The first-use and repeated routes match 120/120 fields, including exact retained message bytes and timer-stat state. Timer tick/expiry, ordered sidebar cell writes, and integrated gameplay interactions remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch"
         ],
@@ -7999,32 +7999,43 @@
           "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
           "bytes": 235,
           "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
-          "matched_cases": 3,
-          "total_cases": 3,
-          "production_fields_matched": 98,
-          "production_fields_total": 98,
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 158,
+          "production_fields_total": 158,
           "case_names": [
             "ammo",
             "ammo-overflow",
-            "ammo-message"
+            "ammo-message",
+            "ammo-repeat"
           ],
           "comparison_class": "D+DP",
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 199691,
-            "sha256": "00A1DD0999D098F23E3C9BEBD7E959FD212E04CF28B40889605D6C61FC26ABF6"
+            "bytes": 200606,
+            "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
           },
           "additional_oracle_output": {
             "probe": "tools/pascal-compat/ITEMMSG.PAS",
             "direct_pascal_file": "build/pascal-compat-verification/ITEMMSG.OUT",
-            "bytes": 398,
-            "sha256": "A309CB07A36CD7EBC7181B9C8272FD12B39854ED9A327D01CF4AF22D98394B1A",
+            "bytes": 792,
+            "sha256": "5B11E90AE9200045ECE1DB93F939BF2042880D1DF09DA5E3448322B53FF6B491",
             "production_capture": {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 199691,
-              "sha256": "00A1DD0999D098F23E3C9BEBD7E959FD212E04CF28B40889605D6C61FC26ABF6"
+              "bytes": 200606,
+              "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
             },
-            "comparison_class": "D+DP"
+            "comparison_class": "D+DP",
+            "probe_cases_matched": 4,
+            "probe_cases_total": 4,
+            "probe_fields_matched": 212,
+            "probe_fields_total": 212,
+            "case_names": [
+              "ammo-message",
+              "ammo-repeat"
+            ],
+            "fields_matched": 120,
+            "fields_total": 120
           }
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
@@ -8579,7 +8590,7 @@
           "tools/pascal-compat/compare-item-message.js",
           "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks"
         ],
-        "verification_result": "partial: three direct reconstructed-Pascal/production routes match 84/84 fields for normal, signed-wrap, and first-use-message Gem pickup. The first-use route matches 46/46 fields including message bytes and timer-stat insertion. Repeated touch through a live message lifecycle, ordered sidebar cell writes, and integrated gameplay interactions remain open.",
+        "verification_result": "partial: four direct reconstructed-Pascal/production routes match 130/130 fields for normal, signed-wrap, first-use-message, and repeated-pickup Gem behavior. The first-use and repeated routes match 92/92 fields, including exact retained message bytes and timer-stat state. Timer tick/expiry, ordered sidebar cell writes, and integrated gameplay interactions remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch"
         ],
@@ -8587,32 +8598,43 @@
           "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
           "bytes": 235,
           "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
-          "matched_cases": 3,
-          "total_cases": 3,
-          "production_fields_matched": 84,
-          "production_fields_total": 84,
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 130,
+          "production_fields_total": 130,
           "case_names": [
             "gem",
             "gem-overflow",
-            "gem-message"
+            "gem-message",
+            "gem-repeat"
           ],
           "comparison_class": "D+DP",
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 199691,
-            "sha256": "00A1DD0999D098F23E3C9BEBD7E959FD212E04CF28B40889605D6C61FC26ABF6"
+            "bytes": 200606,
+            "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
           },
           "additional_oracle_output": {
             "probe": "tools/pascal-compat/ITEMMSG.PAS",
             "direct_pascal_file": "build/pascal-compat-verification/ITEMMSG.OUT",
-            "bytes": 398,
-            "sha256": "A309CB07A36CD7EBC7181B9C8272FD12B39854ED9A327D01CF4AF22D98394B1A",
+            "bytes": 792,
+            "sha256": "5B11E90AE9200045ECE1DB93F939BF2042880D1DF09DA5E3448322B53FF6B491",
             "production_capture": {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 199691,
-              "sha256": "00A1DD0999D098F23E3C9BEBD7E959FD212E04CF28B40889605D6C61FC26ABF6"
+              "bytes": 200606,
+              "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
             },
-            "comparison_class": "D+DP"
+            "comparison_class": "D+DP",
+            "probe_cases_matched": 4,
+            "probe_cases_total": 4,
+            "probe_fields_matched": 212,
+            "probe_fields_total": 212,
+            "case_names": [
+              "gem-message",
+              "gem-repeat"
+            ],
+            "fields_matched": 92,
+            "fields_total": 92
           }
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
@@ -15025,7 +15047,7 @@
           "tools/pascal-compat/compare-item-message.js",
           "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks"
         ],
-        "verification_result": "partial: direct D/DP comparisons now cover both true and false outcomes of this message-flag branch; the first-use ammo-message route matches 60/60 captured fields, including exact message bytes and timer-stat insertion. Repeated-touch lifecycle, ordered sidebar cell writes, and integrated gameplay remain open.",
+        "verification_result": "partial: direct D/DP comparisons cover true and false outcomes of this message-flag branch; first-use and repeated ammo routes match 120/120 captured fields, retaining exact message bytes and timer-stat state. Timer tick/expiry, ordered sidebar cell writes, and integrated gameplay remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch"
         ],
@@ -15034,28 +15056,34 @@
           "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
           "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
           "case_names": [
-            "ammo",
-            "ammo-overflow"
+            "ammo-message",
+            "ammo-repeat"
           ],
-          "fields_matched": 38,
+          "fields_matched": 158,
           "comparison_class": "D+DP",
           "additional_oracle_output": {
             "probe": "tools/pascal-compat/ITEMMSG.PAS",
             "direct_pascal_file": "build/pascal-compat-verification/ITEMMSG.OUT",
-            "bytes": 398,
-            "sha256": "A309CB07A36CD7EBC7181B9C8272FD12B39854ED9A327D01CF4AF22D98394B1A",
+            "bytes": 792,
+            "sha256": "5B11E90AE9200045ECE1DB93F939BF2042880D1DF09DA5E3448322B53FF6B491",
             "production_capture": {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 199691,
-              "sha256": "00A1DD0999D098F23E3C9BEBD7E959FD212E04CF28B40889605D6C61FC26ABF6"
+              "bytes": 200606,
+              "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
             },
             "comparison_class": "D+DP",
+            "probe_cases_matched": 4,
+            "probe_cases_total": 4,
+            "probe_fields_matched": 212,
+            "probe_fields_total": 212,
             "case_names": [
-              "ammo-message"
+              "ammo-message",
+              "ammo-repeat"
             ],
-            "fields_matched": 60,
-            "fields_total": 60
-          }
+            "fields_matched": 120,
+            "fields_total": 120
+          },
+          "fields_total": 158
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
         "last_evidence_date": "2026-11-29"
@@ -15081,7 +15109,7 @@
           "tools/pascal-compat/compare-item-message.js",
           "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks"
         ],
-        "verification_result": "partial: direct D/DP comparisons now cover both true and false outcomes of this message-flag branch; the first-use gem-message route matches 46/46 captured fields, including exact message bytes and timer-stat insertion. Repeated-touch lifecycle, ordered sidebar cell writes, and integrated gameplay remain open.",
+        "verification_result": "partial: direct D/DP comparisons cover true and false outcomes of this message-flag branch; first-use and repeated gem routes match 92/92 captured fields, retaining exact message bytes and timer-stat state. Timer tick/expiry, ordered sidebar cell writes, and integrated gameplay remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch"
         ],
@@ -15090,28 +15118,34 @@
           "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
           "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
           "case_names": [
-            "gem",
-            "gem-overflow"
+            "gem-message",
+            "gem-repeat"
           ],
-          "fields_matched": 38,
+          "fields_matched": 130,
           "comparison_class": "D+DP",
           "additional_oracle_output": {
             "probe": "tools/pascal-compat/ITEMMSG.PAS",
             "direct_pascal_file": "build/pascal-compat-verification/ITEMMSG.OUT",
-            "bytes": 398,
-            "sha256": "A309CB07A36CD7EBC7181B9C8272FD12B39854ED9A327D01CF4AF22D98394B1A",
+            "bytes": 792,
+            "sha256": "5B11E90AE9200045ECE1DB93F939BF2042880D1DF09DA5E3448322B53FF6B491",
             "production_capture": {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 199691,
-              "sha256": "00A1DD0999D098F23E3C9BEBD7E959FD212E04CF28B40889605D6C61FC26ABF6"
+              "bytes": 200606,
+              "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
             },
             "comparison_class": "D+DP",
+            "probe_cases_matched": 4,
+            "probe_cases_total": 4,
+            "probe_fields_matched": 212,
+            "probe_fields_total": 212,
             "case_names": [
-              "gem-message"
+              "gem-message",
+              "gem-repeat"
             ],
-            "fields_matched": 46,
-            "fields_total": 46
-          }
+            "fields_matched": 92,
+            "fields_total": 92
+          },
+          "fields_total": 130
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
         "last_evidence_date": "2026-11-29"

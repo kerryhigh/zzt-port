@@ -2409,7 +2409,8 @@
       "2026-11-29 E2-04/E2-08: committed and published Energizer ALL:ENERGIZE broadcast-recipient D/DP probe (local 735692f5, mirror ac15218a); compiled Pascal and production matched 3/3 routes and 484/484 state/message/sound fields, including two unlocked recipients plus locked/nonmatching skips. Shared runtime suite passed; callback subset is 31/31 cases and 1,163/1,163 fields with 16/16 comparable focused differentials. Frozen 54 IDs and blocker statuses unchanged; no clean-suite or E2-10 credit.",
       "2026-11-29 E2-04: expanded the existing ElementBearTick D/DP probe with a solid obstruction and destination-tile capture. Horizontal-first chase, aligned vertical chase, range stop, and solid-block stop match 4/4 cases and 28/28 captured integers (24 behavioral fields plus four route identifiers); the shared runtime suite exits 0. Player/breakable attack branches remain open. The frozen 54 acceptance IDs and blocker statuses are unchanged; no clean-suite or E2-10 credit.",
       "2026-11-29 E2-04: expanded the existing Shark direct Pascal/production probe to all three callback branch sites: random versus seek, Water versus non-Water, and player versus non-player. Four cases match 124/124 captured fields; the player route also matches damage, message-timer, color, RNG, and current-stat state. The shared runtime suite and focused comparator exit 0. Initial fixture-only color and board-edge differences were corrected; no gameplay engine edit, acceptance ID change, integrated fixture credit, or blocker closure.",
-      "2026-11-29: Added direct Pascal/production Ammo and Gem first-use-message comparisons. The focused six-route matrix passes 182/182 fields, including exact message bytes and timer-stat insertion; clean-manifest rerun and integrated pickup interaction coverage remain pending."
+      "2026-11-29: Added direct Pascal/production Ammo and Gem first-use-message comparisons. The focused six-route matrix passes 182/182 fields, including exact message bytes and timer-stat insertion; clean-manifest rerun and integrated pickup interaction coverage remain pending.",
+      "2026-11-29: Extended the direct Ammo/Gem first-use-message differential with a repeated pickup while the first message and timer stat remain active. The focused eight-route matrix passes 288/288 fields; timer ticks/expiry, clean-manifest rerun, sidebar writes, and integrated gameplay remain pending."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -10671,6 +10672,74 @@
         "coverage_limitation": "Repeated touch through a live message timer lifecycle, ordered sidebar cell-write capture, integrated gameplay interactions, and authentic shipped ZZT.EXE comparison remain open.",
         "source_revision_note": "The focused run uses ITEMDIF and ITEMMSG with both production comparators and the production runtime suite at local source revision 130d6c7e06f133d9cf263ffe804fbfda7bad442b. Both probes are also in the default clean manifest, but the full clean-suite integration has not been rerun.",
         "manifest_integration_revision": "130d6c7e06f133d9cf263ffe804fbfda7bad442b",
+        "clean_manifest_rerun": false
+      },
+      {
+        "id": "2026-11-29-e2-04-ammo-gem-repeat-message-differential",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementAmmoTouch and ElementGemTouch first-use and repeated pickups",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_differential_comparisons": 2,
+        "cases_matched": 8,
+        "cases_total": 8,
+        "fields_matched": 288,
+        "fields_total": 288,
+        "behavior_fields_matched": 288,
+        "behavior_fields_total": 288,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "source_revision": "aed8ac06ac6d2eba84d0b346f3c4fdc60786b2ec",
+        "source_tree_sha": "9253e48398d3605b6572248420309eef8e0d6a7d",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ItemTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+        "oracle_outputs": [
+          {
+            "path": "build/pascal-compat-verification/ITEMDIF.OUT",
+            "bytes": 235,
+            "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
+            "cases_matched": 4,
+            "fields_matched": 76
+          },
+          {
+            "path": "build/pascal-compat-verification/ITEMMSG.OUT",
+            "bytes": 792,
+            "sha256": "5B11E90AE9200045ECE1DB93F939BF2042880D1DF09DA5E3448322B53FF6B491",
+            "cases_matched": 4,
+            "fields_matched": 212
+          }
+        ],
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 200606,
+          "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018; clang 18.0.3"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "fixture_names": [
+          "ammo",
+          "ammo-overflow",
+          "ammo-message",
+          "ammo-repeat",
+          "gem",
+          "gem-overflow",
+          "gem-message",
+          "gem-repeat"
+        ],
+        "coverage_limitation": "Timer progression/expiry through gameplay, ordered sidebar cell writes, integrated pickup interactions, and authentic shipped ZZT.EXE comparison remain open.",
+        "source_revision_note": "The focused run uses ITEMDIF and ITEMMSG with both production comparators and the production runtime suite at local code revision aed8ac06ac6d2eba84d0b346f3c4fdc60786b2ec. Both probes are also in the default clean manifest, but the full clean-suite integration has not been rerun.",
+        "manifest_integration_revision": "aed8ac06ac6d2eba84d0b346f3c4fdc60786b2ec",
         "clean_manifest_rerun": false
       }
     ]

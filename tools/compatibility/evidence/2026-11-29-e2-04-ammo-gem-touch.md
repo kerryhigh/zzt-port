@@ -1,12 +1,12 @@
 # Ammo and Gem Touch Differential — 2026-11-29
 
-**Current status:** supplemental direct compiled-Pascal and direct production differential (D/DP), partial callback coverage. Six controlled routes match 182/182 fields across the no-message and first-use-message probes. No acceptance case, release blocker, or E2-10 fixture is closed by this evidence.
+**Current status:** supplemental direct compiled-Pascal and direct production differential (D/DP), partial callback coverage. Eight controlled routes match 288/288 fields across no-message, first-use-message, and repeated-pickup probes. No acceptance case, release blocker, or E2-10 fixture is closed by this evidence.
 
 ## Scope
 
-The probes call the original `ElementDefs[E_AMMO].TouchProc` and `ElementDefs[E_GEM].TouchProc` from the reconstructed Pascal engine. They compare those callbacks with the shared LibZoo production callbacks for six routes: ordinary and signed-wrap Ammo and Gem pickups with first-use messages suppressed, plus first-use Ammo and Gem messages.
+The probes call the original `ElementDefs[E_AMMO].TouchProc` and `ElementDefs[E_GEM].TouchProc` from the reconstructed Pascal engine. They compare those callbacks with the shared LibZoo production callbacks for eight routes: ordinary and signed-wrap Ammo and Gem pickups with first-use messages suppressed, plus first-use and repeated Ammo and Gem pickups while the first-use message timer remains active.
 
-Each route compares 19 values: all four world counters, touched tile element and retained color, the corresponding first-message flag, sound priority, sound queue length and eight queue bytes, and caller deltas. The production harness separately asserts that each callback requests exactly one expected sidebar update. That sidebar assertion is production-only for this probe; sidebar cell writes are not part of the 76 DP fields.
+Each `ITEMDIF` route compares 19 values: all four world counters, touched tile element and retained color, the corresponding first-message flag, sound priority, sound queue length and eight queue bytes, and caller deltas. `ITEMMSG` compares 25 state fields per first-use/repeat route plus each exact message byte. The production harness separately asserts that each callback requests exactly one expected sidebar update. That sidebar assertion is production-only for this probe; sidebar cell writes are not part of the 288 DP fields.
 
 ## Direct Pascal setup and interventions
 
@@ -32,20 +32,24 @@ gem-overflow  0 -32768 0 -32766 0 47 0 2 8 64 1 55 1 52 1 48 1 0 0
 
 ## First-use message follow-up
 
-The focused `-ItemTouchOnly` runner now invokes both direct probes and both comparators. The original four routes still match 76/76 fields; the new first-use routes match 106/106 fields (Ammo: 60 fields; Gem: 46 fields). Across the six routes, 182/182 fields match, and the shared runtime compatibility suite exits 0.
+The focused `-ItemTouchOnly` runner invokes both direct probes and both comparators. The original four routes match 76/76 fields. The first-use and repeated-pickup routes match 212/212 fields (Ammo: 120 fields; Gem: 92 fields). Across all eight routes, 288/288 fields match, and the shared runtime compatibility suite exits 0.
 
-`ITEMMSG.PAS` directly calls the original callbacks with the corresponding `MessageAmmoNotShown` or `MessageGemNotShown` flag set. Its controlled board places the player stat at `(3,3)` so timer allocation at `(0,0)` is not affected by a pre-existing stat. `VideoWriteText` is a no-op capture hook, hardware sound is disabled, and logical sound queue state is still recorded. The probe captures counters, touched tile/color, first-use flag, timer stat, deltas, sound state, and each message byte. These are setup and output-capture interventions; callback, message, timer, and sound-queue semantics remain the reconstructed Pascal routines.
+`ITEMMSG.PAS` directly calls the original callbacks with the corresponding `MessageAmmoNotShown` or `MessageGemNotShown` flag set. It then places a second pickup and calls the same callback while the first-use flag is false and the first message/timer stat remains active. Its controlled board places the player stat at `(3,3)` so timer allocation at `(0,0)` is not affected by a pre-existing stat. `VideoWriteText` is a no-op capture hook, hardware sound is disabled, and logical sound queue state is still recorded. The probe captures counters, touched tile/color, first-use flag, timer stat, deltas, sound state, and each retained message byte. These are setup and output-capture interventions; callback, message, timer, and sound-queue semantics remain the reconstructed Pascal routines.
 
 ```text
 ammo-message 12 0 100 50 0 47 0 2 6 48 1 49 1 50 1 0 0 35 2 0 0 0 40 3 -2
 ammo-message-text 35 65 109 109 117 110 105 116 105 111 110 32 45 32 53 32 115 104 111 116 115 32 112 101 114 32 99 111 110 116 97 105 110 101 114 46
+ammo-repeat 17 0 100 50 0 63 0 2 6 48 1 49 1 50 1 0 0 35 2 0 0 0 40 3 -2
+ammo-repeat-text 35 65 109 109 117 110 105 116 105 111 110 32 45 32 53 32 115 104 111 116 115 32 112 101 114 32 99 111 110 116 97 105 110 101 114 46
 gem-message 0 8 101 60 0 47 0 2 8 64 1 55 1 52 1 48 1 21 2 0 0 0 40 -4 7
 gem-message-text 21 71 101 109 115 32 103 105 118 101 32 121 111 117 32 72 101 97 108 116 104 33
+gem-repeat 0 9 102 70 0 63 0 2 8 64 1 55 1 52 1 48 1 21 2 0 0 0 40 -4 7
+gem-repeat-text 21 71 101 109 115 32 103 105 118 101 32 121 111 117 32 72 101 97 108 116 104 33
 ```
 
-`ITEMMSG.OUT` was 398 bytes, SHA-256 `A309CB07A36CD7EBC7181B9C8272FD12B39854ED9A327D01CF4AF22D98394B1A`. The updated production WASM capture was 199,691 bytes, SHA-256 `00A1DD0999D098F23E3C9BEBD7E959FD212E04CF28B40889605D6C61FC26ABF6`.
+The full `ITEMMSG.OUT` also includes the matching `ammo-repeat` and `ammo-repeat-text` rows. It was 792 bytes, SHA-256 `5B11E90AE9200045ECE1DB93F939BF2042880D1DF09DA5E3448322B53FF6B491`. The updated production WASM capture was 200,606 bytes, SHA-256 `02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0`.
 
-The focused run used the command below and passed the runtime suite, no-message comparison, and message comparison. The current probe/comparator and production capture sources are at local code revision `130d6c7e06f133d9cf263ffe804fbfda7bad442b`, tree `a57d8a889d180172c039a2304650fe8a3b071e88`.
+The focused run used the command below and passed the runtime suite, no-message comparison, and first-use/repeated-message comparison. The current probe/comparator and production capture sources are at local code revision `aed8ac06ac6d2eba84d0b346f3c4fdc60786b2ec`, tree `9253e48398d3605b6572248420309eef8e0d6a7d`.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ItemTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'
@@ -59,11 +63,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.p
 
 Toolchain: Turbo Pascal 5.5 (`TPC.EXE` SHA-256 `3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909`); DOSBox-X file version `2022.09.0`; Node.js `v22.19.0`; Android NDK `27.2.12479018` / Clang `18.0.3`. The tested production/test harness source revision is `9447abca7c045c2cde928433ec8a3fe10895639b`, tree `ef461682abec08241d6f5c5afc236b1615a7c30d`. Relevant reconstructed Pascal source hashes are recorded in [`reference_source_hashes.sha256`](../reference_source_hashes.sha256).
 
-Both probes, expected outputs, and comparators are included in the default clean verification manifest at local revision `130d6c7e06f133d9cf263ffe804fbfda7bad442b`. That manifest integration has not yet been rerun in a full clean suite; results above are from the focused command.
+Both probes, expected outputs, and comparators are included in the default clean verification manifest at local revision `aed8ac06ac6d2eba84d0b346f3c4fdc60786b2ec`. That manifest integration has not yet been rerun in a full clean suite; results above are from the focused command.
 
 ## Remaining limits
 
-- Repeated touch after first-use message, live message timer progression/expiration, and corresponding ordered sidebar/display cell writes remain open.
+- Live message timer progression/expiration through gameplay, corresponding ordered sidebar/display cell writes, and integrated pickup interactions remain open.
 - This direct callback capture does not exercise the callbacks through integrated gameplay or compare real gameplay timing, collision order, or caller-specific source-stat behavior.
 - No authentic shipped `ZZT.EXE` comparison was performed.
 - The focused result does not alter the 54-case acceptance inventory, provide integrated fixture credit, or close E2-04.
