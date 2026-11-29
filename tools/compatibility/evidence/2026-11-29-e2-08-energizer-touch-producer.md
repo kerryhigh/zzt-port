@@ -29,6 +29,10 @@ The comparison covers the 112-byte queue payload as well as the corresponding de
 
 ## Source and fixture hashes
 
+## Follow-up
+
+The later [Energizer broadcast-recipient differential](2026-11-29-e2-04-energizer-broadcast.md) extends direct D/DP sound-producer coverage to three routes and compares 336/336 logical tune bytes. It is the same compiled-Pascal/production run recorded for E2-04-AC003, so its evidence is cross-referenced and is not an additional global run count. E2-08-AC003 remains partial.
+
 - Clean reconstructed `ELEMENTS.PAS`: `9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71`
 - Production `zoo_elements.c`: `02DB24F38E1EA76383CA0847AFC7D2AD86650FA792999E2691D651EADA030EEF`
 - `ENERGYPR.PAS`: `F6F135E84BCE6C9C9D48AEF2B11FF40AAF899536353B0586C5877935A85A0544`
