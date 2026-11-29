@@ -517,6 +517,17 @@ def main() -> None:
             f"- Toolchain: {bomb_tick_sound.get('toolchain', {}).get('pascal', 'Pascal version not recorded')}; DOSBox-X {bomb_tick_sound.get('toolchain', {}).get('dosbox_x', 'version not recorded')}; Node {bomb_tick_sound.get('toolchain', {}).get('node', 'version not recorded')}; Python {bomb_tick_sound.get('toolchain', {}).get('python', 'version not recorded')}.",
             f"- Evidence: [`{bomb_tick_sound.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md).",
         ])
+    door_touch_sound = runner.get("e2_08_door_touch_sound_differential", {})
+    if door_touch_sound:
+        lines.extend([
+            "",
+            "### Supplemental E2-08-AC003 door-touch sound producer",
+            "",
+            f"- Direct compiled-Pascal/production comparison ({door_touch_sound.get('date', 'date not recorded')}): {door_touch_sound.get('cases_matched', 'not recorded')}/{door_touch_sound.get('cases_total', 'not recorded')} Black-key-alias and colored locked/open cases; {door_touch_sound.get('sound_fields_matched', 'not recorded')}/{door_touch_sound.get('sound_fields_total', 'not recorded')} sound priority/length/byte fields match. Context fields: {door_touch_sound.get('context_fields_matched', 'not recorded')}/{door_touch_sound.get('context_fields_total', 'not recorded')}; {door_touch_sound.get('known_context_differences', 'not recorded')} Black-door message-length differences remain recorded under E2-04-AC003 (Pascal 58; production 25/27/27). Result: {door_touch_sound.get('result', 'not recorded')} ({door_touch_sound.get('evidence_class', 'evidence class not recorded')}); direct Pascal sessions {door_touch_sound.get('direct_pascal_sessions', 'not recorded')}, runtime exit {door_touch_sound.get('runtime_suite_exit_code', 'not recorded')}, differential exit {door_touch_sound.get('differential_exit_code', 'not recorded')}. E2-08-AC003 remains partial; no E2-10 credit.",
+            f"- Tested source commit `{door_touch_sound.get('tested_source_revision', 'not recorded')}` (tree `{door_touch_sound.get('tested_source_tree_sha', 'not recorded')}`); published mirror [`{door_touch_sound.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{door_touch_sound.get('published_source_commit', 'not recorded')}) (tree `{door_touch_sound.get('published_source_tree_sha', 'not recorded')}`).",
+            f"- Toolchain: {door_touch_sound.get('toolchain', {}).get('pascal', 'Pascal version not recorded')}; DOSBox-X {door_touch_sound.get('toolchain', {}).get('dosbox_x', 'version not recorded')}; Node {door_touch_sound.get('toolchain', {}).get('node', 'version not recorded')}; Python {door_touch_sound.get('toolchain', {}).get('python', 'version not recorded')}.",
+            f"- Evidence: [`{door_touch_sound.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md).",
+        ])
     lines.extend([
         "",
         "## Recent progress (latest 8 recorded entries)",
