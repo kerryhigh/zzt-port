@@ -2393,7 +2393,8 @@
       "E2-08-AC003 supplemental D/DP OOP #SHOOT sound producer comparison passed 2/2 success/blocked cases and 24/24 state/active-queue fields, including the four-byte success cue. The focused Turbo Pascal session, full runtime compatibility suite, and comparator exited 0. The production harness controlled only BoardShoot outcome to isolate the OOP sound branch; AC003 remains partial, the 54-case inventory is unchanged, and no E2-10 credit is added. Local test commit 7cf16e1a13cdd84badf1d57a5fecc5b7e7bca269 (tree 0c01a84c6a110c177f01fe2f18f4a749bd085709) is published as 81a5dd1abc1a17cb32dd9a6ca8911d8e0c3891c7. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-shoot-producer.md.",
       "E2-08-AC003 supplemental D/DP Bomb-touch activation comparison passed 1/1 case and 22/22 fields, including the priority-4 ten-byte melody. Focused direct Pascal build/run, full runtime compatibility suite, and comparator exited 0. The Pascal probe also exercises push/blocked touch outcomes, but those branches receive no D/DP count. AC003 remains partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local code commit 9d4eb3d7cb7d477051d424ca6d0494fddfe0ffe2 (tree 6d211e29b95e3e745b62347d9e4cf29ae0278b84) is published as c20c3569b9ecd643b9669cadc25a884ad67161c0. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-touch-producer.md.",
       "E2-08-AC003 supplemental D/DP Torch-touch comparison passed first-use and repeat branches in 2/2 cases and 35/35 fields, including signed counter wrap and priority-3 queue data. The focused TORCHPR compiler/run sessions, full runtime suite, and comparator exited 0. The oracle disables hardware sound while retaining logical SoundBuffer output; production sidebar output is asserted separately and excluded from the field count. AC003 remains partial, the 54-case inventory is unchanged, and no E2-10 credit is added. Local code commit 80674b39221adce318d5fb535ca49b4ff680ce76 (tree 5d2351c6f66287f8c55a4f802c21c4be82d3647d) is published as 60c26cedf3bf72d4a128b3483572c473da449a35. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-torch-touch-producer.md.",
-      "E2-08-AC003 supplemental D/DP Energizer-touch comparison matched 130/130 fields, including the full 112-byte priority-9 tune, timer/message state, and ALL:ENERGIZE script-position effect. Focused direct Pascal build/run, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals remain unchanged, and no E2-10 credit is added. Local code commit 1773b11043ed81d58e7b869727e6dc356c8539fa (tree b70b0c9d59377f275be76746e77b4c78e0d9962b) is published as 7220ed35363ac8a7716ca8b8b6c0e4bbb609e4f6. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md."
+      "E2-08-AC003 supplemental D/DP Energizer-touch comparison matched 130/130 fields, including the full 112-byte priority-9 tune, timer/message state, and ALL:ENERGIZE script-position effect. Focused direct Pascal build/run, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals remain unchanged, and no E2-10 credit is added. Local code commit 1773b11043ed81d58e7b869727e6dc356c8539fa (tree b70b0c9d59377f275be76746e77b4c78e0d9962b) is published as 7220ed35363ac8a7716ca8b8b6c0e4bbb609e4f6. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md.",
+      "E2-08-AC003 supplemental terrain-touch D/DP comparison passed 6/6 Invisible/Forest/Fake/Water cases and 70/70 state/sound fields. This checks Invisible, Forest, and Water sound events plus Fake's no-sound branches and message timer states. Focused direct Pascal, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals are unchanged, and no E2-10 credit is added. Local code commit 41ecb7373dfecc2e600a578f48b397511240743e (tree 07ec66967e92fbafe68fdb5f10f467eef8b76cb0) is published as 7df3cb1c79b466a6d30c3ab2d969347700b339c1. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -8749,6 +8750,125 @@
       "integrated_fixture_credit": false,
       "complete_clean_suite_credit": false,
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md"
+    },
+    "e2_08_terrain_touch_producer_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed",
+      "evidence_class": "D+DP",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_exit_code": 0,
+      "engine_unit_build_exit_code": 0,
+      "runtime_suite_exit_code": 0,
+      "differential_exit_code": 0,
+      "cases_matched": 6,
+      "cases_total": 6,
+      "fields_matched": 70,
+      "fields_total": 70,
+      "unexplained_differences": 0,
+      "cases": [
+        "invisible",
+        "forest-first",
+        "forest-repeat",
+        "fake-first",
+        "fake-repeat",
+        "water"
+      ],
+      "sound_producers": [
+        {
+          "pascal": "ElementInvisibleTouch",
+          "production": "zoo_e_invisible_touch",
+          "priority": 3,
+          "bytes": [
+            18,
+            1,
+            16,
+            1
+          ]
+        },
+        {
+          "pascal": "ElementForestTouch",
+          "production": "zoo_e_forest_touch",
+          "priority": 3,
+          "bytes": [
+            57,
+            1
+          ]
+        },
+        {
+          "pascal": "ElementWaterTouch",
+          "production": "zoo_e_water_touch",
+          "priority": 3,
+          "bytes": [
+            64,
+            1,
+            80,
+            1
+          ]
+        }
+      ],
+      "negative_sound_case": "ElementFakeTouch first/repeat preserve sound priority -1 and an empty queue.",
+      "probe": "tools/pascal-compat/TERRAIN.PAS",
+      "production_routines": [
+        "zoo_e_invisible_touch",
+        "zoo_e_forest_touch",
+        "zoo_e_fake_touch",
+        "zoo_e_water_touch"
+      ],
+      "production_harness": "tools/runtime-compat/oop_movement.c::check_terrain_touches",
+      "comparator": "tools/pascal-compat/compare-terrain-touch.js",
+      "message_text": "Runtime assertions check exact message text; the D/DP output compares message length and related timer state.",
+      "output": {
+        "path": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+        "bytes": 259,
+        "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C",
+        "retained": false
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 186450,
+        "sha256": "345D784DEE8D97A94C921B506C1F2A23113210A4C8CAD5457A78760C29D22500",
+        "retained": false
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TerrainTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_pascal_invocation": "TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\\ZZT.PAS > ENGINE.LOG; TPC.EXE /B /EBIN /UBIN TERRAIN.PAS > TERRAIN.LOG; BIN\\TERRAIN.EXE",
+      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018",
+        "android_ndk_clang": "18.0.3"
+      },
+      "source_sha256": {
+        "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "clean_production_zoo_elements_c": "02DB24F38E1EA76383CA0847AFC7D2AD86650FA792999E2691D651EADA030EEF",
+        "TERRAIN_PAS": "4B0BA8874A8CDFB63AA40BF61BA3A34E257B17D2C25E094A9BBC6964318D8FAF",
+        "compare_terrain_touch_js": "6BDB3FD084F98FA3D029D15D59EA1120FBBF79E096D04B47375A44190D1BAE0C",
+        "oop_movement_c": "A748AD356188750BB7D3BE6778EDF15D5CA00981B272D678AD1EE561F3636ACF",
+        "runtime_run_js": "134B30E4285C21CD1C1A73D37F4EF96ABD5F7A7152FCBC7A7AFA7300C7E621BA",
+        "pascal_verify_ps1": "A94A57F268673AE2450A62E9051E6C65B74A4368A56D3E6DEEBA533B144E4A98",
+        "runtime_verify_ps1": "E0693A65596FEA4D07F3DAE2689BAE197FAD151CCD9099EF6E392456877052DE"
+      },
+      "staging_interventions": [
+        "The focused runner copied reconstructed sources into ignored build/pascal-compat-terrain-touch staging and compiled the original Pascal units; no reference gameplay semantics were patched.",
+        "The direct Pascal probe invoked original Invisible, Forest, Fake, and Water TouchProc callbacks with deterministic per-case scene state.",
+        "The production capture invoked the corresponding actual LibZoo touch_func callbacks.",
+        "Only deterministic state capture was added to the runtime test harness; shared engine and clean Pascal gameplay source were unchanged.",
+        "The production suite checks exact message strings; the D/DP output compares message lengths. Physical sound output is excluded."
+      ],
+      "tested_source_revision": "41ecb7373dfecc2e600a578f48b397511240743e",
+      "tested_source_tree_sha": "07ec66967e92fbafe68fdb5f10f467eef8b76cb0",
+      "published_source_commit": "7df3cb1c79b466a6d30c3ab2d969347700b339c1",
+      "published_source_tree_sha": "07ec66967e92fbafe68fdb5f10f467eef8b76cb0",
+      "publication_verified_through_github_integration": true,
+      "acceptance_case_status_changed": false,
+      "integrated_fixture_credit": false,
+      "complete_clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
     }
   }
 }
