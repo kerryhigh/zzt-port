@@ -10,6 +10,7 @@ var
 	debugOutput: text;
 	quietX, quietY: integer;
 	deltaX, deltaY: integer;
+	i: integer;
 	objectScript: string[255];
 
 procedure Mark(stage: string);
@@ -71,6 +72,9 @@ begin
 		Length(Board.Info.Message), ' ', Ord(MessageEnergizerNotShown), ' ', Board.StatCount, ' ',
 		Board.Stats[2].X, ' ', Board.Stats[2].Y, ' ', Board.Stats[2].P2, ' ', Board.Stats[1].DataPos, ' ',
 	deltaX, ' ', deltaY);
+	Write(output, 'energizer-sound');
+	for i := 1 to Length(SoundBuffer) do Write(output, ' ', Ord(SoundBuffer[i]));
+	WriteLn(output);
 	Close(output);
 	Dispose(IoTmpBuf);
 end.

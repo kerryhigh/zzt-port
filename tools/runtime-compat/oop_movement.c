@@ -26,6 +26,8 @@ static int16_t bomb_tick_outputs[5 * 23];
 static int16_t bomb_touch_outputs[22];
 static int16_t torch_touch_message_outputs[19];
 static int16_t torch_touch_repeat_outputs[16];
+static int16_t energizer_touch_state_outputs[18];
+static int16_t energizer_touch_sound_outputs[112];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
@@ -3085,7 +3087,43 @@ static int check_energizer_touch(void) {
 		|| state.board.stats[2].p2 != 22) return 8;
 	if (state.board.stats[1].data_pos != 7) return 9;
 	if (dx != 3 || dy != -2) return 10;
+	{
+		int16_t *out = energizer_touch_state_outputs;
+		*out++ = state.board.tiles[11][10].element;
+		*out++ = state.board.tiles[11][10].color;
+		*out++ = state.world.info.energizer_ticks;
+		*out++ = state.sound.current_priority;
+		*out++ = state.sound.buffer_len;
+		*out++ = state.sound.buffer[0];
+		*out++ = state.sound.buffer[1];
+		*out++ = state.sound.buffer[state.sound.buffer_len - 2];
+		*out++ = state.sound.buffer[state.sound.buffer_len - 1];
+		*out++ = state.board.info.io_message_length;
+		*out++ = state.msg_flags.energizer;
+		*out++ = state.board.stat_count;
+		*out++ = state.board.stats[2].x;
+		*out++ = state.board.stats[2].y;
+		*out++ = state.board.stats[2].p2;
+		*out++ = state.board.stats[1].data_pos;
+		*out++ = dx;
+		*out++ = dy;
+		for (i = 0; i < state.sound.buffer_len; i++) {
+			energizer_touch_sound_outputs[i] = state.sound.buffer[i];
+		}
+	}
 	return 0;
+}
+
+int32_t run_energizer_touch_capture_checks(void) {
+	return check_energizer_touch();
+}
+
+uint32_t energizer_touch_state_output_ptr(void) {
+	return (uint32_t) (uintptr_t) energizer_touch_state_outputs;
+}
+
+uint32_t energizer_touch_sound_output_ptr(void) {
+	return (uint32_t) (uintptr_t) energizer_touch_sound_outputs;
 }
 
 static int check_torch_touch(void) {

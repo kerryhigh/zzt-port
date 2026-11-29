@@ -6,6 +6,7 @@ param(
 	[switch]$SoundShootOnly,
 	[switch]$BombTouchOnly,
 	[switch]$TorchTouchOnly,
+	[switch]$EnergizerTouchOnly,
     [switch]$ScrollTouchOnly,
     [switch]$TextWindowLabelOnly,
     [switch]$TextWindowAppendOnly,
@@ -37,7 +38,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -663,6 +664,41 @@ if ($TorchTouchOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused Torch-touch direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($EnergizerTouchOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ENERGYPR.PAS') -Destination (Join-Path $stageRoot 'ENERGYPR.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Energizer-touch probe.'
+	Invoke-DosboxSession 'ENERGY-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the focused direct Turbo Pascal Energizer-touch probe.'
+	Invoke-DosboxSession 'ENERGY-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN ENERGYPR.PAS > ENERGYPR.LOG',
+		'BIN\ENERGYPR.EXE'
+	) '3000'
+
+	$energizerOutput = Join-Path $stageRoot 'ENERGY.OUT'
+	if (-not (Test-Path -LiteralPath $energizerOutput -PathType Leaf)) {
+		throw "Focused Energizer-touch probe did not write ENERGY.OUT. See $stageRoot\ENERGY-ONLY.LOG."
+	}
+
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-energizer-touch.js' `
+			$energizerOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Energizer-touch comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused Energizer-touch direct Pascal and D/DP comparison passed.'
 	return
 }
 
