@@ -36,13 +36,38 @@ begin
 	Board.Tiles[10][11].Element := E_EMPTY;
 	Board.Tiles[10][11].Color := $70;
 	CurrentStatTicked := 1;
+	World.Info.Score := 0;
 	SoundCurrentPriority := -1;
 	SoundIsPlaying := false;
 	SoundBuffer := '';
 end;
 
-procedure PrintState(labelText: string);
+procedure SetStatTarget(targetElement, targetColor: byte; targetScript: string);
 begin
+	Board.StatCount := 2;
+	CurrentStatTicked := 2;
+	Board.Stats[2] := StatTemplateDefault;
+	Board.Stats[2].X := 11;
+	Board.Stats[2].Y := 10;
+	Board.Stats[2].P2 := 0;
+	Board.Stats[2].DataPos := 0;
+	Board.Stats[2].DataLen := Length(targetScript);
+	if Length(targetScript) > 0 then begin
+		GetMem(Board.Stats[2].Data, Length(targetScript));
+		Move(targetScript[1], Board.Stats[2].Data^, Length(targetScript));
+	end else
+		Board.Stats[2].Data := nil;
+	Board.Tiles[11][10].Element := targetElement;
+	Board.Tiles[11][10].Color := targetColor;
+end;
+
+procedure PrintState(labelText: string; eventStatId: integer);
+var
+	eventDataPos: integer;
+begin
+	eventDataPos := -1;
+	if eventStatId > 0 then
+		eventDataPos := Board.Stats[eventStatId].DataPos;
 	Write(output, labelText,
 		' stats ', Board.StatCount,
 		' bullet ', Board.Stats[1].X, ' ', Board.Stats[1].Y,
@@ -54,6 +79,8 @@ begin
 		' down ', Board.Tiles[10][11].Element, ' ', Board.Tiles[10][11].Color,
 		' under ', Board.Stats[1].Under.Element, ' ', Board.Stats[1].Under.Color,
 		' tick ', CurrentStatTicked,
+		' score ', World.Info.Score,
+		' event ', eventDataPos,
 		' sound ', SoundCurrentPriority, ' ', Length(SoundBuffer));
 	for i := 1 to Length(SoundBuffer) do
 		Write(output, ' ', Ord(SoundBuffer[i]));
@@ -74,31 +101,58 @@ begin
 
 	ResetBullet(E_EMPTY, $70);
 	ElementDefs[E_BULLET].TickProc(1);
-	PrintState('bullet-move');
+	PrintState('bullet-move', 0);
 
 	ResetBullet(E_WATER, $4D);
 	ElementDefs[E_BULLET].TickProc(1);
-	PrintState('bullet-water');
+	PrintState('bullet-water', 0);
 
 	ResetBullet(E_RICOCHET, $0F);
 	ElementDefs[E_BULLET].TickProc(1);
-	PrintState('bullet-direct-ricochet');
+	PrintState('bullet-direct-ricochet', 0);
 
 	ResetBullet(E_SOLID, $0F);
 	Board.Tiles[10][11].Element := E_RICOCHET;
 	Board.Tiles[10][11].Color := $0F;
 	ElementDefs[E_BULLET].TickProc(1);
-	PrintState('bullet-side-down');
+	PrintState('bullet-side-down', 0);
 
 	ResetBullet(E_SOLID, $0F);
 	Board.Tiles[10][9].Element := E_RICOCHET;
 	Board.Tiles[10][9].Color := $0F;
 	ElementDefs[E_BULLET].TickProc(1);
-	PrintState('bullet-side-up');
+	PrintState('bullet-side-up', 0);
 
 	ResetBullet(E_SOLID, $0F);
 	ElementDefs[E_BULLET].TickProc(1);
-	PrintState('bullet-blocked');
+	PrintState('bullet-blocked', 0);
+
+	ResetBullet(E_BREAKABLE, $2E);
+	ElementDefs[E_BULLET].TickProc(1);
+	PrintState('bullet-breakable', 0);
+
+	ResetBullet(E_LION, $0C);
+	Board.Stats[1].P1 := 0;
+	SetStatTarget(E_LION, $0C, '');
+	ElementDefs[E_BULLET].TickProc(1);
+	PrintState('bullet-score', 0);
+
+	ResetBullet(E_OBJECT, $2A);
+	SetStatTarget(E_OBJECT, $2A,
+		'#CYCLE 3' + #13 + '#END' + #13 + ':SHOT' + #13 + '#CYCLE 9' + #13 + '#END' + #13);
+	ElementDefs[E_BULLET].TickProc(1);
+	PrintState('bullet-object-shot', 1);
+
+	ResetBullet(E_SCROLL, $1F);
+	SetStatTarget(E_SCROLL, $1F,
+		'#CYCLE 3' + #13 + '#END' + #13 + ':SHOT' + #13 + '#CYCLE 9' + #13 + '#END' + #13);
+	ElementDefs[E_BULLET].TickProc(1);
+	PrintState('bullet-scroll-shot', 1);
+
+	ResetBullet(E_OBJECT, $2A);
+	SetStatTarget(E_OBJECT, $2A, '#CYCLE 3' + #13 + '#END' + #13);
+	ElementDefs[E_BULLET].TickProc(1);
+	PrintState('bullet-object-no-shot', 1);
 
 	Close(output);
 	WorldUnload;

@@ -23,7 +23,7 @@ static bool integrated_fixed_clock_enabled;
 static int16_t integrated_fixed_clock_hsecs;
 static int16_t slime_compat_outputs[5 * 40];
 static int16_t bomb_tick_outputs[5 * 23];
-static int16_t bullet_tick_outputs[6 * 22];
+static int16_t bullet_tick_outputs[11 * 32];
 static int16_t bomb_touch_outputs[22];
 static int16_t torch_touch_message_outputs[19];
 static int16_t torch_touch_repeat_outputs[16];
@@ -1104,11 +1104,13 @@ static void reset_bullet_tick_state(uint8_t target_element, uint8_t target_color
 	memset(&video, 0, sizeof(video));
 	video.func_write = test_video_write;
 	state.d_video = &video;
+	state.func_draw_sidebar = test_sidebar_update;
 	state.board.stat_count = 1;
 	state.current_stat_tick = 1;
 	state.board.stats[1].x = 10;
 	state.board.stats[1].y = 10;
 	state.board.stats[1].step_x = 1;
+	state.board.stats[1].p1 = 1;
 	state.board.stats[1].under.element = ZOO_E_EMPTY;
 	state.board.stats[1].under.color = 0x70;
 	state.board.tiles[10][10].element = ZOO_E_BULLET;
@@ -1127,8 +1129,23 @@ static void reset_bullet_tick_state(uint8_t target_element, uint8_t target_color
 	video_write_count = 0;
 }
 
-static void capture_bullet_tick_output(int row) {
-	int16_t *out = &bullet_tick_outputs[row * 22];
+static void set_bullet_stat_target(uint8_t element, uint8_t color, char *script) {
+	zoo_stat *target = &state.board.stats[2];
+	*target = zoo_stat_template_default;
+	target->x = 11;
+	target->y = 10;
+	target->p2 = 0;
+	target->data_pos = 0;
+	target->data = script;
+	target->data_len = script != NULL ? (int16_t) strlen(script) : 0;
+	state.board.stat_count = 2;
+	state.current_stat_tick = 2;
+	state.board.tiles[11][10].element = element;
+	state.board.tiles[11][10].color = color;
+}
+
+static void capture_bullet_tick_output(int row, int event_stat_id) {
+	int16_t *out = &bullet_tick_outputs[row * 32];
 	int i;
 	*out++ = state.board.stat_count;
 	*out++ = state.board.stats[1].x;
@@ -1148,17 +1165,21 @@ static void capture_bullet_tick_output(int row) {
 	*out++ = state.board.stats[1].under.element;
 	*out++ = state.board.stats[1].under.color;
 	*out++ = state.current_stat_tick;
+	*out++ = state.world.info.score;
+	*out++ = event_stat_id > 0 ? state.board.stats[event_stat_id].data_pos : -1;
 	*out++ = state.sound.current_priority;
 	*out++ = state.sound.buffer_len;
-	for (i = 0; i < 2; i++) {
+	for (i = 0; i < 10; i++) {
 		*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : -1;
 	}
 }
 
 static int check_bullet_tick(void) {
+	static char shot_script[] = "#CYCLE 3\r#END\r:SHOT\r#CYCLE 9\r#END\r";
+	static char no_shot_script[] = "#CYCLE 3\r#END\r";
 	reset_bullet_tick_state(ZOO_E_EMPTY, 0x70);
 	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
-	capture_bullet_tick_output(0);
+	capture_bullet_tick_output(0, -1);
 	if (state.board.stats[1].x != 11 || state.board.stats[1].step_x != 1) return 1;
 	if (state.board.tiles[10][10].element != ZOO_E_EMPTY
 		|| state.board.tiles[10][10].color != 0x70) return 2;
@@ -1170,7 +1191,7 @@ static int check_bullet_tick(void) {
 
 	reset_bullet_tick_state(ZOO_E_WATER, 0x4D);
 	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
-	capture_bullet_tick_output(1);
+	capture_bullet_tick_output(1, -1);
 	if (state.board.stats[1].x != 11) return 5;
 	if (state.board.tiles[11][10].element != ZOO_E_BULLET
 		|| state.board.tiles[11][10].color != 0x4E) return 6;
@@ -1180,7 +1201,7 @@ static int check_bullet_tick(void) {
 
 	reset_bullet_tick_state(ZOO_E_RICOCHET, 0x0F);
 	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
-	capture_bullet_tick_output(2);
+	capture_bullet_tick_output(2, -1);
 	if (state.board.stats[1].x != 9 || state.board.stats[1].step_x != -1) return 8;
 	if (state.board.tiles[11][10].element != ZOO_E_RICOCHET
 		|| state.board.tiles[9][10].element != ZOO_E_BULLET) return 9;
@@ -1192,7 +1213,7 @@ static int check_bullet_tick(void) {
 	state.board.tiles[10][11].color = 0x0F;
 	state.board.tiles[10][9].color = 0x70;
 	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
-	capture_bullet_tick_output(3);
+	capture_bullet_tick_output(3, -1);
 	if (state.board.stats[1].x != 10) return 10;
 	if (state.board.stats[1].y != 9) return 11;
 	if (state.board.stats[1].step_x != 0) return 12;
@@ -1207,7 +1228,7 @@ static int check_bullet_tick(void) {
 	state.board.tiles[10][9].color = 0x0F;
 	state.board.tiles[10][11].color = 0x70;
 	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
-	capture_bullet_tick_output(4);
+	capture_bullet_tick_output(4, -1);
 	if (state.board.stats[1].x != 10) return 15;
 	if (state.board.stats[1].y != 11) return 16;
 	if (state.board.stats[1].step_x != 0) return 17;
@@ -1219,11 +1240,42 @@ static int check_bullet_tick(void) {
 
 	reset_bullet_tick_state(ZOO_E_SOLID, 0x0F);
 	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
-	capture_bullet_tick_output(5);
+	capture_bullet_tick_output(5, -1);
 	if (state.board.stat_count != 0 || state.current_stat_tick != 0) return 20;
 	if (state.board.tiles[10][10].element != ZOO_E_EMPTY
 		|| state.board.tiles[11][10].element != ZOO_E_SOLID) return 21;
 	if (state.sound.current_priority != -1 || state.sound.buffer_len != 0) return 25;
+
+	reset_bullet_tick_state(ZOO_E_BREAKABLE, 0x2E);
+	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
+	capture_bullet_tick_output(6, -1);
+	if (state.board.stat_count != 0 || state.board.tiles[11][10].element != ZOO_E_EMPTY) return 26;
+
+	reset_bullet_tick_state(ZOO_E_LION, 0x0C);
+	state.board.stats[1].p1 = 0;
+	set_bullet_stat_target(ZOO_E_LION, 0x0C, NULL);
+	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
+	capture_bullet_tick_output(7, -1);
+	if (state.world.info.score != zoo_element_defs[ZOO_E_LION].score_value
+		|| state.board.stat_count != 0) return 27;
+
+	reset_bullet_tick_state(ZOO_E_OBJECT, 0x2A);
+	set_bullet_stat_target(ZOO_E_OBJECT, 0x2A, shot_script);
+	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
+	capture_bullet_tick_output(8, 1);
+	if (state.board.stat_count != 1 || state.board.stats[1].data_pos <= 0) return 28;
+
+	reset_bullet_tick_state(ZOO_E_SCROLL, 0x1F);
+	set_bullet_stat_target(ZOO_E_SCROLL, 0x1F, shot_script);
+	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
+	capture_bullet_tick_output(9, 1);
+	if (state.board.stat_count != 1 || state.board.stats[1].data_pos <= 0) return 29;
+
+	reset_bullet_tick_state(ZOO_E_OBJECT, 0x2A);
+	set_bullet_stat_target(ZOO_E_OBJECT, 0x2A, no_shot_script);
+	zoo_element_defs[ZOO_E_BULLET].tick_func(&state, 1);
+	capture_bullet_tick_output(10, 1);
+	if (state.board.stat_count != 1 || state.board.stats[1].data_pos != 0) return 30;
 	return 0;
 }
 

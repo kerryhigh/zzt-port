@@ -5,14 +5,16 @@ if (!pascalPath || !wasmPath) throw new Error('Usage: node compare-bullet-sound.
 
 const caseNames = [
   'bullet-move', 'bullet-water', 'bullet-direct-ricochet',
-  'bullet-side-down', 'bullet-side-up', 'bullet-blocked',
+  'bullet-side-down', 'bullet-side-up', 'bullet-blocked', 'bullet-breakable',
+  'bullet-score', 'bullet-object-shot', 'bullet-scroll-shot', 'bullet-object-no-shot',
 ];
 const fields = [
   'stats', 'bullet.x', 'bullet.y', 'step.x', 'step.y',
   'old.element', 'old.color', 'target.element', 'target.color',
   'left.element', 'left.color', 'up.element', 'up.color',
   'down.element', 'down.color', 'under.element', 'under.color',
-  'tick', 'sound.priority', 'sound.length', 'sound.byte[0]', 'sound.byte[1]',
+  'tick', 'world.score', 'event.data_pos', 'sound.priority', 'sound.length',
+  ...Array.from({ length: 10 }, (_, i) => `sound.byte[${i}]`),
 ];
 
 function parseRow(line, rowIndex) {
@@ -41,10 +43,12 @@ function parseRow(line, rowIndex) {
   read('down', 2);
   read('under', 2);
   read('tick', 1);
+  read('score', 1);
+  read('event', 1);
   if (tokens[cursor++] !== 'sound') throw new Error(`${name}: expected sound near token ${cursor}`);
   const priority = Number(tokens[cursor++]);
   const length = Number(tokens[cursor++]);
-  if (!Number.isInteger(priority) || !Number.isInteger(length) || length < 0 || length > 2) {
+  if (!Number.isInteger(priority) || !Number.isInteger(length) || length < 0 || length > 10) {
     throw new Error(`${name}: invalid sound priority/length ${priority}/${length}`);
   }
   values.push(priority, length);
@@ -55,7 +59,7 @@ function parseRow(line, rowIndex) {
     bytes.push(Number(token));
   }
   if (cursor !== tokens.length) throw new Error(`${name}: unexpected trailing tokens ${tokens.slice(cursor).join(' ')}`);
-  values.push(bytes[0] ?? -1, bytes[1] ?? -1);
+  for (let i = 0; i < 10; i++) values.push(bytes[i] ?? -1);
   if (values.length !== fields.length) throw new Error(`${name}: parsed ${values.length} fields, expected ${fields.length}`);
   return values;
 }
@@ -83,7 +87,7 @@ const expected = rows.map(parseRow);
       matchingFields++;
     }
   }
-  console.log(`Turbo Pascal versus production bullet tick: ${caseNames.length}/${caseNames.length} cases and ${matchingFields}/${matchingFields} state/sound fields match; three ricochet branches emit the logical cue.`);
+  console.log(`Turbo Pascal versus production bullet tick: ${caseNames.length}/${caseNames.length} cases and ${matchingFields}/${matchingFields} state/sound fields match; movement, damage/score, Object/Scroll SHOT dispatch, and ricochet paths agree.`);
 })().catch((error) => {
   console.error(error.message);
   process.exitCode = 1;
