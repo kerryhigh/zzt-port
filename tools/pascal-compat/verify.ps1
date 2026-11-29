@@ -7,6 +7,7 @@ param(
 	[switch]$LionTickOnly,
 	[switch]$RuffianTickOnly,
 	[switch]$PlayerBranchesOnly,
+	[switch]$PlayerMoveSoundOnly,
 	[switch]$SoundPlayOnly,
 	[switch]$SoundShootOnly,
 	[switch]$BulletSoundOnly,
@@ -47,7 +48,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -68,6 +69,79 @@ New-Item -ItemType Directory -Force -Path $stageBin, $stageSource | Out-Null
 Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE') -Destination $stageRoot
 Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL') -Destination $stageRoot
 Copy-Item -Path (Join-Path $sourceRoot 'SRC\*') -Destination $stageSource -Recurse -Force
+
+# Capture only the PC-speaker requests from PlayerTick for the focused probe
+# and the default full suite. Other focused probes use the uninstrumented copy.
+$applyPlayerMoveSoundHook = $PlayerMoveSoundOnly -or -not (
+	$SoundQueueOnly -or $BearTickOnly -or $SharkTickOnly -or $LionTickOnly -or
+	$RuffianTickOnly -or $PlayerBranchesOnly -or $SoundPlayOnly -or $SoundShootOnly -or
+	$BulletSoundOnly -or $DoorSoundOnly -or $BombTouchOnly -or $ItemTouchOnly -or
+	$TorchTouchOnly -or $EnergizerTouchOnly -or $TerrainTouchOnly -or $ScrollTouchOnly -or
+	$TextWindowLabelOnly -or $TextWindowAppendOnly -or $TextWindowCloseOnly
+)
+if ($applyPlayerMoveSoundHook) {
+	$stagedElementsPath = Join-Path $stageSource 'ELEMENTS.PAS'
+	$stagedElements = [IO.File]::ReadAllText($stagedElementsPath)
+	$elementsInterfaceAnchor = 'uses GameVars;'
+	$elementsInterfaceHook = @'
+	var
+		PlayerMoveProbeEnabled: boolean;
+		PlayerMoveProbeCallCount: integer;
+		PlayerMoveProbeKind: array[1..2] of integer;
+		PlayerMoveProbeValue: array[1..2] of integer;
+	procedure PlayerMoveProbeReset;
+'@
+	$elementsImplementationAnchor = 'uses Crt, Video, Sounds, Input, TxtWind, Editor, Oop, Game;'
+	$elementsImplementationHook = @'
+
+procedure PlayerMoveProbeReset;
+begin
+	PlayerMoveProbeEnabled := true;
+	PlayerMoveProbeCallCount := 0;
+	PlayerMoveProbeKind[1] := 0;
+	PlayerMoveProbeKind[2] := 0;
+	PlayerMoveProbeValue[1] := 0;
+	PlayerMoveProbeValue[2] := 0;
+end;
+
+procedure PlayerMoveProbeTone(frequency: word);
+begin
+	if PlayerMoveProbeEnabled then begin
+		PlayerMoveProbeCallCount := PlayerMoveProbeCallCount + 1;
+		if PlayerMoveProbeCallCount <= 2 then begin
+			PlayerMoveProbeKind[PlayerMoveProbeCallCount] := 1;
+			PlayerMoveProbeValue[PlayerMoveProbeCallCount] := frequency;
+		end;
+	end else
+		Sound(frequency);
+end;
+
+procedure PlayerMoveProbeStop;
+begin
+	if PlayerMoveProbeEnabled then begin
+		PlayerMoveProbeCallCount := PlayerMoveProbeCallCount + 1;
+		if PlayerMoveProbeCallCount <= 2 then begin
+			PlayerMoveProbeKind[PlayerMoveProbeCallCount] := 2;
+			PlayerMoveProbeValue[PlayerMoveProbeCallCount] := 0;
+		end;
+	end else
+		NoSound;
+end;
+'@
+	$soundCallCount = [regex]::Matches($stagedElements, [regex]::Escape('Sound(110);')).Count
+	$noSoundCallCount = [regex]::Matches($stagedElements, [regex]::Escape('NoSound;')).Count
+	if (-not $stagedElements.Contains($elementsInterfaceAnchor) -or
+	    -not $stagedElements.Contains($elementsImplementationAnchor) -or
+	    $soundCallCount -ne 1 -or $noSoundCallCount -ne 2) {
+	    throw "Could not locate the three PlayerTick speaker-output call sites in staged ELEMENTS.PAS (Sound=$soundCallCount, NoSound=$noSoundCallCount)."
+	}
+	$stagedElements = $stagedElements.Replace('Sound(110);', 'PlayerMoveProbeTone(110);')
+	$stagedElements = $stagedElements.Replace('NoSound;', 'PlayerMoveProbeStop;')
+	$stagedElements = $stagedElements.Replace($elementsInterfaceAnchor, $elementsInterfaceAnchor + "`r`n" + $elementsInterfaceHook.TrimEnd())
+	$stagedElements = $stagedElements.Replace($elementsImplementationAnchor, $elementsImplementationAnchor + $elementsImplementationHook)
+	[IO.File]::WriteAllText($stagedElementsPath, $stagedElements, [Text.UTF8Encoding]::new($false))
+}
+
 Copy-Item -LiteralPath (Join-Path $sourceRoot 'RES\DEMO.ZZT') -Destination $stageRoot
 $demoBytes = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'DEMO.ZZT'))
 if ($demoBytes.Length -lt 514) { throw 'DEMO.ZZT is too short to stage a title-only load fixture.' }
@@ -384,6 +458,7 @@ $probeFiles = @(
     @{ Source = 'PLAYERST.PAS'; DosName = 'PLAYERST.PAS'; Program = 'PLAYERST'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERBR.PAS'; DosName = 'PLAYERBR.PAS'; Program = 'PLAYERBR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERMV.PAS'; DosName = 'PLAYERMV.PAS'; Program = 'PLAYERMV'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'PLAYERMS.PAS'; DosName = 'PLAYERMS.PAS'; Program = 'PLAYERMS'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERKEY.PAS'; DosName = 'PLAYERKY.PAS'; Program = 'PLAYERKY'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PAUSEMV.PAS'; DosName = 'PAUSEMV.PAS'; Program = 'PAUSEMV'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ZEROSPD.PAS'; DosName = 'ZEROSPD.PAS'; Program = 'ZEROSPD'; CompileFlags = '/B /EBIN /ISRC /USRC' },
@@ -641,6 +716,39 @@ if ($PlayerBranchesOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused PlayerTick message-branch direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($PlayerMoveSoundOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PLAYERMS.PAS') -Destination (Join-Path $stageRoot 'PLAYERMS.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused PlayerTick movement-sound probe.'
+	Invoke-DosboxSession 'PLAYERMS-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal PLAYERMS probe with speaker-output capture enabled.'
+	Invoke-DosboxSession 'PLAYERMS-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN PLAYERMS.PAS > PLAYERMS.LOG',
+		'BIN\PLAYERMS.EXE'
+	) '5000'
+	$playerMoveSoundOutput = Join-Path $stageRoot 'PLAYERMS.OUT'
+	if (-not (Test-Path -LiteralPath $playerMoveSoundOutput -PathType Leaf)) {
+		throw "Focused PlayerTick movement-sound probe did not write PLAYERMS.OUT. See $stageRoot\PLAYERMS-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-player-movement-sound.js' `
+			$playerMoveSoundOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick movement-sound comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused PlayerTick movement-sound direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -2843,6 +2951,11 @@ $expectedOutputs = [ordered]@{
         'move-push player 11 10 delta 1 0 dir 1 0 stats 0 t0 0 23 t1 4 31 t2 24 14 under 0 14 sound 2 2',
         'move-push-blocked player 10 10 delta 1 0 dir 1 0 stats 0 t0 4 31 t1 24 14 t2 21 95 under 0 23 sound 2 2'
     )
+    'PLAYERMS.OUT' = @(
+        'idle-walkable player 11 10 delta 1 0 dir 1 0 stats 0 t0 0 23 t1 4 31 t2 0 0 under 0 71 sound -1 0 events 2 1 110 2 0',
+        'idle-blocked player 10 10 delta 1 0 dir 1 0 stats 0 t0 4 31 t1 21 95 t2 0 0 under 0 23 sound -1 0 events 2 1 110 2 0',
+        'already-playing player 11 10 delta 1 0 dir 1 0 stats 0 t0 0 23 t1 4 31 t2 0 0 under 0 71 sound -1 0 events 0 0 0 0 0'
+    )
     'PLAYERKY.OUT' = @(
         'pause-key paused 1 health 100 torch 0 energizer 0 duration 4 color 31 char 1 key 112 sound 3 6 48 1',
         'sound-key paused 0 health 100 enabled 1 playing 0 buffer 0 priority 2 key 32'
@@ -3330,6 +3443,10 @@ try {
         $stageRoot `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production player-tick comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-player-movement-sound.js' `
+        (Join-Path $stageRoot 'PLAYERMS.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick movement-sound comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-player-branches.js' `
         (Join-Path $stageRoot 'PLAYERBR.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')

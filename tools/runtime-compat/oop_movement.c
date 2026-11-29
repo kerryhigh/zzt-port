@@ -115,6 +115,33 @@ static int scroll_window_cell_overflow;
 static int scroll_window_case_index;
 static bool scroll_window_capture_enabled;
 static int16_t player_movement_outputs[4 * 17];
+#define PLAYER_MOVEMENT_SOUND_CASE_COUNT 3
+#define PLAYER_MOVEMENT_SOUND_STRIDE 22
+static int16_t player_movement_sound_outputs[PLAYER_MOVEMENT_SOUND_CASE_COUNT * PLAYER_MOVEMENT_SOUND_STRIDE];
+static int player_movement_sound_event_count;
+static int16_t player_movement_sound_event_kind[2];
+static int16_t player_movement_sound_event_value[2];
+static int player_movement_sound_event_invalid;
+static void capture_player_movement_sound(zoo_sound_driver *driver, const uint16_t *freqs,
+	uint16_t len, bool clear) {
+	int event_index = player_movement_sound_event_count++;
+	if (clear || event_index >= 2) {
+		player_movement_sound_event_invalid = 1;
+		return;
+	}
+	if (len == 0 && freqs == NULL) {
+		player_movement_sound_event_kind[event_index] = 2;
+		player_movement_sound_event_value[event_index] = 0;
+	} else if (len == 1 && freqs != NULL) {
+		player_movement_sound_event_kind[event_index] = 1;
+		player_movement_sound_event_value[event_index] = (int16_t) freqs[0];
+	} else {
+		player_movement_sound_event_invalid = 1;
+	}
+}
+static zoo_sound_driver player_movement_sound_driver = {
+	capture_player_movement_sound
+};
 static int16_t player_shoot_outputs[5 * 24];
 static int16_t player_branch_outputs[9 * 82];
 static int16_t player_key_outputs[2 * 12];
@@ -5108,6 +5135,31 @@ static void capture_player_movement_state(int case_index) {
 	*out = state.sound.buffer_len;
 }
 
+static void capture_player_movement_sound_state(int case_index) {
+	int16_t *out = &player_movement_sound_outputs[case_index * PLAYER_MOVEMENT_SOUND_STRIDE];
+	int tile_x;
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	*out++ = state.input.delta_x;
+	*out++ = state.input.delta_y;
+	*out++ = state.player_dir_x;
+	*out++ = state.player_dir_y;
+	*out++ = state.board.stat_count;
+	for (tile_x = 10; tile_x <= 12; tile_x++) {
+		*out++ = state.board.tiles[tile_x][10].element;
+		*out++ = state.board.tiles[tile_x][10].color;
+	}
+	*out++ = state.board.stats[0].under.element;
+	*out++ = state.board.stats[0].under.color;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	*out++ = (int16_t) player_movement_sound_event_count;
+	*out++ = player_movement_sound_event_kind[0];
+	*out++ = player_movement_sound_event_value[0];
+	*out++ = player_movement_sound_event_kind[1];
+	*out = player_movement_sound_event_value[1];
+}
+
 static void capture_player_shoot_state(int case_index, int target_x, int target_y, bool has_bullet) {
 	int16_t *out = &player_shoot_outputs[case_index * 24];
 	int field_count = 0;
@@ -5276,6 +5328,47 @@ static int check_player_movement_tick(void) {
 		|| state.board.stats[0].under.element != ZOO_E_EMPTY || state.board.stats[0].under.color != 0x17) return 34;
 	if (state.sound.current_priority != 2 || state.sound.buffer_len != 2
 		|| state.sound.buffer[0] != 21 || state.sound.buffer[1] != 1) return 35;
+	return 0;
+}
+
+static int check_player_movement_sound_tick(void) {
+	int case_index;
+	for (case_index = 0; case_index < PLAYER_MOVEMENT_SOUND_CASE_COUNT; case_index++) {
+		int result;
+		int expected_player_x = case_index == 1 ? 10 : 11;
+		int expected_event_count = case_index == 2 ? 0 : 2;
+		reset_player_movement_state();
+		state.sound.enabled = true;
+		state.sound.is_playing = case_index == 2;
+		state.sound.d_sound = &player_movement_sound_driver;
+		player_movement_sound_event_count = 0;
+		player_movement_sound_event_kind[0] = 0;
+		player_movement_sound_event_kind[1] = 0;
+		player_movement_sound_event_value[0] = 0;
+		player_movement_sound_event_value[1] = 0;
+		player_movement_sound_event_invalid = 0;
+		state.board.tiles[11][10].element = case_index == 1 ? ZOO_E_SOLID : ZOO_E_EMPTY;
+		state.board.tiles[11][10].color = case_index == 1 ? 0x5F : 0x47;
+		state.input.delta_x = 1;
+		result = tick_player_movement();
+		if (result != 0) return result + 40 * (case_index + 1);
+		capture_player_movement_sound_state(case_index);
+		if (state.board.stats[0].x != expected_player_x || state.board.stats[0].y != 10
+			|| state.input.delta_x != 1 || state.input.delta_y != 0
+			|| state.player_dir_x != 1 || state.player_dir_y != 0) return 1 + 40 * (case_index + 1);
+		if (player_movement_sound_event_invalid
+			|| player_movement_sound_event_count != expected_event_count) return 2 + 40 * (case_index + 1);
+		if (expected_event_count == 2
+			&& (player_movement_sound_event_kind[0] != 1
+				|| player_movement_sound_event_value[0] != 110
+				|| player_movement_sound_event_kind[1] != 2
+				|| player_movement_sound_event_value[1] != 0)) return 3 + 40 * (case_index + 1);
+		if (expected_event_count == 0
+			&& (player_movement_sound_event_kind[0] != 0
+				|| player_movement_sound_event_value[0] != 0
+				|| player_movement_sound_event_kind[1] != 0
+				|| player_movement_sound_event_value[1] != 0)) return 4 + 40 * (case_index + 1);
+	}
 	return 0;
 }
 
@@ -5929,12 +6022,15 @@ uint32_t player_time_limit_output_ptr(void) {
 int32_t run_player_tick_capture_checks(void) {
 	int result;
 	memset(player_movement_outputs, 0, sizeof(player_movement_outputs));
+	memset(player_movement_sound_outputs, 0, sizeof(player_movement_sound_outputs));
 	memset(player_shoot_outputs, 0, sizeof(player_shoot_outputs));
 	memset(player_key_outputs, 0, sizeof(player_key_outputs));
 	memset(player_death_outputs, 0, sizeof(player_death_outputs));
 	memset(player_paused_move_output, 0, sizeof(player_paused_move_output));
 	result = check_player_movement_tick();
 	if (result != 0) return result + 100;
+	result = check_player_movement_sound_tick();
+	if (result != 0) return result + 125;
 	result = check_paused_player_tick();
 	if (result != 0) return result + 150;
 	result = check_player_shoot_tick();
@@ -5950,8 +6046,17 @@ int32_t run_player_tick_capture_checks(void) {
 	return 0;
 }
 
+int32_t run_player_movement_sound_capture_checks(void) {
+	memset(player_movement_sound_outputs, 0, sizeof(player_movement_sound_outputs));
+	return check_player_movement_sound_tick();
+}
+
 uint32_t player_movement_output_ptr(void) {
 	return (uint32_t) (uintptr_t) player_movement_outputs;
+}
+
+uint32_t player_movement_sound_output_ptr(void) {
+	return (uint32_t) (uintptr_t) player_movement_sound_outputs;
 }
 
 uint32_t player_shoot_output_ptr(void) {
