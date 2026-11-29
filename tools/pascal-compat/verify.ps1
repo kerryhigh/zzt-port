@@ -1,6 +1,7 @@
 param(
     [string]$PascalToolchain = 'build\pascal-compat-run\Z',
     [string]$DosboxExecutable,
+    [switch]$SoundQueueOnly,
     [switch]$ScrollTouchOnly,
     [switch]$TextWindowLabelOnly,
     [switch]$TextWindowAppendOnly,
@@ -32,7 +33,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -507,6 +508,34 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycle
     if ($process.ExitCode -ne 0) {
         throw "DOSBox-X exited with code $($process.ExitCode) in the $Name session. Review $stageRoot\$Name.LOG."
     }
+}
+
+if ($SoundQueueOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SNDQUEUE.PAS') -Destination (Join-Path $stageRoot 'SNDQUEUE.PAS')
+    Write-Host 'Compiling and running the focused direct Turbo Pascal SoundQueue matrix.'
+    Invoke-DosboxSession 'SNDQUEUE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC SNDQUEUE.PAS > SNDQUEUE.LOG',
+        'BIN\SNDQUEUE.EXE'
+    ) '3000'
+
+    $soundQueueOutput = Join-Path $stageRoot 'SNDQUE.OUT'
+    if (-not (Test-Path -LiteralPath $soundQueueOutput -PathType Leaf)) {
+        throw "Focused SoundQueue probe did not write SNDQUE.OUT. See $stageRoot\SNDQUEUE.LOG."
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-sound-queue.js' `
+            $soundQueueOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\sound_tick.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production SoundQueue comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused SoundQueue direct Pascal and D/DP comparison passed.'
+    return
 }
 
 if ($ScrollTouchOnly) {

@@ -13,6 +13,9 @@ static uint16_t recorded_pitch_count;
 static int32_t recorded_drum_dispatch[4 * 15];
 static int32_t recorded_drum_rng[50 * 2 + 2];
 static int recorded_drum_capture_index = -1;
+#define SOUND_QUEUE_CASE_COUNT 12
+#define SOUND_QUEUE_STATE_STRIDE 263
+static int32_t recorded_sound_queue_state[SOUND_QUEUE_CASE_COUNT * SOUND_QUEUE_STATE_STRIDE];
 
 void *memset(void *dest, int value, size_t count) {
 	uint8_t *bytes = (uint8_t *) dest;
@@ -215,4 +218,83 @@ uint32_t sound_drum_dispatch_output_ptr(void) {
 
 uint32_t sound_drum_rng_output_ptr(void) {
 	return (uint32_t) (uintptr_t) recorded_drum_rng;
+}
+
+static void record_sound_queue_state(int case_index) {
+	int32_t *out = &recorded_sound_queue_state[case_index * SOUND_QUEUE_STATE_STRIDE];
+	int i;
+	*out++ = sound_state.enabled ? 1 : 0;
+	*out++ = sound_state.block_queueing ? 1 : 0;
+	*out++ = sound_state.current_priority;
+	*out++ = sound_state.is_playing ? 1 : 0;
+	*out++ = sound_state.buffer_pos + 1;
+	*out++ = sound_state.duration_multiplier;
+	*out++ = sound_state.duration_counter;
+	*out++ = sound_state.buffer_len;
+	for (i = 0; i < 255; i++) {
+		*out++ = i < sound_state.buffer_len ? sound_state.buffer[i] : 0;
+	}
+}
+
+static void run_sound_queue_case(int case_index, int enabled, int blocked, int playing,
+		int16_t current_priority, int16_t buffer_pos_pascal, uint8_t duration_multiplier,
+		uint8_t duration_counter,
+		const uint8_t *existing, int16_t existing_len, int16_t queue_priority,
+		const uint8_t *pattern, int16_t pattern_len) {
+	zoo_sound_state_init(&sound_state);
+	sound_state.enabled = enabled != 0;
+	sound_state.block_queueing = blocked != 0;
+	sound_state.is_playing = playing != 0;
+	sound_state.current_priority = current_priority;
+	sound_state.buffer_pos = (int16_t) (buffer_pos_pascal - 1);
+	sound_state.duration_multiplier = duration_multiplier;
+	sound_state.duration_counter = duration_counter;
+	sound_state.buffer_len = existing_len;
+	if (existing_len > 0) memcpy(sound_state.buffer, existing, (size_t) existing_len);
+	zoo_sound_queue(&sound_state, queue_priority, pattern, pattern_len);
+	record_sound_queue_state(case_index);
+}
+
+int run_sound_queue_checks(void) {
+	static const uint8_t short_existing[] = {'A', 'B', 'C', 'D', 'E'};
+	static const uint8_t short_pattern[] = {16, 1};
+	static const uint8_t xy_pattern[] = {'X', 'Y'};
+	static const uint8_t z_pattern[] = {'Z'};
+	static const uint8_t empty_pattern[] = {0};
+	static const uint8_t blocked_existing[] = {'o', 'l', 'd'};
+	static const uint8_t alpha_existing[] = {'a', 'b', 'c'};
+	static const uint8_t upper_pattern[] = {'N', 'E', 'W'};
+	uint8_t long_existing[255];
+	int i;
+	for (i = 0; i < 255; i++) long_existing[i] = (uint8_t) ((i % 251) + 1);
+
+	run_sound_queue_case(0, 1, 1, 0, 8, 2, 4, 7, blocked_existing, sizeof(blocked_existing), 10,
+		short_pattern, sizeof(short_pattern));
+	run_sound_queue_case(1, 1, 0, 0, 5, 2, 3, 37, blocked_existing, sizeof(blocked_existing), -1,
+		short_pattern, sizeof(short_pattern));
+	run_sound_queue_case(2, 1, 0, 1, 3, 2, 2, 9, alpha_existing, sizeof(alpha_existing), 3,
+		upper_pattern, sizeof(upper_pattern));
+	run_sound_queue_case(3, 1, 0, 1, 3, 2, 2, 9, alpha_existing, sizeof(alpha_existing), 4,
+		upper_pattern, sizeof(upper_pattern));
+	run_sound_queue_case(4, 1, 0, 1, 3, 2, 2, 9, alpha_existing, sizeof(alpha_existing), 2,
+		upper_pattern, sizeof(upper_pattern));
+	run_sound_queue_case(5, 1, 0, 1, -1, 3, 5, 37, short_existing, sizeof(short_existing), -1,
+		xy_pattern, sizeof(xy_pattern));
+	run_sound_queue_case(6, 1, 0, 1, -1, 3, 6, 38, long_existing, sizeof(long_existing), -1,
+		z_pattern, sizeof(z_pattern));
+	run_sound_queue_case(7, 1, 0, 1, -1, 2, 7, 39, long_existing, sizeof(long_existing), -1,
+		z_pattern, sizeof(z_pattern));
+	run_sound_queue_case(8, 1, 0, 1, -5, 2, 8, 22, alpha_existing, sizeof(alpha_existing), -2,
+		z_pattern, sizeof(z_pattern));
+	run_sound_queue_case(9, 1, 0, 1, 10, 1, 9, 2, alpha_existing, sizeof(alpha_existing), -1,
+		z_pattern, sizeof(z_pattern));
+	run_sound_queue_case(10, 1, 0, 0, 5, 1, 10, 41, blocked_existing, sizeof(blocked_existing), -2,
+		short_pattern, sizeof(short_pattern));
+	run_sound_queue_case(11, 0, 0, 1, -1, 2, 11, 17, alpha_existing, sizeof(alpha_existing), -1,
+		empty_pattern, 0);
+	return 0;
+}
+
+uint32_t sound_queue_state_output_ptr(void) {
+	return (uint32_t) (uintptr_t) recorded_sound_queue_state;
 }
