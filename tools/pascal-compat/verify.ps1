@@ -3,7 +3,8 @@ param(
     [string]$DosboxExecutable,
     [switch]$ScrollTouchOnly,
     [switch]$TextWindowLabelOnly,
-    [switch]$TextWindowAppendOnly
+    [switch]$TextWindowAppendOnly,
+    [switch]$TextWindowCloseOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -31,7 +32,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -536,6 +537,39 @@ if ($ScrollTouchOnly) {
         Pop-Location
     }
     Write-Host 'Focused Scroll direct Pascal, runtime, and D/DP comparison passed.'
+    return
+}
+
+if ($TextWindowCloseOnly) {
+    Set-ScrollPascalUnitHooks
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'WNCLOSE.PAS') -Destination (Join-Path $stageRoot 'WNCLOSE.PAS')
+    Write-Host 'Compiling and running the focused direct Turbo Pascal text-window close/restore probe.'
+    Invoke-DosboxSession 'WNCLOSE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC WNCLOSE.PAS > WNCLOSE.LOG',
+        'BIN\WNCLOSE.EXE'
+    ) '3000'
+
+    foreach ($outputName in @('WNCLOSE.OUT', 'WNCLOCE.OUT', 'WNCLOOP.OUT', 'WNCLOSC.OUT')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $outputName) -PathType Leaf)) {
+            throw "Focused text-window close probe did not write $outputName. See $stageRoot\WNCLOSE.LOG."
+        }
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-window-close.js' `
+            (Join-Path $stageRoot 'WNCLOSE.OUT') `
+            (Join-Path $stageRoot 'WNCLOCE.OUT') `
+            (Join-Path $stageRoot 'WNCLOOP.OUT') `
+            (Join-Path $stageRoot 'WNCLOSC.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\window_close.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production text-window close comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused text-window close/restore direct Pascal and D/DP comparison passed.'
     return
 }
 

@@ -18,6 +18,7 @@ New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
 $wasm = Join-Path $buildDir 'tick_exit.wasm'
 $windowWasm = Join-Path $buildDir 'window_label.wasm'
 $windowAppendWasm = Join-Path $buildDir 'window_append.wasm'
+$windowCloseWasm = Join-Path $buildDir 'window_close.wasm'
 $reloadWasm = Join-Path $buildDir 'world_reload.wasm'
 $soundWasm = Join-Path $buildDir 'sound_parse.wasm'
 $soundTickWasm = Join-Path $buildDir 'sound_tick.wasm'
@@ -49,7 +50,11 @@ $statMoveFunction = Join-Path $buildDir 'zoo_stat_move_production.inc'
 $source = Join-Path $PSScriptRoot 'tick_exit.c'
 $windowSource = Join-Path $PSScriptRoot 'window_label.c'
 $windowAppendSource = Join-Path $PSScriptRoot 'window_append.c'
+$windowCloseSource = Join-Path $PSScriptRoot 'window_close.c'
+$windowDisplayFunction = Join-Path $buildDir 'window_display_production.inc'
+$windowDisplayExtractor = Join-Path $PSScriptRoot 'extract_window_display.py'
 $reloadSource = Join-Path $PSScriptRoot 'world_reload.c'
+$zooCoreSource = Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo.c'
 $zooGameSource = Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c'
 $soundSource = Join-Path $PSScriptRoot 'sound_parse.c'
 $soundTickSource = Join-Path $PSScriptRoot 'sound_tick.c'
@@ -118,6 +123,24 @@ $windowAppendArgs = @(
 )
 & $clang @windowAppendArgs
 if ($LASTEXITCODE -ne 0) { throw "WASM window-append harness compilation failed with exit code $LASTEXITCODE." }
+& python $windowDisplayExtractor $zooCoreSource $windowDisplayFunction
+if ($LASTEXITCODE -ne 0) { throw "Could not extract the production display store/restore routines (exit $LASTEXITCODE)." }
+$windowCloseArgs = @(
+    '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+    '-ffunction-sections', '-fdata-sections',
+    '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
+    '-Wl,--no-entry', '-Wl,--export=run_window_close_checks',
+    '-Wl,--export=window_close_open_screen_ptr', '-Wl,--export=window_close_events_ptr',
+    '-Wl,--export=window_close_frame_counts_ptr', '-Wl,--export=window_close_frame_screens_ptr',
+    '-Wl,--export=window_close_final_screen_ptr', '-Wl,--export=window_close_event_count_ptr',
+    '-Wl,--export-memory', '-Wl,--gc-sections',
+    '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
+    $windowCloseSource, '-o', $windowCloseWasm
+)
+& $clang @windowCloseArgs
+if ($LASTEXITCODE -ne 0) { throw "WASM window-close harness compilation failed with exit code $LASTEXITCODE." }
 $reloadArgs = @(
     '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
     '-ffunction-sections', '-fdata-sections',
