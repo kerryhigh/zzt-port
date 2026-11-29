@@ -5,6 +5,7 @@ param(
 	[switch]$BearTickOnly,
 	[switch]$SharkTickOnly,
 	[switch]$LionTickOnly,
+	[switch]$RuffianTickOnly,
 	[switch]$SoundPlayOnly,
 	[switch]$SoundShootOnly,
 	[switch]$BulletSoundOnly,
@@ -44,7 +45,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -700,6 +701,39 @@ if ($LionTickOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused Lion-tick direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($RuffianTickOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'RUFFPRB.PAS') -Destination (Join-Path $stageRoot 'RUFFPRB.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Ruffian-tick probe.'
+	Invoke-DosboxSession 'RUFFIAN-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal RUFFPRB probe.'
+	Invoke-DosboxSession 'RUFFIAN-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN RUFFPRB.PAS > RUFFPRB.LOG',
+		'BIN\RUFFPRB.EXE'
+	) 'max'
+	$ruffianOutput = Join-Path $stageRoot 'RUFFIAN.OUT'
+	if (-not (Test-Path -LiteralPath $ruffianOutput -PathType Leaf)) {
+		throw "Focused Ruffian-tick probe did not write RUFFIAN.OUT. See $stageRoot\RUFFIAN-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-ruffian-tick.js' `
+			$ruffianOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Ruffian-tick comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused Ruffian-tick direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -2783,10 +2817,15 @@ $expectedOutputs = [ordered]@{
         '5 2 0 0 -1 10 2 -1 -31738 2056 0 0 0 112 11 10 4 127 1 0 5 1 127 5 79 117 99 104 33 0 0'
     )
     'RUFFIAN.OUT' = @(
-        'seeds 1 85 454',
-        'wake draws 16 8 0 player 20 10 ruffian 10 10 step 1 0 under 0 112 tiles 35 13 0 0 0 0',
-        'move-retain draws 0 0 0 player 20 10 ruffian 11 10 step 1 0 under 0 0 tiles 0 112 35 13 0 0',
-        'move-stop draws 8 16 player 20 10 ruffian 12 10 step 0 0 under 0 0 tiles 0 112 0 0 35 13'
+        'seeds 1 85 454 0 925 0 0',
+        'wake draws 16 8 0 player 20 10 ruffian 10 10 step 1 0 under 0 112 tiles 35 13 0 0 0 0 health 15 stats 1 playercolor 31 message 0 0 0 0 0 0 tick 1 time 7 timer 8',
+        'move-retain draws 0 0 0 player 20 10 ruffian 11 10 step 1 0 under 0 0 tiles 0 112 35 13 0 0 health 15 stats 1 playercolor 31 message 0 0 0 0 0 0 tick 1 time 7 timer 8',
+        'move-stop draws 8 16 player 20 10 ruffian 12 10 step 0 0 under 0 0 tiles 0 112 0 0 35 13 health 15 stats 1 playercolor 31 message 0 0 0 0 0 0 tick 1 time 7 timer 8',
+        'sleep draws 0 player 20 10 ruffian 10 10 step 0 0 under 0 112 tiles 35 13 0 0 0 0 health 15 stats 1 playercolor 31 message 0 0 0 0 0 0 tick 1 time 7 timer 8',
+        'wake-random draws 16 1 2 player 20 10 ruffian 10 10 step 1 0 under 0 112 tiles 35 13 0 0 0 0 health 15 stats 1 playercolor 31 message 0 0 0 0 0 0 tick 1 time 7 timer 8',
+        'blocked draws 0 0 player 20 10 ruffian 10 10 step 0 0 under 0 112 tiles 35 13 21 31 0 0 health 15 stats 1 playercolor 31 message 0 0 0 0 0 0 tick 1 time 7 timer 8',
+        'player-attack draws 0 0 player 11 10 ruffian 0 0 step 0 0 under 1 0 tiles 0 112 4 127 0 0 health 5 stats 1 playercolor 127 message 5 79 117 99 104 33 tick 0 time 0 timer 20',
+        'unaligned-move draws 0 player 20 15 ruffian 11 10 step 1 0 under 0 0 tiles 0 112 35 13 0 0 health 15 stats 1 playercolor 31 message 0 0 0 0 0 0 tick 1 time 7 timer 8'
     )
     'STARPRB.OUT' = @(
         'tick1 p2 3 pos 10 10 step 0 0 under 0 112 tiles 15 9 19 19 count 1 seed 0',

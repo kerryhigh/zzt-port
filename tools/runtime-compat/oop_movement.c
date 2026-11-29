@@ -55,7 +55,7 @@ static int16_t draw_surroundings_cell_events[DRAW_SURROUNDINGS_CELL_EVENT_CAPACI
 static int draw_surroundings_cell_capture_enabled;
 static int draw_surroundings_cell_event_count;
 static int draw_surroundings_cell_event_overflow;
-static int16_t ruffian_tick_outputs[3 * 22];
+static int16_t ruffian_tick_outputs[8 * 34];
 static int16_t bear_tick_outputs[4 * 7];
 #define BEAR_ATTACK_CASE_COUNT 2
 #define BEAR_ATTACK_OUTPUT_STRIDE 29
@@ -3041,6 +3041,7 @@ uint32_t lion_tick_output_ptr(void) {
 static void reset_ruffian_state(void) {
 	reset_movement_state("");
 	state.func_random = test_creature_random;
+	state.func_draw_sidebar = test_sidebar_update;
 	creature_random_count = 0;
 	memset(creature_random_max, 0, sizeof(creature_random_max));
 	memset(creature_random_value, 0, sizeof(creature_random_value));
@@ -3056,11 +3057,21 @@ static void reset_ruffian_state(void) {
 	state.board.stats[1].step_y = 0;
 	state.board.stats[1].under.element = ZOO_E_EMPTY;
 	state.board.stats[1].under.color = 0x70;
+	state.board.stats[1].cycle = 1;
 	state.board.tiles[10][10].element = ZOO_E_RUFFIAN;
 	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_RUFFIAN].color;
 	state.board.tiles[11][10].color = 0;
 	state.board.tiles[12][10].element = ZOO_E_EMPTY;
 	state.board.tiles[12][10].color = 0;
+	state.board.tiles[0][0].element = ZOO_E_BOARD_EDGE;
+	state.board.tiles[0][0].color = 0;
+	state.world.info.health = 15;
+	state.world.info.board_time_sec = 7;
+	state.world.info.energizer_ticks = 0;
+	state.board.info.reenter_when_zapped = false;
+	memset(state.board.info.message, 0, sizeof(state.board.info.message));
+	state.current_stat_tick = 1;
+	state.tick_duration = 4;
 }
 
 static int check_ruffian_wake_and_stop(void) {
@@ -3114,12 +3125,61 @@ static int check_ruffian_wake_and_stop(void) {
 		|| state.board.tiles[11][10].color != 0
 		|| state.board.tiles[12][10].element != ZOO_E_RUFFIAN
 		|| state.board.tiles[12][10].color != zoo_element_defs[ZOO_E_RUFFIAN].color) return 9;
+
+	reset_ruffian_state();
+	creature_random_value[0] = 0;
+	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
+	if (creature_random_count != 1 || creature_random_max[0] != 17
+		|| creature_random_value[0] != 0) return 10;
+	if (state.board.stats[1].step_x != 0 || state.board.stats[1].step_y != 0) return 11;
+
+	reset_ruffian_state();
+	state.board.stats[1].p1 = 0;
+	creature_random_value[0] = 16;
+	creature_random_value[1] = 1;
+	creature_random_value[2] = 2;
+	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
+	if (creature_random_count != 3 || creature_random_max[0] != 17
+		|| creature_random_max[1] != 9 || creature_random_max[2] != 3) return 12;
+	if (state.board.stats[1].step_x != 1 || state.board.stats[1].step_y != 0) return 13;
+
+	reset_ruffian_state();
+	state.board.stats[1].step_x = 1;
+	state.board.tiles[11][10].element = ZOO_E_SOLID;
+	state.board.tiles[11][10].color = 0x1F;
+	creature_random_value[0] = 0;
+	creature_random_value[1] = 0;
+	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
+	if (creature_random_count != 2 || creature_random_max[0] != 9
+		|| creature_random_max[1] != 2) return 14;
+	if (state.board.stats[1].x != 10 || state.board.stats[1].y != 10
+		|| state.board.stats[1].step_x != 0 || state.board.stats[1].step_y != 0
+		|| state.board.tiles[11][10].element != ZOO_E_SOLID) return 15;
+
+	reset_ruffian_state();
+	state.board.tiles[20][10].element = ZOO_E_EMPTY;
+	state.board.tiles[20][10].color = 0x70;
+	state.board.stats[0].x = 11;
+	state.board.stats[0].y = 10;
+	state.board.tiles[11][10].element = ZOO_E_PLAYER;
+	state.board.tiles[11][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	state.board.stats[1].step_x = 1;
+	creature_random_value[0] = 0;
+	creature_random_value[1] = 0;
+	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
+	if (creature_random_count != 2 || creature_random_max[0] != 9
+		|| creature_random_max[1] != 2) return 16;
+	if (state.world.info.health != 5 || state.board.stat_count != 1
+		|| strcmp(state.board.info.message, "Ouch!") != 0
+		|| state.board.tiles[11][10].color != 0x7F
+		|| state.current_stat_tick != 0 || state.world.info.board_time_sec != 0) return 17;
 	return 0;
 }
 
 static void capture_ruffian_tick_state(int16_t case_id) {
-	int16_t *out = &ruffian_tick_outputs[(case_id - 1) * 22];
+	int16_t *out = &ruffian_tick_outputs[(case_id - 1) * 34];
 	int16_t i;
+	int16_t message_length = (int16_t) strlen(state.board.info.message);
 	*out++ = case_id;
 	*out++ = creature_random_count;
 	for (i = 0; i < 3; i++) {
@@ -3142,6 +3202,14 @@ static void capture_ruffian_tick_state(int16_t case_id) {
 	*out++ = state.board.tiles[11][10].color;
 	*out++ = state.board.tiles[12][10].element;
 	*out++ = state.board.tiles[12][10].color;
+	*out++ = state.world.info.health;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].color;
+	*out++ = message_length;
+	for (i = 0; i < 5; i++) *out++ = i < message_length ? (uint8_t) state.board.info.message[i] : 0;
+	*out++ = state.current_stat_tick;
+	*out++ = state.world.info.board_time_sec;
+	*out++ = state.board.stats[1].p2;
 }
 
 int32_t run_ruffian_tick_capture_checks(void) {
@@ -3166,6 +3234,53 @@ int32_t run_ruffian_tick_capture_checks(void) {
 	creature_random_value[1] = 16;
 	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
 	capture_ruffian_tick_state(3);
+
+	reset_ruffian_state();
+	creature_random_value[0] = 0;
+	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
+	capture_ruffian_tick_state(4);
+
+	reset_ruffian_state();
+	state.board.stats[1].p1 = 0;
+	creature_random_value[0] = 16;
+	creature_random_value[1] = 1;
+	creature_random_value[2] = 2;
+	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
+	capture_ruffian_tick_state(5);
+
+	reset_ruffian_state();
+	state.board.stats[1].step_x = 1;
+	state.board.tiles[11][10].element = ZOO_E_SOLID;
+	state.board.tiles[11][10].color = 0x1F;
+	creature_random_value[0] = 0;
+	creature_random_value[1] = 0;
+	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
+	capture_ruffian_tick_state(6);
+
+	reset_ruffian_state();
+	state.board.tiles[20][10].element = ZOO_E_EMPTY;
+	state.board.tiles[20][10].color = 0x70;
+	state.board.stats[0].x = 11;
+	state.board.stats[0].y = 10;
+	state.board.tiles[11][10].element = ZOO_E_PLAYER;
+	state.board.tiles[11][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	state.board.stats[1].step_x = 1;
+	creature_random_value[0] = 0;
+	creature_random_value[1] = 0;
+	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
+	capture_ruffian_tick_state(7);
+
+	reset_ruffian_state();
+	state.board.tiles[20][10].element = ZOO_E_EMPTY;
+	state.board.tiles[20][10].color = 0x70;
+	state.board.stats[0].x = 20;
+	state.board.stats[0].y = 15;
+	state.board.tiles[20][15].element = ZOO_E_PLAYER;
+	state.board.tiles[20][15].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	state.board.stats[1].step_x = 1;
+	creature_random_value[0] = 0;
+	zoo_element_defs[ZOO_E_RUFFIAN].tick_func(&state, 1);
+	capture_ruffian_tick_state(8);
 	return 0;
 }
 
