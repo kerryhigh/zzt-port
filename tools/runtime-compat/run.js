@@ -648,6 +648,8 @@ function pascalSoundParse(input) {
   if (ruffianTickCaptureResult !== 0) throw new Error(`Ruffian tick capture returned ${ruffianTickCaptureResult}`);
   const bearTickCaptureResult = oopMovementInstance.exports.run_bear_tick_capture_checks();
   if (bearTickCaptureResult !== 0) throw new Error(`Bear tick capture returned ${bearTickCaptureResult}`);
+  const bearAttackCaptureResult = oopMovementInstance.exports.run_bear_attack_capture_checks();
+  if (bearAttackCaptureResult !== 0) throw new Error(`Bear attack capture returned ${bearAttackCaptureResult}`);
   const sharkTickCaptureResult = oopMovementInstance.exports.run_shark_tick_capture_checks();
   if (sharkTickCaptureResult !== 0) throw new Error(`Shark tick capture returned ${sharkTickCaptureResult}`);
   const lionTickCaptureResult = oopMovementInstance.exports.run_lion_tick_capture_checks();

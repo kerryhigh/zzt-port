@@ -57,6 +57,9 @@ static int draw_surroundings_cell_event_count;
 static int draw_surroundings_cell_event_overflow;
 static int16_t ruffian_tick_outputs[3 * 22];
 static int16_t bear_tick_outputs[4 * 7];
+#define BEAR_ATTACK_CASE_COUNT 2
+#define BEAR_ATTACK_OUTPUT_STRIDE 29
+static int16_t bear_attack_outputs[BEAR_ATTACK_CASE_COUNT * BEAR_ATTACK_OUTPUT_STRIDE];
 static int16_t shark_tick_outputs[2 * 7];
 static int16_t lion_tick_outputs[3 * 12];
 static int16_t pusher_tick_outputs[2 * 61];
@@ -2677,6 +2680,73 @@ int32_t run_bear_tick_capture_checks(void) {
 
 uint32_t bear_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) bear_tick_outputs;
+}
+
+static void reset_bear_attack_state(bool attack_player) {
+	int16_t player_x = attack_player ? 11 : 15;
+	reset_bear_state(player_x, 10, 10, 10, 0);
+	state.board.stats[1].step_x = 0;
+	state.board.stats[1].step_y = 0;
+	state.board.stats[1].cycle = 1;
+	state.board.stats[1].p2 = 0;
+	state.board.stats[1].p3 = 0;
+	state.board.stats[1].follower = -1;
+	state.board.stats[1].leader = -1;
+	state.board.stats[1].data = NULL;
+	state.board.stats[1].data_len = 0;
+	state.board.tiles[0][0].element = ZOO_E_BOARD_EDGE;
+	state.board.tiles[0][0].color = 0;
+	state.board.tiles[11][10].element = attack_player ? ZOO_E_PLAYER : ZOO_E_BREAKABLE;
+	state.board.tiles[11][10].color = attack_player ? zoo_element_defs[ZOO_E_PLAYER].color : 0x3A;
+	state.world.info.health = 15;
+	state.board.info.reenter_when_zapped = false;
+	state.game_state = GS_PLAY;
+	state.tick_duration = 4;
+	state.current_stat_tick = 1;
+	state.sound.current_priority = -1;
+	state.sound.buffer_len = 0;
+	state.func_draw_sidebar = test_sidebar_update;
+	sidebar_update_count = 0;
+	sidebar_update_flags = 0;
+}
+
+static void capture_bear_attack_state(int16_t case_id) {
+	int16_t *out = &bear_attack_outputs[(case_id - 5) * BEAR_ATTACK_OUTPUT_STRIDE];
+	int16_t message_length = (int16_t) strlen(state.board.info.message);
+	int16_t i;
+	*out++ = case_id;
+	*out++ = state.world.info.health;
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	*out++ = state.board.tiles[0][0].element;
+	*out++ = state.board.tiles[0][0].color;
+	*out++ = state.board.stats[1].x;
+	*out++ = state.board.stats[1].y;
+	*out++ = state.board.stats[1].p2;
+	*out++ = message_length;
+	for (i = 0; i < 5; i++) *out++ = i < message_length ? (uint8_t) state.board.info.message[i] : 0;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < 8; i++) *out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
+}
+
+int32_t run_bear_attack_capture_checks(void) {
+	reset_bear_attack_state(true);
+	zoo_element_defs[ZOO_E_BEAR].tick_func(&state, 1);
+	capture_bear_attack_state(5);
+
+	reset_bear_attack_state(false);
+	zoo_element_defs[ZOO_E_BEAR].tick_func(&state, 1);
+	capture_bear_attack_state(6);
+	return 0;
+}
+
+uint32_t bear_attack_output_ptr(void) {
+	return (uint32_t) (uintptr_t) bear_attack_outputs;
 }
 
 static void reset_shark_state(int16_t player_x, int16_t player_y, int16_t shark_x,
