@@ -67,7 +67,11 @@ static uint32_t shark_random_seed;
 static int shark_random_count;
 static int16_t shark_random_max[3];
 static int16_t shark_random_value[3];
-static int16_t lion_tick_outputs[3 * 12];
+static int16_t lion_tick_outputs[5 * 31];
+static uint32_t lion_random_seed;
+static int lion_random_count;
+static int16_t lion_random_max[3];
+static int16_t lion_random_value[3];
 static int16_t pusher_tick_outputs[2 * 61];
 static int16_t duplicator_tick_outputs[5 * 61];
 #define PLAYER_GLYPH_PHASE_COUNT 14
@@ -276,6 +280,21 @@ static int16_t test_shark_random(zoo_state *test_state, int16_t max) {
 		shark_random_value[index] = value;
 	}
 	return value;
+}
+
+static int16_t test_lion_random(zoo_state *test_state, int16_t max) {
+	int index = lion_random_count++;
+	int16_t value = (int16_t) zoo_random_next(&lion_random_seed, max);
+	(void) test_state;
+	if (index < (int) (sizeof(lion_random_max) / sizeof(lion_random_max[0]))) {
+		lion_random_max[index] = max;
+		lion_random_value[index] = value;
+	}
+	return value;
+}
+
+static int16_t lion_signed_word(uint16_t value) {
+	return value <= INT16_MAX ? (int16_t) value : (int16_t) ((int32_t) value - 65536);
 }
 
 static int16_t shark_signed_word(uint16_t value) {
@@ -2884,12 +2903,14 @@ uint32_t shark_tick_output_ptr(void) {
 }
 
 static void reset_lion_state(int16_t player_x, int16_t player_y, int16_t lion_x,
-	int16_t lion_y, int16_t p1) {
+	int16_t lion_y, int16_t p1, uint32_t seed) {
 	reset_movement_state("");
-	state.func_random = test_creature_random;
-	creature_random_count = 0;
-	memset(creature_random_max, 0, sizeof(creature_random_max));
-	memset(creature_random_value, 0, sizeof(creature_random_value));
+	state.func_random = test_lion_random;
+	state.func_draw_sidebar = test_sidebar_update;
+	lion_random_seed = seed;
+	lion_random_count = 0;
+	memset(lion_random_max, 0, sizeof(lion_random_max));
+	memset(lion_random_value, 0, sizeof(lion_random_value));
 	state.board.stats[0].x = (uint8_t) player_x;
 	state.board.stats[0].y = (uint8_t) player_y;
 	state.board.tiles[player_x][player_y].element = ZOO_E_PLAYER;
@@ -2899,74 +2920,117 @@ static void reset_lion_state(int16_t player_x, int16_t player_y, int16_t lion_x,
 	state.board.stats[1].p1 = p1;
 	state.board.stats[1].under.element = ZOO_E_EMPTY;
 	state.board.stats[1].under.color = 0x70;
+	state.board.stats[1].cycle = 1;
 	state.board.tiles[lion_x][lion_y].element = ZOO_E_LION;
 	state.board.tiles[lion_x][lion_y].color = zoo_element_defs[ZOO_E_LION].color;
+	state.board.tiles[0][0].element = ZOO_E_BOARD_EDGE;
+	state.board.tiles[0][0].color = 0;
+	state.world.info.health = 15;
+	state.world.info.board_time_sec = 7;
+	state.world.info.energizer_ticks = 0;
+	state.board.info.reenter_when_zapped = false;
+	memset(state.board.info.message, 0, sizeof(state.board.info.message));
+	state.current_stat_tick = 1;
 }
 
 static int check_lion_direction_branches(void) {
-	reset_lion_state(13, 11, 10, 10, 0);
-	creature_random_value[0] = 9;
-	creature_random_value[1] = 2;
+	reset_lion_state(13, 11, 10, 10, 0, 3);
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0x31;
 	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
-	if (creature_random_count != 2 || creature_random_max[0] != 10
-		|| creature_random_max[1] != 3) return 1;
+	if (lion_random_count != 2 || lion_random_max[0] != 10
+		|| lion_random_max[1] != 3) return 1;
 	if (state.board.stats[1].x != 11 || state.board.stats[1].y != 10) return 2;
 
-	reset_lion_state(13, 13, 10, 10, 0);
-	creature_random_value[0] = 9;
-	creature_random_value[1] = 1;
-	creature_random_value[2] = 1;
+	reset_lion_state(13, 13, 10, 10, 0, 26);
+	state.board.tiles[10][11].element = ZOO_E_EMPTY;
+	state.board.tiles[10][11].color = 0x31;
 	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
-	if (creature_random_count != 3 || creature_random_max[0] != 10
-		|| creature_random_max[1] != 3 || creature_random_max[2] != 2) return 3;
+	if (lion_random_count != 3 || lion_random_max[0] != 10
+		|| lion_random_max[1] != 3 || lion_random_max[2] != 2) return 3;
 	if (state.board.stats[1].x != 10 || state.board.stats[1].y != 11) return 4;
 
-	reset_lion_state(13, 10, 10, 10, 0);
-	creature_random_value[0] = 0;
-	creature_random_value[1] = 0;
+	reset_lion_state(13, 10, 10, 10, 0, 0);
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0x31;
 	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
-	if (creature_random_count != 2 || creature_random_max[0] != 10
-		|| creature_random_max[1] != 2) return 5;
+	if (lion_random_count != 2 || lion_random_max[0] != 10
+		|| lion_random_max[1] != 2) return 5;
 	if (state.board.stats[1].x != 11 || state.board.stats[1].y != 10) return 6;
+
+	reset_lion_state(13, 11, 10, 10, 0, 3);
+	state.board.tiles[11][10].element = ZOO_E_SOLID;
+	state.board.tiles[11][10].color = 0x31;
+	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
+	if (state.board.stats[1].x != 10 || state.board.stats[1].y != 10) return 7;
+
+	reset_lion_state(11, 10, 10, 10, 0, 0);
+	state.board.tiles[11][10].element = ZOO_E_PLAYER;
+	state.board.tiles[11][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
+	if (state.world.info.health != 5 || state.board.stat_count != 1) return 8;
 	return 0;
 }
 
-static void capture_lion_tick_state(int16_t case_id) {
-	int16_t *out = &lion_tick_outputs[(case_id - 1) * 12];
+static void capture_lion_tick_state(int16_t case_id, int16_t target_x, int16_t target_y) {
+	int16_t *out = &lion_tick_outputs[(case_id - 1) * 31];
 	int16_t i;
+	int16_t message_length = (int16_t) strlen(state.board.info.message);
 	*out++ = case_id;
-	*out++ = creature_random_count;
-	for (i = 0; i < 3; i++) {
-		*out++ = i < creature_random_count ? creature_random_value[i] : -1;
-	}
-	for (i = 0; i < 3; i++) {
-		*out++ = i < creature_random_count ? creature_random_max[i] : -1;
-	}
+	*out++ = lion_random_count;
+	for (i = 0; i < 3; i++) *out++ = i < lion_random_count ? lion_random_value[i] : -1;
+	for (i = 0; i < 3; i++) *out++ = i < lion_random_count ? lion_random_max[i] : -1;
+	*out++ = lion_signed_word((uint16_t) lion_random_seed);
+	*out++ = lion_signed_word((uint16_t) (lion_random_seed >> 16));
 	*out++ = state.board.stats[1].x;
 	*out++ = state.board.stats[1].y;
 	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	*out++ = target_x;
+	*out++ = target_y;
+	*out++ = state.board.tiles[target_x][target_y].element;
+	*out++ = state.board.tiles[target_x][target_y].color;
 	*out++ = state.board.stats[1].under.element;
+	*out++ = state.board.stats[1].under.color;
+	*out++ = state.world.info.health;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].color;
+	*out++ = message_length;
+	for (i = 0; i < 5; i++) *out++ = i < message_length ? (uint8_t) state.board.info.message[i] : 0;
+	*out++ = state.current_stat_tick;
+	*out++ = state.world.info.board_time_sec;
 }
 
 int32_t run_lion_tick_capture_checks(void) {
-	reset_lion_state(13, 11, 10, 10, 0);
-	creature_random_value[0] = 9;
-	creature_random_value[1] = 2;
+	reset_lion_state(13, 11, 10, 10, 0, 3);
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0x31;
 	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
-	capture_lion_tick_state(1);
+	capture_lion_tick_state(1, 11, 10);
 
-	reset_lion_state(13, 13, 10, 10, 0);
-	creature_random_value[0] = 9;
-	creature_random_value[1] = 1;
-	creature_random_value[2] = 1;
+	reset_lion_state(13, 13, 10, 10, 0, 26);
+	state.board.tiles[10][11].element = ZOO_E_EMPTY;
+	state.board.tiles[10][11].color = 0x31;
 	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
-	capture_lion_tick_state(2);
+	capture_lion_tick_state(2, 10, 11);
 
-	reset_lion_state(13, 10, 10, 10, 0);
-	creature_random_value[0] = 0;
-	creature_random_value[1] = 0;
+	reset_lion_state(13, 10, 10, 10, 0, 0);
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0x31;
 	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
-	capture_lion_tick_state(3);
+	capture_lion_tick_state(3, 11, 10);
+
+	reset_lion_state(13, 11, 10, 10, 0, 3);
+	state.board.tiles[11][10].element = ZOO_E_SOLID;
+	state.board.tiles[11][10].color = 0x31;
+	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
+	capture_lion_tick_state(4, 11, 10);
+
+	reset_lion_state(11, 10, 10, 10, 0, 0);
+	state.board.tiles[11][10].element = ZOO_E_PLAYER;
+	state.board.tiles[11][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	zoo_element_defs[ZOO_E_LION].tick_func(&state, 1);
+	capture_lion_tick_state(5, 11, 10);
 	return 0;
 }
 
@@ -3110,7 +3174,11 @@ uint32_t ruffian_tick_output_ptr(void) {
 }
 
 static void reset_tiger_state(int16_t player_x, int16_t player_y, int16_t p2) {
-	reset_lion_state(player_x, player_y, 10, 10, 0);
+	reset_lion_state(player_x, player_y, 10, 10, 0, 0);
+	state.func_random = test_creature_random;
+	creature_random_count = 0;
+	memset(creature_random_max, 0, sizeof(creature_random_max));
+	memset(creature_random_value, 0, sizeof(creature_random_value));
 	state.board.stats[1].p2 = p2;
 	state.board.tiles[10][10].element = ZOO_E_TIGER;
 	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_TIGER].color;

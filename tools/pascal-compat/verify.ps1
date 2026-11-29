@@ -4,6 +4,7 @@ param(
     [switch]$SoundQueueOnly,
 	[switch]$BearTickOnly,
 	[switch]$SharkTickOnly,
+	[switch]$LionTickOnly,
 	[switch]$SoundPlayOnly,
 	[switch]$SoundShootOnly,
 	[switch]$BulletSoundOnly,
@@ -43,7 +44,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -666,6 +667,39 @@ if ($SharkTickOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused Shark-tick direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($LionTickOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LIONPRB.PAS') -Destination (Join-Path $stageRoot 'LIONPRB.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Lion-tick probe.'
+	Invoke-DosboxSession 'LION-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal LIONPRB probe.'
+	Invoke-DosboxSession 'LION-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN LIONPRB.PAS > LIONPRB.LOG',
+		'BIN\LIONPRB.EXE'
+	) '5000'
+	$lionOutput = Join-Path $stageRoot 'LION.OUT'
+	if (-not (Test-Path -LiteralPath $lionOutput -PathType Leaf)) {
+		throw "Focused Lion-tick probe did not write LION.OUT. See $stageRoot\LION-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-lion-tick.js' `
+			$lionOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Lion-tick comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused Lion-tick direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -2741,7 +2775,13 @@ $expectedOutputs = [ordered]@{
         '3 0 0 134775814 10 10 38 7 0 49 0 112 15 1 31 0 0 0 0 0 0 1 7 2 10 2 -1 0 0 -1',
         '4 0 0 134775814 0 0 0 112 4 127 1 0 5 1 127 5 79 117 99 104 33 0 0 2 10 2 -1 0 0 -1'
     )
-    'LION.OUT' = @('seed 3 draws 9 2 tick 11 10 0 0', 'seed 26 draws 9 1 1 tick 10 11 0 0', 'seed 0 draws 0 0 tick 11 10 0 0')
+    'LION.OUT' = @(
+        '1 2 9 2 -1 10 3 -1 -943 -31433 11 10 0 112 11 10 41 12 0 49 15 1 31 0 0 0 0 0 0 1 7',
+        '2 3 9 1 1 10 3 2 12497 -16981 10 11 0 112 10 11 41 12 0 49 15 1 31 0 0 0 0 0 0 1 7',
+        '3 2 0 0 -1 10 2 -1 -31738 2056 11 10 0 112 11 10 41 12 0 49 15 1 31 0 0 0 0 0 0 1 7',
+        '4 2 9 2 -1 10 3 -1 -943 -31433 10 10 41 12 11 10 21 49 0 112 15 1 31 0 0 0 0 0 0 1 7',
+        '5 2 0 0 -1 10 2 -1 -31738 2056 0 0 0 112 11 10 4 127 1 0 5 1 127 5 79 117 99 104 33 0 0'
+    )
     'RUFFIAN.OUT' = @(
         'seeds 1 85 454',
         'wake draws 16 8 0 player 20 10 ruffian 10 10 step 1 0 under 0 112 tiles 35 13 0 0 0 0',
