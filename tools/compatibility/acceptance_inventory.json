@@ -5891,7 +5891,11 @@
           "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
           "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
           "tools/pascal-compat/PAUSEMV.PAS",
-          "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md"
+          "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md",
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md"
         ],
         "oracle_output": {
           "direct_pascal": [
@@ -5901,12 +5905,13 @@
             "PLAYERDE.OUT",
             "PAUSEMV.OUT",
             "DRAWPRB.OUT",
-            "TIMLIM.OUT"
+            "TIMLIM.OUT",
+            "PLAYERBR.OUT"
           ],
           "integrated_replay": "E2-10-F06 and E2-10-F07 existing outputs; counts remain credited only under E2-10"
         },
         "evidence_class": "D+DP+I",
-        "verification_result": "partial: existing D/DP probes compare 16 PlayerTick action/death/movement cases (243 fields), 18 draw/timer routes (144 fields), and 16 time-limit checkpoints (1,584 fields); F06/F07 provide existing integrated support. No new fixture or evidence count is added. MaxShots=0, no-ammo/message branches, torch refusal/messages, some sound-gated paths, and exhaustive key dispatch remain open.",
+        "verification_result": "partial: existing D/DP probes compare 16 PlayerTick action/death/movement cases (243 fields), 18 draw/timer routes (144 fields), and 16 time-limit checkpoints (1,584 fields); the new direct message-branch probe adds 9 routes and 738 fields. F06/F07 provide existing integrated support. No new fixture credit is added. Sound-gated movement, exhaustive key dispatch, and other callback interactions remain open.",
         "scope_status": "shared_mapping_present; callback verification remains partial"
       },
       {
@@ -9004,9 +9009,13 @@
           "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
           "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
           "tools/pascal-compat/PAUSEMV.PAS",
-          "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md"
+          "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md",
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md"
         ],
-        "verification_result": "partial: existing D/DP probes compare 16 PlayerTick action/death/movement cases (243 fields), 18 draw/timer routes (144 fields), and 16 time-limit checkpoints (1,584 fields); F06/F07 provide existing integrated support. No new fixture or evidence count is added. MaxShots=0, no-ammo/message branches, torch refusal/messages, some sound-gated paths, and exhaustive key dispatch remain open.",
+        "verification_result": "partial: existing D/DP probes compare 16 PlayerTick action/death/movement cases (243 fields), 18 draw/timer routes (144 fields), and 16 time-limit checkpoints (1,584 fields); the new direct message-branch probe adds 9 routes and 738 fields. F06/F07 provide existing integrated support. No new fixture credit is added. Sound-gated movement, exhaustive key dispatch, and other callback interactions remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
         ]
@@ -16061,9 +16070,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1358",
         "source_text": "if Board.Info.MaxShots = 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md"
+        ],
+        "verification_result": "passed for MaxShots=0 rejection with both first-display and already-suppressed message states (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1359",
@@ -16075,9 +16089,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1359",
         "source_text": "if MessageNoShootingNotShown then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md"
+        ],
+        "verification_result": "passed for both MessageNoShootingNotShown states: exact message bytes on first display and no message when suppressed (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1362",
@@ -16089,9 +16108,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1362",
         "source_text": "end else if World.Info.Ammo = 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md"
+        ],
+        "verification_result": "passed for zero-ammo rejection with both first-display and already-suppressed message states (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1363",
@@ -16103,9 +16127,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1363",
         "source_text": "if MessageOutOfAmmoNotShown then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md"
+        ],
+        "verification_result": "passed for both MessageOutOfAmmoNotShown states: exact message bytes on first display and no message when suppressed (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1368",
@@ -16349,9 +16378,13 @@
         "test_fixture": [
           "tools/pascal-compat/DARKIN.PAS",
           "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
-          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md"
         ],
-        "verification_result": "passed for the TorchTicks<=0 activation route in the dark-room integrated replay (D/DP/I); light-room and zero-torch branches are separate outstanding paths."
+        "verification_result": "passed for TorchTicks<=0 activation/refusal routes and TorchTicks>0 skip control (D/DP); existing dark-room activation replay remains I evidence under E2-10."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1410",
@@ -16399,9 +16432,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1418",
         "source_text": "if MessageRoomNotDarkNotShown then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md"
+        ],
+        "verification_result": "passed for first and suppressed light-room Torch refusal messages, including all message bytes and state flags (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1424",
@@ -16413,9 +16451,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1424",
         "source_text": "if MessageOutOfTorchesNotShown then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md"
+        ],
+        "verification_result": "passed for first and suppressed zero-torch refusal messages, including all message bytes and state flags (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1438",

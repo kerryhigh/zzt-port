@@ -2412,7 +2412,8 @@
       "2026-11-29: Added direct Pascal/production Ammo and Gem first-use-message comparisons. The focused six-route matrix passes 182/182 fields, including exact message bytes and timer-stat insertion; the existing E2-10-F03 replay already covers the first-use player pickup path, while clean-manifest rerun and integrated repeat-timer behavior remain pending.",
       "2026-11-29: Extended the direct Ammo/Gem first-use-message differential with a repeated pickup while the first message and timer stat remain active. The focused eight-route matrix passes 288/288 fields; E2-10-F03 already covers the ordinary integrated first-use player route. Clean-manifest rerun, integrated repeated-touch/timer progression, and sidebar writes remain pending.",
       "2026-11-29: Cross-referenced existing E2-10-F03 I evidence for first-time player Gem/Ammo pickups: actual Pascal GamePlayLoop and production zoo_tick, 12 checkpoints / 41,158 state fields, 7 sound events / 186 fields, 664 ordered cell writes / 2,656 fields, zero comparable differences. No fixture or acceptance credit added.",
-      "2026-11-29 E2-04 inventory audit: mapped 27 frozen ElementPlayerTick branch rows to existing direct D/DP probes and F06/F07 integrated evidence, and linked the shared production callback. Thirteen PlayerTick branch rows remain unclassified. This is an evidence cross-reference only: no probe rerun, new acceptance case, fixture credit, or blocker closure."
+      "2026-11-29 E2-04 inventory audit: mapped 27 frozen ElementPlayerTick branch rows to existing direct D/DP probes and F06/F07 integrated evidence, and linked the shared production callback. Thirteen PlayerTick branch rows remain unclassified. This is an evidence cross-reference only: no probe rerun, new acceptance case, fixture credit, or blocker closure.",
+      "2026-11-29 E2-04: added PLAYERBR direct Pascal/production evidence for MaxShots=0, no-ammo, light-room Torch, zero-torch, and active-Torch message branches. The focused run passed 9/9 routes and 738/738 fields; runtime suite exit 0. Added the probe and pinned output to the default clean manifest. Six previously unclassified branch rows now have D/DP evidence; seven of 40 PlayerTick rows remain unclassified. Frozen 54 acceptance IDs, integrated fixture count, and blocker status are unchanged; full clean manifest rerun remains pending."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -10803,6 +10804,77 @@
           "cross_reference_only": true,
           "fixture_credit_added_by_focused_probe": 0
         }
+      },
+      {
+        "id": "2026-11-29-e2-04-player-message-branch-differential",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementPlayerTick MaxShots/ammo/Torch message branches",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 9,
+        "cases_total": 9,
+        "fields_matched": 738,
+        "fields_total": 738,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "source_revision": "83aca2a6ef94449be9f7fd53a48a2458108684ce",
+        "source_tree_sha": "360bc9a9c507c94e5cdb34dc1677ef1c6ee5c4b1",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PlayerBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+        "oracle_outputs": [
+          {
+            "path": "build/pascal-compat-player-branches/PLAYERBR.OUT",
+            "bytes": 1896,
+            "sha256": "C7A94622EC84EBCA92914038B57B318DCDBCF6B8A37E1389814780D0C9DD5C66",
+            "cases_matched": 9,
+            "fields_matched": 738
+          }
+        ],
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 204827,
+          "sha256": "FFB46B78234DB576A7C4ACEC6196591F28C085BC64FB055F9781AF05934651C4",
+          "runtime_suite_exit_code": 0
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018; clang 18.0.3"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTPLAYERTICK",
+          "E2-04-CALLBACK-ELEMENTPLAYERTICK",
+          "E2-04-BR-ELEMENTS-1358",
+          "E2-04-BR-ELEMENTS-1359",
+          "E2-04-BR-ELEMENTS-1362",
+          "E2-04-BR-ELEMENTS-1363",
+          "E2-04-BR-ELEMENTS-1409",
+          "E2-04-BR-ELEMENTS-1418",
+          "E2-04-BR-ELEMENTS-1424"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_manifest_rerun": false,
+        "coverage_limitation": "Direct callback coverage only. No full GamePlayLoop or integrated fixture credit is added. Sound-gated movement, exhaustive key dispatch, and other PlayerTick interactions remain open.",
+        "source_revision_note": "The focused probe and production capture passed against local code commit 83aca2a6ef94449be9f7fd53a48a2458108684ce (tree 360bc9a9c507c94e5cdb34dc1677ef1c6ee5c4b1). The probe is included in the default clean manifest with pinned Turbo Pascal output, but the full clean manifest has not been rerun.",
+        "fixture_names": [
+          "no-shoot-message",
+          "no-shoot-hidden",
+          "no-ammo-message",
+          "no-ammo-hidden",
+          "torch-light-message",
+          "torch-light-hidden",
+          "torch-empty-message",
+          "torch-empty-hidden",
+          "torch-already-active"
+        ]
       }
     ]
   }
