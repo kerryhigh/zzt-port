@@ -9,7 +9,7 @@ const rows = new Map(fs.readFileSync(pascalPath, 'ascii').split(/\r?\n/).map((li
   const space = line.indexOf(' ');
   return [space < 0 ? line : line.slice(0, space), space < 0 ? '' : line.slice(space + 1)];
 }));
-const labels = ['ammo-message', 'gem-message'];
+const labels = ['ammo-message', 'ammo-repeat', 'gem-message', 'gem-repeat'];
 const fieldNames = [
   'world ammo', 'world gems', 'world health', 'world score', 'tile element', 'tile color',
   'message unseen flag', 'sound priority', 'sound buffer length',
@@ -47,7 +47,7 @@ function parseFields(rowName, expectedLength, stripLabel = true) {
   });
   const status = instance.exports.run_item_touch_message_capture_checks();
   const statePointer = instance.exports.item_touch_message_state_output_ptr();
-  const actualState = new Int16Array(instance.exports.memory.buffer, statePointer, 2 * fieldNames.length);
+    const actualState = new Int16Array(instance.exports.memory.buffer, statePointer, 4 * fieldNames.length);
   if (status !== 0) {
     const stride = fieldNames.length;
     const partialRows = labels.map((label, row) => ({
@@ -58,13 +58,13 @@ function parseFields(rowName, expectedLength, stripLabel = true) {
   }
 
   const textPointer = instance.exports.item_touch_message_text_output_ptr();
-  const actualText = new Int16Array(instance.exports.memory.buffer, textPointer, 2 * 60);
+  const actualText = new Int16Array(instance.exports.memory.buffer, textPointer, 4 * 60);
   let comparedFields = 0;
   for (let row = 0; row < labels.length; row++) {
     for (let field = 0; field < fieldNames.length; field++) {
       const index = row * fieldNames.length + field;
       if (actualState[index] !== expected[row][field]) {
-        throw new Error(`Element${row === 0 ? 'Ammo' : 'Gem'}Touch ${fieldNames[field]} differs: production=${actualState[index]}, Turbo Pascal=${expected[row][field]}`);
+        throw new Error(`${labels[row]} ${fieldNames[field]} differs: production=${actualState[index]}, Turbo Pascal=${expected[row][field]}`);
       }
       comparedFields++;
     }
@@ -76,7 +76,7 @@ function parseFields(rowName, expectedLength, stripLabel = true) {
       comparedFields++;
     }
   }
-  console.log(`Turbo Pascal versus production Ammo/Gem first-use message routes: 2/2 routes matched ${comparedFields}/${comparedFields} state, sound, message, and timer-stat fields.`);
+  console.log(`Turbo Pascal versus production Ammo/Gem first-use/repeat-message routes: 4/4 routes matched ${comparedFields}/${comparedFields} state, sound, message, and timer-stat fields.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

@@ -45,11 +45,11 @@ procedure ResetCase(element: byte; ammo, gems, health, score: integer);
 		SoundBufferPos := 1;
 	end;
 
-procedure WriteMessageRow(labelText: string; messageFlag: boolean);
+procedure WriteMessageRow(labelText: string; messageFlag: boolean; tileX: integer);
 	begin
 		Write(output, labelText, ' ', World.Info.Ammo, ' ', World.Info.Gems, ' ',
 			World.Info.Health, ' ', World.Info.Score, ' ',
-			Ord(Board.Tiles[11][10].Element), ' ', Ord(Board.Tiles[11][10].Color), ' ',
+			Ord(Board.Tiles[tileX][10].Element), ' ', Ord(Board.Tiles[tileX][10].Color), ' ',
 			Ord(messageFlag), ' ', SoundCurrentPriority, ' ', Length(SoundBuffer));
 		for i := 1 to 8 do begin
 			if i <= Length(SoundBuffer) then
@@ -92,7 +92,18 @@ begin
 	if MessageAmmoNotShown or (Board.StatCount <> 2) then Halt(2);
 	if (Board.Stats[2].X <> 0) or (Board.Stats[2].Y <> 0) or (Board.Stats[2].P2 <> 40) then Halt(3);
 	if (deltaX <> 3) or (deltaY <> -2) then Halt(4);
-	WriteMessageRow('ammo-message', MessageAmmoNotShown);
+	WriteMessageRow('ammo-message', MessageAmmoNotShown, 11);
+	Board.Tiles[12][10].Element := E_AMMO;
+	Board.Tiles[12][10].Color := $3F;
+	deltaX := 3;
+	deltaY := -2;
+	ElementDefs[E_AMMO].TouchProc(12, 10, 0, deltaX, deltaY);
+	if (World.Info.Ammo <> 17) or (Board.Tiles[12][10].Element <> E_EMPTY) or
+		(Board.Tiles[12][10].Color <> $3F) then Halt(9);
+	if MessageAmmoNotShown or (Board.StatCount <> 2) or
+		(Board.Stats[2].P2 <> 40) or (Length(Board.Info.Message) <> 35) then Halt(10);
+	if (deltaX <> 3) or (deltaY <> -2) then Halt(11);
+	WriteMessageRow('ammo-repeat', MessageAmmoNotShown, 12);
 
 	ResetCase(E_GEM, 0, 7, 100, 50);
 	deltaX := -4;
@@ -102,7 +113,19 @@ begin
 	if (Board.Tiles[11][10].Element <> E_EMPTY) or MessageGemNotShown then Halt(6);
 	if (Board.StatCount <> 2) or (Board.Stats[2].P2 <> 40) then Halt(7);
 	if (deltaX <> -4) or (deltaY <> 7) then Halt(8);
-	WriteMessageRow('gem-message', MessageGemNotShown);
+	WriteMessageRow('gem-message', MessageGemNotShown, 11);
+	Board.Tiles[12][10].Element := E_GEM;
+	Board.Tiles[12][10].Color := $3F;
+	deltaX := -4;
+	deltaY := 7;
+	ElementDefs[E_GEM].TouchProc(12, 10, 0, deltaX, deltaY);
+	if (World.Info.Gems <> 9) or (World.Info.Health <> 102) or
+		(World.Info.Score <> 70) or (Board.Tiles[12][10].Element <> E_EMPTY) or
+		(Board.Tiles[12][10].Color <> $3F) then Halt(12);
+	if MessageGemNotShown or (Board.StatCount <> 2) or
+		(Board.Stats[2].P2 <> 40) or (Length(Board.Info.Message) <> 21) then Halt(13);
+	if (deltaX <> -4) or (deltaY <> 7) then Halt(14);
+	WriteMessageRow('gem-repeat', MessageGemNotShown, 12);
 
 	Close(output);
 	Dispose(IoTmpBuf);

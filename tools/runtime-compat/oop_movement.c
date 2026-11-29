@@ -28,8 +28,8 @@ static int16_t bomb_touch_outputs[3 * 28];
 static int16_t torch_touch_message_outputs[19];
 static int16_t torch_touch_repeat_outputs[16];
 static int16_t item_touch_outputs[4 * 19];
-static int16_t item_touch_message_state_outputs[2 * 25];
-static int16_t item_touch_message_text_outputs[2 * 60];
+static int16_t item_touch_message_state_outputs[4 * 25];
+static int16_t item_touch_message_text_outputs[4 * 60];
 static int16_t energizer_touch_state_outputs[2 * 18];
 static int16_t energizer_touch_message_outputs[2 * 30];
 static int16_t energizer_touch_sound_outputs[2 * 112];
@@ -3907,7 +3907,7 @@ static int capture_item_touch_message_case(int row, uint8_t element, int16_t amm
 	int16_t initial_dx, int16_t initial_dy) {
 	int16_t dx = initial_dx;
 	int16_t dy = initial_dy;
-	int16_t *out = &item_touch_message_state_outputs[row * 25];
+	int16_t *out = &item_touch_message_state_outputs[row * 2 * 25];
 	int i;
 
 	reset_movement_state("@TARGET\r:ITEM\r");
@@ -3956,7 +3956,7 @@ static int capture_item_touch_message_case(int row, uint8_t element, int16_t amm
 	*out++ = dx;
 	*out++ = dy;
 	for (i = 0; i < state.board.info.io_message_length; i++) {
-		item_touch_message_text_outputs[row * 60 + i] = (uint8_t) state.board.info.message[i];
+		item_touch_message_text_outputs[row * 2 * 60 + i] = (uint8_t) state.board.info.message[i];
 	}
 
 	if (state.board.tiles[11][10].element != ZOO_E_EMPTY
@@ -3968,6 +3968,45 @@ static int capture_item_touch_message_case(int row, uint8_t element, int16_t amm
 	if (sidebar_update_count != 1 || sidebar_update_flags != expected_sidebar_flags) return 4;
 	if (dx != initial_dx || dy != initial_dy || state.sound.current_priority != 2) return 5;
 	if (state.board.info.io_message_length <= 0) return 6;
+
+	state.board.tiles[12][10].element = element;
+	state.board.tiles[12][10].color = 0x3F;
+	dx = initial_dx;
+	dy = initial_dy;
+	sidebar_update_count = 0;
+	sidebar_update_flags = 0;
+	zoo_element_defs[element].touch_func(&state, 12, 10, 0, &dx, &dy);
+	out = &item_touch_message_state_outputs[(row * 2 + 1) * 25];
+	*out++ = state.world.info.ammo;
+	*out++ = state.world.info.gems;
+	*out++ = state.world.info.health;
+	*out++ = state.world.info.score;
+	*out++ = state.board.tiles[12][10].element;
+	*out++ = state.board.tiles[12][10].color;
+	*out++ = (element == ZOO_E_AMMO) ? state.msg_flags.ammo : state.msg_flags.gem;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < 8; i++) *out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].data_pos;
+	*out++ = state.board.stats[2].x;
+	*out++ = state.board.stats[2].y;
+	*out++ = state.board.stats[2].p2;
+	*out++ = dx;
+	*out++ = dy;
+	for (i = 0; i < state.board.info.io_message_length; i++) {
+		item_touch_message_text_outputs[(row * 2 + 1) * 60 + i] = (uint8_t) state.board.info.message[i];
+	}
+	if (state.board.tiles[12][10].element != ZOO_E_EMPTY
+		|| state.board.tiles[12][10].color != 0x3F) return 7;
+	if ((element == ZOO_E_AMMO && state.msg_flags.ammo)
+		|| (element == ZOO_E_GEM && state.msg_flags.gem)) return 8;
+	if (state.board.stat_count != 2 || state.board.stats[2].x != 0
+		|| state.board.stats[2].y != 0 || state.board.stats[2].p2 != 40) return 9;
+	if (sidebar_update_count != 1 || sidebar_update_flags != expected_sidebar_flags) return 10;
+	if (dx != initial_dx || dy != initial_dy || state.sound.current_priority != 2) return 11;
+	if (state.board.info.io_message_length <= 0) return 12;
 	return 0;
 }
 
