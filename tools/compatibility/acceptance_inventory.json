@@ -905,7 +905,10 @@
         "tools/pascal-compat/compare-bomb-touch.js",
         "tools/runtime-compat/oop_movement.c::check_bomb_touch",
         "tools/runtime-compat/oop_movement.c::run_bomb_touch_capture_checks",
-        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
+        "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
+        "tools/pascal-compat/compare-energizer-touch.js",
+        "tools/runtime-compat/oop_movement.c::check_energizer_touch"
       ],
       "oracle_output": {
         "door_messages": {
@@ -931,14 +934,14 @@
         "refreshed_touch_callback_summary": {
           "date": "2026-11-29",
           "callbacks": 9,
-          "cases_matched": 28,
-          "cases_total": 28,
-          "fields_matched": 786,
-          "fields_total": 786,
-          "direct_pascal_sessions": 11,
-          "direct_differential_comparisons": 10,
-          "runtime_suite_runs": 11,
-          "runtime_suite_runs_passed": 10,
+          "cases_matched": 29,
+          "cases_total": 29,
+          "fields_matched": 976,
+          "fields_total": 976,
+          "direct_pascal_sessions": 14,
+          "direct_differential_comparisons": 12,
+          "runtime_suite_runs": 14,
+          "runtime_suite_runs_passed": 13,
           "runtime_suite_runs_failed": 1,
           "runtime_suite_failure_explanation": "One preliminary expanded BulletTick run failed in the production test harness because state.func_draw_sidebar was not initialized on the newly covered score path. The Pascal probe output existed, but the command stopped before differential comparison. The harness now initializes test_sidebar_update; both corrected runs, including the post-commit run, pass. No production semantic mismatch was observed.",
           "bullet_tick_cases_matched": 11,
@@ -977,9 +980,12 @@
             0,
             0,
             0,
+            0,
+            0,
+            0,
             0
           ],
-          "direct_differential_invocations": 11,
+          "direct_differential_invocations": 14,
           "direct_differential_exit_codes": [
             0,
             0,
@@ -991,9 +997,12 @@
             0,
             1,
             0,
+            0,
+            1,
+            0,
             0
           ],
-          "direct_differential_comparisons_failed": 1,
+          "direct_differential_comparisons_failed": 2,
           "bomb_touch_cases_matched": 3,
           "bomb_touch_cases_total": 3,
           "bomb_touch_fields_matched": 84,
@@ -1007,10 +1016,74 @@
           "bomb_touch_output_bytes": 645,
           "bomb_touch_production_capture_sha256": "9061277C988A29DEBA27FB8BA3F751D223AA7A12D4C3767DC1A55D73B880E440",
           "bomb_touch_production_capture_bytes": 192709,
-          "differential_setup_failure_explanation": "One initial expanded comparison found the activation destination tile differed before the callback: direct Pascal left color 0 while production initialized color 49 (0x31). The comparable initial state was aligned in the direct fixture; both corrected comparisons pass. This is a test-setup issue, not an unexplained engine mismatch."
+          "differential_setup_failure_explanation": "One initial expanded comparison found the activation destination tile differed before the callback: direct Pascal left color 0 while production initialized color 49 (0x31). The comparable initial state was aligned in the direct fixture; both corrected comparisons pass. This is a test-setup issue, not an unexplained engine mismatch.",
+          "engine_unit_build_exit_codes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "direct_differential_comparisons_passed": 12,
+          "direct_differential_comparison_setup_failures": 1,
+          "direct_differential_harness_failures": 1,
+          "runtime_suite_exit_codes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "energizer_touch_cases_matched": 2,
+          "energizer_touch_cases_total": 2,
+          "energizer_touch_fields_matched": 320,
+          "energizer_touch_fields_total": 320,
+          "energizer_touch_output_bytes": 1002,
+          "energizer_touch_output_sha256": "31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888",
+          "energizer_touch_production_capture_bytes": 193566,
+          "energizer_touch_production_capture_sha256": "148382C4CC4EF3D898ABF142A5184765631E0ADE9877C54793E3B400C92B9464",
+          "differential_harness_failure_explanation": "One Energizer probe comparator invocation stopped before field comparison because the new energizer_touch_message_output_ptr capture was not exported from the test WASM module. The focused verifier export was added; two corrected runs, including the tested committed code, passed all 320/320 fields. This harness wiring error is not a production semantic mismatch.",
+          "energizer_touch_case_names": [
+            "first-use",
+            "repeat-pickup"
+          ],
+          "published_source_commit": "b2163b770bc0139011393796924cefbeb5206e21",
+          "published_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+          "latest_tested_source_revision": "d23f0e17fee6f00ee096d9db616a5cfe98cda34f",
+          "latest_tested_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+          "latest_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
+          "latest_verification_result": "Two Energizer pickups in one controlled game state match 320/320 state, message, and logical sound fields. E2-04-AC003 remains partial; no clean-suite or E2-10 fixture credit.",
+          "differential_comparable_invocations": 12,
+          "differential_comparable_passes": 12,
+          "unexplained_engine_differences": 0,
+          "partial_callback_routes": [
+            "ElementBombTick odd-beep branch (the existing differential exercises the even-beep route)",
+            "ElementEnergizerTouch alternate event recipients and touch origins remain outside the two-pickup same-world fixture"
+          ],
+          "direct_differential_comparable_invocations": 12,
+          "direct_differential_comparable_passes": 12,
+          "unexplained_engine_differentials": 0
         }
       },
-      "verification_result": "Partial D/DP evidence: the reconstructed Turbo Pascal 5.5 outputs repeat in two fresh DOSBox-X sessions; production matches all 16 first-pickup/duplicate key-color branches, captured Black-key and door message bytes, door sound fields, and full door callback fields. S explains the 1-based ColorNames declaration but does not define the out-of-range bytes. An authentic shipped ZZT.EXE comparison, remaining callback cases, and the complete E2-04 interaction gate remain open. Supplemental focused callback refresh now matches 26/26 selected cases and 724/724 fields across nine callbacks; BulletTick contributes 11/11 cases and 352/352 fields, including breakable/score and Object/Scroll SHOT branches. One preliminary production harness run failed before comparison because a test sidebar callback was uninitialized; the harness was corrected and the latest committed rerun passes. The authentic shipped ZZT.EXE comparison and broader callback inventory remain open. Supplemental BombTouch capture now compares activation, successful push, and blocked push in 3/3 cases and 84/84 fields. One initial comparison was invalidated by a non-equivalent pre-callback destination color (0 versus 49); the direct fixture was aligned and two corrected runs pass. This controlled setup issue is disclosed and does not indicate a production semantic mismatch.",
+      "verification_result": "Partial D/DP evidence: direct reconstructed Turbo Pascal and shared production comparisons cover all 16 existing key-color first/duplicate cases, Black-key and door message bytes, door sound fields, and complete door callback fields; the out-of-range ColorNames[0] bytes still lack an authentic shipped ZZT.EXE comparison. The latest focused callback refresh covers 29/29 selected cases and 976/976 fields across nine callbacks, including ElementBulletTick 11/11 and 352/352, ElementBombTouch 3/3 and 84/84, and ElementEnergizerTouch first/repeat pickup 2/2 and 320/320. One BombTouch fixture-state mismatch and one initial Energizer test-WASM export omission are separately disclosed; corrected comparisons pass and no unexplained engine differential remains. The complete callback inventory and integrated interaction gate remain open; no clean-suite or E2-10 credit is added.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1019,19 +1092,20 @@
       "last_evidence_date": "2026-11-29",
       "supplemental_evidence": [
         "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
-        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
       ],
       "supplemental_callback_refresh": {
         "date": "2026-11-29",
         "callbacks": 9,
-        "cases_matched": 28,
-        "cases_total": 28,
-        "fields_matched": 786,
-        "fields_total": 786,
-        "direct_pascal_sessions": 11,
-        "direct_differential_comparisons": 10,
-        "runtime_suite_runs": 11,
-        "runtime_suite_runs_passed": 10,
+        "cases_matched": 29,
+        "cases_total": 29,
+        "fields_matched": 976,
+        "fields_total": 976,
+        "direct_pascal_sessions": 14,
+        "direct_differential_comparisons": 12,
+        "runtime_suite_runs": 14,
+        "runtime_suite_runs_passed": 13,
         "runtime_suite_runs_failed": 1,
         "runtime_suite_failure_explanation": "One preliminary expanded BulletTick run failed in the production test harness because state.func_draw_sidebar was not initialized on the newly covered score path. The Pascal probe output existed, but the command stopped before differential comparison. The harness now initializes test_sidebar_update; both corrected runs, including the post-commit run, pass. No production semantic mismatch was observed.",
         "bullet_tick_cases_matched": 11,
@@ -1070,9 +1144,12 @@
           0,
           0,
           0,
+          0,
+          0,
+          0,
           0
         ],
-        "direct_differential_invocations": 11,
+        "direct_differential_invocations": 14,
         "direct_differential_exit_codes": [
           0,
           0,
@@ -1084,9 +1161,12 @@
           0,
           1,
           0,
+          0,
+          1,
+          0,
           0
         ],
-        "direct_differential_comparisons_failed": 1,
+        "direct_differential_comparisons_failed": 2,
         "bomb_touch_cases_matched": 3,
         "bomb_touch_cases_total": 3,
         "bomb_touch_fields_matched": 84,
@@ -1100,7 +1180,71 @@
         "bomb_touch_output_bytes": 645,
         "bomb_touch_production_capture_sha256": "9061277C988A29DEBA27FB8BA3F751D223AA7A12D4C3767DC1A55D73B880E440",
         "bomb_touch_production_capture_bytes": 192709,
-        "differential_setup_failure_explanation": "One initial expanded comparison found the activation destination tile differed before the callback: direct Pascal left color 0 while production initialized color 49 (0x31). The comparable initial state was aligned in the direct fixture; both corrected comparisons pass. This is a test-setup issue, not an unexplained engine mismatch."
+        "differential_setup_failure_explanation": "One initial expanded comparison found the activation destination tile differed before the callback: direct Pascal left color 0 while production initialized color 49 (0x31). The comparable initial state was aligned in the direct fixture; both corrected comparisons pass. This is a test-setup issue, not an unexplained engine mismatch.",
+        "engine_unit_build_exit_codes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "direct_differential_comparisons_passed": 12,
+        "direct_differential_comparison_setup_failures": 1,
+        "direct_differential_harness_failures": 1,
+        "runtime_suite_exit_codes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "energizer_touch_cases_matched": 2,
+        "energizer_touch_cases_total": 2,
+        "energizer_touch_fields_matched": 320,
+        "energizer_touch_fields_total": 320,
+        "energizer_touch_output_bytes": 1002,
+        "energizer_touch_output_sha256": "31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888",
+        "energizer_touch_production_capture_bytes": 193566,
+        "energizer_touch_production_capture_sha256": "148382C4CC4EF3D898ABF142A5184765631E0ADE9877C54793E3B400C92B9464",
+        "differential_harness_failure_explanation": "One Energizer probe comparator invocation stopped before field comparison because the new energizer_touch_message_output_ptr capture was not exported from the test WASM module. The focused verifier export was added; two corrected runs, including the tested committed code, passed all 320/320 fields. This harness wiring error is not a production semantic mismatch.",
+        "energizer_touch_case_names": [
+          "first-use",
+          "repeat-pickup"
+        ],
+        "published_source_commit": "b2163b770bc0139011393796924cefbeb5206e21",
+        "published_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+        "latest_tested_source_revision": "d23f0e17fee6f00ee096d9db616a5cfe98cda34f",
+        "latest_tested_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+        "latest_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
+        "latest_verification_result": "Two Energizer pickups in one controlled game state match 320/320 state, message, and logical sound fields. E2-04-AC003 remains partial; no clean-suite or E2-10 fixture credit.",
+        "differential_comparable_invocations": 12,
+        "differential_comparable_passes": 12,
+        "unexplained_engine_differences": 0,
+        "partial_callback_routes": [
+          "ElementBombTick odd-beep branch (the existing differential exercises the even-beep route)",
+          "ElementEnergizerTouch alternate event recipients and touch origins remain outside the two-pickup same-world fixture"
+        ],
+        "direct_differential_comparable_invocations": 12,
+        "direct_differential_comparable_passes": 12,
+        "unexplained_engine_differentials": 0
       }
     },
     {
@@ -2420,8 +2564,8 @@
         "tools/runtime-compat/oop_movement.c::check_bullet_tick",
         "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks"
       ],
-      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919. Focused build/pascal-compat-sound-play/OOPPLAY.OUT; 169 bytes, SHA-256 E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79. Focused build/pascal-compat-sound-shoot/OOPSHOT.OUT; 55 bytes, SHA-256 F9EF60DC9B53E82C8ABAAF8308DB23A9B46F308791250808D1E1101FF91E4EA7. Focused direct ElementBombTouch activation: BOMB.OUT, 542 bytes, SHA-256 8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A. Focused direct ElementTorchTouch output TORCH.OUT: 129 bytes, SHA-256 C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF; first-use/repeat rows match 35/35 fields. Focused direct ElementEnergizerTouch output ENERGY.OUT: 370 bytes, SHA-256 9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347; all 112 SoundBuffer bytes captured. Focused direct TERRAIN.OUT: 259 bytes, SHA-256 FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C; six terrain-touch rows compared. Focused direct BULLETPR.OUT: 800 bytes, SHA-256 488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7; six bullet movement/water/direct-ricochet/side-ricochet/blocked rows.",
-      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementEnergizerTouch comparison matches 130/130 state and sound fields, including the complete 112-byte priority-9 queue and ALL:ENERGIZE script-position side effect; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production terrain-touch comparison matches 6/6 Invisible/Forest/Fake/Water cases and 70/70 fields, covering the Invisible, Forest, and Water sound queues plus Fake's no-sound branches; AC003 remains partial with no E2-10 fixture credit. Supplemental direct compiled-Pascal/production ElementBulletTick D/DP comparison matches 6/6 paths and 132/132 state/sound fields, including all three priority-1 ricochet cues; AC003 remains partial and no E2-10 credit is added.",
+      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919. Focused build/pascal-compat-sound-play/OOPPLAY.OUT; 169 bytes, SHA-256 E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79. Focused build/pascal-compat-sound-shoot/OOPSHOT.OUT; 55 bytes, SHA-256 F9EF60DC9B53E82C8ABAAF8308DB23A9B46F308791250808D1E1101FF91E4EA7. Focused direct ElementBombTouch activation: BOMB.OUT, 542 bytes, SHA-256 8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A. Focused direct ElementTorchTouch output TORCH.OUT: 129 bytes, SHA-256 C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF; first-use/repeat rows match 35/35 fields. Focused direct ElementEnergizerTouch output ENERGY.OUT: 1,002 bytes, SHA-256 31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888; first and repeat rows match 320/320 state, active-message, and logical sound fields, including both 112-byte SoundBuffer captures. Focused direct TERRAIN.OUT: 259 bytes, SHA-256 FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C; six terrain-touch rows compared. Focused direct BULLETPR.OUT: 800 bytes, SHA-256 488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7; six bullet movement/water/direct-ricochet/side-ricochet/blocked rows.",
+      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementEnergizerTouch comparison matches 130/130 state and sound fields, including the complete 112-byte priority-9 queue and ALL:ENERGIZE script-position side effect; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production terrain-touch comparison matches 6/6 Invisible/Forest/Fake/Water cases and 70/70 fields, covering the Invisible, Forest, and Water sound queues plus Fake's no-sound branches; AC003 remains partial with no E2-10 fixture credit. Supplemental direct compiled-Pascal/production ElementBulletTick D/DP comparison matches 6/6 paths and 132/132 state/sound fields, including all three priority-1 ricochet cues; AC003 remains partial and no E2-10 credit is added. Supplemental direct compiled-Pascal/production Energizer first/repeat pickup comparison matches 2/2 routes and 320/320 state, message, and logical sound fields, including both 112-byte priority-9 queues; this does not add integrated fixture credit and E2-08-AC003 remains partial.",
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md",
       "sound_queue_matrix_differential": {
         "date": "2026-11-29",
@@ -3052,7 +3196,10 @@
         "integrated_fixture_credit": false,
         "complete_clean_suite_credit": false,
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
-      }
+      },
+      "supplemental_evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
+      ]
     },
     {
       "id": "E2-08-AC004",
@@ -4957,26 +5104,28 @@
           "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
           "tools/pascal-compat/compare-energizer-touch.js",
           "tools/runtime-compat/oop_movement.c::check_energizer_touch",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-energizer-touch/ENERGY.OUT",
-          "bytes": 370,
-          "sha256": "9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347",
-          "matched_cases": 1,
-          "total_cases": 1,
-          "production_fields_matched": 130,
-          "production_fields_total": 130,
+          "bytes": 1002,
+          "sha256": "31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 320,
+          "production_fields_total": 320,
           "case_names": [
-            "first-use"
+            "first-use",
+            "repeat-pickup"
           ],
           "comparison_class": "D+DP",
-          "limits": "First-use only; repeat and other event targets remain open. The differential compares all 112 logical sound bytes and the captured OOP effect; device audio is excluded."
+          "limits": "One first pickup and one repeated pickup in the same controlled game state. Each compares 18 state fields, 30 active message bytes, and 112 logical sound bytes. Alternate event recipients, touch origins, ordered draw writes, device audio, and integrated interactions remain separate/open."
         },
         "evidence_class": "D+DP+P",
-        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 130/130 compared fields match production. First-use only; repeat and other event targets remain open. The differential compares all 112 logical sound bytes and the captured OOP effect; device audio is excluded. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "verification_result": "partial: first-use and repeat-pickup routes match 2/2 cases and 320/320 state, message, and logical sound fields. The repeat route verifies the MessageEnergizerNotShown false outcome and unchanged first message/timer stat. Other event recipients, touch origins, ordered screen writes, and integrated interactions remain open.",
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
         "last_evidence_date": "2026-11-29"
       },
       {
@@ -7739,27 +7888,29 @@
           "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
           "tools/pascal-compat/compare-energizer-touch.js",
           "tools/runtime-compat/oop_movement.c::check_energizer_touch",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
         ],
-        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 130/130 compared fields match production. First-use only; repeat and other event targets remain open. The differential compares all 112 logical sound bytes and the captured OOP effect; device audio is excluded. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "verification_result": "partial: first-use and repeat-pickup routes match 2/2 cases and 320/320 state, message, and logical sound fields. The repeat route verifies the MessageEnergizerNotShown false outcome and unchanged first message/timer stat. Other event recipients, touch origins, ordered screen writes, and integrated interactions remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-energizer-touch/ENERGY.OUT",
-          "bytes": 370,
-          "sha256": "9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347",
-          "matched_cases": 1,
-          "total_cases": 1,
-          "production_fields_matched": 130,
-          "production_fields_total": 130,
+          "bytes": 1002,
+          "sha256": "31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 320,
+          "production_fields_total": 320,
           "case_names": [
-            "first-use"
+            "first-use",
+            "repeat-pickup"
           ],
           "comparison_class": "D+DP",
-          "limits": "First-use only; repeat and other event targets remain open. The differential compares all 112 logical sound bytes and the captured OOP effect; device audio is excluded."
+          "limits": "One first pickup and one repeated pickup in the same controlled game state. Each compares 18 state fields, 30 active message bytes, and 112 logical sound bytes. Alternate event recipients, touch origins, ordered draw writes, device audio, and integrated interactions remain separate/open."
         },
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
         "last_evidence_date": "2026-11-29"
       },
       {
@@ -13058,10 +13209,11 @@
         "test_fixture": [
           "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
           "tools/pascal-compat/compare-energizer-touch.js",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/runtime-compat/oop_movement.c::check_energizer_touch",
+          "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
         ],
-        "verification_result": "partial: First-use true path is compared. Repeat pickup and the MessageEnergizerNotShown false path remain unverified. The remaining callback and interaction branches are not implied verified.",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "verification_result": "D/DP compares both outcomes of MessageEnergizerNotShown in one controlled game state: first pickup takes the true path and creates the message/timer stat; the second pickup takes the false path and preserves the message and stat. Both rows include state, all active message bytes, and the full logical sound queue, matching 320/320 fields. This does not close the wider callback inventory or interaction gate.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
         "last_evidence_date": "2026-11-29"
       },
       {
@@ -13078,10 +13230,11 @@
         "test_fixture": [
           "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
           "tools/pascal-compat/compare-energizer-touch.js",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
         ],
-        "verification_result": "partial: First-use route invokes and captures ALL:ENERGIZE OOP effect; no other targets are covered. The remaining callback and interaction branches are not implied verified.",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "verification_result": "The first and repeated pickup captures both execute ALL:ENERGIZE against the fixture object and compare its script position. A missing/nonmatching event recipient and false OopSend return remain unverified; the conditional body is empty. Other touch targets and interactions remain open.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
         "last_evidence_date": "2026-11-29"
       },
       {

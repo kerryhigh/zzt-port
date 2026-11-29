@@ -2404,7 +2404,8 @@
       "E2-04-AC003 follow-up: direct TP 5.5/production evidence now includes 16/16 ElementKeyTouch first-pickup/duplicate cases across key indices 0..7, with 1,040/1,040 state and message fields and byte-identical output across two fresh DOSBox-X sessions. Existing door (17/17 branches, 1,054/1,054 message fields, 272/272 sound fields, 391/391 full callback fields) and Black-key (2/2, 126/126 fields) comparisons remain green. Focused direct Pascal, runtime suite, and differential exited 0; this adds neither clean-suite nor E2-10 credit. The authentic shipped ZZT.EXE check and broader callback inventory remain open. Local probe commit e7a0290db269260151e230efe65ef7ba436cdf98 (tree a95e617acd52c1043b2d842a7193cc019ef3f36f) is published as mirror 164edc00d40e952b95adc0ba93f430a6224c6dad. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
       "2026-11-29: refreshed nine E2-04 callbacks against the current shared build: 21/21 focused cases and 504/504 fields, five direct Pascal sessions, six D/DP comparisons, and five runtime suite runs passed; broader callback coverage remains partial.",
       "2026-11-29 E2-04: expanded the existing BulletTick direct Pascal/production probe to 11 cases and 352/352 state/sound fields, covering breakable and scored targets plus Object/Scroll SHOT dispatch and a missing-SHOT control. Updated four existing branch rows only; focused callback subset now totals 26/26 cases and 724/724 fields across nine callbacks. One preliminary runtime test-harness setup failure (null sidebar callback on score path) was corrected; the latest committed focused run passes. No acceptance ID, clean-suite, integrated replay, or blocker-closure credit changed.",
-      "2026-11-29 E2-04: direct BombTouch D/DP capture now matches activation, successful push, and blocked push in 3/3 cases and 84/84 fields. One first attempt exposed an unequal pre-callback tile color in the test fixtures; the direct Pascal fixture was aligned and two corrected comparisons pass, including the tested committed code. No engine gameplay source, acceptance IDs, clean-suite status, integrated fixture count, or blocker closure changed."
+      "2026-11-29 E2-04: direct BombTouch D/DP capture now matches activation, successful push, and blocked push in 3/3 cases and 84/84 fields. One first attempt exposed an unequal pre-callback tile color in the test fixtures; the direct Pascal fixture was aligned and two corrected comparisons pass, including the tested committed code. No engine gameplay source, acceptance IDs, clean-suite status, integrated fixture count, or blocker closure changed.",
+      "2026-11-29 E2-04: expanded the existing ElementEnergizerTouch direct-Pascal/production probe to first and repeat pickup in one controlled game state. Both routes match 320/320 state, active-message, and logical sound fields, including the MessageEnergizerNotShown false branch and both 112-byte priority-9 queues. One initial comparison stopped before field comparison because the new test WASM message-buffer export was missing; the export was added and two corrected comparisons pass, including the tested committed code. The nine-callback focused aggregate is now 29/29 cases and 976/976 fields; E2-04 and E2-08 remain partial, with no clean-suite or E2-10 credit."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -8682,21 +8683,21 @@
     "e2_08_energizer_touch_producer_differential": {
       "date": "2026-11-29",
       "acceptance_case": "E2-08-AC003",
-      "result": "passed",
+      "result": "passed; first and repeat pickup match, with one initial comparator run stopped by missing test export",
       "evidence_class": "D+DP",
-      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions": 3,
       "direct_pascal_exit_code": 0,
       "engine_unit_build_exit_code": 0,
       "runtime_suite_exit_code": 0,
       "differential_exit_code": 0,
-      "cases_matched": 1,
-      "cases_total": 1,
-      "fields_matched": 130,
-      "fields_total": 130,
-      "state_fields_matched": 18,
-      "state_fields_total": 18,
-      "sound_bytes_matched": 112,
-      "sound_bytes_total": 112,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 320,
+      "fields_total": 320,
+      "state_fields_matched": 36,
+      "state_fields_total": 36,
+      "sound_bytes_matched": 224,
+      "sound_bytes_total": 224,
       "unexplained_differences": 0,
       "probe": "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
       "pascal_routine": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementEnergizerTouch:693",
@@ -8705,7 +8706,12 @@
       "comparator": "tools/pascal-compat/compare-energizer-touch.js",
       "sound_event": {
         "priority": 9,
-        "bytes_matched": 112,
+        "bytes_matched": 224,
+        "bytes_per_pickup": 112,
+        "pickup_routes": [
+          "first-use",
+          "repeat-pickup"
+        ],
         "first_pair": [
           32,
           3
@@ -8719,14 +8725,14 @@
       "production_sidebar_update": "The production runtime suite asserts ZOO_SIDEBAR_UPDATE_ALL, but frontend/sidebar output is outside the comparison.",
       "output": {
         "path": "build/pascal-compat-energizer-touch/ENERGY.OUT",
-        "bytes": 370,
-        "sha256": "9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347",
+        "bytes": 1002,
+        "sha256": "31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888",
         "retained": false
       },
       "production_wasm": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 185251,
-        "sha256": "E24541B6DD561EC1A0B2589A34C182A14A2362D166D239A3780E603598B50725",
+        "bytes": 193566,
+        "sha256": "148382C4CC4EF3D898ABF142A5184765631E0ADE9877C54793E3B400C92B9464",
         "retained": false
       },
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EnergizerTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
@@ -8744,30 +8750,56 @@
       },
       "source_sha256": {
         "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
-        "clean_production_zoo_elements_c": "02DB24F38E1EA76383CA0847AFC7D2AD86650FA792999E2691D651EADA030EEF",
-        "ENERGYPR_PAS": "F6F135E84BCE6C9C9D48AEF2B11FF40AAF899536353B0586C5877935A85A0544",
-        "compare_energizer_touch_js": "E7C8780145DC897D86AB5AB56F972B443565DBFE2EF12E9F44D7B0E73EBE17F7",
-        "oop_movement_c": "1575360C2988B1F26AD694893BB7495CCEE86F1E309C6223DD6AA8BC4E41CFE2",
-        "runtime_run_js": "163841B44A3EE83B3359758C41CF30ED0E2C0DB1CE7B00908302FFB8E9192D75",
-        "pascal_verify_ps1": "19FE0B02CD4B13018C3517E5D78397D1AC80B2A1EBEBB4340F0E024C3A2798C0",
-        "runtime_verify_ps1": "089625579BECBA84FD76BFF787EDC0BF3FA29EE8F9F140CA7EBACF780BCB643E"
+        "clean_production_zoo_elements_c": "AE2F714BC522959CAC500CB792442EB266A736567FD3AB6E76A727358A73E9DA",
+        "ENERGYPR_PAS": "3022181F39FC68A07BA921976C21AA7A14DF635CADC8295BB146A44F45106835",
+        "compare_energizer_touch_js": "EA85EA2E2324901CA3D74B6C4D218062C8DB24401AA9EA8925C40BACC26217F3",
+        "oop_movement_c": "8A0ABFAD9A802C96BAA5A4B9767C54636B8650F902968A34EA602298FEB21D31",
+        "runtime_run_js": "86E00E49B5E74B4F5E1B748838FB8021E26D0B5CFA5DEDBEA554861DAB04F648",
+        "runtime_verify_ps1": "889516BFBFAC380AB25606413460DD32021A20B5AB6CD6F8869FB933F9A9425C"
       },
       "staging_interventions": [
-        "The focused runner copied reconstructed sources into ignored build/pascal-compat-energizer-touch staging and compiled the original engine units; no reference gameplay semantics were patched.",
-        "The Pascal probe invoked the original ElementDefs[E_ENERGIZER].TouchProc with a fixed object script and deterministic board/timer/sound state.",
-        "The production capture invoked the actual zoo_element_defs[ZOO_E_ENERGIZER].touch_func, including its production zoo_oop_send path.",
-        "Only test-probe output and deterministic production capture were added; shared gameplay and clean Pascal sources were unchanged.",
-        "The direct Pascal probe disables hardware sound but captures logical queue bytes; physical speaker output is not compared."
+        "The focused runner copied reconstructed source files into ignored build/pascal-compat-energizer-touch staging and compiled the original engine units; no reference gameplay semantics were patched.",
+        "The direct Pascal probe invokes the original Energizer touch callback twice in one fixed world: first with MessageEnergizerNotShown true, then against a second Energizer tile with the flag false.",
+        "The production harness invokes the shared zoo_e_energizer_touch callback twice with the same deterministic board, object script, timer state, and coordinates; the current shared production engine sources are unchanged.",
+        "Both captures compare active message bytes and the logical sound queue. No clock, RNG, memory-layout, or audio-device behavior is injected for this case."
       ],
-      "tested_source_revision": "1773b11043ed81d58e7b869727e6dc356c8539fa",
-      "tested_source_tree_sha": "b70b0c9d59377f275be76746e77b4c78e0d9962b",
-      "published_source_commit": "7220ed35363ac8a7716ca8b8b6c0e4bbb609e4f6",
-      "published_source_tree_sha": "b70b0c9d59377f275be76746e77b4c78e0d9962b",
+      "tested_source_revision": "d23f0e17fee6f00ee096d9db616a5cfe98cda34f",
+      "tested_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+      "published_source_commit": "b2163b770bc0139011393796924cefbeb5206e21",
+      "published_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
       "publication_verified_through_github_integration": true,
       "acceptance_case_status_changed": false,
       "integrated_fixture_credit": false,
       "complete_clean_suite_credit": false,
-      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md"
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
+      "direct_pascal_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "engine_unit_build_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "differential_exit_codes": [
+        1,
+        0,
+        0
+      ],
+      "differential_comparisons_passed": 2,
+      "differential_harness_failures": 1,
+      "message_bytes_matched": 60,
+      "message_bytes_total": 60,
+      "supplemental_evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
+      ]
     },
     "e2_08_terrain_touch_producer_differential": {
       "date": "2026-11-29",
@@ -9393,11 +9425,14 @@
     "e2_04_touch_callback_revalidation": {
       "date": "2026-11-29",
       "acceptance_case": "E2-04-AC003",
-      "result": "passed_focused_callback_subset_with_one_resolved_comparison_setup_mismatch; broader E2-04 remains partial",
+      "result": "passed_focused_callback_subset_with_one_resolved_fixture_setup_mismatch_and_one_resolved_harness_export_failure; broader E2-04 remains partial",
       "evidence_class": "D+DP",
       "production_only_evidence_class": "P",
-      "direct_pascal_sessions": 11,
+      "direct_pascal_sessions": 14,
       "direct_pascal_exit_codes": [
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -9421,9 +9456,12 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
-      "differential_invocations": 11,
+      "differential_invocations": 14,
       "differential_exit_codes": [
         0,
         0,
@@ -9435,9 +9473,12 @@
         0,
         1,
         0,
+        0,
+        1,
+        0,
         0
       ],
-      "runtime_suite_runs": 11,
+      "runtime_suite_runs": 14,
       "runtime_suite_exit_codes": [
         0,
         0,
@@ -9449,13 +9490,16 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
       "callback_count": 9,
-      "cases_matched": 28,
-      "cases_total": 28,
-      "fields_matched": 786,
-      "fields_total": 786,
+      "cases_matched": 29,
+      "cases_total": 29,
+      "fields_matched": 976,
+      "fields_total": 976,
       "unexplained_differences": 0,
       "callbacks": {
         "ElementBombTouch": {
@@ -9531,14 +9575,23 @@
           }
         },
         "ElementEnergizerTouch": {
-          "cases_matched": 1,
-          "cases_total": 1,
-          "fields_matched": 130,
-          "fields_total": 130,
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 320,
+          "fields_total": 320,
           "output": {
             "path": "build/pascal-compat-energizer-touch/ENERGY.OUT",
-            "bytes": 370,
-            "sha256": "9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347"
+            "bytes": 1002,
+            "sha256": "31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888"
+          },
+          "case_names": [
+            "first-use",
+            "repeat-pickup"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 193566,
+            "sha256": "148382C4CC4EF3D898ABF142A5184765631E0ADE9877C54793E3B400C92B9464"
           }
         },
         "ElementInvisibleTouch": {
@@ -9608,10 +9661,10 @@
         "E2-04-BR-ELEMENTS-1208"
       ],
       "branch_inventory_rows_not_covered": [],
-      "tested_source_revision": "3b2adfc9ecaa2c722877c66ec7177b0bb25bcc87",
-      "tested_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
-      "published_equivalent_source_commit_before_documentation_checkpoint": "1bab619c19f089c1c1361641e3b9571632c766a6",
-      "published_equivalent_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
+      "tested_source_revision": "d23f0e17fee6f00ee096d9db616a5cfe98cda34f",
+      "tested_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+      "published_equivalent_source_commit_before_documentation_checkpoint": "b2163b770bc0139011393796924cefbeb5206e21",
+      "published_equivalent_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
       "toolchain": {
         "pascal": "Borland Turbo Pascal 5.5",
@@ -9631,31 +9684,34 @@
         "reconstructed_GAME_PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
         "zoo_elements_c": "AE2F714BC522959CAC500CB792442EB266A736567FD3AB6E76A727358A73E9DA",
         "zoo_game_c": "17757078359757B6DE4335DA04758D66BD36760E5F4F52E1D82DF33CC91275A6",
-        "runtime_oop_movement_c": "6E7B95F3815D7100289B622EA9CCCE891192DB6D196D0C31650160144F940CD8",
+        "runtime_oop_movement_c": "8A0ABFAD9A802C96BAA5A4B9767C54636B8650F902968A34EA602298FEB21D31",
         "pascal_verify_ps1": "A4D0FA9A2E83A61B8BB4E38D4FAE87960B9CE46074A832D40D8D198951F4A707",
-        "runtime_verify_ps1": "0D0DBBFEB82C4238F289C2012D38A17D31958351D2E5BABBA67AB75CB70DC311",
+        "runtime_verify_ps1": "889516BFBFAC380AB25606413460DD32021A20B5AB6CD6F8869FB933F9A9425C",
         "BOMBPRB_PAS": "E0CDE8D1528DEE037DA9D4CB0164C5B28CA17134A25A3B09CA7A1464AD57CC09",
         "compare_bomb_touch_js": "6E12A7DA99CB4D28CC15195C5C405523C67031C718A33CED17C653EDB158B743",
         "compare_bomb_tick_js": "E5161A9BC634B0317169508335808CDB446DB36508A2345EAF23381D5CBDCE9A",
         "TORCHPR_PAS": "8A6F16581FBCA0545FC923CD8307BFF8E3F2CDE82B0505E1D45F1EE76709F4FF",
         "compare_torch_touch_js": "F04CAED928DEF85BF74DEB93F20F4DB12B8E92DB076464FDB87AAF2F5CCF872E",
-        "ENERGYPR_PAS": "F6F135E84BCE6C9C9D48AEF2B11FF40AAF899536353B0586C5877935A85A0544",
-        "compare_energizer_touch_js": "E7C8780145DC897D86AB5AB56F972B443565DBFE2EF12E9F44D7B0E73EBE17F7",
+        "ENERGYPR_PAS": "3022181F39FC68A07BA921976C21AA7A14DF635CADC8295BB146A44F45106835",
+        "compare_energizer_touch_js": "EA85EA2E2324901CA3D74B6C4D218062C8DB24401AA9EA8925C40BACC26217F3",
         "TERRAIN_PAS": "4B0BA8874A8CDFB63AA40BF61BA3A34E257B17D2C25E094A9BBC6964318D8FAF",
         "compare_terrain_touch_js": "6BDB3FD084F98FA3D029D15D59EA1120FBBF79E096D04B47375A44190D1BAE0C",
         "BULLETPR_PAS": "311905711C45DAE54E426F66518B90CE7CA2C1277FBD6F29F33BB20543186B0D",
-        "compare_bullet_sound_js": "87200E1129608B73203764C2DAEF1330DDD205C22F105B63E56619B2E92F9FBF"
+        "compare_bullet_sound_js": "87200E1129608B73203764C2DAEF1330DDD205C22F105B63E56619B2E92F9FBF",
+        "runtime_run_js": "86E00E49B5E74B4F5E1B748838FB8021E26D0B5CFA5DEDBEA554861DAB04F648"
       },
       "classification_limits": [
         "Case/field totals describe selected unique fixture rows, while session and comparison totals count repeated focused invocations.",
         "Text bytes omitted from individual differentials remain P assertions; logical sound queues are compared, physical sound output is excluded.",
-        "One preliminary runtime harness failure from the prior BulletTick expansion and one non-equivalent BombTouch test-fixture setup were corrected and remain explicitly recorded.",
+        "No Engine 2.0 blocker closure, clean-suite credit, or E2-10 integrated fixture credit is claimed.",
+        "One preliminary BulletTick runtime harness failure, one BombTouch initial-state fixture mismatch, and one Energizer test-WASM export omission are explicitly classified and corrected; none is an unexplained engine differential.",
+        "The new Energizer run compares first and repeat pickup in one controlled game state; alternate recipients, other touch origins, ordered draw writes, device audio, and integrated replay remain outside this focused capture.",
         "No Engine 2.0 blocker closure, clean-suite credit, or E2-10 integrated fixture credit is claimed."
       ],
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
       "inventory_scope_changed": false,
-      "runtime_suite_runs_passed": 10,
+      "runtime_suite_runs_passed": 13,
       "preliminary_runtime_harness_failures": 1,
       "preliminary_runtime_harness_failure": "Expanded BulletTick score-path setup left state.func_draw_sidebar null; runtime test harness failed before D/DP comparison. The harness now assigns test_sidebar_update. This is a corrected test fixture setup issue, not an engine mismatch.",
       "bullet_tick_branch_rows_newly_covered": [
@@ -9666,32 +9722,35 @@
       ],
       "partial_callback_routes": [
         "ElementBombTick odd-beep branch (the existing differential exercises the even-beep route)",
-        "ElementEnergizerTouch repeat pickup (production/P or source assumptions remain separate from the D/DP first-use capture)"
+        "ElementEnergizerTouch alternate event recipients and touch origins remain outside the two-pickup same-world fixture"
       ],
-      "published_source_commit": "1bab619c19f089c1c1361641e3b9571632c766a6",
-      "published_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
+      "published_source_commit": "b2163b770bc0139011393796924cefbeb5206e21",
+      "published_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
       "latest_committed_run": {
         "date": "2026-11-29",
-        "tested_source_revision": "3b2adfc9ecaa2c722877c66ec7177b0bb25bcc87",
-        "tested_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
-        "published_equivalent_source_commit": "1bab619c19f089c1c1361641e3b9571632c766a6",
+        "tested_source_revision": "d23f0e17fee6f00ee096d9db616a5cfe98cda34f",
+        "tested_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+        "published_equivalent_source_commit": "b2163b770bc0139011393796924cefbeb5206e21",
         "direct_pascal_exit_code": 0,
         "engine_unit_build_exit_code": 0,
         "runtime_suite_exit_code": 0,
         "differential_exit_code": 0,
-        "cases_matched": "3/3",
-        "fields_matched": "84/84",
+        "cases_matched": "2/2",
+        "fields_matched": "320/320",
+        "callback": "ElementEnergizerTouch",
         "clean_suite_credit": false,
         "integrated_fixture_credit": false
       },
-      "differential_comparisons_passed": 10,
+      "differential_comparisons_passed": 12,
       "differential_comparison_setup_failures": 1,
       "differential_comparison_setup_failure": "Initial expanded BombTouch comparison saw destination tile color 0 in direct Pascal and 49 in production before callback execution. The test fixture now initializes both to 0x31; two corrected comparisons pass.",
       "branch_inventory_rows_differentially_verified": [
         "E2-04-BR-ELEMENTS-0585"
       ],
       "supplemental_evidence": [
-        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
       ],
       "latest_bullet_tick_run": {
         "tested_source_revision": "7ead50903c56af19d9d86da928b3e37c5793ab0e",
@@ -9699,6 +9758,61 @@
         "published_equivalent_source_commit": "2d0a80c0c2b2d58046e2f83740b5241eb2997bd3",
         "cases_matched": "11/11",
         "fields_matched": "352/352"
+      },
+      "differential_comparison_harness_failures": 1,
+      "differential_comparison_harness_failure": "The first expanded Energizer comparator invocation stopped before comparing because energizer_touch_message_output_ptr was missing from test WASM exports. Added that export; both later comparisons pass, including the post-commit run.",
+      "runtime_suite_runs_failed": 1,
+      "differential_comparable_invocations": 12,
+      "differential_comparable_passes": 12,
+      "latest_energizer_touch_run": {
+        "tested_source_revision": "d23f0e17fee6f00ee096d9db616a5cfe98cda34f",
+        "tested_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+        "published_source_commit": "b2163b770bc0139011393796924cefbeb5206e21",
+        "published_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 320,
+        "fields_total": 320,
+        "direct_pascal_sessions": 3,
+        "direct_pascal_exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "engine_unit_build_exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "runtime_suite_exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "differential_exit_codes": [
+          1,
+          0,
+          0
+        ],
+        "differential_passes": 2,
+        "differential_harness_failures": 1,
+        "differential_harness_failure": "Initial comparator invocation preceded the newly added message-buffer WASM export; corrected and rerun successfully twice.",
+        "latest_attempt_post_commit": true,
+        "output": {
+          "path": "build/pascal-compat-energizer-touch/ENERGY.OUT",
+          "bytes": 1002,
+          "sha256": "31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888",
+          "retained": false
+        },
+        "production_wasm": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 193566,
+          "sha256": "148382C4CC4EF3D898ABF142A5184765631E0ADE9877C54793E3B400C92B9464",
+          "retained": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false
       }
     },
     "e2_04_bomb_touch_push_differential": {
@@ -9816,6 +9930,120 @@
       "acceptance_status_changed": false,
       "clean_suite_credit": false,
       "integrated_fixture_credit": false
+    },
+    "e2_04_energizer_repeat_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-04-AC003",
+      "related_acceptance_case": "E2-08-AC003",
+      "result": "passed on tested local commit; two corrected comparisons match first and repeat pickup",
+      "evidence_class": "D+DP",
+      "production_only_evidence_class": "P",
+      "direct_pascal_sessions": 3,
+      "direct_pascal_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "engine_unit_build_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "differential_invocations": 3,
+      "differential_exit_codes": [
+        1,
+        0,
+        0
+      ],
+      "differential_comparisons_passed": 2,
+      "differential_harness_failures": 1,
+      "differential_harness_failure": "The initial comparator run stopped before comparison because energizer_touch_message_output_ptr was not exported from the test WASM module; the export was added and two corrected runs pass.",
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 320,
+      "fields_total": 320,
+      "state_fields_matched": 36,
+      "state_fields_total": 36,
+      "message_bytes_matched": 60,
+      "message_bytes_total": 60,
+      "sound_bytes_matched": 224,
+      "sound_bytes_total": 224,
+      "unexplained_differences": 0,
+      "case_names": [
+        "first-use",
+        "repeat-pickup"
+      ],
+      "probe": "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
+      "pascal_routine": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementEnergizerTouch:702",
+      "production_routine": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch:741",
+      "production_harness": "tools/runtime-compat/oop_movement.c::check_energizer_touch",
+      "comparator": "tools/pascal-compat/compare-energizer-touch.js",
+      "sound_event": {
+        "priority": 9,
+        "bytes_matched": 224,
+        "bytes_per_pickup": 112,
+        "first_pair": [
+          32,
+          3
+        ],
+        "last_pair": [
+          32,
+          3
+        ]
+      },
+      "message_result": "The first pickup sets the message and timer stat; the repeated pickup preserves all 30 active message bytes and does not add a second timer stat.",
+      "logical_queue_when_sound_disabled": "Direct Pascal output captures the full logical SoundBuffer for both pickups while SoundEnabled=false; physical device audio is excluded.",
+      "output": {
+        "path": "build/pascal-compat-energizer-touch/ENERGY.OUT",
+        "bytes": 1002,
+        "sha256": "31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888",
+        "retained": false
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 193566,
+        "sha256": "148382C4CC4EF3D898ABF142A5184765631E0ADE9877C54793E3B400C92B9464",
+        "retained": false
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EnergizerTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "source_sha256": {
+        "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "clean_production_zoo_elements_c": "AE2F714BC522959CAC500CB792442EB266A736567FD3AB6E76A727358A73E9DA",
+        "ENERGYPR_PAS": "3022181F39FC68A07BA921976C21AA7A14DF635CADC8295BB146A44F45106835",
+        "compare_energizer_touch_js": "EA85EA2E2324901CA3D74B6C4D218062C8DB24401AA9EA8925C40BACC26217F3",
+        "oop_movement_c": "8A0ABFAD9A802C96BAA5A4B9767C54636B8650F902968A34EA602298FEB21D31",
+        "runtime_run_js": "86E00E49B5E74B4F5E1B748838FB8021E26D0B5CFA5DEDBEA554861DAB04F648",
+        "runtime_verify_ps1": "889516BFBFAC380AB25606413460DD32021A20B5AB6CD6F8869FB933F9A9425C"
+      },
+      "staging_interventions": [
+        "The focused runner copied reconstructed source files into ignored build/pascal-compat-energizer-touch staging and compiled the original engine units; no reference gameplay semantics were patched.",
+        "The direct Pascal probe invokes the original Energizer touch callback twice in one fixed world: first with MessageEnergizerNotShown true, then against a second Energizer tile with the flag false.",
+        "The production harness invokes the shared zoo_e_energizer_touch callback twice with the same deterministic board, object script, timer state, and coordinates; the current shared production engine sources are unchanged.",
+        "Both captures compare active message bytes and the logical sound queue. No clock, RNG, memory-layout, or audio-device behavior is injected for this case."
+      ],
+      "tested_source_revision": "d23f0e17fee6f00ee096d9db616a5cfe98cda34f",
+      "tested_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+      "published_source_commit": "b2163b770bc0139011393796924cefbeb5206e21",
+      "published_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
+      "publication_verified_through_github_integration": true,
+      "acceptance_case_status_changed": false,
+      "integrated_fixture_credit": false,
+      "complete_clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
     }
   }
 }
