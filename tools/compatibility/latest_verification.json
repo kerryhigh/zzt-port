@@ -2415,7 +2415,8 @@
       "2026-11-29 E2-04 inventory audit: mapped 27 frozen ElementPlayerTick branch rows to existing direct D/DP probes and F06/F07 integrated evidence, and linked the shared production callback. Thirteen PlayerTick branch rows remain unclassified. This is an evidence cross-reference only: no probe rerun, new acceptance case, fixture credit, or blocker closure.",
       "2026-11-29 E2-04: added PLAYERBR direct Pascal/production evidence for MaxShots=0, no-ammo, light-room Torch, zero-torch, and active-Torch message branches. The focused run passed 9/9 routes and 738/738 fields; runtime suite exit 0. Added the probe and pinned output to the default clean manifest. Six previously unclassified branch rows now have D/DP evidence; seven of 40 PlayerTick rows remain unclassified. Frozen 54 acceptance IDs, integrated fixture count, and blocker status are unchanged; full clean manifest rerun remains pending.",
       "2026-11-29 E2-04 inventory cross-reference: mapped the four ElementPlayerTick time-limit branch rows to existing E2-07-AC004 direct D/DP evidence (16/16 checkpoints, 1,584/1,584 fields). No probe rerun or new comparison count was added. Three of 40 PlayerTick branch rows remain unclassified, all sound-gated movement; the frozen 54 acceptance IDs and blocker status are unchanged."
-    ],
+    ,
+      "E2-04: added PLAYERMS direct Pascal/output-boundary D/DP evidence; 3/3 movement routes and 66/66 fields matched, runtime suite exit 0. All 40 PlayerTick branch rows now have classified evidence; frozen 54 cases and 2/11 blocker closure unchanged; clean manifest pending."],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -10889,6 +10890,66 @@
           "torch-empty-hidden",
           "torch-already-active"
         ]
+      },
+      {
+        "id": "2026-11-29-e2-04-player-movement-sound-gates",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementPlayerTick movement sound gates",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 3,
+        "cases_total": 3,
+        "fields_matched": 66,
+        "fields_total": 66,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "source_revision": "37076e0af8ba1fd70e9a81dd20ced65996f740b4",
+        "source_tree_sha": "cf4014034914d12fc8cab7a68ca6d56f8547f0f8",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PlayerMoveSoundOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+        "oracle_outputs": [
+          {
+            "path": "build/pascal-compat-player-move-sound/PLAYERMS.OUT",
+            "bytes": 354,
+            "sha256": "9D7660C7BFCD7C624059652B84D43600FBA4ABA112D9D695BCEC33CC5F9CC426",
+            "cases_matched": 3,
+            "fields_matched": 66
+          }
+        ],
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 206716,
+          "sha256": "4556D6436032B82F789A76771DAB234375F975B7D25161F4A93D52289D92ACB4",
+          "runtime_suite_exit_code": 0
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018; clang 18.0.3"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-movement-sound.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-BR-ELEMENTS-1394",
+          "E2-04-BR-ELEMENTS-1397",
+          "E2-04-BR-ELEMENTS-1401"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_manifest_rerun": false,
+        "coverage_limitation": "Direct PlayerTick callback only. The full clean manifest has not yet been rerun. Physical speaker output and authentic shipped ZZT.EXE behavior are not part of this probe; E2-04 and integrated gameplay verification remain open.",
+        "source_revision_note": "Tested implementation and focused runner are in local commit 37076e0af8ba1fd70e9a81dd20ced65996f740b4 (tree cf4014034914d12fc8cab7a68ca6d56f8547f0f8); published mirror dde6fcaa1269ef296fc3ae45a61490d1901e33ce has the same tree.",
+        "fixture_names": [
+          "idle-walkable",
+          "idle-blocked",
+          "already-playing"
+        ],
+        "rerun_count_note": "The focused command passed twice during implementation; reported counts represent the one unique probe and one differential, not duplicate coverage."
       }
     ]
   }

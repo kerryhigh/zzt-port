@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1305**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1302**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -85,14 +85,14 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 18 | 3 | 202 |
 | Element callback routines | 58 | 18 | 0 | 40 |
-| Pascal branch sites | 991 | 89 | 12 | 890 |
+| Pascal branch sites | 991 | 92 | 12 | 887 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1305**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1302**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -517,7 +517,6 @@ Total unclassified source inventory entries: **1305**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-29 E2-04: expanded the existing ElementBearTick D/DP probe with a solid obstruction and destination-tile capture. Horizontal-first chase, aligned vertical chase, range stop, and solid-block stop match 4/4 cases and 28/28 captured integers (24 behavioral fields plus four route identifiers); the shared runtime suite exits 0. Player/breakable attack branches remain open. The frozen 54 acceptance IDs and blocker statuses are unchanged; no clean-suite or E2-10 credit.
 - 2026-11-29 E2-04: expanded the existing Shark direct Pascal/production probe to all three callback branch sites: random versus seek, Water versus non-Water, and player versus non-player. Four cases match 124/124 captured fields; the player route also matches damage, message-timer, color, RNG, and current-stat state. The shared runtime suite and focused comparator exit 0. Initial fixture-only color and board-edge differences were corrected; no gameplay engine edit, acceptance ID change, integrated fixture credit, or blocker closure.
 - 2026-11-29: Added direct Pascal/production Ammo and Gem first-use-message comparisons. The focused six-route matrix passes 182/182 fields, including exact message bytes and timer-stat insertion; the existing E2-10-F03 replay already covers the first-use player pickup path, while clean-manifest rerun and integrated repeat-timer behavior remain pending.
 - 2026-11-29: Extended the direct Ammo/Gem first-use-message differential with a repeated pickup while the first message and timer stat remain active. The focused eight-route matrix passes 288/288 fields; E2-10-F03 already covers the ordinary integrated first-use player route. Clean-manifest rerun, integrated repeated-touch/timer progression, and sidebar writes remain pending.
@@ -525,6 +524,7 @@ Total unclassified source inventory entries: **1305**; explicitly excluded: **27
 - 2026-11-29 E2-04 inventory audit: mapped 27 frozen ElementPlayerTick branch rows to existing direct D/DP probes and F06/F07 integrated evidence, and linked the shared production callback. Thirteen PlayerTick branch rows remain unclassified. This is an evidence cross-reference only: no probe rerun, new acceptance case, fixture credit, or blocker closure.
 - 2026-11-29 E2-04: added PLAYERBR direct Pascal/production evidence for MaxShots=0, no-ammo, light-room Torch, zero-torch, and active-Torch message branches. The focused run passed 9/9 routes and 738/738 fields; runtime suite exit 0. Added the probe and pinned output to the default clean manifest. Six previously unclassified branch rows now have D/DP evidence; seven of 40 PlayerTick rows remain unclassified. Frozen 54 acceptance IDs, integrated fixture count, and blocker status are unchanged; full clean manifest rerun remains pending.
 - 2026-11-29 E2-04 inventory cross-reference: mapped the four ElementPlayerTick time-limit branch rows to existing E2-07-AC004 direct D/DP evidence (16/16 checkpoints, 1,584/1,584 fields). No probe rerun or new comparison count was added. Three of 40 PlayerTick branch rows remain unclassified, all sound-gated movement; the frozen 54 acceptance IDs and blocker status are unchanged.
+- E2-04: added PLAYERMS direct Pascal/output-boundary D/DP evidence; 3/3 movement routes and 66/66 fields matched, runtime suite exit 0. All 40 PlayerTick branch rows now have classified evidence; frozen 54 cases and 2/11 blocker closure unchanged; clean manifest pending.
 
 ## Supplemental focused direct runs
 
@@ -535,5 +535,6 @@ Total unclassified source inventory entries: **1305**; explicitly excluded: **27
 - 2026-11-29 E2-04 `[ElementAmmoTouch and ElementGemTouch first-use messages]`: D+DP; direct compiled-Pascal sessions 2/2 passed; direct differential invocations 2/2 passed; 6/6 cases and 182/182 fields matched; runtime suite exit 0; source `130d6c7e06f133d9cf263ffe804fbfda7bad442b`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md).
 - 2026-11-29 E2-04 `[ElementAmmoTouch and ElementGemTouch first-use and repeated pickups]`: D+DP; direct compiled-Pascal sessions 2/2 passed; direct differential invocations 2/2 passed; 8/8 cases and 288/288 fields matched; runtime suite exit 0; source `aed8ac06ac6d2eba84d0b346f3c4fdc60786b2ec`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md).
 - 2026-11-29 E2-04 `[ElementPlayerTick MaxShots/ammo/Torch message branches]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 9/9 cases and 738/738 fields matched; runtime suite exit 0; source `83aca2a6ef94449be9f7fd53a48a2458108684ce`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md).
+- 2026-11-29 E2-04 `[ElementPlayerTick movement sound gates]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 3/3 cases and 66/66 fields matched; runtime suite exit 0; source `37076e0af8ba1fd70e9a81dd20ced65996f740b4`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-player-movement-sound.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

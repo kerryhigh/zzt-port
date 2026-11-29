@@ -16284,9 +16284,26 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1394",
         "source_text": "if SoundEnabled and not SoundIsPlaying then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c:zoo_e_player_tick -> zoo_e_player_move_sound (lines 1573-1586)",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMS.PAS",
+          "tools/pascal-compat/compare-player-movement-sound.js",
+          "tools/runtime-compat/oop_movement.c::check_player_movement_sound_tick",
+          "tools/pascal-compat/verify.ps1::staged ELEMENTS.PAS speaker-output capture",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-movement-sound.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-player-move-sound/PLAYERMS.OUT",
+          "bytes": 354,
+          "sha256": "9D7660C7BFCD7C624059652B84D43600FBA4ABA112D9D695BCEC33CC5F9CC426"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 206716,
+          "sha256": "4556D6436032B82F789A76771DAB234375F975B7D25161F4A93D52289D92ACB4"
+        },
+        "verification_result": "passed: direct Pascal/production comparison matched 3 movement routes and 66 fields; Sound(110) then NoSound for idle walkable and blocked moves, with no requests while sound was already playing."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1396",
@@ -16321,9 +16338,26 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1397",
         "source_text": "if SoundEnabled and not SoundIsPlaying then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c:zoo_e_player_tick -> zoo_e_player_move_sound (lines 1573-1586)",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMS.PAS",
+          "tools/pascal-compat/compare-player-movement-sound.js",
+          "tools/runtime-compat/oop_movement.c::check_player_movement_sound_tick",
+          "tools/pascal-compat/verify.ps1::staged ELEMENTS.PAS speaker-output capture",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-movement-sound.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-player-move-sound/PLAYERMS.OUT",
+          "bytes": 354,
+          "sha256": "9D7660C7BFCD7C624059652B84D43600FBA4ABA112D9D695BCEC33CC5F9CC426"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 206716,
+          "sha256": "4556D6436032B82F789A76771DAB234375F975B7D25161F4A93D52289D92ACB4"
+        },
+        "verification_result": "passed: a walkable move while sound is enabled and idle emits Sound(110), followed by NoSound; all captured player and board fields match production."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1401",
@@ -16335,9 +16369,26 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1401",
         "source_text": "end else if SoundEnabled and not SoundIsPlaying then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c:zoo_e_player_tick -> zoo_e_player_move_sound (lines 1573-1586)",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMS.PAS",
+          "tools/pascal-compat/compare-player-movement-sound.js",
+          "tools/runtime-compat/oop_movement.c::check_player_movement_sound_tick",
+          "tools/pascal-compat/verify.ps1::staged ELEMENTS.PAS speaker-output capture",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-movement-sound.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-player-move-sound/PLAYERMS.OUT",
+          "bytes": 354,
+          "sha256": "9D7660C7BFCD7C624059652B84D43600FBA4ABA112D9D695BCEC33CC5F9CC426"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 206716,
+          "sha256": "4556D6436032B82F789A76771DAB234375F975B7D25161F4A93D52289D92ACB4"
+        },
+        "verification_result": "passed: a solid blocked destination while sound is enabled and idle emits Sound(110), followed by NoSound; all captured player and board fields match production."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1407",
