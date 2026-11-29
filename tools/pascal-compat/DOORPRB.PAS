@@ -1,5 +1,5 @@
 program DoorProbe;
-uses Crt, Video, GameVars, Elements, Game;
+uses Crt, Video, GameVars, Elements, Sounds, Game;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
@@ -7,8 +7,36 @@ end;
 {$F-}
 var
 	output: text;
+	doorSoundOutput: text;
 	key, wrongKey, deltaX, deltaY: integer;
 	targetHeld, wrongHeld: integer;
+	doorSoundCase: integer;
+
+procedure ResetDoorSound;
+begin
+	SoundEnabled := false;
+	SoundBlockQueueing := false;
+	SoundCurrentPriority := -1;
+	SoundIsPlaying := false;
+	SoundBuffer := '';
+end;
+
+procedure WriteDoorSoundCase(keyIndex, opened: integer);
+	var
+		i: integer;
+	begin
+		Inc(doorSoundCase);
+		Write(doorSoundOutput, 'door-sound ', doorSoundCase, ' ', keyIndex, ' ', opened, ' ',
+			Board.Tiles[10][10].Element, ' ', World.Info.Gems, ' ', Ord(World.Info.Keys[keyIndex]), ' ',
+			Length(Board.Info.Message), ' ', SoundCurrentPriority, ' ', Length(SoundBuffer));
+		for i := 1 to 14 do begin
+			if i <= Length(SoundBuffer) then
+				Write(doorSoundOutput, ' ', Ord(SoundBuffer[i]))
+			else
+				Write(doorSoundOutput, ' 0');
+		end;
+		WriteLn(doorSoundOutput);
+	end;
 
 procedure RunBlackCase(gems, expectedElement, expectedGems: integer);
 begin
@@ -18,10 +46,15 @@ begin
 	Board.Tiles[10][10].Color := $00;
 	deltaX := 0;
 	deltaY := 0;
+	ResetDoorSound;
 	ElementDefs[E_DOOR].TouchProc(10, 10, 0, deltaX, deltaY);
 	if Board.Tiles[10][10].Element <> expectedElement then Halt(1);
 	if World.Info.Gems <> expectedGems then Halt(2);
 	WriteLn(output, 'black ', gems, ' ', Board.Tiles[10][10].Element, ' ', World.Info.Gems);
+	if expectedElement = E_EMPTY then
+		WriteDoorSoundCase(0, 1)
+	else
+		WriteDoorSoundCase(0, 0);
 end;
 
 procedure RunBlackKeyPickup;
@@ -52,6 +85,9 @@ begin
 	TickTimeDuration := 4;
 	Assign(output, 'DOORPRB.OUT');
 	Rewrite(output);
+	Assign(doorSoundOutput, 'DOORSND.OUT');
+	Rewrite(doorSoundOutput);
+	doorSoundCase := 0;
 
 	RunBlackCase(1, E_DOOR, 1);
 	RunBlackCase(257, E_EMPTY, 1);
@@ -67,12 +103,15 @@ begin
 		Board.Tiles[10][10].Color := key * 16;
 		deltaX := 0;
 		deltaY := 0;
+		ResetDoorSound;
 		ElementDefs[E_DOOR].TouchProc(10, 10, 0, deltaX, deltaY);
 		if Board.Tiles[10][10].Element <> E_DOOR then Halt(3);
 		if not World.Info.Keys[wrongKey] then Halt(4);
 		WriteLn(output, 'color ', key, ' wrong ', Board.Tiles[10][10].Element, ' ', World.Info.Gems);
+		WriteDoorSoundCase(key, 0);
 
 		World.Info.Keys[key] := true;
+		ResetDoorSound;
 		ElementDefs[E_DOOR].TouchProc(10, 10, 0, deltaX, deltaY);
 		if Board.Tiles[10][10].Element <> E_EMPTY then Halt(5);
 		if World.Info.Keys[key] then Halt(6);
@@ -84,6 +123,8 @@ begin
 		if World.Info.Keys[wrongKey] then wrongHeld := 1;
 		WriteLn(output, 'color ', key, ' match ', Board.Tiles[10][10].Element, ' ',
 			World.Info.Gems, ' ', targetHeld, ' ', wrongHeld);
+		WriteDoorSoundCase(key, 1);
 	end;
 	Close(output);
+	Close(doorSoundOutput);
 end.

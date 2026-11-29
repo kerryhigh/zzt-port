@@ -30,6 +30,7 @@ static int16_t torch_touch_repeat_outputs[16];
 static int16_t energizer_touch_state_outputs[18];
 static int16_t energizer_touch_sound_outputs[112];
 static int16_t terrain_touch_outputs[70];
+static int16_t door_touch_sound_outputs[17 * 23];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
@@ -3822,6 +3823,78 @@ static int check_colored_key_indices(void) {
 	}
 	if (dx != 1 || dy != -1) return 120;
 	return 0;
+}
+
+static void capture_door_touch_sound_case(int16_t *out, int case_id, int key_index,
+		int opened, int16_t gems) {
+	int16_t dx = 0;
+	int16_t dy = 0;
+	int wrong_key = (key_index % 7) + 1;
+	int key_after;
+	int i;
+
+	reset_movement_state("");
+	state.world.info.gems = gems;
+	if (key_index > 0) {
+		state.world.info.keys[wrong_key - 1] = true;
+		state.world.info.io_key_bytes[wrong_key - 1] = 1;
+		if (opened) {
+			state.world.info.keys[key_index - 1] = true;
+			state.world.info.io_key_bytes[key_index - 1] = 1;
+		}
+	}
+	state.board.tiles[10][10].element = ZOO_E_DOOR;
+	state.board.tiles[10][10].color = (uint8_t) (key_index << 4);
+	state.func_draw_sidebar = test_sidebar_update;
+	sidebar_update_count = 0;
+	sidebar_update_flags = 0;
+	state.sound.current_priority = -1;
+	state.sound.is_playing = false;
+	state.sound.buffer_len = 0;
+	memset(state.sound.buffer, 0, sizeof(state.sound.buffer));
+	zoo_element_defs[ZOO_E_DOOR].touch_func(&state, 10, 10, 0, &dx, &dy);
+
+	if (key_index == 0) {
+		key_after = (state.world.info.gems & 0xFF00) != 0;
+	} else {
+		key_after = state.world.info.keys[key_index - 1];
+	}
+	*out++ = (int16_t) case_id;
+	*out++ = (int16_t) key_index;
+	*out++ = (int16_t) opened;
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.world.info.gems;
+	*out++ = (int16_t) key_after;
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < 14; i++) {
+		*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
+	}
+}
+
+int32_t run_door_touch_sound_capture_checks(void) {
+	int16_t *out = door_touch_sound_outputs;
+	int case_id = 1;
+	int key;
+
+	capture_door_touch_sound_case(out, case_id++, 0, 0, 1);
+	out += 23;
+	capture_door_touch_sound_case(out, case_id++, 0, 1, 257);
+	out += 23;
+	capture_door_touch_sound_case(out, case_id++, 0, 1, 513);
+	out += 23;
+	for (key = 1; key <= 7; key++) {
+		capture_door_touch_sound_case(out, case_id++, key, 0, 1);
+		out += 23;
+		capture_door_touch_sound_case(out, case_id++, key, 1, 1);
+		out += 23;
+	}
+	return 0;
+}
+
+uint32_t door_touch_sound_output_ptr(void) {
+	return (uint32_t) (uintptr_t) door_touch_sound_outputs;
 }
 
 static int check_scroll_touch_default_title(void) {
