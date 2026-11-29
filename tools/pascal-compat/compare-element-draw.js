@@ -38,13 +38,25 @@ for (let direction = 0; direction < transporterChars.length; direction++) {
     pascalValues.push(direction, phase, 1, 9, 9, 15, character);
   }
 }
-const playerGlyphCases = [
-  { name: 'energized-even', character: 1, color: 31, remaining: 1, writes: [[9, 9, 31, 1]] },
-  { name: 'energized-odd', character: 1, color: 15, remaining: 1, writes: [[9, 9, 15, 1]] },
+const playerGlyphCases = [];
+for (let phase = 0; phase < 14; phase++) {
+  const initialCharacter = phase % 2 === 0 ? 2 : 1;
+  const character = initialCharacter === 2 ? 1 : 2;
+  const color = phase % 2 === 1 ? 15 : (((phase % 7) + 1) << 4) | 15;
+  playerGlyphCases.push({
+    name: `phase-${String(phase).padStart(2, '0')}`,
+    character,
+    color,
+    remaining: 1,
+    writes: [[9, 9, color, character]],
+  });
+}
+playerGlyphCases.push(
   { name: 'energized-expires', character: 1, color: 31, remaining: 0, writes: [[9, 9, 31, 1], [9, 9, 31, 1]] },
-  { name: 'normal-reset', character: 2, color: 31, remaining: 0, writes: [[9, 9, 31, 2]] },
+  { name: 'normal-character-reset', character: 2, color: 31, remaining: 0, writes: [[9, 9, 31, 2]] },
+  { name: 'normal-color-reset', character: 2, color: 31, remaining: 0, writes: [[9, 9, 31, 2]] },
   { name: 'normal-stable', character: 2, color: 31, remaining: 0, writes: [] },
-];
+);
 for (const playerCase of playerGlyphCases) {
   const fields = [playerCase.character, playerCase.color, playerCase.remaining, playerCase.writes.length,
     ...playerCase.writes.flat()];
@@ -78,7 +90,7 @@ for (let i = 0; i < rows.length; i++) {
     }
   }
 
-  console.log('Turbo Pascal versus production element drawing: Star frames, Transporter draws/ticks, and five actual Player tick draw routes match, including energizer expiry and duplicate writes.');
+  console.log('Turbo Pascal versus production element drawing: Star frames, Transporter draws/ticks, all 14 Player phase residues, energizer expiry, both Player reset predicates, and stable no-redraw match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

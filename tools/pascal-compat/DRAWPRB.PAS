@@ -3,6 +3,8 @@ uses Crt, Video, GameVars, Elements, Game, Input;
 var
 	output: text;
 	phase, direction: integer;
+	initialCharacter: integer;
+	phaseLabel: string;
 	ch: byte;
 	writeCount, lastWriteX, lastWriteY, lastWriteColor, lastWriteChar: integer;
 	capturePlayerWrites: boolean;
@@ -162,10 +164,19 @@ begin
 		for phase := 0 to 3 do
 			CaptureTransporterTick(direction, phase);
 
-	CapturePlayerTick('energized-even', 2, 0, 2, $1F);
-	CapturePlayerTick('energized-odd', 2, 1, 2, $1F);
+	for phase := 0 to 13 do begin
+		phaseLabel := 'phase-00';
+		phaseLabel[7] := Chr(Ord('0') + (phase div 10));
+		phaseLabel[8] := Chr(Ord('0') + (phase mod 10));
+		if (phase mod 2) = 0 then
+			initialCharacter := 2
+		else
+			initialCharacter := 1;
+		CapturePlayerTick(phaseLabel, 2, phase, initialCharacter, $1F);
+	end;
 	CapturePlayerTick('energized-expires', 1, 0, 2, $1F);
-	CapturePlayerTick('normal-reset', 0, 3, 1, $1F);
+	CapturePlayerTick('normal-character-reset', 0, 3, 1, $1F);
+	CapturePlayerTick('normal-color-reset', 0, 3, 2, $0F);
 	CapturePlayerTick('normal-stable', 0, 3, 2, $1F);
 
 	Close(output);

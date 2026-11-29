@@ -37,9 +37,11 @@ static int16_t shark_tick_outputs[2 * 7];
 static int16_t lion_tick_outputs[3 * 12];
 static int16_t pusher_tick_outputs[2 * 61];
 static int16_t duplicator_tick_outputs[5 * 61];
-#define PLAYER_GLYPH_CASE_COUNT 5
+#define PLAYER_GLYPH_PHASE_COUNT 14
+#define PLAYER_GLYPH_CASE_COUNT 18
 #define PLAYER_GLYPH_WRITE_CAPACITY 4
-static int16_t element_draw_outputs[34 + (4 * 4 * 7) + 40];
+#define PLAYER_GLYPH_OUTPUT_COUNT ((PLAYER_GLYPH_PHASE_COUNT * 8) + 12 + 8 + 8 + 4)
+static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT];
 static int16_t player_glyph_write_count;
 static int16_t player_glyph_write_events[PLAYER_GLYPH_WRITE_CAPACITY * 4];
 static int16_t object_tick_outputs[4 * 9];
@@ -1731,11 +1733,23 @@ static void capture_star_draws(uint8_t start_color, int16_t phases, int16_t offs
 int32_t run_element_draw_capture_checks(void) {
 	static const int8_t direction_x[4] = { 0, 0, -1, 1 };
 	static const int8_t direction_y[4] = { -1, 1, 0, 0 };
-	static const int16_t player_energizer_ticks[PLAYER_GLYPH_CASE_COUNT] = { 2, 2, 1, 0, 0 };
-	static const int16_t player_ticks[PLAYER_GLYPH_CASE_COUNT] = { 0, 1, 0, 3, 3 };
-	static const int16_t player_initial_characters[PLAYER_GLYPH_CASE_COUNT] = { 2, 2, 2, 1, 2 };
-	static const uint8_t player_initial_colors[PLAYER_GLYPH_CASE_COUNT] = { 0x1F, 0x1F, 0x1F, 0x1F, 0x1F };
-	static const int16_t player_expected_write_counts[PLAYER_GLYPH_CASE_COUNT] = { 1, 1, 2, 1, 0 };
+	static const int16_t player_energizer_ticks[PLAYER_GLYPH_CASE_COUNT] = {
+		2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 0, 0, 0
+	};
+	static const int16_t player_ticks[PLAYER_GLYPH_CASE_COUNT] = {
+		0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 0, 3, 3, 3
+	};
+	static const int16_t player_initial_characters[PLAYER_GLYPH_CASE_COUNT] = {
+		2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2
+	};
+	static const uint8_t player_initial_colors[PLAYER_GLYPH_CASE_COUNT] = {
+		0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F,
+		0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F,
+		0x1F, 0x1F, 0x0F, 0x1F
+	};
+	static const int16_t player_expected_write_counts[PLAYER_GLYPH_CASE_COUNT] = {
+		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 0
+	};
 	int16_t player_case, write;
 	int16_t index = 0, direction, phase;
 	uint8_t ch;
