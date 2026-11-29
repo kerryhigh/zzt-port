@@ -1992,7 +1992,10 @@
         "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_jump_to_label",
         "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_hyperlink",
         "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text",
-        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append"
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_store_display",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_restore_display",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_free_display"
       ],
       "test_fixture": [
         "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
@@ -2004,11 +2007,13 @@
         "tools/pascal-compat/WINLABEL.PAS",
         "tools/pascal-compat/compare-window-label.js",
         "tools/pascal-compat/WNAPPEND.PAS::TextWindowAppend",
-        "tools/pascal-compat/compare-window-append.js"
+        "tools/pascal-compat/compare-window-append.js",
+        "tools/pascal-compat/WNCLOSE.PAS::TextWindowDrawOpen/TextWindowDrawClose",
+        "tools/pascal-compat/compare-window-close.js"
       ],
-      "oracle_output": "build/pascal-compat-verification/DRAWCEL.OUT (21,992 bytes, SHA-256 ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d) and DRAWRNG.OUT (279 bytes, SHA-256 67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005); MSGTIK.OUT (2,491 bytes, SHA-256 2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8) and MSGCEL.OUT (2,095 bytes, SHA-256 b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63); generated in ignored clean staging; SCROLLTH.OUT (313 bytes, SHA-256 B855E2AEC16EBBE9E26EE074E73DB4896F62B7E4ECD4A3F6D2E89E994899A31C), SCROLLCE.OUT (212,997 bytes, SHA-256 EA6E0CF491B95C7025155F09659578721090A15670B188BD48A90A8DDF878DF2), and SCROLLSC.OUT (29,293 bytes, SHA-256 D78F8DB3A6040A62E14785C95532681CADAA84C17B50FEF34A92738835DFEAB2), generated in ignored clean staging. The standalone -ScrollTouchOnly rerun wrote identical hashes under build/pascal-compat-scroll-window/; all binaries remain ignored build artifacts.; WINLAB.OUT (27 bytes, SHA-256 6835A9FE5935BB654C51FB20D18309C40DFE099713E10FB5DCF417E99BA7FC90), WINLABCE.OUT (65,377 bytes, SHA-256 2E2B1EF179466320544CC763F68295C512F408C5695B86772D7BEC2A3F667406), and WINLABSC.OUT (27,191 bytes, SHA-256 FC65FEB8C7DFA93E4AB127E240EE01AE762F69E53E802A86D194002093B9F6A7); generated under ignored build/pascal-compat-window-label staging.; APPEND.OUT (73 bytes, SHA-256 452BE5F1A9F886B4EA88A5019548F7748876E909E44F65E1D64A7F00D9DDF4A7), APPENDCE.OUT (67,829 bytes, SHA-256 ACDF5381E13973566189F7F8044F809C6F343A529C63C87B7ECD6DFE3C1CD089), and APPENDSC.OUT (54,382 bytes, SHA-256 7C68A1F858E717DE8A2B8EA84F54D107162AF581DE7BDDB10A2D8751C0487065); generated in ignored focused append staging.",
-      "verification_result": "Partial D+DP: existing DrawPlayerSurroundings and message-row evidence remains unchanged. The focused compiled-Pascal Scroll probe matched both title/line cases, 9,782/9,782 ordered in-window cell events (39,128/39,128 event fields), and all 8,000 final screen bytes including the Scroll removal draw. Runtime suite passed. The separate clean full runner attempt timed out at the existing SHORTRD DOSBox-X session before producing SHORTRD.OUT or reaching this probe; it is not counted as a successful full suite. Gameplay-wide draws, label jump, append, and broader close/restore paths remain outstanding. No E2-10 fixture credit; acceptance inventory remains frozen at 54 cases. A new -ScrollTouchOnly runner path was then executed independently: staged Pascal compile/run, runtime suite, and D/DP comparator all exited 0 and reproduced the same output hashes. AC002 remains partial; no acceptance count or E2-10 fixture credit changed. A supplemental standalone direct Pascal selector and D/DP cell-event run passed both the mixed-case and prefix label routes (3,408 ordered events / 13,632 fields and 8,000 final screen bytes); missing-label close and selection-link paths remain P-only, no E2-10 fixture credit, and AC002 remains partial. A supplemental focused compiled-Pascal/production append-and-render differential then matched four cases, 3,403 ordered cell writes (13,612 event fields), and all 16,000 final screen bytes; it found and corrected a four-column $Centered offset in the shared classic renderer. Runtime compatibility suite and focused direct Pascal, runtime, and differential runner all exited 0. The frozen inventory remains 54 cases; AC002 remains partial, broader gameplay-wide draws and close/restore are outstanding, and this run receives no E2-10 credit.",
-      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md",
+      "oracle_output": "build/pascal-compat-verification/DRAWCEL.OUT (21,992 bytes, SHA-256 ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d) and DRAWRNG.OUT (279 bytes, SHA-256 67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005); MSGTIK.OUT (2,491 bytes, SHA-256 2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8) and MSGCEL.OUT (2,095 bytes, SHA-256 b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63); generated in ignored clean staging; SCROLLTH.OUT (313 bytes, SHA-256 B855E2AEC16EBBE9E26EE074E73DB4896F62B7E4ECD4A3F6D2E89E994899A31C), SCROLLCE.OUT (212,997 bytes, SHA-256 EA6E0CF491B95C7025155F09659578721090A15670B188BD48A90A8DDF878DF2), and SCROLLSC.OUT (29,293 bytes, SHA-256 D78F8DB3A6040A62E14785C95532681CADAA84C17B50FEF34A92738835DFEAB2), generated in ignored clean staging. The standalone -ScrollTouchOnly rerun wrote identical hashes under build/pascal-compat-scroll-window/; all binaries remain ignored build artifacts.; WINLAB.OUT (27 bytes, SHA-256 6835A9FE5935BB654C51FB20D18309C40DFE099713E10FB5DCF417E99BA7FC90), WINLABCE.OUT (65,377 bytes, SHA-256 2E2B1EF179466320544CC763F68295C512F408C5695B86772D7BEC2A3F667406), and WINLABSC.OUT (27,191 bytes, SHA-256 FC65FEB8C7DFA93E4AB127E240EE01AE762F69E53E802A86D194002093B9F6A7); generated under ignored build/pascal-compat-window-label staging.; APPEND.OUT (73 bytes, SHA-256 452BE5F1A9F886B4EA88A5019548F7748876E909E44F65E1D64A7F00D9DDF4A7), APPENDCE.OUT (67,829 bytes, SHA-256 ACDF5381E13973566189F7F8044F809C6F343A529C63C87B7ECD6DFE3C1CD089), and APPENDSC.OUT (54,382 bytes, SHA-256 7C68A1F858E717DE8A2B8EA84F54D107162AF581DE7BDDB10A2D8751C0487065); generated in ignored focused append staging.; WNCLOSE.OUT (12 bytes, SHA-256 DBE9514DFB12C1923AB18D8CB48CA21EBE070817164F68546CF5973DA20633DC), WNCLOCE.OUT (39,115 bytes, SHA-256 79385448BF223BBB88B71EE4A17C9B9400FC1416EB349CD0B4F222BBD85F4515), WNCLOOP.OUT (13,455 bytes, SHA-256 604F7FA441DF44EAE103D66C61B249BA12ADA06FFC5CD90D546E08B6EA779575), and WNCLOSC.OUT (14,585 bytes, SHA-256 448BB33BA836678C44D3F9172191AEDDB8C3B58E211A956C362D6CBFBA894C33); generated in ignored focused close/restore staging.",
+      "verification_result": "Partial D+DP: existing DrawPlayerSurroundings and message-row evidence remains unchanged. The focused compiled-Pascal Scroll probe matched both title/line cases, 9,782/9,782 ordered in-window cell events (39,128/39,128 event fields), and all 8,000 final screen bytes including the Scroll removal draw. Runtime suite passed. The separate clean full runner attempt timed out at the existing SHORTRD DOSBox-X session before producing SHORTRD.OUT or reaching this probe; it is not counted as a successful full suite. Gameplay-wide draws, label jump, append, and broader close/restore paths remain outstanding. No E2-10 fixture credit; acceptance inventory remains frozen at 54 cases. A new -ScrollTouchOnly runner path was then executed independently: staged Pascal compile/run, runtime suite, and D/DP comparator all exited 0 and reproduced the same output hashes. AC002 remains partial; no acceptance count or E2-10 fixture credit changed. A supplemental standalone direct Pascal selector and D/DP cell-event run passed both the mixed-case and prefix label routes (3,408 ordered events / 13,632 fields and 8,000 final screen bytes); missing-label close and selection-link paths remain P-only, no E2-10 fixture credit, and AC002 remains partial. A supplemental focused compiled-Pascal/production append-and-render differential then matched four cases, 3,403 ordered cell writes (13,612 event fields), and all 16,000 final screen bytes; it found and corrected a four-column $Centered offset in the shared classic renderer. Runtime compatibility suite and focused direct Pascal, runtime, and differential runner all exited 0. The frozen inventory remains 54 cases; AC002 remains partial, broader gameplay-wide draws and close/restore are outstanding, and this run receives no E2-10 credit. A focused compiled-Pascal/production close-and-restore differential matched all ten animation frames, 1,980 ordered cell writes (7,920 event fields), 40,000 per-frame screen bytes, and 4,000 final bytes restored to the seeded framebuffer. The runtime suite and direct Pascal, runtime, and differential runner exited 0. The frozen inventory remains 54 cases; AC002 stays partial because gameplay-wide cell writes and other modal-close caller policies remain open; no E2-10 credit.",
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-text-window-append-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2118,6 +2123,34 @@
           "window_label.c": "1520305ED9CCE10C54090EA47418B3152C7E8401D5277CED648800D2372A9E92",
           "runtime-compat-verify.ps1": "19163265056AD3412F5C0BA5094F33F9689115202A6EA4C50E5B9F0940BA8D24"
         },
+        "acceptance_status_changed": false,
+        "integrated_fixture_credit": false
+      },
+      "close_restore_cell_differential": {
+        "result": "passed",
+        "evidence_class": "D+DP",
+        "probe": "tools/pascal-compat/WNCLOSE.PAS",
+        "production_harness": "tools/runtime-compat/window_close.c::run_window_close_checks",
+        "production_routines": [
+          "zoo_window_draw_close",
+          "zoo_store_display",
+          "zoo_restore_display",
+          "zoo_free_display"
+        ],
+        "comparator": "tools/pascal-compat/compare-window-close.js",
+        "frames_matched": 10,
+        "frames_total": 10,
+        "ordered_cell_events_matched": 1980,
+        "ordered_cell_events_total": 1980,
+        "event_fields_matched": 7920,
+        "event_fields_total": 7920,
+        "per_frame_screen_bytes_matched": 40000,
+        "per_frame_screen_bytes_total": 40000,
+        "final_screen_bytes_matched": 4000,
+        "final_screen_bytes_total": 4000,
+        "final_screen_restored_to_seeded_background": true,
+        "unexplained_differences": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-text-window-close-restore.md",
         "acceptance_status_changed": false,
         "integrated_fixture_credit": false
       }

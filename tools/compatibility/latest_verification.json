@@ -2386,7 +2386,8 @@
       "E2-08-AC002 partial D/DP checkpoint: the existing seven-case MSGTIK probe matched 157/157 ordered row-24 writes and 642/642 fields across message display/timer expiration/border redraw, with no overflow. Full clean suite passed 163 direct Pascal sessions, 87/87 configured comparisons, and F01-F10 (238 checkpoints, 824,821 state fields, 169 cycles), zero unexplained comparable mismatches; runtime suite passed. Text-window cell events remain open; no new case or fixture credit. Source 8f49a26fa29135e6532aa3da42a21a9aaa2c0877, published mirror d74c7199f1fbf2537f8de6e395e2de2ca94f6e58.",
       "E2-08-AC002 supplemental D/DP Scroll text-window comparison matched 2/2 title-line cases, 9,782/9,782 ordered in-window cell events (39,128/39,128 fields), and 8,000/8,000 final screen bytes including removal redraw. The runtime suite passed. A new clean Pascal runner attempt timed out at the pre-existing SHORTRD session before its output; the last completed full run remains 163 direct sessions / 87 of 87 comparisons / F01-F10, and current Scroll results receive no E2-10 credit. E2-08 remains partial; the frozen inventory remains 54 cases. Local implementation commit 7c6883059b42d3da7c6cc2a42a83b36eb4fb1fc6 was published as 1c387164042d1305e4919c8e865f41e2242e249e to kerryhigh/zzt-port; remote and local trees match.",
       "Added a focused -ScrollTouchOnly mode to the Pascal compatibility runner so the Scroll probe can run independently of SHORTRD. The standalone direct-Pascal, runtime, and D/DP path passed; it reproduced the prior SCROLLTH/SCROLLCE/SCROLLSC and production-module hashes exactly. The full clean suite remains separately timed out at SHORTRD; AC002 stays partial and the 54-case inventory is unchanged.",
-      "E2-08-AC002 append/render D/DP differential passed 4/4 cases, 3,403 ordered cell writes / 13,612 fields, and 16,000 final screen bytes. It caught a four-column $Centered offset; the shared LibZoo renderer fix was rerun successfully. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local source e3425e70dd932511f94061559f8b1a095f133ac0 (tree 7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51), public mirror ef30d78cfd716e999e020a98a90d6246563a6be3."
+      "E2-08-AC002 append/render D/DP differential passed 4/4 cases, 3,403 ordered cell writes / 13,612 fields, and 16,000 final screen bytes. It caught a four-column $Centered offset; the shared LibZoo renderer fix was rerun successfully. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local source e3425e70dd932511f94061559f8b1a095f133ac0 (tree 7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51), public mirror ef30d78cfd716e999e020a98a90d6246563a6be3.",
+      "E2-08-AC002 text-window close/restore D/DP differential passed all ten frames: 1,980 ordered writes / 7,920 fields, 40,000 per-frame screen bytes, and 4,000 final bytes restored to the seeded framebuffer. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local test checkpoint 47e31f9cf6e31ff726b262da791a0685a328df03 (tree 664f1e00f2b6a8f99e3639a18c8e3a10636bc096), published mirror f48e912fbce9039c11310ecef89751e061103d45."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7069,7 +7070,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "ef30d78cfd716e999e020a98a90d6246563a6be3",
+    "published_revision": "f48e912fbce9039c11310ecef89751e061103d45",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -7683,7 +7684,7 @@
     "current_development_attempt": {
       "date": "2026-11-28",
       "acceptance_case": "E2-08-AC002",
-      "status": "focused_scroll_label_append_pass_full_clean_runner_timed_out_at_existing_SHORTRD",
+      "status": "focused_scroll_label_append_close_restore_pass_full_clean_runner_timed_out_at_existing_SHORTRD",
       "classification": "D+DP focused verification; excluded from clean-suite and E2-10 fixture totals",
       "base_source_revision": "b4c85539d32bdbdf283c93dbe9fe0163aa3cbf5a",
       "focused_scroll_text_window": {
@@ -7782,10 +7783,10 @@
       "integrated_fixture_credit": false,
       "acceptance_case_status_changed": false,
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md",
-      "tested_source_revision": "e3425e70dd932511f94061559f8b1a095f133ac0",
-      "tested_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
-      "published_source_commit": "ef30d78cfd716e999e020a98a90d6246563a6be3",
-      "published_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
+      "tested_source_revision": "47e31f9cf6e31ff726b262da791a0685a328df03",
+      "tested_source_tree_sha": "664f1e00f2b6a8f99e3639a18c8e3a10636bc096",
+      "published_source_commit": "f48e912fbce9039c11310ecef89751e061103d45",
+      "published_source_tree_sha": "664f1e00f2b6a8f99e3639a18c8e3a10636bc096",
       "publication_verified_through_github_integration": true,
       "standalone_focused_runner": {
         "date": "2026-11-28",
@@ -8096,6 +8097,114 @@
         "tested_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
         "published_source_commit": "ef30d78cfd716e999e020a98a90d6246563a6be3",
         "published_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
+        "acceptance_status_changed": false,
+        "integrated_fixture_credit": false
+      },
+      "close_restore_cell_differential": {
+        "date": "2026-11-28",
+        "acceptance_case": "E2-08-AC002",
+        "result": "passed",
+        "evidence_class": "D+DP",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "probe": "tools/pascal-compat/WNCLOSE.PAS",
+        "production_harness": "tools/runtime-compat/window_close.c::run_window_close_checks",
+        "production_routines": [
+          "zoo_window_draw_close",
+          "zoo_store_display",
+          "zoo_restore_display",
+          "zoo_free_display"
+        ],
+        "production_display_source": "third_party/libzoo/src/libzoo/zoo.c; exact routine bodies extracted by tools/runtime-compat/extract_window_display.py",
+        "comparator": "tools/pascal-compat/compare-window-close.js",
+        "frames_matched": 10,
+        "frames_total": 10,
+        "ordered_cell_events_matched": 1980,
+        "ordered_cell_events_total": 1980,
+        "writes_per_frame": [
+          198,
+          198,
+          198,
+          198,
+          198,
+          198,
+          198,
+          198,
+          198,
+          198
+        ],
+        "event_fields_matched": 7920,
+        "event_fields_total": 7920,
+        "per_frame_screen_bytes_matched": 40000,
+        "per_frame_screen_bytes_total": 40000,
+        "final_screen_bytes_matched": 4000,
+        "final_screen_bytes_total": 4000,
+        "final_screen_restored_to_seeded_background": true,
+        "unexplained_differences": 0,
+        "pascal_open_screen_used_as_production_close_input": true,
+        "output_files": {
+          "WNCLOSE.OUT": {
+            "path": "build/pascal-compat-window-close/WNCLOSE.OUT",
+            "bytes": 12,
+            "sha256": "DBE9514DFB12C1923AB18D8CB48CA21EBE070817164F68546CF5973DA20633DC",
+            "retained": false
+          },
+          "WNCLOCE.OUT": {
+            "path": "build/pascal-compat-window-close/WNCLOCE.OUT",
+            "bytes": 39115,
+            "sha256": "79385448BF223BBB88B71EE4A17C9B9400FC1416EB349CD0B4F222BBD85F4515",
+            "retained": false
+          },
+          "WNCLOOP.OUT": {
+            "path": "build/pascal-compat-window-close/WNCLOOP.OUT",
+            "bytes": 13455,
+            "sha256": "604F7FA441DF44EAE103D66C61B249BA12ADA06FFC5CD90D546E08B6EA779575",
+            "retained": false
+          },
+          "WNCLOSC.OUT": {
+            "path": "build/pascal-compat-window-close/WNCLOSC.OUT",
+            "bytes": 14585,
+            "sha256": "448BB33BA836678C44D3F9172191AEDDB8C3B58E211A956C362D6CBFBA894C33",
+            "retained": false
+          },
+          "window_close.wasm": {
+            "path": "build/runtime-compatibility/window_close.wasm",
+            "bytes": 3221,
+            "sha256": "37F1184868AE5EDDC52868049DF844204BC7BA039C952F844035474917DE7D8C",
+            "retained": false
+          }
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowCloseOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC WNCLOSE.PAS > WNCLOSE.LOG; BIN\\WNCLOSE.EXE",
+        "staging_interventions": [
+          "Runner copies reconstructed units into ignored build/pascal-compat-window-close staging and uses the deterministic virtual 80x25 framebuffer hook in staged VIDEO.PAS.",
+          "The original Pascal TextWindowDrawOpen runs to capture the open-window framebuffer and fills the original state.ScreenCopy; original TextWindowDrawClose runs unchanged.",
+          "Production captures the seeded background with actual zoo_store_display, receives the Pascal-captured visible open-window image, then invokes actual zoo_window_draw_close for counters zero through nine.",
+          "The original zoo_restore_display and zoo_free_display bodies are extracted unchanged from zoo.c by the source-hashed build helper. A no-op zoo_board_draw_tile symbol satisfies the unreachable no-snapshot fallback; a non-null snapshot is always used."
+        ],
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "android_ndk": "27.2.12479018",
+          "android_ndk_clang": "18.0.3"
+        },
+        "source_sha256": {
+          "clean_reference_TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+          "clean_reference_VIDEO.PAS": "79BECDF46717AF20002048C916A4F6274027F8FF6825DFEBB0F012E778E601CC",
+          "WNCLOSE.PAS": "3FDE56F441B54A582102DA00F3A777033940DBF8642A154C37ABB0785F968EBF",
+          "compare-window-close.js": "99C899650F750D70F57B5B894A39538B1020F2A58D0540CBE3602A01A6346855",
+          "window_close.c": "6883A16BB1622E50BA12132FD70418B63DC9607518D648FC5041248FC267562C",
+          "extract_window_display.py": "22D5900024CE84852E431DF093613C8BB702B763F7F1B71D7FA5681E5A2A2A16",
+          "zoo.c": "963E542C97C5DBBA9246A6C92D91FFD7D6908AC1F427051247D1961712B068FF",
+          "zoo_window_classic.c": "6DA36723F1EC077A54CC0B7AA28123884E36608BC83B6D7B9E9096E41DA8061F",
+          "pascal_compat_verify.ps1": "742404C9FA23A0FB34FCEFBE26C0CD99CC90DBF7CD4F2DEEFDDA8EC89842802A",
+          "runtime_compat_verify.ps1": "888CB5145954FA81059A8AD8B24B8D72A9CDF577F9F7D626599F68C6D51F6BA5"
+        },
         "acceptance_status_changed": false,
         "integrated_fixture_credit": false
       }
