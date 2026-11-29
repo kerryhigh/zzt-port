@@ -10417,7 +10417,7 @@
         "fields_total": 124,
         "runtime_suite_exit_code": 0,
         "differential_exit_code": 0,
-        "source_revision": "37d54c4a1c5ac1036ab3753e0e949772f56a4565 plus the listed working-tree probe changes; tree revision to be recorded in the follow-up commit",
+        "source_revision": "5cf33ddfa86891bffa761311f989b89688b59184",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SharkTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
         "oracle_output": {
           "path": "build/pascal-compat-shark-tick/SHARK.OUT",
@@ -10445,7 +10445,9 @@
           "seek_empty_block",
           "seek_player_attack"
         ],
-        "fixture_setup_corrections": "Aligned Shark/Player tile colors to Pascal element definitions and the (0,0) E_BOARD_EDGE sentinel. These were probe setup mismatches, not production gameplay differences."
+        "fixture_setup_corrections": "Aligned Shark/Player tile colors to Pascal element definitions and the (0,0) E_BOARD_EDGE sentinel. These were probe setup mismatches, not production gameplay differences.",
+        "source_tree_sha": "d726a6e73aa68eac35a63efa456cadf9f2ae3898",
+        "source_revision_note": "The tested production harness, Pascal probe, comparator, and runner are committed in this local revision; this record update is documentation-only."
       }
     ]
   }
