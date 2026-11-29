@@ -2389,7 +2389,8 @@
       "E2-08-AC002 append/render D/DP differential passed 4/4 cases, 3,403 ordered cell writes / 13,612 fields, and 16,000 final screen bytes. It caught a four-column $Centered offset; the shared LibZoo renderer fix was rerun successfully. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local source e3425e70dd932511f94061559f8b1a095f133ac0 (tree 7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51), public mirror ef30d78cfd716e999e020a98a90d6246563a6be3.",
       "E2-08-AC002 text-window close/restore D/DP differential passed all ten frames: 1,980 ordered writes / 7,920 fields, 40,000 per-frame screen bytes, and 4,000 final bytes restored to the seeded framebuffer. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local test checkpoint 47e31f9cf6e31ff726b262da791a0685a328df03 (tree 664f1e00f2b6a8f99e3639a18c8e3a10636bc096), published mirror f48e912fbce9039c11310ecef89751e061103d45.",
       "E2-08-AC003 supplemental D/DP SoundQueue matrix passed 12/12 cases, 634/634 state and active-buffer fields, and 538/538 active buffer bytes with no unexplained differences. Direct Pascal, runtime suite, and comparator exited 0. AC003 remains partial because every gameplay producer/event order, timer/stop boundary, and integrated sound path is not yet directly covered. Local test commit b497d1901d005b0a19ce76c2ee933537bdbcc352 (tree 5febea2df4747dcc53eae16f5e8ca769473372a3), published mirror 02a211f2447b08002d07a403c9dc186427982d5a; no E2-10 credit and the frozen 54-case inventory is unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md.",
-      "E2-08-AC003 supplemental D/DP OOP PLAY producer comparison passed 5/5 cases and 72/72 state/active-queue fields (50 state fields plus 22 queue bytes). The full runtime suite, direct Turbo Pascal compile/run, and focused comparator exited 0. A no-op memmove import in the test-only OOP WASM harness was corrected; LibZoo gameplay code did not change. AC003 remains partial, the frozen inventory remains 54 cases, and this adds no E2-10 credit. Local code commit 5a6db5192119397a4c860c99204de53a672ce109 (tree 58da8607345381dea314f0bc175d30f79c5f227a) is published as 383af6e6101ebf81ad95f136e07af5454f662da2. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md."
+      "E2-08-AC003 supplemental D/DP OOP PLAY producer comparison passed 5/5 cases and 72/72 state/active-queue fields (50 state fields plus 22 queue bytes). The full runtime suite, direct Turbo Pascal compile/run, and focused comparator exited 0. A no-op memmove import in the test-only OOP WASM harness was corrected; LibZoo gameplay code did not change. AC003 remains partial, the frozen inventory remains 54 cases, and this adds no E2-10 credit. Local code commit 5a6db5192119397a4c860c99204de53a672ce109 (tree 58da8607345381dea314f0bc175d30f79c5f227a) is published as 383af6e6101ebf81ad95f136e07af5454f662da2. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md.",
+      "E2-08-AC003 supplemental D/DP OOP #SHOOT sound producer comparison passed 2/2 success/blocked cases and 24/24 state/active-queue fields, including the four-byte success cue. The focused Turbo Pascal session, full runtime compatibility suite, and comparator exited 0. The production harness controlled only BoardShoot outcome to isolate the OOP sound branch; AC003 remains partial, the 54-case inventory is unchanged, and no E2-10 credit is added. Local test commit 7cf16e1a13cdd84badf1d57a5fecc5b7e7bca269 (tree 0c01a84c6a110c177f01fe2f18f4a749bd085709) is published as 81a5dd1abc1a17cb32dd9a6ca8911d8e0c3891c7. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-shoot-producer.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -8377,6 +8378,91 @@
       "acceptance_case_status_changed": false,
       "integrated_fixture_credit": false,
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md"
+    },
+    "e2_08_oop_shoot_sound_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed",
+      "evidence_class": "D+DP",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_exit_code": 0,
+      "runtime_suite_exit_code": 0,
+      "differential_exit_code": 0,
+      "cases": [
+        "successful_shot_sound",
+        "blocked_shot_no_sound"
+      ],
+      "cases_matched": 2,
+      "cases_total": 2,
+      "state_fields_matched": 20,
+      "state_fields_total": 20,
+      "active_buffer_bytes_matched": 4,
+      "active_buffer_bytes_total": 4,
+      "fields_matched": 24,
+      "fields_total": 24,
+      "unexplained_differences": 0,
+      "probe": "tools/pascal-compat/OOPSHOOT.PAS::OopExecute #SHOOT",
+      "comparator": "tools/pascal-compat/compare-oop-shoot.js",
+      "production_harness": "tools/runtime-compat/oop_label.c::run_oop_shoot_sound_checks",
+      "production_routines": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_SHOOT",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue_const"
+      ],
+      "queue_event": "successful shot: priority 2, bytes [48,1,38,1]; blocked shot: no queue event",
+      "controlled_board_shoot_result": "The production OOP test harness controls the zoo_board_shoot return value (success/failure) to isolate the TOK_INS_SHOOT sound branch. The direct Pascal probe invokes original BoardShoot using an Empty or Solid destination. This comparison does not claim a production BoardShoot state differential.",
+      "output": {
+        "path": "build/pascal-compat-sound-shoot/OOPSHOT.OUT",
+        "bytes": 55,
+        "sha256": "F9EF60DC9B53E82C8ABAAF8308DB23A9B46F308791250808D1E1101FF91E4EA7",
+        "retained": false
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/oop_label.wasm",
+        "bytes": 62531,
+        "sha256": "911798CB6BFFB04D4C523E09DFE65DC1AD21EF420A5CBC8669026C5228C9FF90",
+        "retained": false
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SoundShootOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC OOPSHOOT.PAS > OOPSHOOT.LOG; BIN\\OOPSHOOT.EXE",
+      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018",
+        "android_ndk_clang": "18.0.3"
+      },
+      "source_sha256": {
+        "clean_reference_OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "clean_reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+        "production_zoo_oop.c": "AC9635F6EE226D8E685E0FB581F474189C08A6761C3306878015585BBF8AFA1C",
+        "production_zoo_sound.c": "95F8AD506C91CC0CCD115949F05C6BDE6AB9EFC2840EFAD5E85D141C710CD3D3",
+        "OOPSHOOT.PAS": "334844B2FA1B4EFBD5A85503CA102F80A2588B1B50B18062D5873022C18093F4",
+        "compare-oop-shoot.js": "83EF1456A342BC36614B1FFE3B38FD195EF88D54FDECBF592A183A1971EFAF04",
+        "oop_label.c": "02267F565286EFDF6DCEAA64D507D538E108C7481261A8B831B7FBE00A22B24B",
+        "runtime_run.js": "A0206FD335CFD8D7B858FF567EBE97CEB16ED5B30D6122240D2E7C2E50968F84",
+        "runtime_verify.ps1": "BA25844E03888FB7B53A24F86D96B3CBCBCA490B36760B8D0250AC248E530594",
+        "pascal_verify.ps1": "039B1B59A8CA91827AE27B50F2254CB814954C4CB17381FFF3D94D7A29612F9F"
+      },
+      "staging_interventions": [
+        "Clean reference gameplay and production OOP/sound routines were not modified.",
+        "Direct Pascal calls original OopExecute and BoardShoot on Empty/Solid destinations.",
+        "Production harness controls only the BoardShoot success/failure return, while invoking actual zoo_oop_execute and production sound queue routines.",
+        "Harness SoundCurrentPriority was explicitly set to Pascal initial value -1 after the first test-only run exposed a zero-versus-minus-one setup mismatch; the corrected run passed.",
+        "Hardware timer advancement and physical sound output are not compared."
+      ],
+      "tested_source_revision": "7cf16e1a13cdd84badf1d57a5fecc5b7e7bca269",
+      "tested_source_tree_sha": "0c01a84c6a110c177f01fe2f18f4a749bd085709",
+      "published_source_commit": "81a5dd1abc1a17cb32dd9a6ca8911d8e0c3891c7",
+      "published_source_tree_sha": "0c01a84c6a110c177f01fe2f18f4a749bd085709",
+      "publication_verified_through_github_integration": true,
+      "acceptance_case_status_changed": false,
+      "integrated_fixture_credit": false,
+      "complete_clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-oop-shoot-producer.md"
     }
   }
 }
