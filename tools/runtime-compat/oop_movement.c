@@ -1402,6 +1402,7 @@ int32_t run_bomb_tick_capture_checks(void) {
 	capture_bomb_tick_state(2);
 	state.sound.current_priority = -1;
 	state.sound.buffer_len = 0;
+	state.sound.is_playing = false;
 	zoo_element_defs[ZOO_E_BOMB].tick_func(&state, 1);
 	capture_bomb_tick_state(3);
 	state.sound.current_priority = -1;

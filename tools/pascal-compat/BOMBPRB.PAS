@@ -243,6 +243,7 @@ begin
 	WriteBombTick(2);
 	SoundCurrentPriority := -1;
 	SoundBuffer := '';
+	SoundIsPlaying := false;
 	RandSeed := bombSeed;
 	ElementDefs[E_BOMB].TickProc(1);
 	Write(output, 'bomb-tick ');
