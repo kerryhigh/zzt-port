@@ -2305,6 +2305,7 @@
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
     "recent_progress": [
+      "E2-04 cross-reference: the existing CENTIPR head/segment tick probe matched the current production WASM (4/4 cases, 152/152 fields). Combined with CENTIRNG, branch rows 0205 and 0208 now each have compared true/false outcomes; the earlier 0208 false gap is resolved. No new Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md.",
       "E2-04 cross-reference: ElementCentipedeHeadTick aligned-axis routes were compared against the current production WASM; 1 DP invocation passed (2/2 cases, 34/34 fields). Branch 0205 has true/false evidence; branch 0208 true is covered and false remains open after short-circuit. No additional Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md.",
       "E2-04 cross-reference: DrawPlayerSurroundings and ElementMessageTimerTick outputs from the clean suite were compared to the current production WASM; 2 DP invocations passed (14/14 cases, 8,643/8,643 fields). No extra Pascal sessions, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md.",
       "E2-04 cross-reference: ElementObjectTick and ElementObjectTouch reused four direct Pascal cases each from the clean suite; two fresh production comparisons passed (8/8 cases, 68/68 fields). ElementObjectTick branch rows 0937, 0940, and 0941 have both outcomes. No extra Pascal sessions, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md.",
@@ -11318,6 +11319,94 @@
         },
         "coverage_limitation": "Only the two aligned-axis Random(10) routes were compared. The false outcome of branch 0208 is still untested, as are other callback paths. The direct Pascal output was already counted in the clean suite; this record adds only one DP invocation. No new Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit.",
         "source_revision_note": "Production/test harness source is local commit 53986ed22d14bd05818142592dc670d29ab816e2 (published mirror 665a50902cc661288fb76b51ab10335cc8c61893). The direct Pascal probe originated at local 9354bbb831a7e667c2cb053d5324f7280219def1 and was present in the c785d2a clean run."
+      },
+      {
+        "id": "2026-11-29-e2-04-centipede-tick-cross-reference",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementCentipedeHeadTick and ElementCentipedeSegmentTick (reused D output; fresh DP comparison)",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 4,
+        "cases_total": 4,
+        "fields_matched": 152,
+        "fields_total": 152,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-29-e2-04-default-element-callbacks; same production harness/WASM; prior runtime suite exit 0",
+        "differential_exit_code": 0,
+        "source_revision": "53986ed22d14bd05818142592dc670d29ab816e2",
+        "source_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
+        "command": "node tools/pascal-compat/compare-centipede-tick.js build/pascal-compat-verification/CENTIP.OUT build/runtime-compatibility/oop_movement.wasm; exit 0",
+        "oracle_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/CENTIP.OUT",
+          "bytes": 463,
+          "sha256": "1a067b06cbee0cee154bc6d288de22eaac23869c16663f3bcc846cf20c0feaf0",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 152,
+          "production_fields_total": 152,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 207058,
+          "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+        },
+        "toolchain": {
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "oracle": "Existing compiled Turbo Pascal 5.5 output from DOSBox-X 2026.10.01 clean run; no new session"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md",
+        "related_evidence": [
+          "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-28-e2-07-centipede-aligned-rng.md"
+        ],
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-BR-ELEMENTS-0205",
+          "E2-04-BR-ELEMENTS-0208",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDESEGMENTTICK"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "branch_outcomes": {
+          "E2-04-BR-ELEMENTS-0205": {
+            "true_cases": [
+              "CENTIRNG x-aligned"
+            ],
+            "false_cases": [
+              "CENTIRNG y-aligned",
+              "CENTIPR follow"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0208": {
+            "true_cases": [
+              "CENTIRNG y-aligned"
+            ],
+            "false_cases": [
+              "CENTIPR follow"
+            ],
+            "short_circuit_not_counted": [
+              "CENTIRNG x-aligned"
+            ]
+          }
+        },
+        "coverage_limitation": "Four CENTIPR head/segment tick cases matched 152 fields. The direct outputs were already counted in the clean suite; this record adds one DP invocation only. Other callback branches, board edges, follower arrangements, and integrated gameplay remain open. No new Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit.",
+        "source_revision_note": "Production/test harness source is local 53986ed22d14bd05818142592dc670d29ab816e2 (published code mirror 665a50902cc661288fb76b51ab10335cc8c61893). The CENTIPR direct Pascal probe was present in clean source commit c785d2a46b359879cbfacc6fda45af4d128beb6d."
       }
     ],
     "clean_verification_runs": [
