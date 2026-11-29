@@ -8455,9 +8455,35 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:57"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEFCB.PAS::ElementDefs[E_EMPTY].TickProc/TouchProc/DrawProc",
+          "tools/pascal-compat/compare-default-element-callbacks.js",
+          "tools/runtime-compat/oop_movement.c::run_default_element_callback_capture_checks",
+          "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
+        ],
+        "verification_result": "Direct D/DP invocation through Empty's callback table sets '?' and leaves tick/health/tile canaries unchanged after draw; all 13 callback-boundary fields match. Empty HasDrawProc=false, so ordinary BoardDrawTile bypasses this callback.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_draw"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-default-callbacks/DEFCB.OUT",
+          "bytes": 44,
+          "sha256": "7dc4e7183adebf1a0a04e47474bbc5cc0f111d54f812e2948404900a226b2c89",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 13,
+          "production_fields_total": 13,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          }
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDEFAULTTICK",
@@ -8467,9 +8493,35 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:49"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEFCB.PAS::ElementDefs[E_EMPTY].TickProc/TouchProc/DrawProc",
+          "tools/pascal-compat/compare-default-element-callbacks.js",
+          "tools/runtime-compat/oop_movement.c::run_default_element_callback_capture_checks",
+          "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
+        ],
+        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-default-callbacks/DEFCB.OUT",
+          "bytes": 44,
+          "sha256": "7dc4e7183adebf1a0a04e47474bbc5cc0f111d54f812e2948404900a226b2c89",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 13,
+          "production_fields_total": 13,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          }
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDEFAULTTOUCH",
@@ -8479,9 +8531,35 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:53"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEFCB.PAS::ElementDefs[E_EMPTY].TickProc/TouchProc/DrawProc",
+          "tools/pascal-compat/compare-default-element-callbacks.js",
+          "tools/runtime-compat/oop_movement.c::run_default_element_callback_capture_checks",
+          "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
+        ],
+        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-default-callbacks/DEFCB.OUT",
+          "bytes": 44,
+          "sha256": "7dc4e7183adebf1a0a04e47474bbc5cc0f111d54f812e2948404900a226b2c89",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 13,
+          "production_fields_total": 13,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          }
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDOORTOUCH",

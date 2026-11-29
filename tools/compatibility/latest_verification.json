@@ -2417,7 +2417,8 @@
       "2026-11-29 E2-04: added PLAYERBR direct Pascal/production evidence for MaxShots=0, no-ammo, light-room Torch, zero-torch, and active-Torch message branches. The focused run passed 9/9 routes and 738/738 fields; runtime suite exit 0. Added the probe and pinned output to the default clean manifest. Six previously unclassified branch rows now have D/DP evidence; seven of 40 PlayerTick rows remain unclassified. Frozen 54 acceptance IDs, integrated fixture count, and blocker status are unchanged; full clean manifest rerun remains pending.",
       "2026-11-29 E2-04 inventory cross-reference: mapped the four ElementPlayerTick time-limit branch rows to existing E2-07-AC004 direct D/DP evidence (16/16 checkpoints, 1,584/1,584 fields). No probe rerun or new comparison count was added. Three of 40 PlayerTick branch rows remain unclassified, all sound-gated movement; the frozen 54 acceptance IDs and blocker status are unchanged.",
       "E2-04: added PLAYERMS direct Pascal/output-boundary D/DP evidence; 3/3 movement routes and 66/66 fields matched, runtime suite exit 0. All 40 PlayerTick branch rows now have classified evidence; frozen 54 cases and 2/11 blocker closure unchanged; clean manifest pending.",
-      "2026-11-29: Full clean Turbo Pascal 5.5/DOSBox-X verification passed at local source c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct sessions, 81/81 output pins, 87/87 configured comparisons, and all ten E2-10 fixtures (238 checkpoints / 824,821 state fields / 169 cycles). High-score, serializer, runtime, and expected-negative-control checks passed; zero unexplained comparable mismatches. No acceptance inventory status or blocker closure changed. See tools/compatibility/evidence/2026-11-29-clean-suite-c785d2a.md."
+      "2026-11-29: Full clean Turbo Pascal 5.5/DOSBox-X verification passed at local source c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct sessions, 81/81 output pins, 87/87 configured comparisons, and all ten E2-10 fixtures (238 checkpoints / 824,821 state fields / 169 cycles). High-score, serializer, runtime, and expected-negative-control checks passed; zero unexplained comparable mismatches. No acceptance inventory status or blocker closure changed. See tools/compatibility/evidence/2026-11-29-clean-suite-c785d2a.md.",
+      "2026-11-29 E2-04: direct compiled Turbo Pascal probe invokes Empty’s default tick, touch, and draw table entries and snapshots after each. Tick/touch/draw state canaries, unchanged touch deltas, `?`, and HasDrawProc=false match production in 1/1 case and 13/13 fields. Runtime suite passed; no clean-suite or E2-10 credit; broader callback and integrated interactions remain open. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -10957,6 +10958,84 @@
           "already-playing"
         ],
         "rerun_count_note": "The focused command passed twice during implementation; reported counts represent the one unique probe and one differential, not duplicate coverage."
+      },
+      {
+        "id": "2026-11-29-e2-04-default-element-callbacks",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementDefaultTick, ElementDefaultTouch, ElementDefaultDraw",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 13,
+        "fields_total": 13,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "source_revision": "53986ed22d14bd05818142592dc670d29ab816e2",
+        "source_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DefaultCallbacksOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
+        "oracle_output": {
+          "path": "build/pascal-compat-default-callbacks/DEFCB.OUT",
+          "bytes": 44,
+          "sha256": "7dc4e7183adebf1a0a04e47474bbc5cc0f111d54f812e2948404900a226b2c89"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 207058,
+          "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "android_ndk": "27.2.12479018; clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-CALLBACK-ELEMENTDEFAULTDRAW",
+          "E2-04-CALLBACK-ELEMENTDEFAULTTICK",
+          "E2-04-CALLBACK-ELEMENTDEFAULTTOUCH"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "fixture_names": [
+          "default_tick_noop",
+          "default_touch_noop",
+          "default_draw_question_mark"
+        ],
+        "captured_fields": {
+          "after_default_tick": {
+            "current_tick": 123,
+            "health": 73,
+            "tile_color": 178
+          },
+          "after_default_touch": {
+            "delta_x": 7,
+            "delta_y": -5,
+            "current_tick": 123,
+            "health": 73,
+            "tile_color": 178
+          },
+          "after_default_draw": {
+            "draw_character": 63,
+            "current_tick": 123,
+            "health": 73,
+            "tile_color": 178,
+            "empty_has_draw_proc": 0
+          }
+        },
+        "coverage_limitation": "One direct case invokes all three default procedures assigned to Empty and snapshots state after each. It does not verify callback mapping for every element, normal BoardDrawTile rendering of the default draw callback, integrated interactions, or authentic shipped ZZT.EXE behavior. No clean-suite, E2-10 fixture, acceptance-case, or blocker-closure credit.",
+        "source_revision_note": "The initial combined capture was strengthened to take a snapshot after each callback and rerun. The tested follow-up is local commit 53986ed22d14bd05818142592dc670d29ab816e2, published through the authorized GitHub integration as 665a50902cc661288fb76b51ab10335cc8c61893 with matching source trees.",
+        "published_revision": "665a50902cc661288fb76b51ab10335cc8c61893",
+        "published_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
+        "publication_verified_through_github_integration": true,
+        "rerun_count_note": "The earlier combined seven-field capture was replaced by the more precise per-callback snapshots. Counts include only the latest unique one-case, 13-field comparison."
       }
     ],
     "clean_verification_runs": [
