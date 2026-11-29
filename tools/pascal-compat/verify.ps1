@@ -70,15 +70,7 @@ Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE') -Destination $stag
 Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL') -Destination $stageRoot
 Copy-Item -Path (Join-Path $sourceRoot 'SRC\*') -Destination $stageSource -Recurse -Force
 
-# Capture only the PC-speaker requests from PlayerTick for the focused probe
-# and the default full suite. Other focused probes use the uninstrumented copy.
-$applyPlayerMoveSoundHook = $PlayerMoveSoundOnly -or -not (
-	$SoundQueueOnly -or $BearTickOnly -or $SharkTickOnly -or $LionTickOnly -or
-	$RuffianTickOnly -or $PlayerBranchesOnly -or $SoundPlayOnly -or $SoundShootOnly -or
-	$BulletSoundOnly -or $DoorSoundOnly -or $BombTouchOnly -or $ItemTouchOnly -or
-	$TorchTouchOnly -or $EnergizerTouchOnly -or $TerrainTouchOnly -or $ScrollTouchOnly -or
-	$TextWindowLabelOnly -or $TextWindowAppendOnly -or $TextWindowCloseOnly
-)
+$applyPlayerMoveSoundHook = $PlayerMoveSoundOnly
 if ($applyPlayerMoveSoundHook) {
 	$stagedElementsPath = Join-Path $stageSource 'ELEMENTS.PAS'
 	$stagedElements = [IO.File]::ReadAllText($stagedElementsPath)
@@ -458,7 +450,6 @@ $probeFiles = @(
     @{ Source = 'PLAYERST.PAS'; DosName = 'PLAYERST.PAS'; Program = 'PLAYERST'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERBR.PAS'; DosName = 'PLAYERBR.PAS'; Program = 'PLAYERBR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERMV.PAS'; DosName = 'PLAYERMV.PAS'; Program = 'PLAYERMV'; CompileFlags = '/B /EBIN /UBIN' },
-    @{ Source = 'PLAYERMS.PAS'; DosName = 'PLAYERMS.PAS'; Program = 'PLAYERMS'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PLAYERKEY.PAS'; DosName = 'PLAYERKY.PAS'; Program = 'PLAYERKY'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'PAUSEMV.PAS'; DosName = 'PAUSEMV.PAS'; Program = 'PAUSEMV'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ZEROSPD.PAS'; DosName = 'ZEROSPD.PAS'; Program = 'ZEROSPD'; CompileFlags = '/B /EBIN /ISRC /USRC' },
@@ -2951,11 +2942,6 @@ $expectedOutputs = [ordered]@{
         'move-push player 11 10 delta 1 0 dir 1 0 stats 0 t0 0 23 t1 4 31 t2 24 14 under 0 14 sound 2 2',
         'move-push-blocked player 10 10 delta 1 0 dir 1 0 stats 0 t0 4 31 t1 24 14 t2 21 95 under 0 23 sound 2 2'
     )
-    'PLAYERMS.OUT' = @(
-        'idle-walkable player 11 10 delta 1 0 dir 1 0 stats 0 t0 0 23 t1 4 31 t2 0 0 under 0 71 sound -1 0 events 2 1 110 2 0',
-        'idle-blocked player 10 10 delta 1 0 dir 1 0 stats 0 t0 4 31 t1 21 95 t2 0 0 under 0 23 sound -1 0 events 2 1 110 2 0',
-        'already-playing player 11 10 delta 1 0 dir 1 0 stats 0 t0 0 23 t1 4 31 t2 0 0 under 0 71 sound -1 0 events 0 0 0 0 0'
-    )
     'PLAYERKY.OUT' = @(
         'pause-key paused 1 health 100 torch 0 energizer 0 duration 4 color 31 char 1 key 112 sound 3 6 48 1',
         'sound-key paused 0 health 100 enabled 1 playing 0 buffer 0 priority 2 key 32'
@@ -3443,10 +3429,6 @@ try {
         $stageRoot `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production player-tick comparison failed with exit code $LASTEXITCODE." }
-    & node 'tools/pascal-compat/compare-player-movement-sound.js' `
-        (Join-Path $stageRoot 'PLAYERMS.OUT') `
-        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
-    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick movement-sound comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-player-branches.js' `
         (Join-Path $stageRoot 'PLAYERBR.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
@@ -4390,6 +4372,14 @@ finally {
     Pop-Location
 }
 
-$directProbeCount = $probeFiles.Count + 102 # Includes previous isolated compile/run probes plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, missing-trailing-board W/P play and return, missing-current-board W/P play and return, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
-Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
+$playerMoveSoundProbeCount = 0
+if ($stageName -eq 'pascal-compat-verification') {
+	Write-Host 'Running the isolated PlayerTick movement-sound oracle as the final default-manifest probe.'
+	& $PSCommandPath -PlayerMoveSoundOnly -PascalToolchain $PascalToolchain -DosboxExecutable $DosboxExecutable
+	if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production PlayerTick movement-sound comparison failed with exit code $LASTEXITCODE." }
+	$playerMoveSoundProbeCount = 1
+}
+
+$directProbeCount = $probeFiles.Count + 102 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, missing-trailing-board W/P play and return, missing-current-board W/P play and return, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
+Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including PLAYERMS, TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"

@@ -6,10 +6,22 @@ if (!pascalOutputPath || !wasmPath) {
 }
 
 const labels = ['idle-walkable', 'idle-blocked', 'already-playing'];
-const expectedRows = fs.readFileSync(pascalOutputPath, 'ascii').trim().split(/\r?\n/).map((row, index) => {
+const pinnedOracleRows = [
+  'idle-walkable player 11 10 delta 1 0 dir 1 0 stats 0 t0 0 23 t1 4 31 t2 0 0 under 0 71 sound -1 0 events 2 1 110 2 0',
+  'idle-blocked player 10 10 delta 1 0 dir 1 0 stats 0 t0 4 31 t1 21 95 t2 0 0 under 0 23 sound -1 0 events 2 1 110 2 0',
+  'already-playing player 11 10 delta 1 0 dir 1 0 stats 0 t0 0 23 t1 4 31 t2 0 0 under 0 71 sound -1 0 events 0 0 0 0 0'
+];
+const oracleLines = fs.readFileSync(pascalOutputPath, 'ascii').trim().split(/\r?\n/);
+if (oracleLines.length !== pinnedOracleRows.length) {
+  throw new Error(`PLAYERMS.OUT should contain ${pinnedOracleRows.length} pinned cases; got ${oracleLines.length}`);
+}
+const expectedRows = oracleLines.map((row, index) => {
   const tokens = row.trim().split(/\s+/);
   if (tokens[0] !== labels[index]) {
     throw new Error(`PLAYERMS.OUT row ${index + 1} should be ${labels[index]}; got ${tokens[0]}`);
+  }
+  if (row.trim() !== pinnedOracleRows[index]) {
+    throw new Error(`PLAYERMS.OUT ${labels[index]} differs from the pinned direct-Pascal output: ${row}`);
   }
   const values = tokens.slice(1).filter((token) => /^-?\d+$/.test(token)).map(Number);
   if (values.length !== 22) {
