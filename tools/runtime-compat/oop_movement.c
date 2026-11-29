@@ -56,7 +56,7 @@ static int draw_surroundings_cell_capture_enabled;
 static int draw_surroundings_cell_event_count;
 static int draw_surroundings_cell_event_overflow;
 static int16_t ruffian_tick_outputs[3 * 22];
-static int16_t bear_tick_outputs[3 * 5];
+static int16_t bear_tick_outputs[4 * 7];
 static int16_t shark_tick_outputs[2 * 7];
 static int16_t lion_tick_outputs[3 * 12];
 static int16_t pusher_tick_outputs[2 * 61];
@@ -2608,6 +2608,8 @@ uint32_t scroll_window_screen_output_ptr(void) {
 static void reset_bear_state(int16_t player_x, int16_t player_y, int16_t bear_x,
 	int16_t bear_y, int16_t p1) {
 	reset_movement_state("");
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0;
 	state.board.stats[0].x = (uint8_t) player_x;
 	state.board.stats[0].y = (uint8_t) player_y;
 	state.board.tiles[player_x][player_y].element = ZOO_E_PLAYER;
@@ -2642,12 +2644,14 @@ static int check_bear_chase(void) {
 }
 
 static void capture_bear_tick_state(int16_t case_id) {
-	int16_t *out = &bear_tick_outputs[(case_id - 1) * 5];
+	int16_t *out = &bear_tick_outputs[(case_id - 1) * 7];
 	*out++ = case_id;
 	*out++ = state.board.stats[1].x;
 	*out++ = state.board.stats[1].y;
 	*out++ = state.board.tiles[10][10].element;
 	*out++ = state.board.tiles[10][10].color;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
 }
 
 int32_t run_bear_tick_capture_checks(void) {
@@ -2662,6 +2666,12 @@ int32_t run_bear_tick_capture_checks(void) {
 	reset_bear_state(15, 13, 10, 10, 6);
 	zoo_element_defs[ZOO_E_BEAR].tick_func(&state, 1);
 	capture_bear_tick_state(3);
+
+	reset_bear_state(15, 13, 10, 10, 0);
+	state.board.tiles[11][10].element = ZOO_E_SOLID;
+	state.board.tiles[11][10].color = 0x2F;
+	zoo_element_defs[ZOO_E_BEAR].tick_func(&state, 1);
+	capture_bear_tick_state(4);
 	return 0;
 }
 
