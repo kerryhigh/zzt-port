@@ -8542,9 +8542,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:538"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+        ],
+        "verification_result": "Partial: 1/1 cases and 22/22 captured numeric fields match the current production callback. Verified routes: Counterclockwise ring movement, boulder color, and tile state. Broader element behavior and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/CONVPRB.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/CONVPRB.OUT",
+          "bytes": 156,
+          "sha256": "11a5fdbc051fecdf2cc6bcebbb24404dbada387b9698cc92b07418111b589c0c",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 22,
+          "production_fields_total": 22,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCONVEYORCWDRAW",
@@ -8566,9 +8593,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:521"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+        ],
+        "verification_result": "Partial: 1/1 cases and 22/22 captured numeric fields match the current production callback. Verified routes: Clockwise ring movement, boulder color, and tile state. Broader element behavior and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/CONVPRB.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/CONVPRB.OUT",
+          "bytes": 156,
+          "sha256": "11a5fdbc051fecdf2cc6bcebbb24404dbada387b9698cc92b07418111b589c0c",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 22,
+          "production_fields_total": 22,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCONVEYORTICK",
@@ -8578,9 +8632,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:447"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+        ],
+        "verification_result": "Partial: 2/2 cases and 44/44 captured numeric fields match the current production callback. Verified routes: Clockwise and counterclockwise ring movement, boulder color, and tile state through both direction wrappers. Broader element behavior and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/CONVPRB.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/CONVPRB.OUT",
+          "bytes": 156,
+          "sha256": "11a5fdbc051fecdf2cc6bcebbb24404dbada387b9698cc92b07418111b589c0c",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 44,
+          "production_fields_total": 44,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDAMAGINGTOUCH",
@@ -8762,9 +8843,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:963"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+        ],
+        "verification_result": "Partial: 5/5 cases and 305/305 captured numeric fields match the current production callback. Verified routes: Cooldown, Object stat cloning, non-stat Boulder copy, and stat-limit boundaries. Broader element behavior and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/PUSHDUP.OUT",
+          "bytes": 1199,
+          "sha256": "4eaf53f954f3bf49be7934d70e2066766f0de1e60d83a805084d8280996eb2c5",
+          "matched_cases": 5,
+          "total_cases": 5,
+          "production_fields_matched": 305,
+          "production_fields_total": 305,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTENERGIZERTOUCH",
@@ -9378,9 +9486,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1138"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+        ],
+        "verification_result": "Partial: 2/2 cases and 122/122 captured numeric fields match the current production callback. Verified routes: Recursive Pusher chain and blocked-chain behavior. Broader element behavior and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/PUSHDUP.OUT",
+          "bytes": 1199,
+          "sha256": "4eaf53f954f3bf49be7934d70e2066766f0de1e60d83a805084d8280996eb2c5",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 122,
+          "production_fields_total": 122,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTRUFFIANTICK",
@@ -9511,9 +9646,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:726"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/SLIMEPRB.PAS",
+          "tools/pascal-compat/compare-slime-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+        ],
+        "verification_result": "Partial: 5/5 cases and 200/200 captured numeric fields match the current production callback. Verified routes: Growth delay, four-neighbor scan/spread order, one opening, trapped removal, and child P2 interval inheritance. Broader element behavior and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/SLIMEPRB.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/SLIMEPRB.OUT",
+          "bytes": 557,
+          "sha256": "ec6ce0fac5793ea8605ec23e57baa7387e7e896534cdd950a0ecdc21c52440de",
+          "matched_cases": 5,
+          "total_cases": 5,
+          "production_fields_matched": 200,
+          "production_fields_total": 200,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTSLIMETOUCH",
@@ -9603,9 +9765,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:677"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/STARPRB.PAS",
+          "tools/pascal-compat/compare-star-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+        ],
+        "verification_result": "Partial: 4/4 cases and 52/52 captured numeric fields match the current production callback. Verified routes: Odd/even cadence, water movement, color and under-tile state, and expiration. Broader element behavior and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/STARPRB.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/STARPRB.OUT",
+          "bytes": 266,
+          "sha256": "d021d8f7ffc66f05d5dd9a39191ddd9259fc544325ff3007cd5a7e6a7902bf6d",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 52,
+          "production_fields_total": 52,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTTIGERTICK",
@@ -9615,9 +9804,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:103"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/TIGRPRB.PAS",
+          "tools/pascal-compat/compare-tiger-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+        ],
+        "verification_result": "Partial: 2/2 cases and 46/46 captured numeric fields match the current production callback. Verified routes: Blocked vertical shot fallback and horizontal Star projectile route, including captured RNG draws and resulting projectile/tile state. Broader element behavior and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_tiger_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/TIGRPRB.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/TIGER.OUT",
+          "bytes": 236,
+          "sha256": "1d5fc0b04b50f58895f29ec8ad0ecb89fdbccda1cc5616811726d9b0e23a7181",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 46,
+          "production_fields_total": 46,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTTORCHTOUCH",
