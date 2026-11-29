@@ -9808,9 +9808,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:413"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/compare-spinning-gun.js",
+          "tools/runtime-compat/spinning_gun.c::run_spinning_gun_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md"
+        ],
+        "verification_result": "Partial: all six existing direct Pascal trace rows and 72/72 captured values match the current production callback for player/gun positions, stat count, projectile/shot state, and signed RNG state. Draw behavior, remaining interactions, and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/SPINGUN.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/SPINGUN.OUT",
+          "bytes": 645,
+          "sha256": "0634f1258fbe015d94a4e2df0dbdf6dc8088c02dd5708b77f50ac2b92a065765",
+          "matched_cases": 6,
+          "total_cases": 6,
+          "production_fields_matched": 72,
+          "production_fields_total": 72,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/spinning_gun.wasm",
+            "bytes": 2614,
+            "sha256": "e50543f071347b836b9386bdf8ae370e87a5994bd580c035d77f081800ec7311"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTSTARDRAW",

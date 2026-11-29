@@ -2426,7 +2426,8 @@
       "2026-11-29 E2-04: direct compiled Turbo Pascal probe invokes Empty’s default tick, touch, and draw table entries and snapshots after each. Tick/touch/draw state canaries, unchanged touch deltas, `?`, and HasDrawProc=false match production in 1/1 case and 13/13 fields. Runtime suite passed; no clean-suite or E2-10 credit; broader callback and integrated interactions remain open. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md.",
       "2026-11-29 E2-04: Reused five direct compiled-Pascal outputs pinned in clean run 2026-11-29-c785d2a-clean-suite and reran five existing production callback comparators against the current WASM. Slime 5/5 cases and 200/200 fields; Star 4/4 and 52/52; Tiger 2/2 and 46/46; clockwise/counterclockwise Conveyor 2/2 and 44/44; Duplicator/Pusher 7/7 and 427/427. Eight existing callback inventory rows now carry partial D+DP evidence. No new Pascal sessions, acceptance IDs, clean-suite run, E2-10 fixture, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md.",
       "2026-11-29 E2-04: Reused BLINKPRB output from the 2026-11-29 clean run and reran its current-production comparator; 2/2 routes and 42/42 fields matched, including the original left-check/right-move quirk. This maps one existing callback row as partial D+DP; no Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md.",
-      "2026-11-29 E2-04: Reused the Scroll direct-Pascal outputs from the clean run and reran two current-production comparators. Scroll tick: 256/256 color-byte routes and 512/512 fields; Scroll touch: 2/2 title/line routes, 9,782/9,782 ordered cell events (39,128/39,128 fields), and 8,000/8,000 final-screen bytes. No new Pascal sessions, clean-suite run, E2-10 fixture, acceptance IDs, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md."
+      "2026-11-29 E2-04: Reused the Scroll direct-Pascal outputs from the clean run and reran two current-production comparators. Scroll tick: 256/256 color-byte routes and 512/512 fields; Scroll touch: 2/2 title/line routes, 9,782/9,782 ordered cell events (39,128/39,128 fields), and 8,000/8,000 final-screen bytes. No new Pascal sessions, clean-suite run, E2-10 fixture, acceptance IDs, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md.",
+      "2026-11-29 E2-04: Reused SPINGUN.OUT from the existing clean run and reran the production comparator; all 6/6 trace rows and 72/72 captured values match, including projectile and signed RNG state. ElementSpinningGunTick is now partial D+DP; the draw callback and broader interactions remain open. No new Pascal session, clean suite, E2-10 fixture, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -11806,6 +11807,67 @@
           "E2-04-CALLBACK-ELEMENTSCROLLTOUCH"
         ],
         "coverage_limitation": "Both direct text-window cases match 9,782 ordered cell events / 39,128 event fields and 8,000 final screen bytes; other text-window callers and integrated behavior remain open. No new Pascal session, clean-suite, E2-10 fixture, acceptance-case, or blocker-closure credit."
+      },
+      {
+        "id": "2026-11-29-e2-04-spinning-gun-tick-cross-reference",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementSpinningGunTick (reused D output; fresh DP comparison)",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 6,
+        "cases_total": 6,
+        "fields_matched": 72,
+        "fields_total": 72,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "existing same-build production compatibility run; not rerun for this focused comparison",
+        "differential_exit_code": 0,
+        "source_revision": "53986ed22d14bd05818142592dc670d29ab816e2",
+        "source_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
+        "command": "node tools/pascal-compat/compare-spinning-gun.js build/pascal-compat-verification/SPINGUN.OUT build/runtime-compatibility/spinning_gun.wasm; exit 0",
+        "oracle_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/SPINGUN.OUT",
+          "bytes": 645,
+          "sha256": "0634f1258fbe015d94a4e2df0dbdf6dc8088c02dd5708b77f50ac2b92a065765",
+          "comparison_class": "D+DP",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/spinning_gun.wasm",
+            "bytes": 2614,
+            "sha256": "e50543f071347b836b9386bdf8ae370e87a5994bd580c035d77f081800ec7311"
+          },
+          "matched_cases": 6,
+          "total_cases": 6,
+          "production_fields_matched": 72,
+          "production_fields_total": 72,
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/spinning_gun.wasm",
+          "bytes": 2614,
+          "sha256": "e50543f071347b836b9386bdf8ae370e87a5994bd580c035d77f081800ec7311"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 (output reused from clean run)",
+          "dosbox_x_file_version": "2026.10.01 (output reused from clean run)",
+          "android_ndk": "not used for this differential",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-CALLBACK-ELEMENTSPINNINGGUNTICK"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "coverage_limitation": "Six focused tick traces only; ElementSpinningGunDraw, remaining interactions, and integrated gameplay are open. No new Pascal session, clean-suite, E2-10 fixture, acceptance-case, or blocker-closure credit.",
+        "source_revision_note": "Production source/harness checkpoint 53986ed22d14bd05818142592dc670d29ab816e2; direct Pascal output was already included in clean run 2026-11-29-c785d2a-clean-suite."
       }
     ],
     "clean_verification_runs": [
