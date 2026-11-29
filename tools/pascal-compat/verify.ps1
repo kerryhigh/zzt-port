@@ -1,7 +1,8 @@
 param(
     [string]$PascalToolchain = 'build\pascal-compat-run\Z',
     [string]$DosboxExecutable,
-    [switch]$ScrollTouchOnly
+    [switch]$ScrollTouchOnly,
+    [switch]$TextWindowLabelOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -29,7 +30,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -290,6 +291,40 @@ end;
     [IO.File]::WriteAllText($stagedTxtWindPath, $stagedTxtWind, [Text.UTF8Encoding]::new($false))
 }
 
+function Set-TextWindowLabelPascalHooks {
+    # Reuse the Scroll probe's deterministic virtual framebuffer. The input
+    # sequence is injected only after the original InputUpdate routine runs.
+    Set-ScrollPascalUnitHooks
+    $stagedTxtWindPath = Join-Path $stageSource 'TXTWIND.PAS'
+    $stagedTxtWind = [IO.File]::ReadAllText($stagedTxtWindPath)
+    $newline = if ($stagedTxtWind.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $textWindowFlagAnchor = "`t`tTextWindowRejected: boolean;"
+    $textWindowSelectAnchor = 'procedure TextWindowSelect(var state: TTextWindowState; hyperlinkAsSelect, viewingFile: boolean);'
+    if (-not $stagedTxtWind.Contains($textWindowFlagAnchor) -or
+        -not $stagedTxtWind.Contains($textWindowSelectAnchor)) {
+        throw 'Could not locate the text-window label probe insertion points.'
+    }
+    $inputVars = $textWindowFlagAnchor + $newline +
+        "`t`tTextWindowProbeInputEnabled: boolean;" + $newline +
+        "`t`tTextWindowProbeInputStep: integer;"
+    $stagedTxtWind = $stagedTxtWind.Replace($textWindowFlagAnchor, $inputVars)
+
+    $textWindowSelectStart = $stagedTxtWind.LastIndexOf($textWindowSelectAnchor, [StringComparison]::Ordinal)
+    $inputUpdateCall = 'InputUpdate;'
+    $inputUpdateIndex = $stagedTxtWind.IndexOf($inputUpdateCall, $textWindowSelectStart, [StringComparison]::Ordinal)
+    if ($inputUpdateIndex -lt 0) { throw 'Could not locate TextWindowSelect input polling for the label probe.' }
+    $inputUpdateEnd = $inputUpdateIndex + $inputUpdateCall.Length
+    $inputShim = $newline + "`t`t`t`tif TextWindowProbeInputEnabled and (TextWindowProbeInputStep < 2) then begin" + $newline +
+        "`t`t`t`t`tif TextWindowProbeInputStep = 0 then" + $newline +
+        "`t`t`t`t`t`tInputKeyPressed := KEY_ENTER" + $newline +
+        "`t`t`t`t`telse" + $newline +
+        "`t`t`t`t`t`tInputKeyPressed := KEY_ESCAPE;" + $newline +
+        "`t`t`t`t`tTextWindowProbeInputStep := TextWindowProbeInputStep + 1;" + $newline +
+        "`t`t`t`tend;"
+    $stagedTxtWind = $stagedTxtWind.Insert($inputUpdateEnd, $inputShim)
+    [IO.File]::WriteAllText($stagedTxtWindPath, $stagedTxtWind, [Text.UTF8Encoding]::new($false))
+}
+
 function Set-TitleRestoreEscapeInputHook {
     $stagedTxtWindPath = Join-Path $stageSource 'TXTWIND.PAS'
     $stagedTxtWind = [IO.File]::ReadAllText($stagedTxtWindPath)
@@ -500,6 +535,38 @@ if ($ScrollTouchOnly) {
         Pop-Location
     }
     Write-Host 'Focused Scroll direct Pascal, runtime, and D/DP comparison passed.'
+    return
+}
+
+if ($TextWindowLabelOnly) {
+    Set-TextWindowLabelPascalHooks
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'WINLABEL.PAS') -Destination (Join-Path $stageRoot 'WINLABEL.PAS')
+    Write-Host 'Compiling and running the focused direct Turbo Pascal text-window label probe.'
+    Invoke-DosboxSession 'WINLABEL-ONLY' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC WINLABEL.PAS > WINLABEL.LOG',
+        'BIN\WINLABEL.EXE'
+    ) '3000'
+
+    foreach ($outputName in @('WINLAB.OUT', 'WINLABCE.OUT', 'WINLABSC.OUT')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $outputName) -PathType Leaf)) {
+            throw "Focused text-window label probe did not write $outputName. See $stageRoot\WINLABEL-ONLY.LOG."
+        }
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-window-label.js' `
+            (Join-Path $stageRoot 'WINLAB.OUT') `
+            (Join-Path $stageRoot 'WINLABCE.OUT') `
+            (Join-Path $stageRoot 'WINLABSC.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\window_label.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production text-window label comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused text-window label direct Pascal and D/DP comparison passed.'
     return
 }
 

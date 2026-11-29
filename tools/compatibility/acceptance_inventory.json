@@ -1989,7 +1989,9 @@
         "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
         "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_close",
         "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_classic_tick",
-        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_jump_to_label"
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_jump_to_label",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_hyperlink",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text"
       ],
       "test_fixture": [
         "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
@@ -1997,11 +1999,13 @@
         "tools/pascal-compat/MSGTIK.PAS::ElementMessageTimerTick",
         "tools/pascal-compat/compare-message-timer.js",
         "tools/pascal-compat/SCROLLTH.PAS",
-        "tools/pascal-compat/compare-scroll-touch.js"
+        "tools/pascal-compat/compare-scroll-touch.js",
+        "tools/pascal-compat/WINLABEL.PAS",
+        "tools/pascal-compat/compare-window-label.js"
       ],
-      "oracle_output": "build/pascal-compat-verification/DRAWCEL.OUT (21,992 bytes, SHA-256 ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d) and DRAWRNG.OUT (279 bytes, SHA-256 67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005); MSGTIK.OUT (2,491 bytes, SHA-256 2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8) and MSGCEL.OUT (2,095 bytes, SHA-256 b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63); generated in ignored clean staging; SCROLLTH.OUT (313 bytes, SHA-256 B855E2AEC16EBBE9E26EE074E73DB4896F62B7E4ECD4A3F6D2E89E994899A31C), SCROLLCE.OUT (212,997 bytes, SHA-256 EA6E0CF491B95C7025155F09659578721090A15670B188BD48A90A8DDF878DF2), and SCROLLSC.OUT (29,293 bytes, SHA-256 D78F8DB3A6040A62E14785C95532681CADAA84C17B50FEF34A92738835DFEAB2), generated in ignored clean staging. The standalone -ScrollTouchOnly rerun wrote identical hashes under build/pascal-compat-scroll-window/; all binaries remain ignored build artifacts.",
-      "verification_result": "Partial D+DP: existing DrawPlayerSurroundings and message-row evidence remains unchanged. The focused compiled-Pascal Scroll probe matched both title/line cases, 9,782/9,782 ordered in-window cell events (39,128/39,128 event fields), and all 8,000 final screen bytes including the Scroll removal draw. Runtime suite passed. The separate clean full runner attempt timed out at the existing SHORTRD DOSBox-X session before producing SHORTRD.OUT or reaching this probe; it is not counted as a successful full suite. Gameplay-wide draws, label jump, append, and broader close/restore paths remain outstanding. No E2-10 fixture credit; acceptance inventory remains frozen at 54 cases. A new -ScrollTouchOnly runner path was then executed independently: staged Pascal compile/run, runtime suite, and D/DP comparator all exited 0 and reproduced the same output hashes. AC002 remains partial; no acceptance count or E2-10 fixture credit changed.",
-      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md",
+      "oracle_output": "build/pascal-compat-verification/DRAWCEL.OUT (21,992 bytes, SHA-256 ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d) and DRAWRNG.OUT (279 bytes, SHA-256 67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005); MSGTIK.OUT (2,491 bytes, SHA-256 2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8) and MSGCEL.OUT (2,095 bytes, SHA-256 b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63); generated in ignored clean staging; SCROLLTH.OUT (313 bytes, SHA-256 B855E2AEC16EBBE9E26EE074E73DB4896F62B7E4ECD4A3F6D2E89E994899A31C), SCROLLCE.OUT (212,997 bytes, SHA-256 EA6E0CF491B95C7025155F09659578721090A15670B188BD48A90A8DDF878DF2), and SCROLLSC.OUT (29,293 bytes, SHA-256 D78F8DB3A6040A62E14785C95532681CADAA84C17B50FEF34A92738835DFEAB2), generated in ignored clean staging. The standalone -ScrollTouchOnly rerun wrote identical hashes under build/pascal-compat-scroll-window/; all binaries remain ignored build artifacts.; WINLAB.OUT (27 bytes, SHA-256 6835A9FE5935BB654C51FB20D18309C40DFE099713E10FB5DCF417E99BA7FC90), WINLABCE.OUT (65,377 bytes, SHA-256 2E2B1EF179466320544CC763F68295C512F408C5695B86772D7BEC2A3F667406), and WINLABSC.OUT (27,191 bytes, SHA-256 FC65FEB8C7DFA93E4AB127E240EE01AE762F69E53E802A86D194002093B9F6A7); generated under ignored build/pascal-compat-window-label staging.",
+      "verification_result": "Partial D+DP: existing DrawPlayerSurroundings and message-row evidence remains unchanged. The focused compiled-Pascal Scroll probe matched both title/line cases, 9,782/9,782 ordered in-window cell events (39,128/39,128 event fields), and all 8,000 final screen bytes including the Scroll removal draw. Runtime suite passed. The separate clean full runner attempt timed out at the existing SHORTRD DOSBox-X session before producing SHORTRD.OUT or reaching this probe; it is not counted as a successful full suite. Gameplay-wide draws, label jump, append, and broader close/restore paths remain outstanding. No E2-10 fixture credit; acceptance inventory remains frozen at 54 cases. A new -ScrollTouchOnly runner path was then executed independently: staged Pascal compile/run, runtime suite, and D/DP comparator all exited 0 and reproduced the same output hashes. AC002 remains partial; no acceptance count or E2-10 fixture credit changed. A supplemental standalone direct Pascal selector and D/DP cell-event run passed both the mixed-case and prefix label routes (3,408 ordered events / 13,632 fields and 8,000 final screen bytes); missing-label close and selection-link paths remain P-only, no E2-10 fixture credit, and AC002 remains partial.",
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2015,6 +2019,102 @@
         "differential_exit_code": 0,
         "stage": "build/pascal-compat-scroll-window",
         "same_oracle_and_production_hashes_as_initial_focused_run": true,
+        "acceptance_status_changed": false,
+        "integrated_fixture_credit": false
+      },
+      "label_jump_cell_differential": {
+        "date": "2026-11-28",
+        "result": "passed",
+        "evidence_class": "D+DP",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "probe": "tools/pascal-compat/WINLABEL.PAS",
+        "production_harness": "tools/runtime-compat/window_label.c::run_window_label_render_checks",
+        "production_routines": [
+          "zoo_window_hyperlink",
+          "zoo_window_jump_to_label",
+          "zoo_window_draw_text",
+          "zoo_window_draw_line"
+        ],
+        "comparator": "tools/pascal-compat/compare-window-label.js",
+        "cases": [
+          {
+            "id": "mixed_case_target",
+            "input": "!mIxEd;Open section",
+            "label": ":MiXeD;Target",
+            "pascal_line_pos": 2,
+            "production_line_pos": 1,
+            "result": "passed"
+          },
+          {
+            "id": "prefix_target",
+            "input": "!prefix;Open section",
+            "label": ":PrefixRoom;Prefix target",
+            "pascal_line_pos": 3,
+            "production_line_pos": 2,
+            "result": "passed"
+          }
+        ],
+        "selector_cases_matched": 2,
+        "selector_cases_total": 2,
+        "ordered_cell_events_matched": 3408,
+        "ordered_cell_events_total": 3408,
+        "event_fields_matched": 13632,
+        "event_fields_total": 13632,
+        "final_screen_bytes_matched": 8000,
+        "final_screen_bytes_total": 8000,
+        "unexplained_differences": 0,
+        "output_files": {
+          "WINLAB.OUT": {
+            "path": "build/pascal-compat-window-label/WINLAB.OUT",
+            "bytes": 27,
+            "sha256": "6835A9FE5935BB654C51FB20D18309C40DFE099713E10FB5DCF417E99BA7FC90",
+            "retained": false
+          },
+          "WINLABCE.OUT": {
+            "path": "build/pascal-compat-window-label/WINLABCE.OUT",
+            "bytes": 65377,
+            "sha256": "2E2B1EF179466320544CC763F68295C512F408C5695B86772D7BEC2A3F667406",
+            "retained": false
+          },
+          "WINLABSC.OUT": {
+            "path": "build/pascal-compat-window-label/WINLABSC.OUT",
+            "bytes": 27191,
+            "sha256": "FC65FEB8C7DFA93E4AB127E240EE01AE762F69E53E802A86D194002093B9F6A7",
+            "retained": false
+          },
+          "window_label.wasm": {
+            "path": "build/runtime-compatibility/window_label.wasm",
+            "bytes": 5335,
+            "sha256": "8100E4B39D531F1E0085DDDFA478BCAB96D2F72F3E39D010D170388675DCB2BB",
+            "retained": false
+          }
+        },
+        "command": "node tools/pascal-compat/compare-window-label.js build/pascal-compat-window-label/WINLAB.OUT build/pascal-compat-window-label/WINLABCE.OUT build/pascal-compat-window-label/WINLABSC.OUT build/runtime-compatibility/window_label.wasm",
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0"
+        },
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC WINLABEL.PAS > WINLABEL.LOG; BIN\\WINLABEL.EXE",
+        "staging_interventions": [
+          "In ignored staging only, VIDEO.PAS VideoMove uses a deterministic virtual 80x25 byte-array framebuffer.",
+          "In ignored staging only, TXTWIND.PAS injects Enter then Escape after the original TextWindowSelect InputUpdate; original selector and draw logic execute unchanged.",
+          "The Pascal program captures VideoWriteText calls as ordered (x, y, attribute, CP437 byte) events and snapshots the final screen.",
+          "The production harness stubs unrelated close/file-I/O paths and supplies only zoo_window_line_at array lookup; classic hyperlink and renderer routines are the production source."
+        ],
+        "source_sha256": {
+          "clean_reference_TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+          "clean_reference_VIDEO.PAS": "79BECDF46717AF20002048C916A4F6274027F8FF6825DFEBB0F012E778E601CC",
+          "WINLABEL.PAS": "C4E1677EA2BD79C894209B8DADC1A87D9E06F8E49CDF64AB84D8875A2F4BCB90",
+          "compare-window-label.js": "0D9D7767D8BF9195321F8401BDB38D71110C9C87D44D0F4999C0D5953416CBB1",
+          "window_label.c": "1520305ED9CCE10C54090EA47418B3152C7E8401D5277CED648800D2372A9E92",
+          "runtime-compat-verify.ps1": "19163265056AD3412F5C0BA5094F33F9689115202A6EA4C50E5B9F0940BA8D24"
+        },
         "acceptance_status_changed": false,
         "integrated_fixture_credit": false
       }

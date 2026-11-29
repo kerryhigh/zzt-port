@@ -2302,6 +2302,7 @@
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
     "recent_progress": [
+      "E2-08-AC002 remains partial. A focused direct Pascal TextWindowSelect versus production label-jump comparison passed mixed-case and prefix targets: 2/2 routes, 3,408/3,408 ordered cell writes (13,632/13,632 event fields), and 8,000/8,000 final screen bytes. Runtime suite exited 0; no mismatches or E2-10 fixture credit. Missing-label and selection-link branches remain P-only. Evidence: tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md.",
       "E2-07-AC003 remains partial. SoundInitDrumTable direct caller comparison matched all 50 RNG range/value calls and final state words, and all four played patterns (56 frequencies); the hidden drum-5 Data[16] RNG step was also captured. Direct caller inventory is now 26/29, with GAME.PAS:1515, :1564, and :1699 still lacking direct D/DP evidence. Clean suite: 156 Pascal sessions (59 standard, 97 standalone), 81/81 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Runtime suite exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
       "E2-07-AC003 remains partial. Direct DrawPlayerSurroundings caller evidence now covers all seven Random(7) outcomes and matches 77/77 fields; the frozen direct caller inventory is 22/29, with 7 sites still lacking D/DP evidence (two have integrated-only F06/F07 support). Clean suite: 155 direct Pascal sessions (58 standard, 97 standalone), 80/80 comparisons, and F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Runtime compatibility suite exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md.",
       "E2-07-AC003 remains partial. Direct caller evidence increased to 21/29 RNG source sites: both aligned-axis Centipede Random(10) branches at ELEMENTS.PAS:205/:208 matched 34/34 numeric fields, with 8 caller sites still lacking direct D/DP evidence and two of those carrying integrated-only E2-10 support. The seeded primitive matched 224/224 draws / 1,344 fields; OOP direction callers matched 66/66; GenerateTransitionTable matched 1,500 coordinates and both final seed words. Clean suite: 154 direct Pascal sessions, 79/79 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-centipede-aligned-rng.md.",
@@ -7681,7 +7682,7 @@
     "current_development_attempt": {
       "date": "2026-11-28",
       "acceptance_case": "E2-08-AC002",
-      "status": "focused_scroll_pass_full_clean_runner_timed_out",
+      "status": "focused_scroll_and_label_jump_pass_full_clean_runner_timed_out",
       "classification": "D+DP focused verification; not an E2-10 fixture and not included in completed clean-suite totals",
       "base_source_revision": "b4c85539d32bdbdf283c93dbe9fe0163aa3cbf5a",
       "focused_scroll_text_window": {
@@ -7779,7 +7780,7 @@
       },
       "integrated_fixture_credit": false,
       "acceptance_case_status_changed": false,
-      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md",
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md",
       "tested_source_revision": "7c6883059b42d3da7c6cc2a42a83b36eb4fb1fc6",
       "tested_source_tree_sha": "cd33e6b17afbb7407e92997a6ad30787ccd2896a",
       "published_source_commit": "1c387164042d1305e4919c8e865f41e2242e249e",
@@ -7812,6 +7813,152 @@
           }
         },
         "reproduced_previous_output_hashes": true,
+        "acceptance_status_changed": false,
+        "integrated_fixture_credit": false
+      },
+      "label_jump_cell_differential": {
+        "date": "2026-11-28",
+        "result": "passed",
+        "evidence_class": "D+DP",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "probe": "tools/pascal-compat/WINLABEL.PAS",
+        "production_harness": "tools/runtime-compat/window_label.c::run_window_label_render_checks",
+        "production_routines": [
+          "zoo_window_hyperlink",
+          "zoo_window_jump_to_label",
+          "zoo_window_draw_text",
+          "zoo_window_draw_line"
+        ],
+        "comparator": "tools/pascal-compat/compare-window-label.js",
+        "cases": [
+          {
+            "id": "mixed_case_target",
+            "input": "!mIxEd;Open section",
+            "label": ":MiXeD;Target",
+            "pascal_line_pos": 2,
+            "production_line_pos": 1,
+            "result": "passed"
+          },
+          {
+            "id": "prefix_target",
+            "input": "!prefix;Open section",
+            "label": ":PrefixRoom;Prefix target",
+            "pascal_line_pos": 3,
+            "production_line_pos": 2,
+            "result": "passed"
+          }
+        ],
+        "selector_cases_matched": 2,
+        "selector_cases_total": 2,
+        "ordered_cell_events_matched": 3408,
+        "ordered_cell_events_total": 3408,
+        "event_fields_matched": 13632,
+        "event_fields_total": 13632,
+        "final_screen_bytes_matched": 8000,
+        "final_screen_bytes_total": 8000,
+        "unexplained_differences": 0,
+        "output_files": {
+          "WINLAB.OUT": {
+            "path": "build/pascal-compat-window-label/WINLAB.OUT",
+            "bytes": 27,
+            "sha256": "6835A9FE5935BB654C51FB20D18309C40DFE099713E10FB5DCF417E99BA7FC90",
+            "retained": false
+          },
+          "WINLABCE.OUT": {
+            "path": "build/pascal-compat-window-label/WINLABCE.OUT",
+            "bytes": 65377,
+            "sha256": "2E2B1EF179466320544CC763F68295C512F408C5695B86772D7BEC2A3F667406",
+            "retained": false
+          },
+          "WINLABSC.OUT": {
+            "path": "build/pascal-compat-window-label/WINLABSC.OUT",
+            "bytes": 27191,
+            "sha256": "FC65FEB8C7DFA93E4AB127E240EE01AE762F69E53E802A86D194002093B9F6A7",
+            "retained": false
+          },
+          "window_label.wasm": {
+            "path": "build/runtime-compatibility/window_label.wasm",
+            "bytes": 5335,
+            "sha256": "8100E4B39D531F1E0085DDDFA478BCAB96D2F72F3E39D010D170388675DCB2BB",
+            "retained": false
+          }
+        },
+        "command": "node tools/pascal-compat/compare-window-label.js build/pascal-compat-window-label/WINLAB.OUT build/pascal-compat-window-label/WINLABCE.OUT build/pascal-compat-window-label/WINLABSC.OUT build/runtime-compatibility/window_label.wasm",
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0"
+        },
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC WINLABEL.PAS > WINLABEL.LOG; BIN\\WINLABEL.EXE",
+        "staging_interventions": [
+          "In ignored staging only, VIDEO.PAS VideoMove uses a deterministic virtual 80x25 byte-array framebuffer.",
+          "In ignored staging only, TXTWIND.PAS injects Enter then Escape after the original TextWindowSelect InputUpdate; original selector and draw logic execute unchanged.",
+          "The Pascal program captures VideoWriteText calls as ordered (x, y, attribute, CP437 byte) events and snapshots the final screen.",
+          "The production harness stubs unrelated close/file-I/O paths and supplies only zoo_window_line_at array lookup; classic hyperlink and renderer routines are the production source."
+        ],
+        "source_sha256": {
+          "clean_reference_TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+          "clean_reference_VIDEO.PAS": "79BECDF46717AF20002048C916A4F6274027F8FF6825DFEBB0F012E778E601CC",
+          "WINLABEL.PAS": "C4E1677EA2BD79C894209B8DADC1A87D9E06F8E49CDF64AB84D8875A2F4BCB90",
+          "compare-window-label.js": "0D9D7767D8BF9195321F8401BDB38D71110C9C87D44D0F4999C0D5953416CBB1",
+          "window_label.c": "1520305ED9CCE10C54090EA47418B3152C7E8401D5277CED648800D2372A9E92",
+          "runtime-compat-verify.ps1": "19163265056AD3412F5C0BA5094F33F9689115202A6EA4C50E5B9F0940BA8D24"
+        },
+        "acceptance_status_changed": false,
+        "integrated_fixture_credit": false
+      },
+      "standalone_label_jump_runner": {
+        "date": "2026-11-28",
+        "result": "passed",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowLabelOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "staging_path": "build/pascal-compat-window-label",
+        "direct_pascal_compile_and_run_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "direct_pascal_sessions": 1,
+        "differential_invocations": 1,
+        "selector_cases_matched": "2/2",
+        "ordered_cell_events_matched": "3408/3408",
+        "event_fields_matched": "13632/13632",
+        "final_screen_bytes_matched": "8000/8000",
+        "outputs": {
+          "WINLAB.OUT": {
+            "path": "build/pascal-compat-window-label/WINLAB.OUT",
+            "bytes": 27,
+            "sha256": "6835A9FE5935BB654C51FB20D18309C40DFE099713E10FB5DCF417E99BA7FC90",
+            "retained": false
+          },
+          "WINLABCE.OUT": {
+            "path": "build/pascal-compat-window-label/WINLABCE.OUT",
+            "bytes": 65377,
+            "sha256": "2E2B1EF179466320544CC763F68295C512F408C5695B86772D7BEC2A3F667406",
+            "retained": false
+          },
+          "WINLABSC.OUT": {
+            "path": "build/pascal-compat-window-label/WINLABSC.OUT",
+            "bytes": 27191,
+            "sha256": "FC65FEB8C7DFA93E4AB127E240EE01AE762F69E53E802A86D194002093B9F6A7",
+            "retained": false
+          },
+          "window_label.wasm": {
+            "path": "build/runtime-compatibility/window_label.wasm",
+            "bytes": 5335,
+            "sha256": "8100E4B39D531F1E0085DDDFA478BCAB96D2F72F3E39D010D170388675DCB2BB",
+            "retained": false
+          }
+        },
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0"
+        },
         "acceptance_status_changed": false,
         "integrated_fixture_credit": false
       }

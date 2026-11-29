@@ -410,11 +410,13 @@ Total unclassified source inventory entries: **1412**; explicitly excluded: **27
 ### Current development attempt
 
 - Focused `E2-08-AC002` verification: 2/2 title-line cases; 9782/9782 ordered cell events (39128/39128 fields); 8000/8000 final screen bytes. Result: passed (supplemental D+DP focused verification; not an E2-10 fixture and not included in completed clean-suite totals; no E2-10 credit).
+- Direct label-jump differential: 2/2 selector cases; 3408/3408 ordered cell writes (13632/13632 fields); 8000/8000 final screen bytes. Result: passed (D/DP; no E2-10 credit).
 - Standalone focused runner: passed (direct Pascal exit 0, runtime exit 0, differential exit 0); command: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ScrollTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'`.
+- Standalone label-jump runner: passed (direct Pascal exit 0, runtime exit 0, differential exit 0); command: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowLabelOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'`.
 - Tested implementation commit: `7c6883059b42d3da7c6cc2a42a83b36eb4fb1fc6` (tree `cd33e6b17afbb7407e92997a6ad30787ccd2896a`); published mirror: [`1c387164042d1305e4919c8e865f41e2242e249e`](https://github.com/kerryhigh/zzt-port/commit/1c387164042d1305e4919c8e865f41e2242e249e) (tree `cd33e6b17afbb7407e92997a6ad30787ccd2896a`).
 - Runtime suite: passed (exit code 0).
 - Fresh full Pascal runner: timed_out_at_existing_SHORTRD_session; DOSBox-X timed out during the existing SHORTRD run; SHORTRD.OUT was not created and the runner stopped before the new Scroll comparator. This attempt is excluded from completed-run totals.
-- Last completed full clean run remains `8f49a26fa29135e6532aa3da42a21a9aaa2c0877`: 163 direct sessions, 87/87 comparisons, and 10/10 fixtures. It predates the current Scroll changes.
+- Last completed full clean run remains `8f49a26fa29135e6532aa3da42a21a9aaa2c0877`: 163 direct sessions, 87/87 comparisons, and 10/10 fixtures. It predates the current Scroll and label-jump changes.
 
 ## Recent progress (latest 8 recorded entries)
 

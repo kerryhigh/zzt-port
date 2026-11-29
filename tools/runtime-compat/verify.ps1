@@ -94,7 +94,9 @@ $windowArgs = @(
     '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
-    '-Wl,--no-entry', '-Wl,--export=run_window_label_checks', '-Wl,--export-memory', '-Wl,--gc-sections',
+    '-Wl,--no-entry', '-Wl,--export=run_window_label_checks', '-Wl,--export=run_window_label_render_checks',
+    '-Wl,--export=window_label_render_results_ptr', '-Wl,--export=window_label_render_events_ptr',
+    '-Wl,--export=window_label_render_screens_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     $windowSource, '-o', $windowWasm
 )

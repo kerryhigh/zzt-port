@@ -57,6 +57,101 @@ static bool hyperlink(zoo_text_window *window, char *line) {
     return zoo_window_hyperlink(window, &unused_state, line);
 }
 
+/* The draw-only harness keeps this small indexing helper local so the
+ * production classic-window renderer can be exercised without linking its
+ * allocator and file-I/O paths. */
+char *zoo_window_line_at(zoo_text_window *window, int pos) {
+    if (pos >= 0 && pos < window->line_count) return window->lines[pos];
+    return NULL;
+}
+
+#define LABEL_CASES 2
+#define LABEL_EVENT_CAPACITY 8192
+static zoo_video_driver label_video;
+static uint8_t label_screen[LABEL_CASES][4000];
+static int16_t label_events[LABEL_CASES][LABEL_EVENT_CAPACITY * 4];
+static int16_t label_event_counts[LABEL_CASES];
+static int16_t label_results[LABEL_CASES * 3];
+static int16_t label_capture_case = -1;
+
+static void label_video_write(zoo_video_driver *driver, int16_t x, int16_t y, uint8_t color, uint8_t chr) {
+    int offset;
+    (void) driver;
+    if (label_capture_case < 0) return;
+    if (x < 0 || x >= 80 || y < 0 || y >= 25) return;
+    offset = (y * 80 + x) * 2;
+    label_screen[label_capture_case][offset] = chr;
+    label_screen[label_capture_case][offset + 1] = color;
+    if (label_capture_case >= 0 && x >= 5 && x < 55 && y >= 3 && y <= 21) {
+        int16_t count = label_event_counts[label_capture_case];
+        if (count < LABEL_EVENT_CAPACITY) {
+            int base = count * 4;
+            label_events[label_capture_case][base] = x;
+            label_events[label_capture_case][base + 1] = y;
+            label_events[label_capture_case][base + 2] = color;
+            label_events[label_capture_case][base + 3] = chr;
+            label_event_counts[label_capture_case] = count + 1;
+        }
+    }
+}
+
+static int run_label_render_case(int case_index, char *target, int16_t expected_line_pos) {
+    zoo_text_window window;
+    zoo_state state;
+    char *lines[3];
+    char mixed[] = ":MiXeD;Target";
+    char prefix[] = ":PrefixRoom;Prefix target";
+    int x, y, offset;
+    bool should_close;
+
+    memset(&window, 0, sizeof(window));
+    memset(&state, 0, sizeof(state));
+    lines[0] = case_index == 0 ? (char *) "!mIxEd;Open section" : (char *) "!prefix;Open section";
+    lines[1] = mixed;
+    lines[2] = prefix;
+    window.lines = lines;
+    window.line_count = 3;
+    window.line_pos = 0;
+    strncpy(window.title, "Label test", sizeof(window.title));
+    memset(&label_video, 0, sizeof(label_video));
+    label_video.func_write = label_video_write;
+    state.d_video = &label_video;
+    zoo_window_set_position(5, 3, 50, 19);
+    label_event_counts[case_index] = 0;
+    for (y = 0; y < 25; y++) {
+        for (x = 0; x < 80; x++) {
+            offset = (y * 80 + x) * 2;
+            label_screen[case_index][offset] = (uint8_t) ((x * 17 + y * 7) & 255);
+            label_screen[case_index][offset + 1] = (uint8_t) ((x * 3 + y * 5) & 255);
+        }
+    }
+
+    label_capture_case = (int16_t) case_index;
+    zoo_window_draw_text(&window, &state, false);
+    should_close = hyperlink(&window, target);
+    if (should_close) return 1;
+    zoo_window_draw_text(&window, &state, false);
+    label_capture_case = -1;
+    label_results[case_index * 3] = window.line_pos;
+    label_results[case_index * 3 + 1] = should_close ? 1 : 0;
+    label_results[case_index * 3 + 2] = label_event_counts[case_index];
+    if (window.line_pos != expected_line_pos) return 2;
+    if (label_event_counts[case_index] >= LABEL_EVENT_CAPACITY) return 3;
+    return 0;
+}
+
+int run_window_label_render_checks(void) {
+    char mixed_target[] = "!mIxEd;Open section";
+    char prefix_target[] = "!prefix;Open section";
+    int result = run_label_render_case(0, mixed_target, 1);
+    if (result != 0) return result;
+    return run_label_render_case(1, prefix_target, 2);
+}
+
+int16_t *window_label_render_results_ptr(void) { return label_results; }
+int16_t *window_label_render_events_ptr(void) { return &label_events[0][0]; }
+uint8_t *window_label_render_screens_ptr(void) { return &label_screen[0][0]; }
+
 int run_window_label_checks(void) {
     zoo_text_window window;
     char *lines[3];
