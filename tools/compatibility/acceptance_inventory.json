@@ -2171,7 +2171,8 @@
         "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_SHOOT",
         "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue_const",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_touch",
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_torch_touch"
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_torch_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch"
       ],
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS",
@@ -2191,10 +2192,13 @@
         "tools/runtime-compat/oop_movement.c::check_bomb_touch",
         "tools/pascal-compat/TORCHPR.PAS::ElementTorchTouch",
         "tools/pascal-compat/compare-torch-touch.js",
-        "tools/runtime-compat/oop_movement.c::check_torch_touch"
+        "tools/runtime-compat/oop_movement.c::check_torch_touch",
+        "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
+        "tools/pascal-compat/compare-energizer-touch.js",
+        "tools/runtime-compat/oop_movement.c::check_energizer_touch"
       ],
-      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919. Focused build/pascal-compat-sound-play/OOPPLAY.OUT; 169 bytes, SHA-256 E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79. Focused build/pascal-compat-sound-shoot/OOPSHOT.OUT; 55 bytes, SHA-256 F9EF60DC9B53E82C8ABAAF8308DB23A9B46F308791250808D1E1101FF91E4EA7. Focused direct ElementBombTouch activation: BOMB.OUT, 542 bytes, SHA-256 8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A. Focused direct ElementTorchTouch output TORCH.OUT: 129 bytes, SHA-256 C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF; first-use/repeat rows match 35/35 fields.",
-      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added.",
+      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919. Focused build/pascal-compat-sound-play/OOPPLAY.OUT; 169 bytes, SHA-256 E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79. Focused build/pascal-compat-sound-shoot/OOPSHOT.OUT; 55 bytes, SHA-256 F9EF60DC9B53E82C8ABAAF8308DB23A9B46F308791250808D1E1101FF91E4EA7. Focused direct ElementBombTouch activation: BOMB.OUT, 542 bytes, SHA-256 8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A. Focused direct ElementTorchTouch output TORCH.OUT: 129 bytes, SHA-256 C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF; first-use/repeat rows match 35/35 fields. Focused direct ElementEnergizerTouch output ENERGY.OUT: 370 bytes, SHA-256 9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347; all 112 SoundBuffer bytes captured.",
+      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementEnergizerTouch comparison matches 130/130 state and sound fields, including the complete 112-byte priority-9 queue and ALL:ENERGIZE script-position side effect; AC003 remains partial and no E2-10 fixture credit is added.",
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md",
       "sound_queue_matrix_differential": {
         "date": "2026-11-29",
@@ -2616,6 +2620,96 @@
         "integrated_fixture_credit": false,
         "complete_clean_suite_credit": false,
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-torch-touch-producer.md"
+      },
+      "energizer_touch_producer_differential": {
+        "date": "2026-11-29",
+        "acceptance_case": "E2-08-AC003",
+        "result": "passed",
+        "evidence_class": "D+DP",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 130,
+        "fields_total": 130,
+        "state_fields_matched": 18,
+        "state_fields_total": 18,
+        "sound_bytes_matched": 112,
+        "sound_bytes_total": 112,
+        "unexplained_differences": 0,
+        "probe": "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
+        "pascal_routine": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementEnergizerTouch:693",
+        "production_routine": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch:700",
+        "production_harness": "tools/runtime-compat/oop_movement.c::check_energizer_touch",
+        "comparator": "tools/pascal-compat/compare-energizer-touch.js",
+        "sound_event": {
+          "priority": 9,
+          "bytes_matched": 112,
+          "first_pair": [
+            32,
+            3
+          ],
+          "last_pair": [
+            32,
+            3
+          ]
+        },
+        "logical_queue_when_sound_disabled": "The direct Pascal probe sets SoundEnabled=false and still captures the full logical SoundBuffer payload; physical device output is excluded.",
+        "production_sidebar_update": "The production runtime suite asserts ZOO_SIDEBAR_UPDATE_ALL, but frontend/sidebar output is outside the comparison.",
+        "output": {
+          "path": "build/pascal-compat-energizer-touch/ENERGY.OUT",
+          "bytes": 370,
+          "sha256": "9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347",
+          "retained": false
+        },
+        "production_wasm": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 185251,
+          "sha256": "E24541B6DD561EC1A0B2589A34C182A14A2362D166D239A3780E603598B50725",
+          "retained": false
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EnergizerTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\\ZZT.PAS > ENGINE.LOG; TPC.EXE /B /EBIN /UBIN ENERGYPR.PAS > ENERGYPR.LOG; BIN\\ENERGYPR.EXE",
+        "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018",
+          "android_ndk_clang": "18.0.3"
+        },
+        "source_sha256": {
+          "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "clean_production_zoo_elements_c": "02DB24F38E1EA76383CA0847AFC7D2AD86650FA792999E2691D651EADA030EEF",
+          "ENERGYPR_PAS": "F6F135E84BCE6C9C9D48AEF2B11FF40AAF899536353B0586C5877935A85A0544",
+          "compare_energizer_touch_js": "E7C8780145DC897D86AB5AB56F972B443565DBFE2EF12E9F44D7B0E73EBE17F7",
+          "oop_movement_c": "1575360C2988B1F26AD694893BB7495CCEE86F1E309C6223DD6AA8BC4E41CFE2",
+          "runtime_run_js": "163841B44A3EE83B3359758C41CF30ED0E2C0DB1CE7B00908302FFB8E9192D75",
+          "pascal_verify_ps1": "19FE0B02CD4B13018C3517E5D78397D1AC80B2A1EBEBB4340F0E024C3A2798C0",
+          "runtime_verify_ps1": "089625579BECBA84FD76BFF787EDC0BF3FA29EE8F9F140CA7EBACF780BCB643E"
+        },
+        "staging_interventions": [
+          "The focused runner copied reconstructed sources into ignored build/pascal-compat-energizer-touch staging and compiled the original engine units; no reference gameplay semantics were patched.",
+          "The Pascal probe invoked the original ElementDefs[E_ENERGIZER].TouchProc with a fixed object script and deterministic board/timer/sound state.",
+          "The production capture invoked the actual zoo_element_defs[ZOO_E_ENERGIZER].touch_func, including its production zoo_oop_send path.",
+          "Only test-probe output and deterministic production capture were added; shared gameplay and clean Pascal sources were unchanged.",
+          "The direct Pascal probe disables hardware sound but captures logical queue bytes; physical speaker output is not compared."
+        ],
+        "tested_source_revision": "1773b11043ed81d58e7b869727e6dc356c8539fa",
+        "tested_source_tree_sha": "b70b0c9d59377f275be76746e77b4c78e0d9962b",
+        "published_source_commit": "7220ed35363ac8a7716ca8b8b6c0e4bbb609e4f6",
+        "published_source_tree_sha": "b70b0c9d59377f275be76746e77b4c78e0d9962b",
+        "publication_verified_through_github_integration": true,
+        "acceptance_case_status_changed": false,
+        "integrated_fixture_credit": false,
+        "complete_clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md"
       }
     },
     {
