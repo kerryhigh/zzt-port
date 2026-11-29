@@ -11,7 +11,7 @@ if (rows.length !== 1) {
 }
 
 const expected = rows[0].trim().split(/\s+/).map(Number);
-const pinned = [63, 7, -5, 123, 73, 178, 0];
+const pinned = [123, 73, 178, 7, -5, 123, 73, 178, 63, 123, 73, 178, 0];
 if (expected.length !== pinned.length || expected.some((value, index) => value !== pinned[index])) {
   throw new Error(`DEFCB.OUT differs from pinned direct-Pascal values: ${rows[0]}`);
 }
@@ -34,7 +34,7 @@ if (expected.length !== pinned.length || expected.some((value, index) => value !
     return actual;
   });
 
-  console.log(`Turbo Pascal versus production default element callbacks match: draw='?' (${fields[0]}), touch deltas unchanged (${fields[1]}, ${fields[2]}), tick and state canaries unchanged, Empty HasDrawProc=false.`);
+  console.log(`Turbo Pascal versus production default element callbacks match across ${fields.length} per-callback fields: tick/touch/draw canaries, '?' glyph, and Empty HasDrawProc=false.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

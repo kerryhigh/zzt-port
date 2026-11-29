@@ -86,7 +86,7 @@ static int16_t player_glyph_write_count;
 static int16_t player_glyph_write_events[PLAYER_GLYPH_WRITE_CAPACITY * 4];
 static int16_t object_tick_outputs[4 * 9];
 static int16_t object_touch_outputs[4 * 8];
-static int16_t default_element_callback_outputs[7];
+static int16_t default_element_callback_outputs[13];
 static int16_t transporter_tick_write_count;
 static int16_t transporter_tick_write_x;
 static int16_t transporter_tick_write_y;
@@ -2291,22 +2291,29 @@ int32_t run_default_element_callback_capture_checks(void) {
 	int16_t dx = 7;
 	int16_t dy = -5;
 	uint8_t ch = 'Z';
+	int16_t output_index = 0;
 	memset(&state, 0, sizeof(state));
 	zoo_world_create(&state);
 	state.current_tick = 123;
 	state.world.info.health = 73;
 	state.board.tiles[4][5].color = 0xB2;
 	zoo_element_defs[ZOO_E_EMPTY].tick_func(&state, 0);
+	default_element_callback_outputs[output_index++] = state.current_tick;
+	default_element_callback_outputs[output_index++] = state.world.info.health;
+	default_element_callback_outputs[output_index++] = state.board.tiles[4][5].color;
 	zoo_element_defs[ZOO_E_EMPTY].touch_func(&state, 4, 5, 1, &dx, &dy);
+	default_element_callback_outputs[output_index++] = dx;
+	default_element_callback_outputs[output_index++] = dy;
+	default_element_callback_outputs[output_index++] = state.current_tick;
+	default_element_callback_outputs[output_index++] = state.world.info.health;
+	default_element_callback_outputs[output_index++] = state.board.tiles[4][5].color;
 	zoo_element_defs[ZOO_E_EMPTY].draw_func(&state, 4, 5, &ch);
-	default_element_callback_outputs[0] = ch;
-	default_element_callback_outputs[1] = dx;
-	default_element_callback_outputs[2] = dy;
-	default_element_callback_outputs[3] = state.current_tick;
-	default_element_callback_outputs[4] = state.world.info.health;
-	default_element_callback_outputs[5] = state.board.tiles[4][5].color;
-	default_element_callback_outputs[6] = zoo_element_defs[ZOO_E_EMPTY].has_draw_func;
-	return 0;
+	default_element_callback_outputs[output_index++] = ch;
+	default_element_callback_outputs[output_index++] = state.current_tick;
+	default_element_callback_outputs[output_index++] = state.world.info.health;
+	default_element_callback_outputs[output_index++] = state.board.tiles[4][5].color;
+	default_element_callback_outputs[output_index++] = zoo_element_defs[ZOO_E_EMPTY].has_draw_func;
+	return output_index == (int16_t) (sizeof(default_element_callback_outputs) / sizeof(default_element_callback_outputs[0])) ? 0 : 1;
 }
 
 uint32_t default_element_callback_output_ptr(void) {
