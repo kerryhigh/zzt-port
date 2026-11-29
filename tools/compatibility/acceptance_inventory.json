@@ -9603,9 +9603,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1010"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/SCROLLTK.PAS",
+          "tools/pascal-compat/compare-scroll-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_scroll_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md"
+        ],
+        "verification_result": "Partial: all 256 color-byte input cases and 512/512 numeric fields match, including 15-to-9 reset and 255-to-0 wrap. Other callback contexts and integrated behavior remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_scroll_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/SCROLLTK.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/SCROLLTK.OUT",
+          "bytes": 1688,
+          "sha256": "3e358870c78658965791dc57f5acdff3a98abf96a87f61381a9661ad31c7d8be",
+          "matched_cases": 256,
+          "total_cases": 256,
+          "production_fields_matched": 512,
+          "production_fields_total": 512,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTSCROLLTOUCH",
@@ -9615,9 +9642,54 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1021"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/SCROLLTH.PAS",
+          "tools/pascal-compat/compare-scroll-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_scroll_touch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md"
+        ],
+        "verification_result": "Partial: both title/line cases match with 9,782 ordered cell events / 39,128 fields and 8,000 final screen bytes. Other text-window callers, selection/close paths, and integrated gameplay remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_scroll_touch"
+        ],
+        "oracle_probe": "tools/pascal-compat/SCROLLTH.PAS",
+        "oracle_output": {
+          "direct_pascal_outputs": [
+            {
+              "path": "build/pascal-compat-verification/SCROLLTH.OUT",
+              "bytes": 313,
+              "sha256": "b855e2aec16ebbe9e26ee074e73db4896f62b7e4ecd4a3f6d2e89e994899a31c"
+            },
+            {
+              "path": "build/pascal-compat-verification/SCROLLCE.OUT",
+              "bytes": 212997,
+              "sha256": "ea6e0cf491b95c7025155f09659578721090a15670b188bd48a90a8ddf878df2"
+            },
+            {
+              "path": "build/pascal-compat-verification/SCROLLSC.OUT",
+              "bytes": 29293,
+              "sha256": "d78f8db3a6040a62e14785c95532681cadaa84c17b50fef34a92738835dfeab2"
+            }
+          ],
+          "matched_cases": 2,
+          "total_cases": 2,
+          "ordered_cell_events_matched": 9782,
+          "ordered_cell_events_total": 9782,
+          "ordered_cell_event_fields_matched": 39128,
+          "ordered_cell_event_fields_total": 39128,
+          "final_screen_bytes_matched": 8000,
+          "final_screen_bytes_total": 8000,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTSHARKTICK",

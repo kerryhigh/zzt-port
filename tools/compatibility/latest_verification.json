@@ -2425,7 +2425,8 @@
       "2026-11-29: Full clean Turbo Pascal 5.5/DOSBox-X verification passed at local source c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct sessions, 81/81 output pins, 87/87 configured comparisons, and all ten E2-10 fixtures (238 checkpoints / 824,821 state fields / 169 cycles). High-score, serializer, runtime, and expected-negative-control checks passed; zero unexplained comparable mismatches. No acceptance inventory status or blocker closure changed. See tools/compatibility/evidence/2026-11-29-clean-suite-c785d2a.md.",
       "2026-11-29 E2-04: direct compiled Turbo Pascal probe invokes Empty’s default tick, touch, and draw table entries and snapshots after each. Tick/touch/draw state canaries, unchanged touch deltas, `?`, and HasDrawProc=false match production in 1/1 case and 13/13 fields. Runtime suite passed; no clean-suite or E2-10 credit; broader callback and integrated interactions remain open. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md.",
       "2026-11-29 E2-04: Reused five direct compiled-Pascal outputs pinned in clean run 2026-11-29-c785d2a-clean-suite and reran five existing production callback comparators against the current WASM. Slime 5/5 cases and 200/200 fields; Star 4/4 and 52/52; Tiger 2/2 and 46/46; clockwise/counterclockwise Conveyor 2/2 and 44/44; Duplicator/Pusher 7/7 and 427/427. Eight existing callback inventory rows now carry partial D+DP evidence. No new Pascal sessions, acceptance IDs, clean-suite run, E2-10 fixture, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md.",
-      "2026-11-29 E2-04: Reused BLINKPRB output from the 2026-11-29 clean run and reran its current-production comparator; 2/2 routes and 42/42 fields matched, including the original left-check/right-move quirk. This maps one existing callback row as partial D+DP; no Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md."
+      "2026-11-29 E2-04: Reused BLINKPRB output from the 2026-11-29 clean run and reran its current-production comparator; 2/2 routes and 42/42 fields matched, including the original left-check/right-move quirk. This maps one existing callback row as partial D+DP; no Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md.",
+      "2026-11-29 E2-04: Reused the Scroll direct-Pascal outputs from the clean run and reran two current-production comparators. Scroll tick: 256/256 color-byte routes and 512/512 fields; Scroll touch: 2/2 title/line routes, 9,782/9,782 ordered cell events (39,128/39,128 fields), and 8,000/8,000 final-screen bytes. No new Pascal sessions, clean-suite run, E2-10 fixture, acceptance IDs, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -11665,6 +11666,146 @@
         "release_blockers_closed": 0,
         "coverage_limitation": "Two focused routes only. Other Blink Wall phases, ray colors/lengths, board edges, remaining collision paths, sound state, and integrated gameplay remain open; no new Pascal session, clean-suite, E2-10, acceptance-case, or blocker-closure credit.",
         "source_revision_note": "Production source/harness checkpoint 53986ed22d14bd05818142592dc670d29ab816e2; current production WASM hash recorded above."
+      },
+      {
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "existing same-build production compatibility run; not rerun for this focused comparison",
+        "differential_exit_code": 0,
+        "source_revision": "53986ed22d14bd05818142592dc670d29ab816e2",
+        "source_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
+        "oracle_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 207058,
+          "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 (output reused from clean run)",
+          "dosbox_x_file_version": "2026.10.01 (output reused from clean run)",
+          "android_ndk": "not used for this differential",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "source_revision_note": "Production source/harness checkpoint 53986ed22d14bd05818142592dc670d29ab816e2; direct Pascal output was already included in clean run 2026-11-29-c785d2a-clean-suite.",
+        "id": "2026-11-29-e2-04-scroll-tick-cross-reference",
+        "routine": "ElementScrollTick (reused D output; fresh DP comparison)",
+        "direct_differential_comparisons": 1,
+        "cases_matched": 256,
+        "cases_total": 256,
+        "fields_matched": 512,
+        "fields_total": 512,
+        "command": "node tools/pascal-compat/compare-scroll-tick.js build/pascal-compat-verification/SCROLLTK.OUT build/runtime-compatibility/oop_movement.wasm; exit 0",
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/SCROLLTK.OUT",
+          "bytes": 1688,
+          "sha256": "3e358870c78658965791dc57f5acdff3a98abf96a87f61381a9661ad31c7d8be",
+          "comparison_class": "D+DP",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "matched_cases": 256,
+          "total_cases": 256,
+          "production_fields_matched": 512,
+          "production_fields_total": 512,
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md"
+        },
+        "source_inventory_rows_updated": [
+          "E2-04-CALLBACK-ELEMENTSCROLLTICK"
+        ],
+        "coverage_limitation": "All 256 color-byte inputs match, including 15-to-9 reset and 255-to-0 wrap; other callback contexts and integrated behavior remain open. No new Pascal session, clean-suite, E2-10 fixture, acceptance-case, or blocker-closure credit."
+      },
+      {
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "existing same-build production compatibility run; not rerun for this focused comparison",
+        "differential_exit_code": 0,
+        "source_revision": "53986ed22d14bd05818142592dc670d29ab816e2",
+        "source_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
+        "oracle_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 207058,
+          "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 (output reused from clean run)",
+          "dosbox_x_file_version": "2026.10.01 (output reused from clean run)",
+          "android_ndk": "not used for this differential",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "source_revision_note": "Production source/harness checkpoint 53986ed22d14bd05818142592dc670d29ab816e2; direct Pascal output was already included in clean run 2026-11-29-c785d2a-clean-suite.",
+        "id": "2026-11-29-e2-04-scroll-touch-cross-reference",
+        "routine": "ElementScrollTouch (reused D output; fresh DP comparison)",
+        "direct_differential_comparisons": 1,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 39128,
+        "fields_total": 39128,
+        "command": "node tools/pascal-compat/compare-scroll-touch.js build/pascal-compat-verification/SCROLLTH.OUT build/pascal-compat-verification/SCROLLCE.OUT build/pascal-compat-verification/SCROLLSC.OUT build/runtime-compatibility/oop_movement.wasm; exit 0",
+        "oracle_output": {
+          "direct_pascal_outputs": [
+            {
+              "path": "build/pascal-compat-verification/SCROLLTH.OUT",
+              "bytes": 313,
+              "sha256": "b855e2aec16ebbe9e26ee074e73db4896f62b7e4ecd4a3f6d2e89e994899a31c"
+            },
+            {
+              "path": "build/pascal-compat-verification/SCROLLCE.OUT",
+              "bytes": 212997,
+              "sha256": "ea6e0cf491b95c7025155f09659578721090a15670b188bd48a90a8ddf878df2"
+            },
+            {
+              "path": "build/pascal-compat-verification/SCROLLSC.OUT",
+              "bytes": 29293,
+              "sha256": "d78f8db3a6040a62e14785c95532681cadaa84c17b50fef34a92738835dfeab2"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "matched_cases": 2,
+          "total_cases": 2,
+          "ordered_cell_events_matched": 9782,
+          "ordered_cell_events_total": 9782,
+          "ordered_cell_event_fields_matched": 39128,
+          "ordered_cell_event_fields_total": 39128,
+          "final_screen_bytes_matched": 8000,
+          "final_screen_bytes_total": 8000,
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md"
+        },
+        "source_inventory_rows_updated": [
+          "E2-04-CALLBACK-ELEMENTSCROLLTOUCH"
+        ],
+        "coverage_limitation": "Both direct text-window cases match 9,782 ordered cell events / 39,128 event fields and 8,000 final screen bytes; other text-window callers and integrated behavior remain open. No new Pascal session, clean-suite, E2-10 fixture, acceptance-case, or blocker-closure credit."
       }
     ],
     "clean_verification_runs": [
