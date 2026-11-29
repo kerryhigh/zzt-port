@@ -76,6 +76,7 @@ void zoo_io_pstring_assign_pascal(char *text, size_t max_length, uint8_t *raw_da
 	uint8_t *raw_length, bool *raw_valid, const char *value, size_t value_length);
 bool zoo_io_pstring_matches_pascal(const char *text, size_t max_length, const uint8_t *raw_data,
 		uint8_t raw_length, bool raw_valid, const char *value, size_t value_length);
+void zoo_display_message_bytes(zoo_state *state, int16_t duration, const char *message, size_t message_length);
 
 extern const int16_t zoo_diagonal_delta_x[8];
 extern const int16_t zoo_diagonal_delta_y[8];

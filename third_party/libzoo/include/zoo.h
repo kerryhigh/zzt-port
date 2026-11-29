@@ -507,7 +507,7 @@ typedef struct s_zoo_state {
 
 	// - high-level engine hooks (optional, have default implementations)
 	void (*func_draw_sidebar)(struct s_zoo_state *state, uint16_t flags);
-	void (*func_write_message)(struct s_zoo_state *state, uint8_t p2, const char *message);
+	void (*func_write_message)(struct s_zoo_state *state, uint8_t p2, const char *message, uint8_t message_length);
 } zoo_state;
 
 typedef struct {

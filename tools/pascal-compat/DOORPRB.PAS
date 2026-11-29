@@ -8,9 +8,13 @@ end;
 var
 	output: text;
 	doorSoundOutput: text;
+	doorTextOutput: text;
+	blackKeyTextOutput: text;
 	key, wrongKey, deltaX, deltaY: integer;
 	targetHeld, wrongHeld: integer;
 	doorSoundCase: integer;
+	doorTextCase: integer;
+	blackKeyTextCase: integer;
 
 procedure ResetDoorSound;
 begin
@@ -38,6 +42,35 @@ procedure WriteDoorSoundCase(keyIndex, opened: integer);
 		WriteLn(doorSoundOutput);
 	end;
 
+procedure WriteDoorTextCase(keyIndex, opened: integer);
+	var
+		i: integer;
+	begin
+		Inc(doorTextCase);
+		Write(doorTextOutput, 'door-text ', doorTextCase, ' ', keyIndex, ' ', opened, ' ', Length(Board.Info.Message));
+		for i := 1 to 58 do
+			if i <= Length(Board.Info.Message) then
+				Write(doorTextOutput, ' ', Ord(Board.Info.Message[i]))
+			else
+				Write(doorTextOutput, ' 0');
+		WriteLn(doorTextOutput);
+	end;
+
+procedure WriteBlackKeyTextCase(duplicate, element: integer);
+	var
+		i: integer;
+	begin
+		Inc(blackKeyTextCase);
+		Write(blackKeyTextOutput, 'black-key-text ', blackKeyTextCase, ' ', duplicate, ' ', World.Info.Gems,
+			' ', element, ' ', Length(Board.Info.Message));
+		for i := 1 to 58 do
+			if i <= Length(Board.Info.Message) then
+				Write(blackKeyTextOutput, ' ', Ord(Board.Info.Message[i]))
+			else
+				Write(blackKeyTextOutput, ' 0');
+		WriteLn(blackKeyTextOutput);
+	end;
+
 procedure RunBlackCase(gems, expectedElement, expectedGems: integer);
 begin
 	WorldCreate;
@@ -51,10 +84,13 @@ begin
 	if Board.Tiles[10][10].Element <> expectedElement then Halt(1);
 	if World.Info.Gems <> expectedGems then Halt(2);
 	WriteLn(output, 'black ', gems, ' ', Board.Tiles[10][10].Element, ' ', World.Info.Gems);
-	if expectedElement = E_EMPTY then
+	if expectedElement = E_EMPTY then begin
+		WriteDoorTextCase(0, 1);
 		WriteDoorSoundCase(0, 1)
-	else
+	end else begin
+		WriteDoorTextCase(0, 0);
 		WriteDoorSoundCase(0, 0);
+	end;
 end;
 
 procedure RunBlackKeyPickup;
@@ -69,6 +105,7 @@ begin
 	if World.Info.Gems <> 257 then Halt(9);
 	if Board.Tiles[10][10].Element <> E_EMPTY then Halt(10);
 	WriteLn(output, 'black-key pickup 1 ', World.Info.Gems, ' ', Board.Tiles[10][10].Element);
+	WriteBlackKeyTextCase(0, Board.Tiles[10][10].Element);
 
 	Board.Tiles[11][10].Element := E_KEY;
 	Board.Tiles[11][10].Color := 0;
@@ -76,6 +113,7 @@ begin
 	if World.Info.Gems <> 257 then Halt(11);
 	if Board.Tiles[11][10].Element <> E_KEY then Halt(12);
 	WriteLn(output, 'black-key duplicate ', World.Info.Gems, ' ', Board.Tiles[11][10].Element);
+	WriteBlackKeyTextCase(1, Board.Tiles[11][10].Element);
 end;
 
 begin
@@ -87,7 +125,13 @@ begin
 	Rewrite(output);
 	Assign(doorSoundOutput, 'DOORSND.OUT');
 	Rewrite(doorSoundOutput);
+	Assign(doorTextOutput, 'DOORTXT.OUT');
+	Rewrite(doorTextOutput);
+	Assign(blackKeyTextOutput, 'BLKKEY.OUT');
+	Rewrite(blackKeyTextOutput);
 	doorSoundCase := 0;
+	doorTextCase := 0;
+	blackKeyTextCase := 0;
 
 	RunBlackCase(1, E_DOOR, 1);
 	RunBlackCase(257, E_EMPTY, 1);
@@ -108,6 +152,7 @@ begin
 		if Board.Tiles[10][10].Element <> E_DOOR then Halt(3);
 		if not World.Info.Keys[wrongKey] then Halt(4);
 		WriteLn(output, 'color ', key, ' wrong ', Board.Tiles[10][10].Element, ' ', World.Info.Gems);
+		WriteDoorTextCase(key, 0);
 		WriteDoorSoundCase(key, 0);
 
 		World.Info.Keys[key] := true;
@@ -123,8 +168,11 @@ begin
 		if World.Info.Keys[wrongKey] then wrongHeld := 1;
 		WriteLn(output, 'color ', key, ' match ', Board.Tiles[10][10].Element, ' ',
 			World.Info.Gems, ' ', targetHeld, ' ', wrongHeld);
+		WriteDoorTextCase(key, 1);
 		WriteDoorSoundCase(key, 1);
 	end;
 	Close(output);
 	Close(doorSoundOutput);
+	Close(doorTextOutput);
+	Close(blackKeyTextOutput);
 end.

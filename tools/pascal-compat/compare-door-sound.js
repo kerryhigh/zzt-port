@@ -41,35 +41,20 @@ for (let caseIndex = 0; caseIndex < caseCount; caseIndex++) {
   if (status !== 0) throw new Error(`Production door-touch sound capture returned ${status}`);
   const pointer = instance.exports.door_touch_sound_output_ptr();
   const productionValues = new Int16Array(instance.exports.memory.buffer, pointer, pascalValues.length);
-  const messageLengthDifferences = [];
   let matchedFields = 0;
 
   for (let i = 0; i < pascalValues.length; i++) {
     if (productionValues[i] !== pascalValues[i]) {
       const caseIndex = Math.floor(i / fieldsPerCase);
       const fieldIndex = i % fieldsPerCase;
-      if (fieldIndex === 6 && caseIndex < 3 && pascalValues[caseIndex * fieldsPerCase + 1] === 0) {
-        messageLengthDifferences.push({
-          caseIndex: caseIndex + 1,
-          pascal: pascalValues[i],
-          production: productionValues[i]
-        });
-        continue;
-      }
       throw new Error(`Door sound case ${caseIndex + 1} (${rows[caseIndex].split(/\s+/).slice(1, 4).join(' ')}) `
         + `${names[fieldIndex]} differs: production=${productionValues[i]}, Turbo Pascal=${pascalValues[i]}`);
     }
     matchedFields++;
   }
 
-  const expectedBlackProductionLengths = [25, 27, 27];
-  if (messageLengthDifferences.length !== 3
-    || messageLengthDifferences.some((difference, index) =>
-      difference.pascal !== 58 || difference.production !== expectedBlackProductionLengths[index])) {
-    throw new Error(`Unexpected Black-door message-length differential: ${JSON.stringify(messageLengthDifferences)}`);
-  }
   console.log('Turbo Pascal versus production door sound: all 17 locked/open branches match 272/272 sound priority/length/byte fields, including both complete cues.');
-  console.log(`Context fields: ${matchedFields}/391 match; three Black-door message-length differences are recorded separately (Pascal 58, production ${expectedBlackProductionLengths.join('/')}) and remain an E2-04 compatibility discrepancy.`);
+  console.log(`Full door callback fields: ${matchedFields}/391 match, including the exact 58-byte Black-door Pascal message alias.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

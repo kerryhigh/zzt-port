@@ -39,6 +39,41 @@
 #define CALL_OOM_CHECK(state, val) \
 	if ((val) == NULL) { (state)->error_value = ZOO_ERROR_NOMEM; return; }
 
+/*
+ * Turbo Pascal 5.5 reads ColorNames[0] nine bytes before this 1-based
+ * short-string array. Its 46-byte result is repeatable across fresh DOSBox-X
+ * runs. Keep those bytes explicit instead of reproducing a host-dependent
+ * out-of-bounds read; callers then apply their original prefixes, suffixes,
+ * and 58-byte Pascal string truncation.
+ */
+static const char zoo_pascal_color_names_zero[46] = {
+	0x2E, 0x2D, 0x05, 0x2E, 0x2E, 0x2E, 0x2E, 0x5C, 0x04, 0x42,
+	0x6C, 0x75, 0x65, 0x00, 0x00, 0x00, 0x00, 0x05, 0x47, 0x72,
+	0x65, 0x65, 0x6E, 0x00, 0x00, 0x00, 0x04, 0x43, 0x79, 0x61,
+	0x6E, 0x00, 0x00, 0x00, 0x00, 0x03, 0x52, 0x65, 0x64, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x06, 0x50
+};
+
+static void zoo_display_pascal_color_zero_message(zoo_state *state, int16_t duration,
+		const char *prefix, const char *suffix) {
+	char message[ZOO_LEN_MESSAGE];
+	size_t message_length = 0;
+	size_t copy_length = strlen(prefix);
+
+	if (copy_length > sizeof(message) - message_length) copy_length = sizeof(message) - message_length;
+	memcpy(message + message_length, prefix, copy_length);
+	message_length += copy_length;
+	copy_length = sizeof(zoo_pascal_color_names_zero);
+	if (copy_length > sizeof(message) - message_length) copy_length = sizeof(message) - message_length;
+	memcpy(message + message_length, zoo_pascal_color_names_zero, copy_length);
+	message_length += copy_length;
+	copy_length = strlen(suffix);
+	if (copy_length > sizeof(message) - message_length) copy_length = sizeof(message) - message_length;
+	memcpy(message + message_length, suffix, copy_length);
+	message_length += copy_length;
+	zoo_display_message_bytes(state, duration, message, message_length);
+}
+
 static void zoo_default_tick(zoo_state *state, int16_t stat_id) {
 
 }
@@ -63,15 +98,19 @@ static void zoo_e_player_move_sound(zoo_state *state, bool stop) {
 }
 
 static void zoo_e_message_timer_tick(zoo_state *state, int16_t stat_id) {
-	int i, ix;
+	int i, ix, message_length;
 	uint8_t col;
 	TICK_GET_SELF;
 
 	if (stat->x == 0) {
+		message_length = state->board.info.io_message_valid
+			? state->board.info.io_message_length
+			: (int) strnlen(state->board.info.message, ZOO_LEN_MESSAGE);
 		if (state->func_write_message != NULL) {
-			state->func_write_message(state, stat->p2, state->board.info.message);
+			state->func_write_message(state, stat->p2, state->board.info.message,
+				(uint8_t) message_length);
 		} else if (state->d_video->func_write != NULL) {
-			ix = strnlen(state->board.info.message, ZOO_LEN_MESSAGE);
+			ix = message_length;
 			col = 9 + (stat->p2 % 7);
 			state->d_video->func_write(state->d_video, ((60 - ix) >> 1), 24, col, ' ');
 			for (i = 0; i < ix; i++) {
@@ -84,7 +123,7 @@ static void zoo_e_message_timer_tick(zoo_state *state, int16_t stat_id) {
 			zoo_stat_remove(state, stat_id);
 			state->current_stat_tick--;
 			if (state->func_write_message != NULL) {
-				state->func_write_message(state, 0, NULL);
+				state->func_write_message(state, 0, NULL, 0);
 			}
 			zoo_board_draw_border(state);
 			zoo_io_pstring_assign_pascal(state->board.info.message, ZOO_LEN_MESSAGE,
@@ -1100,7 +1139,10 @@ static void zoo_e_key_touch(zoo_state *state, int16_t x, int16_t y, int16_t sour
 		strncpy(msg, "You already have a ", ZOO_LEN_MESSAGE);
 		strncat(msg, zoo_color_names[key], ZOO_LEN_MESSAGE);
 		strncat(msg, " key!", ZOO_LEN_MESSAGE);
-		zoo_display_message(state, 200, msg);
+		if (key == 0)
+			zoo_display_pascal_color_zero_message(state, 200, "You already have a ", " key!");
+		else
+			zoo_display_message(state, 200, msg);
 		zoo_sound_queue_const(&(state->sound), 2, "\x30\x02\x20\x02");
 	} else {
 		ZOO_SET_KEY(key);
@@ -1109,7 +1151,10 @@ static void zoo_e_key_touch(zoo_state *state, int16_t x, int16_t y, int16_t sour
 		strncpy(msg, "You now have the ", ZOO_LEN_MESSAGE);
 		strncat(msg, zoo_color_names[key], ZOO_LEN_MESSAGE);
 		strncat(msg, " key.", ZOO_LEN_MESSAGE);
-		zoo_display_message(state, 200, msg);
+		if (key == 0)
+			zoo_display_pascal_color_zero_message(state, 200, "You now have the ", " key.");
+		else
+			zoo_display_message(state, 200, msg);
 		zoo_sound_queue_const(&(state->sound), 2, "\x40\x01\x44\x01\x47\x01\x40\x01\x44\x01\x47\x01\x40\x01\x44\x01\x47\x01\x50\x02");
 	}
 }
@@ -1164,16 +1209,24 @@ static void zoo_e_door_touch(zoo_state *state, int16_t x, int16_t y, int16_t sou
 		ZOO_CLEAR_KEY(key);
 		state->func_draw_sidebar(state, ZOO_SIDEBAR_UPDATE_KEYS);
 
-		strncpy(msg, "The ", ZOO_LEN_MESSAGE);
-		strncat(msg, zoo_color_names[key], ZOO_LEN_MESSAGE);
-		strncat(msg, " door is now open.", ZOO_LEN_MESSAGE);
-		zoo_display_message(state, 200, msg);
+		if (key == 0) {
+			zoo_display_pascal_color_zero_message(state, 200, "The ", " door is now open.");
+		} else {
+			strncpy(msg, "The ", ZOO_LEN_MESSAGE);
+			strncat(msg, zoo_color_names[key], ZOO_LEN_MESSAGE);
+			strncat(msg, " door is now open.", ZOO_LEN_MESSAGE);
+			zoo_display_message(state, 200, msg);
+		}
 		zoo_sound_queue_const(&(state->sound), 3, "\x30\x01\x37\x01\x3B\x01\x30\x01\x37\x01\x3B\x01\x40\x04");
 	} else {
-		strncpy(msg, "The ", ZOO_LEN_MESSAGE);
-		strncat(msg, zoo_color_names[key], ZOO_LEN_MESSAGE);
-		strncat(msg, " door is locked!", ZOO_LEN_MESSAGE);
-		zoo_display_message(state, 200, msg);
+		if (key == 0) {
+			zoo_display_pascal_color_zero_message(state, 200, "The ", " door is locked!");
+		} else {
+			strncpy(msg, "The ", ZOO_LEN_MESSAGE);
+			strncat(msg, zoo_color_names[key], ZOO_LEN_MESSAGE);
+			strncat(msg, " door is locked!", ZOO_LEN_MESSAGE);
+			zoo_display_message(state, 200, msg);
+		}
 		zoo_sound_queue_const(&(state->sound), 3, "\x17\x01\x10\x01");
 	}
 }

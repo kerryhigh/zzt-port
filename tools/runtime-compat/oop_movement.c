@@ -31,6 +31,8 @@ static int16_t energizer_touch_state_outputs[18];
 static int16_t energizer_touch_sound_outputs[112];
 static int16_t terrain_touch_outputs[70];
 static int16_t door_touch_sound_outputs[17 * 23];
+static int16_t door_touch_message_outputs[17 * 62];
+static int16_t black_key_message_outputs[2 * 63];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
@@ -3673,6 +3675,30 @@ static int check_black_key_gems_alias(void) {
 		0x40, 0x04
 	};
 	static const uint8_t locked_door_sound[] = { 0x17, 0x01, 0x10, 0x01 };
+	static const uint8_t black_key_collected_message[58] = {
+		0x59, 0x6F, 0x75, 0x20, 0x6E, 0x6F, 0x77, 0x20, 0x68, 0x61,
+		0x76, 0x65, 0x20, 0x74, 0x68, 0x65, 0x20, 0x2E, 0x2D, 0x05,
+		0x2E, 0x2E, 0x2E, 0x2E, 0x5C, 0x04, 0x42, 0x6C, 0x75, 0x65,
+		0x00, 0x00, 0x00, 0x00, 0x05, 0x47, 0x72, 0x65, 0x65, 0x6E,
+		0x00, 0x00, 0x00, 0x04, 0x43, 0x79, 0x61, 0x6E, 0x00, 0x00,
+		0x00, 0x00, 0x03, 0x52, 0x65, 0x64, 0x00, 0x00
+	};
+	static const uint8_t black_key_duplicate_message[58] = {
+		0x59, 0x6F, 0x75, 0x20, 0x61, 0x6C, 0x72, 0x65, 0x61, 0x64,
+		0x79, 0x20, 0x68, 0x61, 0x76, 0x65, 0x20, 0x61, 0x20, 0x2E,
+		0x2D, 0x05, 0x2E, 0x2E, 0x2E, 0x2E, 0x5C, 0x04, 0x42, 0x6C,
+		0x75, 0x65, 0x00, 0x00, 0x00, 0x00, 0x05, 0x47, 0x72, 0x65,
+		0x65, 0x6E, 0x00, 0x00, 0x00, 0x04, 0x43, 0x79, 0x61, 0x6E,
+		0x00, 0x00, 0x00, 0x00, 0x03, 0x52, 0x65, 0x64
+	};
+	static const uint8_t black_door_message[58] = {
+		0x54, 0x68, 0x65, 0x20, 0x2E, 0x2D, 0x05, 0x2E, 0x2E, 0x2E,
+		0x2E, 0x5C, 0x04, 0x42, 0x6C, 0x75, 0x65, 0x00, 0x00, 0x00,
+		0x00, 0x05, 0x47, 0x72, 0x65, 0x65, 0x6E, 0x00, 0x00, 0x00,
+		0x04, 0x43, 0x79, 0x61, 0x6E, 0x00, 0x00, 0x00, 0x00, 0x03,
+		0x52, 0x65, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x50,
+		0x20, 0x64, 0x6F, 0x6F, 0x72, 0x20, 0x69, 0x73
+	};
 	int16_t dx = 2;
 	int16_t dy = -1;
 
@@ -3688,8 +3714,9 @@ static int check_black_key_gems_alias(void) {
 	zoo_element_defs[ZOO_E_KEY].touch_func(&state, 11, 10, 0, &dx, &dy);
 	if (state.world.info.gems != 0x01FA) return 1;
 	if (state.board.tiles[11][10].element != ZOO_E_EMPTY) return 2;
-	if (state.board.info.io_message_length != 27
-		|| strcmp(state.board.info.message, "You now have the Black key.") != 0) return 3;
+	if (state.board.info.io_message_length != sizeof(black_key_collected_message)
+		|| memcmp(state.board.info.message, black_key_collected_message, sizeof(black_key_collected_message)) != 0
+		|| memcmp(state.board.info.io_message_data, black_key_collected_message, sizeof(black_key_collected_message)) != 0) return 3;
 	if (state.sound.current_priority != 2 || state.sound.buffer_len != sizeof(collect_sound)
 		|| memcmp(state.sound.buffer, collect_sound, sizeof(collect_sound)) != 0) return 4;
 	if (sidebar_update_count != 1 || sidebar_update_flags != ZOO_SIDEBAR_UPDATE_KEYS) return 5;
@@ -3709,8 +3736,9 @@ static int check_black_key_gems_alias(void) {
 	zoo_element_defs[ZOO_E_KEY].touch_func(&state, 11, 10, 0, &dx, &dy);
 	if (state.world.info.gems != 0x02FA
 		|| state.board.tiles[11][10].element != ZOO_E_KEY) return 10;
-	if (state.board.info.io_message_length != 29
-		|| strcmp(state.board.info.message, "You already have a Black key!") != 0) return 11;
+	if (state.board.info.io_message_length != sizeof(black_key_duplicate_message)
+		|| memcmp(state.board.info.message, black_key_duplicate_message, sizeof(black_key_duplicate_message)) != 0
+		|| memcmp(state.board.info.io_message_data, black_key_duplicate_message, sizeof(black_key_duplicate_message)) != 0) return 11;
 	if (state.sound.current_priority != 2 || state.sound.buffer_len != sizeof(duplicate_sound)
 		|| memcmp(state.sound.buffer, duplicate_sound, sizeof(duplicate_sound)) != 0) return 12;
 	if (sidebar_update_count != 0) return 13;
@@ -3724,8 +3752,9 @@ static int check_black_key_gems_alias(void) {
 	zoo_element_defs[ZOO_E_DOOR].touch_func(&state, 11, 10, 0, &dx, &dy);
 	if (state.world.info.gems != 0x00FA
 		|| state.board.tiles[11][10].element != ZOO_E_DOOR) return 15;
-	if (state.board.info.io_message_length != 25
-		|| strcmp(state.board.info.message, "The Black door is locked!") != 0) return 16;
+	if (state.board.info.io_message_length != sizeof(black_door_message)
+		|| memcmp(state.board.info.message, black_door_message, sizeof(black_door_message)) != 0
+		|| memcmp(state.board.info.io_message_data, black_door_message, sizeof(black_door_message)) != 0) return 16;
 	if (state.sound.current_priority != 3 || state.sound.buffer_len != sizeof(locked_door_sound)
 		|| memcmp(state.sound.buffer, locked_door_sound, sizeof(locked_door_sound)) != 0) return 17;
 	if (sidebar_update_count != 0) return 18;
@@ -3744,8 +3773,9 @@ static int check_black_key_gems_alias(void) {
 	if (state.world.info.gems != 0x00FA) return 20;
 	if (state.board.tiles[11][10].element != ZOO_E_EMPTY
 		|| state.board.tiles[11][10].color != 0x05) return 21;
-	if (state.board.info.io_message_length != 27
-		|| strcmp(state.board.info.message, "The Black door is now open.") != 0) return 22;
+	if (state.board.info.io_message_length != sizeof(black_door_message)
+		|| memcmp(state.board.info.message, black_door_message, sizeof(black_door_message)) != 0
+		|| memcmp(state.board.info.io_message_data, black_door_message, sizeof(black_door_message)) != 0) return 22;
 	if (state.sound.current_priority != 3 || state.sound.buffer_len != sizeof(door_sound)
 		|| memcmp(state.sound.buffer, door_sound, sizeof(door_sound)) != 0) return 23;
 	if (sidebar_update_count != 1 || sidebar_update_flags != ZOO_SIDEBAR_UPDATE_KEYS) return 24;
@@ -3825,12 +3855,14 @@ static int check_colored_key_indices(void) {
 	return 0;
 }
 
-static void capture_door_touch_sound_case(int16_t *out, int case_id, int key_index,
-		int opened, int16_t gems) {
+static void capture_door_touch_sound_case(int16_t *out, int16_t *message_out,
+		int case_id, int key_index, int opened, int16_t gems) {
 	int16_t dx = 0;
 	int16_t dy = 0;
 	int wrong_key = (key_index % 7) + 1;
 	int key_after;
+	int message_length;
+	uint8_t message_snapshot[58];
 	int i;
 
 	reset_movement_state("");
@@ -3843,8 +3875,9 @@ static void capture_door_touch_sound_case(int16_t *out, int case_id, int key_ind
 			state.world.info.io_key_bytes[key_index - 1] = 1;
 		}
 	}
-	state.board.tiles[10][10].element = ZOO_E_DOOR;
-	state.board.tiles[10][10].color = (uint8_t) (key_index << 4);
+	/* Keep the probe door beside the test object's stat at (10,10). */
+	state.board.tiles[11][10].element = ZOO_E_DOOR;
+	state.board.tiles[11][10].color = (uint8_t) (key_index << 4);
 	state.func_draw_sidebar = test_sidebar_update;
 	sidebar_update_count = 0;
 	sidebar_update_flags = 0;
@@ -3852,8 +3885,11 @@ static void capture_door_touch_sound_case(int16_t *out, int case_id, int key_ind
 	state.sound.is_playing = false;
 	state.sound.buffer_len = 0;
 	memset(state.sound.buffer, 0, sizeof(state.sound.buffer));
-	zoo_element_defs[ZOO_E_DOOR].touch_func(&state, 10, 10, 0, &dx, &dy);
-
+	zoo_element_defs[ZOO_E_DOOR].touch_func(&state, 11, 10, 0, &dx, &dy);
+	message_length = state.board.info.io_message_length;
+	for (i = 0; i < 58; i++) {
+		message_snapshot[i] = i < message_length ? (uint8_t) state.board.info.message[i] : 0;
+	}
 	if (key_index == 0) {
 		key_after = (state.world.info.gems & 0xFF00) != 0;
 	} else {
@@ -3862,7 +3898,7 @@ static void capture_door_touch_sound_case(int16_t *out, int case_id, int key_ind
 	*out++ = (int16_t) case_id;
 	*out++ = (int16_t) key_index;
 	*out++ = (int16_t) opened;
-	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[11][10].element;
 	*out++ = state.world.info.gems;
 	*out++ = (int16_t) key_after;
 	*out++ = state.board.info.io_message_length;
@@ -3871,30 +3907,82 @@ static void capture_door_touch_sound_case(int16_t *out, int case_id, int key_ind
 	for (i = 0; i < 14; i++) {
 		*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
 	}
+	*message_out++ = (int16_t) case_id;
+	*message_out++ = (int16_t) key_index;
+	*message_out++ = (int16_t) opened;
+	*message_out++ = message_length;
+	for (i = 0; i < 58; i++) {
+		*message_out++ = message_snapshot[i];
+	}
 }
 
 int32_t run_door_touch_sound_capture_checks(void) {
 	int16_t *out = door_touch_sound_outputs;
+	int16_t *message_out = door_touch_message_outputs;
 	int case_id = 1;
 	int key;
 
-	capture_door_touch_sound_case(out, case_id++, 0, 0, 1);
+	capture_door_touch_sound_case(out, message_out, case_id++, 0, 0, 1);
 	out += 23;
-	capture_door_touch_sound_case(out, case_id++, 0, 1, 257);
+	message_out += 62;
+	capture_door_touch_sound_case(out, message_out, case_id++, 0, 1, 257);
 	out += 23;
-	capture_door_touch_sound_case(out, case_id++, 0, 1, 513);
+	message_out += 62;
+	capture_door_touch_sound_case(out, message_out, case_id++, 0, 1, 513);
 	out += 23;
+	message_out += 62;
 	for (key = 1; key <= 7; key++) {
-		capture_door_touch_sound_case(out, case_id++, key, 0, 1);
+		capture_door_touch_sound_case(out, message_out, case_id++, key, 0, 1);
 		out += 23;
-		capture_door_touch_sound_case(out, case_id++, key, 1, 1);
+		message_out += 62;
+		capture_door_touch_sound_case(out, message_out, case_id++, key, 1, 1);
 		out += 23;
+		message_out += 62;
 	}
 	return 0;
 }
 
 uint32_t door_touch_sound_output_ptr(void) {
 	return (uint32_t) (uintptr_t) door_touch_sound_outputs;
+}
+
+uint32_t door_touch_message_output_ptr(void) {
+	return (uint32_t) (uintptr_t) door_touch_message_outputs;
+}
+
+static void capture_black_key_message_case(int16_t *out, int case_id, int duplicate) {
+	int16_t dx = 0;
+	int16_t dy = 0;
+	int16_t gems = duplicate ? 257 : 1;
+	int i;
+
+	reset_movement_state("");
+	state.world.info.gems = gems;
+	state.board.tiles[11][10].element = ZOO_E_KEY;
+	state.board.tiles[11][10].color = 0;
+	state.func_draw_sidebar = test_sidebar_update;
+	zoo_element_defs[ZOO_E_KEY].touch_func(&state, 11, 10, 0, &dx, &dy);
+	*out++ = (int16_t) case_id;
+	*out++ = (int16_t) duplicate;
+	*out++ = state.world.info.gems;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.info.io_message_length;
+	for (i = 0; i < 58; i++) {
+		*out++ = i < state.board.info.io_message_length
+			? (uint8_t) state.board.info.message[i] : 0;
+	}
+}
+
+int32_t run_black_key_message_capture_checks(void) {
+	int16_t *out = black_key_message_outputs;
+	capture_black_key_message_case(out, 1, 0);
+	out += 63;
+	capture_black_key_message_case(out, 2, 1);
+	return 0;
+}
+
+uint32_t black_key_message_output_ptr(void) {
+	return (uint32_t) (uintptr_t) black_key_message_outputs;
 }
 
 static int check_scroll_touch_default_title(void) {

@@ -713,8 +713,10 @@ void zoo_stat_move(zoo_state *state, int16_t stat_id, int16_t new_x, int16_t new
 	}
 }
 
-void zoo_display_message(zoo_state *state, int16_t duration, char *message) {
+void zoo_display_message_bytes(zoo_state *state, int16_t duration,
+		const char *message, size_t message_length) {
 	int i;
+	if (message_length > ZOO_LEN_MESSAGE) message_length = ZOO_LEN_MESSAGE;
 
 	i = zoo_stat_get_id(state, 0, 0);
 	if (i != -1) {
@@ -722,14 +724,19 @@ void zoo_display_message(zoo_state *state, int16_t duration, char *message) {
 		zoo_board_draw_border(state);
 	}
 
-	if (message[0] != '\0') {
+	if (message_length != 0) {
 		zoo_stat_add(state, 0, 0, ZOO_E_MESSAGE_TIMER, 0, 1, &zoo_stat_template_default);
 		state->board.stats[state->board.stat_count].p2 = duration / (state->tick_duration + 1);
 		zoo_io_pstring_assign_pascal(state->board.info.message, ZOO_LEN_MESSAGE,
 			state->board.info.io_message_data, &state->board.info.io_message_length,
-			&state->board.info.io_message_valid, message,
-			strnlen(message, ZOO_LEN_MESSAGE));
+			&state->board.info.io_message_valid, message, message_length);
 	}
+}
+
+void zoo_display_message(zoo_state *state, int16_t duration, char *message) {
+	size_t message_length = 0;
+	while (message_length < ZOO_LEN_MESSAGE && message[message_length] != '\0') message_length++;
+	zoo_display_message_bytes(state, duration, message, message_length);
 }
 
 void zoo_board_damage_stat(zoo_state *state, int16_t stat_id) {
