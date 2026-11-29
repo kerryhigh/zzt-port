@@ -920,7 +920,9 @@
         "tools/pascal-compat/compare-bear-tick.js",
         "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
         "tools/pascal-compat/verify.ps1::BearTickOnly",
-        "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
+        "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -1281,7 +1283,7 @@
           }
         }
       },
-      "verification_result": "Partial D/DP evidence: the focused callback subset compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks. ElementBombTick compares 6/6 and 138/138; BulletTick 11/11 and 352/352; BombTouch 3/3 and 84/84; Energizer broadcast/first/repeat 3/3 and 484/484, including multiple ALL:ENERGIZE recipients and all three logical sound queues. Two fixture setup issues and one test-export issue are disclosed and corrected; all 16 comparable focused differentials pass with zero unexplained engine differences. Callback origin behavior is source-derived, and duplicator/board-edge chains remain for integrated verification. Authentic shipped ZZT.EXE comparison, remaining callbacks, and integrated interaction coverage remain open. A separate Bear tick D/DP probe now matches 4/4 routes and 28/28 captured integers (24 behavioral fields plus row IDs); player/breakable attacks remain open. No clean-suite or E2-10 credit is added. E2-04-AC003 remains partial; no clean-suite or E2-10 credit is added.",
+      "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1701,7 +1703,7 @@
       "id": "E2-06-AC002",
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
-      "requirement": "Include allocation request sizes 0, 1, 26–70, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
+      "requirement": "Include allocation request sizes 0, 1, 26\u201370, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:185",
       "status": "pending",
       "evidence_class": null,
@@ -1769,7 +1771,7 @@
       "id": "E2-07-AC001",
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
-      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0–255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
+      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0\u2013255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:206",
       "status": "complete",
       "evidence_class": "D+DP",
@@ -2624,7 +2626,7 @@
       "id": "E2-08-AC002",
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
-      "requirement": "Cover the 80×25 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
+      "requirement": "Cover the 80\u00d725 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:218",
       "status": "partial",
       "evidence_class": "D+DP",
@@ -3950,7 +3952,7 @@
       "id": "E2-10-AC004",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "Compare world and board fields, all 60×25 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
+      "requirement": "Compare world and board fields, all 60\u00d725 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:228",
       "status": "complete",
       "evidence_class": "DP",
@@ -4000,7 +4002,7 @@
       "id": "E2-10-AC005",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as “visual only” when engine state/events differ.",
+      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as \u201cvisual only\u201d when engine state/events differ.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:229",
       "status": "complete",
       "evidence_class": "I",
@@ -5098,11 +5100,47 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:165"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bear_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+          "tools/pascal-compat/compare-bear-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
+          "tools/pascal-compat/verify.ps1::BearTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-bear-tick/BEARPROB.OUT",
+          "bytes": 213,
+          "sha256": "71C26A7DF8C80237BE52AEB887C23397D3508D7E3364144CE3B1C6BF91846A1C",
+          "matched_cases": 6,
+          "total_cases": 6,
+          "production_fields_matched": 86,
+          "production_fields_total": 86,
+          "behavior_fields_matched": 80,
+          "behavior_fields_total": 80,
+          "case_identifier_fields": 6,
+          "case_names": [
+            "horizontal_first",
+            "aligned_vertical",
+            "range_stop",
+            "solid_block",
+            "player_attack_nonlethal",
+            "breakable_attack"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "Six direct routes cover chase, threshold, solid stop, nonlethal player attack, and breakable attack. The Bear interaction is not yet in an E2-10 integrated fixture; authentic shipped ZZT.EXE comparison and lethal attack through this Bear path remain unverified.",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 197810,
+            "sha256": "D001066D30C65A27F0368B3EB10001EE19ECBBC83BEB649F917E1669A30BCB74"
+          }
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "partial: six direct Pascal/production routes match 86/86 captured integers. The covered movement, stop, nonlethal player-attack, and Breakable-attack routes are recorded; integrated replay, lethal attack through this Bear path, and authentic shipped ZZT.EXE remain open.",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
       {
@@ -7928,33 +7966,42 @@
           "tools/pascal-compat/compare-bear-tick.js",
           "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BearTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
+          "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
         ],
-        "verification_result": "partial: four direct reconstructed-Pascal/production cases match 28/28 captured integers (24 behavioral fields plus four row identifiers), covering horizontal-first chase, aligned vertical chase, out-of-range stop, and solid-block stop. Player-attack and breakable-attack branches, other interactions, integrated replay, and the authentic shipped executable remain open.",
+        "verification_result": "partial: six direct reconstructed-Pascal/production cases match 86/86 captured integers (80 behavioral fields plus six row identifiers): horizontal-first chase, aligned vertical chase, range stop, solid-block stop, nonlethal player attack, and Breakable attack. Integrated Bear interaction, lethal attack through this callback, other E2-04 callbacks, and authentic shipped executable comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bear_tick"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-bear-tick/BEARPROB.OUT",
-          "bytes": 69,
-          "sha256": "C7E40BD4BBFB00120C297C24F9309197C8AE7C7D9EEFB4FD4C6C10B06C173596",
-          "matched_cases": 4,
-          "total_cases": 4,
-          "production_fields_matched": 28,
-          "production_fields_total": 28,
-          "behavior_fields_matched": 24,
-          "behavior_fields_total": 24,
-          "case_identifier_fields": 4,
+          "bytes": 213,
+          "sha256": "71C26A7DF8C80237BE52AEB887C23397D3508D7E3364144CE3B1C6BF91846A1C",
+          "matched_cases": 6,
+          "total_cases": 6,
+          "production_fields_matched": 86,
+          "production_fields_total": 86,
+          "behavior_fields_matched": 80,
+          "behavior_fields_total": 80,
+          "case_identifier_fields": 6,
           "case_names": [
             "horizontal_first",
             "aligned_vertical",
             "range_stop",
-            "solid_block"
+            "solid_block",
+            "player_attack_nonlethal",
+            "breakable_attack"
           ],
           "comparison_class": "D+DP",
-          "limits": "Selected Bear stat coordinates, original tile element/color, and right-adjacent tile element/color only. Player and breakable attack branches and integrated interaction remain untested."
+          "limits": "Six direct routes cover chase, threshold, solid stop, nonlethal player attack, and breakable attack. The Bear interaction is not yet in an E2-10 integrated fixture; authentic shipped ZZT.EXE comparison and lethal attack through this Bear path remain unverified.",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 197810,
+            "sha256": "D001066D30C65A27F0368B3EB10001EE19ECBBC83BEB649F917E1669A30BCB74"
+          }
         },
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
         "last_evidence_date": "2026-11-29"
       },
       {
@@ -12505,9 +12552,15 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:171",
         "source_text": "if X <> Board.Stats[0].X then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+          "tools/pascal-compat/compare-bear-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+        ],
+        "verification_result": "D/DP true/false coverage: X-different horizontal/range/attack routes and X-aligned vertical route match the direct Pascal trace. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0172",
@@ -12519,9 +12572,15 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:172",
         "source_text": "if Difference(Y, Board.Stats[0].Y) <= (8 - P1) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+          "tools/pascal-compat/compare-bear-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+        ],
+        "verification_result": "D/DP true/false coverage: within-range horizontal/attack routes and the out-of-range P1 threshold route match the direct Pascal trace. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0178",
@@ -12533,9 +12592,15 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:178",
         "source_text": "if Difference(X, Board.Stats[0].X) <= (8 - P1) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+          "tools/pascal-compat/compare-bear-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+        ],
+        "verification_result": "D/DP true/false coverage: aligned vertical route and out-of-range P1 threshold route match the direct Pascal trace. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0188",
@@ -12547,9 +12612,15 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:188",
         "source_text": "if ElementDefs[Element].Walkable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+          "tools/pascal-compat/compare-bear-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+        ],
+        "verification_result": "D/DP walkable and non-walkable outcomes match: empty destinations move; Solid blocks and player/Breakable targets enter their source-defined routes. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0190",
@@ -12561,9 +12632,15 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:190",
         "source_text": "end else if (Element = E_PLAYER) or (Element = E_BREAKABLE) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+          "tools/pascal-compat/compare-bear-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+        ],
+        "verification_result": "D/DP coverage exercises both E_PLAYER and E_BREAKABLE arms plus the Solid non-match; complete BoardAttack state and sound results match the direct Pascal trace. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0205",

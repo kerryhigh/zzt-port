@@ -10341,7 +10341,7 @@
       "date": "2026-11-29",
       "acceptance_case": "E2-04-AC003",
       "callback": "ElementBearTick",
-      "result": "passed on committed tested source revision c2ec35c0fda1682b8febdef511a76ec865941fb8",
+      "result": "passed on committed tested source revision 9988aeed21269d229eb49ae0f7cafb6f4d1458d7",
       "evidence_class": "D+DP",
       "production_only_suite_class": "P",
       "direct_pascal_sessions": 1,
@@ -10352,47 +10352,52 @@
       "differential_exit_codes": [
         0
       ],
-      "cases_matched": 4,
-      "cases_total": 4,
-      "captured_integers_matched": 28,
-      "captured_integers_total": 28,
-      "behavior_fields_matched": 24,
-      "behavior_fields_total": 24,
-      "case_identifier_fields": 4,
+      "cases_matched": 6,
+      "cases_total": 6,
+      "captured_integers_matched": 86,
+      "captured_integers_total": 86,
+      "behavior_fields_matched": 80,
+      "behavior_fields_total": 80,
+      "case_identifier_fields": 6,
       "unexplained_differences": 0,
       "case_names": [
         "horizontal_first",
         "aligned_vertical",
         "range_stop",
-        "solid_block"
+        "solid_block",
+        "player_attack_nonlethal",
+        "breakable_attack"
       ],
       "direct_pascal_output": {
         "path": "build/pascal-compat-bear-tick/BEARPROB.OUT",
-        "bytes": 69,
-        "sha256": "C7E40BD4BBFB00120C297C24F9309197C8AE7C7D9EEFB4FD4C6C10B06C173596"
+        "bytes": 213,
+        "sha256": "71C26A7DF8C80237BE52AEB887C23397D3508D7E3364144CE3B1C6BF91846A1C"
       },
-      "tested_source_revision": "c2ec35c0fda1682b8febdef511a76ec865941fb8",
+      "tested_source_revision": "9988aeed21269d229eb49ae0f7cafb6f4d1458d7",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BearTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
       "toolchain": {
         "pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
-        "dosbox_x": "DOSBox-X build 2026.10.01; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "dosbox_x": "DOSBox-X executable FileVersion/ProductVersion 2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
         "node": "v22.19.0",
         "python": "3.13.7",
         "clang": "Android NDK clang 18.0.3; SHA-256 DCDDC0336730B1053998E305CC41B93614C62209ACB96B4875D44FC3A2B2D522"
       },
-      "open_branches": [
-        "player attack",
-        "breakable attack"
-      ],
+      "open_branches": [],
       "blocker_closed": false,
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
       "production_harness_module": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 196497,
-        "sha256": "D33F10494D5CAEF1798853A4DC38073619CA1B4E7E58603AF50C410CBC7C813E"
+        "bytes": 197810,
+        "sha256": "D001066D30C65A27F0368B3EB10001EE19ECBBC83BEB649F917E1669A30BCB74"
       },
-      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md"
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
+      "tested_source_tree_sha": "9e58d693f877ea6698885e7c59dd9bb580ba06aa",
+      "open_coverage": [
+        "integrated Bear interactions in the E2-10 replay corpus",
+        "lethal player attack through this Bear callback path",
+        "authentic shipped ZZT.EXE comparison"
+      ]
     }
   }
 }

@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1371**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1365**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -83,16 +83,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 15 | 3 | 205 |
+| Pascal routines | 223 | 16 | 3 | 204 |
 | Element callback routines | 58 | 12 | 0 | 46 |
-| Pascal branch sites | 991 | 32 | 12 | 947 |
+| Pascal branch sites | 991 | 37 | 12 | 942 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1371**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1365**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -439,10 +439,10 @@ Total unclassified source inventory entries: **1371**; explicitly excluded: **27
 
 ### Supplemental E2-04-AC003 Bear tick differential
 
-- Focused D/DP comparison: 4/4 cases and 28/28 captured integers (24 behavior fields plus 4 route identifiers); direct Pascal sessions 1, D/DP comparisons 1, unexplained differences 0. Runtime P suite exit: 0.
-- Tested source revision: `c2ec35c0fda1682b8febdef511a76ec865941fb8`. Result: passed on committed tested source revision c2ec35c0fda1682b8febdef511a76ec865941fb8. Player and breakable attack branches remain open; this probe adds no acceptance ID, clean-suite credit, E2-10 fixture credit, or blocker closure.
-- Toolchain: Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X build 2026.10.01; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6; Node v22.19.0; Python 3.13.7; Android NDK clang 18.0.3; SHA-256 DCDDC0336730B1053998E305CC41B93614C62209ACB96B4875D44FC3A2B2D522. Command: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BearTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'`.
-- Evidence: [`tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md`](tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md).
+- Focused D/DP comparison: 6/6 cases and 86/86 captured integers (80 behavior fields plus 6 route identifiers); direct Pascal sessions 1, D/DP comparisons 1, unexplained differences 0. Runtime P suite exit: 0.
+- Tested source revision: `9988aeed21269d229eb49ae0f7cafb6f4d1458d7` (tree `9e58d693f877ea6698885e7c59dd9bb580ba06aa`). Result: passed on committed tested source revision 9988aeed21269d229eb49ae0f7cafb6f4d1458d7. Direct Bear branches still open: none among the six captured routes; remaining coverage: integrated Bear interactions in the E2-10 replay corpus, lethal player attack through this Bear callback path, authentic shipped ZZT.EXE comparison. This probe adds no acceptance ID, clean-suite credit, E2-10 fixture credit, or blocker closure.
+- Toolchain: Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X executable FileVersion/ProductVersion 2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6; Node v22.19.0; Python 3.13.7; Android NDK clang 18.0.3; SHA-256 DCDDC0336730B1053998E305CC41B93614C62209ACB96B4875D44FC3A2B2D522. Command: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BearTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'`.
+- Evidence: [`tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md`](tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md).
 
 ### Supplemental E2-08-AC003 SoundQueue matrix
 
