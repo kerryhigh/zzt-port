@@ -5,10 +5,10 @@
   ],
   "verification": {
     "date": "2026-11-28",
-    "root_revision": "45e5536d22e36c54b0398dc913c0dba0a2a53840",
+    "root_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run passed on local source commit 45e5536d22e36c54b0398dc913c0dba0a2a53840 (tree 1fc0e3839b75b55057784a40b2e8e80165586c76): 163 direct Pascal sessions (61 standard, 102 standalone), 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). Zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (tree 982789f0762d268474704252e85699197e1bf16c): 163 direct Pascal sessions (61 standard, 102 standalone), 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). DrawPlayerSurroundings directly matched 1,736 ordered cell writes / 6,958 event fields and 77/77 RNG/state fields. Zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
     "brd_short_read_probe": {
@@ -248,13 +248,13 @@
       "sessions": 163,
       "standard_programs": 61,
       "standalone_sessions": 102,
-      "session_result": "163 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 45e5536d22e36c54b0398dc913c0dba0a2a53840 (tree 1fc0e3839b75b55057784a40b2e8e80165586c76): 61 standard probes plus 102 standalone sessions, including E2-10 F01-F10."
+      "session_result": "163 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (tree 982789f0762d268474704252e85699197e1bf16c): 61 standard probes plus 102 standalone sessions, including E2-10 F01-F10 and the ordered DrawPlayerSurroundings cell capture."
     },
     "direct_differential_comparisons": {
       "configured": 87,
       "passed": 87,
       "failed": 0,
-      "result": "87/87 configured direct Pascal-to-production comparison invocations passed on local source commit 45e5536d22e36c54b0398dc913c0dba0a2a53840 (tree 1fc0e3839b75b55057784a40b2e8e80165586c76); this includes existing subsystem differentials and E2-10 F01-F10 at 238 checkpoints / 824,821 state fields / 169 logical cycles. No unexplained comparable mismatch."
+      "result": "87/87 configured direct Pascal-to-production comparison invocations passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (tree 982789f0762d268474704252e85699197e1bf16c); this includes the seven-seed DrawPlayerSurroundings differential at 1,736/1,736 ordered cell events and 6,958/6,958 event fields, existing subsystem comparisons, and E2-10 F01-F10 at 238 checkpoints / 824,821 state fields / 169 logical cycles. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -264,10 +264,10 @@
       "required_fixtures": 10,
       "completed_fixtures": 10,
       "prototype_name": "INTEGPRB: six zero-speed cycles with L0/S0/T1/C1-C6/T2-save/T3-reload/F0 checkpoints; same-Pascal-file load and round-trip save; not one of the ten fixtures",
-      "prototype_fields_compared": "variable: 3,473 at L0/S0/T2/T3/F0; 3,475 at T1 and each cycle",
-      "prototype_field_comparisons": 41690,
-      "oracle_output_size_bytes": 88305,
-      "oracle_output_sha256": "e302935a10fbcbabdc7d39ba44c99e2bcc9a6e05bdf7951b26c6833059f10efe",
+      "prototype_fields_compared": "variable: 3,476 at L0/S0/T2/T3/F0; 3,478 at T1 and each cycle",
+      "prototype_field_comparisons": 41726,
+      "oracle_output_size_bytes": 88377,
+      "oracle_output_sha256": "0c505a464a1fbbd5772809fd8aff50dfb1adfaa6b62a849e442bcc1015b045ba",
       "prototype_checkpoint_count": 12,
       "checkpoint_names": [
         "loaded initial state",
@@ -2266,12 +2266,13 @@
       "fixture_manifest": "tools/compatibility/integrated_replay_fixture_manifest.json",
       "verification_source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
       "verification_published_revision": "4c60433311ee02491cf53be02a6b019f3b4f6e2c",
-      "verification_source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017"
+      "verification_source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+      "prototype_comparison_note": "The total includes the 36 ordered cell-event fields, which are also detailed separately and are not added again to any milestone total."
     },
     "other_suites": {
       "serializer": "Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open.",
       "highscore": "passed; shared LibZoo table code compared against 16 direct Pascal outputs (one save, eight load/reset, seven add); 256 source-derived model rows; five Android CP437 adapter assertions",
-      "runtime": "Passed fresh on local source commit 05d15023eed608a0c4598fcb65456294ce821203; tools/runtime-compat/verify.ps1 exited 0 after rebuilding the NDK clang WASM production harnesses.",
+      "runtime": "Passed on the tested shared-engine/tooling tree associated with local source commit 55a4d241814a136b79726fcc022f7489fc74f36b; tools/runtime-compat/verify.ps1 exited 0 after rebuilding the production WASM harnesses. The full clean Pascal runner also exited 0.",
       "android_compat": "Passed after shared-source revision 29522c73662c1e8b029fff23ba29d5fc01297769; powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1 exited 0; all 256 CP437 bytes, colors, blink phases, monochrome mapping, and DOS keyboard mapping passed.",
       "android_build": "Passed on source commit 05d15023eed608a0c4598fcb65456294ce821203; gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug; exit 0; 38 actionable tasks (7 executed, 31 up-to-date); CMake built arm64-v8a and x86_64. No device test. Non-fatal sandbox metrics-settings permission and Android SDK XML-version warnings did not prevent the build.",
       "windows_ctest": "Passed on source commit 05d15023eed608a0c4598fcb65456294ce821203; powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1; exit 0; Release x64 targets built; CTest 3/3 passed: Win32 engine I/O/80x25, sharp-bilinear integer/fractional scaling, and Pascal drum timing."
@@ -2379,7 +2380,8 @@
       "Supplemental E2-02/E2-03 missing-trailing-board title route passed on local harness commit 56591f28d6d8b739de8b09a8f690ac2124ddf2a2 (published mirror 1b2960a6fd702b45a4e3c67e85fe50fa417783e6): original GameTitleLoop W selection, WorldLoad, P play, one paused cycle, and return-to-title matched 10,278/10,278 state fields across three checkpoints against production on the same 1,649-byte fixture. Current board 0 is complete; absent board 1 is not opened. Focused run used DOSBox-X file version 2022.09.0; it is separate from the last clean suite and adds no clean-suite, E2-10, or acceptance closure credit.",
       "Supplemental E2-02/E2-03 missing-current-board W/P route passed in the full clean run on local checkpoint b2a2b55c65dc13aa8858b9e0afd6f86c0090682b (tree 9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017, public mirror 4c60433311ee02491cf53be02a6b019f3b4f6e2c): original GameTitleLoop selected CurrentBoard=1 from a 1,649-byte truncated fixture, opened the missing zero-length board, executed one paused cycle, and returned to title. Pascal and production matched 36/36 defined world/game fields over P/C/T. Pascal's 12-byte stale `Title screen` board name at P/C and state sourced past EOF are excluded as allocator-dependent; no acceptance status or E2-10 count changed. Full suite: 163 direct Pascal sessions, 87/87 direct comparisons, E2-10 F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0.",
       "E2-08-AC004 completed on local commit 7eea238065d3bce1db584fafc9bad8831f6665cc (published mirror aff820546816e1fa0dc5cc9edee3f5c4fdd84079): direct Pascal/production comparison matched all 144 Player state and virtual-cell write fields across 18 routes, including all 14 CurrentTick residues, energizer expiry, both normal-reset predicates, and stable no-redraw. The clean suite passed 163 direct Pascal sessions, 87/87 comparisons, and the fixed F01-F10 corpus. E2-08 remains open; the frozen inventory remains at 54 cases.",
-      "E2-08-AC001 completed on source-tested local root 45e5536d22e36c54b0398dc913c0dba0a2a53840 (tree 1fc0e3839b75b55057784a40b2e8e80165586c76): platform-neutral Pascal VideoWriteText and shared LibZoo func_write capture paths are exercised by existing F01-F10 event comparisons. A temporary x<80 capture was classified as sidebar frontend output (Pascal SidebarClearLine versus LibZoo semantic update flags), not an engine mismatch; it received no clean-suite or fixture credit. Clean verification passed 163 direct Pascal sessions, 87/87 comparisons, and F01-F10 at 238 checkpoints / 824,821 fields / 169 cycles. Frozen inventory remains 54 cases."
+      "E2-08-AC001 completed on source-tested local root 45e5536d22e36c54b0398dc913c0dba0a2a53840 (tree 1fc0e3839b75b55057784a40b2e8e80165586c76): platform-neutral Pascal VideoWriteText and shared LibZoo func_write capture paths are exercised by existing F01-F10 event comparisons. A temporary x<80 capture was classified as sidebar frontend output (Pascal SidebarClearLine versus LibZoo semantic update flags), not an engine mismatch; it received no clean-suite or fixture credit. Clean verification passed 163 direct Pascal sessions, 87/87 comparisons, and F01-F10 at 238 checkpoints / 824,821 fields / 169 cycles. Frozen inventory remains 54 cases.",
+      "E2-08-AC002 partial D/DP checkpoint passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (published mirror cbef8d19c2e9da61fb7a5457cfcea983dc830805): the seven-seed DrawPlayerSurroundings probe matched 1,736/1,736 ordered playfield writes, 6,958/6,958 event fields, and 77/77 RNG/state fields. Full clean suite passed 163 direct Pascal sessions, 87/87 direct comparisons, and F01-F10 (238 checkpoints / 824,821 state fields / 169 cycles), with zero unexplained mismatches. Broad message-row and text-window coverage remains open; no E2-10 fixture credit; the frozen inventory remains 54 cases."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2449,7 +2451,7 @@
     "latest_attempt": {
       "date": "2026-11-28",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
-      "source_revision": "45e5536d22e36c54b0398dc913c0dba0a2a53840",
+      "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
       "full_pascal_runner_exit_code": 0,
       "direct_pascal_sessions_passed": 163,
       "configured_differentials_passed": 87,
@@ -2471,7 +2473,7 @@
       "integrated_save_classified_positions": 256,
       "integrated_save_classified_differences": 0,
       "integrated_save_differential_exit_code": 0,
-      "integrated_transition_count": 0,
+      "integrated_transition_count": 169,
       "integrated_generated_save_stable_bytes_matched": 610,
       "integrated_loaded_roundtrip_preserved_bytes_matched": 858,
       "integrated_loaded_roundtrip_pointer_positions_classified": 8,
@@ -3505,7 +3507,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-cp437-strings.md"
       },
-      "verified_tree_sha": "04e208dd1c91fd21b8bab37968c1ec926a53a20d",
+      "verified_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
       "brd_transfer_cases_passed": 6,
       "integrated_fixture_ids_completed": [
         "E2-10-F01",
@@ -3522,8 +3524,8 @@
       "integrated_logical_cycles": 169,
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "The prior short-header run printed 149 because the former standalone count formula used +94. The formula is now +95, and this clean run printed the manifest-backed total of 150 (55 standard + 95 standalone); no test behavior or expected result changed.",
-      "local_source_revision": "7eea238065d3bce1db584fafc9bad8831f6665cc",
-      "source_tree_sha": "1fc0e3839b75b55057784a40b2e8e80165586c76",
+      "local_source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
+      "source_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -3622,13 +3624,13 @@
         "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-short-payload.md"
       },
-      "integrated_fixture_count": 10,
+      "integrated_fixture_count": "10/10",
       "probe_boundary_note": "The first expanded comparison inspected LibZoo's 1,159-byte private in-memory board buffer against Pascal's file-format record. That compared different representations. The corrected probe uses production WorldSave output and matches all 1,135 file-format bytes; no engine change or oracle-output adjustment was made.",
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
       "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
-      "published_revision": "aff820546816e1fa0dc5cc9edee3f5c4fdd84079",
-      "tree_sha": "04e208dd1c91fd21b8bab37968c1ec926a53a20d",
+      "published_revision": "cbef8d19c2e9da61fb7a5457cfcea983dc830805",
+      "tree_sha": "982789f0762d268474704252e85699197e1bf16c",
       "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (ANDROID_SDK_ROOT configured)",
       "draw_surroundings_rng_fields_matched": 77,
       "draw_surroundings_rng_fields_compared": 77,
@@ -3846,7 +3848,73 @@
       "android_build_command": "gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug",
       "android_build_exit_code": 0,
       "windows_build_command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
-      "windows_build_exit_code": 0
+      "windows_build_exit_code": 0,
+      "draw_surroundings_cell_differential": {
+        "date": "2026-11-28",
+        "acceptance_case": "E2-08-AC002",
+        "status": "partial_direct_cell_path_passed",
+        "evidence_class": "D+DP",
+        "pascal_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+        "production_probe": "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+        "comparator": "tools/pascal-compat/compare-draw-surroundings-rng.js",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "cell_events_compared": 1736,
+        "cell_events_matched": 1736,
+        "cell_event_fields_compared": 6958,
+        "cell_event_fields_matched": 6958,
+        "unexplained_mismatches": 0,
+        "overflow_cases": 0,
+        "coordinate_range": {
+          "x_min": 0,
+          "x_max_exclusive": 60,
+          "y_min": 0,
+          "y_max_exclusive": 25
+        },
+        "rng_fields_compared": 77,
+        "rng_fields_matched": 77,
+        "pascal_cell_output": {
+          "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+          "bytes": 21992,
+          "sha256": "ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d"
+        },
+        "pascal_rng_output": {
+          "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+          "bytes": 279,
+          "sha256": "67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005"
+        },
+        "production_capture_module": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 173114,
+          "sha256": "8515786bc6e96292350b228a0474bce6afe52aca42fce849d6d66354e25a4c91"
+        },
+        "controlled_setup": "WorldCreate-equivalent player state: health 100, player glyph 2, active player stat 0 only (StatCount=0); seven seeded cases; sidebar callback is a no-op service hook and playfield writes are captured.",
+        "clean_suite": {
+          "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
+          "source_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
+          "direct_pascal_sessions": 163,
+          "direct_differential_comparisons_passed": 87,
+          "direct_differential_comparisons_configured": 87,
+          "integrated_fixtures_completed": 10,
+          "integrated_checkpoints": 238,
+          "integrated_state_fields": 824821,
+          "integrated_logical_cycles": 169,
+          "unexplained_comparable_mismatches": 0,
+          "pascal_exit_code": 0,
+          "runtime_compatibility_exit_code": 0
+        },
+        "integrated_fixture_credit": false,
+        "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
+        "published_revision": "cbef8d19c2e9da61fb7a5457cfcea983dc830805",
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md"
+      }
     },
     "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. This public record omits its user-specific absolute path; identify the executable by the version and SHA-256 in toolchain.",
     "integrated_f08_fixture": {
@@ -5510,7 +5578,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "1fc0e3839b75b55057784a40b2e8e80165586c76",
+    "source_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5569,8 +5637,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "45e5536d22e36c54b0398dc913c0dba0a2a53840",
-    "verified_tree_sha": "1fc0e3839b75b55057784a40b2e8e80165586c76",
+    "local_source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
+    "verified_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -6703,7 +6771,7 @@
         "scope_note": "This call runs after SoundUninstall/VideoUninstall and only chooses a shutdown registration resource. The RNG choice is checked; resource-file reading, cell rendering, and key wait are presentation-adapter behavior outside Engine 2.0."
       }
     },
-    "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (ANDROID_SDK_ROOT configured)",
+    "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
     "randomize_time_seed_differential": {
       "acceptance_cases": [
         "E2-07-AC003"
@@ -6911,7 +6979,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "5e9eab5b2ff1c7e2ae31169a2904d0dad0e436cf",
+    "published_revision": "cbef8d19c2e9da61fb7a5457cfcea983dc830805",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -7370,6 +7438,72 @@
       "counted_as_acceptance_pass": false,
       "counted_as_unexplained_mismatch": false,
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md"
+    },
+    "draw_surroundings_cell_differential": {
+      "date": "2026-11-28",
+      "acceptance_case": "E2-08-AC002",
+      "status": "partial_direct_cell_path_passed",
+      "evidence_class": "D+DP",
+      "pascal_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+      "production_probe": "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+      "comparator": "tools/pascal-compat/compare-draw-surroundings-rng.js",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "cell_events_compared": 1736,
+      "cell_events_matched": 1736,
+      "cell_event_fields_compared": 6958,
+      "cell_event_fields_matched": 6958,
+      "unexplained_mismatches": 0,
+      "overflow_cases": 0,
+      "coordinate_range": {
+        "x_min": 0,
+        "x_max_exclusive": 60,
+        "y_min": 0,
+        "y_max_exclusive": 25
+      },
+      "rng_fields_compared": 77,
+      "rng_fields_matched": 77,
+      "pascal_cell_output": {
+        "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+        "bytes": 21992,
+        "sha256": "ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d"
+      },
+      "pascal_rng_output": {
+        "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+        "bytes": 279,
+        "sha256": "67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005"
+      },
+      "production_capture_module": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 173114,
+        "sha256": "8515786bc6e96292350b228a0474bce6afe52aca42fce849d6d66354e25a4c91"
+      },
+      "controlled_setup": "WorldCreate-equivalent player state: health 100, player glyph 2, active player stat 0 only (StatCount=0); seven seeded cases; sidebar callback is a no-op service hook and playfield writes are captured.",
+      "clean_suite": {
+        "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
+        "source_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
+        "direct_pascal_sessions": 163,
+        "direct_differential_comparisons_passed": 87,
+        "direct_differential_comparisons_configured": 87,
+        "integrated_fixtures_completed": 10,
+        "integrated_checkpoints": 238,
+        "integrated_state_fields": 824821,
+        "integrated_logical_cycles": 169,
+        "unexplained_comparable_mismatches": 0,
+        "pascal_exit_code": 0,
+        "runtime_compatibility_exit_code": 0
+      },
+      "integrated_fixture_credit": false,
+      "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
+      "published_revision": "cbef8d19c2e9da61fb7a5457cfcea983dc830805",
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md"
     }
   }
 }

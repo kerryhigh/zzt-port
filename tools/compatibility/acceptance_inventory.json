@@ -1974,12 +1974,19 @@
       "kind": "acceptance_requirement",
       "requirement": "Cover the 80×25 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:201",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_draw_player_surroundings",
+        "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+        "tools/pascal-compat/compare-draw-surroundings-rng.js"
+      ],
+      "oracle_output": "build/pascal-compat-verification/DRAWCEL.OUT (21,992 bytes, SHA-256 ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d); companion DRAWRNG.OUT (279 bytes, SHA-256 67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005); generated in ignored clean staging.",
+      "verification_result": "Partial D+DP: seven controlled seeds matched 1,736/1,736 ordered logical playfield writes and 6,958/6,958 event fields, plus 77/77 RNG/state fields; zero overflow and unexplained differences. The clean full suite passed 163 direct Pascal sessions, 87/87 configured comparisons, and E2-10 F01-F10 (238 checkpoints, 824821 state fields, 169 cycles). This covers only DrawPlayerSurroundings; message rows and text-window title/body/label-jump/append/close-restore paths remain outstanding. No E2-10 fixture credit.",
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
       "required_evidence_classes": [
         "D",
         "DP"
