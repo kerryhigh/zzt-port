@@ -5,10 +5,10 @@
   ],
   "verification": {
     "date": "2026-11-29",
-    "root_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+    "root_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run passed on local source commit 8f49a26fa29135e6532aa3da42a21a9aaa2c0877 (tree d348f77c1cc7c0151cead10ab6c67b0761f02d6e): 163 direct Pascal sessions (61 standard, 102 standalone), 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). DrawPlayerSurroundings matched 1,736 cell writes / 6,958 fields; the seven-case message-row differential matched 157 writes / 642 fields. Zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X verification passed on local source commit c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct Pascal sessions (64 standard, 103 standalone/fixture), 81/81 pinned direct outputs, 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). High-score byte/truncation matrix, serializer boundaries, runtime probes, and the expected divergence negative control passed. Zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
     "brd_short_read_probe": {
@@ -245,16 +245,16 @@
       "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64."
     },
     "direct_pascal": {
-      "sessions": 163,
-      "standard_programs": 61,
-      "standalone_sessions": 102,
-      "session_result": "163 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 8f49a26fa29135e6532aa3da42a21a9aaa2c0877 (tree d348f77c1cc7c0151cead10ab6c67b0761f02d6e): 61 standard probes plus 102 standalone sessions, including E2-10 F01-F10 and ordered DrawPlayerSurroundings and message-row cell captures."
+      "sessions": 167,
+      "standard_programs": 64,
+      "standalone_sessions": 103,
+      "session_result": "167 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 64 standard probes plus 103 standalone/fixture sessions."
     },
     "direct_differential_comparisons": {
       "configured": 87,
       "passed": 87,
       "failed": 0,
-      "result": "87/87 configured direct Pascal-to-production comparison invocations passed on local source commit 8f49a26fa29135e6532aa3da42a21a9aaa2c0877 (tree d348f77c1cc7c0151cead10ab6c67b0761f02d6e); this includes DrawPlayerSurroundings (1,736/1,736 ordered writes, 6,958/6,958 fields), message-timer row writes (157/157 events, 642/642 fields), and E2-10 F01-F10 at 238 checkpoints / 824,821 state fields / 169 logical cycles. No unexplained comparable mismatch."
+      "result": "87/87 configured direct Pascal-to-production comparison invocations passed on local source commit c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f); includes the ten E2-10 integrated fixtures at 238 checkpoints / 824,821 state fields / 169 logical cycles. Supplemental focused child runs are not double-counted. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2264,10 +2264,11 @@
         "fixture_corpus_completion_credit": 0
       },
       "fixture_manifest": "tools/compatibility/integrated_replay_fixture_manifest.json",
-      "verification_source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
-      "verification_published_revision": "4c60433311ee02491cf53be02a6b019f3b4f6e2c",
-      "verification_source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
-      "prototype_comparison_note": "The total includes the 36 ordered cell-event fields, which are also detailed separately and are not added again to any milestone total."
+      "verification_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+      "verification_published_revision": "acb8863cbaad4f96151f04c69424553b1a64b1b5",
+      "verification_source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+      "prototype_comparison_note": "The total includes the 36 ordered cell-event fields, which are also detailed separately and are not added again to any milestone total.",
+      "latest_clean_run_id": "2026-11-29-c785d2a-clean-suite"
     },
     "other_suites": {
       "serializer": "Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open.",
@@ -2414,9 +2415,10 @@
       "2026-11-29: Cross-referenced existing E2-10-F03 I evidence for first-time player Gem/Ammo pickups: actual Pascal GamePlayLoop and production zoo_tick, 12 checkpoints / 41,158 state fields, 7 sound events / 186 fields, 664 ordered cell writes / 2,656 fields, zero comparable differences. No fixture or acceptance credit added.",
       "2026-11-29 E2-04 inventory audit: mapped 27 frozen ElementPlayerTick branch rows to existing direct D/DP probes and F06/F07 integrated evidence, and linked the shared production callback. Thirteen PlayerTick branch rows remain unclassified. This is an evidence cross-reference only: no probe rerun, new acceptance case, fixture credit, or blocker closure.",
       "2026-11-29 E2-04: added PLAYERBR direct Pascal/production evidence for MaxShots=0, no-ammo, light-room Torch, zero-torch, and active-Torch message branches. The focused run passed 9/9 routes and 738/738 fields; runtime suite exit 0. Added the probe and pinned output to the default clean manifest. Six previously unclassified branch rows now have D/DP evidence; seven of 40 PlayerTick rows remain unclassified. Frozen 54 acceptance IDs, integrated fixture count, and blocker status are unchanged; full clean manifest rerun remains pending.",
-      "2026-11-29 E2-04 inventory cross-reference: mapped the four ElementPlayerTick time-limit branch rows to existing E2-07-AC004 direct D/DP evidence (16/16 checkpoints, 1,584/1,584 fields). No probe rerun or new comparison count was added. Three of 40 PlayerTick branch rows remain unclassified, all sound-gated movement; the frozen 54 acceptance IDs and blocker status are unchanged."
-    ,
-      "E2-04: added PLAYERMS direct Pascal/output-boundary D/DP evidence; 3/3 movement routes and 66/66 fields matched, runtime suite exit 0. All 40 PlayerTick branch rows now have classified evidence; frozen 54 cases and 2/11 blocker closure unchanged; clean manifest pending."],
+      "2026-11-29 E2-04 inventory cross-reference: mapped the four ElementPlayerTick time-limit branch rows to existing E2-07-AC004 direct D/DP evidence (16/16 checkpoints, 1,584/1,584 fields). No probe rerun or new comparison count was added. Three of 40 PlayerTick branch rows remain unclassified, all sound-gated movement; the frozen 54 acceptance IDs and blocker status are unchanged.",
+      "E2-04: added PLAYERMS direct Pascal/output-boundary D/DP evidence; 3/3 movement routes and 66/66 fields matched, runtime suite exit 0. All 40 PlayerTick branch rows now have classified evidence; frozen 54 cases and 2/11 blocker closure unchanged; clean manifest pending.",
+      "2026-11-29: Full clean Turbo Pascal 5.5/DOSBox-X verification passed at local source c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct sessions, 81/81 output pins, 87/87 configured comparisons, and all ten E2-10 fixtures (238 checkpoints / 824,821 state fields / 169 cycles). High-score, serializer, runtime, and expected-negative-control checks passed; zero unexplained comparable mismatches. No acceptance inventory status or blocker closure changed. See tools/compatibility/evidence/2026-11-29-clean-suite-c785d2a.md."
+    ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -2484,11 +2486,11 @@
       ]
     },
     "latest_attempt": {
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
-      "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+      "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
       "full_pascal_runner_exit_code": 0,
-      "direct_pascal_sessions_passed": 163,
+      "direct_pascal_sessions_passed": 167,
       "configured_differentials_passed": 87,
       "configured_differentials_failed": 0,
       "failure": null,
@@ -2498,7 +2500,7 @@
       "integrated_differential_exit_code": 0,
       "integrated_diagnostic_negative_control_exit_code": 0,
       "runtime_compatibility_exit_code": 0,
-      "status": "passed",
+      "status": "clean full Pascal/production suite passed",
       "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. The public record omits the user-specific absolute path and records the observed tool version and executable SHA-256.",
       "integrated_checkpoint_count": 238,
       "integrated_state_fields_compared": 824821,
@@ -3091,8 +3093,8 @@
       "accepted_abort_loop_fields_compared": 22,
       "accepted_abort_loop_differences": 0,
       "accepted_abort_loop_comparison_exit_code": 0,
-      "direct_pascal_standalone_sessions_passed": 102,
-      "direct_pascal_standard_programs_passed": 61,
+      "direct_pascal_standalone_sessions_passed": 103,
+      "direct_pascal_standard_programs_passed": 64,
       "title_refused_abort_return_comparison_exit_code": 0,
       "title_refused_abort_return_checkpoints": 3,
       "title_refused_abort_return_state_fields_compared": 10242,
@@ -3664,8 +3666,8 @@
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
       "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
-      "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
-      "tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
+      "published_revision": "acb8863cbaad4f96151f04c69424553b1a64b1b5",
+      "tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
       "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (ANDROID_SDK_ROOT configured)",
       "draw_surroundings_rng_fields_matched": 77,
       "draw_surroundings_rng_fields_compared": 77,
@@ -4034,9 +4036,14 @@
         "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
         "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
-      }
+      },
+      "direct_output_pins_passed": 81,
+      "direct_output_pins_total": 81,
+      "integrated_fixtures_required": 10,
+      "known_unexplained_comparable_mismatches": 0,
+      "clean_run_id": "2026-11-29-c785d2a-clean-suite"
     },
-    "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. This public record omits its user-specific absolute path; identify the executable by the version and SHA-256 in toolchain.",
+    "command_redaction_note": "The verification used an external DOSBox-X executable; the public record omits the user-specific absolute path and records its version and SHA-256.",
     "integrated_f08_fixture": {
       "fixture_id": "E2-10-F08",
       "result": "passed",
@@ -5698,7 +5705,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
+    "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5757,8 +5764,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
-    "verified_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
+    "local_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+    "verified_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -7099,7 +7106,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "e95c8bc217ffaa06046b80eb0995d0c4f67fac54",
+    "published_revision": "acb8863cbaad4f96151f04c69424553b1a64b1b5",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -10950,6 +10957,132 @@
           "already-playing"
         ],
         "rerun_count_note": "The focused command passed twice during implementation; reported counts represent the one unique probe and one differential, not duplicate coverage."
+      }
+    ],
+    "clean_verification_runs": [
+      {
+        "id": "2026-11-29-c785d2a-clean-suite",
+        "date": "2026-11-29",
+        "result": "passed",
+        "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+        "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+        "published_source_revision": "acb8863cbaad4f96151f04c69424553b1a64b1b5",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
+        "exit_code": 0,
+        "staging_directory": "build/pascal-compat-verification",
+        "direct_pascal": {
+          "sessions": 167,
+          "standard": 64,
+          "standalone_and_fixture": 103
+        },
+        "direct_output_pins": {
+          "passed": 81,
+          "total": 81
+        },
+        "configured_pascal_production_comparisons": {
+          "passed": 87,
+          "total": 87,
+          "failed": 0
+        },
+        "integrated_replay": {
+          "fixtures_passed": 10,
+          "fixtures_required": 10,
+          "checkpoint_count": 238,
+          "state_fields_compared": 824821,
+          "logical_cycle_checkpoints": 169,
+          "logical_cycle_state_fields_compared": 587560,
+          "fixture_results": [
+            {
+              "id": "E2-10-F01",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 41604
+            },
+            {
+              "id": "E2-10-F02",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 42414
+            },
+            {
+              "id": "E2-10-F03",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 41158
+            },
+            {
+              "id": "E2-10-F04",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 41940
+            },
+            {
+              "id": "E2-10-F05",
+              "result": "passed",
+              "checkpoints": 15,
+              "state_fields_compared": 51562
+            },
+            {
+              "id": "E2-10-F06",
+              "result": "passed",
+              "checkpoints": 126,
+              "state_fields_compared": 438702
+            },
+            {
+              "id": "E2-10-F07",
+              "result": "passed",
+              "checkpoints": 13,
+              "state_fields_compared": 44226
+            },
+            {
+              "id": "E2-10-F08",
+              "result": "passed",
+              "checkpoints": 17,
+              "state_fields_compared": 58328
+            },
+            {
+              "id": "E2-10-F09",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 40872
+            },
+            {
+              "id": "E2-10-F10",
+              "result": "passed",
+              "checkpoints": 7,
+              "state_fields_compared": 24015
+            }
+          ]
+        },
+        "high_score": {
+          "comparison_cases": 1606,
+          "bytes_matched": 1590,
+          "byte_differences": 0,
+          "truncation_cases": 1590,
+          "truncation_matrix_bytes": 2528100
+        },
+        "randomize_clock_probe": {
+          "seed_cases_matched": 10,
+          "distinct_seeds": 6,
+          "SetTime_readback_drift_over_0_50_seconds": 6,
+          "comparison_basis": "captured DOS GetTime before/after each call, retaining elapsed-time and distinct-seed checks"
+        },
+        "unexplained_comparable_mismatches": 0,
+        "acceptance_inventory_status_changes": 0,
+        "release_blockers_closed_by_this_run": 0,
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5; proprietary, excluded from repository",
+          "pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "2026.10.01",
+          "dosbox_x_executable_sha256": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "notes": [
+          "Focused child stages passed and are not added again to the 87 configured comparison count.",
+          "A missing-current-board title route exposed stale allocator-derived board-name bytes; this is an existing documented nondeterministic limitation and is excluded from defined-field equality.",
+          "The expected injected-ammo negative control reported its known first divergence; the Pascal oracle output hash remained unchanged."
+        ]
       }
     ]
   }
