@@ -8270,28 +8270,30 @@
           "tools/pascal-compat/compare-energizer-touch.js",
           "tools/runtime-compat/oop_movement.c::check_energizer_touch",
           "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
-          "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md"
         ],
-        "verification_result": "partial: first-use and repeat-pickup routes match 2/2 cases and 320/320 state, message, and logical sound fields. The repeat route verifies the MessageEnergizerNotShown false outcome and unchanged first message/timer stat. Other event recipients, touch origins, ordered screen writes, and integrated interactions remain open.",
+        "verification_result": "partial: first-use, repeat-pickup, and player-origin ALL:ENERGIZE broadcast routes match 3/3 cases and 484/484 state, message, and logical sound fields. Broadcast dispatch advances two unlocked matching recipients while preserving a locked match, a nonmatching stat, and the active message/timer stat. Source review confirms the callback ignores sourceStatId and deltas and all current source call paths pass zero. Duplicator/board-edge call chains, ordered screen writes, and integrated interactions remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-energizer-touch/ENERGY.OUT",
-          "bytes": 1002,
-          "sha256": "31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888",
-          "matched_cases": 2,
-          "total_cases": 2,
-          "production_fields_matched": 320,
-          "production_fields_total": 320,
+          "bytes": 1475,
+          "sha256": "B3D052D8320C36ABC4974E665820052070D332373728C9DD042EFD91F1443D00",
+          "matched_cases": 3,
+          "total_cases": 3,
+          "production_fields_matched": 484,
+          "production_fields_total": 484,
           "case_names": [
             "first-use",
-            "repeat-pickup"
+            "repeat-pickup",
+            "player-origin-broadcast"
           ],
           "comparison_class": "D+DP",
-          "limits": "One first pickup and one repeated pickup in the same controlled game state. Each compares 18 state fields, 30 active message bytes, and 112 logical sound bytes. Alternate event recipients, touch origins, ordered draw writes, device audio, and integrated interactions remain separate/open."
+          "limits": "Compares first and repeat pickup plus a player-origin broadcast to two unlocked matching stats, a locked matching stat, and a nonmatching stat. State/message/sound outputs total 484 fields including all three full 112-byte priority-9 queues. It does not replay the duplicator or board-edge call chains, compare ordered draw writes, or add E2-10 fixture credit."
         },
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md",
         "last_evidence_date": "2026-11-29"
       },
       {
