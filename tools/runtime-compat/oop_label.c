@@ -75,6 +75,7 @@ static char oop_line_output[256];
 static char oop_title_source[128];
 static int16_t oop_value_position_result;
 static int16_t oop_line_position_result;
+static int32_t oop_play_sound_outputs[5 * 265];
 static int16_t direction_random_values[4];
 static int direction_random_count;
 static int16_t direction_rnd_dx;
@@ -256,6 +257,21 @@ void *memset(void *destination, int value, size_t count) {
     size_t i;
     for (i = 0; i < count; i++) dst[i] = (uint8_t) value;
     return destination;
+}
+
+void *memmove(void *destination, const void *source, size_t count) {
+	uint8_t *dst = (uint8_t *) destination;
+	const uint8_t *src = (const uint8_t *) source;
+	if ((uintptr_t) dst < (uintptr_t) src) {
+		size_t i;
+		for (i = 0; i < count; i++) dst[i] = src[i];
+	} else if ((uintptr_t) dst > (uintptr_t) src) {
+		while (count > 0) {
+			count--;
+			dst[count] = src[count];
+		}
+	}
+	return destination;
 }
 
 size_t strlen(const char *text) {
@@ -1720,6 +1736,74 @@ int32_t run_oop_combat_and_play_checks(void) {
 	if (test_state.board.stats[1].cycle != 7) return 13;
 
 	return 0;
+}
+
+static int32_t run_oop_play_sound_case(int case_id, const char *source,
+	int16_t initial_priority, bool initial_playing, int16_t initial_buffer_pos,
+	int16_t initial_duration, const uint8_t *initial_buffer, int16_t initial_buffer_len,
+	bool block_queueing) {
+	int16_t position = 0;
+	int32_t *out = &oop_play_sound_outputs[case_id * 265];
+	int i;
+	size_t source_len = strlen(source);
+	if (source_len > INT16_MAX || initial_buffer_len < 0 || initial_buffer_len > 255) return 1;
+	memset(&test_state, 0, sizeof(test_state));
+	test_state.board.stat_count = 1;
+	test_state.board.stats[1].x = 10;
+	test_state.board.stats[1].y = 10;
+	test_state.board.stats[1].data = (char *) source;
+	test_state.board.stats[1].data_len = (int16_t) source_len;
+	zoo_sound_state_init(&test_state.sound);
+	test_state.sound.enabled = true;
+	test_state.sound.block_queueing = block_queueing;
+	test_state.sound.current_priority = initial_priority;
+	test_state.sound.is_playing = initial_playing;
+	test_state.sound.buffer_pos = initial_buffer_pos;
+	test_state.sound.duration_counter = initial_duration;
+	test_state.sound.buffer_len = initial_buffer_len;
+	for (i = 0; i < initial_buffer_len; i++) test_state.sound.buffer[i] = initial_buffer[i];
+	zoo_oop_execute(&test_state, 1, &position, "PLAY probe");
+	*out++ = case_id + 1;
+	*out++ = position;
+	*out++ = test_state.board.stats[1].cycle;
+	*out++ = test_state.sound.current_priority;
+	*out++ = test_state.sound.is_playing ? 1 : 0;
+	/* Normalize LibZoo's zero-based cursor to Pascal's one-based SoundBufferPos. */
+	*out++ = test_state.sound.buffer_pos + 1;
+	*out++ = test_state.sound.duration_counter;
+	*out++ = test_state.sound.buffer_len;
+	*out++ = test_state.sound.block_queueing ? 1 : 0;
+	*out++ = test_state.sound.enabled ? 1 : 0;
+	for (i = 0; i < 255; i++) *out++ = i < test_state.sound.buffer_len ? test_state.sound.buffer[i] : -1;
+	return 0;
+}
+
+int32_t run_oop_play_sound_checks(void) {
+	static const uint8_t active_buffer[] = {0x30, 1, 0x32, 1, 0x34, 1, 0x36, 1};
+	static const char *sources[] = {
+		"#PLAY CDE\r#CYCLE 7\r#END\r",
+		"#PLAY \r#CYCLE 7\r#END\r",
+		"#PLAY CDE\r#PLAY GHI\r#CYCLE 9\r#END\r",
+		"#PLAY GHI\r#CYCLE 5\r",
+		"#PLAY CDE\r#CYCLE 3\r"
+	};
+	int32_t result;
+	result = run_oop_play_sound_case(0, sources[0], -1, false, 0, 0, NULL, 0, false);
+	if (result) return 10 + result;
+	result = run_oop_play_sound_case(1, sources[1], -1, false, 0, 0, NULL, 0, false);
+	if (result) return 20 + result;
+	result = run_oop_play_sound_case(2, sources[2], -1, false, 0, 0, NULL, 0, false);
+	if (result) return 30 + result;
+	result = run_oop_play_sound_case(3, sources[3], 4, true, 2, 6,
+		active_buffer, sizeof(active_buffer), false);
+	if (result) return 40 + result;
+	result = run_oop_play_sound_case(4, sources[4], -1, false, 0, 0, NULL, 0, true);
+	if (result) return 50 + result;
+	return 0;
+}
+
+uint32_t oop_play_sound_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_play_sound_outputs;
 }
 
 static int run_oop_direction_case(const char *source, int16_t random_value,

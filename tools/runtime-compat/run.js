@@ -377,6 +377,10 @@ function pascalSoundParse(input) {
   if (oopCombatAndPlayResult !== 0) throw new Error(`OOP combat/PLAY command check returned ${oopCombatAndPlayResult}`);
   console.log('ZZT-OOP SHOOT/THROWSTAR/PLAY: projectile request directions and stop flow, plus production shot and tune queues');
 
+  const oopPlaySoundResult = oopInstance.exports.run_oop_play_sound_checks();
+  if (oopPlaySoundResult !== 0) throw new Error(`OOP PLAY sound path check returned ${oopPlaySoundResult}`);
+  console.log('ZZT-OOP PLAY sound producer: normal, empty, sequential append, active queue trim, and blocked cases captured');
+
   const oopDirectionResult = oopInstance.exports.run_oop_direction_parser_checks();
   if (oopDirectionResult !== 0) throw new Error(`OOP direction parser check returned ${oopDirectionResult}`);
   console.log('ZZT-OOP directions: aliases, flow/seek, recursive turns, random modifiers, and invalid tokens match Pascal');

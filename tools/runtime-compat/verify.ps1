@@ -235,6 +235,7 @@ $oopArgs = @(
 	'-Wl,--export=run_oop_send_capture_checks', '-Wl,--export=oop_send_capture_output_ptr',
 	'-Wl,--export=run_oop_flag_state_capture_checks', '-Wl,--export=oop_flag_capture_output_ptr',
 	'-Wl,--export=run_oop_combat_and_play_checks',
+	'-Wl,--export=run_oop_play_sound_checks', '-Wl,--export=oop_play_sound_output_ptr',
 	'-Wl,--export=run_oop_direction_parser_checks', '-Wl,--export=run_oop_tile_parser_checks',
 	'-Wl,--export=run_oop_place_tile_checks', '-Wl,--export=run_oop_line_reader_checks', '-Wl,--allow-undefined',
     '-Wl,--export=run_oop_value_from_input',
