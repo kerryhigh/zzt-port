@@ -613,6 +613,9 @@ def main() -> None:
         lines.extend(["", "## Supplemental focused direct runs", ""])
         for item in focused_differentials:
             toolchain = item.get("toolchain", {})
+            runtime_suite_summary = f"exit {item.get('runtime_suite_exit_code', 'not recorded')}"
+            if item.get("runtime_suite_rerun_for_this_record") is False:
+                runtime_suite_summary += " (reused from prior same-build run; not rerun)"
             published_revision = item.get("published_revision")
             published_suffix = (
                 f"; published [`{published_revision}`](https://github.com/kerryhigh/zzt-port/commit/{published_revision})"
@@ -634,7 +637,7 @@ def main() -> None:
                 f"{item.get('direct_differential_comparisons', 'not recorded')} passed; "
                 f"{item.get('cases_matched', 'not recorded')}/{item.get('cases_total', 'not recorded')} cases and "
                 f"{item.get('fields_matched', 'not recorded')}/{item.get('fields_total', 'not recorded')} fields matched; "
-                f"runtime suite exit {item.get('runtime_suite_exit_code', 'not recorded')}; source `{item.get('source_revision', 'not recorded')}`{published_suffix}; "
+                f"runtime suite {runtime_suite_summary}; source `{item.get('source_revision', 'not recorded')}`{published_suffix}; "
                 f"toolchain: {toolchain_summary}; no integrated fixture or blocker closure. "
                 f"[evidence]({item.get('evidence', 'not recorded')})."
             )

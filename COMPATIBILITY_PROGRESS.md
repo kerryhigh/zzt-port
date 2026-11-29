@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1292**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1289**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,15 +84,15 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 18 | 3 | 202 |
-| Element callback routines | 58 | 25 | 0 | 33 |
-| Pascal branch sites | 991 | 95 | 12 | 884 |
+| Element callback routines | 58 | 26 | 0 | 32 |
+| Pascal branch sites | 991 | 97 | 12 | 882 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1292**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1289**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -537,7 +537,8 @@ Total unclassified source inventory entries: **1292**; explicitly excluded: **27
 - 2026-11-29 E2-04 `[ElementPlayerTick MaxShots/ammo/Torch message branches]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 9/9 cases and 738/738 fields matched; runtime suite exit 0; source `83aca2a6ef94449be9f7fd53a48a2458108684ce`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-player-message-branches.md).
 - 2026-11-29 E2-04 `[ElementPlayerTick movement sound gates]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 3/3 cases and 66/66 fields matched; runtime suite exit 0; source `37076e0af8ba1fd70e9a81dd20ced65996f740b4`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-player-movement-sound.md).
 - 2026-11-29 E2-04 `[ElementDefaultTick, ElementDefaultTouch, ElementDefaultDraw]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 1/1 cases and 13/13 fields matched; runtime suite exit 0; source `53986ed22d14bd05818142592dc670d29ab816e2`; published [`665a50902cc661288fb76b51ab10335cc8c61893`](https://github.com/kerryhigh/zzt-port/commit/665a50902cc661288fb76b51ab10335cc8c61893); toolchain: TP 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md).
-- 2026-11-29 E2-04 `[ElementObjectTick, ElementObjectTouch (reused D output; fresh DP comparisons)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 2/2 passed; 8/8 cases and 68/68 fields matched; runtime suite exit 0; source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md).
-- 2026-11-29 E2-04 `[DrawPlayerSurroundings, ElementMessageTimerTick (reused D outputs; fresh DP comparisons)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 2/2 passed; 14/14 cases and 8643/8643 fields matched; runtime suite exit 0; source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md).
+- 2026-11-29 E2-04 `[ElementObjectTick, ElementObjectTouch (reused D output; fresh DP comparisons)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 2/2 passed; 8/8 cases and 68/68 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md).
+- 2026-11-29 E2-04 `[DrawPlayerSurroundings, ElementMessageTimerTick (reused D outputs; fresh DP comparisons)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 2/2 passed; 14/14 cases and 8643/8643 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md).
+- 2026-11-29 E2-04 `[ElementCentipedeHeadTick aligned-axis routes (reused D output; fresh DP comparison)]`: D+DP; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 2/2 cases and 34/34 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `53986ed22d14bd05818142592dc670d29ab816e2`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

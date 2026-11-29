@@ -8401,9 +8401,37 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:198"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIRNG.PAS",
+          "tools/pascal-compat/compare-centipede-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::CENTIRNG/compare-centipede-rng",
+          "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md"
+        ],
+        "verification_result": "Partial: the X-aligned and Y-aligned Random(10) routes match 34/34 numeric fields; other head movement, obstruction, follower, interaction, and callback branches remain open.",
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/CENTIRNG.OUT",
+          "bytes": 106,
+          "sha256": "C2C32868915988A0BD834E86FF690C5F38309B74CA453A15B19043A60921EC25",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 34,
+          "production_fields_total": 34,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_random_next"
+        ],
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCENTIPEDESEGMENTTICK",
@@ -13621,9 +13649,44 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:205",
         "source_text": "if (X = Board.Stats[0].X) and (Random(10) < P1) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIRNG.PAS",
+          "tools/pascal-compat/compare-centipede-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::CENTIRNG/compare-centipede-rng",
+          "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md"
+        ],
+        "verification_result": "Partial: true in the X-aligned case and false in the Y-aligned case; both outcomes match the direct Pascal output and production.",
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/CENTIRNG.OUT",
+          "bytes": 106,
+          "sha256": "C2C32868915988A0BD834E86FF690C5F38309B74CA453A15B19043A60921EC25",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 34,
+          "production_fields_total": 34,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_random_next"
+        ],
+        "branch_outcomes": {
+          "true_cases": [
+            1
+          ],
+          "false_cases": [
+            2
+          ]
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0208",
@@ -13635,9 +13698,46 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:208",
         "source_text": "end else if (Y = Board.Stats[0].Y) and (Random(10) < P1) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIRNG.PAS",
+          "tools/pascal-compat/compare-centipede-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::CENTIRNG/compare-centipede-rng",
+          "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md"
+        ],
+        "verification_result": "Partial: true in the Y-aligned case. The X-aligned case short-circuits at the preceding if; false remains unverified.",
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/CENTIRNG.OUT",
+          "bytes": 106,
+          "sha256": "C2C32868915988A0BD834E86FF690C5F38309B74CA453A15B19043A60921EC25",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 34,
+          "production_fields_total": 34,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_random_next"
+        ],
+        "branch_outcomes": {
+          "true_cases": [
+            2
+          ],
+          "false_cases": [],
+          "short_circuit_cases": [
+            1
+          ]
+        },
+        "remaining_outcome": "The false branch outcome is not covered."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0211",
