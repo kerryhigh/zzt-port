@@ -10499,6 +10499,59 @@
         "fixture_setup_corrections": "Corrected the Pascal probe trace condition for the vertical random step and seeded production (0,0) with the BoardCreate board-edge sentinel. Both were fixture/harness corrections, not engine differences.",
         "source_tree_sha": "124d01ac4b8af33391c0e35b3665b8e72b6b88db",
         "source_revision_note": "The tested production harness, Pascal probe, comparator, and runner are committed in this local revision; inventory, evidence, and report updates are documentation-only."
+      },
+      {
+        "id": "2026-11-29-e2-04-ruffian-tick-branches",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementRuffianTick",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 8,
+        "cases_total": 8,
+        "fields_matched": 272,
+        "fields_total": 272,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "source_revision": "4bd17a71d74dae48359bdee4d2d090fcad32c71c",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -RuffianTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+        "oracle_output": {
+          "path": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "bytes": 1353,
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 196843,
+          "sha256": "59B768B03FA9F1319CF64DCD0DF49C5855D5059CE72ABF86B1B291E390A498D8"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018; clang 18.0.3"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "fixture_names": [
+          "wake",
+          "move-retain",
+          "move-stop",
+          "sleep",
+          "wake-random",
+          "blocked",
+          "player-attack",
+          "unaligned-move"
+        ],
+        "fixture_setup_corrections": "Initialized TickSpeed=2 and TickTimeDuration=4 in the Pascal direct-callback fixture to match the production fixture and running-game duration used by DisplayMessage. The attack P2 value then matched; this was setup correction, not a production mismatch. Split the Pascal trace output into flushed smaller Write calls after an early trace truncation.",
+        "source_tree_sha": "c38999e45ed4e953ad4cf3c3bc081bad79458e49",
+        "source_revision_note": "The tested production harness, Pascal probe, comparator, static fixture, and runner are committed in this local revision; inventory and evidence updates are documentation-only."
       }
     ]
   }

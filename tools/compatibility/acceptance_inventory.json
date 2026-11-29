@@ -8793,9 +8793,48 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:131"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick",
+          "tools/pascal-compat/compare-ruffian-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_ruffian_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::RuffianTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md"
+        ],
+        "verification_result": "partial: 8/8 direct reconstructed-Pascal/production cases and 272/272 fields match. The callback probe covers wake/sleep, seek/random selection, aligned/unaligned movement, stop threshold, Solid block, and player attack. Logical sound queue, lethal damage, integrated gameplay, remaining interactions, and authentic shipped ZZT.EXE comparison remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "bytes": 1353,
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F",
+          "matched_cases": 8,
+          "total_cases": 8,
+          "production_fields_matched": 272,
+          "production_fields_total": 272,
+          "behavior_fields_matched": 264,
+          "behavior_fields_total": 264,
+          "case_identifier_fields": 8,
+          "case_names": [
+            "wake",
+            "move-retain",
+            "move-stop",
+            "sleep",
+            "wake-random",
+            "blocked",
+            "player-attack",
+            "unaligned-move"
+          ],
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 196843,
+            "sha256": "59B768B03FA9F1319CF64DCD0DF49C5855D5059CE72ABF86B1B291E390A498D8"
+          }
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTSCROLLTICK",
@@ -12626,9 +12665,47 @@
         "routine": "ElementRuffianTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:134",
         "source_text": "if (StepX = 0) and (StepY = 0) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick",
+          "tools/pascal-compat/compare-ruffian-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_ruffian_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::RuffianTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md"
+        ],
+        "verification_result": "D/DP true/false coverage: cases 1, 4, and 5 take the idle StepX/StepY path; cases 2, 3, 6, 7, and 8 take the moving path. All eight cases match 272/272 captured fields.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/RUFFPRB.PAS",
+          "direct_pascal_file": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "case_names": [
+            "wake",
+            "move-retain",
+            "move-stop",
+            "sleep",
+            "wake-random",
+            "blocked",
+            "player-attack",
+            "unaligned-move"
+          ],
+          "fields_matched": 272,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0135",
@@ -12640,9 +12717,47 @@
         "routine": "ElementRuffianTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:135",
         "source_text": "if (P2 + 8) <= Random(17) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick",
+          "tools/pascal-compat/compare-ruffian-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_ruffian_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::RuffianTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md"
+        ],
+        "verification_result": "D/DP true/false coverage: wake cases 1 and 5 pass the (P2+8) threshold; sleep case 4 fails it. The direct and production outcomes match.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/RUFFPRB.PAS",
+          "direct_pascal_file": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "case_names": [
+            "wake",
+            "move-retain",
+            "move-stop",
+            "sleep",
+            "wake-random",
+            "blocked",
+            "player-attack",
+            "unaligned-move"
+          ],
+          "fields_matched": 272,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0136",
@@ -12654,9 +12769,47 @@
         "routine": "ElementRuffianTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:136",
         "source_text": "if P1 >= Random(9) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick",
+          "tools/pascal-compat/compare-ruffian-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_ruffian_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::RuffianTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md"
+        ],
+        "verification_result": "D/DP true/false coverage: wake case 1 selects seek at the inclusive P1 boundary; case 5 selects random direction when P1=0 and Random(9)=1. Random calls and state match.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/RUFFPRB.PAS",
+          "direct_pascal_file": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "case_names": [
+            "wake",
+            "move-retain",
+            "move-stop",
+            "sleep",
+            "wake-random",
+            "blocked",
+            "player-attack",
+            "unaligned-move"
+          ],
+          "fields_matched": 272,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0142",
@@ -12668,9 +12821,47 @@
         "routine": "ElementRuffianTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:142",
         "source_text": "if ((Y = Board.Stats[0].Y) or (X = Board.Stats[0].X)) and (Random(9) <= P1) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick",
+          "tools/pascal-compat/compare-ruffian-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_ruffian_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::RuffianTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md"
+        ],
+        "verification_result": "D/DP alignment and threshold outcomes: aligned movement case 2 seeks; aligned case 3 declines seek when Random(9)>P1; unaligned case 8 skips Random(9) and moves. Direct Pascal confirms this Random call order, and production matches.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/RUFFPRB.PAS",
+          "direct_pascal_file": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "case_names": [
+            "wake",
+            "move-retain",
+            "move-stop",
+            "sleep",
+            "wake-random",
+            "blocked",
+            "player-attack",
+            "unaligned-move"
+          ],
+          "fields_matched": 272,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0147",
@@ -12682,9 +12873,47 @@
         "routine": "ElementRuffianTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:147",
         "source_text": "if Element = E_PLAYER then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick",
+          "tools/pascal-compat/compare-ruffian-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_ruffian_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::RuffianTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md"
+        ],
+        "verification_result": "D/DP true/false coverage: case 7 enters the Player attack branch; cases 2, 3, 6, and 8 take the non-player path. Health, message, timer, and tile state match.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/RUFFPRB.PAS",
+          "direct_pascal_file": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "case_names": [
+            "wake",
+            "move-retain",
+            "move-stop",
+            "sleep",
+            "wake-random",
+            "blocked",
+            "player-attack",
+            "unaligned-move"
+          ],
+          "fields_matched": 272,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0149",
@@ -12696,9 +12925,47 @@
         "routine": "ElementRuffianTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:149",
         "source_text": "end else if ElementDefs[Element].Walkable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick",
+          "tools/pascal-compat/compare-ruffian-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_ruffian_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::RuffianTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md"
+        ],
+        "verification_result": "D/DP true/false coverage: Empty destinations in cases 2, 3, and 8 take the walkable movement path; the Solid destination in case 6 takes the blocked path. Both outcomes match.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/RUFFPRB.PAS",
+          "direct_pascal_file": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "case_names": [
+            "wake",
+            "move-retain",
+            "move-stop",
+            "sleep",
+            "wake-random",
+            "blocked",
+            "player-attack",
+            "unaligned-move"
+          ],
+          "fields_matched": 272,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0151",
@@ -12710,9 +12977,47 @@
         "routine": "ElementRuffianTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:151",
         "source_text": "if (P2 + 8) <= Random(17) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick",
+          "tools/pascal-compat/compare-ruffian-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_ruffian_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::RuffianTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md"
+        ],
+        "verification_result": "D/DP true/false coverage after a walkable move: case 3 reaches the inclusive stop threshold and stops; cases 2 and 8 remain moving. The production callback matches Pascal.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/RUFFPRB.PAS",
+          "direct_pascal_file": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "case_names": [
+            "wake",
+            "move-retain",
+            "move-stop",
+            "sleep",
+            "wake-random",
+            "blocked",
+            "player-attack",
+            "unaligned-move"
+          ],
+          "fields_matched": 272,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0171",
