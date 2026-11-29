@@ -2160,9 +2160,9 @@
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
       "requirement": "Directly compare logical sound events (frequency, duration, priority, queue order, timer/stop boundary) for every source sound producer exercised by gameplay; sound device output remains excluded.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:202",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:219",
       "status": "partial",
-      "evidence_class": "DP",
+      "evidence_class": "D+DP",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick",
@@ -2171,10 +2171,69 @@
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS",
         "tools/pascal-compat/compare-integrated-gameplay.js",
-        "tools/runtime-compat/oop_movement.c"
+        "tools/runtime-compat/oop_movement.c",
+        "tools/pascal-compat/SNDQUEUE.PAS::SoundQueue",
+        "tools/pascal-compat/compare-sound-queue.js",
+        "tools/runtime-compat/sound_tick.c::run_sound_queue_checks"
       ],
-      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be.",
-      "verification_result": "Partial DP: the two priority-2 boulder-push queue calls and their resulting queues match (20 event fields). This fixture disables the sound timer and therefore does not verify frequency dispatch, duration/timer progression, stop boundaries, append/reject branches, or every source sound producer.",
+      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919.",
+      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. It covers blocked queueing, idle negative priorities, equal/higher replacement, lower rejection, cursor-trimmed append, append at the 254/255-byte boundary, and disabled-sound queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push SoundQueue calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; logical event comparison for every gameplay source producer/order, duration/timer progression, and stop boundaries remains open. No E2-10 fixture credit is added; AC003 remains partial.",
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md",
+      "sound_queue_matrix_differential": {
+        "date": "2026-11-29",
+        "result": "passed",
+        "evidence_class": "D+DP",
+        "acceptance_case_status_changed": false,
+        "direct_pascal_sessions": 1,
+        "direct_pascal_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "probe": "tools/pascal-compat/SNDQUEUE.PAS::SoundQueue",
+        "production_harness": "tools/runtime-compat/sound_tick.c::run_sound_queue_checks",
+        "production_routine": "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue",
+        "comparator": "tools/pascal-compat/compare-sound-queue.js",
+        "cases_matched": 12,
+        "cases_total": 12,
+        "fields_matched": 634,
+        "fields_total": 634,
+        "active_buffer_bytes_matched": 538,
+        "active_buffer_bytes_total": 538,
+        "unexplained_differences": 0,
+        "output": {
+          "path": "build/pascal-compat-sound-queue/SNDQUE.OUT",
+          "bytes": 2302,
+          "sha256": "ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919",
+          "retained": false
+        },
+        "production_wasm": {
+          "path": "build/runtime-compatibility/sound_tick.wasm",
+          "bytes": 8017,
+          "sha256": "3B8316A6BF7BCF659AB405CAE83203309B145FE6B3EC54FD2E58820EBCA45755",
+          "retained": false
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SoundQueueOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC SNDQUEUE.PAS > SNDQUEUE.LOG; BIN\\SNDQUEUE.EXE",
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "android_ndk": "27.2.12479018",
+          "android_ndk_clang": "18.0.3"
+        },
+        "source_sha256": {
+          "clean_reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+          "clean_production_zoo_sound.c": "95F8AD506C91CC0CCD115949F05C6BDE6AB9EFC2840EFAD5E85D141C710CD3D3",
+          "SNDQUEUE.PAS": "655ECEDA6D46F2B3D09A289976D62720DCD6BA16B10B493DAC54DFF2387A2921",
+          "compare-sound-queue.js": "33FDA367DA2E54F314C5969A62BC70A023E59D6C4E995B54537013FA4A12CFEA",
+          "sound_tick.c": "E140B0904CC8F323F5A42A0D02F43F2476FA1E7DB14E7622E4A60E049187EEC5",
+          "pascal_compat_verify.ps1": "0432C8549C294D8739B794154B92B05377B96822F4C687153A37F1203A583A5F",
+          "runtime_compat_verify.ps1": "4EBA2A10E234984E1F2F94149D4DD6FE6ACA788DBD52E7D21DF43A0990CF6578"
+        },
+        "acceptance_case_status_changed": false,
+        "integrated_fixture_credit": false
+      },
       "required_evidence_classes": [
         "D",
         "DP"

@@ -4,7 +4,7 @@
     "E2-10"
   ],
   "verification": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "root_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
@@ -2387,7 +2387,8 @@
       "E2-08-AC002 supplemental D/DP Scroll text-window comparison matched 2/2 title-line cases, 9,782/9,782 ordered in-window cell events (39,128/39,128 fields), and 8,000/8,000 final screen bytes including removal redraw. The runtime suite passed. A new clean Pascal runner attempt timed out at the pre-existing SHORTRD session before its output; the last completed full run remains 163 direct sessions / 87 of 87 comparisons / F01-F10, and current Scroll results receive no E2-10 credit. E2-08 remains partial; the frozen inventory remains 54 cases. Local implementation commit 7c6883059b42d3da7c6cc2a42a83b36eb4fb1fc6 was published as 1c387164042d1305e4919c8e865f41e2242e249e to kerryhigh/zzt-port; remote and local trees match.",
       "Added a focused -ScrollTouchOnly mode to the Pascal compatibility runner so the Scroll probe can run independently of SHORTRD. The standalone direct-Pascal, runtime, and D/DP path passed; it reproduced the prior SCROLLTH/SCROLLCE/SCROLLSC and production-module hashes exactly. The full clean suite remains separately timed out at SHORTRD; AC002 stays partial and the 54-case inventory is unchanged.",
       "E2-08-AC002 append/render D/DP differential passed 4/4 cases, 3,403 ordered cell writes / 13,612 fields, and 16,000 final screen bytes. It caught a four-column $Centered offset; the shared LibZoo renderer fix was rerun successfully. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local source e3425e70dd932511f94061559f8b1a095f133ac0 (tree 7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51), public mirror ef30d78cfd716e999e020a98a90d6246563a6be3.",
-      "E2-08-AC002 text-window close/restore D/DP differential passed all ten frames: 1,980 ordered writes / 7,920 fields, 40,000 per-frame screen bytes, and 4,000 final bytes restored to the seeded framebuffer. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local test checkpoint 47e31f9cf6e31ff726b262da791a0685a328df03 (tree 664f1e00f2b6a8f99e3639a18c8e3a10636bc096), published mirror f48e912fbce9039c11310ecef89751e061103d45."
+      "E2-08-AC002 text-window close/restore D/DP differential passed all ten frames: 1,980 ordered writes / 7,920 fields, 40,000 per-frame screen bytes, and 4,000 final bytes restored to the seeded framebuffer. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local test checkpoint 47e31f9cf6e31ff726b262da791a0685a328df03 (tree 664f1e00f2b6a8f99e3639a18c8e3a10636bc096), published mirror f48e912fbce9039c11310ecef89751e061103d45.",
+      "E2-08-AC003 supplemental D/DP SoundQueue matrix passed 12/12 cases, 634/634 state and active-buffer fields, and 538/538 active buffer bytes with no unexplained differences. Direct Pascal, runtime suite, and comparator exited 0. AC003 remains partial because every gameplay producer/event order, timer/stop boundary, and integrated sound path is not yet directly covered. Local test commit b497d1901d005b0a19ce76c2ee933537bdbcc352 (tree 5febea2df4747dcc53eae16f5e8ca769473372a3), published mirror 02a211f2447b08002d07a403c9dc186427982d5a; no E2-10 credit and the frozen 54-case inventory is unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -8208,6 +8209,88 @@
         "acceptance_status_changed": false,
         "integrated_fixture_credit": false
       }
+    },
+    "e2_08_sound_queue_matrix_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed",
+      "evidence_class": "D+DP",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_exit_code": 0,
+      "runtime_suite_exit_code": 0,
+      "differential_exit_code": 0,
+      "probe": "tools/pascal-compat/SNDQUEUE.PAS::SoundQueue",
+      "production_harness": "tools/runtime-compat/sound_tick.c::run_sound_queue_checks",
+      "production_routine": "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue",
+      "comparator": "tools/pascal-compat/compare-sound-queue.js",
+      "cases": [
+        "blocked_idle",
+        "idle_minus1",
+        "equal_preempt",
+        "higher_preempt",
+        "lower_reject",
+        "append_trim",
+        "append_254",
+        "append_255_block",
+        "negative_append",
+        "minus1_overrides_priority",
+        "idle_minus2",
+        "disabled_empty_append"
+      ],
+      "cases_matched": 12,
+      "cases_total": 12,
+      "fields_matched": 634,
+      "fields_total": 634,
+      "active_buffer_bytes_matched": 538,
+      "active_buffer_bytes_total": 538,
+      "unexplained_differences": 0,
+      "output": {
+        "path": "build/pascal-compat-sound-queue/SNDQUE.OUT",
+        "bytes": 2302,
+        "sha256": "ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919",
+        "retained": false
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/sound_tick.wasm",
+        "bytes": 8017,
+        "sha256": "3B8316A6BF7BCF659AB405CAE83203309B145FE6B3EC54FD2E58820EBCA45755",
+        "retained": false
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SoundQueueOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC SNDQUEUE.PAS > SNDQUEUE.LOG; BIN\\SNDQUEUE.EXE",
+      "staging_interventions": [
+        "The runner copied reconstructed Pascal units into ignored build/pascal-compat-sound-queue staging; SOUNDS.PAS gameplay semantics were unchanged.",
+        "The Pascal probe assigned deterministic SoundQueue global inputs and then called the original SoundQueue routine.",
+        "The production harness assigned equivalent zoo_sound_state inputs and called actual zoo_sound_queue; the comparator mapped only the one-based Pascal buffer cursor to and from LibZoo's zero-based cursor.",
+        "The comparison covers active string bytes; inactive short-string tail storage and physical sound-device output are excluded."
+      ],
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018",
+        "android_ndk_clang": "18.0.3"
+      },
+      "source_sha256": {
+        "clean_reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+        "clean_production_zoo_sound.c": "95F8AD506C91CC0CCD115949F05C6BDE6AB9EFC2840EFAD5E85D141C710CD3D3",
+        "SNDQUEUE.PAS": "655ECEDA6D46F2B3D09A289976D62720DCD6BA16B10B493DAC54DFF2387A2921",
+        "compare-sound-queue.js": "33FDA367DA2E54F314C5969A62BC70A023E59D6C4E995B54537013FA4A12CFEA",
+        "sound_tick.c": "E140B0904CC8F323F5A42A0D02F43F2476FA1E7DB14E7622E4A60E049187EEC5",
+        "pascal_compat_verify.ps1": "0432C8549C294D8739B794154B92B05377B96822F4C687153A37F1203A583A5F",
+        "runtime_compat_verify.ps1": "4EBA2A10E234984E1F2F94149D4DD6FE6ACA788DBD52E7D21DF43A0990CF6578"
+      },
+      "tested_source_revision": "b497d1901d005b0a19ce76c2ee933537bdbcc352",
+      "tested_source_tree_sha": "5febea2df4747dcc53eae16f5e8ca769473372a3",
+      "published_source_commit": "02a211f2447b08002d07a403c9dc186427982d5a",
+      "published_source_tree_sha": "5febea2df4747dcc53eae16f5e8ca769473372a3",
+      "publication_verified_through_github_integration": true,
+      "acceptance_case_status_changed": false,
+      "integrated_fixture_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md"
     }
   }
 }

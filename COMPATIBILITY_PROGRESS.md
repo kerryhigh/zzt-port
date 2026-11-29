@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Latest verification date:** 2026-11-28  
+**Latest verification date:** 2026-11-29  
 **Frozen inventory:** revision `engine-2.0-initial-freeze` (2026-11-24)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
 
@@ -418,11 +418,17 @@ Total unclassified source inventory entries: **1412**; explicitly excluded: **27
 - Tested implementation commit: `47e31f9cf6e31ff726b262da791a0685a328df03` (tree `664f1e00f2b6a8f99e3639a18c8e3a10636bc096`); published mirror: [`f48e912fbce9039c11310ecef89751e061103d45`](https://github.com/kerryhigh/zzt-port/commit/f48e912fbce9039c11310ecef89751e061103d45) (tree `664f1e00f2b6a8f99e3639a18c8e3a10636bc096`).
 - Runtime suite: passed (exit code 0).
 - Fresh full Pascal runner: timed_out_at_existing_SHORTRD_session; DOSBox-X timed out during the existing SHORTRD run; SHORTRD.OUT was not created and the runner stopped before the new Scroll comparator. This attempt is excluded from completed-run totals.
-- Last completed full clean run remains `8f49a26fa29135e6532aa3da42a21a9aaa2c0877`: 163 direct sessions, 87/87 comparisons, and 10/10 fixtures. It predates the current Scroll, label-jump, append, and close/restore changes.
+- Last completed full clean run remains `8f49a26fa29135e6532aa3da42a21a9aaa2c0877`: 163 direct sessions, 87/87 comparisons, and 10/10 fixtures. It predates the current Scroll, label-jump, append, close/restore, and SoundQueue changes.
+
+### Supplemental E2-08-AC003 SoundQueue matrix
+
+- Focused direct Pascal/production differential (2026-11-29): 12/12 queue-state cases; 634/634 fields; 538/538 active buffer bytes. Result: passed (D+DP); direct Pascal sessions 1, runtime exit 0, differential exit 0; AC003 remains partial and no E2-10 credit is claimed.
+- Tested source commit `b497d1901d005b0a19ce76c2ee933537bdbcc352` (tree `5febea2df4747dcc53eae16f5e8ca769473372a3`); published mirror [`02a211f2447b08002d07a403c9dc186427982d5a`](https://github.com/kerryhigh/zzt-port/commit/02a211f2447b08002d07a403c9dc186427982d5a) (tree `5febea2df4747dcc53eae16f5e8ca769473372a3`).
+- Toolchain: Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Node v22.19.0; Android NDK Clang 18.0.3.
+- Evidence: [`tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md`](tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md).
 
 ## Recent progress (latest 8 recorded entries)
 
-- E2-08-AC004 completed on local commit 7eea238065d3bce1db584fafc9bad8831f6665cc (published mirror aff820546816e1fa0dc5cc9edee3f5c4fdd84079): direct Pascal/production comparison matched all 144 Player state and virtual-cell write fields across 18 routes, including all 14 CurrentTick residues, energizer expiry, both normal-reset predicates, and stable no-redraw. The clean suite passed 163 direct Pascal sessions, 87/87 comparisons, and the fixed F01-F10 corpus. E2-08 remains open; the frozen inventory remains at 54 cases.
 - E2-08-AC001 completed on source-tested local root 45e5536d22e36c54b0398dc913c0dba0a2a53840 (tree 1fc0e3839b75b55057784a40b2e8e80165586c76): platform-neutral Pascal VideoWriteText and shared LibZoo func_write capture paths are exercised by existing F01-F10 event comparisons. A temporary x<80 capture was classified as sidebar frontend output (Pascal SidebarClearLine versus LibZoo semantic update flags), not an engine mismatch; it received no clean-suite or fixture credit. Clean verification passed 163 direct Pascal sessions, 87/87 comparisons, and F01-F10 at 238 checkpoints / 824,821 fields / 169 cycles. Frozen inventory remains 54 cases.
 - E2-08-AC002 partial D/DP checkpoint passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (published mirror cbef8d19c2e9da61fb7a5457cfcea983dc830805): the seven-seed DrawPlayerSurroundings probe matched 1,736/1,736 ordered playfield writes, 6,958/6,958 event fields, and 77/77 RNG/state fields. Full clean suite passed 163 direct Pascal sessions, 87/87 direct comparisons, and F01-F10 (238 checkpoints / 824,821 state fields / 169 cycles), with zero unexplained mismatches. Broad message-row and text-window coverage remains open; no E2-10 fixture credit; the frozen inventory remains 54 cases.
 - E2-08-AC002 partial D/DP checkpoint: the existing seven-case MSGTIK probe matched 157/157 ordered row-24 writes and 642/642 fields across message display/timer expiration/border redraw, with no overflow. Full clean suite passed 163 direct Pascal sessions, 87/87 configured comparisons, and F01-F10 (238 checkpoints, 824,821 state fields, 169 cycles), zero unexplained comparable mismatches; runtime suite passed. Text-window cell events remain open; no new case or fixture credit. Source 8f49a26fa29135e6532aa3da42a21a9aaa2c0877, published mirror d74c7199f1fbf2537f8de6e395e2de2ca94f6e58.
@@ -430,5 +436,6 @@ Total unclassified source inventory entries: **1412**; explicitly excluded: **27
 - Added a focused -ScrollTouchOnly mode to the Pascal compatibility runner so the Scroll probe can run independently of SHORTRD. The standalone direct-Pascal, runtime, and D/DP path passed; it reproduced the prior SCROLLTH/SCROLLCE/SCROLLSC and production-module hashes exactly. The full clean suite remains separately timed out at SHORTRD; AC002 stays partial and the 54-case inventory is unchanged.
 - E2-08-AC002 append/render D/DP differential passed 4/4 cases, 3,403 ordered cell writes / 13,612 fields, and 16,000 final screen bytes. It caught a four-column $Centered offset; the shared LibZoo renderer fix was rerun successfully. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local source e3425e70dd932511f94061559f8b1a095f133ac0 (tree 7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51), public mirror ef30d78cfd716e999e020a98a90d6246563a6be3.
 - E2-08-AC002 text-window close/restore D/DP differential passed all ten frames: 1,980 ordered writes / 7,920 fields, 40,000 per-frame screen bytes, and 4,000 final bytes restored to the seeded framebuffer. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local test checkpoint 47e31f9cf6e31ff726b262da791a0685a328df03 (tree 664f1e00f2b6a8f99e3639a18c8e3a10636bc096), published mirror f48e912fbce9039c11310ecef89751e061103d45.
+- E2-08-AC003 supplemental D/DP SoundQueue matrix passed 12/12 cases, 634/634 state and active-buffer fields, and 538/538 active buffer bytes with no unexplained differences. Direct Pascal, runtime suite, and comparator exited 0. AC003 remains partial because every gameplay producer/event order, timer/stop boundary, and integrated sound path is not yet directly covered. Local test commit b497d1901d005b0a19ce76c2ee933537bdbcc352 (tree 5febea2df4747dcc53eae16f5e8ca769473372a3), published mirror 02a211f2447b08002d07a403c9dc186427982d5a; no E2-10 credit and the frozen 54-case inventory is unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md.
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.
