@@ -246,27 +246,32 @@ begin
 	Write(output, 'bomb-tick ');
 	WriteBombTick(1);
 
-	SetupBombTick(3);
+	SetupBombTick(4);
 	ElementDefs[E_BOMB].TickProc(1);
 	Write(output, 'bomb-tick ');
 	WriteBombTick(2);
+
+	SetupBombTick(3);
+	ElementDefs[E_BOMB].TickProc(1);
+	Write(output, 'bomb-tick ');
+	WriteBombTick(3);
 	SoundCurrentPriority := -1;
 	SoundBuffer := '';
 	SoundIsPlaying := false;
 	RandSeed := bombSeed;
 	ElementDefs[E_BOMB].TickProc(1);
 	Write(output, 'bomb-tick ');
-	WriteBombTick(3);
+	WriteBombTick(4);
 	SoundCurrentPriority := -1;
 	SoundBuffer := '';
 	ElementDefs[E_BOMB].TickProc(1);
 	Write(output, 'bomb-tick ');
-	WriteBombTick(4);
+	WriteBombTick(5);
 
 	SetupBombTick(-1);
 	ElementDefs[E_BOMB].TickProc(1);
 	Write(output, 'bomb-tick ');
-	WriteBombTick(5);
+	WriteBombTick(6);
 
 	Close(output);
 	Dispose(IoTmpBuf);

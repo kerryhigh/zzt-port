@@ -22,7 +22,7 @@ static bool force_elapsed_for_tick_check;
 static bool integrated_fixed_clock_enabled;
 static int16_t integrated_fixed_clock_hsecs;
 static int16_t slime_compat_outputs[5 * 40];
-static int16_t bomb_tick_outputs[5 * 23];
+static int16_t bomb_tick_outputs[6 * 23];
 static int16_t bullet_tick_outputs[11 * 32];
 static int16_t bomb_touch_outputs[3 * 28];
 static int16_t torch_touch_message_outputs[19];
@@ -1454,22 +1454,26 @@ int32_t run_bomb_tick_capture_checks(void) {
 	zoo_element_defs[ZOO_E_BOMB].tick_func(&state, 1);
 	capture_bomb_tick_state(1);
 
-	reset_bomb_tick_capture_state(3);
+	reset_bomb_tick_capture_state(4);
 	zoo_element_defs[ZOO_E_BOMB].tick_func(&state, 1);
 	capture_bomb_tick_state(2);
-	state.sound.current_priority = -1;
-	state.sound.buffer_len = 0;
-	state.sound.is_playing = false;
+
+	reset_bomb_tick_capture_state(3);
 	zoo_element_defs[ZOO_E_BOMB].tick_func(&state, 1);
 	capture_bomb_tick_state(3);
 	state.sound.current_priority = -1;
 	state.sound.buffer_len = 0;
+	state.sound.is_playing = false;
 	zoo_element_defs[ZOO_E_BOMB].tick_func(&state, 1);
 	capture_bomb_tick_state(4);
+	state.sound.current_priority = -1;
+	state.sound.buffer_len = 0;
+	zoo_element_defs[ZOO_E_BOMB].tick_func(&state, 1);
+	capture_bomb_tick_state(5);
 
 	reset_bomb_tick_capture_state(-1);
 	zoo_element_defs[ZOO_E_BOMB].tick_func(&state, 1);
-	capture_bomb_tick_state(5);
+	capture_bomb_tick_state(6);
 	return 0;
 }
 

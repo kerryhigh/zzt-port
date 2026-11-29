@@ -7,7 +7,7 @@ if (!pascalPath || !wasmPath) {
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/)
   .filter((row) => row.startsWith('bomb-tick '));
-const caseCount = 5;
+const caseCount = 6;
 const fieldsPerCase = 23;
 if (rows.length !== caseCount) {
   throw new Error(`Turbo Pascal Bomb tick output should contain ${caseCount} cases; got ${rows.length}`);
@@ -45,5 +45,5 @@ for (let caseIndex = 0; caseIndex < caseCount; caseIndex++) {
     }
   }
 
-  console.log('Turbo Pascal versus production Bomb tick: idle fuse, alternating beep, exact warning melody [96,1,80,1,64,1,48,1,32,1,16,1], detonation/removal, and negative byte input wrapping to 254 with the even-count beep match across five cases.');
+  console.log('Turbo Pascal versus production Bomb tick: idle fuse, odd/even countdown beeps, exact warning melody [96,1,80,1,64,1,48,1,32,1,16,1], detonation/removal, and negative byte input wrapping to 254 with the even-count beep match across six cases.');
 })();
