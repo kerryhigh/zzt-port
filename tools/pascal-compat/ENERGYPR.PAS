@@ -10,6 +10,7 @@ var
 	debugOutput: text;
 	quietX, quietY: integer;
 	deltaX, deltaY: integer;
+	repeatDeltaX, repeatDeltaY: integer;
 	i: integer;
 	objectScript: string[255];
 
@@ -72,7 +73,30 @@ begin
 		Length(Board.Info.Message), ' ', Ord(MessageEnergizerNotShown), ' ', Board.StatCount, ' ',
 		Board.Stats[2].X, ' ', Board.Stats[2].Y, ' ', Board.Stats[2].P2, ' ', Board.Stats[1].DataPos, ' ',
 	deltaX, ' ', deltaY);
+	Write(output, 'energizer-message');
+	for i := 1 to Length(Board.Info.Message) do Write(output, ' ', Ord(Board.Info.Message[i]));
+	WriteLn(output);
 	Write(output, 'energizer-sound');
+	for i := 1 to Length(SoundBuffer) do Write(output, ' ', Ord(SoundBuffer[i]));
+	WriteLn(output);
+
+	Board.Tiles[12][10].Element := E_ENERGIZER;
+	Board.Tiles[12][10].Color := $2F;
+	repeatDeltaX := -4;
+	repeatDeltaY := 7;
+	ElementDefs[E_ENERGIZER].TouchProc(12, 10, 0, repeatDeltaX, repeatDeltaY);
+	WriteLn(output, 'energizer-repeat ',
+		Board.Tiles[12][10].Element, ' ', Board.Tiles[12][10].Color, ' ',
+		World.Info.EnergizerTicks, ' ', SoundCurrentPriority, ' ', Length(SoundBuffer), ' ',
+		Ord(SoundBuffer[1]), ' ', Ord(SoundBuffer[2]), ' ',
+		Ord(SoundBuffer[Length(SoundBuffer)-1]), ' ', Ord(SoundBuffer[Length(SoundBuffer)]), ' ',
+		Length(Board.Info.Message), ' ', Ord(MessageEnergizerNotShown), ' ', Board.StatCount, ' ',
+		Board.Stats[2].X, ' ', Board.Stats[2].Y, ' ', Board.Stats[2].P2, ' ', Board.Stats[1].DataPos, ' ',
+		repeatDeltaX, ' ', repeatDeltaY);
+	Write(output, 'energizer-repeat-message');
+	for i := 1 to Length(Board.Info.Message) do Write(output, ' ', Ord(Board.Info.Message[i]));
+	WriteLn(output);
+	Write(output, 'energizer-repeat-sound');
 	for i := 1 to Length(SoundBuffer) do Write(output, ' ', Ord(SoundBuffer[i]));
 	WriteLn(output);
 	Close(output);
