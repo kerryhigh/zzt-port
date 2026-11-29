@@ -2,7 +2,8 @@ param(
     [string]$PascalToolchain = 'build\pascal-compat-run\Z',
     [string]$DosboxExecutable,
     [switch]$ScrollTouchOnly,
-    [switch]$TextWindowLabelOnly
+    [switch]$TextWindowLabelOnly,
+    [switch]$TextWindowAppendOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -30,7 +31,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -535,6 +536,38 @@ if ($ScrollTouchOnly) {
         Pop-Location
     }
     Write-Host 'Focused Scroll direct Pascal, runtime, and D/DP comparison passed.'
+    return
+}
+
+if ($TextWindowAppendOnly) {
+    Set-ScrollPascalUnitHooks
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'WNAPPEND.PAS') -Destination (Join-Path $stageRoot 'WNAPPEND.PAS')
+    Write-Host 'Compiling and running the focused direct Turbo Pascal text-window append probe.'
+    Invoke-DosboxSession 'WNAPPEND' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC WNAPPEND.PAS > WNAPPEND.LOG',
+        'BIN\WNAPPEND.EXE'
+    ) '3000'
+
+    foreach ($outputName in @('APPEND.OUT', 'APPENDCE.OUT', 'APPENDSC.OUT')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $outputName) -PathType Leaf)) {
+            throw "Focused text-window append probe did not write $outputName. See $stageRoot\WNAPPEND.LOG."
+        }
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-window-append.js' `
+            (Join-Path $stageRoot 'APPEND.OUT') `
+            (Join-Path $stageRoot 'APPENDCE.OUT') `
+            (Join-Path $stageRoot 'APPENDSC.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\window_append.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production text-window append comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused text-window append direct Pascal and D/DP comparison passed.'
     return
 }
 

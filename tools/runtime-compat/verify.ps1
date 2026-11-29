@@ -17,6 +17,7 @@ $buildDir = Join-Path $repoRoot 'build\runtime-compatibility'
 New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
 $wasm = Join-Path $buildDir 'tick_exit.wasm'
 $windowWasm = Join-Path $buildDir 'window_label.wasm'
+$windowAppendWasm = Join-Path $buildDir 'window_append.wasm'
 $reloadWasm = Join-Path $buildDir 'world_reload.wasm'
 $soundWasm = Join-Path $buildDir 'sound_parse.wasm'
 $soundTickWasm = Join-Path $buildDir 'sound_tick.wasm'
@@ -47,6 +48,7 @@ $oopTokenC = Join-Path $buildDir 'libzoo\zoo_oop_token.c'
 $statMoveFunction = Join-Path $buildDir 'zoo_stat_move_production.inc'
 $source = Join-Path $PSScriptRoot 'tick_exit.c'
 $windowSource = Join-Path $PSScriptRoot 'window_label.c'
+$windowAppendSource = Join-Path $PSScriptRoot 'window_append.c'
 $reloadSource = Join-Path $PSScriptRoot 'world_reload.c'
 $zooGameSource = Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c'
 $soundSource = Join-Path $PSScriptRoot 'sound_parse.c'
@@ -102,6 +104,20 @@ $windowArgs = @(
 )
 & $clang @windowArgs
 if ($LASTEXITCODE -ne 0) { throw "WASM window-label harness compilation failed with exit code $LASTEXITCODE." }
+$windowAppendArgs = @(
+    '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+    '-ffunction-sections', '-fdata-sections',
+    '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
+    '-Wl,--no-entry', '-Wl,--export=run_window_append_checks',
+    '-Wl,--export=window_append_results_ptr', '-Wl,--export=window_append_events_ptr',
+    '-Wl,--export=window_append_screens_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
+    '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
+    $windowAppendSource, '-o', $windowAppendWasm
+)
+& $clang @windowAppendArgs
+if ($LASTEXITCODE -ne 0) { throw "WASM window-append harness compilation failed with exit code $LASTEXITCODE." }
 $reloadArgs = @(
     '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
     '-ffunction-sections', '-fdata-sections',

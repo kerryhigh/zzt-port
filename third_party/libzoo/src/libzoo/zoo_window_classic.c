@@ -159,7 +159,10 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 			case '$':
 				str++;
 				text_color = 0x1F;
-				text_x = (window_width - 1 - (int) strlen(str)) / 2;
+				/* Pascal centers from the window's left edge using the full
+				 * source line length (including '$'). The common +4 inset is
+				 * already applied below, so compensate it here. */
+				text_x = ((window_width - 1 - (int) strlen(str)) / 2) - 4;
 				break;
 		}
 	} else if (str != NULL) {
