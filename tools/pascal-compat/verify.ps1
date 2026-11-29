@@ -2649,6 +2649,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Centipede aligned-axis RNG comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-draw-surroundings-rng.js' `
         (Join-Path $stageRoot 'DRAWRNG.OUT') `
+        (Join-Path $stageRoot 'DRAWCEL.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings RNG comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-drum-table.js' `

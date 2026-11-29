@@ -31,6 +31,14 @@ static int draw_surroundings_random_count;
 static int16_t draw_surroundings_random_max[2];
 static int16_t draw_surroundings_random_value[2];
 static int32_t draw_surroundings_rng_outputs[7 * 11];
+#define DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY 512
+#define DRAW_SURROUNDINGS_CELL_CASE_COUNT 7
+#define DRAW_SURROUNDINGS_CELL_STRIDE (2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4))
+static int16_t draw_surroundings_cell_outputs[DRAW_SURROUNDINGS_CELL_CASE_COUNT * DRAW_SURROUNDINGS_CELL_STRIDE];
+static int16_t draw_surroundings_cell_events[DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4];
+static int draw_surroundings_cell_capture_enabled;
+static int draw_surroundings_cell_event_count;
+static int draw_surroundings_cell_event_overflow;
 static int16_t ruffian_tick_outputs[3 * 22];
 static int16_t bear_tick_outputs[3 * 5];
 static int16_t shark_tick_outputs[2 * 7];
@@ -218,6 +226,18 @@ static int16_t test_creature_random(zoo_state *test_state, int16_t max) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (draw_surroundings_cell_capture_enabled) {
+		if (draw_surroundings_cell_event_count < DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY) {
+			int offset = draw_surroundings_cell_event_count * 4;
+			draw_surroundings_cell_events[offset] = x;
+			draw_surroundings_cell_events[offset + 1] = y;
+			draw_surroundings_cell_events[offset + 2] = color;
+			draw_surroundings_cell_events[offset + 3] = character;
+		} else {
+			draw_surroundings_cell_event_overflow = 1;
+		}
+		draw_surroundings_cell_event_count++;
+	}
 	#ifdef ZZT_INTEGRATED_GAMEPLAY_ONLY
 	if (integrated_gameplay_cell_capture_enabled && x >= 0 && x < 60 && y >= 0 && y < 25) {
 		int cell = (y * 60) + x;
@@ -1659,9 +1679,14 @@ static void reset_draw_surroundings_rng_state(uint32_t initial_seed) {
 	memset(&video, 0, sizeof(video));
 	video.func_write = test_video_write;
 	state.d_video = &video;
+	state.func_draw_sidebar = test_sidebar_update;
 	state.func_random = draw_surroundings_seeded_random;
 	state.random_seed = initial_seed;
-	state.board.stat_count = 1;
+	/* Match WorldCreate's player damage precondition and Pascal's initial glyph;
+	   the bomb phase damages player stat 0 and emits the 0x7F flash cell. */
+	state.world.info.health = 100;
+	state.player_character = '\x02';
+	state.board.stat_count = 0;
 	state.board.stats[0].x = 30;
 	state.board.stats[0].y = 12;
 	state.board.stats[0].under.element = ZOO_E_EMPTY;
@@ -1681,6 +1706,9 @@ static void reset_draw_surroundings_rng_state(uint32_t initial_seed) {
 	draw_surroundings_random_count = 0;
 	memset(draw_surroundings_random_max, 0, sizeof(draw_surroundings_random_max));
 	memset(draw_surroundings_random_value, 0, sizeof(draw_surroundings_random_value));
+	draw_surroundings_cell_capture_enabled = 0;
+	draw_surroundings_cell_event_count = 0;
+	draw_surroundings_cell_event_overflow = 0;
 	video_write_count = 0;
 }
 
@@ -1704,15 +1732,33 @@ int32_t run_draw_surroundings_rng_caller_checks(void) {
 	static const uint32_t seeds[7] = { 0, 1, 2, 3, 4, 5, 7 };
 	int case_index;
 	for (case_index = 0; case_index < 7; case_index++) {
+		int16_t *cell_out;
+		int event_index;
 		reset_draw_surroundings_rng_state(seeds[case_index]);
+		draw_surroundings_cell_capture_enabled = 1;
 		zoo_draw_player_surroundings(&state, 30, 12, 1);
+		draw_surroundings_cell_capture_enabled = 0;
 		capture_draw_surroundings_rng_state(case_index + 1, seeds[case_index]);
+		cell_out = draw_surroundings_cell_outputs + (case_index * DRAW_SURROUNDINGS_CELL_STRIDE);
+		*cell_out++ = (int16_t) draw_surroundings_cell_event_count;
+		*cell_out++ = (int16_t) draw_surroundings_cell_event_overflow;
+		for (event_index = 0; event_index < draw_surroundings_cell_event_count
+			&& event_index < DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY; event_index++) {
+			int event_offset = event_index * 4;
+			int field;
+			for (field = 0; field < 4; field++)
+				*cell_out++ = draw_surroundings_cell_events[event_offset + field];
+		}
 	}
 	return 0;
 }
 
 uint32_t draw_surroundings_rng_output_ptr(void) {
 	return (uint32_t) (uintptr_t) draw_surroundings_rng_outputs;
+}
+
+uint32_t draw_surroundings_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) draw_surroundings_cell_outputs;
 }
 
 static void capture_star_draws(uint8_t start_color, int16_t phases, int16_t offset) {

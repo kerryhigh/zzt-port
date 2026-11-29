@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 
-const [pascalPath, wasmPath] = process.argv.slice(2);
-if (!pascalPath || !wasmPath) {
-  throw new Error('Usage: node compare-draw-surroundings-rng.js DRAWRNG.OUT oop_movement.wasm');
+const [pascalPath, cellPath, wasmPath] = process.argv.slice(2);
+if (!pascalPath || !cellPath || !wasmPath) {
+  throw new Error('Usage: node compare-draw-surroundings-rng.js DRAWRNG.OUT DRAWCEL.OUT oop_movement.wasm');
 }
 
 const seeds = [0, 1, 2, 3, 4, 5, 7];
@@ -20,6 +20,31 @@ for (let i = 0; i < seeds.length; i++) {
   }
   expected.push(...rows[i].split(/\s+/).slice(1).map(Number));
 }
+
+const cellRows = fs.readFileSync(cellPath, 'ascii').trim().split(/\r?\n/);
+if (cellRows.length !== seeds.length) {
+  throw new Error(`Turbo Pascal DrawPlayerSurroundings cell output should contain ${seeds.length} rows; got ${cellRows.length}`);
+}
+const expectedCellEvents = cellRows.map((row, i) => {
+  const parts = row.trim().split(/\s+/);
+  const name = parts.shift();
+  const eventCount = Number(parts.shift());
+  const overflow = Number(parts.shift());
+  const fields = parts.map(Number);
+  if (name !== `seed-${seeds[i]}` || !Number.isInteger(eventCount) || eventCount < 0
+    || overflow !== 0 || fields.length !== eventCount * 4
+    || fields.some((value) => !Number.isInteger(value))) {
+    throw new Error(`Malformed or overflowing Turbo Pascal DrawPlayerSurroundings cell row ${i + 1}: ${row}`);
+  }
+  for (let event = 0; event < eventCount; event++) {
+    const [x, y, color, character] = fields.slice(event * 4, event * 4 + 4);
+    if (x < 0 || x >= 60 || y < 0 || y >= 25
+      || color < 0 || color > 255 || character < 0 || character > 255) {
+      throw new Error(`Out-of-range Turbo Pascal cell event ${event + 1} for seed ${seeds[i]}: ${fields.slice(event * 4, event * 4 + 4)}`);
+    }
+  }
+  return { eventCount, fields };
+});
 
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
@@ -39,7 +64,34 @@ for (let i = 0; i < seeds.length; i++) {
     }
   }
 
-  console.log('Turbo Pascal versus production DrawPlayerSurroundings RNG caller: all seven Random(7) outcomes, final seeds, tile elements, and colors match (77/77 fields).');
+  const cellStride = 2 + (512 * 4);
+  const cellPointer = instance.exports.draw_surroundings_cell_output_ptr();
+  const actualCellEvents = new Int16Array(instance.exports.memory.buffer, cellPointer, seeds.length * cellStride);
+  let cellFieldsCompared = 0;
+  let cellEventsCompared = 0;
+  for (let caseIndex = 0; caseIndex < seeds.length; caseIndex++) {
+    const base = caseIndex * cellStride;
+    const expectedCase = expectedCellEvents[caseIndex];
+    const actualCount = actualCellEvents[base];
+    const actualOverflow = actualCellEvents[base + 1];
+    if (actualOverflow !== 0 || actualCount !== expectedCase.eventCount) {
+      throw new Error(`DrawPlayerSurroundings seed ${seeds[caseIndex]} cell-event count differs: production ${actualCount} (overflow ${actualOverflow}), Turbo Pascal ${expectedCase.eventCount}`);
+    }
+    cellFieldsCompared += 2;
+    for (let field = 0; field < expectedCase.fields.length; field++) {
+      const actual = actualCellEvents[base + 2 + field];
+      const expectedValue = expectedCase.fields[field];
+      if (actual !== expectedValue) {
+        const event = Math.floor(field / 4);
+        const cellField = ['x', 'y', 'attribute', 'CP437 byte'][field % 4];
+        throw new Error(`DrawPlayerSurroundings seed ${seeds[caseIndex]} event ${event + 1} ${cellField} differs: production ${actual}, Turbo Pascal ${expectedValue}; preceding event fields=${JSON.stringify(Array.from(actualCellEvents.slice(Math.max(base + 2, base + 2 + field - 4), base + 2 + field + 5)))}`);
+      }
+      cellFieldsCompared++;
+    }
+    cellEventsCompared += actualCount;
+  }
+
+  console.log(`Turbo Pascal versus production DrawPlayerSurroundings: all seven Random(7) outcomes and final tile fields match (77/77 fields); ordered logical cell writes match (${cellEventsCompared} events, ${cellFieldsCompared} fields), including coordinates, attribute bytes, and CP437 bytes.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
