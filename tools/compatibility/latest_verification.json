@@ -2385,7 +2385,8 @@
       "E2-08-AC002 partial D/DP checkpoint passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (published mirror cbef8d19c2e9da61fb7a5457cfcea983dc830805): the seven-seed DrawPlayerSurroundings probe matched 1,736/1,736 ordered playfield writes, 6,958/6,958 event fields, and 77/77 RNG/state fields. Full clean suite passed 163 direct Pascal sessions, 87/87 direct comparisons, and F01-F10 (238 checkpoints / 824,821 state fields / 169 cycles), with zero unexplained mismatches. Broad message-row and text-window coverage remains open; no E2-10 fixture credit; the frozen inventory remains 54 cases.",
       "E2-08-AC002 partial D/DP checkpoint: the existing seven-case MSGTIK probe matched 157/157 ordered row-24 writes and 642/642 fields across message display/timer expiration/border redraw, with no overflow. Full clean suite passed 163 direct Pascal sessions, 87/87 configured comparisons, and F01-F10 (238 checkpoints, 824,821 state fields, 169 cycles), zero unexplained comparable mismatches; runtime suite passed. Text-window cell events remain open; no new case or fixture credit. Source 8f49a26fa29135e6532aa3da42a21a9aaa2c0877, published mirror d74c7199f1fbf2537f8de6e395e2de2ca94f6e58.",
       "E2-08-AC002 supplemental D/DP Scroll text-window comparison matched 2/2 title-line cases, 9,782/9,782 ordered in-window cell events (39,128/39,128 fields), and 8,000/8,000 final screen bytes including removal redraw. The runtime suite passed. A new clean Pascal runner attempt timed out at the pre-existing SHORTRD session before its output; the last completed full run remains 163 direct sessions / 87 of 87 comparisons / F01-F10, and current Scroll results receive no E2-10 credit. E2-08 remains partial; the frozen inventory remains 54 cases. Local implementation commit 7c6883059b42d3da7c6cc2a42a83b36eb4fb1fc6 was published as 1c387164042d1305e4919c8e865f41e2242e249e to kerryhigh/zzt-port; remote and local trees match.",
-      "Added a focused -ScrollTouchOnly mode to the Pascal compatibility runner so the Scroll probe can run independently of SHORTRD. The standalone direct-Pascal, runtime, and D/DP path passed; it reproduced the prior SCROLLTH/SCROLLCE/SCROLLSC and production-module hashes exactly. The full clean suite remains separately timed out at SHORTRD; AC002 stays partial and the 54-case inventory is unchanged."
+      "Added a focused -ScrollTouchOnly mode to the Pascal compatibility runner so the Scroll probe can run independently of SHORTRD. The standalone direct-Pascal, runtime, and D/DP path passed; it reproduced the prior SCROLLTH/SCROLLCE/SCROLLSC and production-module hashes exactly. The full clean suite remains separately timed out at SHORTRD; AC002 stays partial and the 54-case inventory is unchanged.",
+      "E2-08-AC002 append/render D/DP differential passed 4/4 cases, 3,403 ordered cell writes / 13,612 fields, and 16,000 final screen bytes. It caught a four-column $Centered offset; the shared LibZoo renderer fix was rerun successfully. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local source e3425e70dd932511f94061559f8b1a095f133ac0 (tree 7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51), public mirror ef30d78cfd716e999e020a98a90d6246563a6be3."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7068,7 +7069,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
+    "published_revision": "ef30d78cfd716e999e020a98a90d6246563a6be3",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -7682,8 +7683,8 @@
     "current_development_attempt": {
       "date": "2026-11-28",
       "acceptance_case": "E2-08-AC002",
-      "status": "focused_scroll_and_label_jump_pass_full_clean_runner_timed_out",
-      "classification": "D+DP focused verification; not an E2-10 fixture and not included in completed clean-suite totals",
+      "status": "focused_scroll_label_append_pass_full_clean_runner_timed_out_at_existing_SHORTRD",
+      "classification": "D+DP focused verification; excluded from clean-suite and E2-10 fixture totals",
       "base_source_revision": "b4c85539d32bdbdf283c93dbe9fe0163aa3cbf5a",
       "focused_scroll_text_window": {
         "result": "passed",
@@ -7781,10 +7782,10 @@
       "integrated_fixture_credit": false,
       "acceptance_case_status_changed": false,
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md",
-      "tested_source_revision": "15093c2e041415d5433a21e7bbe5cd8936396ad7",
-      "tested_source_tree_sha": "9db2e2d258595639626aafc057eff634de072352",
-      "published_source_commit": "8416444b8a1cfb453ff9cb8e706758f4b8ad4341",
-      "published_source_tree_sha": "9db2e2d258595639626aafc057eff634de072352",
+      "tested_source_revision": "e3425e70dd932511f94061559f8b1a095f133ac0",
+      "tested_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
+      "published_source_commit": "ef30d78cfd716e999e020a98a90d6246563a6be3",
+      "published_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
       "publication_verified_through_github_integration": true,
       "standalone_focused_runner": {
         "date": "2026-11-28",
@@ -7970,6 +7971,133 @@
         "published_commit": "8416444b8a1cfb453ff9cb8e706758f4b8ad4341",
         "published_tree_sha": "9db2e2d258595639626aafc057eff634de072352",
         "publication_verified_through_github_integration": true
+      },
+      "append_cell_differential": {
+        "date": "2026-11-28",
+        "acceptance_case": "E2-08-AC002",
+        "result": "passed_after_shared_renderer_fix",
+        "evidence_class": "D+DP",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "probe": "tools/pascal-compat/WNAPPEND.PAS",
+        "production_harness": "tools/runtime-compat/window_append.c::run_window_append_checks",
+        "production_routines": [
+          "zoo_window_append",
+          "zoo_window_draw_text",
+          "zoo_window_draw_line",
+          "zoo_window_close"
+        ],
+        "comparator": "tools/pascal-compat/compare-window-append.js",
+        "cases": [
+          {
+            "id": "empty_line",
+            "pascal_line_count": 1,
+            "pascal_line_pos": 1,
+            "production_line_pos": 0,
+            "line_length": 0,
+            "result": "passed"
+          },
+          {
+            "id": "full_50_byte_cp437",
+            "pascal_line_count": 1,
+            "pascal_line_pos": 1,
+            "production_line_pos": 0,
+            "line_length": 50,
+            "last_byte": 255,
+            "result": "passed"
+          },
+          {
+            "id": "production_append_clamp",
+            "pascal_input_length": 50,
+            "production_input_length": 51,
+            "expected_clamped_length": 50,
+            "result": "passed"
+          },
+          {
+            "id": "multiple_formatted_lines",
+            "pascal_line_count": 3,
+            "pascal_line_pos": 2,
+            "production_line_pos": 1,
+            "centered_line": "$Centered",
+            "result": "passed_after_renderer_fix"
+          }
+        ],
+        "append_cases_matched": 4,
+        "append_cases_total": 4,
+        "ordered_cell_events_matched": 3403,
+        "ordered_cell_events_total": 3403,
+        "event_fields_matched": 13612,
+        "event_fields_total": 13612,
+        "final_screen_bytes_matched": 16000,
+        "final_screen_bytes_total": 16000,
+        "unexplained_differences": 0,
+        "discovered_and_corrected_discrepancy": {
+          "first_run": "Production $Centered first glyph at x=29; compiled Pascal at x=25.",
+          "cause": "The production centering path included its normal four-column inset after computing an already window-relative centered offset.",
+          "fix": "zoo_window_draw_line subtracts the four-column common inset for $ formatted rows, matching the Pascal start coordinate.",
+          "verified_rerun": true
+        },
+        "output_files": {
+          "APPEND.OUT": {
+            "path": "build/pascal-compat-window-append/APPEND.OUT",
+            "bytes": 73,
+            "sha256": "452BE5F1A9F886B4EA88A5019548F7748876E909E44F65E1D64A7F00D9DDF4A7",
+            "retained": false
+          },
+          "APPENDCE.OUT": {
+            "path": "build/pascal-compat-window-append/APPENDCE.OUT",
+            "bytes": 67829,
+            "sha256": "ACDF5381E13973566189F7F8044F809C6F343A529C63C87B7ECD6DFE3C1CD089",
+            "retained": false
+          },
+          "APPENDSC.OUT": {
+            "path": "build/pascal-compat-window-append/APPENDSC.OUT",
+            "bytes": 54382,
+            "sha256": "7C68A1F858E717DE8A2B8EA84F54D107162AF581DE7BDDB10A2D8751C0487065",
+            "retained": false
+          },
+          "window_append.wasm": {
+            "path": "build/runtime-compatibility/window_append.wasm",
+            "bytes": 5926,
+            "sha256": "ADAD4D9F211B9C11033C990C006E9C551B574C1BD8F9F09C5F8EAA46066F87BF",
+            "retained": false
+          }
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowAppendOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC WNAPPEND.PAS > WNAPPEND.LOG; BIN\\WNAPPEND.EXE",
+        "staging_interventions": [
+          "Runner copies reconstructed source to ignored build/pascal-compat-window-append and uses a deterministic virtual framebuffer hook in staged VIDEO.PAS.",
+          "The existing staged TXTWIND.PAS selector auto-escape hook is not invoked; this probe calls TextWindowDraw directly and does not change reference append or formatting semantics.",
+          "Capture stores ordered cell writes and final screen bytes after each deterministic initial-screen reset.",
+          "Production uses actual LibZoo append, line lookup, classic drawing, and close routines with a bounded deterministic arena allocator; Pascal heap alias release stub is behind a null-alias guard because this probe creates no aliases."
+        ],
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "android_ndk": "27.2.12479018",
+          "android_ndk_clang": "18.0.3"
+        },
+        "source_sha256": {
+          "clean_reference_TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+          "clean_reference_VIDEO.PAS": "79BECDF46717AF20002048C916A4F6274027F8FF6825DFEBB0F012E778E601CC",
+          "WNAPPEND.PAS": "AF9CC89705BE9327DC4C1499F3A27B76A6884B6D2E00AEB02795297414A6D180",
+          "compare-window-append.js": "9CA67CA00643970305AC1CF1C43354A14A0CE8E242465A227395C4B285B4F39A",
+          "window_append.c": "210C96461EF6E8454A46EDE95618B9FCDD89C9E29D9E680A04AA1C1B5E58AF69",
+          "zoo_window_classic.c": "6DA36723F1EC077A54CC0B7AA28123884E36608BC83B6D7B9E9096E41DA8061F",
+          "pascal_compat_verify.ps1": "DDEDC69FDBCFD346863A2B2BAD129BF1F0FFCE8C62D6022C98A82AF28685F98D",
+          "runtime_compat_verify.ps1": "6BCABBBEE7750CFB29EFE574D26697FDCFEEA276B4AEE5D6347B5104D0B12AB3"
+        },
+        "tested_source_revision": "e3425e70dd932511f94061559f8b1a095f133ac0",
+        "tested_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
+        "published_source_commit": "ef30d78cfd716e999e020a98a90d6246563a6be3",
+        "published_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
+        "acceptance_status_changed": false,
+        "integrated_fixture_credit": false
       }
     }
   }
