@@ -1,6 +1,7 @@
 param(
     [string]$PascalToolchain = 'build\pascal-compat-run\Z',
-    [string]$DosboxExecutable
+    [string]$DosboxExecutable,
+    [switch]$ScrollTouchOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -28,7 +29,8 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot 'pascal-compat-verification'))
+$stageName = if ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
     throw "Refusing to use a Pascal staging directory outside the workspace build folder: $stageRoot"
@@ -468,6 +470,37 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycle
     if ($process.ExitCode -ne 0) {
         throw "DOSBox-X exited with code $($process.ExitCode) in the $Name session. Review $stageRoot\$Name.LOG."
     }
+}
+
+if ($ScrollTouchOnly) {
+    Set-ScrollPascalUnitHooks
+    Write-Host 'Compiling and running the focused direct Turbo Pascal Scroll text-window probe.'
+    Invoke-DosboxSession 'SCROLLTH-ONLY' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC SCROLLTH.PAS > SCROLLTH.LOG',
+        'BIN\SCROLLTH.EXE'
+    ) '3000'
+
+    foreach ($outputName in @('SCROLLTH.OUT', 'SCROLLCE.OUT', 'SCROLLSC.OUT')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $outputName) -PathType Leaf)) {
+            throw "Focused Scroll probe did not write $outputName. See $stageRoot\SCROLLTH-ONLY.LOG."
+        }
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-scroll-touch.js' `
+            (Join-Path $stageRoot 'SCROLLTH.OUT') `
+            (Join-Path $stageRoot 'SCROLLCE.OUT') `
+            (Join-Path $stageRoot 'SCROLLSC.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Scroll touch comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused Scroll direct Pascal, runtime, and D/DP comparison passed.'
+    return
 }
 
 $stagedGamePath = Join-Path $stageSource 'GAME.PAS'

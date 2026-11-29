@@ -23,12 +23,18 @@ Production fixes in this checkpoint align title-row clearing, animation border o
 Focused command:
 
 ```powershell
-node tools/pascal-compat/compare-scroll-touch.js build/pascal-compat-verification/SCROLLTH.OUT build/pascal-compat-verification/SCROLLCE.OUT build/pascal-compat-verification/SCROLLSC.OUT build/runtime-compatibility/oop_movement.wasm
+node tools/pascal-compat/compare-scroll-touch.js build/pascal-compat-scroll-window/SCROLLTH.OUT build/pascal-compat-scroll-window/SCROLLCE.OUT build/pascal-compat-scroll-window/SCROLLSC.OUT build/runtime-compatibility/oop_movement.wasm
 ```
 
 The direct Pascal probe was compiled with `TPC.EXE /B /EBIN /ISRC /USRC SCROLLTH.PAS > SCROLLTH.LOG` and executed as `BIN\SCROLLTH.EXE` in a fresh DOSBox-X session. The comparator exited 0. Both title/line cases matched (2/2); all 9,782 ordered in-window cell events matched across 39,128 event fields; all 8,000 final screen bytes matched, including the Scroll removal draw. No unexplained difference was observed. Outputs were produced in ignored build staging and are identified by hashes in `tools/compatibility/acceptance_inventory.json`; the generated binaries are not retained in the repository.
 
-The runtime compatibility suite also passed after the production/harness changes. This focused result is supplemental D+DP evidence only; it does not count as an integrated replay fixture or as a full clean Pascal-suite run.
+The focused runner can now be reproduced without starting the full Pascal suite:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ScrollTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'
+```
+
+That standalone mode runs the staged direct Pascal probe, rebuilds and runs the production runtime compatibility suite, then invokes the D/DP comparator. It passed with exit code 0 and reproduced the same Pascal output and production-module hashes above. The focused result is supplemental D+DP evidence only; it does not count as an integrated replay fixture or a full clean Pascal-suite run.
 
 ## Full-suite status and remaining scope
 

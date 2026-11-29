@@ -105,7 +105,7 @@ The latest clean-suite record dated 2026-11-28 reports 163 direct Turbo Pascal 5
 
 ### Engine-produced text cells and text windows — [~]
 
-- [x] Direct captures compare selected gameplay draw callbacks, star/transporter glyph frames, message-row output, Scroll title/body rows, text-window labels/jumps, and restoration paths.
+- [x] Selected evidence covers gameplay draw callbacks, star/transporter glyph frames, message-row writes, and the Scroll title/body plus removal redraw. The production-only `window_label.c` regression checks case-insensitive prefix jumps, missing-label close, and selection-link preservation; it is P evidence, not a Pascal differential or a label-jump cell-event comparison. Broader label-jump rendering, append cases, restoration routes, and the normalized cell matrix remain open under E2-08-AC002.
 - [x] Logical character/attribute behavior is distinct from the Android 60×25 and Windows 80×25 raster front ends. The front-end font, scaling, DOS blink presentation, and screen/window layout are excluded here.
 - [~] No complete normalized 80×25 cell/event transcript exists for all shared engine states and text-window edge cases. Video adapter details from Pascal are not themselves a portable engine requirement.
 - [ ] Specify the virtual-cell capture boundary and satisfy the gameplay/text-window portions of E2-08. Compare CP437 byte and attribute writes, not rendered pixels.

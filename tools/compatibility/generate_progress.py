@@ -397,12 +397,14 @@ def main() -> None:
     if development_attempt:
         scroll = development_attempt.get("focused_scroll_text_window", {})
         full_attempt = development_attempt.get("latest_full_clean_runner_attempt", {})
+        focused_runner = development_attempt.get("standalone_focused_runner", {})
         runtime = development_attempt.get("runtime_suite", {})
         lines.extend([
             "",
             "### Current development attempt",
             "",
             f"- Focused `{development_attempt.get('acceptance_case', 'unclassified')}` verification: {scroll.get('title_line_cases_matched', 'not recorded')}/{scroll.get('title_line_cases_total', 'not recorded')} title-line cases; {scroll.get('ordered_in_window_cell_events_matched', 'not recorded')}/{scroll.get('ordered_in_window_cell_events_total', 'not recorded')} ordered cell events ({scroll.get('event_fields_matched', 'not recorded')}/{scroll.get('event_fields_total', 'not recorded')} fields); {scroll.get('final_screen_bytes_matched', 'not recorded')}/{scroll.get('final_screen_bytes_total', 'not recorded')} final screen bytes. Result: {scroll.get('result', 'not recorded')} (supplemental {development_attempt.get('classification', 'evidence class not recorded')}; no E2-10 credit).",
+            f"- Standalone focused runner: {focused_runner.get('result', 'not recorded')} (direct Pascal exit {focused_runner.get('direct_pascal_compile_and_run_exit_code', 'not recorded')}, runtime exit {focused_runner.get('runtime_suite_exit_code', 'not recorded')}, differential exit {focused_runner.get('differential_exit_code', 'not recorded')}); command: `{focused_runner.get('command', 'not recorded')}`.",
             f"- Tested implementation commit: `{development_attempt.get('tested_source_revision', 'not recorded')}` (tree `{development_attempt.get('tested_source_tree_sha', 'not recorded')}`); published mirror: [`{development_attempt.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{development_attempt.get('published_source_commit', 'not recorded')}) (tree `{development_attempt.get('published_source_tree_sha', 'not recorded')}`).",
             f"- Runtime suite: {runtime.get('result', 'not recorded')} (exit code {runtime.get('exit_code', 'not recorded')}).",
             f"- Fresh full Pascal runner: {full_attempt.get('status', 'not recorded')}; {full_attempt.get('observed_failure', 'no failure details recorded')} This attempt is excluded from completed-run totals.",
