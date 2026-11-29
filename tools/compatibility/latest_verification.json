@@ -2286,7 +2286,7 @@
       "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo’s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
       "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator matched only procedure completion/success and CurrentBoard=1 (2/2 outcomes). A W/P replay on the CurrentBoard=0 truncated file matched 10,278 state fields through GameTitleLoop while staying on complete board 0. A second W/P route selected CurrentBoard=1 and opened the missing zero-length board; 36/36 defined world/game fields matched across P/C/T. Its 12-byte stale `Title screen` Pascal board-name tail and all other out-of-record state are allocator-dependent and excluded. The latter route is counted in the latest clean suite, but neither route adds E2-10 credit or closes AC001/AC003/AC004; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
       "The Pascal sidebar is emitted by GAME.PAS::SidebarClearLine as x=60-79 VideoWriteText presentation cells, while LibZoo exposes sidebar state through func_draw_sidebar update flags for the frontend. A temporary widened cell-counter trace therefore compared different capture scopes (T1 count 35 versus 5); it is classified as frontend presentation scope, excluded from clean-suite and unexplained-mismatch totals, and does not demonstrate a shared-engine behavior mismatch. See tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md.",
-      "Direct compiled Turbo Pascal 5.5 DOORPRB capture observed Black-door Board.Info.Message length 58 for locked and open cases, while LibZoo reports 25/27. GAME.PAS declares ColorNames[1..7], but ElementDoorTouch can index 0; LibZoo explicitly fills zoo_color_names[0] with Black. The 17-case door sound D/DP probe matches all 272/272 sound priority/length/byte fields, but it does not compare message bytes. The exact Pascal message contents and behavior in the original shipped ZZT executable remain unverified under E2-04-AC003."
+      "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md."
     ],
     "remaining_mandatory_work": [
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
@@ -2295,7 +2295,7 @@
       "E2-04 through E2-06: close the remaining element, OOP, and allocator/alias cases. E2-08: AC001 capture infrastructure and AC004 Player callback behavior are complete; AC002 broad logical cell/text-window coverage, AC003 the logical sound producer matrix, and AC005 producer inventory/aggregate coverage remain. E2-07 is closed: AC005 completes the frozen input-path accounting and simultaneous keyboard order matrix; all 29/29 RNG call sites and DOS-time Randomize are direct D/DP covered. Integrated-only support remains credited only under E2-10.",
       "E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.",
       "E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record.",
-      "E2-04: verify the Black-door ColorNames[0] message bytes and behavior against the original DOS executable, then define the source-faithful compatibility treatment for the 58 versus 25/27 message-length difference before closing E2-04-AC003."
+      "E2-04: compare the repeatable reconstructed-Pascal ColorNames[0] messages against an authentic shipped DOS ZZT.EXE (not yet available), then complete the frozen callback inventory and integrated interaction gate. The direct source/production mismatch is resolved; no E2-04 closure is claimed."
     ],
     "non_blocking_limitations": [
       "Physical Android device testing, UI rendering, platform audio, and frontend adapters are outside Engine 2.0 scope.",
@@ -2400,7 +2400,8 @@
       "E2-08-AC003 supplemental D/DP bullet-tick comparison passed 6/6 paths and 132/132 state/sound fields. Direct and both side ricochets match the priority-1 [249,1] cue; movement, water, and blocked paths remain silent. The focused direct Pascal probe, full runtime compatibility suite, and comparator exited 0. A first comparison exposed only missing adjacent-cell color initialization in the test harness; the fixture was aligned to Pascal and the final comparison passed. AC003 remains partial, the frozen 54-case inventory and last clean-suite totals are unchanged, and no E2-10 credit is added. Local test commit dc42e3ef4df433dda92e7aba8349149c379c499a (tree b235c83ae87b1a8661237777c5e591f35e4ec619) is published as 11da7ae58b371c54fa2959d44708e087a9f620d2. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bullet-tick-sound.md.",
       "E2-08-AC003 supplemental D/DP Bomb-tick comparison passed five cases and 115/115 captured state/sound fields on local source 807d7e7a9286b7ac8005c95633bd9ec36282ce64 (tree 5528a91041eea5c569804bb7fc40923d1e14d323), published mirror 2cc5763eaa2300dc37e76bf89fcc385fe87fc118. Negative byte input wraps to 254 and queues [248,1]; the warning melody is unverified because this probe retains SoundIsPlaying=true and the sound queue rejects it. Focused direct Pascal build/run, runtime suite, and comparator passed. AC003 remains partial; frozen 54-case count, last full-clean totals, and E2-10 fixture count are unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.",
       "Follow-up E2-08-AC003 D/DP Bomb-tick comparison passed 5/5 cases and 115/115 fields with the warning sound isolated from prior playback. The complete six-note priority-1 warning melody [96,1,80,1,64,1,48,1,32,1,16,1] now matches; the negative byte input still wraps to 254 and queues [248,1]. Focused direct Pascal, runtime suite, and comparator passed. No engine gameplay source changed; AC003 stays partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local test commit f3a240dd756f19af60dc306f1a2016eed887c6a4 (tree e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5), published mirror 80fbd31a1c0c59fc9971310f30b01e5f73346735. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.",
-      "E2-08-AC003 supplemental door-sound D/DP probe passed all 17 locked/open routes and 272/272 sound priority, length, and cue-byte fields. The broader capture matched 388/391 fields; three Black-door message-length differences (direct Pascal 58, LibZoo 25/27) remain open under E2-04-AC003 because ColorNames is indexed at 0 outside its declared 1..7 range. Focused direct Pascal compile/run, full runtime suite, and scoped sound comparator exited 0; no clean-suite or E2-10 credit. Local test commit ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9 was published as 7ccbb91a02707a27beee2bfffaeda12361d390c6 and line-ending synchronized at 323291da021ad2bd7febbb4600bbad204329d4bb with the same local tree. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md."
+      "E2-08-AC003 supplemental door-sound D/DP probe passed all 17 locked/open routes and 272/272 sound priority, length, and cue-byte fields. The broader capture matched 388/391 fields; three Black-door message-length differences (direct Pascal 58, LibZoo 25/27) remain open under E2-04-AC003 because ColorNames is indexed at 0 outside its declared 1..7 range. Focused direct Pascal compile/run, full runtime suite, and scoped sound comparator exited 0; no clean-suite or E2-10 credit. Local test commit ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9 was published as 7ccbb91a02707a27beee2bfffaeda12361d390c6 and line-ending synchronized at 323291da021ad2bd7febbb4600bbad204329d4bb with the same local tree. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md.",
+      "E2-04-AC003 follow-up: the direct TP 5.5/production message differential now matches all 17 door branches (1,054/1,054 fields) and both Black-key branches (126/126); door sound/callback capture matches 391/391 fields including 272/272 sound fields. Captures repeat in two fresh DOSBox-X sessions. Windows x64 build and CTest pass 3/3; Android assembleDebug succeeds. The authentic shipped ZZT.EXE check remains open, the frozen inventory stays at 54, blockers stay 2/11, and no clean-suite or E2-10 credit is added. Local commit eafe64c619953a6fafd4fd39b5bfd5ff694158f8 (tree ed7e7272a4cac272e2c76286d13bf4fef3ef9149) is published as GitHub mirror e95c8bc217ffaa06046b80eb0995d0c4f67fac54. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2436,7 +2437,7 @@
     "unresolved_compatibility_questions": [
       "Do any supported ZZT operation cases expose materially different serialized or editor state across the remaining controlled allocator histories and truncation boundaries? The single-byte 03 short-header behavior is now directly captured for one documented allocator setup; broader matrix comparisons will determine whether further mandatory cases are needed.",
       "Does selecting or opening an absent trailing board through the original GameTitleLoop/BoardChange route produce stable defined state? A supplemental W/P title route on the missing-trailing-board fixture matched 10,278 state fields while staying on complete board 0; the absent-board-1 route and cross-environment heap behavior remain untested. Arbitrary bytes read beyond the serialized record are not a compatibility target.",
-      "Does the original shipped DOS ZZT executable reproduce the direct Turbo Pascal 5.5 Black-door ColorNames[0] message length of 58, and are its 58 message bytes stable enough to model portably? The current LibZoo mapping explicitly fixes this edge to Black; the sound cue itself matches."
+      "Does an authentic shipped DOS ZZT.EXE produce the same Black key/door ColorNames[0] message bytes observed in the direct Turbo Pascal 5.5 build? The reconstructed-source probe repeated exactly in two fresh DOSBox-X sessions and shared production matches it, but no original release executable has been run; keep E2-04-AC003 open."
     ],
     "production_only_regression_results": {
       "configured_targeted_cases": 2,
@@ -7084,7 +7085,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "f48e912fbce9039c11310ecef89751e061103d45",
+    "published_revision": "e95c8bc217ffaa06046b80eb0995d0c4f67fac54",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -7105,6 +7106,13 @@
         "resolution": "No. The original Pascal InputUpdate consumes the first queued byte before updating movement. Direct pre-fix comparison reproduced latch-first Up movement for a Down-then-Up tap sequence; shared production now gives a queued byte priority and matches the five tap/hold cases across ten updates.",
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-simultaneous-input-order.md; tools/pascal-compat/INPUTBUF.PAS; tools/pascal-compat/compare-input-buffer.js; tools/runtime-compat/player_input.c",
         "resolved_date": "2026-11-28",
+        "evidence_class": "D+DP"
+      },
+      {
+        "question": "Does the reconstructed Pascal build produce stable Black ColorNames[0] key and door messages, and does shared production match them byte-for-byte?",
+        "resolution": "Yes for the reconstructed Turbo Pascal 5.5 build: two fresh DOSBox-X sessions produced identical captures, and shared production matches all 17 door branches / 1,054 fields and both Black-key branches / 126 fields. The 46-byte payload is an out-of-range read, so this does not establish the behavior of a different shipped executable or link layout.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
+        "resolved_date": "2026-11-29",
         "evidence_class": "D+DP"
       }
     ],
@@ -9089,9 +9097,9 @@
     "e2_08_door_touch_sound_differential": {
       "date": "2026-11-29",
       "acceptance_case": "E2-08-AC003",
-      "result": "passed_sound_with_known_context_discrepancy",
+      "result": "passed_sound_and_full_door_callback_capture",
       "evidence_class": "D+DP",
-      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions": 2,
       "direct_pascal_exit_code": 0,
       "engine_unit_build_exit_code": 0,
       "runtime_suite_exit_code": 0,
@@ -9100,9 +9108,9 @@
       "cases_total": 17,
       "sound_fields_matched": 272,
       "sound_fields_total": 272,
-      "context_fields_matched": 388,
+      "context_fields_matched": 391,
       "context_fields_total": 391,
-      "known_context_differences": 3,
+      "known_context_differences": 0,
       "unexplained_sound_differences": 0,
       "case_matrix": [
         "black-door-locked-gems-1",
@@ -9136,26 +9144,7 @@
           4
         ]
       },
-      "known_context_differences_detail": [
-        {
-          "case": "black-door-locked-gems-1",
-          "field": "Board.Info.Message length",
-          "pascal": 58,
-          "production": 25
-        },
-        {
-          "case": "black-door-open-gems-257",
-          "field": "Board.Info.Message length",
-          "pascal": 58,
-          "production": 27
-        },
-        {
-          "case": "black-door-open-gems-513",
-          "field": "Board.Info.Message length",
-          "pascal": 58,
-          "production": 27
-        }
-      ],
+      "known_context_differences_detail": [],
       "source_locations": [
         "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementDoorTouch:1093-1116",
         "third_party/reconstruction-of-zzt/SRC/GAME.PAS::ColorNames:92-93",
@@ -9174,8 +9163,8 @@
       },
       "production_wasm": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 189012,
-        "sha256": "0F7E44818C8850BF0CCDBF13F4A74D84194263A0629430FF706847B9979C81F7",
+        "bytes": 189960,
+        "sha256": "08D432C760082B080C9544B9C2C737B3725AA385029C87E0B726EDFEBEF46E4D",
         "retained": false
       },
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DoorSoundOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
@@ -9192,13 +9181,15 @@
       "source_sha256": {
         "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
         "clean_reference_GAME_PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
-        "clean_production_zoo_elements_c": "02DB24F38E1EA76383CA0847AFC7D2AD86650FA792999E2691D651EADA030EEF",
-        "clean_production_zoo_game_c": "E5FE39530BF1A080BDB079050CB2C36F0E56BBD4492DD90328D8DCC9A25CC472",
-        "DOORPRB_PAS": "7EF38A9652CF4F114AD70CEE5A9B7041B44320D1847F15F2EF44B3445920CB15",
-        "compare_door_sound_js": "8D119DD6FF02C33F3900506E5A0FE84344326220F8ACCDE337856D05B8703597",
-        "oop_movement_c": "F36E72B6F36A977CA4C39428AAE3837DA3F212CDAD4209D23B3154FD8A575FE7",
+        "clean_production_zoo_elements_c": "D3D47CA908A675931EF296AB2916852C3BA192CBE3B578D1D65447B485AE60AD",
+        "clean_production_zoo_game_c": "B5D29EB2B59FFEF719930364D3D497A527ECDB25F05B6A03B3F662A60E037A1E",
+        "DOORPRB_PAS": "52647DB48A02764AA479F3A849BD70FAD8BF6B1075D383AA8AA8E42F39B1A0E5",
+        "compare_door_sound_js": "5F94D46594FB250AAAA1746075478E186EB7F62B3889E898FF3258723D3281C2",
+        "oop_movement_c": "3A8EB7836D76CA1A740818CF4717AB8BE65A0F442679DAD9CBBD018D888ED5B4",
         "pascal_verify_ps1": "7781EC7B7CD0D6186689F6FAF54DE1CD7B8733E0DE215DB6B65F1CC0E61D0AF9",
-        "runtime_verify_ps1": "156BC0A06CF7A14A3AB0CE2E8CDBC9033A852EBDE8F9611DA2B279E416D1A5E7"
+        "runtime_verify_ps1": "156BC0A06CF7A14A3AB0CE2E8CDBC9033A852EBDE8F9611DA2B279E416D1A5E7",
+        "compare_door_message_js": "436275A70DFCF81CDDF8EB0750B6C23E75476135DB43C5F4BC53409B17F26CA2",
+        "compare_black_key_message_js": "072ABC412A48D700ACCA232445362FE9CDFC5B04811EA9461E051B4E81BAEA19"
       },
       "staging_interventions": [
         "The direct probe compiles the untouched reconstructed Pascal engine units and directly calls ElementDefs[E_DOOR].TouchProc.",
@@ -9206,17 +9197,161 @@
         "Only deterministic output capture and a dedicated production callback capture were added; no reference or production gameplay semantics were changed.",
         "The capture compares logical queue priority, active length, and all 14 padded cue positions; physical speaker output and exact Black-door message bytes are not part of this sound-only comparison."
       ],
-      "tested_source_revision": "ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9",
-      "tested_source_tree_sha": "d4f129e3a7e9c4dc3a25ce6e68096de44dc38545",
-      "published_code_commit": "7ccbb91a02707a27beee2bfffaeda12361d390c6",
-      "line_ending_sync_commit": "323291da021ad2bd7febbb4600bbad204329d4bb",
-      "published_source_commit": "323291da021ad2bd7febbb4600bbad204329d4bb",
-      "published_source_tree_sha": "d4f129e3a7e9c4dc3a25ce6e68096de44dc38545",
+      "tested_source_revision": "eafe64c619953a6fafd4fd39b5bfd5ff694158f8",
+      "tested_source_tree_sha": "ed7e7272a4cac272e2c76286d13bf4fef3ef9149",
+      "published_code_commit": "e95c8bc217ffaa06046b80eb0995d0c4f67fac54",
+      "line_ending_sync_commit": null,
+      "published_source_commit": "e95c8bc217ffaa06046b80eb0995d0c4f67fac54",
+      "published_source_tree_sha": "ed7e7272a4cac272e2c76286d13bf4fef3ef9149",
       "publication_verified_through_github_integration": true,
       "acceptance_case_status_changed": false,
       "integrated_fixture_credit": false,
       "complete_clean_suite_credit": false,
-      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md"
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md",
+      "previous_line_ending_sync_commit": "323291da021ad2bd7febbb4600bbad204329d4bb",
+      "message_followup_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md"
+    },
+    "e2_04_black_colorname_alias_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-04-AC003",
+      "result": "passed_reconstructed_pascal_and_production; shipped_dos_executable_pending",
+      "evidence_class": "D+DP",
+      "source_explanation_class": "S",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_exit_code": 0,
+      "runtime_compatibility_exit_code": 0,
+      "standalone_comparator_exit_code": 0,
+      "door_messages": {
+        "probe": "ElementDefs[E_DOOR].TouchProc",
+        "cases_matched": 17,
+        "cases_total": 17,
+        "fields_matched": 1054,
+        "fields_total": 1054,
+        "fresh_session_repeat_fields_matched": 1054,
+        "alias_payload_bytes": 46,
+        "pascal_message_capacity": 58
+      },
+      "black_key_messages": {
+        "probe": "ElementDefs[E_KEY].TouchProc",
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 126,
+        "fields_total": 126,
+        "fresh_session_repeat_bytes_identical": true
+      },
+      "door_sound_and_callback": {
+        "cases_matched": 17,
+        "cases_total": 17,
+        "sound_fields_matched": 272,
+        "sound_fields_total": 272,
+        "callback_fields_matched": 391,
+        "callback_fields_total": 391
+      },
+      "captures": {
+        "door_sound": {
+          "path": "build/pascal-compat-door-sound/DOORSND.OUT",
+          "bytes": 1099,
+          "sha256": "1BDC67BA8A1F73D28D82CB479205193AA4DD4BFAE179BB9AD745E311015A0B86"
+        },
+        "door_messages": {
+          "path": "build/pascal-compat-door-sound/DOORTXT.OUT",
+          "bytes": 3091,
+          "sha256": "D94116931428A1D11B1C1D04D6DC534CCDC4A6744CEED5FDC891EC65D3641D59"
+        },
+        "black_key_messages": {
+          "path": "build/pascal-compat-door-sound/BLKKEY.OUT",
+          "bytes": 415,
+          "sha256": "AED5CF6403DC524122B86800A4A723471F79126FA4452B10968A9461CD8A2B20"
+        },
+        "production_wasm": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 189960,
+          "sha256": "08D432C760082B080C9544B9C2C737B3725AA385029C87E0B726EDFEBEF46E4D"
+        },
+        "repeat_outputs_identical": true
+      },
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "reference_source_sha256": {
+        "ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596"
+      },
+      "production_source_sha256": {
+        "zoo_elements.c": "D3D47CA908A675931EF296AB2916852C3BA192CBE3B578D1D65447B485AE60AD",
+        "zoo_game.c": "B5D29EB2B59FFEF719930364D3D497A527ECDB25F05B6A03B3F662A60E037A1E",
+        "DOORPRB.PAS": "52647DB48A02764AA479F3A849BD70FAD8BF6B1075D383AA8AA8E42F39B1A0E5",
+        "compare-door-sound.js": "5F94D46594FB250AAAA1746075478E186EB7F62B3889E898FF3258723D3281C2",
+        "compare-door-message.js": "436275A70DFCF81CDDF8EB0750B6C23E75476135DB43C5F4BC53409B17F26CA2",
+        "compare-black-key-message.js": "072ABC412A48D700ACCA232445362FE9CDFC5B04811EA9461E051B4E81BAEA19",
+        "oop_movement.c": "3A8EB7836D76CA1A740818CF4717AB8BE65A0F442679DAD9CBBD018D888ED5B4"
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DoorSoundOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_pascal_invocation": "TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\\ZZT.PAS; TPC.EXE /B /EBIN /UBIN DOORPRB.PAS; BIN\\DOORPRB.EXE in two fresh DOSBox-X sessions",
+      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "staging_interventions": [
+        "The probe directly calls the original reconstructed ElementDefs[E_DOOR].TouchProc and ElementDefs[E_KEY].TouchProc routines; Pascal gameplay units were not modified.",
+        "The probe controls key index, Gems, tile, board, and logical sound queue inputs to reach each branch, then writes message length and all 58 bytes to capture files.",
+        "The same compiled probe binary was run in two fresh DOSBox-X sessions; the message capture outputs were byte-identical.",
+        "Production uses matching fixture state and logical sound queue state. The exact bytes are measured as compiled behavior, not inferred from source alone.",
+        "No authentic shipped ZZT.EXE was run, so the compiled alias remains unverified against the original release binary."
+      ],
+      "source_revision": "eafe64c619953a6fafd4fd39b5bfd5ff694158f8",
+      "source_tree_sha": "ed7e7272a4cac272e2c76286d13bf4fef3ef9149",
+      "published_source_commit": "e95c8bc217ffaa06046b80eb0995d0c4f67fac54",
+      "published_source_tree_sha": "ed7e7272a4cac272e2c76286d13bf4fef3ef9149",
+      "remote_parent": "da96664d8f87d9a27725fae41ff51e3df3ca9e47",
+      "publication_verified_through_github_integration": true,
+      "platform_builds": {
+        "windows": {
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+          "exit_code": 0,
+          "configuration": "Release x64",
+          "ctest_passed": 3,
+          "ctest_total": 3,
+          "source_revision": "eafe64c619953a6fafd4fd39b5bfd5ff694158f8"
+        },
+        "android": {
+          "command": ".\\gradlew.bat assembleDebug --offline (GRADLE_USER_HOME=build/gradle-home)",
+          "exit_code": 0,
+          "gradle": "8.11.1",
+          "ndk": "27.2.12479018",
+          "source_revision": "eafe64c619953a6fafd4fd39b5bfd5ff694158f8",
+          "device_tested": false,
+          "non_fatal_warning": "The external Android metrics settings file was not writable in the sandbox."
+        }
+      },
+      "acceptance_case_status_changed": false,
+      "frozen_acceptance_case_count": 54,
+      "closed_blocker_count": 2,
+      "integrated_fixture_credit": false,
+      "complete_clean_suite_credit": false,
+      "official_shipped_executable_verified": false,
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md"
+    },
+    "current_shared_engine_builds": {
+      "windows": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+        "exit_code": 0,
+        "configuration": "Release x64",
+        "ctest_passed": 3,
+        "ctest_total": 3,
+        "source_revision": "eafe64c619953a6fafd4fd39b5bfd5ff694158f8"
+      },
+      "android": {
+        "command": ".\\gradlew.bat assembleDebug --offline (GRADLE_USER_HOME=build/gradle-home)",
+        "exit_code": 0,
+        "gradle": "8.11.1",
+        "ndk": "27.2.12479018",
+        "source_revision": "eafe64c619953a6fafd4fd39b5bfd5ff694158f8",
+        "device_tested": false,
+        "non_fatal_warning": "The external Android metrics settings file was not writable in the sandbox."
+      }
     }
   }
 }
