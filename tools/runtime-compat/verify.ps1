@@ -383,6 +383,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_draw_surroundings_rng_caller_checks', '-Wl,--export=draw_surroundings_rng_output_ptr', '-Wl,--export=draw_surroundings_cell_output_ptr',
 	'-Wl,--export=run_element_draw_capture_checks', '-Wl,--export=element_draw_output_ptr',
 	'-Wl,--export=run_oop_object_tick_capture_checks', '-Wl,--export=object_tick_output_ptr',
+	'-Wl,--export=run_default_element_callback_capture_checks', '-Wl,--export=default_element_callback_output_ptr',
 	'-Wl,--export=run_oop_object_touch_capture_checks', '-Wl,--export=object_touch_output_ptr',
 	'-Wl,--export=run_message_timer_capture_checks', '-Wl,--export=message_timer_output_ptr', '-Wl,--export=message_timer_cell_output_ptr',
 	'-Wl,--export=run_blink_wall_tick_capture_checks', '-Wl,--export=blink_wall_tick_output_ptr',
