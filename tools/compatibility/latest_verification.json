@@ -5,10 +5,10 @@
   ],
   "verification": {
     "date": "2026-11-28",
-    "root_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
+    "root_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (tree 982789f0762d268474704252e85699197e1bf16c): 163 direct Pascal sessions (61 standard, 102 standalone), 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). DrawPlayerSurroundings directly matched 1,736 ordered cell writes / 6,958 event fields and 77/77 RNG/state fields. Zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X 2026.10.01 run passed on local source commit 8f49a26fa29135e6532aa3da42a21a9aaa2c0877 (tree d348f77c1cc7c0151cead10ab6c67b0761f02d6e): 163 direct Pascal sessions (61 standard, 102 standalone), 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). DrawPlayerSurroundings matched 1,736 cell writes / 6,958 fields; the seven-case message-row differential matched 157 writes / 642 fields. Zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
     "brd_short_read_probe": {
@@ -248,13 +248,13 @@
       "sessions": 163,
       "standard_programs": 61,
       "standalone_sessions": 102,
-      "session_result": "163 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (tree 982789f0762d268474704252e85699197e1bf16c): 61 standard probes plus 102 standalone sessions, including E2-10 F01-F10 and the ordered DrawPlayerSurroundings cell capture."
+      "session_result": "163 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 8f49a26fa29135e6532aa3da42a21a9aaa2c0877 (tree d348f77c1cc7c0151cead10ab6c67b0761f02d6e): 61 standard probes plus 102 standalone sessions, including E2-10 F01-F10 and ordered DrawPlayerSurroundings and message-row cell captures."
     },
     "direct_differential_comparisons": {
       "configured": 87,
       "passed": 87,
       "failed": 0,
-      "result": "87/87 configured direct Pascal-to-production comparison invocations passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (tree 982789f0762d268474704252e85699197e1bf16c); this includes the seven-seed DrawPlayerSurroundings differential at 1,736/1,736 ordered cell events and 6,958/6,958 event fields, existing subsystem comparisons, and E2-10 F01-F10 at 238 checkpoints / 824,821 state fields / 169 logical cycles. No unexplained comparable mismatch."
+      "result": "87/87 configured direct Pascal-to-production comparison invocations passed on local source commit 8f49a26fa29135e6532aa3da42a21a9aaa2c0877 (tree d348f77c1cc7c0151cead10ab6c67b0761f02d6e); this includes DrawPlayerSurroundings (1,736/1,736 ordered writes, 6,958/6,958 fields), message-timer row writes (157/157 events, 642/642 fields), and E2-10 F01-F10 at 238 checkpoints / 824,821 state fields / 169 logical cycles. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2381,7 +2381,8 @@
       "Supplemental E2-02/E2-03 missing-current-board W/P route passed in the full clean run on local checkpoint b2a2b55c65dc13aa8858b9e0afd6f86c0090682b (tree 9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017, public mirror 4c60433311ee02491cf53be02a6b019f3b4f6e2c): original GameTitleLoop selected CurrentBoard=1 from a 1,649-byte truncated fixture, opened the missing zero-length board, executed one paused cycle, and returned to title. Pascal and production matched 36/36 defined world/game fields over P/C/T. Pascal's 12-byte stale `Title screen` board name at P/C and state sourced past EOF are excluded as allocator-dependent; no acceptance status or E2-10 count changed. Full suite: 163 direct Pascal sessions, 87/87 direct comparisons, E2-10 F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0.",
       "E2-08-AC004 completed on local commit 7eea238065d3bce1db584fafc9bad8831f6665cc (published mirror aff820546816e1fa0dc5cc9edee3f5c4fdd84079): direct Pascal/production comparison matched all 144 Player state and virtual-cell write fields across 18 routes, including all 14 CurrentTick residues, energizer expiry, both normal-reset predicates, and stable no-redraw. The clean suite passed 163 direct Pascal sessions, 87/87 comparisons, and the fixed F01-F10 corpus. E2-08 remains open; the frozen inventory remains at 54 cases.",
       "E2-08-AC001 completed on source-tested local root 45e5536d22e36c54b0398dc913c0dba0a2a53840 (tree 1fc0e3839b75b55057784a40b2e8e80165586c76): platform-neutral Pascal VideoWriteText and shared LibZoo func_write capture paths are exercised by existing F01-F10 event comparisons. A temporary x<80 capture was classified as sidebar frontend output (Pascal SidebarClearLine versus LibZoo semantic update flags), not an engine mismatch; it received no clean-suite or fixture credit. Clean verification passed 163 direct Pascal sessions, 87/87 comparisons, and F01-F10 at 238 checkpoints / 824,821 fields / 169 cycles. Frozen inventory remains 54 cases.",
-      "E2-08-AC002 partial D/DP checkpoint passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (published mirror cbef8d19c2e9da61fb7a5457cfcea983dc830805): the seven-seed DrawPlayerSurroundings probe matched 1,736/1,736 ordered playfield writes, 6,958/6,958 event fields, and 77/77 RNG/state fields. Full clean suite passed 163 direct Pascal sessions, 87/87 direct comparisons, and F01-F10 (238 checkpoints / 824,821 state fields / 169 cycles), with zero unexplained mismatches. Broad message-row and text-window coverage remains open; no E2-10 fixture credit; the frozen inventory remains 54 cases."
+      "E2-08-AC002 partial D/DP checkpoint passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (published mirror cbef8d19c2e9da61fb7a5457cfcea983dc830805): the seven-seed DrawPlayerSurroundings probe matched 1,736/1,736 ordered playfield writes, 6,958/6,958 event fields, and 77/77 RNG/state fields. Full clean suite passed 163 direct Pascal sessions, 87/87 direct comparisons, and F01-F10 (238 checkpoints / 824,821 state fields / 169 cycles), with zero unexplained mismatches. Broad message-row and text-window coverage remains open; no E2-10 fixture credit; the frozen inventory remains 54 cases.",
+      "E2-08-AC002 partial D/DP checkpoint: the existing seven-case MSGTIK probe matched 157/157 ordered row-24 writes and 642/642 fields across message display/timer expiration/border redraw, with no overflow. Full clean suite passed 163 direct Pascal sessions, 87/87 configured comparisons, and F01-F10 (238 checkpoints, 824,821 state fields, 169 cycles), zero unexplained comparable mismatches; runtime suite passed. Text-window cell events remain open; no new case or fixture credit. Source 8f49a26fa29135e6532aa3da42a21a9aaa2c0877, published mirror d74c7199f1fbf2537f8de6e395e2de2ca94f6e58."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -2451,7 +2452,7 @@
     "latest_attempt": {
       "date": "2026-11-28",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
-      "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
+      "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
       "full_pascal_runner_exit_code": 0,
       "direct_pascal_sessions_passed": 163,
       "configured_differentials_passed": 87,
@@ -3507,7 +3508,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-cp437-strings.md"
       },
-      "verified_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
+      "verified_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
       "brd_transfer_cases_passed": 6,
       "integrated_fixture_ids_completed": [
         "E2-10-F01",
@@ -3524,8 +3525,8 @@
       "integrated_logical_cycles": 169,
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "The prior short-header run printed 149 because the former standalone count formula used +94. The formula is now +95, and this clean run printed the manifest-backed total of 150 (55 standard + 95 standalone); no test behavior or expected result changed.",
-      "local_source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
-      "source_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
+      "local_source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+      "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -3629,8 +3630,8 @@
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
       "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
-      "published_revision": "cbef8d19c2e9da61fb7a5457cfcea983dc830805",
-      "tree_sha": "982789f0762d268474704252e85699197e1bf16c",
+      "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
+      "tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
       "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (ANDROID_SDK_ROOT configured)",
       "draw_surroundings_rng_fields_matched": 77,
       "draw_surroundings_rng_fields_compared": 77,
@@ -3892,13 +3893,13 @@
         },
         "production_capture_module": {
           "path": "build/runtime-compatibility/oop_movement.wasm",
-          "bytes": 173114,
-          "sha256": "8515786bc6e96292350b228a0474bce6afe52aca42fce849d6d66354e25a4c91"
+          "bytes": 173987,
+          "sha256": "d679ac9a9293402a944d33930fed9fc60cf5985dd57a03adfdf2e3569db15bd3"
         },
         "controlled_setup": "WorldCreate-equivalent player state: health 100, player glyph 2, active player stat 0 only (StatCount=0); seven seeded cases; sidebar callback is a no-op service hook and playfield writes are captured.",
         "clean_suite": {
-          "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
-          "source_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
+          "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+          "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
           "direct_pascal_sessions": 163,
           "direct_differential_comparisons_passed": 87,
           "direct_differential_comparisons_configured": 87,
@@ -3911,9 +3912,94 @@
           "runtime_compatibility_exit_code": 0
         },
         "integrated_fixture_credit": false,
-        "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
-        "published_revision": "cbef8d19c2e9da61fb7a5457cfcea983dc830805",
+        "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+        "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md"
+      },
+      "message_timer_cell_differential": {
+        "date": "2026-11-28",
+        "acceptance_case": "E2-08-AC002",
+        "status": "partial_ordered_message_row_path_passed",
+        "evidence_class": "D+DP",
+        "pascal_probe": "tools/pascal-compat/MSGTIK.PAS::ElementMessageTimerTick",
+        "production_probe": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
+        "production_border_redraw": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+        "production_capture": "tools/runtime-compat/oop_movement.c::test_message_video_write",
+        "comparator": "tools/pascal-compat/compare-message-timer.js",
+        "cases": [
+          {
+            "name": "hold",
+            "events": 4
+          },
+          {
+            "name": "expire-current",
+            "events": 68
+          },
+          {
+            "name": "expire-before",
+            "events": 67
+          },
+          {
+            "name": "nonzero-x",
+            "events": 0
+          },
+          {
+            "name": "byte-wrap",
+            "events": 6
+          },
+          {
+            "name": "zero-x-side-y",
+            "events": 6
+          },
+          {
+            "name": "zero-wrap",
+            "events": 6
+          }
+        ],
+        "cell_events_compared": 157,
+        "cell_events_matched": 157,
+        "event_fields_compared": 642,
+        "event_fields_matched": 642,
+        "capture_range": {
+          "x_min": 0,
+          "x_max_exclusive": 60,
+          "y": 24
+        },
+        "unexplained_mismatches": 0,
+        "overflow_cases": 0,
+        "pascal_state_output": {
+          "path": "build/pascal-compat-verification/MSGTIK.OUT",
+          "bytes": 2491,
+          "sha256": "2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8"
+        },
+        "pascal_cell_output": {
+          "path": "build/pascal-compat-verification/MSGCEL.OUT",
+          "bytes": 2095,
+          "sha256": "b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63"
+        },
+        "production_capture_module": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 173987,
+          "sha256": "d679ac9a9293402a944d33930fed9fc60cf5985dd57a03adfdf2e3569db15bd3"
+        },
+        "clean_suite": {
+          "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+          "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
+          "direct_pascal_sessions": 163,
+          "direct_differential_comparisons_passed": 87,
+          "direct_differential_comparisons_configured": 87,
+          "integrated_fixtures_completed": 10,
+          "integrated_checkpoints": 238,
+          "integrated_state_fields": 824821,
+          "integrated_logical_cycles": 169,
+          "unexplained_comparable_mismatches": 0,
+          "pascal_exit_code": 0,
+          "runtime_compatibility_exit_code": 0
+        },
+        "integrated_fixture_credit": false,
+        "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+        "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
       }
     },
     "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. This public record omits its user-specific absolute path; identify the executable by the version and SHA-256 in toolchain.",
@@ -5578,7 +5664,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
+    "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5637,8 +5723,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
-    "verified_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
+    "local_source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+    "verified_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -6979,7 +7065,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "cbef8d19c2e9da61fb7a5457cfcea983dc830805",
+    "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -7482,13 +7568,13 @@
       },
       "production_capture_module": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 173114,
-        "sha256": "8515786bc6e96292350b228a0474bce6afe52aca42fce849d6d66354e25a4c91"
+        "bytes": 173987,
+        "sha256": "d679ac9a9293402a944d33930fed9fc60cf5985dd57a03adfdf2e3569db15bd3"
       },
       "controlled_setup": "WorldCreate-equivalent player state: health 100, player glyph 2, active player stat 0 only (StatCount=0); seven seeded cases; sidebar callback is a no-op service hook and playfield writes are captured.",
       "clean_suite": {
-        "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
-        "source_tree_sha": "982789f0762d268474704252e85699197e1bf16c",
+        "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+        "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
         "direct_pascal_sessions": 163,
         "direct_differential_comparisons_passed": 87,
         "direct_differential_comparisons_configured": 87,
@@ -7501,9 +7587,94 @@
         "runtime_compatibility_exit_code": 0
       },
       "integrated_fixture_credit": false,
-      "source_revision": "55a4d241814a136b79726fcc022f7489fc74f36b",
-      "published_revision": "cbef8d19c2e9da61fb7a5457cfcea983dc830805",
+      "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+      "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md"
+    },
+    "message_timer_cell_differential": {
+      "date": "2026-11-28",
+      "acceptance_case": "E2-08-AC002",
+      "status": "partial_ordered_message_row_path_passed",
+      "evidence_class": "D+DP",
+      "pascal_probe": "tools/pascal-compat/MSGTIK.PAS::ElementMessageTimerTick",
+      "production_probe": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
+      "production_border_redraw": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+      "production_capture": "tools/runtime-compat/oop_movement.c::test_message_video_write",
+      "comparator": "tools/pascal-compat/compare-message-timer.js",
+      "cases": [
+        {
+          "name": "hold",
+          "events": 4
+        },
+        {
+          "name": "expire-current",
+          "events": 68
+        },
+        {
+          "name": "expire-before",
+          "events": 67
+        },
+        {
+          "name": "nonzero-x",
+          "events": 0
+        },
+        {
+          "name": "byte-wrap",
+          "events": 6
+        },
+        {
+          "name": "zero-x-side-y",
+          "events": 6
+        },
+        {
+          "name": "zero-wrap",
+          "events": 6
+        }
+      ],
+      "cell_events_compared": 157,
+      "cell_events_matched": 157,
+      "event_fields_compared": 642,
+      "event_fields_matched": 642,
+      "capture_range": {
+        "x_min": 0,
+        "x_max_exclusive": 60,
+        "y": 24
+      },
+      "unexplained_mismatches": 0,
+      "overflow_cases": 0,
+      "pascal_state_output": {
+        "path": "build/pascal-compat-verification/MSGTIK.OUT",
+        "bytes": 2491,
+        "sha256": "2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8"
+      },
+      "pascal_cell_output": {
+        "path": "build/pascal-compat-verification/MSGCEL.OUT",
+        "bytes": 2095,
+        "sha256": "b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63"
+      },
+      "production_capture_module": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 173987,
+        "sha256": "d679ac9a9293402a944d33930fed9fc60cf5985dd57a03adfdf2e3569db15bd3"
+      },
+      "clean_suite": {
+        "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+        "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
+        "direct_pascal_sessions": 163,
+        "direct_differential_comparisons_passed": 87,
+        "direct_differential_comparisons_configured": 87,
+        "integrated_fixtures_completed": 10,
+        "integrated_checkpoints": 238,
+        "integrated_state_fields": 824821,
+        "integrated_logical_cycles": 169,
+        "unexplained_comparable_mismatches": 0,
+        "pascal_exit_code": 0,
+        "runtime_compatibility_exit_code": 0
+      },
+      "integrated_fixture_credit": false,
+      "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+      "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     }
   }
 }
