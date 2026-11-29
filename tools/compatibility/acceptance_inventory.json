@@ -897,7 +897,10 @@
         "tools/pascal-compat/compare-door-message.js",
         "tools/pascal-compat/compare-black-key-message.js",
         "tools/pascal-compat/compare-key-touch-message.js",
-        "tools/pascal-compat/compare-door-sound.js"
+        "tools/pascal-compat/compare-door-sound.js",
+        "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+        "tools/pascal-compat/compare-bullet-sound.js",
+        "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks"
       ],
       "oracle_output": {
         "door_messages": {
@@ -923,21 +926,44 @@
         "refreshed_touch_callback_summary": {
           "date": "2026-11-29",
           "callbacks": 9,
-          "cases_matched": 21,
-          "cases_total": 21,
-          "fields_matched": 504,
-          "fields_total": 504,
-          "direct_pascal_sessions": 5,
-          "direct_differential_comparisons": 6,
-          "runtime_suite_runs": 5,
-          "runtime_suite_runs_passed": 5,
-          "scope": "focused callback subsets only; the 54 acceptance-case inventory and AC003 requirement are unchanged",
+          "cases_matched": 26,
+          "cases_total": 26,
+          "fields_matched": 724,
+          "fields_total": 724,
+          "direct_pascal_sessions": 8,
+          "direct_differential_comparisons": 8,
+          "runtime_suite_runs": 8,
+          "runtime_suite_runs_passed": 7,
+          "runtime_suite_runs_failed": 1,
+          "runtime_suite_failure_explanation": "One preliminary expanded BulletTick run failed in the production test harness because state.func_draw_sidebar was not initialized on the newly covered score path. The Pascal probe output existed, but the command stopped before differential comparison. The harness now initializes test_sidebar_update; both corrected runs, including the post-commit run, pass. No production semantic mismatch was observed.",
+          "bullet_tick_cases_matched": 11,
+          "bullet_tick_cases_total": 11,
+          "bullet_tick_fields_matched": 352,
+          "bullet_tick_fields_total": 352,
+          "bullet_tick_case_names": [
+            "bullet-move",
+            "bullet-water",
+            "bullet-direct-ricochet",
+            "bullet-side-down",
+            "bullet-side-up",
+            "bullet-blocked",
+            "bullet-breakable",
+            "bullet-score",
+            "bullet-object-shot",
+            "bullet-scroll-shot",
+            "bullet-object-no-shot"
+          ],
+          "bullet_tick_output_sha256": "578225679A9AEA55F6FCAF3E1480FB1A9147B711F80E8CA6683507DF722FA070",
+          "bullet_tick_output_bytes": 1663,
+          "bullet_tick_production_capture_sha256": "92996FC9DD1E0E3D729C46DC46829900CF2B03A3AF4F54E67AD8B7B4DBE504C8",
+          "bullet_tick_production_capture_bytes": 192374,
+          "scope": "focused callback subsets only; the frozen 54-case inventory and AC003 requirement are unchanged",
           "blocker_closed": false,
           "clean_suite_credit": false,
           "integrated_replay_credit": false
         }
       },
-      "verification_result": "Partial D/DP evidence: the reconstructed Turbo Pascal 5.5 outputs repeat in two fresh DOSBox-X sessions; production matches all 16 first-pickup/duplicate key-color branches, captured Black-key and door message bytes, door sound fields, and full door callback fields. S explains the 1-based ColorNames declaration but does not define the out-of-range bytes. An authentic shipped ZZT.EXE comparison, remaining callback cases, and the complete E2-04 interaction gate remain open.",
+      "verification_result": "Partial D/DP evidence: the reconstructed Turbo Pascal 5.5 outputs repeat in two fresh DOSBox-X sessions; production matches all 16 first-pickup/duplicate key-color branches, captured Black-key and door message bytes, door sound fields, and full door callback fields. S explains the 1-based ColorNames declaration but does not define the out-of-range bytes. An authentic shipped ZZT.EXE comparison, remaining callback cases, and the complete E2-04 interaction gate remain open. Supplemental focused callback refresh now matches 26/26 selected cases and 724/724 fields across nine callbacks; BulletTick contributes 11/11 cases and 352/352 fields, including breakable/score and Object/Scroll SHOT branches. One preliminary production harness run failed before comparison because a test sidebar callback was uninitialized; the harness was corrected and the latest committed rerun passes. The authentic shipped ZZT.EXE comparison and broader callback inventory remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -950,15 +976,38 @@
       "supplemental_callback_refresh": {
         "date": "2026-11-29",
         "callbacks": 9,
-        "cases_matched": 21,
-        "cases_total": 21,
-        "fields_matched": 504,
-        "fields_total": 504,
-        "direct_pascal_sessions": 5,
-        "direct_differential_comparisons": 6,
-        "runtime_suite_runs": 5,
-        "runtime_suite_runs_passed": 5,
-        "scope": "focused callback subsets only; the 54 acceptance-case inventory and AC003 requirement are unchanged",
+        "cases_matched": 26,
+        "cases_total": 26,
+        "fields_matched": 724,
+        "fields_total": 724,
+        "direct_pascal_sessions": 8,
+        "direct_differential_comparisons": 8,
+        "runtime_suite_runs": 8,
+        "runtime_suite_runs_passed": 7,
+        "runtime_suite_runs_failed": 1,
+        "runtime_suite_failure_explanation": "One preliminary expanded BulletTick run failed in the production test harness because state.func_draw_sidebar was not initialized on the newly covered score path. The Pascal probe output existed, but the command stopped before differential comparison. The harness now initializes test_sidebar_update; both corrected runs, including the post-commit run, pass. No production semantic mismatch was observed.",
+        "bullet_tick_cases_matched": 11,
+        "bullet_tick_cases_total": 11,
+        "bullet_tick_fields_matched": 352,
+        "bullet_tick_fields_total": 352,
+        "bullet_tick_case_names": [
+          "bullet-move",
+          "bullet-water",
+          "bullet-direct-ricochet",
+          "bullet-side-down",
+          "bullet-side-up",
+          "bullet-blocked",
+          "bullet-breakable",
+          "bullet-score",
+          "bullet-object-shot",
+          "bullet-scroll-shot",
+          "bullet-object-no-shot"
+        ],
+        "bullet_tick_output_sha256": "578225679A9AEA55F6FCAF3E1480FB1A9147B711F80E8CA6683507DF722FA070",
+        "bullet_tick_output_bytes": 1663,
+        "bullet_tick_production_capture_sha256": "92996FC9DD1E0E3D729C46DC46829900CF2B03A3AF4F54E67AD8B7B4DBE504C8",
+        "bullet_tick_production_capture_bytes": 192374,
+        "scope": "focused callback subsets only; the frozen 54-case inventory and AC003 requirement are unchanged",
         "blocker_closed": false,
         "clean_suite_credit": false,
         "integrated_replay_credit": false
@@ -4557,29 +4606,35 @@
           "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
           "tools/pascal-compat/compare-bullet-sound.js",
           "tools/runtime-compat/oop_movement.c::check_bullet_tick",
+          "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks",
           "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-bullet-sound/BULLETPR.OUT",
-          "bytes": 800,
-          "sha256": "488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7",
-          "matched_cases": 6,
-          "total_cases": 6,
-          "production_fields_matched": 132,
-          "production_fields_total": 132,
+          "bytes": 1663,
+          "sha256": "578225679A9AEA55F6FCAF3E1480FB1A9147B711F80E8CA6683507DF722FA070",
+          "matched_cases": 11,
+          "total_cases": 11,
+          "production_fields_matched": 352,
+          "production_fields_total": 352,
           "case_names": [
             "bullet-move",
             "bullet-water",
             "bullet-direct-ricochet",
             "bullet-side-down",
             "bullet-side-up",
-            "bullet-blocked"
+            "bullet-blocked",
+            "bullet-breakable",
+            "bullet-score",
+            "bullet-object-shot",
+            "bullet-scroll-shot",
+            "bullet-object-no-shot"
           ],
           "comparison_class": "D+DP",
-          "limits": "Movement, water, direct ricochet, both side ricochets, and blocked routes match. Breakable/score targets and Object/Scroll SHOT delivery remain untested."
+          "limits": "Movement, water, direct and side ricochets, blocked movement, breakable damage, score-valued Lion damage, Object and Scroll SHOT delivery, and a missing-SHOT control match. Other callback branches and interactions remain open."
         },
         "evidence_class": "D+DP+P",
-        "verification_result": "partial: 6/6 focused direct compiled-Pascal cases and 132/132 compared fields match production. Movement, water, direct ricochet, both side ricochets, and blocked routes match. Breakable/score targets and Object/Scroll SHOT delivery remain untested. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "verification_result": "partial: 11/11 focused direct compiled-Pascal cases and 352/352 compared fields match production. The probe covers movement, water, ricochets, blocked movement, breakable and scored targets, Object/Scroll SHOT dispatch, and the missing-SHOT path. Other callbacks/interactions and the authentic shipped executable remain open.",
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
         "last_evidence_date": "2026-11-29"
@@ -7351,30 +7406,36 @@
           "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
           "tools/pascal-compat/compare-bullet-sound.js",
           "tools/runtime-compat/oop_movement.c::check_bullet_tick",
+          "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks",
           "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
         ],
-        "verification_result": "partial: 6/6 focused direct compiled-Pascal cases and 132/132 compared fields match production. Movement, water, direct ricochet, both side ricochets, and blocked routes match. Breakable/score targets and Object/Scroll SHOT delivery remain untested. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "verification_result": "partial: 11/11 focused direct compiled-Pascal cases and 352/352 compared fields match production. The probe covers movement, water, ricochets, blocked movement, breakable and scored targets, Object/Scroll SHOT dispatch, and the missing-SHOT path. Other callbacks/interactions and the authentic shipped executable remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bullet_tick"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-bullet-sound/BULLETPR.OUT",
-          "bytes": 800,
-          "sha256": "488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7",
-          "matched_cases": 6,
-          "total_cases": 6,
-          "production_fields_matched": 132,
-          "production_fields_total": 132,
+          "bytes": 1663,
+          "sha256": "578225679A9AEA55F6FCAF3E1480FB1A9147B711F80E8CA6683507DF722FA070",
+          "matched_cases": 11,
+          "total_cases": 11,
+          "production_fields_matched": 352,
+          "production_fields_total": 352,
           "case_names": [
             "bullet-move",
             "bullet-water",
             "bullet-direct-ricochet",
             "bullet-side-down",
             "bullet-side-up",
-            "bullet-blocked"
+            "bullet-blocked",
+            "bullet-breakable",
+            "bullet-score",
+            "bullet-object-shot",
+            "bullet-scroll-shot",
+            "bullet-object-no-shot"
           ],
           "comparison_class": "D+DP",
-          "limits": "Movement, water, direct ricochet, both side ricochets, and blocked routes match. Breakable/score targets and Object/Scroll SHOT delivery remain untested."
+          "limits": "Movement, water, direct and side ricochets, blocked movement, breakable damage, score-valued Lion damage, Object and Scroll SHOT delivery, and a missing-SHOT control match. Other callback branches and interactions remain open."
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
         "last_evidence_date": "2026-11-29"
@@ -12125,9 +12186,16 @@
         "routine": "ElementBulletTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:349",
         "source_text": "if (iElem = E_BREAKABLE)",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: bullet-breakable directly exercises the E_BREAKABLE target branch and compares the resulting tile, stat, and sound state; full callback/interaction coverage remains open.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0352",
@@ -12139,9 +12207,16 @@
         "routine": "ElementBulletTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:352",
         "source_text": "if ElementDefs[iElem].ScoreValue <> 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: bullet-score exercises a Lion with nonzero ScoreValue and compares the score award plus resulting tile/stat/sound state; other score-valued targets remain open.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0360",
@@ -12193,9 +12268,16 @@
         "routine": "ElementBulletTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:382",
         "source_text": "if (iElem = E_OBJECT) or (iElem = E_SCROLL) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: bullet-object-shot and bullet-scroll-shot exercise both Object and Scroll target dispatch and compare event state; other callback interactions remain open.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0384",
@@ -12207,9 +12289,16 @@
         "routine": "ElementBulletTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:384",
         "source_text": "if OopSend(-iStat, 'SHOT', false) then begin end;",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: successful Object/Scroll SHOT labels and a missing-SHOT Object control exercise both OopSend outcomes; event DataPos and captured state match production.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0391",

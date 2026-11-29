@@ -324,9 +324,13 @@ def main() -> None:
         ("Input paths requiring core/adapter mapping", "input_paths_requiring_core_or_adapter_mapping"),
     ]:
         items = source[key]
-        classified = sum(1 for item in items if item.get("evidence_class"))
         excluded = sum(1 for item in items if item.get("scope_status", "").startswith("excluded_"))
-        lines.append(f"| {label} | {len(items)} | {classified} | {excluded} | {len(items)-classified-excluded} |")
+        classified = sum(
+            1 for item in items
+            if item.get("evidence_class") and not item.get("scope_status", "").startswith("excluded_")
+        )
+        unclassified_rows = len(items) - classified - excluded
+        lines.append(f"| {label} | {len(items)} | {classified} | {excluded} | {unclassified_rows} |")
     lines.extend([
         "",
         f"Total unclassified source inventory entries: **{unclassified}**; explicitly excluded: **{explicitly_excluded}**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.",
@@ -442,6 +446,9 @@ def main() -> None:
         runtime_exit_codes = touch_refresh.get("runtime_suite_exit_codes", [])
         runtime_passed = sum(code == 0 for code in runtime_exit_codes)
         branch_rows_updated = len(touch_refresh.get("branch_inventory_rows_updated", []))
+        bullet_rows_newly_covered = touch_refresh.get("bullet_tick_branch_rows_newly_covered", [])
+        partial_callback_routes = touch_refresh.get("partial_callback_routes", [])
+        focused_toolchain = touch_refresh.get("toolchain", {})
         lines.extend([
             "",
             "### E2-04 focused callback refresh",
@@ -455,7 +462,9 @@ def main() -> None:
                 f"| `{symbol}` | {callback.get('cases_matched', 'not recorded')}/{callback.get('cases_total', 'not recorded')} | {callback.get('fields_matched', 'not recorded')}/{callback.get('fields_total', 'not recorded')} |"
             )
         lines.extend([
-            f"- {branch_rows_updated} existing callback branch rows received evidence; uncovered BulletTick branch rows remain `{', '.join(touch_refresh.get('branch_inventory_rows_not_covered', []))}`. ElementBombTick's odd-beep route, Energizer repeat, BombTouch false-path differential, and the four listed BulletTick routes remain partial or open.",
+            f"- {branch_rows_updated} existing callback branch rows received evidence; the newly covered BulletTick rows are `{', '.join(bullet_rows_newly_covered) or 'none recorded'}`. Remaining partial callback routes: `{'; '.join(partial_callback_routes) or 'none recorded'}`.",
+            f"- Preliminary harness-only runtime failures: {touch_refresh.get('preliminary_runtime_harness_failures', 0)}; {touch_refresh.get('preliminary_runtime_harness_failure', 'no harness failure recorded')} Latest committed focused run: {touch_refresh.get('latest_committed_run', {}).get('cases_matched', 'not recorded')} cases, {touch_refresh.get('latest_committed_run', {}).get('fields_matched', 'not recorded')} fields; runtime exit {touch_refresh.get('latest_committed_run', {}).get('runtime_suite_exit_code', 'not recorded')}.",
+            f"- Focused toolchain: {focused_toolchain.get('pascal', 'Pascal version not recorded')}; DOSBox-X {focused_toolchain.get('dosbox_x', 'version not recorded')}; Node {focused_toolchain.get('node', 'version not recorded')}; Python {focused_toolchain.get('python', 'version not recorded')}.",
             f"- Tested source `{touch_refresh.get('tested_source_revision', 'not recorded')}` (tree `{touch_refresh.get('tested_source_tree_sha', 'not recorded')}`); the equivalent published source tree was available at [`{touch_refresh.get('published_equivalent_source_commit_before_documentation_checkpoint', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{touch_refresh.get('published_equivalent_source_commit_before_documentation_checkpoint', 'not recorded')}).",
             "- The focused rerun does not add acceptance IDs, clean-suite credit, integrated replay credit, or blocker closure. See [`2026-11-29-e2-04-touch-producer-refresh.md`](tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md).",
         ])

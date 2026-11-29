@@ -2402,7 +2402,8 @@
       "Follow-up E2-08-AC003 D/DP Bomb-tick comparison passed 5/5 cases and 115/115 fields with the warning sound isolated from prior playback. The complete six-note priority-1 warning melody [96,1,80,1,64,1,48,1,32,1,16,1] now matches; the negative byte input still wraps to 254 and queues [248,1]. Focused direct Pascal, runtime suite, and comparator passed. No engine gameplay source changed; AC003 stays partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local test commit f3a240dd756f19af60dc306f1a2016eed887c6a4 (tree e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5), published mirror 80fbd31a1c0c59fc9971310f30b01e5f73346735. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.",
       "E2-08-AC003 supplemental door-sound D/DP probe passed all 17 locked/open routes and 272/272 sound priority, length, and cue-byte fields. The broader capture matched 388/391 fields; three Black-door message-length differences (direct Pascal 58, LibZoo 25/27) remain open under E2-04-AC003 because ColorNames is indexed at 0 outside its declared 1..7 range. Focused direct Pascal compile/run, full runtime suite, and scoped sound comparator exited 0; no clean-suite or E2-10 credit. Local test commit ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9 was published as 7ccbb91a02707a27beee2bfffaeda12361d390c6 and line-ending synchronized at 323291da021ad2bd7febbb4600bbad204329d4bb with the same local tree. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md.",
       "E2-04-AC003 follow-up: direct TP 5.5/production evidence now includes 16/16 ElementKeyTouch first-pickup/duplicate cases across key indices 0..7, with 1,040/1,040 state and message fields and byte-identical output across two fresh DOSBox-X sessions. Existing door (17/17 branches, 1,054/1,054 message fields, 272/272 sound fields, 391/391 full callback fields) and Black-key (2/2, 126/126 fields) comparisons remain green. Focused direct Pascal, runtime suite, and differential exited 0; this adds neither clean-suite nor E2-10 credit. The authentic shipped ZZT.EXE check and broader callback inventory remain open. Local probe commit e7a0290db269260151e230efe65ef7ba436cdf98 (tree a95e617acd52c1043b2d842a7193cc019ef3f36f) is published as mirror 164edc00d40e952b95adc0ba93f430a6224c6dad. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
-      "2026-11-29: refreshed nine E2-04 callbacks against the current shared build: 21/21 focused cases and 504/504 fields, five direct Pascal sessions, six D/DP comparisons, and five runtime suite runs passed; broader callback coverage remains partial."
+      "2026-11-29: refreshed nine E2-04 callbacks against the current shared build: 21/21 focused cases and 504/504 fields, five direct Pascal sessions, six D/DP comparisons, and five runtime suite runs passed; broader callback coverage remains partial.",
+      "2026-11-29 E2-04: expanded the existing BulletTick direct Pascal/production probe to 11 cases and 352/352 state/sound fields, covering breakable and scored targets plus Object/Scroll SHOT dispatch and a missing-SHOT control. Updated four existing branch rows only; focused callback subset now totals 26/26 cases and 724/724 fields across nine callbacks. One preliminary runtime test-harness setup failure (null sidebar callback on score path) was corrected; the latest committed focused run passes. No acceptance ID, clean-suite, integrated replay, or blocker-closure credit changed."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -9394,8 +9395,11 @@
       "result": "passed_focused_callback_subset; broader E2-04 remains partial",
       "evidence_class": "D+DP",
       "production_only_evidence_class": "P",
-      "direct_pascal_sessions": 5,
+      "direct_pascal_sessions": 8,
       "direct_pascal_exit_codes": [
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -9407,30 +9411,38 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
-      "differential_invocations": 6,
+      "differential_invocations": 8,
       "differential_exit_codes": [
         0,
         0,
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
-      "runtime_suite_runs": 5,
+      "runtime_suite_runs": 8,
       "runtime_suite_exit_codes": [
         0,
         0,
         0,
         0,
+        0,
+        1,
+        0,
         0
       ],
       "callback_count": 9,
-      "cases_matched": 21,
-      "cases_total": 21,
-      "fields_matched": 504,
-      "fields_total": 504,
+      "cases_matched": 26,
+      "cases_total": 26,
+      "fields_matched": 724,
+      "fields_total": 724,
       "unexplained_differences": 0,
       "callbacks": {
         "ElementBombTouch": {
@@ -9456,14 +9468,32 @@
           }
         },
         "ElementBulletTick": {
-          "cases_matched": 6,
-          "cases_total": 6,
-          "fields_matched": 132,
-          "fields_total": 132,
+          "cases_matched": 11,
+          "cases_total": 11,
+          "fields_matched": 352,
+          "fields_total": 352,
           "output": {
             "path": "build/pascal-compat-bullet-sound/BULLETPR.OUT",
-            "bytes": 800,
-            "sha256": "488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7"
+            "bytes": 1663,
+            "sha256": "578225679A9AEA55F6FCAF3E1480FB1A9147B711F80E8CA6683507DF722FA070"
+          },
+          "case_names": [
+            "bullet-move",
+            "bullet-water",
+            "bullet-direct-ricochet",
+            "bullet-side-down",
+            "bullet-side-up",
+            "bullet-blocked",
+            "bullet-breakable",
+            "bullet-score",
+            "bullet-object-shot",
+            "bullet-scroll-shot",
+            "bullet-object-no-shot"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 192374,
+            "sha256": "92996FC9DD1E0E3D729C46DC46829900CF2B03A3AF4F54E67AD8B7B4DBE504C8"
           }
         },
         "ElementTorchTouch": {
@@ -9536,8 +9566,12 @@
       "branch_inventory_rows_updated": [
         "E2-04-BR-ELEMENTS-0335",
         "E2-04-BR-ELEMENTS-0340",
+        "E2-04-BR-ELEMENTS-0349",
+        "E2-04-BR-ELEMENTS-0352",
         "E2-04-BR-ELEMENTS-0360",
         "E2-04-BR-ELEMENTS-0370",
+        "E2-04-BR-ELEMENTS-0382",
+        "E2-04-BR-ELEMENTS-0384",
         "E2-04-BR-ELEMENTS-0560",
         "E2-04-BR-ELEMENTS-0564",
         "E2-04-BR-ELEMENTS-0567",
@@ -9550,16 +9584,11 @@
         "E2-04-BR-ELEMENTS-1200",
         "E2-04-BR-ELEMENTS-1208"
       ],
-      "branch_inventory_rows_not_covered": [
-        "E2-04-BR-ELEMENTS-0349",
-        "E2-04-BR-ELEMENTS-0352",
-        "E2-04-BR-ELEMENTS-0382",
-        "E2-04-BR-ELEMENTS-0384"
-      ],
-      "tested_source_revision": "5e06bfbd6fe245e74f64427ac62b9b06fbda34d0",
-      "tested_source_tree_sha": "8e24bc4a122b633cd764e90e94fe5199c2c5cd66",
-      "published_equivalent_source_commit_before_documentation_checkpoint": "e372ff43dc264c5344e2cdbdbd51a8894e070168",
-      "published_equivalent_source_tree_sha": "8e24bc4a122b633cd764e90e94fe5199c2c5cd66",
+      "branch_inventory_rows_not_covered": [],
+      "tested_source_revision": "7ead50903c56af19d9d86da928b3e37c5793ab0e",
+      "tested_source_tree_sha": "bd8989d5cdfd91b6526e4b0478d1290307bb6701",
+      "published_equivalent_source_commit_before_documentation_checkpoint": "2d0a80c0c2b2d58046e2f83740b5241eb2997bd3",
+      "published_equivalent_source_tree_sha": "bd8989d5cdfd91b6526e4b0478d1290307bb6701",
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
       "toolchain": {
         "pascal": "Borland Turbo Pascal 5.5",
@@ -9571,15 +9600,15 @@
       },
       "production_capture": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 190771,
-        "sha256": "83F4D3E92149953B4C9B30D5FF922EFD14A8E9DDA314E0ED1E4B6CA03F057AA3"
+        "bytes": 192374,
+        "sha256": "92996FC9DD1E0E3D729C46DC46829900CF2B03A3AF4F54E67AD8B7B4DBE504C8"
       },
       "source_sha256": {
         "reconstructed_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
         "reconstructed_GAME_PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
         "zoo_elements_c": "AE2F714BC522959CAC500CB792442EB266A736567FD3AB6E76A727358A73E9DA",
         "zoo_game_c": "17757078359757B6DE4335DA04758D66BD36760E5F4F52E1D82DF33CC91275A6",
-        "runtime_oop_movement_c": "12C109E9CB56C0590C2D26F27E1EFDA075BD8986FC02DD7C5DE5B1BCF9B11DC2",
+        "runtime_oop_movement_c": "51D3AA131EBCBFEDA052E0EF173029F6C81DF6754B2A4A5098D4DB05D7C50D95",
         "pascal_verify_ps1": "A4D0FA9A2E83A61B8BB4E38D4FAE87960B9CE46074A832D40D8D198951F4A707",
         "runtime_verify_ps1": "0D0DBBFEB82C4238F289C2012D38A17D31958351D2E5BABBA67AB75CB70DC311",
         "BOMBPRB_PAS": "AF8D8B47E1D8CB4E984D511BD8691E35B35DD3B78C653F165B6859DB7AA543B9",
@@ -9591,17 +9620,48 @@
         "compare_energizer_touch_js": "E7C8780145DC897D86AB5AB56F972B443565DBFE2EF12E9F44D7B0E73EBE17F7",
         "TERRAIN_PAS": "4B0BA8874A8CDFB63AA40BF61BA3A34E257B17D2C25E094A9BBC6964318D8FAF",
         "compare_terrain_touch_js": "6BDB3FD084F98FA3D029D15D59EA1120FBBF79E096D04B47375A44190D1BAE0C",
-        "BULLETPR_PAS": "B5578729293DABB500AF7375DB8514E041AB69EF48A1B9AE125986A786A36188",
-        "compare_bullet_sound_js": "3076698F00770AF1E21C7267619040F3D5CED58B948D4B9B4FDACFD8BB2D424E"
+        "BULLETPR_PAS": "311905711C45DAE54E426F66518B90CE7CA2C1277FBD6F29F33BB20543186B0D",
+        "compare_bullet_sound_js": "87200E1129608B73203764C2DAEF1330DDD205C22F105B63E56619B2E92F9FBF"
       },
       "classification_limits": [
-        "The suite totals count repeated focused runs, not unique AC003 acceptance cases.",
+        "Case/field totals describe selected unique fixture rows, while session and comparison totals count repeated focused invocations.",
         "Text bytes omitted from individual differentials remain P assertions; logical sound queues are compared, physical sound output is excluded.",
+        "One preliminary runtime harness setup failure was corrected; the last two expanded runs pass and the failure produced no unexplained production mismatch.",
         "No Engine 2.0 blocker closure, clean-suite credit, or E2-10 integrated fixture credit is claimed."
       ],
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
-      "inventory_scope_changed": false
+      "inventory_scope_changed": false,
+      "runtime_suite_runs_passed": 7,
+      "preliminary_runtime_harness_failures": 1,
+      "preliminary_runtime_harness_failure": "Expanded BulletTick score-path setup left state.func_draw_sidebar null; runtime test harness failed before D/DP comparison. The harness now assigns test_sidebar_update. This is a corrected test fixture setup issue, not an engine mismatch.",
+      "bullet_tick_branch_rows_newly_covered": [
+        "E2-04-BR-ELEMENTS-0349",
+        "E2-04-BR-ELEMENTS-0352",
+        "E2-04-BR-ELEMENTS-0382",
+        "E2-04-BR-ELEMENTS-0384"
+      ],
+      "partial_callback_routes": [
+        "ElementBombTick odd-beep branch (the existing differential exercises the even-beep route)",
+        "ElementEnergizerTouch repeat pickup (production/P or source assumptions remain separate from the D/DP first-use capture)",
+        "ElementBombTouch push/blocked outcomes lack field-by-field D/DP comparison"
+      ],
+      "published_source_commit": "2d0a80c0c2b2d58046e2f83740b5241eb2997bd3",
+      "published_source_tree_sha": "bd8989d5cdfd91b6526e4b0478d1290307bb6701",
+      "latest_committed_run": {
+        "date": "2026-11-29",
+        "tested_source_revision": "7ead50903c56af19d9d86da928b3e37c5793ab0e",
+        "tested_source_tree_sha": "bd8989d5cdfd91b6526e4b0478d1290307bb6701",
+        "published_equivalent_source_commit": "2d0a80c0c2b2d58046e2f83740b5241eb2997bd3",
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "cases_matched": "11/11",
+        "fields_matched": "352/352",
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false
+      }
     }
   }
 }

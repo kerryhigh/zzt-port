@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1376**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1372**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -83,16 +83,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 16 | 3 | 204 |
+| Pascal routines | 223 | 15 | 3 | 205 |
 | Element callback routines | 58 | 11 | 0 | 47 |
-| Pascal branch sites | 991 | 34 | 12 | 945 |
+| Pascal branch sites | 991 | 32 | 12 | 947 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
-| Input paths requiring core/adapter mapping | 11 | 11 | 10 | -10 |
+| Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1376**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1372**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -419,20 +419,22 @@ Total unclassified source inventory entries: **1376**; explicitly excluded: **27
 
 ### E2-04 focused callback refresh
 
-- Current shared-build refresh: 9 callbacks, 21/21 focused cases, and 504/504 compared fields. Direct Pascal sessions: 5; D/DP comparisons: 6; focused runtime-suite runs passed: 5/5. Unexplained differences: 0.
+- Current shared-build refresh: 9 callbacks, 26/26 focused cases, and 724/724 compared fields. Direct Pascal sessions: 8; D/DP comparisons: 8; focused runtime-suite runs passed: 7/8. Unexplained differences: 0.
 | Callback | Focused cases | Compared fields |
 | --- | ---: | ---: |
 | `ElementBombTouch` | 1/1 | 22/22 |
 | `ElementBombTick` | 5/5 | 115/115 |
-| `ElementBulletTick` | 6/6 | 132/132 |
+| `ElementBulletTick` | 11/11 | 352/352 |
 | `ElementTorchTouch` | 2/2 | 35/35 |
 | `ElementEnergizerTouch` | 1/1 | 130/130 |
 | `ElementInvisibleTouch` | 1/1 | 15/15 |
 | `ElementForestTouch` | 2/2 | 23/23 |
 | `ElementFakeTouch` | 2/2 | 19/19 |
 | `ElementWaterTouch` | 1/1 | 13/13 |
-- 15 existing callback branch rows received evidence; uncovered BulletTick branch rows remain `E2-04-BR-ELEMENTS-0349, E2-04-BR-ELEMENTS-0352, E2-04-BR-ELEMENTS-0382, E2-04-BR-ELEMENTS-0384`. ElementBombTick's odd-beep route, Energizer repeat, BombTouch false-path differential, and the four listed BulletTick routes remain partial or open.
-- Tested source `5e06bfbd6fe245e74f64427ac62b9b06fbda34d0` (tree `8e24bc4a122b633cd764e90e94fe5199c2c5cd66`); the equivalent published source tree was available at [`e372ff43dc264c5344e2cdbdbd51a8894e070168`](https://github.com/kerryhigh/zzt-port/commit/e372ff43dc264c5344e2cdbdbd51a8894e070168).
+- 19 existing callback branch rows received evidence; the newly covered BulletTick rows are `E2-04-BR-ELEMENTS-0349, E2-04-BR-ELEMENTS-0352, E2-04-BR-ELEMENTS-0382, E2-04-BR-ELEMENTS-0384`. Remaining partial callback routes: `ElementBombTick odd-beep branch (the existing differential exercises the even-beep route); ElementEnergizerTouch repeat pickup (production/P or source assumptions remain separate from the D/DP first-use capture); ElementBombTouch push/blocked outcomes lack field-by-field D/DP comparison`.
+- Preliminary harness-only runtime failures: 1; Expanded BulletTick score-path setup left state.func_draw_sidebar null; runtime test harness failed before D/DP comparison. The harness now assigns test_sidebar_update. This is a corrected test fixture setup issue, not an engine mismatch. Latest committed focused run: 11/11 cases, 352/352 fields; runtime exit 0.
+- Focused toolchain: Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Node v22.19.0; Python 3.13.7.
+- Tested source `7ead50903c56af19d9d86da928b3e37c5793ab0e` (tree `bd8989d5cdfd91b6526e4b0478d1290307bb6701`); the equivalent published source tree was available at [`2d0a80c0c2b2d58046e2f83740b5241eb2997bd3`](https://github.com/kerryhigh/zzt-port/commit/2d0a80c0c2b2d58046e2f83740b5241eb2997bd3).
 - The focused rerun does not add acceptance IDs, clean-suite credit, integrated replay credit, or blocker closure. See [`2026-11-29-e2-04-touch-producer-refresh.md`](tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md).
 
 ### Supplemental E2-08-AC003 SoundQueue matrix
@@ -508,7 +510,6 @@ Total unclassified source inventory entries: **1376**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- E2-08-AC003 supplemental D/DP Energizer-touch comparison matched 130/130 fields, including the full 112-byte priority-9 tune, timer/message state, and ALL:ENERGIZE script-position effect. Focused direct Pascal build/run, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals remain unchanged, and no E2-10 credit is added. Local code commit 1773b11043ed81d58e7b869727e6dc356c8539fa (tree b70b0c9d59377f275be76746e77b4c78e0d9962b) is published as 7220ed35363ac8a7716ca8b8b6c0e4bbb609e4f6. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md.
 - E2-08-AC003 supplemental terrain-touch D/DP comparison passed 6/6 Invisible/Forest/Fake/Water cases and 70/70 state/sound fields. This checks Invisible, Forest, and Water sound events plus Fake's no-sound branches and message timer states. Focused direct Pascal, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals are unchanged, and no E2-10 credit is added. Local code commit 41ecb7373dfecc2e600a578f48b397511240743e (tree 07ec66967e92fbafe68fdb5f10f467eef8b76cb0) is published as 7df3cb1c79b466a6d30c3ab2d969347700b339c1. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md.
 - E2-08-AC003 supplemental D/DP bullet-tick comparison passed 6/6 paths and 132/132 state/sound fields. Direct and both side ricochets match the priority-1 [249,1] cue; movement, water, and blocked paths remain silent. The focused direct Pascal probe, full runtime compatibility suite, and comparator exited 0. A first comparison exposed only missing adjacent-cell color initialization in the test harness; the fixture was aligned to Pascal and the final comparison passed. AC003 remains partial, the frozen 54-case inventory and last clean-suite totals are unchanged, and no E2-10 credit is added. Local test commit dc42e3ef4df433dda92e7aba8349149c379c499a (tree b235c83ae87b1a8661237777c5e591f35e4ec619) is published as 11da7ae58b371c54fa2959d44708e087a9f620d2. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bullet-tick-sound.md.
 - E2-08-AC003 supplemental D/DP Bomb-tick comparison passed five cases and 115/115 captured state/sound fields on local source 807d7e7a9286b7ac8005c95633bd9ec36282ce64 (tree 5528a91041eea5c569804bb7fc40923d1e14d323), published mirror 2cc5763eaa2300dc37e76bf89fcc385fe87fc118. Negative byte input wraps to 254 and queues [248,1]; the warning melody is unverified because this probe retains SoundIsPlaying=true and the sound queue rejects it. Focused direct Pascal build/run, runtime suite, and comparator passed. AC003 remains partial; frozen 54-case count, last full-clean totals, and E2-10 fixture count are unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.
@@ -516,5 +517,6 @@ Total unclassified source inventory entries: **1376**; explicitly excluded: **27
 - E2-08-AC003 supplemental door-sound D/DP probe passed all 17 locked/open routes and 272/272 sound priority, length, and cue-byte fields. The broader capture matched 388/391 fields; three Black-door message-length differences (direct Pascal 58, LibZoo 25/27) remain open under E2-04-AC003 because ColorNames is indexed at 0 outside its declared 1..7 range. Focused direct Pascal compile/run, full runtime suite, and scoped sound comparator exited 0; no clean-suite or E2-10 credit. Local test commit ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9 was published as 7ccbb91a02707a27beee2bfffaeda12361d390c6 and line-ending synchronized at 323291da021ad2bd7febbb4600bbad204329d4bb with the same local tree. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md.
 - E2-04-AC003 follow-up: direct TP 5.5/production evidence now includes 16/16 ElementKeyTouch first-pickup/duplicate cases across key indices 0..7, with 1,040/1,040 state and message fields and byte-identical output across two fresh DOSBox-X sessions. Existing door (17/17 branches, 1,054/1,054 message fields, 272/272 sound fields, 391/391 full callback fields) and Black-key (2/2, 126/126 fields) comparisons remain green. Focused direct Pascal, runtime suite, and differential exited 0; this adds neither clean-suite nor E2-10 credit. The authentic shipped ZZT.EXE check and broader callback inventory remain open. Local probe commit e7a0290db269260151e230efe65ef7ba436cdf98 (tree a95e617acd52c1043b2d842a7193cc019ef3f36f) is published as mirror 164edc00d40e952b95adc0ba93f430a6224c6dad. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.
 - 2026-11-29: refreshed nine E2-04 callbacks against the current shared build: 21/21 focused cases and 504/504 fields, five direct Pascal sessions, six D/DP comparisons, and five runtime suite runs passed; broader callback coverage remains partial.
+- 2026-11-29 E2-04: expanded the existing BulletTick direct Pascal/production probe to 11 cases and 352/352 state/sound fields, covering breakable and scored targets plus Object/Scroll SHOT dispatch and a missing-SHOT control. Updated four existing branch rows only; focused callback subset now totals 26/26 cases and 724/724 fields across nine callbacks. One preliminary runtime test-harness setup failure (null sidebar callback on score path) was corrected; the latest committed focused run passes. No acceptance ID, clean-suite, integrated replay, or blocker-closure credit changed.
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.
