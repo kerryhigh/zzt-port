@@ -900,7 +900,12 @@
         "tools/pascal-compat/compare-door-sound.js",
         "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
         "tools/pascal-compat/compare-bullet-sound.js",
-        "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks"
+        "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks",
+        "tools/pascal-compat/BOMBPRB.PAS::ElementBombTouch",
+        "tools/pascal-compat/compare-bomb-touch.js",
+        "tools/runtime-compat/oop_movement.c::check_bomb_touch",
+        "tools/runtime-compat/oop_movement.c::run_bomb_touch_capture_checks",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -926,14 +931,14 @@
         "refreshed_touch_callback_summary": {
           "date": "2026-11-29",
           "callbacks": 9,
-          "cases_matched": 26,
-          "cases_total": 26,
-          "fields_matched": 724,
-          "fields_total": 724,
-          "direct_pascal_sessions": 8,
-          "direct_differential_comparisons": 8,
-          "runtime_suite_runs": 8,
-          "runtime_suite_runs_passed": 7,
+          "cases_matched": 28,
+          "cases_total": 28,
+          "fields_matched": 786,
+          "fields_total": 786,
+          "direct_pascal_sessions": 11,
+          "direct_differential_comparisons": 10,
+          "runtime_suite_runs": 11,
+          "runtime_suite_runs_passed": 10,
           "runtime_suite_runs_failed": 1,
           "runtime_suite_failure_explanation": "One preliminary expanded BulletTick run failed in the production test harness because state.func_draw_sidebar was not initialized on the newly covered score path. The Pascal probe output existed, but the command stopped before differential comparison. The harness now initializes test_sidebar_update; both corrected runs, including the post-commit run, pass. No production semantic mismatch was observed.",
           "bullet_tick_cases_matched": 11,
@@ -960,10 +965,52 @@
           "scope": "focused callback subsets only; the frozen 54-case inventory and AC003 requirement are unchanged",
           "blocker_closed": false,
           "clean_suite_credit": false,
-          "integrated_replay_credit": false
+          "integrated_replay_credit": false,
+          "direct_pascal_exit_codes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "direct_differential_invocations": 11,
+          "direct_differential_exit_codes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "direct_differential_comparisons_failed": 1,
+          "bomb_touch_cases_matched": 3,
+          "bomb_touch_cases_total": 3,
+          "bomb_touch_fields_matched": 84,
+          "bomb_touch_fields_total": 84,
+          "bomb_touch_case_names": [
+            "bomb-start",
+            "bomb-push",
+            "bomb-blocked"
+          ],
+          "bomb_touch_output_sha256": "86D97098F2E819F137E1B84FCC2FFE58EFF08BBD2F86F72AFFE7A0117FE876F7",
+          "bomb_touch_output_bytes": 645,
+          "bomb_touch_production_capture_sha256": "9061277C988A29DEBA27FB8BA3F751D223AA7A12D4C3767DC1A55D73B880E440",
+          "bomb_touch_production_capture_bytes": 192709,
+          "differential_setup_failure_explanation": "One initial expanded comparison found the activation destination tile differed before the callback: direct Pascal left color 0 while production initialized color 49 (0x31). The comparable initial state was aligned in the direct fixture; both corrected comparisons pass. This is a test-setup issue, not an unexplained engine mismatch."
         }
       },
-      "verification_result": "Partial D/DP evidence: the reconstructed Turbo Pascal 5.5 outputs repeat in two fresh DOSBox-X sessions; production matches all 16 first-pickup/duplicate key-color branches, captured Black-key and door message bytes, door sound fields, and full door callback fields. S explains the 1-based ColorNames declaration but does not define the out-of-range bytes. An authentic shipped ZZT.EXE comparison, remaining callback cases, and the complete E2-04 interaction gate remain open. Supplemental focused callback refresh now matches 26/26 selected cases and 724/724 fields across nine callbacks; BulletTick contributes 11/11 cases and 352/352 fields, including breakable/score and Object/Scroll SHOT branches. One preliminary production harness run failed before comparison because a test sidebar callback was uninitialized; the harness was corrected and the latest committed rerun passes. The authentic shipped ZZT.EXE comparison and broader callback inventory remain open.",
+      "verification_result": "Partial D/DP evidence: the reconstructed Turbo Pascal 5.5 outputs repeat in two fresh DOSBox-X sessions; production matches all 16 first-pickup/duplicate key-color branches, captured Black-key and door message bytes, door sound fields, and full door callback fields. S explains the 1-based ColorNames declaration but does not define the out-of-range bytes. An authentic shipped ZZT.EXE comparison, remaining callback cases, and the complete E2-04 interaction gate remain open. Supplemental focused callback refresh now matches 26/26 selected cases and 724/724 fields across nine callbacks; BulletTick contributes 11/11 cases and 352/352 fields, including breakable/score and Object/Scroll SHOT branches. One preliminary production harness run failed before comparison because a test sidebar callback was uninitialized; the harness was corrected and the latest committed rerun passes. The authentic shipped ZZT.EXE comparison and broader callback inventory remain open. Supplemental BombTouch capture now compares activation, successful push, and blocked push in 3/3 cases and 84/84 fields. One initial comparison was invalidated by a non-equivalent pre-callback destination color (0 versus 49); the direct fixture was aligned and two corrected runs pass. This controlled setup issue is disclosed and does not indicate a production semantic mismatch.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -971,19 +1018,20 @@
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
       "last_evidence_date": "2026-11-29",
       "supplemental_evidence": [
-        "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
       ],
       "supplemental_callback_refresh": {
         "date": "2026-11-29",
         "callbacks": 9,
-        "cases_matched": 26,
-        "cases_total": 26,
-        "fields_matched": 724,
-        "fields_total": 724,
-        "direct_pascal_sessions": 8,
-        "direct_differential_comparisons": 8,
-        "runtime_suite_runs": 8,
-        "runtime_suite_runs_passed": 7,
+        "cases_matched": 28,
+        "cases_total": 28,
+        "fields_matched": 786,
+        "fields_total": 786,
+        "direct_pascal_sessions": 11,
+        "direct_differential_comparisons": 10,
+        "runtime_suite_runs": 11,
+        "runtime_suite_runs_passed": 10,
         "runtime_suite_runs_failed": 1,
         "runtime_suite_failure_explanation": "One preliminary expanded BulletTick run failed in the production test harness because state.func_draw_sidebar was not initialized on the newly covered score path. The Pascal probe output existed, but the command stopped before differential comparison. The harness now initializes test_sidebar_update; both corrected runs, including the post-commit run, pass. No production semantic mismatch was observed.",
         "bullet_tick_cases_matched": 11,
@@ -1010,7 +1058,49 @@
         "scope": "focused callback subsets only; the frozen 54-case inventory and AC003 requirement are unchanged",
         "blocker_closed": false,
         "clean_suite_credit": false,
-        "integrated_replay_credit": false
+        "integrated_replay_credit": false,
+        "direct_pascal_exit_codes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "direct_differential_invocations": 11,
+        "direct_differential_exit_codes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "direct_differential_comparisons_failed": 1,
+        "bomb_touch_cases_matched": 3,
+        "bomb_touch_cases_total": 3,
+        "bomb_touch_fields_matched": 84,
+        "bomb_touch_fields_total": 84,
+        "bomb_touch_case_names": [
+          "bomb-start",
+          "bomb-push",
+          "bomb-blocked"
+        ],
+        "bomb_touch_output_sha256": "86D97098F2E819F137E1B84FCC2FFE58EFF08BBD2F86F72AFFE7A0117FE876F7",
+        "bomb_touch_output_bytes": 645,
+        "bomb_touch_production_capture_sha256": "9061277C988A29DEBA27FB8BA3F751D223AA7A12D4C3767DC1A55D73B880E440",
+        "bomb_touch_production_capture_bytes": 192709,
+        "differential_setup_failure_explanation": "One initial expanded comparison found the activation destination tile differed before the callback: direct Pascal left color 0 while production initialized color 49 (0x31). The comparable initial state was aligned in the direct fixture; both corrected comparisons pass. This is a test-setup issue, not an unexplained engine mismatch."
       }
     },
     {
@@ -4569,26 +4659,29 @@
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTouch",
           "tools/pascal-compat/compare-bomb-touch.js",
           "tools/runtime-compat/oop_movement.c::check_bomb_touch",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/runtime-compat/oop_movement.c::run_bomb_touch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-bomb-touch/BOMB.OUT",
-          "bytes": 536,
-          "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056",
-          "matched_cases": 1,
-          "total_cases": 1,
-          "production_fields_matched": 22,
-          "production_fields_total": 22,
+          "bytes": 645,
+          "sha256": "86D97098F2E819F137E1B84FCC2FFE58EFF08BBD2F86F72AFFE7A0117FE876F7",
+          "matched_cases": 3,
+          "total_cases": 3,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
           "case_names": [
-            "activation"
+            "bomb-start",
+            "bomb-push",
+            "bomb-blocked"
           ],
           "comparison_class": "D+DP",
-          "limits": "D/DP covers activation. The direct probe also exercises push and blocked outcomes; production runtime assertions cover those separately (P), without a field-by-field DP comparison."
+          "limits": "Activation, successful push, and blocked push match across 28 state/sound fields each. Exact message bytes and ordered draw writes remain separate E2-08 requirements."
         },
         "evidence_class": "D+DP+P",
-        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 22/22 compared fields match production. D/DP covers activation. The direct probe also exercises push and blocked outcomes; production runtime assertions cover those separately (P), without a field-by-field DP comparison. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "verification_result": "partial: three selected ElementBombTouch routes match 3/3 cases and 84/84 captured state/sound fields. Direct D/DP evidence covers activation, successful push, and blocked push. Exact message bytes, ordered draw writes, other interactions, and the authentic shipped executable remain separate/open.",
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
         "last_evidence_date": "2026-11-29"
       },
       {
@@ -7370,27 +7463,30 @@
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTouch",
           "tools/pascal-compat/compare-bomb-touch.js",
           "tools/runtime-compat/oop_movement.c::check_bomb_touch",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/runtime-compat/oop_movement.c::run_bomb_touch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
         ],
-        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 22/22 compared fields match production. D/DP covers activation. The direct probe also exercises push and blocked outcomes; production runtime assertions cover those separately (P), without a field-by-field DP comparison. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "verification_result": "partial: three selected ElementBombTouch routes match 3/3 cases and 84/84 captured state/sound fields. Direct D/DP evidence covers activation, successful push, and blocked push. Exact message bytes, ordered draw writes, other interactions, and the authentic shipped executable remain separate/open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_touch"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-bomb-touch/BOMB.OUT",
-          "bytes": 536,
-          "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056",
-          "matched_cases": 1,
-          "total_cases": 1,
-          "production_fields_matched": 22,
-          "production_fields_total": 22,
+          "bytes": 645,
+          "sha256": "86D97098F2E819F137E1B84FCC2FFE58EFF08BBD2F86F72AFFE7A0117FE876F7",
+          "matched_cases": 3,
+          "total_cases": 3,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
           "case_names": [
-            "activation"
+            "bomb-start",
+            "bomb-push",
+            "bomb-blocked"
           ],
           "comparison_class": "D+DP",
-          "limits": "D/DP covers activation. The direct probe also exercises push and blocked outcomes; production runtime assertions cover those separately (P), without a field-by-field DP comparison."
+          "limits": "Activation, successful push, and blocked push match across 28 state/sound fields each. Exact message bytes and ordered draw writes remain separate E2-08 requirements."
         },
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
         "last_evidence_date": "2026-11-29"
       },
       {
@@ -12716,10 +12812,12 @@
         "test_fixture": [
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTouch",
           "tools/pascal-compat/compare-bomb-touch.js",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/runtime-compat/oop_movement.c::check_bomb_touch",
+          "tools/runtime-compat/oop_movement.c::run_bomb_touch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
         ],
-        "verification_result": "partial: Activation P1 = 0 is directly compared (D/DP); the nonzero push route and blocked outcome pass direct Pascal and production runtime assertions (D/P) without field-by-field DP. The remaining callback and interaction branches are not implied verified.",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "verification_result": "D/DP compares both outcomes of if P1 = 0: activation at P1=0 and the nonzero push path at P1=9. The push path includes successful movement into Empty and blocked movement into Normal; 3/3 cases and 84/84 state/sound fields match. Existing P assertions check the exact activation message.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
         "last_evidence_date": "2026-11-29"
       },
       {

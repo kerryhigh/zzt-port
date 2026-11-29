@@ -2403,7 +2403,8 @@
       "E2-08-AC003 supplemental door-sound D/DP probe passed all 17 locked/open routes and 272/272 sound priority, length, and cue-byte fields. The broader capture matched 388/391 fields; three Black-door message-length differences (direct Pascal 58, LibZoo 25/27) remain open under E2-04-AC003 because ColorNames is indexed at 0 outside its declared 1..7 range. Focused direct Pascal compile/run, full runtime suite, and scoped sound comparator exited 0; no clean-suite or E2-10 credit. Local test commit ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9 was published as 7ccbb91a02707a27beee2bfffaeda12361d390c6 and line-ending synchronized at 323291da021ad2bd7febbb4600bbad204329d4bb with the same local tree. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md.",
       "E2-04-AC003 follow-up: direct TP 5.5/production evidence now includes 16/16 ElementKeyTouch first-pickup/duplicate cases across key indices 0..7, with 1,040/1,040 state and message fields and byte-identical output across two fresh DOSBox-X sessions. Existing door (17/17 branches, 1,054/1,054 message fields, 272/272 sound fields, 391/391 full callback fields) and Black-key (2/2, 126/126 fields) comparisons remain green. Focused direct Pascal, runtime suite, and differential exited 0; this adds neither clean-suite nor E2-10 credit. The authentic shipped ZZT.EXE check and broader callback inventory remain open. Local probe commit e7a0290db269260151e230efe65ef7ba436cdf98 (tree a95e617acd52c1043b2d842a7193cc019ef3f36f) is published as mirror 164edc00d40e952b95adc0ba93f430a6224c6dad. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
       "2026-11-29: refreshed nine E2-04 callbacks against the current shared build: 21/21 focused cases and 504/504 fields, five direct Pascal sessions, six D/DP comparisons, and five runtime suite runs passed; broader callback coverage remains partial.",
-      "2026-11-29 E2-04: expanded the existing BulletTick direct Pascal/production probe to 11 cases and 352/352 state/sound fields, covering breakable and scored targets plus Object/Scroll SHOT dispatch and a missing-SHOT control. Updated four existing branch rows only; focused callback subset now totals 26/26 cases and 724/724 fields across nine callbacks. One preliminary runtime test-harness setup failure (null sidebar callback on score path) was corrected; the latest committed focused run passes. No acceptance ID, clean-suite, integrated replay, or blocker-closure credit changed."
+      "2026-11-29 E2-04: expanded the existing BulletTick direct Pascal/production probe to 11 cases and 352/352 state/sound fields, covering breakable and scored targets plus Object/Scroll SHOT dispatch and a missing-SHOT control. Updated four existing branch rows only; focused callback subset now totals 26/26 cases and 724/724 fields across nine callbacks. One preliminary runtime test-harness setup failure (null sidebar callback on score path) was corrected; the latest committed focused run passes. No acceptance ID, clean-suite, integrated replay, or blocker-closure credit changed.",
+      "2026-11-29 E2-04: direct BombTouch D/DP capture now matches activation, successful push, and blocked push in 3/3 cases and 84/84 fields. One first attempt exposed an unequal pre-callback tile color in the test fixtures; the direct Pascal fixture was aligned and two corrected comparisons pass, including the tested committed code. No engine gameplay source, acceptance IDs, clean-suite status, integrated fixture count, or blocker closure changed."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -9392,11 +9393,14 @@
     "e2_04_touch_callback_revalidation": {
       "date": "2026-11-29",
       "acceptance_case": "E2-04-AC003",
-      "result": "passed_focused_callback_subset; broader E2-04 remains partial",
+      "result": "passed_focused_callback_subset_with_one_resolved_comparison_setup_mismatch; broader E2-04 remains partial",
       "evidence_class": "D+DP",
       "production_only_evidence_class": "P",
-      "direct_pascal_sessions": 8,
+      "direct_pascal_sessions": 11,
       "direct_pascal_exit_codes": [
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -9414,21 +9418,16 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
         0
       ],
-      "differential_invocations": 8,
+      "differential_invocations": 11,
       "differential_exit_codes": [
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "runtime_suite_runs": 8,
-      "runtime_suite_exit_codes": [
         0,
         0,
         0,
@@ -9438,22 +9437,46 @@
         0,
         0
       ],
+      "runtime_suite_runs": 11,
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "callback_count": 9,
-      "cases_matched": 26,
-      "cases_total": 26,
-      "fields_matched": 724,
-      "fields_total": 724,
+      "cases_matched": 28,
+      "cases_total": 28,
+      "fields_matched": 786,
+      "fields_total": 786,
       "unexplained_differences": 0,
       "callbacks": {
         "ElementBombTouch": {
-          "cases_matched": 1,
-          "cases_total": 1,
-          "fields_matched": 22,
-          "fields_total": 22,
+          "cases_matched": 3,
+          "cases_total": 3,
+          "fields_matched": 84,
+          "fields_total": 84,
           "output": {
             "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
-            "bytes": 536,
-            "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056"
+            "bytes": 645,
+            "sha256": "86D97098F2E819F137E1B84FCC2FFE58EFF08BBD2F86F72AFFE7A0117FE876F7"
+          },
+          "case_names": [
+            "bomb-start",
+            "bomb-push",
+            "bomb-blocked"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 192709,
+            "sha256": "9061277C988A29DEBA27FB8BA3F751D223AA7A12D4C3767DC1A55D73B880E440"
           }
         },
         "ElementBombTick": {
@@ -9585,10 +9608,10 @@
         "E2-04-BR-ELEMENTS-1208"
       ],
       "branch_inventory_rows_not_covered": [],
-      "tested_source_revision": "7ead50903c56af19d9d86da928b3e37c5793ab0e",
-      "tested_source_tree_sha": "bd8989d5cdfd91b6526e4b0478d1290307bb6701",
-      "published_equivalent_source_commit_before_documentation_checkpoint": "2d0a80c0c2b2d58046e2f83740b5241eb2997bd3",
-      "published_equivalent_source_tree_sha": "bd8989d5cdfd91b6526e4b0478d1290307bb6701",
+      "tested_source_revision": "3b2adfc9ecaa2c722877c66ec7177b0bb25bcc87",
+      "tested_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
+      "published_equivalent_source_commit_before_documentation_checkpoint": "1bab619c19f089c1c1361641e3b9571632c766a6",
+      "published_equivalent_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
       "toolchain": {
         "pascal": "Borland Turbo Pascal 5.5",
@@ -9600,19 +9623,19 @@
       },
       "production_capture": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 192374,
-        "sha256": "92996FC9DD1E0E3D729C46DC46829900CF2B03A3AF4F54E67AD8B7B4DBE504C8"
+        "bytes": 192709,
+        "sha256": "9061277C988A29DEBA27FB8BA3F751D223AA7A12D4C3767DC1A55D73B880E440"
       },
       "source_sha256": {
         "reconstructed_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
         "reconstructed_GAME_PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
         "zoo_elements_c": "AE2F714BC522959CAC500CB792442EB266A736567FD3AB6E76A727358A73E9DA",
         "zoo_game_c": "17757078359757B6DE4335DA04758D66BD36760E5F4F52E1D82DF33CC91275A6",
-        "runtime_oop_movement_c": "51D3AA131EBCBFEDA052E0EF173029F6C81DF6754B2A4A5098D4DB05D7C50D95",
+        "runtime_oop_movement_c": "6E7B95F3815D7100289B622EA9CCCE891192DB6D196D0C31650160144F940CD8",
         "pascal_verify_ps1": "A4D0FA9A2E83A61B8BB4E38D4FAE87960B9CE46074A832D40D8D198951F4A707",
         "runtime_verify_ps1": "0D0DBBFEB82C4238F289C2012D38A17D31958351D2E5BABBA67AB75CB70DC311",
-        "BOMBPRB_PAS": "AF8D8B47E1D8CB4E984D511BD8691E35B35DD3B78C653F165B6859DB7AA543B9",
-        "compare_bomb_touch_js": "C6F21E5A1F0D08D6D8D1D8F5AEC3EB959752A61846A10A2045F01D254717CD5B",
+        "BOMBPRB_PAS": "E0CDE8D1528DEE037DA9D4CB0164C5B28CA17134A25A3B09CA7A1464AD57CC09",
+        "compare_bomb_touch_js": "6E12A7DA99CB4D28CC15195C5C405523C67031C718A33CED17C653EDB158B743",
         "compare_bomb_tick_js": "E5161A9BC634B0317169508335808CDB446DB36508A2345EAF23381D5CBDCE9A",
         "TORCHPR_PAS": "8A6F16581FBCA0545FC923CD8307BFF8E3F2CDE82B0505E1D45F1EE76709F4FF",
         "compare_torch_touch_js": "F04CAED928DEF85BF74DEB93F20F4DB12B8E92DB076464FDB87AAF2F5CCF872E",
@@ -9626,13 +9649,13 @@
       "classification_limits": [
         "Case/field totals describe selected unique fixture rows, while session and comparison totals count repeated focused invocations.",
         "Text bytes omitted from individual differentials remain P assertions; logical sound queues are compared, physical sound output is excluded.",
-        "One preliminary runtime harness setup failure was corrected; the last two expanded runs pass and the failure produced no unexplained production mismatch.",
+        "One preliminary runtime harness failure from the prior BulletTick expansion and one non-equivalent BombTouch test-fixture setup were corrected and remain explicitly recorded.",
         "No Engine 2.0 blocker closure, clean-suite credit, or E2-10 integrated fixture credit is claimed."
       ],
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
       "inventory_scope_changed": false,
-      "runtime_suite_runs_passed": 7,
+      "runtime_suite_runs_passed": 10,
       "preliminary_runtime_harness_failures": 1,
       "preliminary_runtime_harness_failure": "Expanded BulletTick score-path setup left state.func_draw_sidebar null; runtime test harness failed before D/DP comparison. The harness now assigns test_sidebar_update. This is a corrected test fixture setup issue, not an engine mismatch.",
       "bullet_tick_branch_rows_newly_covered": [
@@ -9643,25 +9666,156 @@
       ],
       "partial_callback_routes": [
         "ElementBombTick odd-beep branch (the existing differential exercises the even-beep route)",
-        "ElementEnergizerTouch repeat pickup (production/P or source assumptions remain separate from the D/DP first-use capture)",
-        "ElementBombTouch push/blocked outcomes lack field-by-field D/DP comparison"
+        "ElementEnergizerTouch repeat pickup (production/P or source assumptions remain separate from the D/DP first-use capture)"
       ],
-      "published_source_commit": "2d0a80c0c2b2d58046e2f83740b5241eb2997bd3",
-      "published_source_tree_sha": "bd8989d5cdfd91b6526e4b0478d1290307bb6701",
+      "published_source_commit": "1bab619c19f089c1c1361641e3b9571632c766a6",
+      "published_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
       "latest_committed_run": {
         "date": "2026-11-29",
-        "tested_source_revision": "7ead50903c56af19d9d86da928b3e37c5793ab0e",
-        "tested_source_tree_sha": "bd8989d5cdfd91b6526e4b0478d1290307bb6701",
-        "published_equivalent_source_commit": "2d0a80c0c2b2d58046e2f83740b5241eb2997bd3",
+        "tested_source_revision": "3b2adfc9ecaa2c722877c66ec7177b0bb25bcc87",
+        "tested_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
+        "published_equivalent_source_commit": "1bab619c19f089c1c1361641e3b9571632c766a6",
         "direct_pascal_exit_code": 0,
         "engine_unit_build_exit_code": 0,
         "runtime_suite_exit_code": 0,
         "differential_exit_code": 0,
-        "cases_matched": "11/11",
-        "fields_matched": "352/352",
+        "cases_matched": "3/3",
+        "fields_matched": "84/84",
         "clean_suite_credit": false,
         "integrated_fixture_credit": false
+      },
+      "differential_comparisons_passed": 10,
+      "differential_comparison_setup_failures": 1,
+      "differential_comparison_setup_failure": "Initial expanded BombTouch comparison saw destination tile color 0 in direct Pascal and 49 in production before callback execution. The test fixture now initializes both to 0x31; two corrected comparisons pass.",
+      "branch_inventory_rows_differentially_verified": [
+        "E2-04-BR-ELEMENTS-0585"
+      ],
+      "supplemental_evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
+      ],
+      "latest_bullet_tick_run": {
+        "tested_source_revision": "7ead50903c56af19d9d86da928b3e37c5793ab0e",
+        "tested_source_tree_sha": "bd8989d5cdfd91b6526e4b0478d1290307bb6701",
+        "published_equivalent_source_commit": "2d0a80c0c2b2d58046e2f83740b5241eb2997bd3",
+        "cases_matched": "11/11",
+        "fields_matched": "352/352"
       }
+    },
+    "e2_04_bomb_touch_push_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-04-AC003",
+      "evidence_class": "D+DP+P",
+      "result": "passed; one initial non-equivalent fixture setup was corrected",
+      "cases_matched": 3,
+      "cases_total": 3,
+      "fields_matched": 84,
+      "fields_total": 84,
+      "case_names": [
+        "bomb-start",
+        "bomb-push",
+        "bomb-blocked"
+      ],
+      "captured_fields_per_case": 28,
+      "direct_pascal_sessions": 3,
+      "direct_pascal_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "engine_unit_build_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "runtime_suite_runs": 3,
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "differential_invocations": 3,
+      "differential_exit_codes": [
+        1,
+        0,
+        0
+      ],
+      "differential_invocations_passed": 2,
+      "differential_setup_failures": 1,
+      "differential_setup_failure": "First extended attempt had Pascal adjacent Empty tile color 0 and production tile color 49 before callback. The direct Pascal test fixture was aligned to 0x31 and both corrected comparisons pass.",
+      "attempts": [
+        {
+          "result": "comparison_setup_mismatch",
+          "direct_pascal_exit_code": 0,
+          "runtime_suite_exit_code": 0,
+          "differential_exit_code": 1,
+          "first_difference": "bomb-start destination color; Pascal=0, production=49"
+        },
+        {
+          "result": "passed_after_fixture_alignment",
+          "direct_pascal_exit_code": 0,
+          "runtime_suite_exit_code": 0,
+          "differential_exit_code": 0
+        },
+        {
+          "result": "passed_on_tested_commit",
+          "direct_pascal_exit_code": 0,
+          "runtime_suite_exit_code": 0,
+          "differential_exit_code": 0
+        }
+      ],
+      "tested_source_revision": "3b2adfc9ecaa2c722877c66ec7177b0bb25bcc87",
+      "tested_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
+      "published_source_commit": "1bab619c19f089c1c1361641e3b9571632c766a6",
+      "published_source_tree_sha": "cdc7eeca7ebf14e8fefaf61629506609062e247b",
+      "publication_verified_through_github_integration": true,
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_touch",
+      "test_fixture": [
+        "tools/pascal-compat/BOMBPRB.PAS::ElementBombTouch",
+        "tools/pascal-compat/compare-bomb-touch.js",
+        "tools/runtime-compat/oop_movement.c::check_bomb_touch",
+        "tools/runtime-compat/oop_movement.c::run_bomb_touch_capture_checks",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md"
+      ],
+      "oracle_output": {
+        "direct_pascal_file": "build/pascal-compat-bomb-touch/BOMB.OUT",
+        "bytes": 645,
+        "sha256": "86D97098F2E819F137E1B84FCC2FFE58EFF08BBD2F86F72AFFE7A0117FE876F7",
+        "matched_cases": 3,
+        "total_cases": 3,
+        "production_fields_matched": 84,
+        "production_fields_total": 84,
+        "case_names": [
+          "bomb-start",
+          "bomb-push",
+          "bomb-blocked"
+        ],
+        "comparison_class": "D+DP",
+        "limits": "Activation, successful push, and blocked push match across 28 state/sound fields each. Exact message bytes and ordered draw writes remain separate E2-08 requirements."
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 192709,
+        "sha256": "9061277C988A29DEBA27FB8BA3F751D223AA7A12D4C3767DC1A55D73B880E440"
+      },
+      "source_sha256": {
+        "reconstructed_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "zoo_elements_c": "AE2F714BC522959CAC500CB792442EB266A736567FD3AB6E76A727358A73E9DA",
+        "BOMBPRB_PAS": "E0CDE8D1528DEE037DA9D4CB0164C5B28CA17134A25A3B09CA7A1464AD57CC09",
+        "compare_bomb_touch_js": "6E12A7DA99CB4D28CC15195C5C405523C67031C718A33CED17C653EDB158B743",
+        "runtime_oop_movement_c": "6E7B95F3815D7100289B622EA9CCCE891192DB6D196D0C31650160144F940CD8"
+      },
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
+      "acceptance_status_changed": false,
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false
     }
   }
 }

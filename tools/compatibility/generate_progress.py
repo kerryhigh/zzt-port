@@ -445,6 +445,8 @@ def main() -> None:
     if touch_refresh:
         runtime_exit_codes = touch_refresh.get("runtime_suite_exit_codes", [])
         runtime_passed = sum(code == 0 for code in runtime_exit_codes)
+        differential_exit_codes = touch_refresh.get("differential_exit_codes", [])
+        differential_passed = sum(code == 0 for code in differential_exit_codes)
         branch_rows_updated = len(touch_refresh.get("branch_inventory_rows_updated", []))
         bullet_rows_newly_covered = touch_refresh.get("bullet_tick_branch_rows_newly_covered", [])
         partial_callback_routes = touch_refresh.get("partial_callback_routes", [])
@@ -453,7 +455,7 @@ def main() -> None:
             "",
             "### E2-04 focused callback refresh",
             "",
-            f"- Current shared-build refresh: {touch_refresh.get('callback_count', 'not recorded')} callbacks, {touch_refresh.get('cases_matched', 'not recorded')}/{touch_refresh.get('cases_total', 'not recorded')} focused cases, and {touch_refresh.get('fields_matched', 'not recorded')}/{touch_refresh.get('fields_total', 'not recorded')} compared fields. Direct Pascal sessions: {touch_refresh.get('direct_pascal_sessions', 'not recorded')}; D/DP comparisons: {touch_refresh.get('differential_invocations', 'not recorded')}; focused runtime-suite runs passed: {runtime_passed}/{touch_refresh.get('runtime_suite_runs', 'not recorded')}. Unexplained differences: {touch_refresh.get('unexplained_differences', 'not recorded')}.",
+            f"- Current shared-build refresh: {touch_refresh.get('callback_count', 'not recorded')} callbacks, {touch_refresh.get('cases_matched', 'not recorded')}/{touch_refresh.get('cases_total', 'not recorded')} focused cases, and {touch_refresh.get('fields_matched', 'not recorded')}/{touch_refresh.get('fields_total', 'not recorded')} compared fields. Direct Pascal sessions: {touch_refresh.get('direct_pascal_sessions', 'not recorded')}; D/DP comparisons passed: {differential_passed}/{len(differential_exit_codes)}; focused runtime-suite runs passed: {runtime_passed}/{touch_refresh.get('runtime_suite_runs', 'not recorded')}. Unexplained engine differences: {touch_refresh.get('unexplained_differences', 'not recorded')}.",
             "| Callback | Focused cases | Compared fields |",
             "| --- | ---: | ---: |",
         ])
@@ -463,7 +465,7 @@ def main() -> None:
             )
         lines.extend([
             f"- {branch_rows_updated} existing callback branch rows received evidence; the newly covered BulletTick rows are `{', '.join(bullet_rows_newly_covered) or 'none recorded'}`. Remaining partial callback routes: `{'; '.join(partial_callback_routes) or 'none recorded'}`.",
-            f"- Preliminary harness-only runtime failures: {touch_refresh.get('preliminary_runtime_harness_failures', 0)}; {touch_refresh.get('preliminary_runtime_harness_failure', 'no harness failure recorded')} Latest committed focused run: {touch_refresh.get('latest_committed_run', {}).get('cases_matched', 'not recorded')} cases, {touch_refresh.get('latest_committed_run', {}).get('fields_matched', 'not recorded')} fields; runtime exit {touch_refresh.get('latest_committed_run', {}).get('runtime_suite_exit_code', 'not recorded')}.",
+            f"- Preliminary runtime harness failures: {touch_refresh.get('preliminary_runtime_harness_failures', 0)}; {touch_refresh.get('preliminary_runtime_harness_failure', 'none recorded')} Initial-state comparison setup failures: {touch_refresh.get('differential_comparison_setup_failures', 0)}; {touch_refresh.get('differential_comparison_setup_failure', 'none recorded')} Latest committed focused run: {touch_refresh.get('latest_committed_run', {}).get('cases_matched', 'not recorded')} cases, {touch_refresh.get('latest_committed_run', {}).get('fields_matched', 'not recorded')} fields; runtime exit {touch_refresh.get('latest_committed_run', {}).get('runtime_suite_exit_code', 'not recorded')}.",
             f"- Focused toolchain: {focused_toolchain.get('pascal', 'Pascal version not recorded')}; DOSBox-X {focused_toolchain.get('dosbox_x', 'version not recorded')}; Node {focused_toolchain.get('node', 'version not recorded')}; Python {focused_toolchain.get('python', 'version not recorded')}.",
             f"- Tested source `{touch_refresh.get('tested_source_revision', 'not recorded')}` (tree `{touch_refresh.get('tested_source_tree_sha', 'not recorded')}`); the equivalent published source tree was available at [`{touch_refresh.get('published_equivalent_source_commit_before_documentation_checkpoint', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{touch_refresh.get('published_equivalent_source_commit_before_documentation_checkpoint', 'not recorded')}).",
             "- The focused rerun does not add acceptance IDs, clean-suite credit, integrated replay credit, or blocker closure. See [`2026-11-29-e2-04-touch-producer-refresh.md`](tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md).",
