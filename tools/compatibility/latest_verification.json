@@ -2396,7 +2396,8 @@
       "E2-08-AC003 supplemental D/DP Energizer-touch comparison matched 130/130 fields, including the full 112-byte priority-9 tune, timer/message state, and ALL:ENERGIZE script-position effect. Focused direct Pascal build/run, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals remain unchanged, and no E2-10 credit is added. Local code commit 1773b11043ed81d58e7b869727e6dc356c8539fa (tree b70b0c9d59377f275be76746e77b4c78e0d9962b) is published as 7220ed35363ac8a7716ca8b8b6c0e4bbb609e4f6. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-energizer-touch-producer.md.",
       "E2-08-AC003 supplemental terrain-touch D/DP comparison passed 6/6 Invisible/Forest/Fake/Water cases and 70/70 state/sound fields. This checks Invisible, Forest, and Water sound events plus Fake's no-sound branches and message timer states. Focused direct Pascal, full runtime suite, and comparator exited 0. AC003 remains partial, the frozen 54-case denominator and full-clean totals are unchanged, and no E2-10 credit is added. Local code commit 41ecb7373dfecc2e600a578f48b397511240743e (tree 07ec66967e92fbafe68fdb5f10f467eef8b76cb0) is published as 7df3cb1c79b466a6d30c3ab2d969347700b339c1. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md.",
       "E2-08-AC003 supplemental D/DP bullet-tick comparison passed 6/6 paths and 132/132 state/sound fields. Direct and both side ricochets match the priority-1 [249,1] cue; movement, water, and blocked paths remain silent. The focused direct Pascal probe, full runtime compatibility suite, and comparator exited 0. A first comparison exposed only missing adjacent-cell color initialization in the test harness; the fixture was aligned to Pascal and the final comparison passed. AC003 remains partial, the frozen 54-case inventory and last clean-suite totals are unchanged, and no E2-10 credit is added. Local test commit dc42e3ef4df433dda92e7aba8349149c379c499a (tree b235c83ae87b1a8661237777c5e591f35e4ec619) is published as 11da7ae58b371c54fa2959d44708e087a9f620d2. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bullet-tick-sound.md.",
-      "E2-08-AC003 supplemental D/DP Bomb-tick comparison passed five cases and 115/115 captured state/sound fields on local source 807d7e7a9286b7ac8005c95633bd9ec36282ce64 (tree 5528a91041eea5c569804bb7fc40923d1e14d323), published mirror 2cc5763eaa2300dc37e76bf89fcc385fe87fc118. Negative byte input wraps to 254 and queues [248,1]; the warning melody is unverified because this probe retains SoundIsPlaying=true and the sound queue rejects it. Focused direct Pascal build/run, runtime suite, and comparator passed. AC003 remains partial; frozen 54-case count, last full-clean totals, and E2-10 fixture count are unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md."
+      "E2-08-AC003 supplemental D/DP Bomb-tick comparison passed five cases and 115/115 captured state/sound fields on local source 807d7e7a9286b7ac8005c95633bd9ec36282ce64 (tree 5528a91041eea5c569804bb7fc40923d1e14d323), published mirror 2cc5763eaa2300dc37e76bf89fcc385fe87fc118. Negative byte input wraps to 254 and queues [248,1]; the warning melody is unverified because this probe retains SoundIsPlaying=true and the sound queue rejects it. Focused direct Pascal build/run, runtime suite, and comparator passed. AC003 remains partial; frozen 54-case count, last full-clean totals, and E2-10 fixture count are unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.",
+      "Follow-up E2-08-AC003 D/DP Bomb-tick comparison passed 5/5 cases and 115/115 fields with the warning sound isolated from prior playback. The complete six-note priority-1 warning melody [96,1,80,1,64,1,48,1,32,1,16,1] now matches; the negative byte input still wraps to 254 and queues [248,1]. Focused direct Pascal, runtime suite, and comparator passed. No engine gameplay source changed; AC003 stays partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local test commit f3a240dd756f19af60dc306f1a2016eed887c6a4 (tree e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5), published mirror 80fbd31a1c0c59fc9971310f30b01e5f73346735. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -8977,7 +8978,7 @@
       "cases": [
         "fuse-zero-idle",
         "countdown-even-beep",
-        "warning-threshold-active-sound-blocks-queue",
+        "warning-threshold-six-note-melody",
         "detonation-removal",
         "negative-byte-wrap-to-254-even-beep"
       ],
@@ -8999,13 +9000,26 @@
           ]
         },
         {
-          "case": "warning-threshold-active-sound-blocks-queue",
-          "queued": false,
-          "reason": "The probe clears priority and buffer after the prior beep but retains SoundIsPlaying=true; the priority-1 request is rejected."
+          "case": "warning-threshold-six-note-melody",
+          "priority": 1,
+          "bytes": [
+            96,
+            1,
+            80,
+            1,
+            64,
+            1,
+            48,
+            1,
+            32,
+            1,
+            16,
+            1
+          ]
         }
       ],
       "negative_input_behavior": "The Pascal byte P1 receives -1 as 255, then ElementBombTick decrements it to 254 and takes the even-count beep branch.",
-      "warning_melody_unverified": true,
+      "warning_melody_unverified": false,
       "source_locations": [
         "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementBombTick:555",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick:543",
@@ -9018,14 +9032,14 @@
       "comparator": "tools/pascal-compat/compare-bomb-tick.js",
       "output": {
         "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
-        "bytes": 542,
-        "sha256": "8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A",
+        "bytes": 536,
+        "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056",
         "retained": false
       },
       "production_wasm": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 187975,
-        "sha256": "7509A533B7CF43DC98052C493EA2E814305212B6E9FD10C5EF075C11CAC857C1",
+        "bytes": 187986,
+        "sha256": "0E6FB2031B2B03EE7561E2EA875978C5DA888DC033091D21148F2478CC9FD34C",
         "retained": false
       },
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BombTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
@@ -9044,9 +9058,9 @@
       "source_sha256": {
         "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
         "clean_production_zoo_elements_c": "02DB24F38E1EA76383CA0847AFC7D2AD86650FA792999E2691D651EADA030EEF",
-        "BOMBPRB_PAS": "A8E10FC8CC92C6831EF84C1140A8B0F6574A1F078FD4A7619197C88C4FADFC4A",
-        "compare_bomb_tick_js": "48BBF5D270A8D86BC68285AEAD21DCFF5ED08E98105D0370B480E1DC63556B6B",
-        "oop_movement_c": "6C4F2AF0FB6610EA3378E283158FF3F57740F196FC8E6ACCEEB26738004F83F1",
+        "BOMBPRB_PAS": "AF8D8B47E1D8CB4E984D511BD8691E35B35DD3B78C653F165B6859DB7AA543B9",
+        "compare_bomb_tick_js": "E5161A9BC634B0317169508335808CDB446DB36508A2345EAF23381D5CBDCE9A",
+        "oop_movement_c": "87D55C31FD19CDFD478C58C63551037FDD4C8A863DB68624609105E5A36BE710",
         "runtime_run_js": "9A151EA1FA2B3680C667A7C46CBBEE34D60EB4B8306C51342E6D5760B23FFC4F",
         "pascal_verify_ps1": "85D7615648FFC4A2E17BC36FF66BE8CEA79A07647E84A51DB97748BD6B4D40BC",
         "runtime_verify_ps1": "4C530B93AFA7754184EEB39EE65A0D5E4395E96DE0452BBF18B5D9C9929021D2"
@@ -9055,13 +9069,13 @@
         "The focused runner staged reconstructed Pascal sources under ignored build output and compiled the original engine units; no reference gameplay semantics were patched.",
         "BOMBPRB directly invoked ElementDefs[E_BOMB].TickProc(1) in deterministic per-case board states.",
         "The production capture invoked the actual LibZoo Bomb tick callback.",
-        "The warning case cleared SoundCurrentPriority and SoundBuffer after the beep while retaining SoundIsPlaying=true; therefore it records the rejected warning queue request and does not verify the warning melody bytes.",
+        "Before the final-warning tick, the focused probes reset SoundIsPlaying/is_playing to false while retaining an empty queue, isolating the original warning-melody request after the prior beep.",
         "Only deterministic state/output capture was added; logical queue contents are compared and physical speaker output is excluded."
       ],
-      "tested_source_revision": "807d7e7a9286b7ac8005c95633bd9ec36282ce64",
-      "tested_source_tree_sha": "5528a91041eea5c569804bb7fc40923d1e14d323",
-      "published_source_commit": "2cc5763eaa2300dc37e76bf89fcc385fe87fc118",
-      "published_source_tree_sha": "5528a91041eea5c569804bb7fc40923d1e14d323",
+      "tested_source_revision": "f3a240dd756f19af60dc306f1a2016eed887c6a4",
+      "tested_source_tree_sha": "e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5",
+      "published_source_commit": "80fbd31a1c0c59fc9971310f30b01e5f73346735",
+      "published_source_tree_sha": "e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5",
       "publication_verified_through_github_integration": true,
       "acceptance_case_status_changed": false,
       "integrated_fixture_credit": false,
