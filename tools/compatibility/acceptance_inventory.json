@@ -919,7 +919,23 @@
           "sound_fields": "272/272",
           "callback_fields": "391/391"
         },
-        "direct_output_repeat_sessions": 2
+        "direct_output_repeat_sessions": 2,
+        "refreshed_touch_callback_summary": {
+          "date": "2026-11-29",
+          "callbacks": 9,
+          "cases_matched": 21,
+          "cases_total": 21,
+          "fields_matched": 504,
+          "fields_total": 504,
+          "direct_pascal_sessions": 5,
+          "direct_differential_comparisons": 6,
+          "runtime_suite_runs": 5,
+          "runtime_suite_runs_passed": 5,
+          "scope": "focused callback subsets only; the 54 acceptance-case inventory and AC003 requirement are unchanged",
+          "blocker_closed": false,
+          "clean_suite_credit": false,
+          "integrated_replay_credit": false
+        }
       },
       "verification_result": "Partial D/DP evidence: the reconstructed Turbo Pascal 5.5 outputs repeat in two fresh DOSBox-X sessions; production matches all 16 first-pickup/duplicate key-color branches, captured Black-key and door message bytes, door sound fields, and full door callback fields. S explains the 1-based ColorNames declaration but does not define the out-of-range bytes. An authentic shipped ZZT.EXE comparison, remaining callback cases, and the complete E2-04 interaction gate remain open.",
       "required_evidence_classes": [
@@ -927,7 +943,26 @@
         "DP"
       ],
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
-      "last_evidence_date": "2026-11-29"
+      "last_evidence_date": "2026-11-29",
+      "supplemental_evidence": [
+        "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+      ],
+      "supplemental_callback_refresh": {
+        "date": "2026-11-29",
+        "callbacks": 9,
+        "cases_matched": 21,
+        "cases_total": 21,
+        "fields_matched": 504,
+        "fields_total": 504,
+        "direct_pascal_sessions": 5,
+        "direct_differential_comparisons": 6,
+        "runtime_suite_runs": 5,
+        "runtime_suite_runs_passed": 5,
+        "scope": "focused callback subsets only; the 54 acceptance-case inventory and AC003 requirement are unchanged",
+        "blocker_closed": false,
+        "clean_suite_credit": false,
+        "integrated_replay_credit": false
+      }
     },
     {
       "id": "E2-04-AC004",
@@ -4437,12 +4472,38 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:555"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
+          "tools/pascal-compat/compare-bomb-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-bomb-touch/BOMB.OUT",
+          "bytes": 536,
+          "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056",
+          "matched_cases": 5,
+          "total_cases": 5,
+          "production_fields_matched": 115,
+          "production_fields_total": 115,
+          "case_names": [
+            "fuse-zero-idle",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "Five recorded fuse cases match. The even-beep branch is covered; the odd-beep alternative at the final parity check remains unverified."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "partial: 5/5 focused direct compiled-Pascal cases and 115/115 compared fields match production. Five recorded fuse cases match. The even-beep branch is covered; the odd-beep alternative at the final parity check remains unverified. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBOMBTOUCH",
@@ -4452,12 +4513,34 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:582"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS::ElementBombTouch",
+          "tools/pascal-compat/compare-bomb-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_bomb_touch",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-bomb-touch/BOMB.OUT",
+          "bytes": 536,
+          "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 22,
+          "production_fields_total": 22,
+          "case_names": [
+            "activation"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "D/DP covers activation. The direct probe also exercises push and blocked outcomes; production runtime assertions cover those separately (P), without a field-by-field DP comparison."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 22/22 compared fields match production. D/DP covers activation. The direct probe also exercises push and blocked outcomes; production runtime assertions cover those separately (P), without a field-by-field DP comparison. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBULLETTICK",
@@ -4467,12 +4550,39 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:319"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bullet_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/runtime-compat/oop_movement.c::check_bullet_tick",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-bullet-sound/BULLETPR.OUT",
+          "bytes": 800,
+          "sha256": "488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7",
+          "matched_cases": 6,
+          "total_cases": 6,
+          "production_fields_matched": 132,
+          "production_fields_total": 132,
+          "case_names": [
+            "bullet-move",
+            "bullet-water",
+            "bullet-direct-ricochet",
+            "bullet-side-down",
+            "bullet-side-up",
+            "bullet-blocked"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "Movement, water, direct ricochet, both side ricochets, and blocked routes match. Breakable/score targets and Object/Scroll SHOT delivery remain untested."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "partial: 6/6 focused direct compiled-Pascal cases and 132/132 compared fields match production. Movement, water, direct ricochet, both side ricochets, and blocked routes match. Breakable/score targets and Object/Scroll SHOT delivery remain untested. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDEHEADTICK",
@@ -4692,12 +4802,34 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:702"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
+          "tools/pascal-compat/compare-energizer-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_energizer_touch",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-energizer-touch/ENERGY.OUT",
+          "bytes": 370,
+          "sha256": "9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 130,
+          "production_fields_total": 130,
+          "case_names": [
+            "first-use"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "First-use only; repeat and other event targets remain open. The differential compares all 112 logical sound bytes and the captured OOP effect; device audio is excluded."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 130/130 compared fields match production. First-use only; repeat and other event targets remain open. The differential compares all 112 logical sound bytes and the captured OOP effect; device audio is excluded. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTFAKETOUCH",
@@ -4707,12 +4839,35 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1206"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_fake_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementFakeTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_terrain_touches",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+          "bytes": 259,
+          "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 19,
+          "production_fields_total": 19,
+          "case_names": [
+            "first-use",
+            "repeat"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "First-use and repeat match, including the silent negative-priority queue state. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 19 DP fields."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "partial: 2/2 focused direct compiled-Pascal cases and 19/19 compared fields match production. First-use and repeat match, including the silent negative-priority queue state. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 19 DP fields. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTFORESTTOUCH",
@@ -4722,12 +4877,35 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1193"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_forest_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementForestTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_terrain_touches",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+          "bytes": 259,
+          "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 23,
+          "production_fields_total": 23,
+          "case_names": [
+            "first-use",
+            "repeat"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "First-use and repeat match. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 23 DP fields."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "partial: 2/2 focused direct compiled-Pascal cases and 23/23 compared fields match production. First-use and repeat match. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 23 DP fields. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTGEMTOUCH",
@@ -4752,12 +4930,34 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1182"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_invisible_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementInvisibleTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_terrain_touches",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+          "bytes": 259,
+          "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 15,
+          "production_fields_total": 15,
+          "case_names": [
+            "invisible"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "One reveal/block route. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 15 DP fields."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 15/15 compared fields match production. One reveal/block route. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 15 DP fields. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTKEYTOUCH",
@@ -5159,12 +5359,35 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1166"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_torch_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TORCHPR.PAS::ElementTorchTouch",
+          "tools/pascal-compat/compare-torch-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_torch_touch",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-torch-touch/TORCH.OUT",
+          "bytes": 129,
+          "sha256": "C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 35,
+          "production_fields_total": 35,
+          "case_names": [
+            "first-use",
+            "repeat"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "First-use and repeat match. The 35 DP fields include message length and logical sound queue, not message bytes or sidebar adapter output; exact runtime text assertions are P."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "partial: 2/2 focused direct compiled-Pascal cases and 35/35 compared fields match production. First-use and repeat match. The 35 DP fields include message length and logical sound queue, not message bytes or sidebar adapter output; exact runtime text assertions are P. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTTRANSPORTERDRAW",
@@ -5234,12 +5457,34 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1260"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_water_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementWaterTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_terrain_touches",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+          "bytes": 259,
+          "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 13,
+          "production_fields_total": 13,
+          "case_names": [
+            "water"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "One blocked-water route. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 13 DP fields."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 13/13 compared fields match production. One blocked-water route. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 13 DP fields. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-GAMEPROMPTENDPLAY",
@@ -7025,9 +7270,37 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:555"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
+          "tools/pascal-compat/compare-bomb-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: 5/5 focused direct compiled-Pascal cases and 115/115 compared fields match production. Five recorded fuse cases match. The even-beep branch is covered; the odd-beep alternative at the final parity check remains unverified. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-bomb-touch/BOMB.OUT",
+          "bytes": 536,
+          "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056",
+          "matched_cases": 5,
+          "total_cases": 5,
+          "production_fields_matched": 115,
+          "production_fields_total": 115,
+          "case_names": [
+            "fuse-zero-idle",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "Five recorded fuse cases match. The even-beep branch is covered; the odd-beep alternative at the final parity check remains unverified."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBOMBTOUCH",
@@ -7037,9 +7310,33 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:582"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS::ElementBombTouch",
+          "tools/pascal-compat/compare-bomb-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_bomb_touch",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 22/22 compared fields match production. D/DP covers activation. The direct probe also exercises push and blocked outcomes; production runtime assertions cover those separately (P), without a field-by-field DP comparison. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-bomb-touch/BOMB.OUT",
+          "bytes": 536,
+          "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 22,
+          "production_fields_total": 22,
+          "case_names": [
+            "activation"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "D/DP covers activation. The direct probe also exercises push and blocked outcomes; production runtime assertions cover those separately (P), without a field-by-field DP comparison."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBULLETTICK",
@@ -7049,9 +7346,38 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:319"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/runtime-compat/oop_movement.c::check_bullet_tick",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: 6/6 focused direct compiled-Pascal cases and 132/132 compared fields match production. Movement, water, direct ricochet, both side ricochets, and blocked routes match. Breakable/score targets and Object/Scroll SHOT delivery remain untested. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bullet_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-bullet-sound/BULLETPR.OUT",
+          "bytes": 800,
+          "sha256": "488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7",
+          "matched_cases": 6,
+          "total_cases": 6,
+          "production_fields_matched": 132,
+          "production_fields_total": 132,
+          "case_names": [
+            "bullet-move",
+            "bullet-water",
+            "bullet-direct-ricochet",
+            "bullet-side-down",
+            "bullet-side-up",
+            "bullet-blocked"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "Movement, water, direct ricochet, both side ricochets, and blocked routes match. Breakable/score targets and Object/Scroll SHOT delivery remain untested."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
@@ -7251,9 +7577,33 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:702"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
+          "tools/pascal-compat/compare-energizer-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_energizer_touch",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 130/130 compared fields match production. First-use only; repeat and other event targets remain open. The differential compares all 112 logical sound bytes and the captured OOP effect; device audio is excluded. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-energizer-touch/ENERGY.OUT",
+          "bytes": 370,
+          "sha256": "9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 130,
+          "production_fields_total": 130,
+          "case_names": [
+            "first-use"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "First-use only; repeat and other event targets remain open. The differential compares all 112 logical sound bytes and the captured OOP effect; device audio is excluded."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTFAKETOUCH",
@@ -7263,9 +7613,34 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1206"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementFakeTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_terrain_touches",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: 2/2 focused direct compiled-Pascal cases and 19/19 compared fields match production. First-use and repeat match, including the silent negative-priority queue state. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 19 DP fields. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_fake_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+          "bytes": 259,
+          "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 19,
+          "production_fields_total": 19,
+          "case_names": [
+            "first-use",
+            "repeat"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "First-use and repeat match, including the silent negative-priority queue state. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 19 DP fields."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTFORESTTOUCH",
@@ -7275,9 +7650,34 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1193"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementForestTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_terrain_touches",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: 2/2 focused direct compiled-Pascal cases and 23/23 compared fields match production. First-use and repeat match. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 23 DP fields. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_forest_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+          "bytes": 259,
+          "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 23,
+          "production_fields_total": 23,
+          "case_names": [
+            "first-use",
+            "repeat"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "First-use and repeat match. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 23 DP fields."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTGEMTOUCH",
@@ -7299,9 +7699,33 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1182"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementInvisibleTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_terrain_touches",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 15/15 compared fields match production. One reveal/block route. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 15 DP fields. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_invisible_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+          "bytes": 259,
+          "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 15,
+          "production_fields_total": 15,
+          "case_names": [
+            "invisible"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "One reveal/block route. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 15 DP fields."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTKEYTOUCH",
@@ -7629,9 +8053,34 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1166"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/TORCHPR.PAS::ElementTorchTouch",
+          "tools/pascal-compat/compare-torch-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_torch_touch",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: 2/2 focused direct compiled-Pascal cases and 35/35 compared fields match production. First-use and repeat match. The 35 DP fields include message length and logical sound queue, not message bytes or sidebar adapter output; exact runtime text assertions are P. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_torch_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-torch-touch/TORCH.OUT",
+          "bytes": 129,
+          "sha256": "C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 35,
+          "production_fields_total": 35,
+          "case_names": [
+            "first-use",
+            "repeat"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "First-use and repeat match. The 35 DP fields include message length and logical sound queue, not message bytes or sidebar adapter output; exact runtime text assertions are P."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTTRANSPORTERDRAW",
@@ -7677,9 +8126,33 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1260"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementWaterTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_terrain_touches",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: 1/1 focused direct compiled-Pascal cases and 13/13 compared fields match production. One blocked-water route. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 13 DP fields. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_water_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+          "bytes": 259,
+          "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 13,
+          "production_fields_total": 13,
+          "case_names": [
+            "water"
+          ],
+          "comparison_class": "D+DP",
+          "limits": "One blocked-water route. Exact message text is asserted by production runtime tests (P); text bytes are not part of these 13 DP fields."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       }
     ],
     "pascal_branch_sites": [
@@ -11612,9 +12085,15 @@
         "routine": "ElementBulletTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:335",
         "source_text": "if ElementDefs[iElem].Walkable or (iElem = E_WATER) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: bullet-move and bullet-water; walkable and explicit water routes take the move path; blocking routes continue to later branches. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0340",
@@ -11626,9 +12105,15 @@
         "routine": "ElementBulletTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:340",
         "source_text": "if (iElem = E_RICOCHET) and firstTry then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: bullet-direct-ricochet exercises the direct ricochet path; the remaining bullet cases exercise non-direct-ricochet continuation. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0349",
@@ -11668,9 +12153,15 @@
         "routine": "ElementBulletTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:360",
         "source_text": "if (Board.Tiles[X + StepY][Y + StepX].Element = E_RICOCHET) and firstTry then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: bullet-side-down exercises this side ricochet; side-up and blocked cases exercise its false path. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0370",
@@ -11682,9 +12173,15 @@
         "routine": "ElementBulletTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:370",
         "source_text": "if (Board.Tiles[X - StepY][Y - StepX].Element = E_RICOCHET) and firstTry then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick",
+          "tools/pascal-compat/compare-bullet-sound.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: bullet-side-up exercises this side ricochet; side-down and blocked cases exercise its false path. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0382",
@@ -12046,9 +12543,15 @@
         "routine": "ElementBombTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:560",
         "source_text": "if P1 > 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
+          "tools/pascal-compat/compare-bomb-tick.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: Fuse-zero idle covers P1 > 0 false; countdown, warning, detonation, and wrapped-byte cases cover true. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0564",
@@ -12060,9 +12563,15 @@
         "routine": "ElementBombTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:564",
         "source_text": "if P1 = 1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
+          "tools/pascal-compat/compare-bomb-tick.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: Warning-threshold case reaches P1 = 1; remaining nonzero countdown cases take the alternative. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0567",
@@ -12074,9 +12583,15 @@
         "routine": "ElementBombTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:567",
         "source_text": "end else if P1 = 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
+          "tools/pascal-compat/compare-bomb-tick.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: Detonation reaches P1 = 0; warning and countdown cases take the alternative. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0573",
@@ -12088,9 +12603,15 @@
         "routine": "ElementBombTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:573",
         "source_text": "if (P1 mod 2) = 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
+          "tools/pascal-compat/compare-bomb-tick.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: Even-count beep path is directly compared, including negative-byte wrap to 254. The odd-beep alternative is not covered. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0585",
@@ -12102,9 +12623,15 @@
         "routine": "ElementBombTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:585",
         "source_text": "if P1 = 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/BOMBPRB.PAS::ElementBombTouch",
+          "tools/pascal-compat/compare-bomb-touch.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: Activation P1 = 0 is directly compared (D/DP); the nonzero push route and blocked outcome pass direct Pascal and production runtime assertions (D/P) without field-by-field DP. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0605",
@@ -12340,9 +12867,15 @@
         "routine": "ElementEnergizerTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:718",
         "source_text": "if MessageEnergizerNotShown then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
+          "tools/pascal-compat/compare-energizer-touch.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: First-use true path is compared. Repeat pickup and the MessageEnergizerNotShown false path remain unverified. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0723",
@@ -12354,9 +12887,15 @@
         "routine": "ElementEnergizerTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:723",
         "source_text": "if OopSend(0, 'ALL:ENERGIZE', false) then begin end;",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
+          "tools/pascal-compat/compare-energizer-touch.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: First-use route invokes and captures ALL:ENERGIZE OOP effect; no other targets are covered. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0732",
@@ -13115,9 +13654,15 @@
         "routine": "ElementTorchTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1174",
         "source_text": "if MessageTorchNotShown then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/TORCHPR.PAS::ElementTorchTouch",
+          "tools/pascal-compat/compare-torch-touch.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: First-use and repeat cases cover both MessageTorchNotShown outcomes. The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1175",
@@ -13129,9 +13674,15 @@
         "routine": "ElementTorchTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1175",
         "source_text": "DisplayMessage(200, 'Torch - used for lighting in the underground.');",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/TORCHPR.PAS::ElementTorchTouch",
+          "tools/pascal-compat/compare-torch-touch.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: First-use displays the message and repeat bypasses it; message length is DP while exact text bytes are production-only (P). The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1200",
@@ -13143,9 +13694,15 @@
         "routine": "ElementForestTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1200",
         "source_text": "if MessageForestNotShown then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementForestTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: First-use and repeat cases cover both MessageForestNotShown outcomes; exact text bytes remain production-only (P). The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1208",
@@ -13157,9 +13714,15 @@
         "routine": "ElementFakeTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1208",
         "source_text": "if MessageFakeNotShown then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/TERRAIN.PAS::ElementFakeTouch",
+          "tools/pascal-compat/compare-terrain-touch.js",
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+        ],
+        "verification_result": "partial: First-use and repeat cases cover both MessageFakeNotShown outcomes; exact text bytes remain production-only (P). The remaining callback and interaction branches are not implied verified.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1222",

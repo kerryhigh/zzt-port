@@ -437,6 +437,28 @@ def main() -> None:
             f"- Fresh full Pascal runner: {full_attempt.get('status', 'not recorded')}; {full_attempt.get('observed_failure', 'no failure details recorded')} This attempt is excluded from completed-run totals.",
             f"- Last completed full clean run remains `{development_attempt.get('last_completed_full_clean_suite', {}).get('source_revision', 'not recorded')}`: {development_attempt.get('last_completed_full_clean_suite', {}).get('direct_pascal_sessions', 'not recorded')} direct sessions, {development_attempt.get('last_completed_full_clean_suite', {}).get('direct_comparisons_passed', 'not recorded')}/{development_attempt.get('last_completed_full_clean_suite', {}).get('direct_comparisons_configured', 'not recorded')} comparisons, and {development_attempt.get('last_completed_full_clean_suite', {}).get('integrated_fixtures_completed', 'not recorded')}/10 fixtures. It predates the current Scroll, label-jump, append, close/restore, SoundQueue, OOP PLAY, OOP SHOOT, Bomb-touch, Bomb-tick, Torch-touch, Energizer-touch, terrain-touch, and bullet-tick sound changes.",
         ])
+    touch_refresh = runner.get("e2_04_touch_callback_revalidation", {})
+    if touch_refresh:
+        runtime_exit_codes = touch_refresh.get("runtime_suite_exit_codes", [])
+        runtime_passed = sum(code == 0 for code in runtime_exit_codes)
+        branch_rows_updated = len(touch_refresh.get("branch_inventory_rows_updated", []))
+        lines.extend([
+            "",
+            "### E2-04 focused callback refresh",
+            "",
+            f"- Current shared-build refresh: {touch_refresh.get('callback_count', 'not recorded')} callbacks, {touch_refresh.get('cases_matched', 'not recorded')}/{touch_refresh.get('cases_total', 'not recorded')} focused cases, and {touch_refresh.get('fields_matched', 'not recorded')}/{touch_refresh.get('fields_total', 'not recorded')} compared fields. Direct Pascal sessions: {touch_refresh.get('direct_pascal_sessions', 'not recorded')}; D/DP comparisons: {touch_refresh.get('differential_invocations', 'not recorded')}; focused runtime-suite runs passed: {runtime_passed}/{touch_refresh.get('runtime_suite_runs', 'not recorded')}. Unexplained differences: {touch_refresh.get('unexplained_differences', 'not recorded')}.",
+            "| Callback | Focused cases | Compared fields |",
+            "| --- | ---: | ---: |",
+        ])
+        for symbol, callback in touch_refresh.get("callbacks", {}).items():
+            lines.append(
+                f"| `{symbol}` | {callback.get('cases_matched', 'not recorded')}/{callback.get('cases_total', 'not recorded')} | {callback.get('fields_matched', 'not recorded')}/{callback.get('fields_total', 'not recorded')} |"
+            )
+        lines.extend([
+            f"- {branch_rows_updated} existing callback branch rows received evidence; uncovered BulletTick branch rows remain `{', '.join(touch_refresh.get('branch_inventory_rows_not_covered', []))}`. ElementBombTick's odd-beep route, Energizer repeat, BombTouch false-path differential, and the four listed BulletTick routes remain partial or open.",
+            f"- Tested source `{touch_refresh.get('tested_source_revision', 'not recorded')}` (tree `{touch_refresh.get('tested_source_tree_sha', 'not recorded')}`); the equivalent published source tree was available at [`{touch_refresh.get('published_equivalent_source_commit_before_documentation_checkpoint', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{touch_refresh.get('published_equivalent_source_commit_before_documentation_checkpoint', 'not recorded')}).",
+            "- The focused rerun does not add acceptance IDs, clean-suite credit, integrated replay credit, or blocker closure. See [`2026-11-29-e2-04-touch-producer-refresh.md`](tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md).",
+        ])
     sound_queue = runner.get("e2_08_sound_queue_matrix_differential", {})
     if sound_queue:
         lines.extend([

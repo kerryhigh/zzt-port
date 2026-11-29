@@ -2401,7 +2401,8 @@
       "E2-08-AC003 supplemental D/DP Bomb-tick comparison passed five cases and 115/115 captured state/sound fields on local source 807d7e7a9286b7ac8005c95633bd9ec36282ce64 (tree 5528a91041eea5c569804bb7fc40923d1e14d323), published mirror 2cc5763eaa2300dc37e76bf89fcc385fe87fc118. Negative byte input wraps to 254 and queues [248,1]; the warning melody is unverified because this probe retains SoundIsPlaying=true and the sound queue rejects it. Focused direct Pascal build/run, runtime suite, and comparator passed. AC003 remains partial; frozen 54-case count, last full-clean totals, and E2-10 fixture count are unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.",
       "Follow-up E2-08-AC003 D/DP Bomb-tick comparison passed 5/5 cases and 115/115 fields with the warning sound isolated from prior playback. The complete six-note priority-1 warning melody [96,1,80,1,64,1,48,1,32,1,16,1] now matches; the negative byte input still wraps to 254 and queues [248,1]. Focused direct Pascal, runtime suite, and comparator passed. No engine gameplay source changed; AC003 stays partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local test commit f3a240dd756f19af60dc306f1a2016eed887c6a4 (tree e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5), published mirror 80fbd31a1c0c59fc9971310f30b01e5f73346735. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md.",
       "E2-08-AC003 supplemental door-sound D/DP probe passed all 17 locked/open routes and 272/272 sound priority, length, and cue-byte fields. The broader capture matched 388/391 fields; three Black-door message-length differences (direct Pascal 58, LibZoo 25/27) remain open under E2-04-AC003 because ColorNames is indexed at 0 outside its declared 1..7 range. Focused direct Pascal compile/run, full runtime suite, and scoped sound comparator exited 0; no clean-suite or E2-10 credit. Local test commit ae198b6be0fd5dc4d7e265e1576e2764be3cf4d9 was published as 7ccbb91a02707a27beee2bfffaeda12361d390c6 and line-ending synchronized at 323291da021ad2bd7febbb4600bbad204329d4bb with the same local tree. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-door-touch-sound.md.",
-      "E2-04-AC003 follow-up: direct TP 5.5/production evidence now includes 16/16 ElementKeyTouch first-pickup/duplicate cases across key indices 0..7, with 1,040/1,040 state and message fields and byte-identical output across two fresh DOSBox-X sessions. Existing door (17/17 branches, 1,054/1,054 message fields, 272/272 sound fields, 391/391 full callback fields) and Black-key (2/2, 126/126 fields) comparisons remain green. Focused direct Pascal, runtime suite, and differential exited 0; this adds neither clean-suite nor E2-10 credit. The authentic shipped ZZT.EXE check and broader callback inventory remain open. Local probe commit e7a0290db269260151e230efe65ef7ba436cdf98 (tree a95e617acd52c1043b2d842a7193cc019ef3f36f) is published as mirror 164edc00d40e952b95adc0ba93f430a6224c6dad. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md."
+      "E2-04-AC003 follow-up: direct TP 5.5/production evidence now includes 16/16 ElementKeyTouch first-pickup/duplicate cases across key indices 0..7, with 1,040/1,040 state and message fields and byte-identical output across two fresh DOSBox-X sessions. Existing door (17/17 branches, 1,054/1,054 message fields, 272/272 sound fields, 391/391 full callback fields) and Black-key (2/2, 126/126 fields) comparisons remain green. Focused direct Pascal, runtime suite, and differential exited 0; this adds neither clean-suite nor E2-10 credit. The authentic shipped ZZT.EXE check and broader callback inventory remain open. Local probe commit e7a0290db269260151e230efe65ef7ba436cdf98 (tree a95e617acd52c1043b2d842a7193cc019ef3f36f) is published as mirror 164edc00d40e952b95adc0ba93f430a6224c6dad. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
+      "2026-11-29: refreshed nine E2-04 callbacks against the current shared build: 21/21 focused cases and 504/504 fields, five direct Pascal sessions, six D/DP comparisons, and five runtime suite runs passed; broader callback coverage remains partial."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -9242,7 +9243,10 @@
       "all_key_color_messages": {
         "probe": "ElementDefs[E_KEY].TouchProc",
         "key_indices": "0..7",
-        "branches": ["first pickup", "already-owned duplicate"],
+        "branches": [
+          "first pickup",
+          "already-owned duplicate"
+        ],
         "cases_matched": 16,
         "cases_total": 16,
         "fields_matched": 1040,
@@ -9281,7 +9285,7 @@
         },
         "production_wasm": {
           "path": "build/runtime-compatibility/oop_movement.wasm",
-          "bytes": 189960,
+          "bytes": 190771,
           "sha256": "83F4D3E92149953B4C9B30D5FF922EFD14A8E9DDA314E0ED1E4B6CA03F057AA3"
         },
         "repeat_outputs_identical": true
@@ -9383,6 +9387,221 @@
         "device_tested": false,
         "non_fatal_warning": "The external Android metrics settings file was not writable in the sandbox."
       }
+    },
+    "e2_04_touch_callback_revalidation": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-04-AC003",
+      "result": "passed_focused_callback_subset; broader E2-04 remains partial",
+      "evidence_class": "D+DP",
+      "production_only_evidence_class": "P",
+      "direct_pascal_sessions": 5,
+      "direct_pascal_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "engine_unit_build_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "differential_invocations": 6,
+      "differential_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "runtime_suite_runs": 5,
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "callback_count": 9,
+      "cases_matched": 21,
+      "cases_total": 21,
+      "fields_matched": 504,
+      "fields_total": 504,
+      "unexplained_differences": 0,
+      "callbacks": {
+        "ElementBombTouch": {
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 22,
+          "fields_total": 22,
+          "output": {
+            "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+            "bytes": 536,
+            "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056"
+          }
+        },
+        "ElementBombTick": {
+          "cases_matched": 5,
+          "cases_total": 5,
+          "fields_matched": 115,
+          "fields_total": 115,
+          "output": {
+            "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+            "bytes": 536,
+            "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056"
+          }
+        },
+        "ElementBulletTick": {
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 132,
+          "fields_total": 132,
+          "output": {
+            "path": "build/pascal-compat-bullet-sound/BULLETPR.OUT",
+            "bytes": 800,
+            "sha256": "488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7"
+          }
+        },
+        "ElementTorchTouch": {
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 35,
+          "fields_total": 35,
+          "output": {
+            "path": "build/pascal-compat-torch-touch/TORCH.OUT",
+            "bytes": 129,
+            "sha256": "C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF"
+          }
+        },
+        "ElementEnergizerTouch": {
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 130,
+          "fields_total": 130,
+          "output": {
+            "path": "build/pascal-compat-energizer-touch/ENERGY.OUT",
+            "bytes": 370,
+            "sha256": "9D6425D1240CEC3C3A4F4087BE5BA6A513B15ACF3D3A35965B2E958A3F6E5347"
+          }
+        },
+        "ElementInvisibleTouch": {
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 15,
+          "fields_total": 15,
+          "output": {
+            "path": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+            "bytes": 259,
+            "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C"
+          }
+        },
+        "ElementForestTouch": {
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 23,
+          "fields_total": 23,
+          "output": {
+            "path": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+            "bytes": 259,
+            "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C"
+          }
+        },
+        "ElementFakeTouch": {
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 19,
+          "fields_total": 19,
+          "output": {
+            "path": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+            "bytes": 259,
+            "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C"
+          }
+        },
+        "ElementWaterTouch": {
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 13,
+          "fields_total": 13,
+          "output": {
+            "path": "build/pascal-compat-terrain-touch/TERRAIN.OUT",
+            "bytes": 259,
+            "sha256": "FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C"
+          }
+        }
+      },
+      "branch_inventory_rows_updated": [
+        "E2-04-BR-ELEMENTS-0335",
+        "E2-04-BR-ELEMENTS-0340",
+        "E2-04-BR-ELEMENTS-0360",
+        "E2-04-BR-ELEMENTS-0370",
+        "E2-04-BR-ELEMENTS-0560",
+        "E2-04-BR-ELEMENTS-0564",
+        "E2-04-BR-ELEMENTS-0567",
+        "E2-04-BR-ELEMENTS-0573",
+        "E2-04-BR-ELEMENTS-0585",
+        "E2-04-BR-ELEMENTS-0718",
+        "E2-04-BR-ELEMENTS-0723",
+        "E2-04-BR-ELEMENTS-1174",
+        "E2-04-BR-ELEMENTS-1175",
+        "E2-04-BR-ELEMENTS-1200",
+        "E2-04-BR-ELEMENTS-1208"
+      ],
+      "branch_inventory_rows_not_covered": [
+        "E2-04-BR-ELEMENTS-0349",
+        "E2-04-BR-ELEMENTS-0352",
+        "E2-04-BR-ELEMENTS-0382",
+        "E2-04-BR-ELEMENTS-0384"
+      ],
+      "tested_source_revision": "5e06bfbd6fe245e74f64427ac62b9b06fbda34d0",
+      "tested_source_tree_sha": "8e24bc4a122b633cd764e90e94fe5199c2c5cd66",
+      "published_equivalent_source_commit_before_documentation_checkpoint": "e372ff43dc264c5344e2cdbdbd51a8894e070168",
+      "published_equivalent_source_tree_sha": "8e24bc4a122b633cd764e90e94fe5199c2c5cd66",
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 190771,
+        "sha256": "83F4D3E92149953B4C9B30D5FF922EFD14A8E9DDA314E0ED1E4B6CA03F057AA3"
+      },
+      "source_sha256": {
+        "reconstructed_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "reconstructed_GAME_PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "zoo_elements_c": "AE2F714BC522959CAC500CB792442EB266A736567FD3AB6E76A727358A73E9DA",
+        "zoo_game_c": "17757078359757B6DE4335DA04758D66BD36760E5F4F52E1D82DF33CC91275A6",
+        "runtime_oop_movement_c": "12C109E9CB56C0590C2D26F27E1EFDA075BD8986FC02DD7C5DE5B1BCF9B11DC2",
+        "pascal_verify_ps1": "A4D0FA9A2E83A61B8BB4E38D4FAE87960B9CE46074A832D40D8D198951F4A707",
+        "runtime_verify_ps1": "0D0DBBFEB82C4238F289C2012D38A17D31958351D2E5BABBA67AB75CB70DC311",
+        "BOMBPRB_PAS": "AF8D8B47E1D8CB4E984D511BD8691E35B35DD3B78C653F165B6859DB7AA543B9",
+        "compare_bomb_touch_js": "C6F21E5A1F0D08D6D8D1D8F5AEC3EB959752A61846A10A2045F01D254717CD5B",
+        "compare_bomb_tick_js": "E5161A9BC634B0317169508335808CDB446DB36508A2345EAF23381D5CBDCE9A",
+        "TORCHPR_PAS": "8A6F16581FBCA0545FC923CD8307BFF8E3F2CDE82B0505E1D45F1EE76709F4FF",
+        "compare_torch_touch_js": "F04CAED928DEF85BF74DEB93F20F4DB12B8E92DB076464FDB87AAF2F5CCF872E",
+        "ENERGYPR_PAS": "F6F135E84BCE6C9C9D48AEF2B11FF40AAF899536353B0586C5877935A85A0544",
+        "compare_energizer_touch_js": "E7C8780145DC897D86AB5AB56F972B443565DBFE2EF12E9F44D7B0E73EBE17F7",
+        "TERRAIN_PAS": "4B0BA8874A8CDFB63AA40BF61BA3A34E257B17D2C25E094A9BBC6964318D8FAF",
+        "compare_terrain_touch_js": "6BDB3FD084F98FA3D029D15D59EA1120FBBF79E096D04B47375A44190D1BAE0C",
+        "BULLETPR_PAS": "B5578729293DABB500AF7375DB8514E041AB69EF48A1B9AE125986A786A36188",
+        "compare_bullet_sound_js": "3076698F00770AF1E21C7267619040F3D5CED58B948D4B9B4FDACFD8BB2D424E"
+      },
+      "classification_limits": [
+        "The suite totals count repeated focused runs, not unique AC003 acceptance cases.",
+        "Text bytes omitted from individual differentials remain P assertions; logical sound queues are compared, physical sound output is excluded.",
+        "No Engine 2.0 blocker closure, clean-suite credit, or E2-10 integrated fixture credit is claimed."
+      ],
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "inventory_scope_changed": false
     }
   }
 }
