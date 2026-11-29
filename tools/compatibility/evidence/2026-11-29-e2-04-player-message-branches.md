@@ -43,7 +43,7 @@ Toolchain: Turbo Pascal 5.5 (`TPC.EXE` SHA-256 `3155758683FC993653AD7076A0FA2B7D
 
 ## Inventory update and limits
 
-The frozen acceptance-case set remains 54 IDs. Six previously unclassified PlayerTick branch rows now have D/DP evidence: `E2-04-BR-ELEMENTS-1358`, `1359`, `1362`, `1363`, `1418`, and `1424`. The existing `1409` row now records both the active-torch skip and timer-expired routes. Seven of 40 PlayerTick branch rows remain unclassified, including sound-gated movement and board time-limit checks. Overall callback verification remains partial; exhaustive key dispatch, other callback interactions, and the integrated gameplay gate remain open.
+The frozen acceptance-case set remains 54 IDs. Six previously unclassified PlayerTick branch rows now have D/DP evidence: `E2-04-BR-ELEMENTS-1358`, `1359`, `1362`, `1363`, `1418`, and `1424`. The existing `1409` row now records both the active-torch skip and timer-expired routes. A separate inventory audit mapped the four board time-limit rows to the existing `TIMLIM.PAS` differential (16/16 checkpoints and 1,584/1,584 fields) documented in [E2-07-AC004 evidence](2026-11-28-e2-07-sound-timer-state.md); it adds no run or comparison count. Three of 40 PlayerTick branch rows remain unclassified, all sound-gated movement branches. Overall callback verification remains partial; exhaustive key dispatch, other callback interactions, and the integrated gameplay gate remain open.
 
 Initial focused attempts exposed harness setup gaps (WASM exports, seeded torch count, board-edge sentinel, and logical Torch action). Those were corrected before the passing comparison; they were not counted as successful comparisons or production behavior defects.
 

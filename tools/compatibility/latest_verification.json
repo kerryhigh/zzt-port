@@ -2413,7 +2413,8 @@
       "2026-11-29: Extended the direct Ammo/Gem first-use-message differential with a repeated pickup while the first message and timer stat remain active. The focused eight-route matrix passes 288/288 fields; E2-10-F03 already covers the ordinary integrated first-use player route. Clean-manifest rerun, integrated repeated-touch/timer progression, and sidebar writes remain pending.",
       "2026-11-29: Cross-referenced existing E2-10-F03 I evidence for first-time player Gem/Ammo pickups: actual Pascal GamePlayLoop and production zoo_tick, 12 checkpoints / 41,158 state fields, 7 sound events / 186 fields, 664 ordered cell writes / 2,656 fields, zero comparable differences. No fixture or acceptance credit added.",
       "2026-11-29 E2-04 inventory audit: mapped 27 frozen ElementPlayerTick branch rows to existing direct D/DP probes and F06/F07 integrated evidence, and linked the shared production callback. Thirteen PlayerTick branch rows remain unclassified. This is an evidence cross-reference only: no probe rerun, new acceptance case, fixture credit, or blocker closure.",
-      "2026-11-29 E2-04: added PLAYERBR direct Pascal/production evidence for MaxShots=0, no-ammo, light-room Torch, zero-torch, and active-Torch message branches. The focused run passed 9/9 routes and 738/738 fields; runtime suite exit 0. Added the probe and pinned output to the default clean manifest. Six previously unclassified branch rows now have D/DP evidence; seven of 40 PlayerTick rows remain unclassified. Frozen 54 acceptance IDs, integrated fixture count, and blocker status are unchanged; full clean manifest rerun remains pending."
+      "2026-11-29 E2-04: added PLAYERBR direct Pascal/production evidence for MaxShots=0, no-ammo, light-room Torch, zero-torch, and active-Torch message branches. The focused run passed 9/9 routes and 738/738 fields; runtime suite exit 0. Added the probe and pinned output to the default clean manifest. Six previously unclassified branch rows now have D/DP evidence; seven of 40 PlayerTick rows remain unclassified. Frozen 54 acceptance IDs, integrated fixture count, and blocker status are unchanged; full clean manifest rerun remains pending.",
+      "2026-11-29 E2-04 inventory cross-reference: mapped the four ElementPlayerTick time-limit branch rows to existing E2-07-AC004 direct D/DP evidence (16/16 checkpoints, 1,584/1,584 fields). No probe rerun or new comparison count was added. Three of 40 PlayerTick branch rows remain unclassified, all sound-gated movement; the frozen 54 acceptance IDs and blocker status are unchanged."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7180,7 +7181,20 @@
         "sound priority/play state/queued bytes",
         "tick duration",
         "sound blocking"
-      ]
+      ],
+      "source_inventory_cross_reference": {
+        "blocker": "E2-04",
+        "branch_ids": [
+          "E2-04-BR-ELEMENTS-1481",
+          "E2-04-BR-ELEMENTS-1482",
+          "E2-04-BR-ELEMENTS-1485",
+          "E2-04-BR-ELEMENTS-1488"
+        ],
+        "cross_reference_only": true,
+        "additional_direct_pascal_sessions": 0,
+        "additional_direct_differential_comparisons": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md"
+      }
     },
     "missing_board_open_heap_diagnostic": {
       "acceptance_cases": [

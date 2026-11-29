@@ -16630,9 +16630,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1481",
         "source_text": "if (Board.Info.TimeLimitSec > 0) and (World.Info.Health > 0) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/TIMLIM.PAS",
+          "tools/pascal-compat/compare-player-tick.js::compareTimedBoardProbe",
+          "tools/runtime-compat/oop_movement.c::run_player_time_limit_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md"
+        ],
+        "verification_result": "passed for enabled time limit with positive health, plus disabled-limit and already-dead controls (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1482",
@@ -16644,9 +16649,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1482",
         "source_text": "if SoundHasTimeElapsed(World.Info.BoardTimeHsec, 100) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/TIMLIM.PAS",
+          "tools/pascal-compat/compare-player-tick.js::compareTimedBoardProbe",
+          "tools/runtime-compat/oop_movement.c::run_player_time_limit_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md"
+        ],
+        "verification_result": "passed at and around deterministic 100-centisecond elapsed-time boundaries across all 16 timed-board checkpoints (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1485",
@@ -16658,9 +16668,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1485",
         "source_text": "if (Board.Info.TimeLimitSec - 10) = World.Info.BoardTimeSec then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/TIMLIM.PAS",
+          "tools/pascal-compat/compare-player-tick.js::compareTimedBoardProbe",
+          "tools/runtime-compat/oop_movement.c::run_player_time_limit_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md"
+        ],
+        "verification_result": "passed for the warning branch at TimeLimitSec - 10 using the 11-second fixture and 100-centisecond checkpoint (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1488",
@@ -16672,9 +16687,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1488",
         "source_text": "end else if World.Info.BoardTimeSec > Board.Info.TimeLimitSec then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/TIMLIM.PAS",
+          "tools/pascal-compat/compare-player-tick.js::compareTimedBoardProbe",
+          "tools/runtime-compat/oop_movement.c::run_player_time_limit_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md"
+        ],
+        "verification_result": "passed for exact-limit and first over-limit checkpoints, including health and death-tick state (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1499",
