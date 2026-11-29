@@ -1,6 +1,6 @@
 # Ammo and Gem Touch Differential — 2026-11-29
 
-**Current status:** supplemental direct compiled-Pascal and direct production differential (D/DP), partial callback coverage. Eight controlled routes match 288/288 fields across no-message, first-use-message, and repeated-pickup probes. No acceptance case, release blocker, or E2-10 fixture is closed by this evidence.
+**Current status:** supplemental direct compiled-Pascal and direct production differential (D/DP), partial callback coverage. Eight controlled direct routes match 288/288 fields. Existing E2-10-F03 independently covers first-time Gem and Ammo pickups through integrated gameplay (I); this cross-reference adds no acceptance or fixture credit.
 
 ## Scope
 
@@ -49,6 +49,12 @@ gem-repeat-text 21 71 101 109 115 32 103 105 118 101 32 121 111 117 32 72 101 97
 
 The full `ITEMMSG.OUT` also includes the matching `ammo-repeat` and `ammo-repeat-text` rows. It was 792 bytes, SHA-256 `5B11E90AE9200045ECE1DB93F939BF2042880D1DF09DA5E3448322B53FF6B491`. The updated production WASM capture was 200,606 bytes, SHA-256 `02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0`.
 
+## Existing integrated pickup replay
+
+The fixed E2-10-F03 `combat-keys-pickups` fixture already exercises the player path through reconstructed Pascal `GamePlayLoop` and production `zoo_tick`. `COMBATIN.PAS` calls `WorldCreate`, which resets both first-use flags to true, then drives normalized input `RFRRRRR`: collect the red key, fire through the Lion, open the matching door, collect a Gem, and collect Ammo. Its `VideoWriteText` hook captures ordered in-playfield cell writes, including the two first-use message displays.
+
+The latest recorded clean-run comparison (2026-11-28 source revision `b2a2b55c65dc13aa8858b9e0afd6f86c0090682b`, tree `9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017`) passed 12 checkpoints / 41,158 state fields, 7 logical sound events / 186 fields, 664 ordered cell writes / 2,656 fields, 558 stable generated-save bytes, and 876 round-trip bytes, with zero comparable differences. This is existing E2-10-F03 evidence, not credit from the direct focused run. See [E2-10-F03 evidence](2026-11-25-e2-10-combat-keys-pickups.md).
+
 The focused run used the command below and passed the runtime suite, no-message comparison, and first-use/repeated-message comparison. The current probe/comparator and production capture sources are at local code revision `aed8ac06ac6d2eba84d0b346f3c4fdc60786b2ec`, tree `9253e48398d3605b6572248420309eef8e0d6a7d`.
 
 ```powershell
@@ -67,7 +73,7 @@ Both probes, expected outputs, and comparators are included in the default clean
 
 ## Remaining limits
 
-- Live message timer progression/expiration through gameplay, corresponding ordered sidebar/display cell writes, and integrated pickup interactions remain open.
+- Integrated repeat-pickup while the first message timer is active, timer progression/expiry, sidebar cell-write capture, and other callback interaction paths remain open. E2-10-F03 already covers the ordinary first-use player pickup path; the full clean manifest containing the new focused probe has not yet been rerun.
 - This direct callback capture does not exercise the callbacks through integrated gameplay or compare real gameplay timing, collision order, or caller-specific source-stat behavior.
 - No authentic shipped `ZZT.EXE` comparison was performed.
 - The focused result does not alter the 54-case acceptance inventory, provide integrated fixture credit, or close E2-04.

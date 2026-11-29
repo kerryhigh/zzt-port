@@ -7980,7 +7980,7 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1060"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+I",
         "test_fixture": [
           "tools/pascal-compat/ITEMDIF.PAS",
           "tools/pascal-compat/compare-item-touch.js",
@@ -7989,11 +7989,16 @@
           "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
           "tools/pascal-compat/ITEMMSG.PAS",
           "tools/pascal-compat/compare-item-message.js",
-          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks"
+          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks",
+          "tools/pascal-compat/COMBATIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::combat-keys-pickups",
+          "tools/compatibility/integrated_replay_fixture_manifest.json::E2-10-F03",
+          "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md"
         ],
-        "verification_result": "partial: four direct reconstructed-Pascal/production routes match 158/158 fields for normal, signed-wrap, first-use-message, and repeated-pickup Ammo behavior. The first-use and repeated routes match 120/120 fields, including exact retained message bytes and timer-stat state. Timer tick/expiry, ordered sidebar cell writes, and integrated gameplay interactions remain open.",
+        "verification_result": "partial: four direct reconstructed-Pascal/production routes match 158/158 fields for normal, signed-wrap, first-use-message, and repeated-pickup Ammo behavior; the message/timer routes match 120/120 fields. Existing E2-10-F03 also verifies first-time player Gem and Ammo pickups through actual GamePlayLoop/zoo_tick, including matching first-use message cell writes, with zero differences in its latest recorded run. Repeated-pickup timer behavior in integrated gameplay, timer expiry, sidebar writes, and the rest of the callback inventory remain open.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch"
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
@@ -8036,10 +8041,50 @@
             ],
             "fields_matched": 120,
             "fields_total": 120
+          },
+          "integrated_evidence": {
+            "fixture_id": "E2-10-F03",
+            "evidence_class": "I",
+            "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+            "latest_clean_runner_date": "2026-11-28",
+            "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+            "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+            "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+            "checkpoints": 12,
+            "state_fields_matched": 41158,
+            "sound_events_matched": 7,
+            "sound_fields_matched": 186,
+            "ordered_cell_writes_matched": 664,
+            "cell_write_fields_matched": 2656,
+            "generated_save_stable_bytes_matched": 558,
+            "roundtrip_stable_bytes_matched": 876,
+            "comparable_differences": 0,
+            "cross_reference_only": true,
+            "fixture_credit_added_by_focused_probe": 0
           }
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-29",
+        "integrated_evidence": {
+          "fixture_id": "E2-10-F03",
+          "evidence_class": "I",
+          "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+          "latest_clean_runner_date": "2026-11-28",
+          "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+          "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+          "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+          "checkpoints": 12,
+          "state_fields_matched": 41158,
+          "sound_events_matched": 7,
+          "sound_fields_matched": 186,
+          "ordered_cell_writes_matched": 664,
+          "cell_write_fields_matched": 2656,
+          "generated_save_stable_bytes_matched": 558,
+          "roundtrip_stable_bytes_matched": 876,
+          "comparable_differences": 0,
+          "cross_reference_only": true,
+          "fixture_credit_added_by_focused_probe": 0
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBEARTICK",
@@ -8579,7 +8624,7 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1074"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+I",
         "test_fixture": [
           "tools/pascal-compat/ITEMDIF.PAS",
           "tools/pascal-compat/compare-item-touch.js",
@@ -8588,11 +8633,16 @@
           "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
           "tools/pascal-compat/ITEMMSG.PAS",
           "tools/pascal-compat/compare-item-message.js",
-          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks"
+          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks",
+          "tools/pascal-compat/COMBATIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::combat-keys-pickups",
+          "tools/compatibility/integrated_replay_fixture_manifest.json::E2-10-F03",
+          "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md"
         ],
-        "verification_result": "partial: four direct reconstructed-Pascal/production routes match 130/130 fields for normal, signed-wrap, first-use-message, and repeated-pickup Gem behavior. The first-use and repeated routes match 92/92 fields, including exact retained message bytes and timer-stat state. Timer tick/expiry, ordered sidebar cell writes, and integrated gameplay interactions remain open.",
+        "verification_result": "partial: four direct reconstructed-Pascal/production routes match 130/130 fields for normal, signed-wrap, first-use-message, and repeated-pickup Gem behavior; the message/timer routes match 92/92 fields. Existing E2-10-F03 also verifies first-time player Gem and Ammo pickups through actual GamePlayLoop/zoo_tick, including matching first-use message cell writes, with zero differences in its latest recorded run. Repeated-pickup timer behavior in integrated gameplay, timer expiry, sidebar writes, and the rest of the callback inventory remain open.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch"
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
@@ -8635,10 +8685,50 @@
             ],
             "fields_matched": 92,
             "fields_total": 92
+          },
+          "integrated_evidence": {
+            "fixture_id": "E2-10-F03",
+            "evidence_class": "I",
+            "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+            "latest_clean_runner_date": "2026-11-28",
+            "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+            "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+            "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+            "checkpoints": 12,
+            "state_fields_matched": 41158,
+            "sound_events_matched": 7,
+            "sound_fields_matched": 186,
+            "ordered_cell_writes_matched": 664,
+            "cell_write_fields_matched": 2656,
+            "generated_save_stable_bytes_matched": 558,
+            "roundtrip_stable_bytes_matched": 876,
+            "comparable_differences": 0,
+            "cross_reference_only": true,
+            "fixture_credit_added_by_focused_probe": 0
           }
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-29",
+        "integrated_evidence": {
+          "fixture_id": "E2-10-F03",
+          "evidence_class": "I",
+          "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+          "latest_clean_runner_date": "2026-11-28",
+          "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+          "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+          "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+          "checkpoints": 12,
+          "state_fields_matched": 41158,
+          "sound_events_matched": 7,
+          "sound_fields_matched": 186,
+          "ordered_cell_writes_matched": 664,
+          "cell_write_fields_matched": 2656,
+          "generated_save_stable_bytes_matched": 558,
+          "roundtrip_stable_bytes_matched": 876,
+          "comparable_differences": 0,
+          "cross_reference_only": true,
+          "fixture_credit_added_by_focused_probe": 0
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTINVISIBLETOUCH",
@@ -15036,7 +15126,7 @@
         "routine": "ElementAmmoTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1068",
         "source_text": "if MessageAmmoNotShown then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+I",
         "test_fixture": [
           "tools/pascal-compat/ITEMDIF.PAS",
           "tools/pascal-compat/compare-item-touch.js",
@@ -15045,11 +15135,16 @@
           "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
           "tools/pascal-compat/ITEMMSG.PAS",
           "tools/pascal-compat/compare-item-message.js",
-          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks"
+          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks",
+          "tools/pascal-compat/COMBATIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::combat-keys-pickups",
+          "tools/compatibility/integrated_replay_fixture_manifest.json::E2-10-F03",
+          "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md"
         ],
-        "verification_result": "partial: direct D/DP comparisons cover true and false outcomes of this message-flag branch; first-use and repeated ammo routes match 120/120 captured fields, retaining exact message bytes and timer-stat state. Timer tick/expiry, ordered sidebar cell writes, and integrated gameplay remain open.",
+        "verification_result": "partial: direct D/DP comparisons cover true and false outcomes of this message-flag branch, including first-use and repeat routes; existing E2-10-F03 also exercises the true first-use player path through actual GamePlayLoop/zoo_tick with matching ordered cell writes. Repeated-pickup timer behavior in integrated gameplay, timer expiry, sidebar writes, and other callback interactions remain open.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch"
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick"
         ],
         "oracle_output": {
           "probe": "tools/pascal-compat/ITEMDIF.PAS",
@@ -15083,10 +15178,50 @@
             "fields_matched": 120,
             "fields_total": 120
           },
-          "fields_total": 158
+          "fields_total": 158,
+          "integrated_evidence": {
+            "fixture_id": "E2-10-F03",
+            "evidence_class": "I",
+            "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+            "latest_clean_runner_date": "2026-11-28",
+            "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+            "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+            "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+            "checkpoints": 12,
+            "state_fields_matched": 41158,
+            "sound_events_matched": 7,
+            "sound_fields_matched": 186,
+            "ordered_cell_writes_matched": 664,
+            "cell_write_fields_matched": 2656,
+            "generated_save_stable_bytes_matched": 558,
+            "roundtrip_stable_bytes_matched": 876,
+            "comparable_differences": 0,
+            "cross_reference_only": true,
+            "fixture_credit_added_by_focused_probe": 0
+          }
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-29",
+        "integrated_evidence": {
+          "fixture_id": "E2-10-F03",
+          "evidence_class": "I",
+          "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+          "latest_clean_runner_date": "2026-11-28",
+          "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+          "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+          "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+          "checkpoints": 12,
+          "state_fields_matched": 41158,
+          "sound_events_matched": 7,
+          "sound_fields_matched": 186,
+          "ordered_cell_writes_matched": 664,
+          "cell_write_fields_matched": 2656,
+          "generated_save_stable_bytes_matched": 558,
+          "roundtrip_stable_bytes_matched": 876,
+          "comparable_differences": 0,
+          "cross_reference_only": true,
+          "fixture_credit_added_by_focused_probe": 0
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1084",
@@ -15098,7 +15233,7 @@
         "routine": "ElementGemTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1084",
         "source_text": "if MessageGemNotShown then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+I",
         "test_fixture": [
           "tools/pascal-compat/ITEMDIF.PAS",
           "tools/pascal-compat/compare-item-touch.js",
@@ -15107,11 +15242,16 @@
           "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
           "tools/pascal-compat/ITEMMSG.PAS",
           "tools/pascal-compat/compare-item-message.js",
-          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks"
+          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks",
+          "tools/pascal-compat/COMBATIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::combat-keys-pickups",
+          "tools/compatibility/integrated_replay_fixture_manifest.json::E2-10-F03",
+          "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md"
         ],
-        "verification_result": "partial: direct D/DP comparisons cover true and false outcomes of this message-flag branch; first-use and repeated gem routes match 92/92 captured fields, retaining exact message bytes and timer-stat state. Timer tick/expiry, ordered sidebar cell writes, and integrated gameplay remain open.",
+        "verification_result": "partial: direct D/DP comparisons cover true and false outcomes of this message-flag branch, including first-use and repeat routes; existing E2-10-F03 also exercises the true first-use player path through actual GamePlayLoop/zoo_tick with matching ordered cell writes. Repeated-pickup timer behavior in integrated gameplay, timer expiry, sidebar writes, and other callback interactions remain open.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch"
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick"
         ],
         "oracle_output": {
           "probe": "tools/pascal-compat/ITEMDIF.PAS",
@@ -15145,10 +15285,50 @@
             "fields_matched": 92,
             "fields_total": 92
           },
-          "fields_total": 130
+          "fields_total": 130,
+          "integrated_evidence": {
+            "fixture_id": "E2-10-F03",
+            "evidence_class": "I",
+            "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+            "latest_clean_runner_date": "2026-11-28",
+            "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+            "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+            "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+            "checkpoints": 12,
+            "state_fields_matched": 41158,
+            "sound_events_matched": 7,
+            "sound_fields_matched": 186,
+            "ordered_cell_writes_matched": 664,
+            "cell_write_fields_matched": 2656,
+            "generated_save_stable_bytes_matched": 558,
+            "roundtrip_stable_bytes_matched": 876,
+            "comparable_differences": 0,
+            "cross_reference_only": true,
+            "fixture_credit_added_by_focused_probe": 0
+          }
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-29",
+        "integrated_evidence": {
+          "fixture_id": "E2-10-F03",
+          "evidence_class": "I",
+          "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+          "latest_clean_runner_date": "2026-11-28",
+          "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+          "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+          "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+          "checkpoints": 12,
+          "state_fields_matched": 41158,
+          "sound_events_matched": 7,
+          "sound_fields_matched": 186,
+          "ordered_cell_writes_matched": 664,
+          "cell_write_fields_matched": 2656,
+          "generated_save_stable_bytes_matched": 558,
+          "roundtrip_stable_bytes_matched": 876,
+          "comparable_differences": 0,
+          "cross_reference_only": true,
+          "fixture_credit_added_by_focused_probe": 0
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1103",

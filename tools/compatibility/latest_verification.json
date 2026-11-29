@@ -2409,8 +2409,9 @@
       "2026-11-29 E2-04/E2-08: committed and published Energizer ALL:ENERGIZE broadcast-recipient D/DP probe (local 735692f5, mirror ac15218a); compiled Pascal and production matched 3/3 routes and 484/484 state/message/sound fields, including two unlocked recipients plus locked/nonmatching skips. Shared runtime suite passed; callback subset is 31/31 cases and 1,163/1,163 fields with 16/16 comparable focused differentials. Frozen 54 IDs and blocker statuses unchanged; no clean-suite or E2-10 credit.",
       "2026-11-29 E2-04: expanded the existing ElementBearTick D/DP probe with a solid obstruction and destination-tile capture. Horizontal-first chase, aligned vertical chase, range stop, and solid-block stop match 4/4 cases and 28/28 captured integers (24 behavioral fields plus four route identifiers); the shared runtime suite exits 0. Player/breakable attack branches remain open. The frozen 54 acceptance IDs and blocker statuses are unchanged; no clean-suite or E2-10 credit.",
       "2026-11-29 E2-04: expanded the existing Shark direct Pascal/production probe to all three callback branch sites: random versus seek, Water versus non-Water, and player versus non-player. Four cases match 124/124 captured fields; the player route also matches damage, message-timer, color, RNG, and current-stat state. The shared runtime suite and focused comparator exit 0. Initial fixture-only color and board-edge differences were corrected; no gameplay engine edit, acceptance ID change, integrated fixture credit, or blocker closure.",
-      "2026-11-29: Added direct Pascal/production Ammo and Gem first-use-message comparisons. The focused six-route matrix passes 182/182 fields, including exact message bytes and timer-stat insertion; clean-manifest rerun and integrated pickup interaction coverage remain pending.",
-      "2026-11-29: Extended the direct Ammo/Gem first-use-message differential with a repeated pickup while the first message and timer stat remain active. The focused eight-route matrix passes 288/288 fields; timer ticks/expiry, clean-manifest rerun, sidebar writes, and integrated gameplay remain pending."
+      "2026-11-29: Added direct Pascal/production Ammo and Gem first-use-message comparisons. The focused six-route matrix passes 182/182 fields, including exact message bytes and timer-stat insertion; the existing E2-10-F03 replay already covers the first-use player pickup path, while clean-manifest rerun and integrated repeat-timer behavior remain pending.",
+      "2026-11-29: Extended the direct Ammo/Gem first-use-message differential with a repeated pickup while the first message and timer stat remain active. The focused eight-route matrix passes 288/288 fields; E2-10-F03 already covers the ordinary integrated first-use player route. Clean-manifest rerun, integrated repeated-touch/timer progression, and sidebar writes remain pending.",
+      "2026-11-29: Cross-referenced existing E2-10-F03 I evidence for first-time player Gem/Ammo pickups: actual Pascal GamePlayLoop and production zoo_tick, 12 checkpoints / 41,158 state fields, 7 sound events / 186 fields, 664 ordered cell writes / 2,656 fields, zero comparable differences. No fixture or acceptance credit added."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -10603,10 +10604,30 @@
           "gem",
           "gem-overflow"
         ],
-        "coverage_limitation": "Both Pascal message flags were false for all routes. The true first-use-message branches, message bytes, timer-stat allocation, and repeated-touch interaction remain open.",
+        "coverage_limitation": "The focused differential is direct callback evidence. Existing E2-10-F03 separately verifies first-time player Gem and Ammo pickups through actual GamePlayLoop/zoo_tick with matching ordered screen writes; integrated repeated-pickup timer behavior, timer expiry, sidebar cell writes, and alternate callback interactions remain open.",
         "source_revision_note": "The focused differential ran against the production capture and probe at 9447abca7c045c2cde928433ec8a3fe10895639b. The probe was added to the default clean manifest at 8bf4bf1d5bb7935fa622bbd325097377940f6606; that full-suite path has not yet been rerun.",
         "manifest_integration_revision": "8bf4bf1d5bb7935fa622bbd325097377940f6606",
-        "clean_manifest_rerun": false
+        "clean_manifest_rerun": false,
+        "related_existing_integrated_evidence": {
+          "fixture_id": "E2-10-F03",
+          "evidence_class": "I",
+          "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+          "latest_clean_runner_date": "2026-11-28",
+          "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+          "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+          "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+          "checkpoints": 12,
+          "state_fields_matched": 41158,
+          "sound_events_matched": 7,
+          "sound_fields_matched": 186,
+          "ordered_cell_writes_matched": 664,
+          "cell_write_fields_matched": 2656,
+          "generated_save_stable_bytes_matched": 558,
+          "roundtrip_stable_bytes_matched": 876,
+          "comparable_differences": 0,
+          "cross_reference_only": true,
+          "fixture_credit_added_by_focused_probe": 0
+        }
       },
       {
         "id": "2026-11-29-e2-04-ammo-gem-first-use-message-differential",
@@ -10669,10 +10690,30 @@
           "gem-overflow",
           "gem-message"
         ],
-        "coverage_limitation": "Repeated touch through a live message timer lifecycle, ordered sidebar cell-write capture, integrated gameplay interactions, and authentic shipped ZZT.EXE comparison remain open.",
-        "source_revision_note": "The focused run uses ITEMDIF and ITEMMSG with both production comparators and the production runtime suite at local source revision 130d6c7e06f133d9cf263ffe804fbfda7bad442b. Both probes are also in the default clean manifest, but the full clean-suite integration has not been rerun.",
+        "coverage_limitation": "The focused differential is direct callback evidence. Existing E2-10-F03 separately verifies first-time player Gem and Ammo pickups through actual GamePlayLoop/zoo_tick with matching ordered screen writes; integrated repeated-pickup timer behavior, timer expiry, sidebar cell writes, and alternate callback interactions remain open.",
+        "source_revision_note": "The focused run uses ITEMDIF and ITEMMSG with both production comparators and the production runtime suite at local source revision 130d6c7e06f133d9cf263ffe804fbfda7bad442b. Both probes are also in the default clean manifest, but the full clean-suite integration has not been rerun. Existing E2-10-F03 is cross-referenced as I evidence only; no fixture credit is added.",
         "manifest_integration_revision": "130d6c7e06f133d9cf263ffe804fbfda7bad442b",
-        "clean_manifest_rerun": false
+        "clean_manifest_rerun": false,
+        "related_existing_integrated_evidence": {
+          "fixture_id": "E2-10-F03",
+          "evidence_class": "I",
+          "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+          "latest_clean_runner_date": "2026-11-28",
+          "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+          "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+          "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+          "checkpoints": 12,
+          "state_fields_matched": 41158,
+          "sound_events_matched": 7,
+          "sound_fields_matched": 186,
+          "ordered_cell_writes_matched": 664,
+          "cell_write_fields_matched": 2656,
+          "generated_save_stable_bytes_matched": 558,
+          "roundtrip_stable_bytes_matched": 876,
+          "comparable_differences": 0,
+          "cross_reference_only": true,
+          "fixture_credit_added_by_focused_probe": 0
+        }
       },
       {
         "id": "2026-11-29-e2-04-ammo-gem-repeat-message-differential",
@@ -10737,10 +10778,30 @@
           "gem-message",
           "gem-repeat"
         ],
-        "coverage_limitation": "Timer progression/expiry through gameplay, ordered sidebar cell writes, integrated pickup interactions, and authentic shipped ZZT.EXE comparison remain open.",
+        "coverage_limitation": "The focused differential is direct callback evidence. Existing E2-10-F03 separately verifies first-time player Gem and Ammo pickups through actual GamePlayLoop/zoo_tick with matching ordered screen writes; integrated repeated-pickup timer behavior, timer expiry, sidebar cell writes, and alternate callback interactions remain open.",
         "source_revision_note": "The focused run uses ITEMDIF and ITEMMSG with both production comparators and the production runtime suite at local code revision aed8ac06ac6d2eba84d0b346f3c4fdc60786b2ec. Both probes are also in the default clean manifest, but the full clean-suite integration has not been rerun.",
         "manifest_integration_revision": "aed8ac06ac6d2eba84d0b346f3c4fdc60786b2ec",
-        "clean_manifest_rerun": false
+        "clean_manifest_rerun": false,
+        "related_existing_integrated_evidence": {
+          "fixture_id": "E2-10-F03",
+          "evidence_class": "I",
+          "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+          "latest_clean_runner_date": "2026-11-28",
+          "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+          "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+          "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+          "checkpoints": 12,
+          "state_fields_matched": 41158,
+          "sound_events_matched": 7,
+          "sound_fields_matched": 186,
+          "ordered_cell_writes_matched": 664,
+          "cell_write_fields_matched": 2656,
+          "generated_save_stable_bytes_matched": 558,
+          "roundtrip_stable_bytes_matched": 876,
+          "comparable_differences": 0,
+          "cross_reference_only": true,
+          "fixture_credit_added_by_focused_probe": 0
+        }
       }
     ]
   }
