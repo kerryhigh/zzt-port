@@ -662,10 +662,14 @@ if ($BombTouchOnly) {
 			$bombOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Bomb-touch comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-bomb-tick.js' `
+			$bombOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Bomb-tick comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}
-	Write-Host 'Focused Bomb-touch direct Pascal and D/DP comparison passed.'
+	Write-Host 'Focused Bomb touch and tick direct Pascal and D/DP comparisons passed.'
 	return
 }
 
