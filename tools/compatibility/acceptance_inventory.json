@@ -1947,13 +1947,21 @@
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
       "requirement": "Add a platform-neutral capture of engine-emitted virtual cells/events at Pascal `VideoWriteText`/game draw boundaries. Do not capture window-client pixels or a platform raster.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:200",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:217",
+      "status": "complete",
+      "evidence_class": "D+S+DP",
+      "production_implementation": [
+        "third_party/libzoo/include/zoo.h::zoo_video_driver.func_write",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+        "tools/runtime-compat/oop_movement.c::test_sidebar_update"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/INTEGPRB.PAS::CaptureCellWrite",
+        "tools/compatibility/integrated_replay_fixture_manifest.json::E2-10-F01 through E2-10-F10",
+        "tools/pascal-compat/compare-integrated-gameplay.js"
+      ],
+      "oracle_output": "Existing compiled-Pascal sidecars for E2-10 F01-F10 in ignored build/pascal-compat-verification staging; latest aggregate is tools/compatibility/latest_verification.json::verification.integrated_replay (238 checkpoints, 824821 state fields, 169 logical cycles). No new fixture credit.",
+      "verification_result": "passed for capture infrastructure: compiled original Pascal and production callbacks record ordered playfield (x,y,color,CP437 byte) events; all existing integrated fixture cell-event comparisons pass in the clean 2026-11-28 run (163 direct Pascal sessions, 87/87 configured comparisons, F01-F10). Sidebar raster output at x=60-79 is source-classified as frontend presentation and excluded; broad cell/text-window coverage remains AC002.",
       "required_evidence_classes": [
         "D",
         "S",
