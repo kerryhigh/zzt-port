@@ -887,7 +887,8 @@
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_display_pascal_color_zero_message",
-        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes"
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick"
       ],
       "test_fixture": [
         "tools/pascal-compat/DOORPRB.PAS",
@@ -908,7 +909,10 @@
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
         "tools/pascal-compat/ENERGYPR.PAS::ElementEnergizerTouch",
         "tools/pascal-compat/compare-energizer-touch.js",
-        "tools/runtime-compat/oop_movement.c::check_energizer_touch"
+        "tools/runtime-compat/oop_movement.c::check_energizer_touch",
+        "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
+        "tools/pascal-compat/compare-bomb-tick.js",
+        "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks"
       ],
       "oracle_output": {
         "door_messages": {
@@ -934,14 +938,14 @@
         "refreshed_touch_callback_summary": {
           "date": "2026-11-29",
           "callbacks": 9,
-          "cases_matched": 29,
-          "cases_total": 29,
-          "fields_matched": 976,
-          "fields_total": 976,
-          "direct_pascal_sessions": 14,
-          "direct_differential_comparisons": 12,
-          "runtime_suite_runs": 14,
-          "runtime_suite_runs_passed": 13,
+          "cases_matched": 30,
+          "cases_total": 30,
+          "fields_matched": 999,
+          "fields_total": 999,
+          "direct_pascal_sessions": 15,
+          "direct_differential_comparisons": 14,
+          "runtime_suite_runs": 15,
+          "runtime_suite_runs_passed": 14,
           "runtime_suite_runs_failed": 1,
           "runtime_suite_failure_explanation": "One preliminary expanded BulletTick run failed in the production test harness because state.func_draw_sidebar was not initialized on the newly covered score path. The Pascal probe output existed, but the command stopped before differential comparison. The harness now initializes test_sidebar_update; both corrected runs, including the post-commit run, pass. No production semantic mismatch was observed.",
           "bullet_tick_cases_matched": 11,
@@ -983,9 +987,10 @@
             0,
             0,
             0,
+            0,
             0
           ],
-          "direct_differential_invocations": 14,
+          "direct_differential_invocations": 16,
           "direct_differential_exit_codes": [
             0,
             0,
@@ -999,6 +1004,8 @@
             0,
             0,
             1,
+            0,
+            0,
             0,
             0
           ],
@@ -1031,9 +1038,10 @@
             0,
             0,
             0,
+            0,
             0
           ],
-          "direct_differential_comparisons_passed": 12,
+          "direct_differential_comparisons_passed": 14,
           "direct_differential_comparison_setup_failures": 1,
           "direct_differential_harness_failures": 1,
           "runtime_suite_exit_codes": [
@@ -1043,6 +1051,7 @@
             0,
             0,
             1,
+            0,
             0,
             0,
             0,
@@ -1065,25 +1074,132 @@
             "first-use",
             "repeat-pickup"
           ],
-          "published_source_commit": "b2163b770bc0139011393796924cefbeb5206e21",
-          "published_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
-          "latest_tested_source_revision": "d23f0e17fee6f00ee096d9db616a5cfe98cda34f",
-          "latest_tested_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
-          "latest_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
-          "latest_verification_result": "Two Energizer pickups in one controlled game state match 320/320 state, message, and logical sound fields. E2-04-AC003 remains partial; no clean-suite or E2-10 fixture credit.",
-          "differential_comparable_invocations": 12,
-          "differential_comparable_passes": 12,
+          "published_source_commit": "0444aabd778189f5d9087130240fb5ff78c8dd5f",
+          "published_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+          "latest_tested_source_revision": "cfacfade4072a1f867a810ddcc96a1a235317b8e",
+          "latest_tested_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+          "latest_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+          "latest_verification_result": "BombTick odd/even routes match 6/6 cases and 138/138 fields.",
+          "differential_comparable_invocations": 14,
+          "differential_comparable_passes": 14,
           "unexplained_engine_differences": 0,
           "partial_callback_routes": [
-            "ElementBombTick odd-beep branch (the existing differential exercises the even-beep route)",
             "ElementEnergizerTouch alternate event recipients and touch origins remain outside the two-pickup same-world fixture"
           ],
           "direct_differential_comparable_invocations": 12,
           "direct_differential_comparable_passes": 12,
-          "unexplained_engine_differentials": 0
+          "unexplained_engine_differentials": 0,
+          "bomb_tick_cases_matched": 6,
+          "bomb_tick_cases_total": 6,
+          "bomb_tick_fields_matched": 138,
+          "bomb_tick_fields_total": 138,
+          "bomb_tick_case_names": [
+            "idle-fuse-zero",
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "bomb_tick_output_bytes": 719,
+          "bomb_tick_output_sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+          "bomb_tick_production_capture_bytes": 194241,
+          "bomb_tick_production_capture_sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79",
+          "bomb_tick_callback": {
+            "cases_matched": 6,
+            "cases_total": 6,
+            "fields_matched": 138,
+            "fields_total": 138,
+            "case_names": [
+              "idle-fuse-zero",
+              "countdown-odd-beep",
+              "countdown-even-beep",
+              "warning-threshold-six-note-melody",
+              "detonation-removal",
+              "negative-byte-wrap-to-254-even-beep"
+            ],
+            "output": {
+              "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+              "bytes": 719,
+              "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+              "retained": false
+            },
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 194241,
+              "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79",
+              "retained": false
+            }
+          },
+          "branch_inventory_rows_differentially_verified": [
+            "E2-04-BR-ELEMENTS-0573"
+          ],
+          "latest_committed_run": {
+            "date": "2026-11-29",
+            "tested_source_revision": "cfacfade4072a1f867a810ddcc96a1a235317b8e",
+            "tested_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+            "published_equivalent_source_commit": "0444aabd778189f5d9087130240fb5ff78c8dd5f",
+            "published_equivalent_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+            "direct_pascal_exit_code": 0,
+            "engine_unit_build_exit_code": 0,
+            "runtime_suite_exit_code": 0,
+            "differential_exit_code": 0,
+            "callback": "ElementBombTick",
+            "cases_matched": "6/6",
+            "fields_matched": "138/138",
+            "secondary_callback": "ElementBombTouch",
+            "secondary_cases_matched": "3/3",
+            "secondary_fields_matched": "84/84",
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false
+          },
+          "latest_bomb_tick_run": {
+            "tested_source_revision": "cfacfade4072a1f867a810ddcc96a1a235317b8e",
+            "tested_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+            "published_source_commit": "0444aabd778189f5d9087130240fb5ff78c8dd5f",
+            "published_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+            "cases_matched": 6,
+            "cases_total": 6,
+            "fields_matched": 138,
+            "fields_total": 138,
+            "direct_pascal_exit_code": 0,
+            "engine_unit_build_exit_code": 0,
+            "runtime_suite_exit_code": 0,
+            "differential_exit_code": 0,
+            "output": {
+              "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+              "bytes": 719,
+              "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+              "retained": false
+            },
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 194241,
+              "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79",
+              "retained": false
+            },
+            "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false
+          }
+        },
+        "bomb_tick_differential": {
+          "cases_matched": "6/6",
+          "fields_matched": "138/138",
+          "case_names": [
+            "idle-fuse-zero",
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "output_sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+          "production_capture_sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79",
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
         }
       },
-      "verification_result": "Partial D/DP evidence: direct reconstructed Turbo Pascal and shared production comparisons cover all 16 existing key-color first/duplicate cases, Black-key and door message bytes, door sound fields, and complete door callback fields; the out-of-range ColorNames[0] bytes still lack an authentic shipped ZZT.EXE comparison. The latest focused callback refresh covers 29/29 selected cases and 976/976 fields across nine callbacks, including ElementBulletTick 11/11 and 352/352, ElementBombTouch 3/3 and 84/84, and ElementEnergizerTouch first/repeat pickup 2/2 and 320/320. One BombTouch fixture-state mismatch and one initial Energizer test-WASM export omission are separately disclosed; corrected comparisons pass and no unexplained engine differential remains. The complete callback inventory and integrated interaction gate remain open; no clean-suite or E2-10 credit is added.",
+      "verification_result": "Partial D/DP evidence: the latest focused callback aggregate compares 30/30 selected cases and 999/999 fields across nine callbacks. ElementBombTick now compares 6/6 cases and 138/138 fields, including both odd/even countdown cues, the full warning melody, detonation, and negative-byte wrap. ElementBulletTick remains 11/11 and 352/352; BombTouch 3/3 and 84/84; Energizer first/repeat pickup 2/2 and 320/320. Two historical differential invocations stopped on a fixture mismatch or test-harness export/setup issue and are disclosed; all 14 comparable differentials pass, with zero unexplained engine differences. Remaining callbacks, authentic shipped ZZT.EXE comparison, and integrated interaction coverage remain open. E2-04-AC003 remains partial; no clean-suite or E2-10 credit is added.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1093,19 +1209,20 @@
       "supplemental_evidence": [
         "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
-        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
       ],
       "supplemental_callback_refresh": {
         "date": "2026-11-29",
         "callbacks": 9,
-        "cases_matched": 29,
-        "cases_total": 29,
-        "fields_matched": 976,
-        "fields_total": 976,
-        "direct_pascal_sessions": 14,
-        "direct_differential_comparisons": 12,
-        "runtime_suite_runs": 14,
-        "runtime_suite_runs_passed": 13,
+        "cases_matched": 30,
+        "cases_total": 30,
+        "fields_matched": 999,
+        "fields_total": 999,
+        "direct_pascal_sessions": 15,
+        "direct_differential_comparisons": 14,
+        "runtime_suite_runs": 15,
+        "runtime_suite_runs_passed": 14,
         "runtime_suite_runs_failed": 1,
         "runtime_suite_failure_explanation": "One preliminary expanded BulletTick run failed in the production test harness because state.func_draw_sidebar was not initialized on the newly covered score path. The Pascal probe output existed, but the command stopped before differential comparison. The harness now initializes test_sidebar_update; both corrected runs, including the post-commit run, pass. No production semantic mismatch was observed.",
         "bullet_tick_cases_matched": 11,
@@ -1147,9 +1264,10 @@
           0,
           0,
           0,
+          0,
           0
         ],
-        "direct_differential_invocations": 14,
+        "direct_differential_invocations": 16,
         "direct_differential_exit_codes": [
           0,
           0,
@@ -1163,6 +1281,8 @@
           0,
           0,
           1,
+          0,
+          0,
           0,
           0
         ],
@@ -1195,9 +1315,10 @@
           0,
           0,
           0,
+          0,
           0
         ],
-        "direct_differential_comparisons_passed": 12,
+        "direct_differential_comparisons_passed": 14,
         "direct_differential_comparison_setup_failures": 1,
         "direct_differential_harness_failures": 1,
         "runtime_suite_exit_codes": [
@@ -1207,6 +1328,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -1229,22 +1351,114 @@
           "first-use",
           "repeat-pickup"
         ],
-        "published_source_commit": "b2163b770bc0139011393796924cefbeb5206e21",
-        "published_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
-        "latest_tested_source_revision": "d23f0e17fee6f00ee096d9db616a5cfe98cda34f",
-        "latest_tested_source_tree_sha": "e6162d09625778455b0759ef9edc6884da46783f",
-        "latest_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
-        "latest_verification_result": "Two Energizer pickups in one controlled game state match 320/320 state, message, and logical sound fields. E2-04-AC003 remains partial; no clean-suite or E2-10 fixture credit.",
-        "differential_comparable_invocations": 12,
-        "differential_comparable_passes": 12,
+        "published_source_commit": "0444aabd778189f5d9087130240fb5ff78c8dd5f",
+        "published_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+        "latest_tested_source_revision": "cfacfade4072a1f867a810ddcc96a1a235317b8e",
+        "latest_tested_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+        "latest_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+        "latest_verification_result": "BombTick odd/even routes match 6/6 cases and 138/138 fields.",
+        "differential_comparable_invocations": 14,
+        "differential_comparable_passes": 14,
         "unexplained_engine_differences": 0,
         "partial_callback_routes": [
-          "ElementBombTick odd-beep branch (the existing differential exercises the even-beep route)",
           "ElementEnergizerTouch alternate event recipients and touch origins remain outside the two-pickup same-world fixture"
         ],
         "direct_differential_comparable_invocations": 12,
         "direct_differential_comparable_passes": 12,
-        "unexplained_engine_differentials": 0
+        "unexplained_engine_differentials": 0,
+        "bomb_tick_cases_matched": 6,
+        "bomb_tick_cases_total": 6,
+        "bomb_tick_fields_matched": 138,
+        "bomb_tick_fields_total": 138,
+        "bomb_tick_case_names": [
+          "idle-fuse-zero",
+          "countdown-odd-beep",
+          "countdown-even-beep",
+          "warning-threshold-six-note-melody",
+          "detonation-removal",
+          "negative-byte-wrap-to-254-even-beep"
+        ],
+        "bomb_tick_output_bytes": 719,
+        "bomb_tick_output_sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+        "bomb_tick_production_capture_bytes": 194241,
+        "bomb_tick_production_capture_sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79",
+        "bomb_tick_callback": {
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 138,
+          "fields_total": 138,
+          "case_names": [
+            "idle-fuse-zero",
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "output": {
+            "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+            "bytes": 719,
+            "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+            "retained": false
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 194241,
+            "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79",
+            "retained": false
+          }
+        },
+        "branch_inventory_rows_differentially_verified": [
+          "E2-04-BR-ELEMENTS-0573"
+        ],
+        "latest_committed_run": {
+          "date": "2026-11-29",
+          "tested_source_revision": "cfacfade4072a1f867a810ddcc96a1a235317b8e",
+          "tested_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+          "published_equivalent_source_commit": "0444aabd778189f5d9087130240fb5ff78c8dd5f",
+          "published_equivalent_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+          "direct_pascal_exit_code": 0,
+          "engine_unit_build_exit_code": 0,
+          "runtime_suite_exit_code": 0,
+          "differential_exit_code": 0,
+          "callback": "ElementBombTick",
+          "cases_matched": "6/6",
+          "fields_matched": "138/138",
+          "secondary_callback": "ElementBombTouch",
+          "secondary_cases_matched": "3/3",
+          "secondary_fields_matched": "84/84",
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": false
+        },
+        "latest_bomb_tick_run": {
+          "tested_source_revision": "cfacfade4072a1f867a810ddcc96a1a235317b8e",
+          "tested_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+          "published_source_commit": "0444aabd778189f5d9087130240fb5ff78c8dd5f",
+          "published_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 138,
+          "fields_total": 138,
+          "direct_pascal_exit_code": 0,
+          "engine_unit_build_exit_code": 0,
+          "runtime_suite_exit_code": 0,
+          "differential_exit_code": 0,
+          "output": {
+            "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+            "bytes": 719,
+            "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+            "retained": false
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 194241,
+            "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79",
+            "retained": false
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": false
+        }
       }
     },
     {
@@ -2532,7 +2746,8 @@
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_forest_touch",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_fake_touch",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_water_touch",
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bullet_tick"
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bullet_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick"
       ],
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS",
@@ -2562,10 +2777,13 @@
         "tools/pascal-compat/BULLETPR.PAS::ElementBulletTick direct/side ricochets",
         "tools/pascal-compat/compare-bullet-sound.js",
         "tools/runtime-compat/oop_movement.c::check_bullet_tick",
-        "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks"
+        "tools/runtime-compat/oop_movement.c::run_bullet_tick_capture_checks",
+        "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
+        "tools/pascal-compat/compare-bomb-tick.js",
+        "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks"
       ],
-      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919. Focused build/pascal-compat-sound-play/OOPPLAY.OUT; 169 bytes, SHA-256 E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79. Focused build/pascal-compat-sound-shoot/OOPSHOT.OUT; 55 bytes, SHA-256 F9EF60DC9B53E82C8ABAAF8308DB23A9B46F308791250808D1E1101FF91E4EA7. Focused direct ElementBombTouch activation: BOMB.OUT, 542 bytes, SHA-256 8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A. Focused direct ElementTorchTouch output TORCH.OUT: 129 bytes, SHA-256 C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF; first-use/repeat rows match 35/35 fields. Focused direct ElementEnergizerTouch output ENERGY.OUT: 1,002 bytes, SHA-256 31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888; first and repeat rows match 320/320 state, active-message, and logical sound fields, including both 112-byte SoundBuffer captures. Focused direct TERRAIN.OUT: 259 bytes, SHA-256 FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C; six terrain-touch rows compared. Focused direct BULLETPR.OUT: 800 bytes, SHA-256 488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7; six bullet movement/water/direct-ricochet/side-ricochet/blocked rows.",
-      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementEnergizerTouch comparison matches 130/130 state and sound fields, including the complete 112-byte priority-9 queue and ALL:ENERGIZE script-position side effect; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production terrain-touch comparison matches 6/6 Invisible/Forest/Fake/Water cases and 70/70 fields, covering the Invisible, Forest, and Water sound queues plus Fake's no-sound branches; AC003 remains partial with no E2-10 fixture credit. Supplemental direct compiled-Pascal/production ElementBulletTick D/DP comparison matches 6/6 paths and 132/132 state/sound fields, including all three priority-1 ricochet cues; AC003 remains partial and no E2-10 credit is added. Supplemental direct compiled-Pascal/production Energizer first/repeat pickup comparison matches 2/2 routes and 320/320 state, message, and logical sound fields, including both 112-byte priority-9 queues; this does not add integrated fixture credit and E2-08-AC003 remains partial.",
+      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919. Focused build/pascal-compat-sound-play/OOPPLAY.OUT; 169 bytes, SHA-256 E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79. Focused build/pascal-compat-sound-shoot/OOPSHOT.OUT; 55 bytes, SHA-256 F9EF60DC9B53E82C8ABAAF8308DB23A9B46F308791250808D1E1101FF91E4EA7. Focused direct ElementBombTouch activation: BOMB.OUT, 542 bytes, SHA-256 8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A. Focused direct ElementTorchTouch output TORCH.OUT: 129 bytes, SHA-256 C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF; first-use/repeat rows match 35/35 fields. Focused direct ElementEnergizerTouch output ENERGY.OUT: 1,002 bytes, SHA-256 31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888; first and repeat rows match 320/320 state, active-message, and logical sound fields, including both 112-byte SoundBuffer captures. Focused direct TERRAIN.OUT: 259 bytes, SHA-256 FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C; six terrain-touch rows compared. Focused direct BULLETPR.OUT: 800 bytes, SHA-256 488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7; six bullet movement/water/direct-ricochet/side-ricochet/blocked rows. Supplemental BombTick D/DP result: six cases, 138/138 fields, both alternating parity cues, warning melody, detonation, and -1 byte wrap; see the linked 2026-11-29 evidence.",
+      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementEnergizerTouch comparison matches 130/130 state and sound fields, including the complete 112-byte priority-9 queue and ALL:ENERGIZE script-position side effect; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production terrain-touch comparison matches 6/6 Invisible/Forest/Fake/Water cases and 70/70 fields, covering the Invisible, Forest, and Water sound queues plus Fake's no-sound branches; AC003 remains partial with no E2-10 fixture credit. Supplemental direct compiled-Pascal/production ElementBulletTick D/DP comparison matches 6/6 paths and 132/132 state/sound fields, including all three priority-1 ricochet cues; AC003 remains partial and no E2-10 credit is added. Supplemental direct compiled-Pascal/production Energizer first/repeat pickup comparison matches 2/2 routes and 320/320 state, message, and logical sound fields, including both 112-byte priority-9 queues; this does not add integrated fixture credit and E2-08-AC003 remains partial. Supplemental compiled-Pascal/production BombTick comparison matches 6/6 cases and 138/138 fields, including odd [245,1] and even [248,1] countdown cues, the complete six-note warning melody, detonation/removal, and negative-byte wrap. E2-08-AC003 remains partial; no integrated fixture or clean-suite credit is claimed.",
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md",
       "sound_queue_matrix_differential": {
         "date": "2026-11-29",
@@ -3198,8 +3416,113 @@
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-terrain-touch-producers.md"
       },
       "supplemental_evidence": [
-        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md"
-      ]
+        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
+      ],
+      "supplemental_bomb_tick_differential": {
+        "date": "2026-11-29",
+        "result": "passed",
+        "evidence_class": "D+DP",
+        "acceptance_case": "E2-08-AC003",
+        "related_acceptance_case": "E2-04-AC003",
+        "cases_matched": 6,
+        "cases_total": 6,
+        "fields_matched": 138,
+        "fields_total": 138,
+        "fields_per_case": 23,
+        "unexplained_differences": 0,
+        "cases": [
+          "idle-fuse-zero",
+          "countdown-odd-beep",
+          "countdown-even-beep",
+          "warning-threshold-six-note-melody",
+          "detonation-removal",
+          "negative-byte-wrap-to-254-even-beep"
+        ],
+        "sound_outcomes": {
+          "odd_countdown": [
+            245,
+            1
+          ],
+          "even_countdown": [
+            248,
+            1
+          ],
+          "warning_melody": [
+            96,
+            1,
+            80,
+            1,
+            64,
+            1,
+            48,
+            1,
+            32,
+            1,
+            16,
+            1
+          ],
+          "negative_byte_after_wrap_to_254": [
+            248,
+            1
+          ]
+        },
+        "output": {
+          "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+          "bytes": 719,
+          "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+          "retained": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 194241,
+          "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79",
+          "retained": false
+        },
+        "source_sha256": {
+          "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "clean_production_zoo_elements_c": "AE2F714BC522959CAC500CB792442EB266A736567FD3AB6E76A727358A73E9DA",
+          "BOMBPRB_PAS": "1E88FDE336F02970B8B62AEA1584767E4C5BE712E9F48E2F85CB4C32B8DB0AB7",
+          "compare_bomb_tick_js": "6896466287D41C8FC8FA1D82CD34830964BD656DA6D713D12FB16CD1D953BEDF",
+          "oop_movement_c": "62BBC0D19C41B6F387FE3702DA7EAB717E709319BA5591912685F1A64C10A538",
+          "runtime_run_js": "86E00E49B5E74B4F5E1B748838FB8021E26D0B5CFA5DEDBEA554861DAB04F648",
+          "pascal_verify_ps1": "A4D0FA9A2E83A61B8BB4E38D4FAE87960B9CE46074A832D40D8D198951F4A707",
+          "runtime_verify_ps1": "889516BFBFAC380AB25606413460DD32021A20B5AB6CD6F8869FB933F9A9425C"
+        },
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "tested_source_revision": "cfacfade4072a1f867a810ddcc96a1a235317b8e",
+        "tested_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+        "published_source_commit": "0444aabd778189f5d9087130240fb5ff78c8dd5f",
+        "published_source_tree_sha": "1689d3e14a7fb6ce0655c0e97270888808ff83d2",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+        "integrated_fixture_credit": false,
+        "complete_clean_suite_credit": false,
+        "direct_pascal_sessions": 2,
+        "direct_pascal_exit_codes": [
+          0,
+          0
+        ],
+        "engine_unit_build_exit_codes": [
+          0,
+          0
+        ],
+        "runtime_suite_exit_codes": [
+          0,
+          0
+        ],
+        "differential_exit_codes": [
+          0,
+          0
+        ],
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BombTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'"
+      }
     },
     {
       "id": "E2-08-AC004",
@@ -12943,10 +13266,10 @@
         "test_fixture": [
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
           "tools/pascal-compat/compare-bomb-tick.js",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks"
         ],
-        "verification_result": "partial: Even-count beep path is directly compared, including negative-byte wrap to 254. The odd-beep alternative is not covered. The remaining callback and interaction branches are not implied verified.",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "verification_result": "pass D/DP for both parity outcomes: fuse 4 decrements to P1=3 and queues priority-1 [245,1]; fuse 3 decrements to P1=2 and queues priority-1 [248,1]. Both cases compare all 23 state/sound fields. The separately captured -1 byte input wraps to 254 and emits [248,1]. Other callback branches remain governed by their own inventory rows.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
         "last_evidence_date": "2026-11-29"
       },
       {

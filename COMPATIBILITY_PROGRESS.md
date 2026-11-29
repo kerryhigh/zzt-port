@@ -419,11 +419,11 @@ Total unclassified source inventory entries: **1372**; explicitly excluded: **27
 
 ### E2-04 focused callback refresh
 
-- Current shared-build refresh: 9 callbacks, 29/29 focused cases, and 976/976 compared fields. Direct Pascal sessions: 14; D/DP comparable comparisons passed: 12/12 (14 invocations, 1 fixture-setup and 1 harness failures); focused runtime-suite runs passed: 13/14. Unexplained engine differences: 0.
+- Current shared-build refresh: 9 callbacks, 30/30 focused cases, and 999/999 compared fields. Direct Pascal sessions: 15; D/DP comparable comparisons passed: 14/14 (16 invocations, 1 fixture-setup and 1 harness failures); focused runtime-suite runs passed: 14/15. Unexplained engine differences: 0.
 | Callback | Focused cases | Compared fields |
 | --- | ---: | ---: |
 | `ElementBombTouch` | 3/3 | 84/84 |
-| `ElementBombTick` | 5/5 | 115/115 |
+| `ElementBombTick` | 6/6 | 138/138 |
 | `ElementBulletTick` | 11/11 | 352/352 |
 | `ElementTorchTouch` | 2/2 | 35/35 |
 | `ElementEnergizerTouch` | 2/2 | 320/320 |
@@ -431,11 +431,11 @@ Total unclassified source inventory entries: **1372**; explicitly excluded: **27
 | `ElementForestTouch` | 2/2 | 23/23 |
 | `ElementFakeTouch` | 2/2 | 19/19 |
 | `ElementWaterTouch` | 1/1 | 13/13 |
-- 19 existing callback branch rows received evidence; the newly covered BulletTick rows are `E2-04-BR-ELEMENTS-0349, E2-04-BR-ELEMENTS-0352, E2-04-BR-ELEMENTS-0382, E2-04-BR-ELEMENTS-0384`. Remaining partial callback routes: `ElementBombTick odd-beep branch (the existing differential exercises the even-beep route); ElementEnergizerTouch alternate event recipients and touch origins remain outside the two-pickup same-world fixture`.
-- Preliminary runtime harness failures: 1; Expanded BulletTick score-path setup left state.func_draw_sidebar null; runtime test harness failed before D/DP comparison. The harness now assigns test_sidebar_update. This is a corrected test fixture setup issue, not an engine mismatch. Initial-state comparison setup failures: 1; Initial expanded BombTouch comparison saw destination tile color 0 in direct Pascal and 49 in production before callback execution. The test fixture now initializes both to 0x31; two corrected comparisons pass. Differential-harness wiring failures: 1; The first expanded Energizer comparator invocation stopped before comparing because energizer_touch_message_output_ptr was missing from test WASM exports. Added that export; both later comparisons pass, including the post-commit run. Latest committed focused run: 2/2 cases, 320/320 fields; runtime exit 0.
+- 19 existing callback branch rows received evidence; the newly covered BulletTick rows are `E2-04-BR-ELEMENTS-0349, E2-04-BR-ELEMENTS-0352, E2-04-BR-ELEMENTS-0382, E2-04-BR-ELEMENTS-0384`. Remaining partial callback routes: `ElementEnergizerTouch alternate event recipients and touch origins remain outside the two-pickup same-world fixture`.
+- Preliminary runtime harness failures: 1; Expanded BulletTick score-path setup left state.func_draw_sidebar null; runtime test harness failed before D/DP comparison. The harness now assigns test_sidebar_update. This is a corrected test fixture setup issue, not an engine mismatch. Initial-state comparison setup failures: 1; Initial expanded BombTouch comparison saw destination tile color 0 in direct Pascal and 49 in production before callback execution. The test fixture now initializes both to 0x31; two corrected comparisons pass. Differential-harness wiring failures: 1; The first expanded Energizer comparator invocation stopped before comparing because energizer_touch_message_output_ptr was missing from test WASM exports. Added that export; both later comparisons pass, including the post-commit run. Latest committed focused run: 6/6 cases, 138/138 fields; runtime exit 0.
 - Focused toolchain: Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Node v22.19.0; Python 3.13.7.
-- Tested source `d23f0e17fee6f00ee096d9db616a5cfe98cda34f` (tree `e6162d09625778455b0759ef9edc6884da46783f`); the equivalent published source tree was available at [`b2163b770bc0139011393796924cefbeb5206e21`](https://github.com/kerryhigh/zzt-port/commit/b2163b770bc0139011393796924cefbeb5206e21).
-- The focused rerun does not add acceptance IDs, clean-suite credit, integrated replay credit, or blocker closure. See [`2026-11-29-e2-04-touch-producer-refresh.md`](tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md).
+- Tested source `cfacfade4072a1f867a810ddcc96a1a235317b8e` (tree `1689d3e14a7fb6ce0655c0e97270888808ff83d2`); the equivalent published source tree was available at [`0444aabd778189f5d9087130240fb5ff78c8dd5f`](https://github.com/kerryhigh/zzt-port/commit/0444aabd778189f5d9087130240fb5ff78c8dd5f).
+- The focused rerun does not add acceptance IDs, clean-suite credit, integrated replay credit, or blocker closure. See [`2026-11-29-e2-04-touch-producer-refresh.md`](tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md) and [`tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md`](tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md).
 
 ### Supplemental E2-08-AC003 SoundQueue matrix
 
@@ -495,10 +495,10 @@ Total unclassified source inventory entries: **1372**; explicitly excluded: **27
 
 ### Supplemental E2-08-AC003 Bomb-tick sound producer
 
-- Direct compiled-Pascal/production comparison (2026-11-29): 5/5 Bomb tick cases; 115/115 captured state and sound fields. The negative byte input wraps to 254 and queues the even-count beep. The isolated warning tick queues the complete six-note priority-1 melody [96,1,80,1,64,1,48,1,32,1,16,1]. Result: passed (D+DP); direct Pascal sessions 1, runtime exit 0, differential exit 0. AC003 remains partial and no E2-10 credit is claimed.
-- Tested source commit `f3a240dd756f19af60dc306f1a2016eed887c6a4` (tree `e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5`); published mirror [`80fbd31a1c0c59fc9971310f30b01e5f73346735`](https://github.com/kerryhigh/zzt-port/commit/80fbd31a1c0c59fc9971310f30b01e5f73346735) (tree `e7371a2292f8a0b5cc7de203c8f9d54b0fedf9d5`).
+- Direct compiled-Pascal/production comparison (2026-11-29): 6/6 Bomb tick cases; 138/138 captured state and sound fields. Both countdown parity paths match the priority-1 cues [245,1] (odd) and [248,1] (even); the negative byte input wraps to 254 and queues the even-count cue. The isolated warning tick queues the complete six-note priority-1 melody [96,1,80,1,64,1,48,1,32,1,16,1]. Result: passed (D+DP); direct Pascal sessions 2, runtime exit 0, differential exit 0. AC003 remains partial and no E2-10 credit is claimed.
+- Tested source commit `cfacfade4072a1f867a810ddcc96a1a235317b8e` (tree `1689d3e14a7fb6ce0655c0e97270888808ff83d2`); published mirror [`0444aabd778189f5d9087130240fb5ff78c8dd5f`](https://github.com/kerryhigh/zzt-port/commit/0444aabd778189f5d9087130240fb5ff78c8dd5f) (tree `1689d3e14a7fb6ce0655c0e97270888808ff83d2`).
 - Toolchain: Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Node v22.19.0; Python 3.13.7.
-- Evidence: [`tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md`](tools/compatibility/evidence/2026-11-29-e2-08-bomb-tick-sound.md).
+- Evidence: [`tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md`](tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md).
 
 ### Supplemental E2-08-AC003 door-touch sound producer
 
