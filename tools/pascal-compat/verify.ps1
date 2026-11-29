@@ -1774,7 +1774,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'STARPRB', 'CENTIPR', 'PUSHDUP', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'CENTIPR', 'PUSHDUP', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -1782,7 +1782,9 @@ foreach ($probe in $probeFiles) {
         }
         # Fresh maximum-speed runtime sessions avoid compiler allocation
         # history in malformed signed-length loads. STARPRB and CENTIPR also
-        # need a clean DOS allocation image: STARPRB's seeded tick fixture
+        # need a clean DOS allocation image: SHORTRD's partial WorldLoad read
+        # and allocator-dependent unread suffix must run independently of
+        # compiler memory; STARPRB's seeded tick fixture
         # leaves StepX/StepY untouched before its first callback, while
         # CENTIPR performs a deterministic 100,001-candidate seed scan before
         # it opens the output file. PUSHDUP performs repeated board/stat
