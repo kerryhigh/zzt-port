@@ -439,8 +439,9 @@ Total unclassified source inventory entries: **1371**; explicitly excluded: **27
 
 ### Supplemental E2-04-AC003 Bear tick differential
 
-- Focused D/DP comparison: 4/4 cases and 28/28 captured integers (24 behavior fields plus 4 route identifiers); unexplained differences: 0. Runtime suite exit: 0.
+- Focused D/DP comparison: 4/4 cases and 28/28 captured integers (24 behavior fields plus 4 route identifiers); direct Pascal sessions 1, D/DP comparisons 1, unexplained differences 0. Runtime P suite exit: 0.
 - Tested source revision: `c2ec35c0fda1682b8febdef511a76ec865941fb8`. Result: passed on committed tested source revision c2ec35c0fda1682b8febdef511a76ec865941fb8. Player and breakable attack branches remain open; this probe adds no acceptance ID, clean-suite credit, E2-10 fixture credit, or blocker closure.
+- Toolchain: Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X build 2026.10.01; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6; Node v22.19.0; Python 3.13.7; Android NDK clang 18.0.3; SHA-256 DCDDC0336730B1053998E305CC41B93614C62209ACB96B4875D44FC3A2B2D522. Command: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BearTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'`.
 - Evidence: [`tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md`](tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md).
 
 ### Supplemental E2-08-AC003 SoundQueue matrix
