@@ -2390,7 +2390,8 @@
       "E2-08-AC002 text-window close/restore D/DP differential passed all ten frames: 1,980 ordered writes / 7,920 fields, 40,000 per-frame screen bytes, and 4,000 final bytes restored to the seeded framebuffer. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local test checkpoint 47e31f9cf6e31ff726b262da791a0685a328df03 (tree 664f1e00f2b6a8f99e3639a18c8e3a10636bc096), published mirror f48e912fbce9039c11310ecef89751e061103d45.",
       "E2-08-AC003 supplemental D/DP SoundQueue matrix passed 12/12 cases, 634/634 state and active-buffer fields, and 538/538 active buffer bytes with no unexplained differences. Direct Pascal, runtime suite, and comparator exited 0. AC003 remains partial because every gameplay producer/event order, timer/stop boundary, and integrated sound path is not yet directly covered. Local test commit b497d1901d005b0a19ce76c2ee933537bdbcc352 (tree 5febea2df4747dcc53eae16f5e8ca769473372a3), published mirror 02a211f2447b08002d07a403c9dc186427982d5a; no E2-10 credit and the frozen 54-case inventory is unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md.",
       "E2-08-AC003 supplemental D/DP OOP PLAY producer comparison passed 5/5 cases and 72/72 state/active-queue fields (50 state fields plus 22 queue bytes). The full runtime suite, direct Turbo Pascal compile/run, and focused comparator exited 0. A no-op memmove import in the test-only OOP WASM harness was corrected; LibZoo gameplay code did not change. AC003 remains partial, the frozen inventory remains 54 cases, and this adds no E2-10 credit. Local code commit 5a6db5192119397a4c860c99204de53a672ce109 (tree 58da8607345381dea314f0bc175d30f79c5f227a) is published as 383af6e6101ebf81ad95f136e07af5454f662da2. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md.",
-      "E2-08-AC003 supplemental D/DP OOP #SHOOT sound producer comparison passed 2/2 success/blocked cases and 24/24 state/active-queue fields, including the four-byte success cue. The focused Turbo Pascal session, full runtime compatibility suite, and comparator exited 0. The production harness controlled only BoardShoot outcome to isolate the OOP sound branch; AC003 remains partial, the 54-case inventory is unchanged, and no E2-10 credit is added. Local test commit 7cf16e1a13cdd84badf1d57a5fecc5b7e7bca269 (tree 0c01a84c6a110c177f01fe2f18f4a749bd085709) is published as 81a5dd1abc1a17cb32dd9a6ca8911d8e0c3891c7. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-shoot-producer.md."
+      "E2-08-AC003 supplemental D/DP OOP #SHOOT sound producer comparison passed 2/2 success/blocked cases and 24/24 state/active-queue fields, including the four-byte success cue. The focused Turbo Pascal session, full runtime compatibility suite, and comparator exited 0. The production harness controlled only BoardShoot outcome to isolate the OOP sound branch; AC003 remains partial, the 54-case inventory is unchanged, and no E2-10 credit is added. Local test commit 7cf16e1a13cdd84badf1d57a5fecc5b7e7bca269 (tree 0c01a84c6a110c177f01fe2f18f4a749bd085709) is published as 81a5dd1abc1a17cb32dd9a6ca8911d8e0c3891c7. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-shoot-producer.md.",
+      "E2-08-AC003 supplemental D/DP Bomb-touch activation comparison passed 1/1 case and 22/22 fields, including the priority-4 ten-byte melody. Focused direct Pascal build/run, full runtime compatibility suite, and comparator exited 0. The Pascal probe also exercises push/blocked touch outcomes, but those branches receive no D/DP count. AC003 remains partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local code commit 9d4eb3d7cb7d477051d424ca6d0494fddfe0ffe2 (tree 6d211e29b95e3e745b62347d9e4cf29ae0278b84) is published as c20c3569b9ecd643b9669cadc25a884ad67161c0. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-touch-producer.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -8463,6 +8464,110 @@
       "integrated_fixture_credit": false,
       "complete_clean_suite_credit": false,
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-oop-shoot-producer.md"
+    },
+    "e2_08_bomb_touch_producer_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed",
+      "evidence_class": "D+DP",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_exit_code": 0,
+      "engine_unit_build_exit_code": 0,
+      "runtime_suite_exit_code": 0,
+      "differential_exit_code": 0,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 22,
+      "fields_total": 22,
+      "unexplained_differences": 0,
+      "compared_fields": [
+        "bomb fuse",
+        "tile element",
+        "tile color",
+        "message length",
+        "stat count",
+        "message timer x",
+        "message timer y",
+        "message timer p2",
+        "sound priority",
+        "sound queue length",
+        "ten sound bytes",
+        "delta x",
+        "delta y"
+      ],
+      "probe": "tools/pascal-compat/BOMBPRB.PAS::ElementBombTouch",
+      "pascal_routine": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementBombTouch:582",
+      "production_routine": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_touch:569",
+      "production_harness": "tools/runtime-compat/oop_movement.c::check_bomb_touch",
+      "comparator": "tools/pascal-compat/compare-bomb-touch.js",
+      "activation_message": "Bomb activated!",
+      "sound_event": {
+        "priority": 4,
+        "frequency_duration_bytes": [
+          48,
+          1,
+          53,
+          1,
+          64,
+          1,
+          69,
+          1,
+          80,
+          1
+        ]
+      },
+      "push_and_blocked_branches": "Direct Pascal probe and production runtime assertions pass, but no D/DP differential is counted for these branches.",
+      "output": {
+        "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+        "bytes": 542,
+        "sha256": "8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A",
+        "retained": false
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 184021,
+        "sha256": "4B2C9D05E3207FDC7B1E3D607A704356C58E7E78EC0307B47C0D8BAAEFE34C33",
+        "retained": false
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BombTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_pascal_invocation": "TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\\ZZT.PAS > ENGINE.LOG; TPC.EXE /B /EBIN /UBIN BOMBPRB.PAS > BOMB.LOG; BIN\\BOMBPRB.EXE",
+      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018",
+        "android_ndk_clang": "18.0.3"
+      },
+      "source_sha256": {
+        "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "clean_production_zoo_elements_c": "02DB24F38E1EA76383CA0847AFC7D2AD86650FA792999E2691D651EADA030EEF",
+        "BOMBPRB_PAS": "A8E10FC8CC92C6831EF84C1140A8B0F6574A1F078FD4A7619197C88C4FADFC4A",
+        "compare_bomb_touch_js": "C6F21E5A1F0D08D6D8D1D8F5AEC3EB959752A61846A10A2045F01D254717CD5B",
+        "oop_movement_c": "3E9BBAD9E3769D9DA765179900B0AB60B3DB3453BB6BE315F7192A6594968EEC",
+        "runtime_run_js": "85B28660AB220B3BEB6778C68C8FC1F6058D9CA65D633E25DB9F0D284CBBFCF3",
+        "pascal_verify_ps1": "AD8CCD1160A8FFBA8A0DEA21FFD9A3AAA335237F545C7EA3CF1873C7E697B814",
+        "runtime_verify_ps1": "75DBBD7DCD7E66DC4EBFA356EA27AB21D0612A2A2070A0CA99AE927E0F99EDE4"
+      },
+      "staging_interventions": [
+        "The runner copied the reconstructed source into ignored build/pascal-compat-bomb-touch staging and compiled the Pascal units; no reference gameplay semantics were patched.",
+        "The Pascal probe invoked the original ElementDefs[E_BOMB].TouchProc with fixed board, player, timer, and sound-priority state.",
+        "The production capture invoked the actual zoo_element_defs[ZOO_E_BOMB].touch_func with matching activation state.",
+        "Only result capture was added to the runtime test harness; the shared engine and clean Pascal gameplay sources were unchanged.",
+        "Hardware timer advancement and physical sound output are not compared."
+      ],
+      "tested_source_revision": "9d4eb3d7cb7d477051d424ca6d0494fddfe0ffe2",
+      "tested_source_tree_sha": "6d211e29b95e3e745b62347d9e4cf29ae0278b84",
+      "published_source_commit": "c20c3569b9ecd643b9669cadc25a884ad67161c0",
+      "published_source_tree_sha": "6d211e29b95e3e745b62347d9e4cf29ae0278b84",
+      "publication_verified_through_github_integration": true,
+      "acceptance_case_status_changed": false,
+      "integrated_fixture_credit": false,
+      "complete_clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-bomb-touch-producer.md"
     }
   }
 }
