@@ -2305,6 +2305,7 @@
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
     "recent_progress": [
+      "E2-04 cross-reference: ElementObjectTick and ElementObjectTouch reused four direct Pascal cases each from the clean suite; two fresh production comparisons passed (8/8 cases, 68/68 fields). ElementObjectTick branch rows 0937, 0940, and 0941 have both outcomes. No extra Pascal sessions, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md.",
       "E2-08-AC002 remains partial. A focused direct Pascal TextWindowSelect versus production label-jump comparison passed mixed-case and prefix targets: 2/2 routes, 3,408/3,408 ordered cell writes (13,632/13,632 event fields), and 8,000/8,000 final screen bytes. Runtime suite exited 0; no mismatches or E2-10 fixture credit. Missing-label and selection-link branches remain P-only. Evidence: tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md. Local checkpoint 15093c2e041415d5433a21e7bbe5cd8936396ad7 (tree 9db2e2d258595639626aafc057eff634de072352) is published as 8416444b8a1cfb453ff9cb8e706758f4b8ad4341; GitHub main and the local tree match.",
       "E2-07-AC003 remains partial. SoundInitDrumTable direct caller comparison matched all 50 RNG range/value calls and final state words, and all four played patterns (56 frequencies); the hidden drum-5 Data[16] RNG step was also captured. Direct caller inventory is now 26/29, with GAME.PAS:1515, :1564, and :1699 still lacking direct D/DP evidence. Clean suite: 156 Pascal sessions (59 standard, 97 standalone), 81/81 comparisons, F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Runtime suite exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md.",
       "E2-07-AC003 remains partial. Direct DrawPlayerSurroundings caller evidence now covers all seven Random(7) outcomes and matches 77/77 fields; the frozen direct caller inventory is 22/29, with 7 sites still lacking D/DP evidence (two have integrated-only F06/F07 support). Clean suite: 155 direct Pascal sessions (58 standard, 97 standalone), 80/80 comparisons, and F01-F10 (238 checkpoints / 824,821 fields / 169 cycles), exit 0. Runtime compatibility suite exit 0. Evidence: tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md.",
@@ -11036,6 +11037,121 @@
         "published_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
         "publication_verified_through_github_integration": true,
         "rerun_count_note": "The earlier combined seven-field capture was replaced by the more precise per-callback snapshots. Counts include only the latest unique one-case, 13-field comparison."
+      },
+      {
+        "id": "2026-11-29-e2-04-object-callback-cross-reference",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementObjectTick, ElementObjectTouch (reused D output; fresh DP comparisons)",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_differential_comparisons": 2,
+        "cases_matched": 8,
+        "cases_total": 8,
+        "fields_matched": 68,
+        "fields_total": 68,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-29-e2-04-default-element-callbacks; same production harness/WASM; prior runtime suite exit 0",
+        "differential_exit_code": 0,
+        "source_revision": "53986ed22d14bd05818142592dc670d29ab816e2",
+        "source_tree_sha": "009ddc3bc168c31f446f5a2909f3ee06d1182ab6",
+        "commands": [
+          "node tools/pascal-compat/compare-object-tick.js build/pascal-compat-verification/OBJTIK.OUT build/runtime-compatibility/oop_movement.wasm; exit 0",
+          "node tools/pascal-compat/compare-object-touch.js build/pascal-compat-verification/OBJTOUCH.OUT build/runtime-compatibility/oop_movement.wasm; exit 0"
+        ],
+        "oracle_outputs_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "oracle_outputs": [
+          {
+            "path": "build/pascal-compat-verification/OBJTIK.OUT",
+            "bytes": 93,
+            "sha256": "cb1acb548a3d304badb6d95ce64a5beb062cad42309a052c63b50a134ec937e4",
+            "matched_cases": 4,
+            "total_cases": 4,
+            "production_fields_matched": 36,
+            "production_fields_total": 36,
+            "comparison_class": "D+DP",
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 207058,
+              "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            },
+            "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+            "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          },
+          {
+            "path": "build/pascal-compat-verification/OBJTOUCH.OUT",
+            "bytes": 74,
+            "sha256": "cab4b9425e4eb23d40a8d67e7a56cda4ed1749fdc08f2424abae86c7b549e4fc",
+            "matched_cases": 4,
+            "total_cases": 4,
+            "production_fields_matched": 32,
+            "production_fields_total": 32,
+            "comparison_class": "D+DP",
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 207058,
+              "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            },
+            "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+            "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          }
+        ],
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 207058,
+          "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+        },
+        "toolchain": {
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "oracle": "Existing compiled Turbo Pascal 5.5 output from DOSBox-X 2026.10.01 clean run; no new session"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-BR-ELEMENTS-0937",
+          "E2-04-BR-ELEMENTS-0940",
+          "E2-04-BR-ELEMENTS-0941",
+          "E2-04-CALLBACK-ELEMENTOBJECTTICK",
+          "E2-04-CALLBACK-ELEMENTOBJECTTOUCH"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "branch_outcomes": {
+          "E2-04-BR-ELEMENTS-0937": {
+            "true_cases": [
+              1,
+              2,
+              3
+            ],
+            "false_cases": [
+              4
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0940": {
+            "true_cases": [
+              2,
+              3,
+              4
+            ],
+            "false_cases": [
+              1
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0941": {
+            "true_cases": [
+              2
+            ],
+            "false_cases": [
+              3
+            ]
+          }
+        },
+        "coverage_limitation": "The direct outputs were already counted in the clean suite; this record adds only two DP comparisons. Routes are limited to four object ticks, four object touches, and three tick branch sites. No new Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit.",
+        "source_revision_note": "Production and callback harness are from local commit 53986ed22d14bd05818142592dc670d29ab816e2 (published code mirror 665a50902cc661288fb76b51ab10335cc8c61893). Pascal output hashes are from the separate clean-run source commit c785d2a46b359879cbfacc6fda45af4d128beb6d."
       }
     ],
     "clean_verification_runs": [

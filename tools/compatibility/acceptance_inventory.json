@@ -9030,9 +9030,38 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:932"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OBJTIK.PAS",
+          "tools/pascal-compat/compare-object-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_tick_capture_checks",
+          "tools/pascal-compat/OBJTOUCH.PAS",
+          "tools/pascal-compat/compare-object-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_touch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md"
+        ],
+        "verification_result": "Partial: the four direct Pascal cases and production callbacks match 36/36 captured fields. Routes include script execution, #WALK, blocked THUD, and DataPos < 0; broader script interactions and integrated behavior remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_touch"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OBJTIK.OUT",
+          "bytes": 93,
+          "sha256": "cb1acb548a3d304badb6d95ce64a5beb062cad42309a052c63b50a134ec937e4",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 36,
+          "production_fields_total": 36,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTOBJECTTOUCH",
@@ -9042,9 +9071,38 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:954"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OBJTIK.PAS",
+          "tools/pascal-compat/compare-object-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_tick_capture_checks",
+          "tools/pascal-compat/OBJTOUCH.PAS",
+          "tools/pascal-compat/compare-object-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_touch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md"
+        ],
+        "verification_result": "Partial: the four direct Pascal cases and production callbacks match 32/32 captured fields for found/missing/locked TOUCH labels and source-stat independence; broader Object interactions and integrated behavior remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_touch"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OBJTOUCH.OUT",
+          "bytes": 74,
+          "sha256": "cab4b9425e4eb23d40a8d67e7a56cda4ed1749fdc08f2424abae86c7b549e4fc",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 32,
+          "production_fields_total": 32,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTPASSAGETOUCH",
@@ -15098,9 +15156,44 @@
         "routine": "ElementObjectTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:937",
         "source_text": "if DataPos >= 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OBJTIK.PAS",
+          "tools/pascal-compat/compare-object-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md"
+        ],
+        "verification_result": "Partial; ElementObjectTick DataPos check: true in cases 1-3 and false in case 4. The case output and production differential match, but this single callback probe does not close E2-04.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_tick"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OBJTIK.OUT",
+          "bytes": 93,
+          "sha256": "cb1acb548a3d304badb6d95ce64a5beb062cad42309a052c63b50a134ec937e4",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 36,
+          "production_fields_total": 36,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            1,
+            2,
+            3
+          ],
+          "false_cases": [
+            4
+          ]
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0940",
@@ -15112,9 +15205,44 @@
         "routine": "ElementObjectTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:940",
         "source_text": "if (StepX <> 0) or (StepY <> 0) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OBJTIK.PAS",
+          "tools/pascal-compat/compare-object-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md"
+        ],
+        "verification_result": "Partial; ElementObjectTick movement check: false in case 1 and true in cases 2-4. The case output and production differential match, but this single callback probe does not close E2-04.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_tick"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OBJTIK.OUT",
+          "bytes": 93,
+          "sha256": "cb1acb548a3d304badb6d95ce64a5beb062cad42309a052c63b50a134ec937e4",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 36,
+          "production_fields_total": 36,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            2,
+            3,
+            4
+          ],
+          "false_cases": [
+            1
+          ]
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0941",
@@ -15126,9 +15254,42 @@
         "routine": "ElementObjectTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:941",
         "source_text": "if ElementDefs[Board.Tiles[X + StepX][Y + StepY].Element].Walkable then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OBJTIK.PAS",
+          "tools/pascal-compat/compare-object-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md"
+        ],
+        "verification_result": "Partial; ElementObjectTick Walkable check: true for the Empty destination in case 2 and false for the Solid destination in case 3. The case output and production differential match, but this single callback probe does not close E2-04.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_tick"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OBJTIK.OUT",
+          "bytes": 93,
+          "sha256": "cb1acb548a3d304badb6d95ce64a5beb062cad42309a052c63b50a134ec937e4",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 36,
+          "production_fields_total": 36,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            2
+          ],
+          "false_cases": [
+            3
+          ]
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0968",
