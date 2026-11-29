@@ -361,6 +361,7 @@ $oopMovementArgs = @(
     '-Wl,--export=run_oop_bind_reuse_addstat_checks',
 	'-Wl,--export=run_oop_bind_text_window_reuse_checks',
     '-Wl,--export=run_slime_tick_capture_checks', '-Wl,--export=slime_tick_output_ptr',
+    '-Wl,--export=run_bullet_tick_capture_checks', '-Wl,--export=bullet_tick_output_ptr',
     '-Wl,--export=run_bomb_tick_capture_checks', '-Wl,--export=bomb_tick_output_ptr',
 	'-Wl,--export=run_bomb_touch_capture_checks', '-Wl,--export=bomb_touch_output_ptr',
 	'-Wl,--export=run_torch_touch_capture_checks', '-Wl,--export=torch_touch_message_output_ptr', '-Wl,--export=torch_touch_repeat_output_ptr',

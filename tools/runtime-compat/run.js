@@ -613,6 +613,9 @@ function pascalSoundParse(input) {
   if (slimeCaptureResult !== 0) throw new Error(`Slime tick capture returned ${slimeCaptureResult}`);
   const bombTickCaptureResult = oopMovementInstance.exports.run_bomb_tick_capture_checks();
   if (bombTickCaptureResult !== 0) throw new Error(`Bomb tick capture returned ${bombTickCaptureResult}`);
+  const bulletTickCaptureResult = oopMovementInstance.exports.run_bullet_tick_capture_checks();
+  if (bulletTickCaptureResult !== 0) throw new Error(`Bullet tick capture returned ${bulletTickCaptureResult}`);
+  console.log('Bullet tick: direct and side ricochets capture priority-1 cue bytes; movement, water, and blocked paths remain silent');
   const bombTouchCaptureResult = oopMovementInstance.exports.run_bomb_touch_capture_checks();
   if (bombTouchCaptureResult !== 0) throw new Error(`Bomb touch capture returned ${bombTouchCaptureResult}`);
   console.log('Bomb touch: activation state and priority-4 sound queue captured from the production callback');

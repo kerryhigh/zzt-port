@@ -4,6 +4,7 @@ param(
     [switch]$SoundQueueOnly,
 	[switch]$SoundPlayOnly,
 	[switch]$SoundShootOnly,
+	[switch]$BulletSoundOnly,
 	[switch]$BombTouchOnly,
 	[switch]$TorchTouchOnly,
 	[switch]$EnergizerTouchOnly,
@@ -39,7 +40,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -597,6 +598,39 @@ if ($SoundShootOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused OOP #SHOOT producer direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($BulletSoundOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BULLETPR.PAS') -Destination (Join-Path $stageRoot 'BULLETPR.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused bullet-tick probe.'
+	Invoke-DosboxSession 'BULLET-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal BULLETPR probe.'
+	Invoke-DosboxSession 'BULLET-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN BULLETPR.PAS > BULLETPR.LOG',
+		'BIN\BULLETPR.EXE'
+	) '5000'
+	$bulletOutput = Join-Path $stageRoot 'BULLETPR.OUT'
+	if (-not (Test-Path -LiteralPath $bulletOutput -PathType Leaf)) {
+		throw "Focused bullet-tick probe did not write BULLETPR.OUT. See $stageRoot\BULLET-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-bullet-sound.js' `
+			$bulletOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production bullet-tick comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused bullet-tick direct Pascal and D/DP comparison passed.'
 	return
 }
 
