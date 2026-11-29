@@ -8278,9 +8278,52 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1214"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md"
+        ],
+        "verification_result": "Partial: six direct Pascal edge routes match 60/60 fields at the callback boundary and 60/60 through the actual production board-change/serialized board/call-stack/entry path. This maps the existing BoardEnter probe to the callback inventory; external-world filesystem loading and the wider lifecycle matrix remain open. Existing clean-run evidence was reused and the comparator was revalidated; no new coverage is credited.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_board_edge_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_enter",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move/zoo_board_draw_transition/zoo_call_stack_tick",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close/zoo_board_open"
+        ],
+        "oracle_probe": "tools/pascal-compat/BOARDENT.PAS",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/BOARDENT.OUT",
+          "bytes": 474,
+          "sha256": "debe775c8bca090eba0ced94e3846aaf2c39a834419598036110c7c0ab87c84",
+          "matched_cases": 6,
+          "total_cases": 6,
+          "production_fields_matched": 120,
+          "production_fields_total": 120,
+          "comparison_class": "D+DP",
+          "production_captures": [
+            {
+              "path": "build/runtime-compatibility/board_edge.wasm",
+              "bytes": 8377,
+              "sha256": "5b5a181493f7e864ec5e883981a1214b8e953905e89a6379bae1e92bb0d402bb",
+              "compared_fields": 60,
+              "scope": "callback boundary with controlled service stubs"
+            },
+            {
+              "path": "build/runtime-compatibility/integrated_gameplay.wasm",
+              "bytes": 149547,
+              "sha256": "28363f4139af41da2156aa3cea213452ce606b5feca26ccf661c8b8c72a1f19c",
+              "compared_fields": 60,
+              "scope": "actual BoardChange/BoardClose/Open/call-stack/stat-move/transition-draw/BoardEnter path"
+            }
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBOMBDRAW",
