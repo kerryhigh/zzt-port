@@ -2391,7 +2391,8 @@
       "E2-08-AC003 supplemental D/DP SoundQueue matrix passed 12/12 cases, 634/634 state and active-buffer fields, and 538/538 active buffer bytes with no unexplained differences. Direct Pascal, runtime suite, and comparator exited 0. AC003 remains partial because every gameplay producer/event order, timer/stop boundary, and integrated sound path is not yet directly covered. Local test commit b497d1901d005b0a19ce76c2ee933537bdbcc352 (tree 5febea2df4747dcc53eae16f5e8ca769473372a3), published mirror 02a211f2447b08002d07a403c9dc186427982d5a; no E2-10 credit and the frozen 54-case inventory is unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md.",
       "E2-08-AC003 supplemental D/DP OOP PLAY producer comparison passed 5/5 cases and 72/72 state/active-queue fields (50 state fields plus 22 queue bytes). The full runtime suite, direct Turbo Pascal compile/run, and focused comparator exited 0. A no-op memmove import in the test-only OOP WASM harness was corrected; LibZoo gameplay code did not change. AC003 remains partial, the frozen inventory remains 54 cases, and this adds no E2-10 credit. Local code commit 5a6db5192119397a4c860c99204de53a672ce109 (tree 58da8607345381dea314f0bc175d30f79c5f227a) is published as 383af6e6101ebf81ad95f136e07af5454f662da2. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md.",
       "E2-08-AC003 supplemental D/DP OOP #SHOOT sound producer comparison passed 2/2 success/blocked cases and 24/24 state/active-queue fields, including the four-byte success cue. The focused Turbo Pascal session, full runtime compatibility suite, and comparator exited 0. The production harness controlled only BoardShoot outcome to isolate the OOP sound branch; AC003 remains partial, the 54-case inventory is unchanged, and no E2-10 credit is added. Local test commit 7cf16e1a13cdd84badf1d57a5fecc5b7e7bca269 (tree 0c01a84c6a110c177f01fe2f18f4a749bd085709) is published as 81a5dd1abc1a17cb32dd9a6ca8911d8e0c3891c7. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-shoot-producer.md.",
-      "E2-08-AC003 supplemental D/DP Bomb-touch activation comparison passed 1/1 case and 22/22 fields, including the priority-4 ten-byte melody. Focused direct Pascal build/run, full runtime compatibility suite, and comparator exited 0. The Pascal probe also exercises push/blocked touch outcomes, but those branches receive no D/DP count. AC003 remains partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local code commit 9d4eb3d7cb7d477051d424ca6d0494fddfe0ffe2 (tree 6d211e29b95e3e745b62347d9e4cf29ae0278b84) is published as c20c3569b9ecd643b9669cadc25a884ad67161c0. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-touch-producer.md."
+      "E2-08-AC003 supplemental D/DP Bomb-touch activation comparison passed 1/1 case and 22/22 fields, including the priority-4 ten-byte melody. Focused direct Pascal build/run, full runtime compatibility suite, and comparator exited 0. The Pascal probe also exercises push/blocked touch outcomes, but those branches receive no D/DP count. AC003 remains partial, the frozen inventory remains 54 cases, and no E2-10 credit is added. Local code commit 9d4eb3d7cb7d477051d424ca6d0494fddfe0ffe2 (tree 6d211e29b95e3e745b62347d9e4cf29ae0278b84) is published as c20c3569b9ecd643b9669cadc25a884ad67161c0. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-bomb-touch-producer.md.",
+      "E2-08-AC003 supplemental D/DP Torch-touch comparison passed first-use and repeat branches in 2/2 cases and 35/35 fields, including signed counter wrap and priority-3 queue data. The focused TORCHPR compiler/run sessions, full runtime suite, and comparator exited 0. The oracle disables hardware sound while retaining logical SoundBuffer output; production sidebar output is asserted separately and excluded from the field count. AC003 remains partial, the 54-case inventory is unchanged, and no E2-10 credit is added. Local code commit 80674b39221adce318d5fb535ca49b4ff680ce76 (tree 5d2351c6f66287f8c55a4f802c21c4be82d3647d) is published as 60c26cedf3bf72d4a128b3483572c473da449a35. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-torch-touch-producer.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -8568,6 +8569,95 @@
       "integrated_fixture_credit": false,
       "complete_clean_suite_credit": false,
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-bomb-touch-producer.md"
+    },
+    "e2_08_torch_touch_producer_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed",
+      "evidence_class": "D+DP",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_exit_code": 0,
+      "engine_unit_build_exit_code": 0,
+      "runtime_suite_exit_code": 0,
+      "differential_exit_code": 0,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 35,
+      "fields_total": 35,
+      "unexplained_differences": 0,
+      "cases": [
+        "torch-message: first-use message and signed counter wrap",
+        "torch-silent: repeat pickup without message"
+      ],
+      "probe": "tools/pascal-compat/TORCHPR.PAS::ElementTorchTouch",
+      "pascal_routine": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::ElementTorchTouch:1166",
+      "production_routine": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_torch_touch:1232",
+      "production_harness": "tools/runtime-compat/oop_movement.c::check_torch_touch",
+      "comparator": "tools/pascal-compat/compare-torch-touch.js",
+      "sound_event": {
+        "priority": 3,
+        "frequency_duration_bytes": [
+          48,
+          1,
+          57,
+          1,
+          52,
+          2
+        ]
+      },
+      "logical_queue_when_sound_disabled": "The direct Pascal probe sets SoundEnabled=false and still observes the logical SoundBuffer event; production comparison covers the logical queue, not device output.",
+      "production_sidebar_update": "The production runtime suite asserts ZOO_SIDEBAR_UPDATE_TORCHES, but that adapter flag is excluded from the 35-field differential.",
+      "output": {
+        "path": "build/pascal-compat-torch-touch/TORCH.OUT",
+        "bytes": 129,
+        "sha256": "C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF",
+        "retained": false
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 184681,
+        "sha256": "88A30F094C1296BD084C9EDBEFC7996003C5178486F04F8732CA44258E48B64F",
+        "retained": false
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TorchTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_pascal_invocation": "TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\\ZZT.PAS > ENGINE.LOG; TPC.EXE /B /EBIN /UBIN TORCHPR.PAS > TORCHPR.LOG; BIN\\TORCHPR.EXE in a separate fresh DOSBox-X run session",
+      "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018",
+        "android_ndk_clang": "18.0.3"
+      },
+      "source_sha256": {
+        "clean_reference_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "clean_production_zoo_elements_c": "02DB24F38E1EA76383CA0847AFC7D2AD86650FA792999E2691D651EADA030EEF",
+        "TORCHPR_PAS": "8A6F16581FBCA0545FC923CD8307BFF8E3F2CDE82B0505E1D45F1EE76709F4FF",
+        "compare_torch_touch_js": "F04CAED928DEF85BF74DEB93F20F4DB12B8E92DB076464FDB87AAF2F5CCF872E",
+        "oop_movement_c": "2FE0B0D368D8ADC6A62EE0D5B37D0E448D56B4587F0F21784C8ECFCE9BA56375",
+        "runtime_run_js": "AD0CC001CC451A49D3417FBF33FF928660F4DFBA37233B1EA62C97EE85809AD7",
+        "pascal_verify_ps1": "F39DF7957142314F448F2B0DD0D3E7FBD98420120A07FF1B4CC6170FB4AFAC0E",
+        "runtime_verify_ps1": "B8ECEAD001796126E24C7204479463096AC1812CE49537B03E399C0963A00A85"
+      },
+      "staging_interventions": [
+        "The runner copied the reconstructed source into ignored build/pascal-compat-torch-touch staging, compiled units, and used separate compiler/run sessions because the direct TORCHPR output depends on allocator history; no reference gameplay semantics were patched.",
+        "The Pascal probe invoked the original ElementDefs[E_TORCH].TouchProc on deterministic first-use and repeat-pickup states.",
+        "The production capture invoked the actual zoo_element_defs[ZOO_E_TORCH].touch_func on matching state cases.",
+        "Only deterministic output capture was added to the runtime test harness; shared engine and clean Pascal gameplay sources were unchanged.",
+        "Logical SoundBuffer bytes are compared while physical output is excluded."
+      ],
+      "tested_source_revision": "80674b39221adce318d5fb535ca49b4ff680ce76",
+      "tested_source_tree_sha": "5d2351c6f66287f8c55a4f802c21c4be82d3647d",
+      "published_source_commit": "60c26cedf3bf72d4a128b3483572c473da449a35",
+      "published_source_tree_sha": "5d2351c6f66287f8c55a4f802c21c4be82d3647d",
+      "publication_verified_through_github_integration": true,
+      "acceptance_case_status_changed": false,
+      "integrated_fixture_credit": false,
+      "complete_clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-torch-touch-producer.md"
     }
   }
 }
