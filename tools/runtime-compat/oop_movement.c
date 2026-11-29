@@ -60,6 +60,14 @@ static int16_t transporter_tick_write_y;
 static int16_t transporter_tick_write_color;
 static int16_t transporter_tick_write_character;
 static int16_t message_timer_outputs[7 * 138];
+#define MESSAGE_TIMER_CELL_EVENT_CAPACITY 512
+#define MESSAGE_TIMER_CELL_CASE_COUNT 7
+#define MESSAGE_TIMER_CELL_STRIDE (2 + (MESSAGE_TIMER_CELL_EVENT_CAPACITY * 4))
+static int16_t message_timer_cell_outputs[MESSAGE_TIMER_CELL_CASE_COUNT * MESSAGE_TIMER_CELL_STRIDE];
+static int16_t message_row_event_fields[MESSAGE_TIMER_CELL_EVENT_CAPACITY * 4];
+static int message_row_event_count;
+static int message_row_event_overflow;
+static bool message_row_event_capture_enabled;
 static int16_t blink_wall_tick_outputs[2 * 21];
 static int16_t scroll_tick_outputs[256 * 2];
 static int16_t scroll_touch_outputs[2 * 155];
@@ -316,6 +324,18 @@ static void test_message_video_write(zoo_video_driver *driver, int16_t x, int16_
 	if (y == 24 && x >= 0 && x < 60) {
 		message_row_chars[x] = character;
 		message_row_colors[x] = color;
+		if (message_row_event_capture_enabled) {
+			if (message_row_event_count < MESSAGE_TIMER_CELL_EVENT_CAPACITY) {
+				int offset = message_row_event_count * 4;
+				message_row_event_fields[offset] = x;
+				message_row_event_fields[offset + 1] = y;
+				message_row_event_fields[offset + 2] = color;
+				message_row_event_fields[offset + 3] = character;
+			} else {
+				message_row_event_overflow = 1;
+			}
+			message_row_event_count++;
+		}
 	}
 	video_write_count++;
 }
@@ -1984,10 +2004,14 @@ static void reset_message_timer_state(int16_t ticks, const char *message,
 	memset(&video, 0, sizeof(video));
 	memset(message_row_chars, 0, sizeof(message_row_chars));
 	memset(message_row_colors, 0, sizeof(message_row_colors));
+	message_row_event_count = 0;
+	message_row_event_overflow = 0;
+	message_row_event_capture_enabled = false;
 	video.func_write = test_message_video_write;
 	state.d_video = &video;
 	zoo_world_create(&state);
 	state.tick_duration = 0;
+	message_row_event_capture_enabled = true;
 	zoo_display_message(&state, ticks, (char *) message);
 	timer = &state.board.stats[1];
 	if (timer_x != 0 || timer_y != 0) {
@@ -2007,6 +2031,7 @@ static void reset_message_timer_state(int16_t ticks, const char *message,
 
 static void capture_message_timer_state(int16_t case_id, int16_t timer_x, int16_t timer_y) {
 	int16_t *out = &message_timer_outputs[(case_id - 1) * 138];
+	int16_t *cell_out = &message_timer_cell_outputs[(case_id - 1) * MESSAGE_TIMER_CELL_STRIDE];
 	int16_t timer_stat = zoo_stat_get_id(&state, timer_x, timer_y);
 	int16_t i;
 	int16_t message_len = 0;
@@ -2027,6 +2052,13 @@ static void capture_message_timer_state(int16_t case_id, int16_t timer_x, int16_
 	for (i = 0; i < 60; i++) {
 		*out++ = message_row_chars[i];
 		*out++ = message_row_colors[i];
+	}
+	*cell_out++ = (int16_t) message_row_event_count;
+	*cell_out++ = (int16_t) message_row_event_overflow;
+	for (i = 0; i < message_row_event_count && i < MESSAGE_TIMER_CELL_EVENT_CAPACITY; i++) {
+		int field;
+		for (field = 0; field < 4; field++)
+			*cell_out++ = message_row_event_fields[(i * 4) + field];
 	}
 }
 
@@ -2063,6 +2095,10 @@ int32_t run_message_timer_capture_checks(void) {
 
 uint32_t message_timer_output_ptr(void) {
 	return (uint32_t) (uintptr_t) message_timer_outputs;
+}
+
+uint32_t message_timer_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) message_timer_cell_outputs;
 }
 
 static void reset_blink_wall_tick_state(bool right_is_empty) {

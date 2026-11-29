@@ -1,9 +1,19 @@
 program MessageTimerTickProbe;
 uses Crt, Video, GameVars, Elements, Game;
+const
+	MessageCellEventCapacity = 512;
+type
+	TMessageCellEvent = record
+		X, Y, Color, Character: integer;
+	end;
 var
 	output: text;
+	cellOutput: text;
 	MessageRowChars: array[0..59] of byte;
 	MessageRowColors: array[0..59] of byte;
+	MessageCellEvents: array[1..MessageCellEventCapacity] of TMessageCellEvent;
+	MessageCellEventCount: integer;
+	MessageCellEventOverflow: boolean;
 {$F+}
 procedure CaptureWrite(x, y, color: byte; text: TVideoLine);
 var
@@ -15,6 +25,14 @@ begin
 			if (cell >= 0) and (cell < 60) then begin
 				MessageRowChars[cell] := Ord(text[i]);
 				MessageRowColors[cell] := color;
+				if MessageCellEventCount < MessageCellEventCapacity then begin
+					MessageCellEventCount := MessageCellEventCount + 1;
+					MessageCellEvents[MessageCellEventCount].X := cell;
+					MessageCellEvents[MessageCellEventCount].Y := y;
+					MessageCellEvents[MessageCellEventCount].Color := color;
+					MessageCellEvents[MessageCellEventCount].Character := Ord(text[i]);
+				end else
+					MessageCellEventOverflow := true;
 			end;
 		end;
 end;
@@ -28,6 +46,8 @@ begin
 		MessageRowChars[i] := 0;
 		MessageRowColors[i] := 0;
 	end;
+	MessageCellEventCount := 0;
+	MessageCellEventOverflow := false;
 end;
 
 procedure SetupTimer(ticks: integer; messageText: string; currentStat: integer;
@@ -78,6 +98,12 @@ begin
 		Write(output, ' ', MessageRowChars[i], ' ', MessageRowColors[i]);
 	WriteLn(output);
 	Flush(output);
+	Write(cellOutput, caseId, ' ', MessageCellEventCount, ' ', Ord(MessageCellEventOverflow));
+	for i := 1 to MessageCellEventCount do
+		with MessageCellEvents[i] do
+			Write(cellOutput, ' ', X, ' ', Y, ' ', Color, ' ', Character);
+	WriteLn(cellOutput);
+	Flush(cellOutput);
 end;
 
 begin
@@ -87,6 +113,8 @@ begin
 	WorldCreate;
 	Assign(output, 'MSGTIK.OUT');
 	Rewrite(output);
+	Assign(cellOutput, 'MSGCEL.OUT');
+	Rewrite(cellOutput);
 
 	SetupTimer(3, 'AB', 1, 0, 0, false);
 	ElementDefs[E_MESSAGE_TIMER].TickProc(1);
@@ -117,4 +145,5 @@ begin
 	WriteSnapshot('zero-wrap', 0, 0);
 
 	Close(output);
+	Close(cellOutput);
 end.

@@ -2662,6 +2662,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production element draw comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-message-timer.js' `
         (Join-Path $stageRoot 'MSGTIK.OUT') `
+        (Join-Path $stageRoot 'MSGCEL.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production message timer comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-blink-wall-tick.js' `
