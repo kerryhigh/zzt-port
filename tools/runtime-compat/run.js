@@ -616,6 +616,9 @@ function pascalSoundParse(input) {
   const bombTouchCaptureResult = oopMovementInstance.exports.run_bomb_touch_capture_checks();
   if (bombTouchCaptureResult !== 0) throw new Error(`Bomb touch capture returned ${bombTouchCaptureResult}`);
   console.log('Bomb touch: activation state and priority-4 sound queue captured from the production callback');
+  const torchTouchCaptureResult = oopMovementInstance.exports.run_torch_touch_capture_checks();
+  if (torchTouchCaptureResult !== 0) throw new Error(`Torch touch capture returned ${torchTouchCaptureResult}`);
+  console.log('Torch touch: first-time and repeat pickup state and priority-3 sound queues captured from the production callback');
   const conveyorTickCaptureResult = oopMovementInstance.exports.run_conveyor_tick_capture_checks();
   if (conveyorTickCaptureResult !== 0) throw new Error(`Conveyor tick capture returned ${conveyorTickCaptureResult}`);
   const starTickCaptureResult = oopMovementInstance.exports.run_star_tick_capture_checks();

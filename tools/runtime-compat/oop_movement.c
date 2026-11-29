@@ -24,6 +24,8 @@ static int16_t integrated_fixed_clock_hsecs;
 static int16_t slime_compat_outputs[5 * 40];
 static int16_t bomb_tick_outputs[5 * 23];
 static int16_t bomb_touch_outputs[22];
+static int16_t torch_touch_message_outputs[19];
+static int16_t torch_touch_repeat_outputs[16];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
@@ -3131,6 +3133,23 @@ static int check_torch_touch(void) {
 		if (state.sound.buffer[i] != expected_sound[i]) return 10 + i;
 	}
 	if (dx != 2 || dy != -1) return 20;
+	{
+		int16_t *out = torch_touch_message_outputs;
+		*out++ = state.world.info.torches;
+		*out++ = state.board.tiles[11][10].element;
+		*out++ = state.board.tiles[11][10].color;
+		*out++ = state.board.info.io_message_length;
+		*out++ = state.msg_flags.torch;
+		*out++ = state.board.stat_count;
+		*out++ = state.board.stats[1].x;
+		*out++ = state.board.stats[1].y;
+		*out++ = state.board.stats[1].p2;
+		*out++ = state.sound.current_priority;
+		*out++ = state.sound.buffer_len;
+		for (i = 0; i < (int) sizeof(expected_sound); i++) *out++ = state.sound.buffer[i];
+		*out++ = dx;
+		*out++ = dy;
+	}
 
 	reset_movement_state("");
 	state.board.stat_count = 0;
@@ -3162,7 +3181,33 @@ static int check_torch_touch(void) {
 		if (state.sound.buffer[i] != expected_sound[i]) return 40 + i;
 	}
 	if (dx != 2 || dy != -1) return 50;
+	{
+		int16_t *out = torch_touch_repeat_outputs;
+		*out++ = state.world.info.torches;
+		*out++ = state.board.tiles[11][10].element;
+		*out++ = state.board.tiles[11][10].color;
+		*out++ = state.board.info.io_message_length;
+		*out++ = state.msg_flags.torch;
+		*out++ = state.board.stat_count;
+		*out++ = state.sound.current_priority;
+		*out++ = state.sound.buffer_len;
+		for (i = 0; i < (int) sizeof(expected_sound); i++) *out++ = state.sound.buffer[i];
+		*out++ = dx;
+		*out++ = dy;
+	}
 	return 0;
+}
+
+int32_t run_torch_touch_capture_checks(void) {
+	return check_torch_touch();
+}
+
+uint32_t torch_touch_message_output_ptr(void) {
+	return (uint32_t) (uintptr_t) torch_touch_message_outputs;
+}
+
+uint32_t torch_touch_repeat_output_ptr(void) {
+	return (uint32_t) (uintptr_t) torch_touch_repeat_outputs;
 }
 
 static void reset_terrain_touch_scene(int element, uint8_t color) {
