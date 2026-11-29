@@ -20,6 +20,8 @@ DOORPRB.PAS directly exercises Pascal's black-key and colored-door touch handler
 
 ITEMPRB.PAS checks ordinary and overflowing ammo, gem, score, and health counters on the active-game path. Pascal wraps its signed 16-bit ammo/gem/score counters; after the gem increments negative health, GameUpdateSidebar clamps the result to zero while GameStateElement is E_PLAYER.
 
+ITEMDIF.PAS and `compare-item-touch.js` directly compare the original Ammo and Gem touch callbacks with production in four routes: normal and signed-wrap pickups. The 76 compared fields include counters, tile element/color, retained message flags, sound priority/bytes, and caller deltas. Run `tools/pascal-compat/verify.ps1 -ItemTouchOnly` for the focused differential; the default clean suite now includes the same Pascal probe, static output, and production comparison. The full-suite integration has not yet been rerun. The true first-use-message branches and their timer-stat effects remain open.
+
 ENERGYPR.PAS checks the active-game Energizer touch against the reconstructed source: the tile is cleared without changing its color, EnergizerTicks becomes 75, the 112-byte priority-9 sound pattern is queued, the one-time message is stored, the ALL:ENERGIZE label is sent to the target Object, and the touch deltas remain unchanged.
 
 TORCHPR.PAS checks both first-time and repeat Torch pickups. It covers signed 16-bit counter wrap, tile/color preservation, message timer insertion and suppression, the one-time message flag, the priority-3 sound bytes, and unchanged touch deltas.

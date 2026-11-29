@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1348**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1344**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,15 +84,15 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 17 | 3 | 203 |
-| Element callback routines | 58 | 15 | 0 | 43 |
-| Pascal branch sites | 991 | 50 | 12 | 929 |
+| Element callback routines | 58 | 17 | 0 | 41 |
+| Pascal branch sites | 991 | 52 | 12 | 927 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1348**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1344**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -531,5 +531,6 @@ Total unclassified source inventory entries: **1348**; explicitly excluded: **27
 - 2026-11-29 E2-04 `[ElementSharkTick]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 4/4 cases and 124/124 fields matched; runtime suite exit 0; source `5cf33ddfa86891bffa761311f989b89688b59184`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md).
 - 2026-11-29 E2-04 `[ElementLionTick]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 5/5 cases and 155/155 fields matched; runtime suite exit 0; source `6c3524047df0c0b25e84612684ac4d2e1b4f9a7d`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md).
 - 2026-11-29 E2-04 `[ElementRuffianTick]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 8/8 cases and 272/272 fields matched; runtime suite exit 0; source `4bd17a71d74dae48359bdee4d2d090fcad32c71c`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md).
+- 2026-11-29 E2-04 `[ElementAmmoTouch and ElementGemTouch]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 4/4 cases and 76/76 fields matched; runtime suite exit 0; source `9447abca7c045c2cde928433ec8a3fe10895639b`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

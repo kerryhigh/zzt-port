@@ -1703,7 +1703,7 @@
       "id": "E2-06-AC002",
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
-      "requirement": "Include allocation request sizes 0, 1, 26\u201370, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
+      "requirement": "Include allocation request sizes 0, 1, 26–70, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:185",
       "status": "pending",
       "evidence_class": null,
@@ -1771,7 +1771,7 @@
       "id": "E2-07-AC001",
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
-      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0\u2013255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
+      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0–255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:206",
       "status": "complete",
       "evidence_class": "D+DP",
@@ -2626,7 +2626,7 @@
       "id": "E2-08-AC002",
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
-      "requirement": "Cover the 80\u00d725 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
+      "requirement": "Cover the 80×25 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:218",
       "status": "partial",
       "evidence_class": "D+DP",
@@ -3952,7 +3952,7 @@
       "id": "E2-10-AC004",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "Compare world and board fields, all 60\u00d725 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
+      "requirement": "Compare world and board fields, all 60×25 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:228",
       "status": "complete",
       "evidence_class": "DP",
@@ -4002,7 +4002,7 @@
       "id": "E2-10-AC005",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as \u201cvisual only\u201d when engine state/events differ.",
+      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as “visual only” when engine state/events differ.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:229",
       "status": "complete",
       "evidence_class": "I",
@@ -7980,9 +7980,39 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1060"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/ITEMDIF.PAS",
+          "tools/pascal-compat/compare-item-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_item_touch_capture_checks",
+          "tools/pascal-compat/verify.ps1::ItemTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md"
+        ],
+        "verification_result": "partial: two direct reconstructed-Pascal/production routes match 38/38 fields for normal and signed-wrap Ammo pickup with the no-first-use-message flag. The message-producing path and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
+          "bytes": 235,
+          "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 38,
+          "production_fields_total": 38,
+          "case_names": [
+            "ammo",
+            "ammo-overflow"
+          ],
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 198021,
+            "sha256": "119412C2AD1480E7B9AA03DDA46BBFA97CDCC7EAA620AB6001CC0B8E04EDDDCE"
+          }
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBEARTICK",
@@ -8522,9 +8552,39 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1074"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/ITEMDIF.PAS",
+          "tools/pascal-compat/compare-item-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_item_touch_capture_checks",
+          "tools/pascal-compat/verify.ps1::ItemTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md"
+        ],
+        "verification_result": "partial: two direct reconstructed-Pascal/production routes match 38/38 fields for normal and signed-wrap Gem/health/score pickup with the no-first-use-message flag. The message-producing path and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
+          "bytes": 235,
+          "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 38,
+          "production_fields_total": 38,
+          "case_names": [
+            "gem",
+            "gem-overflow"
+          ],
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 198021,
+            "sha256": "119412C2AD1480E7B9AA03DDA46BBFA97CDCC7EAA620AB6001CC0B8E04EDDDCE"
+          }
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTINVISIBLETOUCH",
@@ -14922,9 +14982,31 @@
         "routine": "ElementAmmoTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1068",
         "source_text": "if MessageAmmoNotShown then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/ITEMDIF.PAS",
+          "tools/pascal-compat/compare-item-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_item_touch_capture_checks",
+          "tools/pascal-compat/verify.ps1::ItemTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md"
+        ],
+        "verification_result": "partial: direct D/DP cases take the false MessageAmmoNotShown path for ammo and match the no-message state, tile, counter, and sound result. The true first-use-message path remains unverified.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/ITEMDIF.PAS",
+          "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
+          "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
+          "case_names": [
+            "ammo",
+            "ammo-overflow"
+          ],
+          "fields_matched": 38,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1084",
@@ -14936,9 +15018,31 @@
         "routine": "ElementGemTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1084",
         "source_text": "if MessageGemNotShown then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/ITEMDIF.PAS",
+          "tools/pascal-compat/compare-item-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_item_touch_capture_checks",
+          "tools/pascal-compat/verify.ps1::ItemTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md"
+        ],
+        "verification_result": "partial: direct D/DP cases take the false MessageGemNotShown path for gem and match the no-message state, tile, counter, and sound result. The true first-use-message path remains unverified.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/ITEMDIF.PAS",
+          "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
+          "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
+          "case_names": [
+            "gem",
+            "gem-overflow"
+          ],
+          "fields_matched": 38,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1103",
