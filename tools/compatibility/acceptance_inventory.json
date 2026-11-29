@@ -5868,12 +5868,46 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1315"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerTick",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-08-player-tick-draw.md",
+          "tools/pascal-compat/TIMLIM.PAS",
+          "tools/pascal-compat/compare-player-tick.js::compareTimedBoardProbe",
+          "tools/runtime-compat/oop_movement.c::run_player_time_limit_checks",
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md"
+        ],
+        "oracle_output": {
+          "direct_pascal": [
+            "PLAYERMV.OUT",
+            "PLAYERST.OUT",
+            "PLAYERKY.OUT",
+            "PLAYERDE.OUT",
+            "PAUSEMV.OUT",
+            "DRAWPRB.OUT",
+            "TIMLIM.OUT"
+          ],
+          "integrated_replay": "E2-10-F06 and E2-10-F07 existing outputs; counts remain credited only under E2-10"
+        },
+        "evidence_class": "D+DP+I",
+        "verification_result": "partial: existing D/DP probes compare 16 PlayerTick action/death/movement cases (243 fields), 18 draw/timer routes (144 fields), and 16 time-limit checkpoints (1,584 fields); F06/F07 provide existing integrated support. No new fixture or evidence count is added. MaxShots=0, no-ammo/message branches, torch refusal/messages, some sound-gated paths, and exhaustive key dispatch remain open.",
+        "scope_status": "shared_mapping_present; callback verification remains partial"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTPUSHABLEPUSH",
@@ -8949,9 +8983,33 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1315"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerTick",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-08-player-tick-draw.md",
+          "tools/pascal-compat/TIMLIM.PAS",
+          "tools/pascal-compat/compare-player-tick.js::compareTimedBoardProbe",
+          "tools/runtime-compat/oop_movement.c::run_player_time_limit_checks",
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/compatibility/evidence/2026-11-25-e2-10-pause-positive-scheduler.md"
+        ],
+        "verification_result": "partial: existing D/DP probes compare 16 PlayerTick action/death/movement cases (243 fields), 18 draw/timer routes (144 fields), and 16 time-limit checkpoints (1,584 fields); F06/F07 provide existing integrated support. No new fixture or evidence count is added. MaxShots=0, no-ammo/message branches, torch refusal/messages, some sound-gated paths, and exhaustive key dispatch remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        ]
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTPUSHABLETOUCH",
@@ -15812,9 +15870,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1322",
         "source_text": "if World.Info.EnergizerTicks > 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerTick",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-08-player-tick-draw.md"
+        ],
+        "verification_result": "passed for active Energizer versus inactive player redraw routes: 18 direct PlayerTick draw routes compare all 14 phase residues and expiry/reset states; no broad routine coverage implied."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1323",
@@ -15826,9 +15889,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1323",
         "source_text": "if ElementDefs[E_PLAYER].Character = #2 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerTick",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-08-player-tick-draw.md"
+        ],
+        "verification_result": "passed for both energized glyph-toggle directions across the 14 CurrentTick residues (D/DP); see Player tick draw evidence."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1328",
@@ -15840,9 +15908,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1328",
         "source_text": "if (CurrentTick mod 2) <> 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerTick",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-08-player-tick-draw.md"
+        ],
+        "verification_result": "passed for odd/even CurrentTick color paths across residues 0-13 (D/DP); see Player tick draw evidence."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1334",
@@ -15854,9 +15927,14 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1334",
         "source_text": "end else if (Board.Tiles[X][Y].Color <> $1F) or (ElementDefs[E_PLAYER].Character <> #2) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePlayerTick",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-08-player-tick-draw.md"
+        ],
+        "verification_result": "passed for stale glyph/color reset predicates and stable no-redraw path (D/DP); see Player tick draw evidence."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1340",
@@ -15868,9 +15946,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1340",
         "source_text": "if World.Info.Health <= 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for living and health-zero PlayerTick paths (D/DP); death cases also compare input reset, game-over allocation and sound queue state."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1345",
@@ -15882,9 +15969,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1345",
         "source_text": "if GetStatIdAt(0,0) = -1 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for absent and existing stat at (0,0) on health-zero ticks (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1351",
@@ -15896,9 +15992,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1351",
         "source_text": "if InputShiftPressed or (InputKeyPressed = ' ') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for held Fire, Space tap, and no-fire PlayerTick paths (D/DP); broader gameplay input coverage remains under E2-07/E2-10."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1352",
@@ -15910,9 +16015,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1352",
         "source_text": "if InputShiftPressed and ((InputDeltaX <> 0) or (InputDeltaY <> 0)) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for held Fire with movement and Space tap without held movement (D/DP); consumed-input and alias edge cases remain elsewhere in E2-07."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1357",
@@ -15924,9 +16038,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1357",
         "source_text": "if (PlayerDirX <> 0) or (PlayerDirY <> 0) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for remembered aim direction and no remembered direction (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1358",
@@ -15994,9 +16117,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1368",
         "source_text": "for i := 0 to Board.StatCount do",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "partial: direct cases execute the bullet-count loop with player-only and existing player-shot stats; zero/multiple mixed-source and unusual stat-order cases remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1369",
@@ -16008,9 +16140,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1369",
         "source_text": "if (Board.Tiles[Board.Stats[i].X][Board.Stats[i].Y].Element = E_BULLET)",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "partial: a Player-shot match and a non-bullet false path are compared (D/DP); a non-player-source bullet and mixed stat ordering remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1374",
@@ -16022,9 +16163,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1374",
         "source_text": "if bulletCount < Board.Info.MaxShots then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for under-limit and at-limit player bullet count outcomes (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1375",
@@ -16036,9 +16186,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1375",
         "source_text": "if BoardShoot(E_BULLET, X, Y, PlayerDirX, PlayerDirY, SHOT_SOURCE_PLAYER) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for BoardShoot success and blocked-shot refusal (D/DP); the no-ammo and no-shooting-place messages are not covered by these cases."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1387",
@@ -16050,9 +16209,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1387",
         "source_text": "end else if (InputDeltaX <> 0) or (InputDeltaY <> 0) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for nonzero movement and zero-delta player actions (D/DP)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1393",
@@ -16064,9 +16232,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1393",
         "source_text": "if (InputDeltaX <> 0) or (InputDeltaY <> 0) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "partial: movement routes retain nonzero deltas after TouchProc; a TouchProc that consumes the movement delta is not directly isolated here."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1394",
@@ -16092,9 +16269,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1396",
         "source_text": "if ElementDefs[Board.Tiles[X + InputDeltaX][Y + InputDeltaY].Element].Walkable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for walkable empty destination and blocked solid destination (D/DP); boulder push success/refusal paths are also captured."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1397",
@@ -16134,9 +16320,20 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1407",
         "source_text": "case UpCase(InputKeyPressed) of",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/compare-player-abort.js",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "partial: direct PlayerTick cases cover P/B and Q/Escape prompt routes; T/S/H/F/? and key-slot interactions are not fully enumerated here."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1409",
@@ -16148,9 +16345,13 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1409",
         "source_text": "if World.Info.TorchTicks <= 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        ],
+        "verification_result": "passed for the TorchTicks<=0 activation route in the dark-room integrated replay (D/DP/I); light-room and zero-torch branches are separate outstanding paths."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1410",
@@ -16162,9 +16363,13 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1410",
         "source_text": "if World.Info.Torches > 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        ],
+        "verification_result": "passed for available Torch activation (D/DP/I); out-of-torches case remains unverified."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1411",
@@ -16176,9 +16381,13 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1411",
         "source_text": "if Board.Info.IsDark then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        ],
+        "verification_result": "passed for dark-board Torch activation (D/DP/I); light-room message path remains unverified."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1418",
@@ -16218,9 +16427,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1438",
         "source_text": "if World.Info.Health > 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "partial: positive-health P key pauses are compared directly; P while dead is not a separately captured case."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1459",
@@ -16232,9 +16450,21 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1459",
         "source_text": "if World.Info.TorchTicks > 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        ],
+        "verification_result": "passed for positive and zero TorchTicks and integrated countdown routes (D/DP/I); platform sound output is intentionally outside the engine evidence."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1461",
@@ -16246,9 +16476,18 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1461",
         "source_text": "if World.Info.TorchTicks <= 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md"
+        ],
+        "verification_result": "passed for TorchTicks reaching zero and expiration redraw/queue behavior (D/DP); non-expiring decrement paths are covered by integrated timer replay, but not as isolated direct cases."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1466",
@@ -16260,9 +16499,13 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1466",
         "source_text": "if (World.Info.TorchTicks mod 40) = 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        ],
+        "verification_result": "partial: integrated countdown crosses mod-40 sidebar update and non-update cycles (I); the direct PlayerTick branch is not separately varied around every modulo boundary."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1470",
@@ -16274,9 +16517,21 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1470",
         "source_text": "if World.Info.EnergizerTicks > 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        ],
+        "verification_result": "passed for active and inactive Energizer timer conditions, including integrated expiration (D/DP/I)."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1473",
@@ -16288,9 +16543,13 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1473",
         "source_text": "if World.Info.EnergizerTicks = 10 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        ],
+        "verification_result": "passed for the integrated Energizer countdown crossing 10 and recording the threshold sound request (D/DP/I); timer output remains credited only under E2-10."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1475",
@@ -16302,9 +16561,21 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1475",
         "source_text": "else if World.Info.EnergizerTicks <= 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+I",
+        "test_fixture": [
+          "tools/pascal-compat/PLAYERMV.PAS",
+          "tools/pascal-compat/PLAYERST.PAS",
+          "tools/pascal-compat/PLAYERKEY.PAS",
+          "tools/pascal-compat/PLAYERDE.PAS",
+          "tools/pascal-compat/PAUSEMV.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/DARKIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        ],
+        "verification_result": "passed for Energizer expiration and continuing countdown paths (D/DP/I); the timer-at-10 sound threshold remains a separate open branch."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1481",
