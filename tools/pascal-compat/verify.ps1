@@ -403,6 +403,7 @@ $probeFiles = @(
     @{ Source = 'PUSHDUP.PAS'; DosName = 'PUSHDUP.PAS'; Program = 'PUSHDUP'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'DOORPRB.PAS'; DosName = 'DOORPRB.PAS'; Program = 'DOORPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ITEMPRB.PAS'; DosName = 'ITEMPRB.PAS'; Program = 'ITEMPRB'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'ITEMDIF.PAS'; DosName = 'ITEMDIF.PAS'; Program = 'ITEMDIF'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ENERGYPR.PAS'; DosName = 'ENERGYPR.PAS'; Program = 'ENERGYPR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'TORCHPR.PAS'; DosName = 'TORCHPR.PAS'; Program = 'TORCHPR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOMBPRB.PAS'; DosName = 'BOMBPRB.PAS'; Program = 'BOMBPRB'; CompileFlags = '/B /EBIN /UBIN' },
@@ -2924,6 +2925,12 @@ $expectedOutputs = [ordered]@{
         'gem 8 101 60 0', 'gem-overflow -32768 0 -32766 0',
         'torch 6 0 0'
     )
+    'ITEMDIF.OUT' = @(
+        'ammo 12 0 100 50 0 47 0 2 6 48 1 49 1 50 1 0 0 0 0',
+        'ammo-overflow -32766 0 100 50 0 47 0 2 6 48 1 49 1 50 1 0 0 0 0',
+        'gem 0 8 101 60 0 47 0 2 8 64 1 55 1 52 1 48 1 0 0',
+        'gem-overflow 0 -32768 0 -32766 0 47 0 2 8 64 1 55 1 52 1 48 1 0 0'
+    )
     'ENERGY.OUT' = @('energizer-state', 'energizer 0 63 75 9 112 32 3 32 3 30 0 2 0 0 22 7 3 -2')
     'TORCH.OUT' = @(
         'torch-state',
@@ -3400,6 +3407,10 @@ try {
         (Join-Path $stageRoot 'MSGCEL.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production message timer comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-item-touch.js' `
+        (Join-Path $stageRoot 'ITEMDIF.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Ammo/Gem touch comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-blink-wall-tick.js' `
         (Join-Path $stageRoot 'BLINKPRB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
