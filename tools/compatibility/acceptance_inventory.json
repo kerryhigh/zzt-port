@@ -1981,17 +1981,27 @@
         "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
-        "tools/runtime-compat/oop_movement.c::test_message_video_write"
+        "tools/runtime-compat/oop_movement.c::test_message_video_write",
+        "tools/runtime-compat/oop_movement.c::run_scroll_touch_capture_checks",
+        "tools/runtime-compat/window_file_hints.c",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_title",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_open",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_close",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_classic_tick",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_jump_to_label"
       ],
       "test_fixture": [
         "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
         "tools/pascal-compat/compare-draw-surroundings-rng.js",
         "tools/pascal-compat/MSGTIK.PAS::ElementMessageTimerTick",
-        "tools/pascal-compat/compare-message-timer.js"
+        "tools/pascal-compat/compare-message-timer.js",
+        "tools/pascal-compat/SCROLLTH.PAS",
+        "tools/pascal-compat/compare-scroll-touch.js"
       ],
-      "oracle_output": "build/pascal-compat-verification/DRAWCEL.OUT (21,992 bytes, SHA-256 ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d) and DRAWRNG.OUT (279 bytes, SHA-256 67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005); MSGTIK.OUT (2,491 bytes, SHA-256 2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8) and MSGCEL.OUT (2,095 bytes, SHA-256 b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63); generated in ignored clean staging.",
-      "verification_result": "Partial D+DP: seven controlled DrawPlayerSurroundings seeds matched 1,736/1,736 ordered playfield writes and 6,958/6,958 event fields, plus 77/77 RNG/state fields. Seven message-timer cases matched 157/157 ordered row-24 writes and 642/642 event fields, including timer expiration and border redraw. No capture overflow or unexplained difference. The clean full suite passed 163 direct Pascal sessions, 87/87 configured comparisons, and E2-10 F01-F10 (238 checkpoints, 824821 state fields, 169 cycles). Gameplay-wide and Scroll/text-window title/body/label-jump/append/close-restore paths remain outstanding. No E2-10 fixture credit.",
-      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md",
+      "oracle_output": "build/pascal-compat-verification/DRAWCEL.OUT (21,992 bytes, SHA-256 ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d) and DRAWRNG.OUT (279 bytes, SHA-256 67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005); MSGTIK.OUT (2,491 bytes, SHA-256 2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8) and MSGCEL.OUT (2,095 bytes, SHA-256 b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63); generated in ignored clean staging; SCROLLTH.OUT (313 bytes, SHA-256 B855E2AEC16EBBE9E26EE074E73DB4896F62B7E4ECD4A3F6D2E89E994899A31C), SCROLLCE.OUT (212,997 bytes, SHA-256 EA6E0CF491B95C7025155F09659578721090A15670B188BD48A90A8DDF878DF2), and SCROLLSC.OUT (29,293 bytes, SHA-256 D78F8DB3A6040A62E14785C95532681CADAA84C17B50FEF34A92738835DFEAB2), generated in ignored clean staging.",
+      "verification_result": "Partial D+DP: existing DrawPlayerSurroundings and message-row evidence remains unchanged. The focused compiled-Pascal Scroll probe matched both title/line cases, 9,782/9,782 ordered in-window cell events (39,128/39,128 event fields), and all 8,000 final screen bytes including the Scroll removal draw. Runtime suite passed. The separate clean full runner attempt timed out at the existing SHORTRD DOSBox-X session before producing SHORTRD.OUT or reaching this probe; it is not counted as a successful full suite. Gameplay-wide draws, label jump, append, and broader close/restore paths remain outstanding. No E2-10 fixture credit; acceptance inventory remains frozen at 54 cases.",
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md",
       "required_evidence_classes": [
         "D",
         "DP"

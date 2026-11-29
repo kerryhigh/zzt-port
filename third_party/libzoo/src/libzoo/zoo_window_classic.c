@@ -35,7 +35,7 @@
 
 static int16_t window_x = 5;
 static int16_t window_y = 3;
-static int16_t window_width = 49;
+static int16_t window_width = 50;
 static int16_t window_height = 19;
 
 #define WINDOW_ANIM_MAX (window_height >> 1)
@@ -50,15 +50,12 @@ void zoo_window_set_position(int16_t x, int16_t y, int16_t width, int16_t height
 static void zoo_window_draw_title(zoo_text_window *window, zoo_state *state, uint8_t color, const char *title) {
 	int16_t i;
 	int16_t il = strlen(title);
-	int16_t is = window_x + ((window_width + 1 - il) >> 1);
+	int16_t is = window_x + ((window_width - il) / 2);
 
-	for (i = window_x + 2; i < (window_x + window_width - 2); i++) {
-		if (i >= is && i < (is+il)) {
-			state->d_video->func_write(state->d_video, i, window_y + 1, color, title[i - is]);
-		} else {
-			state->d_video->func_write(state->d_video, i, window_y + 1, color, ' ');
-		}
-	}
+	for (i = window_x + 2; i < (window_x + window_width - 3); i++)
+		state->d_video->func_write(state->d_video, i, window_y + 1, color, ' ');
+	for (i = 0; i < il; i++)
+		state->d_video->func_write(state->d_video, is + i, window_y + 1, color, (uint8_t) title[i]);
 }
 
 static const char draw_patterns[4][5] = {
@@ -83,7 +80,7 @@ void zoo_window_draw_pattern(zoo_state *state, int16_t x, int16_t y, int16_t wid
 }
 
 static ZOO_INLINE void zoo_window_draw_border(zoo_text_window *window, zoo_state *state, int16_t y, zoo_window_pattern_type ptype) {
-	zoo_window_draw_pattern(state, window_x, y, window_width, 0x0F, ptype);
+	zoo_window_draw_pattern(state, window_x, y, window_width - 1, 0x0F, ptype);
 }
 
 static void zoo_window_draw_string(zoo_state *state, int16_t x, int16_t y, uint8_t color, const char *text) {
@@ -100,9 +97,9 @@ static void zoo_window_draw_open(zoo_text_window *window, zoo_state *state) {
 	int16_t y2 = window_y + window_height - window->counter - 2;
 	int16_t y3 = window_y + window_height - window->counter - 1;
 
-	zoo_window_draw_border(window, state, y0, ZOO_WINDOW_PATTERN_TOP);
 	zoo_window_draw_border(window, state, y1, ZOO_WINDOW_PATTERN_INNER);
 	zoo_window_draw_border(window, state, y2, ZOO_WINDOW_PATTERN_INNER);
+	zoo_window_draw_border(window, state, y0, ZOO_WINDOW_PATTERN_TOP);
 	zoo_window_draw_border(window, state, y3, ZOO_WINDOW_PATTERN_BOTTOM);
 }
 
@@ -123,8 +120,8 @@ static void zoo_window_draw_open_all(zoo_text_window *window, zoo_state *state) 
 
 static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int16_t line_pos, bool no_formatting) {
 	int line_y;
-	int text_x, text_width;
-	int text_offset, text_color;
+	int text_x;
+	int text_color;
 	int i;
 	bool same_line;
 	bool is_boundary, draw_arrow = false, draw_view_hint = false;
@@ -133,16 +130,19 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 
 	line_y = (window_y + line_pos - window->line_pos) + (window_height >> 1) + 1;
 	same_line = line_pos == window->line_pos;
-	state->d_video->func_write(state->d_video, window_x + 2, line_y, same_line ? 0x1C : 0x1E, same_line ? '\xAF' : ' ');
-	state->d_video->func_write(state->d_video, window_x + window_width - 3, line_y, same_line ? 0x1C : 0x1E, same_line ? '\xAE' : ' ');
+	for (i = 0; i < (window_width - 5); i++) {
+		uint8_t character = ' ';
+		if (same_line && i == 0) character = '\xAF';
+		else if (same_line && i == (window_width - 6)) character = '\xAE';
+		state->d_video->func_write(state->d_video, window_x + 2 + i, line_y,
+			same_line ? 0x1C : 0x1E, character);
+	}
 
-	text_offset = 0;
 	text_color = 0x1E;
 	text_x = 0;
-	text_width = (window_width - 7);
 
 	str = zoo_window_line_at(window, line_pos);
-	if (str != NULL) {
+	if (str != NULL && !no_formatting) {
 		switch (str[0]) {
 			case '!':
 				tmp = strchr(str, ';');
@@ -159,10 +159,11 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 			case '$':
 				str++;
 				text_color = 0x1F;
-				// (window_width - 8 - strlen(str)) / 2
-				text_x = (text_width - 1 - strlen(str)) >> 1;
+				text_x = (window_width - 1 - (int) strlen(str)) / 2;
 				break;
 		}
+	} else if (str != NULL) {
+		text_color = 0x1E;
 	} else if (window->viewing_file && line_pos == -4) {
 		zoo_window_draw_string(state, window_x + 2, line_y, 0x1A, "   Use            to view text,");
 		zoo_window_draw_string(state, window_x + 2 + 7, line_y, 0x1F, "\x18 \x19, Enter");
@@ -174,19 +175,18 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 	}
 
 	if (str != NULL) {
-		for (i = -text_x - 1; i < (text_width - text_x); i++) {
-			if (draw_arrow && i == -3) {
- 				state->d_video->func_write(state->d_video, window_x + 4 + i + text_x, line_y, 0x1D, '\x10');
-			} else {
-				state->d_video->func_write(state->d_video, window_x + 4 + i + text_x, line_y, text_color,
-					(i >= 0 && i < strlen(str)) ? str[i] : ' ');
-			}
-		}
+		if (draw_arrow)
+			state->d_video->func_write(state->d_video, window_x + 6, line_y, 0x1D, '\x10');
+		for (i = 0; i < (int) strlen(str); i++)
+			state->d_video->func_write(state->d_video, window_x + 4 + text_x + i,
+				line_y, text_color, (uint8_t) str[i]);
 	} else if (!draw_view_hint) {
 		is_boundary = line_pos == -1 || line_pos == window->line_count;
-		for (i = 0; i < (window_width - 4); i++) {
-			state->d_video->func_write(state->d_video, window_x + 2 + i, line_y, text_color,
-				(is_boundary && ((i % 5) == 4)) ? '\x07' : ' ');
+		if (is_boundary) {
+			for (i = 0; i < (window_width - 5); i++) {
+				state->d_video->func_write(state->d_video, window_x + 2 + i, line_y, text_color,
+					((i % 5) == 4) ? '\x07' : ' ');
+			}
 		}
 	}
 
@@ -201,11 +201,11 @@ static void zoo_window_draw_text(zoo_text_window *window, zoo_state *state, bool
 }
 
 static void zoo_window_draw_close(zoo_text_window *window, zoo_state *state) {
-	int16_t ix, iy;
+	int16_t iy;
 	int16_t y0, y1;
 
-	// draw line at counter + 1
-	iy = window->counter + 1;
+	// Pascal writes and then restores the same row pair per close frame.
+	iy = window->counter;
 	if (iy <= WINDOW_ANIM_MAX) {
 		y0 = window_y + iy;
 		y1 = window_y + window_height - iy - 1;
@@ -214,7 +214,6 @@ static void zoo_window_draw_close(zoo_text_window *window, zoo_state *state) {
 		zoo_window_draw_border(window, state, y1, ZOO_WINDOW_PATTERN_BOTTOM);
 	}
 
-	// restore line at counter
 	iy = window->counter;
 	zoo_restore_display(state, window->screen_copy, window_width, window_height,
 		0, iy, window_width, 1, window_x, window_y + iy);

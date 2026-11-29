@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 #include "zoo_internal.h"
 #include "zoo_editor_brd.h"
@@ -71,6 +72,17 @@ static bool message_row_event_capture_enabled;
 static int16_t blink_wall_tick_outputs[2 * 21];
 static int16_t scroll_tick_outputs[256 * 2];
 static int16_t scroll_touch_outputs[2 * 155];
+#define SCROLL_WINDOW_CELL_CAPACITY 8192
+#define SCROLL_WINDOW_CELL_STRIDE (2 + (SCROLL_WINDOW_CELL_CAPACITY * 4))
+static int16_t scroll_window_cell_outputs[2 * SCROLL_WINDOW_CELL_STRIDE];
+static uint8_t scroll_window_screen_outputs[2 * 80 * 25 * 2];
+static uint8_t scroll_window_screen[80 * 25 * 2];
+static uint8_t scroll_window_initial_screen[80 * 25 * 2];
+static uint8_t scroll_window_display_copy[50 * 19 * 2];
+static int scroll_window_cell_count;
+static int scroll_window_cell_overflow;
+static int scroll_window_case_index;
+static bool scroll_window_capture_enabled;
 static int16_t player_movement_outputs[4 * 17];
 static int16_t player_shoot_outputs[5 * 24];
 static int16_t player_key_outputs[2 * 12];
@@ -234,6 +246,24 @@ static int16_t test_creature_random(zoo_state *test_state, int16_t max) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (scroll_window_capture_enabled) {
+		int case_base = scroll_window_case_index * SCROLL_WINDOW_CELL_STRIDE;
+		if (x >= 0 && x < 80 && y >= 0 && y < 25) {
+			int offset = ((int) y * 80 + x) * 2;
+			scroll_window_screen[offset] = color;
+			scroll_window_screen[offset + 1] = character;
+		}
+		if (scroll_window_cell_count < SCROLL_WINDOW_CELL_CAPACITY) {
+			int base = 2 + (scroll_window_cell_count * 4);
+			scroll_window_cell_outputs[case_base + base] = x;
+			scroll_window_cell_outputs[case_base + base + 1] = y;
+			scroll_window_cell_outputs[case_base + base + 2] = color;
+			scroll_window_cell_outputs[case_base + base + 3] = character;
+			scroll_window_cell_count++;
+		} else {
+			scroll_window_cell_overflow = 1;
+		}
+	}
 	if (draw_surroundings_cell_capture_enabled) {
 		if (draw_surroundings_cell_event_count < DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY) {
 			int offset = draw_surroundings_cell_event_count * 4;
@@ -293,6 +323,87 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	#endif
 	video_write_count++;
 }
+
+static void test_video_read(zoo_video_driver *driver, int16_t x, int16_t y,
+	uint8_t *color, uint8_t *character) {
+	(void) driver;
+	if (x < 0 || x >= 80 || y < 0 || y >= 25) {
+		*color = 0;
+		*character = 0;
+		return;
+	}
+	*color = scroll_window_screen[((int) y * 80 + x) * 2];
+	*character = scroll_window_screen[((int) y * 80 + x) * 2 + 1];
+}
+
+static void *test_video_store_display(zoo_video_driver *driver, int16_t x, int16_t y,
+	int16_t width, int16_t height) {
+	int16_t ix, iy;
+	uint8_t *dst = scroll_window_display_copy;
+	if (width != 50 || height != 19) return NULL;
+	for (iy = 0; iy < height; iy++) {
+		for (ix = 0; ix < width; ix++, dst += 2) {
+			test_video_read(driver, x + ix, y + iy, dst, dst + 1);
+		}
+	}
+	return scroll_window_display_copy;
+}
+
+#ifndef ZZT_INTEGRATED_GAMEPLAY_ONLY
+/*
+ * Test-only screen storage adapters. These mirror the default func_read/
+ * func_write paths in zoo.c's zoo_store_display/zoo_restore_display helpers;
+ * the window state machine and draw routines below are included directly from
+ * LibZoo. They isolate the oracle from a host display device.
+ */
+void *zoo_store_display(zoo_state *test_state, int16_t x, int16_t y,
+	int16_t width, int16_t height) {
+	int16_t ix, iy;
+	uint8_t *data, *dp;
+	if (test_state->d_video->func_store_display != NULL) {
+		return test_state->d_video->func_store_display(test_state->d_video, x, y, width, height);
+	}
+	if (test_state->d_video->func_read == NULL) return NULL;
+	data = malloc(width * height * 2);
+	if (data == NULL) return NULL;
+	dp = data;
+	for (iy = 0; iy < height; iy++) {
+		for (ix = 0; ix < width; ix++, dp += 2) {
+			test_state->d_video->func_read(test_state->d_video, x + ix, y + iy, dp, dp + 1);
+		}
+	}
+	return data;
+}
+
+void zoo_restore_display(zoo_state *test_state, void *data, int16_t width, int16_t height,
+	int16_t srcx, int16_t srcy, int16_t srcwidth, int16_t srcheight, int16_t dstx, int16_t dsty) {
+	int16_t ix, iy;
+	uint8_t *data8;
+	if (test_state->d_video->func_restore_display != NULL) {
+		return test_state->d_video->func_restore_display(test_state->d_video, data, width, height,
+			srcx, srcy, srcwidth, srcheight, dstx, dsty);
+	}
+	if (data != NULL && test_state->d_video->func_write != NULL) {
+		data8 = ((uint8_t *) data) + (srcy * width * 2) + (srcx * 2);
+		for (iy = 0; iy < srcheight; iy++) {
+			for (ix = 0; ix < srcwidth; ix++, data8 += 2) {
+				test_state->d_video->func_write(test_state->d_video, dstx + ix, dsty + iy, data8[0], data8[1]);
+			}
+		}
+	} else {
+		for (iy = 1; iy <= srcheight; iy++) {
+			for (ix = 1; ix <= srcwidth; ix++) {
+				zoo_board_draw_tile(test_state, dstx + ix, dsty + iy);
+			}
+		}
+	}
+}
+
+void zoo_free_display(zoo_state *test_state, void *data) {
+	(void) test_state;
+	if (data != NULL && data != scroll_window_display_copy) free(data);
+}
+#endif
 
 static void test_transporter_tick_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
@@ -386,6 +497,10 @@ void zoo_board_change(zoo_state *test_state, int16_t board_id) {
 #include "../../third_party/libzoo/src/libzoo/zoo_window.c"
 #undef zoo_window_append_pascal
 #undef zoo_window_append
+
+#define zoo_window_open zoo_window_open_classic_actual
+#include "../../third_party/libzoo/src/libzoo/zoo_window_classic.c"
+#undef zoo_window_open
 
 void zoo_window_append(zoo_text_window *window, const char *text) {
 	capture_window_append(text);
@@ -2224,12 +2339,40 @@ int32_t run_scroll_touch_capture_checks(void) {
 	int16_t dx = 0;
 	int16_t dy = 0;
 	int case_index;
+	/* Pascal ZZT initializes (5,3,50,18); LibZoo stores width cells and
+	 * height+1 rows but draws width-1 visible cells for the same geometry. */
+	zoo_window_set_position(5, 3, 50, 19);
 
 	for (case_index = 0; case_index < 2; case_index++) {
 		int16_t *out = scroll_touch_outputs + (case_index * 155);
+		int16_t *cell_out = scroll_window_cell_outputs + (case_index * SCROLL_WINDOW_CELL_STRIDE);
+		zoo_tick_retval tick_result;
+		int frame;
 		int title_length;
+		int window_line_count;
+		char window_title[51];
 		int i;
 		reset_movement_state(scripts[case_index]);
+		video.func_write = test_video_write;
+		video.func_read = test_video_read;
+		video.func_store_display = test_video_store_display;
+		state.d_video = &video;
+		for (i = 0; i < 25; i++) {
+			int x;
+			for (x = 0; x < 80; x++) {
+				int offset = (i * 80 + x) * 2;
+				uint8_t character = (uint8_t) (x * 17 + i * 7);
+				uint8_t color = (uint8_t) (x * 3 + i * 5);
+				scroll_window_screen[offset] = color;
+				scroll_window_screen[offset + 1] = character;
+				scroll_window_initial_screen[offset] = color;
+				scroll_window_initial_screen[offset + 1] = character;
+			}
+		}
+		memset(cell_out, 0, SCROLL_WINDOW_CELL_STRIDE * sizeof(*cell_out));
+		scroll_window_cell_count = 0;
+		scroll_window_cell_overflow = 0;
+		scroll_window_case_index = case_index;
 		state.board.tiles[10][10].element = ZOO_E_SCROLL;
 		memset(scroll_touch_lines, 0, sizeof(scroll_touch_lines));
 		scroll_touch_line_count = 0;
@@ -2241,11 +2384,48 @@ int32_t run_scroll_touch_capture_checks(void) {
 		if (scroll_touch_line_count != 2
 			|| strcmp(scroll_touch_lines[0], "First line") != 0
 			|| strcmp(scroll_touch_lines[1], "Second line") != 0) return 5 + case_index;
+		window_line_count = state.object_window.line_count;
 		title_length = (int) strlen(state.object_window.title);
-		*out++ = state.object_window.line_count;
+		memcpy(window_title, state.object_window.title, (size_t) title_length + 1);
+		if (!state.object_window_request) return 7 + case_index;
+		state.object_window.state = 0;
+		state.object_window.counter = 0;
+		state.object_window.disable_transitions = false;
+		scroll_window_capture_enabled = true;
+		for (frame = 0; frame < 32 && state.object_window.state != 2; frame++) {
+			tick_result = zoo_window_classic_tick(&state, &state.object_window);
+			if (tick_result != RETURN_NEXT_FRAME) return 9 + case_index;
+		}
+		if (state.object_window.state != 2) return 11 + case_index;
+		zoo_input_action_down(&state.input, ZOO_ACTION_CANCEL);
+		tick_result = zoo_window_classic_tick(&state, &state.object_window);
+		if (tick_result != RETURN_NEXT_FRAME || state.object_window.state != 3) return 13 + case_index;
+		for (frame = 0; frame < 32; frame++) {
+			tick_result = zoo_window_classic_tick(&state, &state.object_window);
+			if (tick_result == EXIT) break;
+			if (tick_result != RETURN_NEXT_FRAME) return 15 + case_index;
+		}
+		if (frame >= 32) return 31 + case_index;
+		if (tick_result != EXIT) return 33 + case_index;
+		/* Resume the real Scroll touch callback after the classic modal exits. */
+		state.call_stack.state = 1;
+		zoo_element_defs[ZOO_E_SCROLL].touch_func(&state, 10, 10, 0, &dx, &dy);
+		if (state.call_stack.state != 0) return 19 + case_index;
+		scroll_window_capture_enabled = false;
+		if (scroll_window_cell_overflow) return 21 + case_index;
+		cell_out[0] = (int16_t) scroll_window_cell_count;
+		cell_out[1] = (int16_t) scroll_window_cell_overflow;
+		for (i = 0; i < 4000; i++) {
+			int cell_index = i >> 1;
+			if (cell_index != ((9 * 80) + 9)
+				&& scroll_window_screen[i] != scroll_window_initial_screen[i]) return 23 + case_index;
+			scroll_window_screen_outputs[case_index * 4000 + i] =
+				(i % 2 == 0) ? scroll_window_screen[i + 1] : scroll_window_screen[i - 1];
+		}
+		*out++ = window_line_count;
 		*out++ = title_length;
 		for (i = 0; i < 50; i++)
-			*out++ = (i < title_length) ? (uint8_t) state.object_window.title[i] : 0;
+			*out++ = (i < title_length) ? (uint8_t) window_title[i] : 0;
 		*out++ = scroll_touch_line_count;
 		for (i = 0; i < 2; i++) {
 			int line_length = (int) strlen(scroll_touch_lines[i]);
@@ -2260,6 +2440,14 @@ int32_t run_scroll_touch_capture_checks(void) {
 
 uint32_t scroll_touch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) scroll_touch_outputs;
+}
+
+uint32_t scroll_window_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) scroll_window_cell_outputs;
+}
+
+uint32_t scroll_window_screen_output_ptr(void) {
+	return (uint32_t) (uintptr_t) scroll_window_screen_outputs;
 }
 
 static void reset_bear_state(int16_t player_x, int16_t player_y, int16_t bear_x,

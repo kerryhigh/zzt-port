@@ -32,6 +32,7 @@ def main() -> None:
     integrated_fixtures = integrated_fixture_manifest.get("fixtures", [])
     required_fixture_count = integrated_fixture_manifest.get("required_fixture_count", 0)
     runner = run.get("verification", {})
+    development_attempt = runner.get("current_development_attempt", {})
     integrated = runner.get("integrated_replay", {})
     current_fixture_results = {
         item.get("fixture_id"): item
@@ -384,7 +385,7 @@ def main() -> None:
         "",
         "## Latest verification record",
         "",
-        f"- Latest full Pascal-runner attempt: exit code {runner.get('latest_attempt', {}).get('full_pascal_runner_exit_code', 'not recorded')}; {runner.get('latest_attempt', {}).get('status', 'not recorded').rstrip().rstrip('.')}"
+        f"- Last completed full Pascal-runner record: exit code {runner.get('latest_attempt', {}).get('full_pascal_runner_exit_code', 'not recorded')}; {runner.get('latest_attempt', {}).get('status', 'not recorded').rstrip().rstrip('.')}"
         + (f". {runner['latest_attempt']['failure']}" if runner.get('latest_attempt', {}).get('failure') else "."),
         f"- Latest integrated Pascal differential `{latest_integrated.get('fixture_id', 'not recorded')}`: exit {runner.get('latest_attempt', {}).get('integrated_differential_exit_code', 'not recorded')}; {latest_integrated.get('state_fields_compared', 'not recorded')} snapshot fields, {latest_integrated.get('sound_events', 'not recorded')} logical sound events, {latest_integrated.get('cell_writes', 'not recorded')} ordered playfield cell writes, {latest_integrated.get('generated_save_stable_bytes_matched', 'not recorded')}/{latest_integrated.get('generated_save_stable_bytes_total', 'not recorded')} generated-save stable bytes, and {latest_integrated.get('roundtrip_stable_bytes_matched', 'not recorded')}/{latest_integrated.get('roundtrip_stable_bytes_total', 'not recorded')} loaded-file round-trip stable bytes matched.",
         f"- Toolchain: {runner.get('toolchain', {}).get('pascal', 'not recorded')}; {runner.get('toolchain', {}).get('dosbox_x', 'DOSBox-X version not recorded')}.",
@@ -392,6 +393,21 @@ def main() -> None:
         f"- Source revision: LibZoo baseline `{inv['baseline']['libzoo_commit']}`; local LibZoo overlay `{runner.get('libzoo_local_commit', 'not recorded')}`; Pascal source hashes in the manifest; tested local root revision: `{runner.get('root_revision', 'not yet recorded')}`; published GitHub mirror: {published_revision_display}.",
         f"- Last completed full Pascal suite exit code: {runner.get('pascal_exit_code', 'not recorded')}; command recorded: `{runner.get('command', 'not recorded')}`.",
         f"- Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).",
+    ])
+    if development_attempt:
+        scroll = development_attempt.get("focused_scroll_text_window", {})
+        full_attempt = development_attempt.get("latest_full_clean_runner_attempt", {})
+        runtime = development_attempt.get("runtime_suite", {})
+        lines.extend([
+            "",
+            "### Current development attempt",
+            "",
+            f"- Focused `{development_attempt.get('acceptance_case', 'unclassified')}` verification: {scroll.get('title_line_cases_matched', 'not recorded')}/{scroll.get('title_line_cases_total', 'not recorded')} title-line cases; {scroll.get('ordered_in_window_cell_events_matched', 'not recorded')}/{scroll.get('ordered_in_window_cell_events_total', 'not recorded')} ordered cell events ({scroll.get('event_fields_matched', 'not recorded')}/{scroll.get('event_fields_total', 'not recorded')} fields); {scroll.get('final_screen_bytes_matched', 'not recorded')}/{scroll.get('final_screen_bytes_total', 'not recorded')} final screen bytes. Result: {scroll.get('result', 'not recorded')} (supplemental {development_attempt.get('classification', 'evidence class not recorded')}; no E2-10 credit).",
+            f"- Runtime suite: {runtime.get('result', 'not recorded')} (exit code {runtime.get('exit_code', 'not recorded')}).",
+            f"- Fresh full Pascal runner: {full_attempt.get('status', 'not recorded')}; {full_attempt.get('observed_failure', 'no failure details recorded')} This attempt is excluded from completed-run totals.",
+            f"- Last completed full clean run remains `{development_attempt.get('last_completed_full_clean_suite', {}).get('source_revision', 'not recorded')}`: {development_attempt.get('last_completed_full_clean_suite', {}).get('direct_pascal_sessions', 'not recorded')} direct sessions, {development_attempt.get('last_completed_full_clean_suite', {}).get('direct_comparisons_passed', 'not recorded')}/{development_attempt.get('last_completed_full_clean_suite', {}).get('direct_comparisons_configured', 'not recorded')} comparisons, and {development_attempt.get('last_completed_full_clean_suite', {}).get('integrated_fixtures_completed', 'not recorded')}/10 fixtures. It predates the current Scroll changes.",
+        ])
+    lines.extend([
         "",
         "## Recent progress (latest 8 recorded entries)",
         "",

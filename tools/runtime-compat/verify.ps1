@@ -332,6 +332,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_blink_wall_tick_capture_checks', '-Wl,--export=blink_wall_tick_output_ptr',
 	'-Wl,--export=run_scroll_tick_capture_checks', '-Wl,--export=scroll_tick_output_ptr',
 	'-Wl,--export=run_scroll_touch_capture_checks', '-Wl,--export=scroll_touch_output_ptr',
+	'-Wl,--export=scroll_window_cell_output_ptr', '-Wl,--export=scroll_window_screen_output_ptr',
 	'-Wl,--export=run_ruffian_tick_capture_checks', '-Wl,--export=ruffian_tick_output_ptr',
 	'-Wl,--export=run_bear_tick_capture_checks', '-Wl,--export=bear_tick_output_ptr',
 	'-Wl,--export=run_shark_tick_capture_checks', '-Wl,--export=shark_tick_output_ptr',

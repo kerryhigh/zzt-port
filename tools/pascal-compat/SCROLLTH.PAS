@@ -3,15 +3,47 @@ program ScrollTouchTitleProbe;
 uses Crt, Video, GameVars, Elements, Game, Sounds, TxtWind;
 var
 	output: text;
+	cellOutput: text;
+	screenOutput: text;
 	capturedTitle: string[50];
 	capturedLines: array[1 .. 2] of string[50];
 	titleWriteCount: integer;
 	lineCaptureCount: integer;
+	cellCaptureCount: integer;
+	cellCaptureOverflow: boolean;
+	cellCaptureEnabled: boolean;
+	screenRestoreMismatch: boolean;
+	captureCaseLabel: string[10];
+	initialScreen: array[0 .. 3999] of byte;
 	deltaX, deltaY: integer;
 	script: string[255];
 {$F+}
-procedure CaptureWrite(x, y, color: byte; text: TVideoLine);
+procedure CaptureCell(x, y, color, ch: byte);
+var
+	offset: integer;
 begin
+	if (x < 80) and (y < 25) then begin
+		offset := (y * 80 + x) * 2;
+		VideoProbeScreen[offset] := ch;
+		VideoProbeScreen[offset + 1] := color;
+	end;
+	if cellCaptureEnabled
+		and (x >= TextWindowX) and (x < TextWindowX + TextWindowWidth)
+		and (y >= TextWindowY) and (y <= TextWindowY + TextWindowHeight) then begin
+		if cellCaptureCount < 8192 then begin
+			cellCaptureCount := cellCaptureCount + 1;
+			WriteLn(cellOutput, captureCaseLabel, ' ', x, ' ', y, ' ', color, ' ', ch);
+		end else
+			cellCaptureOverflow := true;
+	end;
+end;
+
+procedure CaptureWrite(x, y, color: byte; text: TVideoLine);
+var
+	i: integer;
+begin
+	for i := 1 to Length(text) do
+		CaptureCell(x + i - 1, y, color, Ord(text[i]));
 	if (y = TextWindowY + 1) and (color = $1E) and (Length(text) <> 0) then begin
 		capturedTitle := text;
 		titleWriteCount := titleWriteCount + 1;
@@ -23,6 +55,42 @@ begin
 			capturedLines[lineCaptureCount] := text;
 	end;
 end;
+
+procedure ResetVirtualScreen;
+var
+	x, y, offset: integer;
+begin
+	for y := 0 to 24 do
+		for x := 0 to 79 do begin
+			offset := (y * 80 + x) * 2;
+			VideoProbeScreen[offset] := (x * 17 + y * 7) mod 256;
+			VideoProbeScreen[offset + 1] := (x * 3 + y * 5) mod 256;
+		end;
+	Move(VideoProbeScreen, initialScreen, SizeOf(VideoProbeScreen));
+end;
+
+procedure WriteCaptureFiles(labelText: string);
+var
+	x, y, offset: integer;
+begin
+	if cellCaptureOverflow then Halt(5);
+	WriteLn(cellOutput, 'END ', labelText, ' ', cellCaptureCount);
+	for y := 0 to 24 do begin
+		Write(screenOutput, labelText, ' ', y);
+		for x := 0 to 79 do begin
+			offset := (y * 80 + x) * 2;
+			Write(screenOutput, ' ', VideoProbeScreen[offset], ' ', VideoProbeScreen[offset + 1]);
+		end;
+		WriteLn(screenOutput);
+	end;
+	for y := TextWindowY to TextWindowY + TextWindowHeight do
+		for x := TextWindowX to TextWindowX + TextWindowWidth - 1 do begin
+			offset := (y * 80 + x) * 2;
+			if (VideoProbeScreen[offset] <> initialScreen[offset])
+				or (VideoProbeScreen[offset + 1] <> initialScreen[offset + 1]) then
+				screenRestoreMismatch := true;
+		end;
+end;
 {$F-}
 procedure RunCase(labelText: string; scriptText: string);
 var
@@ -31,7 +99,8 @@ var
 begin
 	WorldCreate;
 	VideoWriteText := CaptureWrite;
-	TextWindowInit(14, 4, 50, 16);
+	VideoProbeEnabled := true;
+	TextWindowInit(5, 3, 50, 18);
 	Board.StatCount := 1;
 	Board.Stats[1].X := 10;
 	Board.Stats[1].Y := 10;
@@ -54,7 +123,14 @@ begin
 	capturedLines[2] := '';
 	deltaX := 2;
 	deltaY := -1;
+	ResetVirtualScreen;
+	cellCaptureCount := 0;
+	cellCaptureOverflow := false;
+	captureCaseLabel := labelText;
+	cellCaptureEnabled := true;
 	ElementDefs[E_SCROLL].TouchProc(10, 10, 0, deltaX, deltaY);
+	cellCaptureEnabled := false;
+	VideoProbeEnabled := false;
 	if titleWriteCount = 0 then Halt(2);
 	if lineCaptureCount <> 2 then Halt(3);
 	Write(output, labelText, ' ', Length(capturedTitle));
@@ -68,10 +144,12 @@ begin
 	end;
 	WriteLn(output, ' ', titleWriteCount, ' ', Board.StatCount, ' ',
 		Board.Tiles[10][10].Element, ' ', deltaX, ' ', deltaY);
+	WriteCaptureFiles(labelText);
 end;
 
 begin
 	VideoWriteText := CaptureWrite;
+	VideoProbeEnabled := false;
 	TextWindowInit(14, 4, 50, 16);
 	TickSpeed := 4;
 	New(IoTmpBuf);
@@ -80,10 +158,18 @@ begin
 	SoundCurrentPriority := -1;
 	SoundIsPlaying := false;
 	SoundBuffer := '';
+	screenRestoreMismatch := false;
 	Assign(output, 'SCROLLTH.OUT');
+	Assign(cellOutput, 'SCROLLCE.OUT');
+	Assign(screenOutput, 'SCROLLSC.OUT');
 	Rewrite(output);
+	Rewrite(cellOutput);
+	Rewrite(screenOutput);
 	RunCase('default', 'First line'#13'Second line'#13);
 	RunCase('override', '@Scroll custom title'#13'First line'#13'Second line'#13);
 	Close(output);
+	Close(cellOutput);
+	Close(screenOutput);
+	if screenRestoreMismatch then Halt(6);
 	Dispose(IoTmpBuf);
 end.

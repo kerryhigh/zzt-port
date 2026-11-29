@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 
-const [pascalPath, wasmPath] = process.argv.slice(2);
-if (!pascalPath || !wasmPath) {
-  throw new Error('Usage: node compare-scroll-touch.js SCROLLTH.OUT oop_movement.wasm');
+const [pascalPath, pascalCellsPath, pascalScreenPath, wasmPath] = process.argv.slice(2);
+if (!pascalPath || !pascalCellsPath || !pascalScreenPath || !wasmPath) {
+  throw new Error('Usage: node compare-scroll-touch.js SCROLLTH.OUT SCROLLCEL.OUT SCROLLSCR.OUT oop_movement.wasm');
 }
 
 const cases = [
@@ -42,16 +42,113 @@ function parsePascalRow(row, expectedCase) {
 
 const pascalValues = rows.map((row, i) => parsePascalRow(row, cases[i]));
 
+const cellRows = fs.readFileSync(pascalCellsPath, 'ascii').trim().split(/\r?\n/);
+const caseNames = new Set(cases.map((testCase) => testCase.name));
+const eventsByCase = new Map(cases.map((testCase) => [testCase.name, []]));
+const completedCases = new Map();
+for (const row of cellRows) {
+  const parts = row.trim().split(/\s+/);
+  const first = parts.shift();
+  if (first === 'END') {
+    const name = parts.shift();
+    const count = Number(parts.shift());
+    const events = eventsByCase.get(name);
+    if (!events || completedCases.has(name) || !Number.isInteger(count)
+      || count !== events.length || parts.length !== 0) {
+      throw new Error(`Malformed Turbo Pascal Scroll cell-case terminator: ${row}`);
+    }
+    completedCases.set(name, count);
+    continue;
+  }
+  const name = first;
+  const events = eventsByCase.get(name);
+  const values = parts.map(Number);
+  if (!events || completedCases.has(name) || values.length !== 4
+    || values.some((value) => !Number.isInteger(value) || value < 0 || value > 255)) {
+    throw new Error(`Malformed Turbo Pascal Scroll cell event: ${row}`);
+  }
+  events.push(values);
+}
+if (completedCases.size !== cases.length || [...caseNames].some((name) => !completedCases.has(name))) {
+  throw new Error(`Turbo Pascal Scroll cell output closed ${completedCases.size}/${cases.length} cases`);
+}
+const pascalCellEvents = cases.map((testCase) => {
+  const events = eventsByCase.get(testCase.name);
+  return { count: completedCases.get(testCase.name), values: events.flat() };
+});
+
+const screenRows = fs.readFileSync(pascalScreenPath, 'ascii').trim().split(/\r?\n/);
+if (screenRows.length !== cases.length * 25) {
+  throw new Error(`Turbo Pascal Scroll screen output should contain ${cases.length * 25} rows; got ${screenRows.length}`);
+}
+const pascalScreens = cases.map((testCase, caseIndex) => {
+  const bytes = [];
+  for (let y = 0; y < 25; y++) {
+    const parts = screenRows[caseIndex * 25 + y].trim().split(/\s+/);
+    const name = parts.shift();
+    const rowY = Number(parts.shift());
+    const rowBytes = parts.map(Number);
+    if (name !== testCase.name || rowY !== y || rowBytes.length !== 160
+      || rowBytes.some((value) => !Number.isInteger(value) || value < 0 || value > 255)) {
+      throw new Error(`Malformed Turbo Pascal Scroll screen ${testCase.name} row ${y}`);
+    }
+    bytes.push(...rowBytes);
+  }
+  return bytes;
+});
+
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
-  const instance = await WebAssembly.instantiate(module, {
-    env: new Proxy({}, { get: () => () => 0 })
+  let instance;
+  let heapTop = 8 * 1024 * 1024;
+  const allocations = new Map();
+  const malloc = (size) => {
+    const length = Math.max(1, Number(size) >>> 0);
+    const pointer = heapTop;
+    heapTop = (heapTop + length + 7) & ~7;
+    if (heapTop > 15 * 1024 * 1024) return 0;
+    allocations.set(pointer, length);
+    return pointer;
+  };
+  const environment = new Proxy({}, {
+    get: (_target, name) => {
+      if (name === 'malloc') return malloc;
+      if (name === 'free') return (pointer) => { allocations.delete(Number(pointer)); };
+      if (name === 'realloc') return (pointer, size) => {
+        pointer = Number(pointer);
+        const length = Math.max(1, Number(size) >>> 0);
+        if (!pointer) return malloc(length);
+        const oldLength = allocations.get(pointer) || 0;
+        if (length <= oldLength) {
+          allocations.set(pointer, length);
+          return pointer;
+        }
+        const nextPointer = malloc(length);
+        if (!nextPointer) return 0;
+        if (instance) {
+          new Uint8Array(instance.exports.memory.buffer).copyWithin(
+            nextPointer, pointer, pointer + oldLength
+          );
+        }
+        return nextPointer;
+      };
+      return () => 0;
+    }
   });
+  instance = await WebAssembly.instantiate(module, { env: environment });
   const status = instance.exports.run_scroll_touch_capture_checks();
   if (status !== 0) throw new Error(`Production Scroll touch capture returned ${status}`);
 
   const pointer = instance.exports.scroll_touch_output_ptr();
   const production = new Int16Array(instance.exports.memory.buffer, pointer, 2 * 155);
+  const cellPointer = instance.exports.scroll_window_cell_output_ptr();
+  const cellStride = 2 + (8192 * 4);
+  const productionCells = new Int16Array(instance.exports.memory.buffer, cellPointer, 2 * cellStride);
+  const screenPointer = instance.exports.scroll_window_screen_output_ptr();
+  const productionScreens = new Uint8Array(instance.exports.memory.buffer, screenPointer, 2 * 4000);
+  let totalCellEvents = 0;
+  let totalCellFields = 0;
+  let comparedScreenFields = 0;
   for (let caseIndex = 0; caseIndex < cases.length; caseIndex++) {
     const base = caseIndex * 155;
     const expected = pascalValues[caseIndex];
@@ -85,9 +182,63 @@ const pascalValues = rows.map((row, i) => parsePascalRow(row, cases[i]));
       }
       lineOffset += 50;
     }
+
+    const cellBase = caseIndex * cellStride;
+    const expectedCells = pascalCellEvents[caseIndex];
+    const productionCount = productionCells[cellBase];
+    const productionOverflow = productionCells[cellBase + 1];
+    if (productionOverflow !== 0) {
+      throw new Error(`Production Scroll text-window cell capture overflowed in case ${cases[caseIndex].name}`);
+    }
+    const fieldNames = ['x', 'y', 'color', 'character'];
+    for (let eventIndex = 0; eventIndex < Math.min(productionCount, expectedCells.count); eventIndex++) {
+      for (let fieldIndex = 0; fieldIndex < 4; fieldIndex++) {
+        const expected = expectedCells.values[eventIndex * 4 + fieldIndex];
+        const actual = productionCells[cellBase + 2 + eventIndex * 4 + fieldIndex];
+        if (actual !== expected) {
+          throw new Error(`Scroll text-window case ${cases[caseIndex].name} first cell-event difference at event ${eventIndex + 1}, ${fieldNames[fieldIndex]}: production ${actual}, Turbo Pascal ${expected}`);
+        }
+      }
+    }
+    if (productionCount !== expectedCells.count) {
+      throw new Error(`Scroll text-window case ${cases[caseIndex].name} event count differs after ${Math.min(productionCount, expectedCells.count)} matching events: production ${productionCount}, Turbo Pascal ${expectedCells.count}`);
+    }
+    totalCellEvents += expectedCells.count;
+    totalCellFields += expectedCells.values.length;
+
+    const screenBase = caseIndex * 4000;
+    const expectedScreen = pascalScreens[caseIndex];
+    for (let byteIndex = 0; byteIndex < 4000; byteIndex++) {
+      const actual = productionScreens[screenBase + byteIndex];
+      const expected = expectedScreen[byteIndex];
+      const cellIndex = byteIndex >> 1;
+      const x = cellIndex % 80;
+      const y = Math.floor(cellIndex / 80);
+      const baseline = (byteIndex % 2 === 0)
+        ? ((x * 17 + y * 7) & 0xff)
+        : ((x * 3 + y * 5) & 0xff);
+      if (x === 9 && y === 9) {
+        const expectedRemoval = (byteIndex % 2 === 0) ? 32 : 15;
+        if (actual !== expectedRemoval) {
+          throw new Error(`Production Scroll removal draw differs at ${x},${y} byte ${byteIndex % 2}: got ${actual}, expected ${expectedRemoval}`);
+        }
+        if (expected !== expectedRemoval) {
+          throw new Error(`Turbo Pascal Scroll-touch fixture did not draw the consumed scroll tile at ${x},${y}: byte ${byteIndex % 2} was ${expected}, expected ${expectedRemoval}`);
+        }
+        comparedScreenFields++;
+        continue;
+      }
+      if (actual !== expected) {
+        throw new Error(`Scroll text-window case ${cases[caseIndex].name} final framebuffer differs at byte ${byteIndex}: production ${actual}, Turbo Pascal ${expected}`);
+      }
+      if (actual !== baseline) {
+        throw new Error(`Scroll text-window case ${cases[caseIndex].name} did not restore initial cell ${x},${y} byte ${byteIndex % 2}: got ${actual}, expected ${baseline}`);
+      }
+      comparedScreenFields++;
+    }
   }
 
-  console.log('Turbo Pascal versus production Scroll touch: both rendered lines, the default Scroll title, and the @ title override match.');
+  console.log(`Turbo Pascal versus production Scroll text-window: ${cases.length}/${cases.length} title/line cases matched; ${totalCellEvents}/${totalCellEvents} ordered in-window cell events (${totalCellFields}/${totalCellFields} fields) matched; ${comparedScreenFields}/${comparedScreenFields} final screen bytes matched, including the Scroll removal draw.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

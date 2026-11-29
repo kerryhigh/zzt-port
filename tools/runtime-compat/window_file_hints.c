@@ -79,6 +79,7 @@ static int captured_matches_expected_row(int y) {
 }
 
 int run_window_file_hint_checks(void) {
+	int i;
 	reset_capture();
 	window.viewing_file = true;
 	window.line_pos = 0;
@@ -88,16 +89,14 @@ int run_window_file_hint_checks(void) {
 
 	/* Pascal writes the empty side markers first, then overlays the two colored strings. */
 	zoo_window_draw_line(&window, &state, -4, false);
-	expected_write(7, 9, 0x1E, ' ');
-	expected_write(51, 9, 0x1E, ' ');
+	for (i = 0; i < 45; i++) expected_write(7 + i, 9, 0x1E, ' ');
 	expected_string(7, 9, 0x1A, "   Use            to view text,");
 	expected_string(14, 9, 0x1F, "\x18 \x19, Enter");
 	if (!captured_matches_expected_row(9)) return 1;
 
 	reset_capture();
 	zoo_window_draw_line(&window, &state, -3, false);
-	expected_write(7, 10, 0x1E, ' ');
-	expected_write(51, 10, 0x1E, ' ');
+	for (i = 0; i < 45; i++) expected_write(7 + i, 10, 0x1E, ' ');
 	expected_string(8, 10, 0x1A, "                 to print.");
 	expected_string(19, 10, 0x1F, "Alt-P");
 	if (!captured_matches_expected_row(10)) return 2;

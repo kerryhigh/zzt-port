@@ -2382,7 +2382,8 @@
       "E2-08-AC004 completed on local commit 7eea238065d3bce1db584fafc9bad8831f6665cc (published mirror aff820546816e1fa0dc5cc9edee3f5c4fdd84079): direct Pascal/production comparison matched all 144 Player state and virtual-cell write fields across 18 routes, including all 14 CurrentTick residues, energizer expiry, both normal-reset predicates, and stable no-redraw. The clean suite passed 163 direct Pascal sessions, 87/87 comparisons, and the fixed F01-F10 corpus. E2-08 remains open; the frozen inventory remains at 54 cases.",
       "E2-08-AC001 completed on source-tested local root 45e5536d22e36c54b0398dc913c0dba0a2a53840 (tree 1fc0e3839b75b55057784a40b2e8e80165586c76): platform-neutral Pascal VideoWriteText and shared LibZoo func_write capture paths are exercised by existing F01-F10 event comparisons. A temporary x<80 capture was classified as sidebar frontend output (Pascal SidebarClearLine versus LibZoo semantic update flags), not an engine mismatch; it received no clean-suite or fixture credit. Clean verification passed 163 direct Pascal sessions, 87/87 comparisons, and F01-F10 at 238 checkpoints / 824,821 fields / 169 cycles. Frozen inventory remains 54 cases.",
       "E2-08-AC002 partial D/DP checkpoint passed on local source commit 55a4d241814a136b79726fcc022f7489fc74f36b (published mirror cbef8d19c2e9da61fb7a5457cfcea983dc830805): the seven-seed DrawPlayerSurroundings probe matched 1,736/1,736 ordered playfield writes, 6,958/6,958 event fields, and 77/77 RNG/state fields. Full clean suite passed 163 direct Pascal sessions, 87/87 direct comparisons, and F01-F10 (238 checkpoints / 824,821 state fields / 169 cycles), with zero unexplained mismatches. Broad message-row and text-window coverage remains open; no E2-10 fixture credit; the frozen inventory remains 54 cases.",
-      "E2-08-AC002 partial D/DP checkpoint: the existing seven-case MSGTIK probe matched 157/157 ordered row-24 writes and 642/642 fields across message display/timer expiration/border redraw, with no overflow. Full clean suite passed 163 direct Pascal sessions, 87/87 configured comparisons, and F01-F10 (238 checkpoints, 824,821 state fields, 169 cycles), zero unexplained comparable mismatches; runtime suite passed. Text-window cell events remain open; no new case or fixture credit. Source 8f49a26fa29135e6532aa3da42a21a9aaa2c0877, published mirror d74c7199f1fbf2537f8de6e395e2de2ca94f6e58."
+      "E2-08-AC002 partial D/DP checkpoint: the existing seven-case MSGTIK probe matched 157/157 ordered row-24 writes and 642/642 fields across message display/timer expiration/border redraw, with no overflow. Full clean suite passed 163 direct Pascal sessions, 87/87 configured comparisons, and F01-F10 (238 checkpoints, 824,821 state fields, 169 cycles), zero unexplained comparable mismatches; runtime suite passed. Text-window cell events remain open; no new case or fixture credit. Source 8f49a26fa29135e6532aa3da42a21a9aaa2c0877, published mirror d74c7199f1fbf2537f8de6e395e2de2ca94f6e58.",
+      "E2-08-AC002 supplemental D/DP Scroll text-window comparison matched 2/2 title-line cases, 9,782/9,782 ordered in-window cell events (39,128/39,128 fields), and 8,000/8,000 final screen bytes including removal redraw. The runtime suite passed. A new clean Pascal runner attempt timed out at the pre-existing SHORTRD session before its output; the last completed full run remains 163 direct sessions / 87 of 87 comparisons / F01-F10, and current Scroll results receive no E2-10 credit. E2-08 remains partial; the frozen inventory remains 54 cases."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7675,6 +7676,109 @@
       "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
       "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
+    },
+    "current_development_attempt": {
+      "date": "2026-11-28",
+      "acceptance_case": "E2-08-AC002",
+      "status": "focused_scroll_pass_full_clean_runner_timed_out",
+      "classification": "D+DP focused verification; not an E2-10 fixture and not included in completed clean-suite totals",
+      "base_source_revision": "b4c85539d32bdbdf283c93dbe9fe0163aa3cbf5a",
+      "focused_scroll_text_window": {
+        "result": "passed",
+        "pascal_probe": "tools/pascal-compat/SCROLLTH.PAS",
+        "production_capture": "tools/runtime-compat/oop_movement.c::run_scroll_touch_capture_checks",
+        "production_window": "third_party/libzoo/src/libzoo/zoo_window_classic.c",
+        "comparator": "tools/pascal-compat/compare-scroll-touch.js",
+        "cases": [
+          "default Scroll title with First line / Second line",
+          "custom @Scroll title with First line / Second line"
+        ],
+        "title_line_cases_matched": 2,
+        "title_line_cases_total": 2,
+        "ordered_in_window_cell_events_matched": 9782,
+        "ordered_in_window_cell_events_total": 9782,
+        "event_fields_matched": 39128,
+        "event_fields_total": 39128,
+        "final_screen_bytes_matched": 8000,
+        "final_screen_bytes_total": 8000,
+        "includes_scroll_removal_draw": true,
+        "unexplained_differences": 0,
+        "pascal_output": {
+          "path": "build/pascal-compat-verification/SCROLLTH.OUT",
+          "bytes": 313,
+          "sha256": "B855E2AEC16EBBE9E26EE074E73DB4896F62B7E4ECD4A3F6D2E89E994899A31C",
+          "retained": false
+        },
+        "pascal_cell_events_output": {
+          "path": "build/pascal-compat-verification/SCROLLCE.OUT",
+          "bytes": 212997,
+          "sha256": "EA6E0CF491B95C7025155F09659578721090A15670B188BD48A90A8DDF878DF2",
+          "retained": false
+        },
+        "pascal_screen_output": {
+          "path": "build/pascal-compat-verification/SCROLLSC.OUT",
+          "bytes": 29293,
+          "sha256": "D78F8DB3A6040A62E14785C95532681CADAA84C17B50FEF34A92738835DFEAB2",
+          "retained": false
+        },
+        "production_module": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 181072,
+          "sha256": "181072F4AF2BBEA37D033878DEF557D43946CC07F817B15F467AD959C3B3437F",
+          "retained": false
+        },
+        "command": "node tools/pascal-compat/compare-scroll-touch.js build/pascal-compat-verification/SCROLLTH.OUT build/pascal-compat-verification/SCROLLCE.OUT build/pascal-compat-verification/SCROLLSC.OUT build/runtime-compatibility/oop_movement.wasm",
+        "exit_code": 0,
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "dosbox_x": "2026.10.01",
+          "node": "v22.19.0",
+          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909"
+        },
+        "instrumentation": "Clean staged copies of VIDEO.PAS and TXTWIND.PAS add deterministic screen/event capture and controlled modal exit only; original TextWindowInit, TextWindowDrawTitle, TextWindowDrawLine, Scroll continuation and cell write calls execute. No oracle gameplay/window semantics changed.",
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC SCROLLTH.PAS > SCROLLTH.LOG; BIN\\SCROLLTH.EXE, in a fresh DOSBox-X session using staged Pascal units.",
+        "source_sha256": {
+          "clean_reference_TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+          "clean_reference_VIDEO.PAS": "79BECDF46717AF20002048C916A4F6274027F8FF6825DFEBB0F012E778E601CC",
+          "SCROLLTH.PAS": "628B2DEF27EACCF49D0158B60304F930EE236A6D63CFD5631CEEB6EAD5CEEF54",
+          "compare-scroll-touch.js": "D2FCDAB76144D9A8B6DEAF0156D69D3F165CD6119F4874C58B71F1615F04D267",
+          "zoo_window_classic.c": "3587A02FF314ABA9EF19AEAAFB6C919D1E19793E6C08BD86DDC452458FD58BC5",
+          "oop_movement.c": "D2707D2B41CDBEB6C3F221507175D47B0FBB05DA9442586E24F2175C6F24B9C7",
+          "window_file_hints.c": "D35ADE3BEA5167B084B4062307318E31CC137B0E8F657258D6B29C87A00B3F8F"
+        }
+      },
+      "runtime_suite": {
+        "result": "passed",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "exit_code": 0
+      },
+      "latest_full_clean_runner_attempt": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable <external DOSBox-X 2026.10.01 executable>",
+        "status": "timed_out_at_existing_SHORTRD_session",
+        "runner_exit_code": null,
+        "compiler_result": "TPC compiled SHORTRD successfully",
+        "observed_failure": "DOSBox-X timed out during the existing SHORTRD run; SHORTRD.OUT was not created and the runner stopped before the new Scroll comparator.",
+        "completed_session_count": null,
+        "configured_comparison_count": null,
+        "counts_in_completed_clean_suite": false
+      },
+      "last_completed_full_clean_suite": {
+        "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
+        "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
+        "direct_pascal_sessions": 163,
+        "direct_comparisons_passed": 87,
+        "direct_comparisons_configured": 87,
+        "integrated_fixtures_completed": 10,
+        "integrated_checkpoints": 238,
+        "integrated_state_fields": 824821,
+        "integrated_logical_cycles": 169,
+        "unexplained_mismatches": 0,
+        "date": "2026-11-28",
+        "note": "This is the prior completed clean run; it predates the current Scroll window changes."
+      },
+      "integrated_fixture_credit": false,
+      "acceptance_case_status_changed": false,
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md"
     }
   }
 }

@@ -208,10 +208,17 @@ $stagedOop = $stagedOop.Insert($oopSendImplementationIndex, $oopProbeWrappers)
 [IO.File]::WriteAllText($stagedOopPath, $stagedOop, [Text.UTF8Encoding]::new($false))
 
 function Set-ScrollPascalUnitHooks {
-    # The Scroll text-window probe captures VideoWriteText output but does not
-    # need host VGA memory save/restore, so stub only VideoMove in the staged unit.
+    # The Scroll text-window probe uses a deterministic virtual CGA framebuffer.
+    # Its staged VideoMove models the original row copy and captures restored
+    # cells, without touching host VGA memory or changing reference game logic.
     $stagedVideoPath = Join-Path $stageSource 'VIDEO.PAS'
     $stagedVideo = [IO.File]::ReadAllText($stagedVideoPath)
+    $videoVarAnchor = "`t`tVideoWriteText: TVideoWriteTextProc;"
+    $videoVarAddition = $videoVarAnchor + "`r`n`t`tVideoProbeEnabled: boolean;`r`n`t`tVideoProbeScreen: array[0 .. 3999] of byte;"
+    if (-not $stagedVideo.Contains($videoVarAnchor)) {
+        throw 'Could not locate the Video interface insertion points for virtual framebuffer hooks.'
+    }
+    $stagedVideo = $stagedVideo.Replace($videoVarAnchor, $videoVarAddition)
     $videoMoveAnchor = 'procedure VideoMove(x, y, chars: integer; data: pointer; toVideo: boolean);'
     $videoMoveStart = $stagedVideo.LastIndexOf($videoMoveAnchor, [StringComparison]::Ordinal)
     if ($videoMoveStart -lt 0) { throw 'Could not locate the Video unit VideoMove implementation for the Scroll probe.' }
@@ -221,8 +228,35 @@ function Set-ScrollPascalUnitHooks {
     if (-not $videoMoveBody.Contains('VideoWriteTextCO80(0, 0, 0, ')) {
         throw 'The VideoMove implementation did not match the Scroll probe staging assumption.'
     }
-    $videoMoveStub = $videoMoveAnchor + "`r`nbegin`r`nend;"
+    $videoMoveStub = @'
+procedure VideoMove(x, y, chars: integer; data: pointer; toVideo: boolean);
+var
+  offset, i: integer;
+  probeLine: TVideoLine;
+begin
+  if not VideoProbeEnabled then
+    exit;
+  if (x < 0) or (y < 0) or (x + chars > 80) or (y >= 25) then
+    exit;
+  offset := (y * 80 + x) * 2;
+  if toVideo then begin
+    Move(data^, VideoProbeScreen[offset], chars * 2);
+    for i := 0 to chars - 1 do begin
+      probeLine := '';
+      probeLine := probeLine + Chr(VideoProbeScreen[offset + i * 2]);
+      VideoWriteText(x + i, y, VideoProbeScreen[offset + i * 2 + 1], probeLine);
+    end;
+  end else
+    Move(VideoProbeScreen[offset], data^, chars * 2);
+end;
+'@
+    $videoNewline = if ($stagedVideo.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $videoMoveStub = $videoMoveStub -replace '\r?\n', $videoNewline
     $stagedVideo = $stagedVideo.Substring(0, $videoMoveStart) + $videoMoveStub + $stagedVideo.Substring($videoMoveEnd + 4)
+    $videoMoveInitAnchor = "`tVideoBorderColor := 0;"
+    if (-not $stagedVideo.Contains($videoMoveInitAnchor)) { throw 'Could not locate the Video unit probe default initialization point.' }
+    $stagedVideo = $stagedVideo.Replace($videoMoveInitAnchor,
+        $videoMoveInitAnchor + "`r`n`tVideoProbeEnabled := false;")
     [IO.File]::WriteAllText($stagedVideoPath, $stagedVideo, [Text.UTF8Encoding]::new($false))
 
     # Close the modal window after the original draw routines render its title
@@ -2675,6 +2709,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Scroll tick comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-scroll-touch.js' `
         (Join-Path $stageRoot 'SCROLLTH.OUT') `
+        (Join-Path $stageRoot 'SCROLLCE.OUT') `
+        (Join-Path $stageRoot 'SCROLLSC.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Scroll touch comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-pusher-duplicator-tick.js' `
