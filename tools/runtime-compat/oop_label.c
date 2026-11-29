@@ -76,6 +76,7 @@ static char oop_title_source[128];
 static int16_t oop_value_position_result;
 static int16_t oop_line_position_result;
 static int32_t oop_play_sound_outputs[5 * 265];
+static int32_t oop_shoot_sound_outputs[2 * 265];
 static int16_t direction_random_values[4];
 static int direction_random_count;
 static int16_t direction_rnd_dx;
@@ -1804,6 +1805,55 @@ int32_t run_oop_play_sound_checks(void) {
 
 uint32_t oop_play_sound_output_ptr(void) {
 	return (uint32_t) (uintptr_t) oop_play_sound_outputs;
+}
+
+static int32_t run_oop_shoot_sound_case(int case_id, const char *source, bool succeeds) {
+	int16_t position = 0;
+	int32_t *out = &oop_shoot_sound_outputs[case_id * 265];
+	int i;
+	size_t source_len = strlen(source);
+	if (source_len > INT16_MAX) return 1;
+	memset(&test_state, 0, sizeof(test_state));
+	test_state.board.stat_count = 1;
+	test_state.board.stats[1].x = 10;
+	test_state.board.stats[1].y = 10;
+	test_state.board.stats[1].data = (char *) source;
+	test_state.board.stats[1].data_len = (int16_t) source_len;
+	zoo_sound_state_init(&test_state.sound);
+	test_state.sound.enabled = true;
+	test_state.sound.current_priority = -1;
+	shoot_call_count = 0;
+	shoot_result = succeeds;
+	zoo_oop_execute(&test_state, 1, &position, "SHOOT sound probe");
+	if (shoot_call_count != 1 || shoot_element != ZOO_E_BULLET) return 2;
+	if (shoot_x != 10 || shoot_y != 10 || shoot_dx != 1 || shoot_dy != 0 || shoot_param1 != 1) return 3;
+	*out++ = case_id + 1;
+	*out++ = position;
+	*out++ = test_state.board.stats[1].cycle;
+	*out++ = test_state.sound.current_priority;
+	*out++ = test_state.sound.is_playing ? 1 : 0;
+	/* Normalize LibZoo's zero-based cursor to Pascal's one-based SoundBufferPos. */
+	*out++ = test_state.sound.buffer_pos + 1;
+	*out++ = test_state.sound.duration_counter;
+	*out++ = test_state.sound.buffer_len;
+	*out++ = test_state.sound.block_queueing ? 1 : 0;
+	*out++ = test_state.sound.enabled ? 1 : 0;
+	for (i = 0; i < 255; i++) *out++ = i < test_state.sound.buffer_len ? test_state.sound.buffer[i] : -1;
+	return 0;
+}
+
+int32_t run_oop_shoot_sound_checks(void) {
+	static const char source[] = "#SHOOT EAST\r#CYCLE 7\r#END\r";
+	int32_t result;
+	result = run_oop_shoot_sound_case(0, source, true);
+	if (result) return 10 + result;
+	result = run_oop_shoot_sound_case(1, source, false);
+	if (result) return 20 + result;
+	return 0;
+}
+
+uint32_t oop_shoot_sound_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_shoot_sound_outputs;
 }
 
 static int run_oop_direction_case(const char *source, int16_t random_value,

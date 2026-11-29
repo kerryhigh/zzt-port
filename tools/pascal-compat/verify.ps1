@@ -3,6 +3,7 @@ param(
     [string]$DosboxExecutable,
     [switch]$SoundQueueOnly,
 	[switch]$SoundPlayOnly,
+	[switch]$SoundShootOnly,
     [switch]$ScrollTouchOnly,
     [switch]$TextWindowLabelOnly,
     [switch]$TextWindowAppendOnly,
@@ -34,7 +35,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -564,6 +565,34 @@ if ($SoundPlayOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused OOP PLAY producer direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($SoundShootOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPSHOOT.PAS') -Destination (Join-Path $stageRoot 'OOPSHOOT.PAS')
+	Write-Host 'Compiling and running the focused direct Turbo Pascal ZZT-OOP #SHOOT sound producer probe.'
+	Invoke-DosboxSession 'OOPSHOOT' @(
+		'TPC.EXE /B /EBIN /ISRC /USRC OOPSHOOT.PAS > OOPSHOOT.LOG',
+		'BIN\OOPSHOOT.EXE'
+	) '5000'
+
+	$oopShootOutput = Join-Path $stageRoot 'OOPSHOT.OUT'
+	if (-not (Test-Path -LiteralPath $oopShootOutput -PathType Leaf)) {
+		throw "Focused OOP #SHOOT probe did not write OOPSHOT.OUT. See $stageRoot\OOPSHOOT.LOG."
+	}
+
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-oop-shoot.js' `
+			$oopShootOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP #SHOOT sound comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused OOP #SHOOT producer direct Pascal and D/DP comparison passed.'
 	return
 }
 
