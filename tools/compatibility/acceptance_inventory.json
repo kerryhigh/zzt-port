@@ -2166,7 +2166,8 @@
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick",
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_PLAY"
       ],
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS",
@@ -2174,10 +2175,13 @@
         "tools/runtime-compat/oop_movement.c",
         "tools/pascal-compat/SNDQUEUE.PAS::SoundQueue",
         "tools/pascal-compat/compare-sound-queue.js",
-        "tools/runtime-compat/sound_tick.c::run_sound_queue_checks"
+        "tools/runtime-compat/sound_tick.c::run_sound_queue_checks",
+        "tools/pascal-compat/OOPPLAY.PAS::OopExecute #PLAY",
+        "tools/pascal-compat/compare-oop-play.js",
+        "tools/runtime-compat/oop_label.c::run_oop_play_sound_checks"
       ],
-      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919.",
-      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. It covers blocked queueing, idle negative priorities, equal/higher replacement, lower rejection, cursor-trimmed append, append at the 254/255-byte boundary, and disabled-sound queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push SoundQueue calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; logical event comparison for every gameplay source producer/order, duration/timer progression, and stop boundaries remains open. No E2-10 fixture credit is added; AC003 remains partial.",
+      "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919. Focused build/pascal-compat-sound-play/OOPPLAY.OUT; 169 bytes, SHA-256 E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79.",
+      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial.",
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md",
       "sound_queue_matrix_differential": {
         "date": "2026-11-29",
@@ -2231,13 +2235,97 @@
           "pascal_compat_verify.ps1": "0432C8549C294D8739B794154B92B05377B96822F4C687153A37F1203A583A5F",
           "runtime_compat_verify.ps1": "4EBA2A10E234984E1F2F94149D4DD6FE6ACA788DBD52E7D21DF43A0990CF6578"
         },
-        "acceptance_case_status_changed": false,
         "integrated_fixture_credit": false
       },
       "required_evidence_classes": [
         "D",
         "DP"
-      ]
+      ],
+      "oop_play_sound_differential": {
+        "date": "2026-11-29",
+        "acceptance_case": "E2-08-AC003",
+        "result": "passed",
+        "evidence_class": "D+DP",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "probe": "tools/pascal-compat/OOPPLAY.PAS::OopExecute #PLAY",
+        "production_harness": "tools/runtime-compat/oop_label.c::run_oop_play_sound_checks",
+        "production_routines": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_PLAY",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "comparator": "tools/pascal-compat/compare-oop-play.js",
+        "cases": [
+          "single_tune",
+          "empty_tune",
+          "sequential_tunes",
+          "active_queue_trim",
+          "blocked_queue"
+        ],
+        "cases_matched": 5,
+        "cases_total": 5,
+        "state_fields_matched": 50,
+        "state_fields_total": 50,
+        "active_buffer_bytes_matched": 22,
+        "active_buffer_bytes_total": 22,
+        "fields_matched": 72,
+        "fields_total": 72,
+        "unexplained_differences": 0,
+        "cursor_normalization": "Pascal one-based SoundBufferPos is compared to LibZoo buffer_pos + 1.",
+        "output": {
+          "path": "build/pascal-compat-sound-play/OOPPLAY.OUT",
+          "bytes": 169,
+          "sha256": "E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79",
+          "retained": false
+        },
+        "production_wasm": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 61555,
+          "sha256": "C3D220295A14E18028E276CE1BD71772C9344574F474F2990767BAD5CF7F4F26",
+          "retained": false
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SoundPlayOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC OOPPLAY.PAS > OOPPLAY.LOG; BIN\\OOPPLAY.EXE",
+        "staging_interventions": [
+          "The runner copied untouched reconstructed units into ignored build/pascal-compat-sound-play staging; no reference gameplay routine was instrumented or changed.",
+          "The Pascal fixture invokes original OopExecute with fixed scripts and deterministic initial SoundQueue fields.",
+          "The production harness invokes actual zoo_oop_execute and zoo_sound_queue; only the cursor representation is normalized for comparison.",
+          "A first run exposed a no-op memmove import in the test-only WASM OOP harness; a defined overlap-safe memmove implementation was added to the harness, then all five cases were rerun. No LibZoo gameplay/sound implementation changed.",
+          "Timer progression and physical sound-device output are outside this focused comparison."
+        ],
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018",
+          "android_ndk_clang": "18.0.3"
+        },
+        "source_sha256": {
+          "clean_reference_OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "clean_reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+          "production_zoo_oop.c": "AC9635F6EE226D8E685E0FB581F474189C08A6761C3306878015585BBF8AFA1C",
+          "production_zoo_sound.c": "95F8AD506C91CC0CCD115949F05C6BDE6AB9EFC2840EFAD5E85D141C710CD3D3",
+          "OOPPLAY.PAS": "41A20D85AC1A85AD7479A00ECE3FB2D7B9B79216D014659664DD4D7F15C756F3",
+          "compare-oop-play.js": "DD30A36E6D679A000A368AC2FFC156F02D44D0C854A33BF14C53A6549BE99E77",
+          "oop_label.c": "D4AB3C6E1846140F686A9BC3B35B4E4FE9B90E02E066FD6C908C9E700D770CF4",
+          "runtime_run.js": "C386F5582F4792FA3762E9870BF94938AF65B28F165435809FE207E30D076372",
+          "runtime_verify.ps1": "3547869983C710AC912BAE0C7C81AD12E8D3C54C8690D7A87EEE4A9198AA4D80",
+          "pascal_verify.ps1": "C82CA24C4F9F709E9FDAEC5DEB602351BA390758859FC3B1DD2CC116659E8545"
+        },
+        "tested_source_revision": "5a6db5192119397a4c860c99204de53a672ce109",
+        "tested_source_tree_sha": "58da8607345381dea314f0bc175d30f79c5f227a",
+        "published_source_commit": "383af6e6101ebf81ad95f136e07af5454f662da2",
+        "published_source_tree_sha": "58da8607345381dea314f0bc175d30f79c5f227a",
+        "publication_verified_through_github_integration": true,
+        "acceptance_case_status_changed": false,
+        "integrated_fixture_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md"
+      }
     },
     {
       "id": "E2-08-AC004",

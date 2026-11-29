@@ -2388,7 +2388,8 @@
       "Added a focused -ScrollTouchOnly mode to the Pascal compatibility runner so the Scroll probe can run independently of SHORTRD. The standalone direct-Pascal, runtime, and D/DP path passed; it reproduced the prior SCROLLTH/SCROLLCE/SCROLLSC and production-module hashes exactly. The full clean suite remains separately timed out at SHORTRD; AC002 stays partial and the 54-case inventory is unchanged.",
       "E2-08-AC002 append/render D/DP differential passed 4/4 cases, 3,403 ordered cell writes / 13,612 fields, and 16,000 final screen bytes. It caught a four-column $Centered offset; the shared LibZoo renderer fix was rerun successfully. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local source e3425e70dd932511f94061559f8b1a095f133ac0 (tree 7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51), public mirror ef30d78cfd716e999e020a98a90d6246563a6be3.",
       "E2-08-AC002 text-window close/restore D/DP differential passed all ten frames: 1,980 ordered writes / 7,920 fields, 40,000 per-frame screen bytes, and 4,000 final bytes restored to the seeded framebuffer. Focused runtime suite passed; no E2-10 credit and AC002 remains partial. Local test checkpoint 47e31f9cf6e31ff726b262da791a0685a328df03 (tree 664f1e00f2b6a8f99e3639a18c8e3a10636bc096), published mirror f48e912fbce9039c11310ecef89751e061103d45.",
-      "E2-08-AC003 supplemental D/DP SoundQueue matrix passed 12/12 cases, 634/634 state and active-buffer fields, and 538/538 active buffer bytes with no unexplained differences. Direct Pascal, runtime suite, and comparator exited 0. AC003 remains partial because every gameplay producer/event order, timer/stop boundary, and integrated sound path is not yet directly covered. Local test commit b497d1901d005b0a19ce76c2ee933537bdbcc352 (tree 5febea2df4747dcc53eae16f5e8ca769473372a3), published mirror 02a211f2447b08002d07a403c9dc186427982d5a; no E2-10 credit and the frozen 54-case inventory is unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md."
+      "E2-08-AC003 supplemental D/DP SoundQueue matrix passed 12/12 cases, 634/634 state and active-buffer fields, and 538/538 active buffer bytes with no unexplained differences. Direct Pascal, runtime suite, and comparator exited 0. AC003 remains partial because every gameplay producer/event order, timer/stop boundary, and integrated sound path is not yet directly covered. Local test commit b497d1901d005b0a19ce76c2ee933537bdbcc352 (tree 5febea2df4747dcc53eae16f5e8ca769473372a3), published mirror 02a211f2447b08002d07a403c9dc186427982d5a; no E2-10 credit and the frozen 54-case inventory is unchanged. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md.",
+      "E2-08-AC003 supplemental D/DP OOP PLAY producer comparison passed 5/5 cases and 72/72 state/active-queue fields (50 state fields plus 22 queue bytes). The full runtime suite, direct Turbo Pascal compile/run, and focused comparator exited 0. A no-op memmove import in the test-only OOP WASM harness was corrected; LibZoo gameplay code did not change. AC003 remains partial, the frozen inventory remains 54 cases, and this adds no E2-10 credit. Local code commit 5a6db5192119397a4c860c99204de53a672ce109 (tree 58da8607345381dea314f0bc175d30f79c5f227a) is published as 383af6e6101ebf81ad95f136e07af5454f662da2. Evidence: tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -8291,6 +8292,91 @@
       "acceptance_case_status_changed": false,
       "integrated_fixture_credit": false,
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md"
+    },
+    "e2_08_oop_play_sound_differential": {
+      "date": "2026-11-29",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed",
+      "evidence_class": "D+DP",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_exit_code": 0,
+      "runtime_suite_exit_code": 0,
+      "differential_exit_code": 0,
+      "probe": "tools/pascal-compat/OOPPLAY.PAS::OopExecute #PLAY",
+      "production_harness": "tools/runtime-compat/oop_label.c::run_oop_play_sound_checks",
+      "production_routines": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_PLAY",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "comparator": "tools/pascal-compat/compare-oop-play.js",
+      "cases": [
+        "single_tune",
+        "empty_tune",
+        "sequential_tunes",
+        "active_queue_trim",
+        "blocked_queue"
+      ],
+      "cases_matched": 5,
+      "cases_total": 5,
+      "state_fields_matched": 50,
+      "state_fields_total": 50,
+      "active_buffer_bytes_matched": 22,
+      "active_buffer_bytes_total": 22,
+      "fields_matched": 72,
+      "fields_total": 72,
+      "unexplained_differences": 0,
+      "cursor_normalization": "Pascal one-based SoundBufferPos is compared to LibZoo buffer_pos + 1.",
+      "output": {
+        "path": "build/pascal-compat-sound-play/OOPPLAY.OUT",
+        "bytes": 169,
+        "sha256": "E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79",
+        "retained": false
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/oop_label.wasm",
+        "bytes": 61555,
+        "sha256": "C3D220295A14E18028E276CE1BD71772C9344574F474F2990767BAD5CF7F4F26",
+        "retained": false
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SoundPlayOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC OOPPLAY.PAS > OOPPLAY.LOG; BIN\\OOPPLAY.EXE",
+      "staging_interventions": [
+        "The runner copied untouched reconstructed units into ignored build/pascal-compat-sound-play staging; no reference gameplay routine was instrumented or changed.",
+        "The Pascal fixture invokes original OopExecute with fixed scripts and deterministic initial SoundQueue fields.",
+        "The production harness invokes actual zoo_oop_execute and zoo_sound_queue; only the cursor representation is normalized for comparison.",
+        "A first run exposed a no-op memmove import in the test-only WASM OOP harness; a defined overlap-safe memmove implementation was added to the harness, then all five cases were rerun. No LibZoo gameplay/sound implementation changed.",
+        "Timer progression and physical sound-device output are outside this focused comparison."
+      ],
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018",
+        "android_ndk_clang": "18.0.3"
+      },
+      "source_sha256": {
+        "clean_reference_OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "clean_reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+        "production_zoo_oop.c": "AC9635F6EE226D8E685E0FB581F474189C08A6761C3306878015585BBF8AFA1C",
+        "production_zoo_sound.c": "95F8AD506C91CC0CCD115949F05C6BDE6AB9EFC2840EFAD5E85D141C710CD3D3",
+        "OOPPLAY.PAS": "41A20D85AC1A85AD7479A00ECE3FB2D7B9B79216D014659664DD4D7F15C756F3",
+        "compare-oop-play.js": "DD30A36E6D679A000A368AC2FFC156F02D44D0C854A33BF14C53A6549BE99E77",
+        "oop_label.c": "D4AB3C6E1846140F686A9BC3B35B4E4FE9B90E02E066FD6C908C9E700D770CF4",
+        "runtime_run.js": "C386F5582F4792FA3762E9870BF94938AF65B28F165435809FE207E30D076372",
+        "runtime_verify.ps1": "3547869983C710AC912BAE0C7C81AD12E8D3C54C8690D7A87EEE4A9198AA4D80",
+        "pascal_verify.ps1": "C82CA24C4F9F709E9FDAEC5DEB602351BA390758859FC3B1DD2CC116659E8545"
+      },
+      "tested_source_revision": "5a6db5192119397a4c860c99204de53a672ce109",
+      "tested_source_tree_sha": "58da8607345381dea314f0bc175d30f79c5f227a",
+      "published_source_commit": "383af6e6101ebf81ad95f136e07af5454f662da2",
+      "published_source_tree_sha": "58da8607345381dea314f0bc175d30f79c5f227a",
+      "publication_verified_through_github_integration": true,
+      "acceptance_case_status_changed": false,
+      "integrated_fixture_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md"
     }
   }
 }
