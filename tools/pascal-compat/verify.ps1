@@ -1766,6 +1766,12 @@ Invoke-DosboxSession 'SOUNDFRQ' @(
 )
 Set-ScrollPascalUnitHooks
 foreach ($probe in $probeFiles) {
+    if ($probe.Program -in @('SHARKPRB', 'LIONPRB', 'RUFFPRB')) {
+        # These callback probes need the same isolated compiled-engine setup
+        # used by their focused direct-Pascal/D/DP paths. Recompiling them in
+        # this large suite leaves incomplete callback output files.
+        continue
+    }
     $baseName = [IO.Path]::GetFileNameWithoutExtension($probe.DosName)
     $compile = "TPC.EXE $($probe.CompileFlags) $($probe.DosName) > $baseName.LOG"
     Write-Host "Compiling and running Turbo Pascal probe: $baseName"
@@ -1806,6 +1812,28 @@ foreach ($probe in $probeFiles) {
     } else {
         Invoke-DosboxSession $baseName @($compile, "BIN\$($probe.Program).EXE") '3000'
     }
+}
+
+foreach ($focusedProbe in @(
+    @{ Mode = 'SharkTickOnly'; Stage = 'pascal-compat-shark-tick'; Output = 'SHARK.OUT' },
+    @{ Mode = 'LionTickOnly'; Stage = 'pascal-compat-lion-tick'; Output = 'LION.OUT' },
+    @{ Mode = 'RuffianTickOnly'; Stage = 'pascal-compat-ruffian-tick'; Output = 'RUFFIAN.OUT' }
+)) {
+    $focusedArgs = @{
+        PascalToolchain = $PascalToolchain
+        DosboxExecutable = $DosboxExecutable
+    }
+    $focusedArgs[$focusedProbe.Mode] = $true
+    Write-Host "Replaying $($focusedProbe.Output) with its focused Pascal engine build."
+    & $PSCommandPath @focusedArgs
+    if (-not $?) {
+        throw "Focused direct Pascal verification failed while generating $($focusedProbe.Output)."
+    }
+    $focusedOutput = Join-Path (Join-Path $buildRoot $focusedProbe.Stage) $focusedProbe.Output
+    if (-not (Test-Path -LiteralPath $focusedOutput -PathType Leaf)) {
+        throw "Focused direct Pascal verification did not produce $focusedOutput."
+    }
+    Copy-Item -LiteralPath $focusedOutput -Destination (Join-Path $stageRoot $focusedProbe.Output) -Force
 }
 
 $registerMessageOutputPath = Join-Path $stageRoot 'REGMSG.OUT'
@@ -3105,10 +3133,25 @@ $expectedOutputs = [ordered]@{
     'ITEMMSG.OUT' = @(
         'ammo-message 12 0 100 50 0 47 0 2 6 48 1 49 1 50 1 0 0 35 2 0 0 0 40 3 -2',
         'ammo-message-text 35 65 109 109 117 110 105 116 105 111 110 32 45 32 53 32 115 104 111 116 115 32 112 101 114 32 99 111 110 116 97 105 110 101 114 46',
+        'ammo-repeat 17 0 100 50 0 63 0 2 6 48 1 49 1 50 1 0 0 35 2 0 0 0 40 3 -2',
+        'ammo-repeat-text 35 65 109 109 117 110 105 116 105 111 110 32 45 32 53 32 115 104 111 116 115 32 112 101 114 32 99 111 110 116 97 105 110 101 114 46',
         'gem-message 0 8 101 60 0 47 0 2 8 64 1 55 1 52 1 48 1 21 2 0 0 0 40 -4 7',
-        'gem-message-text 21 71 101 109 115 32 103 105 118 101 32 121 111 117 32 72 101 97 108 116 104 33'
+        'gem-message-text 21 71 101 109 115 32 103 105 118 101 32 121 111 117 32 72 101 97 108 116 104 33',
+        'gem-repeat 0 9 102 70 0 63 0 2 8 64 1 55 1 52 1 48 1 21 2 0 0 0 40 -4 7',
+        'gem-repeat-text 21 71 101 109 115 32 103 105 118 101 32 121 111 117 32 72 101 97 108 116 104 33'
     )
-    'ENERGY.OUT' = @('energizer-state', 'energizer 0 63 75 9 112 32 3 32 3 30 0 2 0 0 22 7 3 -2')
+    'ENERGY.OUT' = @(
+        'energizer-state',
+        'energizer-broadcast 0 63 75 9 112 32 3 32 3 4 0 4 0 4 0 4 1 63 0 74 2 1',
+        'energizer-broadcast-message 75 69 69 80 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0',
+        'energizer-broadcast-sound 32 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3',
+        'energizer 0 63 75 9 112 32 3 32 3 30 0 2 0 0 22 7 3 -2',
+        'energizer-message 69 110 101 114 103 105 122 101 114 32 45 32 89 111 117 32 97 114 101 32 105 110 118 105 110 99 105 98 108 101',
+        'energizer-sound 32 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3',
+        'energizer-repeat 0 47 75 9 112 32 3 32 3 30 0 2 0 0 22 7 -4 7',
+        'energizer-repeat-message 69 110 101 114 103 105 122 101 114 32 45 32 89 111 117 32 97 114 101 32 105 110 118 105 110 99 105 98 108 101',
+        'energizer-repeat-sound 32 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3 48 3 35 3 36 3 37 3 53 3 37 3 35 3 32 3'
+    )
     'TORCH.OUT' = @(
         'torch-state',
         'torch-message -32768 0 46 45 0 1 0 0 40 3 6 48 1 57 1 52 2 2 -1',
@@ -3116,14 +3159,15 @@ $expectedOutputs = [ordered]@{
     )
     'BOMB.OUT' = @(
         'bomb-state',
-        'bomb-start 9 13 40 15 2 0 0 40 4 10 48 1 53 1 64 1 69 1 80 1 1 0',
-        'bomb-push 9 11 10 0 112 13 8 0 49 -1 0 1 0',
-        'bomb-blocked 9 10 10 13 40 22 14 -1 0 1 0',
+        'bomb-start 9 2 10 10 13 40 0 49 0 112 15 0 0 40 4 10 48 1 53 1 64 1 69 1 80 1 1 0',
+        'bomb-push 9 1 11 10 0 112 13 8 0 49 0 -1 -1 -1 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 1 0',
+        'bomb-blocked 9 1 10 10 13 40 22 14 0 112 0 -1 -1 -1 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 1 0',
         'bomb-tick 1 1 0 0 112 13 40 0 80 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',
-        'bomb-tick 2 1 2 0 112 13 40 0 80 1 2 248 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',
-        'bomb-tick 3 1 1 0 112 13 40 23 13 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',
-        'bomb-tick 4 0 -1 -1 -1 0 112 0 13 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',
-        'bomb-tick 5 1 254 0 112 13 40 0 80 1 2 248 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1'
+        'bomb-tick 2 1 3 0 112 13 40 0 80 1 2 245 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',
+        'bomb-tick 3 1 2 0 112 13 40 0 80 1 2 248 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',
+        'bomb-tick 4 1 1 0 112 13 40 23 13 1 12 96 1 80 1 64 1 48 1 32 1 16 1',
+        'bomb-tick 5 0 -1 -1 -1 0 112 0 13 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',
+        'bomb-tick 6 1 254 0 112 13 40 0 80 1 2 248 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1'
     )
     'CONVPRB.OUT' = @(
         'conveyor-tick 1 1 10 10 16 7 0 112 0 112 0 112 0 112 0 112 0 112 0 112 24 30',
@@ -3164,12 +3208,17 @@ $expectedOutputs = [ordered]@{
         'transport-blocked player 10 10 delta 0 0 sound -1 0'
     )
     'BULLETPR.OUT' = @(
-        'bullet-move stats 1 bullet 11 10 step 1 0 old 0 112 target 18 14 left 0 112 up 0 112 down 0 112 under 0 112 tick 1 sound -1 0',
-        'bullet-water stats 1 bullet 11 10 step 1 0 old 0 112 target 18 78 left 0 112 up 0 112 down 0 112 under 19 77 tick 1 sound -1 0',
-        'bullet-direct-ricochet stats 1 bullet 9 10 step -1 0 old 0 112 target 32 15 left 18 14 up 0 112 down 0 112 under 0 112 tick 1 sound 1 2 249 1',
-        'bullet-side-down stats 1 bullet 10 9 step 0 -1 old 0 112 target 21 15 left 0 112 up 18 14 down 32 15 under 0 112 tick 1 sound 1 2 249 1',
-        'bullet-side-up stats 1 bullet 10 11 step 0 1 old 0 112 target 21 15 left 0 112 up 32 15 down 18 14 under 0 112 tick 1 sound 1 2 249 1',
-        'bullet-blocked stats 0 bullet 10 10 step 1 0 old 0 112 target 21 15 left 0 112 up 0 112 down 0 112 under 0 112 tick 0 sound -1 0'
+        'bullet-move stats 1 bullet 11 10 step 1 0 old 0 112 target 18 14 left 0 112 up 0 112 down 0 112 under 0 112 tick 1 score 0 event -1 sound -1 0',
+        'bullet-water stats 1 bullet 11 10 step 1 0 old 0 112 target 18 78 left 0 112 up 0 112 down 0 112 under 19 77 tick 1 score 0 event -1 sound -1 0',
+        'bullet-direct-ricochet stats 1 bullet 9 10 step -1 0 old 0 112 target 32 15 left 18 14 up 0 112 down 0 112 under 0 112 tick 1 score 0 event -1 sound 1 2 249 1',
+        'bullet-side-down stats 1 bullet 10 9 step 0 -1 old 0 112 target 21 15 left 0 112 up 18 14 down 32 15 under 0 112 tick 1 score 0 event -1 sound 1 2 249 1',
+        'bullet-side-up stats 1 bullet 10 11 step 0 1 old 0 112 target 21 15 left 0 112 up 32 15 down 18 14 under 0 112 tick 1 score 0 event -1 sound 1 2 249 1',
+        'bullet-blocked stats 0 bullet 10 10 step 1 0 old 0 112 target 21 15 left 0 112 up 0 112 down 0 112 under 0 112 tick 0 score 0 event -1 sound -1 0',
+        'bullet-breakable stats 0 bullet 10 10 step 1 0 old 0 112 target 0 46 left 0 112 up 0 112 down 0 112 under 0 112 tick 0 score 0 event -1 sound 3 2 32 1',
+        'bullet-score stats 0 bullet 11 10 step 0 0 old 0 112 target 0 0 left 0 112 up 0 112 down 0 112 under 0 0 tick 0 score 1 event -1 sound 3 8 64 1 16 1 80 1 48 1',
+        'bullet-object-shot stats 1 bullet 11 10 step 0 0 old 0 112 target 36 42 left 0 112 up 0 112 down 0 112 under 0 0 tick 0 score 0 event 13 sound -1 0',
+        'bullet-scroll-shot stats 1 bullet 11 10 step 0 0 old 0 112 target 10 31 left 0 112 up 0 112 down 0 112 under 0 0 tick 0 score 0 event 13 sound -1 0',
+        'bullet-object-no-shot stats 1 bullet 11 10 step 0 0 old 0 112 target 36 42 left 0 112 up 0 112 down 0 112 under 0 0 tick 0 score 0 event 0 sound -1 0'
     )
     'SHOTPRB.OUT' = @(
         'shot-empty result 1 stats 2 target 18 15 health 100 sound -1 0 bullet 11 10 0 1 0 100 under 0 42',
