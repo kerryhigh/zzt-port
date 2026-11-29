@@ -45,5 +45,5 @@ for (let caseIndex = 0; caseIndex < caseCount; caseIndex++) {
     }
   }
 
-  console.log('Turbo Pascal versus production Bomb tick: idle fuse, alternating beep, final warning/radius change, detonation/removal, and negative-fuse no-op match across five cases.');
+  console.log('Turbo Pascal versus production Bomb tick: idle fuse, alternating beep, final warning/radius change, detonation/removal, and a negative input that wraps to 254 and queues the even-count beep match across five cases.');
 })();
