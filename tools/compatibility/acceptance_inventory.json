@@ -6229,12 +6229,55 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1124"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePusher",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pusher-draw-branches.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 1754,
+              "sha256": "92674C18BC7CD2775FBAEAE14A613B1C09747DA0D0B9F9FB83ACF733C22CF415",
+              "produced_in_focused_run": "2026-11-29-e2-04-pusher-draw-branches"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 210806,
+              "sha256": "603050807F7A6C69BAD3D9878E7366472379B7F0FB791AD4C3DA9AFFB1182232"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-pusher-draw-branches",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 4,
+            "cases_total": 4,
+            "fields_matched": 8,
+            "fields_total": 8,
+            "result": "passed"
+          },
+          "field_names": [
+            "direction index",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "east step (1,0) -> 16",
+            "west step (-1,0) -> 17",
+            "north step (0,-1) -> 30",
+            "south step (0,1) -> 31"
+          ],
+          "production_effects": "The actual production E_PUSHER draw_func matched each direct Pascal DrawProc glyph for four valid stat directions."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: directly compiled Pascal and shared production callback match all four Pusher draw direction branches and 8/8 captured direction/character fields. This maps the draw callback only; other callback coverage, draw contexts, and integrated interactions remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTPUSHERTICK",
@@ -10176,9 +10219,55 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1124"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePusher",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pusher-draw-branches.md"
+        ],
+        "verification_result": "Partial: directly compiled Pascal and shared production callback match all four Pusher draw direction branches and 8/8 captured direction/character fields. This maps the draw callback only; other callback coverage, draw contexts, and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 1754,
+              "sha256": "92674C18BC7CD2775FBAEAE14A613B1C09747DA0D0B9F9FB83ACF733C22CF415",
+              "produced_in_focused_run": "2026-11-29-e2-04-pusher-draw-branches"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 210806,
+              "sha256": "603050807F7A6C69BAD3D9878E7366472379B7F0FB791AD4C3DA9AFFB1182232"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-pusher-draw-branches",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 4,
+            "cases_total": 4,
+            "fields_matched": 8,
+            "fields_total": 8,
+            "result": "passed"
+          },
+          "field_names": [
+            "direction index",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "east step (1,0) -> 16",
+            "west step (-1,0) -> 17",
+            "north step (0,-1) -> 30",
+            "south step (0,1) -> 31"
+          ],
+          "production_effects": "The actual production E_PUSHER draw_func matched each direct Pascal DrawProc glyph for four valid stat directions."
+        },
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTPUSHERTICK",
