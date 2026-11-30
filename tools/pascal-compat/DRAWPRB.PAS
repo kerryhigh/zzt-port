@@ -144,6 +144,15 @@ begin
 	WriteLn(output, 'pusher ', direction, ' ', Ord(ch));
 end;
 
+procedure CaptureDuplicator(p1: integer);
+begin
+	SetupDraw(E_DUPLICATOR, $0F, 0, 0, 1);
+	Board.Stats[1].P1 := p1;
+	ch := 0;
+	ElementDefs[E_DUPLICATOR].DrawProc(10, 10, ch);
+	WriteLn(output, 'duplicator ', p1, ' ', Ord(ch));
+end;
+
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -196,6 +205,8 @@ begin
 	CapturePlayerTick('normal-stable', 0, 3, 2, $1F);
 	for direction := 0 to 3 do
 		CapturePusher(direction);
+	for phase := 0 to 5 do
+		CaptureDuplicator(phase);
 
 	Close(output);
 end.
