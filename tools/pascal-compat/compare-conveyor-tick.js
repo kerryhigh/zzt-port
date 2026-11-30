@@ -7,7 +7,7 @@ if (!pascalPath || !wasmPath) {
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/)
   .filter((row) => row.startsWith('conveyor-tick '));
-const caseNames = ['cw-boulder', 'ccw-boulder', 'cw-bomb-stat', 'cw-adjacent-solid', 'cw-terminal-solid', 'cw-solid-ring'];
+const caseNames = ['cw-boulder', 'ccw-boulder', 'cw-bomb-stat', 'cw-adjacent-solid', 'cw-terminal-solid', 'cw-solid-ring', 'cw-adjacent-boulders'];
 const caseCount = caseNames.length;
 const statCount = 3;
 const fieldsPerStat = 14;

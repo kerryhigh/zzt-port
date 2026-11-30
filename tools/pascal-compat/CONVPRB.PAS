@@ -113,8 +113,14 @@ begin
 				Board.Tiles[x][y].Element := E_SOLID;
 				Board.Tiles[x][y].Color := $10 + ringIndex;
 			end;
+		end;
+		7: begin
+			Board.Tiles[10 + RingX[0]][10 + RingY[0]].Element := E_BOULDER;
+			Board.Tiles[10 + RingX[0]][10 + RingY[0]].Color := $1E;
+			Board.Tiles[10 + RingX[1]][10 + RingY[1]].Element := E_BOULDER;
+			Board.Tiles[10 + RingX[1]][10 + RingY[1]].Color := $2E;
+		end;
 	end;
-end;
 end;
 
 procedure CaptureConveyorTick(caseId: integer);
@@ -164,7 +170,7 @@ begin
 	Assign(output, 'CONVPRB.OUT');
 	Rewrite(output);
 
-	for i := 1 to 6 do begin
+	for i := 1 to 7 do begin
 		SetupConveyorTick(i);
 		CaptureConveyorTick(i);
 		if i = 2 then

@@ -44,7 +44,7 @@ static int16_t door_touch_sound_outputs[17 * 23];
 static int16_t door_touch_message_outputs[17 * 62];
 static int16_t black_key_message_outputs[2 * 63];
 static int16_t key_touch_message_outputs[16 * 65];
-#define CONVEYOR_TICK_CASE_COUNT 6
+#define CONVEYOR_TICK_CASE_COUNT 7
 #define CONVEYOR_TICK_STAT_COUNT 3
 #define CONVEYOR_TICK_STAT_FIELD_COUNT 14
 #define CONVEYOR_TICK_WRITE_CAPACITY 16
@@ -1669,6 +1669,12 @@ static uint8_t setup_conveyor_matrix_case(int16_t case_id) {
 			state.board.tiles[x][y].element = ZOO_E_SOLID;
 			state.board.tiles[x][y].color = 0x10 + i;
 		}
+	}
+	if (case_id == 7) {
+		state.board.tiles[10 + diagonal_x[0]][10 + diagonal_y[0]].element = ZOO_E_BOULDER;
+		state.board.tiles[10 + diagonal_x[0]][10 + diagonal_y[0]].color = 0x1E;
+		state.board.tiles[10 + diagonal_x[1]][10 + diagonal_y[1]].element = ZOO_E_BOULDER;
+		state.board.tiles[10 + diagonal_x[1]][10 + diagonal_y[1]].color = 0x2E;
 	}
 	video_write_count = 0;
 	conveyor_tick_write_capture_enabled = 0;
