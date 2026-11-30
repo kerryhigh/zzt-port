@@ -16285,6 +16285,134 @@
         "coverage_limitation": "Six callback-only cases. Movement rows compare movement/tile fields only; player attack is nonlethal. Integrated Bear interactions, lethal damage through this callback, and authentic shipped ZZT.EXE comparison remain open. No Pascal session, runtime-suite rerun, clean-suite credit, E2-10 fixture, acceptance completion, or blocker closure.",
         "source_revision_note": "The existing direct Pascal output comes from the prior Bear probe; the current production capture uses shared engine source ff2ecef7663d84cee403f4d29b021734ef1ab6a0, tree 4e64111ffea8955d254ccf5d062990dc911ec011.",
         "id": "2026-11-30-e2-04-bear-current-production-recheck"
+      },
+      {
+        "id": "2026-11-30-e2-04-shark-current-production-recheck",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC003",
+        "routine": "ElementSharkTick",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_output_reused_from_existing_direct_probe": "2026-11-29-e2-04-shark-tick-branches",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 4,
+        "cases_total": 4,
+        "fields_matched": 124,
+        "fields_total": 124,
+        "behavior_fields_matched": 120,
+        "behavior_fields_total": 120,
+        "case_identifier_fields_matched": 4,
+        "case_identifier_fields_total": 4,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-04-pusher-step-y-predicate",
+        "differential_exit_code": 0,
+        "command": "node tools/pascal-compat/compare-shark-tick.js build/pascal-compat-shark-tick/SHARK.OUT build/runtime-compatibility/oop_movement.wasm",
+        "direct_pascal_invocation": "No Pascal invocation in this recheck. The existing direct compiled-Pascal SHARK.OUT is reused; one current-production comparator invocation checks its four cases.",
+        "source_revision": "ff2ecef7663d84cee403f4d29b021734ef1ab6a0",
+        "source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011",
+        "published_source_commit": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1",
+        "published_source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011",
+        "publication_verified_through_github_integration": true,
+        "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1",
+        "toolchain": {
+          "turbo_pascal": "5.5; compiled output reused, not invoked",
+          "dosbox_x_file_version": "2022.09.0; compiled output reused, not invoked",
+          "android_ndk": "27.2.12479018 / Clang 18.0.3; production capture reused",
+          "node": "v22.19.0",
+          "python": "3.13.7; manifest/report generation only"
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-shark-tick/SHARK.OUT",
+          "bytes": 331,
+          "sha256": "A3BA221D30F7D19431271EB598400504563791B1186B13CBCE9874C2BCE2FA7E",
+          "produced_by_existing_direct_run": "2026-11-29-e2-04-shark-tick-branches",
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "metrics": {
+            "cases": 4,
+            "behavior_fields_matched": 120,
+            "behavior_fields_total": 120,
+            "case_identifier_fields_matched": 4,
+            "case_identifier_fields_total": 4,
+            "combined_fields_matched": 124,
+            "combined_fields_total": 124
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
+        },
+        "branch_site_outcomes": {
+          "E2-04-BR-ELEMENTS-0785": {
+            "true_case_names": [
+              "random_direction_water"
+            ],
+            "false_case_names": [
+              "seek_water",
+              "seek_empty_block",
+              "seek_player_attack"
+            ],
+            "not_reached_case_names": [],
+            "mapping_basis": "S: with P1=0, random_direction_water captures first Random(10)=9; seek_water, seek_empty_block, and seek_player_attack capture first Random(10)=0.",
+            "route_names_by_case_id": {
+              "shark-tick-1": "random_direction_water",
+              "shark-tick-2": "seek_water",
+              "shark-tick-3": "seek_empty_block",
+              "shark-tick-4": "seek_player_attack"
+            }
+          },
+          "E2-04-BR-ELEMENTS-0790": {
+            "true_case_names": [
+              "random_direction_water",
+              "seek_water"
+            ],
+            "false_case_names": [
+              "seek_empty_block",
+              "seek_player_attack"
+            ],
+            "not_reached_case_names": [],
+            "mapping_basis": "S: controlled destinations are Water in cases 1-2, Empty in case 3, and Player in case 4.",
+            "route_names_by_case_id": {
+              "shark-tick-1": "random_direction_water",
+              "shark-tick-2": "seek_water",
+              "shark-tick-3": "seek_empty_block",
+              "shark-tick-4": "seek_player_attack"
+            }
+          },
+          "E2-04-BR-ELEMENTS-0792": {
+            "true_case_names": [
+              "seek_player_attack"
+            ],
+            "false_case_names": [
+              "seek_empty_block"
+            ],
+            "not_reached_case_names": [
+              "random_direction_water",
+              "seek_water"
+            ],
+            "mapping_basis": "S: case 4 reaches Player after the Water test is false; case 3 reaches this test with Empty; cases 1-2 move through Water first.",
+            "route_names_by_case_id": {
+              "shark-tick-1": "random_direction_water",
+              "shark-tick-2": "seek_water",
+              "shark-tick-3": "seek_empty_block",
+              "shark-tick-4": "seek_player_attack"
+            }
+          }
+        },
+        "branch_mapping_basis": "S maps controlled seeds, player/target coordinates, destination elements, and Pascal source order. Predicate booleans are not directly instrumented.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "coverage_limitation": "Four callback-only routes. Other element interactions, integrated Shark gameplay, and authentic shipped ZZT.EXE comparison remain open. No Pascal session, runtime-suite rerun, clean-suite credit, E2-10 fixture, acceptance completion, or blocker closure.",
+        "source_revision_note": "The existing direct Pascal output is reused from the prior Shark probe; current production capture uses shared-engine source ff2ecef7663d84cee403f4d29b021734ef1ab6a0, tree 4e64111ffea8955d254ccf5d062990dc911ec011."
       }
     ],
     "clean_verification_runs": [
@@ -16424,7 +16552,8 @@
       "2026-11-30 E2-04: reran the LionTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Five routes and all 155 fields match; all three frozen branch rows now map true/false paths from controlled setups and source-order RNG traces. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.",
       "2026-11-30 E2-04: reran the MessageTimer production comparator against the current shared-engine capture, reusing both clean-run Pascal outputs. Seven routes matched 966/966 state fields and 157 ordered row writes / 642 event fields. Source mappings record both branch outcomes and the P2 byte-underflow routes; no Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.",
       "2026-11-30 E2-04: reran DrawPlayerSurroundings against the current production capture, reusing clean-run Pascal outputs. Seven cases match 77/77 RNG fields and 1,736 ordered cell writes / 6,958 event fields. Source mapping records loop extents, in/out-of-radius cells, and selected phase-1 routes; player DamageStat side effects are not captured, and phase/bounds/OOP branches remain open. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.",
-      "2026-11-30 E2-04 BearTick: reused the existing direct compiled-Pascal output and matched six cases / 86 captured integers against the current production callback. Mapped the five frozen branch rows to true, false, and not-reached routes using controlled inputs and Pascal source order; branch predicates are not directly instrumented. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
+      "2026-11-30 E2-04 BearTick: reused the existing direct compiled-Pascal output and matched six cases / 86 captured integers against the current production callback. Mapped the five frozen branch rows to true, false, and not-reached routes using controlled inputs and Pascal source order; branch predicates are not directly instrumented. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+      "2026-11-30 E2-04 SharkTick: reused the existing direct compiled-Pascal output and matched four routes / 124 captured integers against the current production callback. Mapped all three frozen branch rows to true, false, and not-reached routes using controlled inputs, RNG traces, and Pascal source order. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
     ]
   },
   "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1"

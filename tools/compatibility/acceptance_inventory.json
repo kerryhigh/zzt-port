@@ -955,7 +955,8 @@
         "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
-        "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+        "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -7633,7 +7634,8 @@
           "tools/pascal-compat/compare-shark-tick.js",
           "tools/runtime-compat/oop_movement.c::run_shark_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::SharkTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-shark-tick/SHARK.OUT",
@@ -7660,9 +7662,94 @@
             "sha256": "A72D26CE37F696E23A291F78DFF896F45147130DD676B3EB1D891DC27160E7D5"
           }
         },
-        "evidence_class": "D+DP",
-        "verification_result": "partial: four direct Pascal/production cases match 124/124 captured integers across both RNG choices, both Water outcomes, and the player attack path. Integrated gameplay and authentic shipped ZZT.EXE comparison remain open.",
-        "scope_status": "shared_engine_mapping_verified_for_captured_path"
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: the 2026-11-30 current-production recheck reused the existing direct compiled-Pascal output and matched four SharkTick cases in 124/124 captured integers. All three frozen branch rows now map true, false, and not-reached routes. Integrated Shark gameplay and authentic shipped ZZT.EXE comparison remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "current_production_recheck": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "command": "node tools/pascal-compat/compare-shark-tick.js build/pascal-compat-shark-tick/SHARK.OUT build/runtime-compatibility/oop_movement.wasm",
+          "exit_code": 0,
+          "cases_matched": 4,
+          "cases_total": 4,
+          "fields_matched": 124,
+          "fields_total": 124,
+          "evidence_class": "D+DP+S",
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-shark-tick/SHARK.OUT",
+            "bytes": 331,
+            "sha256": "A3BA221D30F7D19431271EB598400504563791B1186B13CBCE9874C2BCE2FA7E",
+            "reused": true,
+            "source_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87",
+            "source_revision": "ff2ecef7663d84cee403f4d29b021734ef1ab6a0",
+            "source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011"
+          },
+          "branch_site_outcomes": {
+            "E2-04-BR-ELEMENTS-0785": {
+              "true_case_names": [
+                "random_direction_water"
+              ],
+              "false_case_names": [
+                "seek_water",
+                "seek_empty_block",
+                "seek_player_attack"
+              ],
+              "not_reached_case_names": [],
+              "mapping_basis": "S: with P1=0, random_direction_water captures first Random(10)=9; seek_water, seek_empty_block, and seek_player_attack capture first Random(10)=0.",
+              "route_names_by_case_id": {
+                "shark-tick-1": "random_direction_water",
+                "shark-tick-2": "seek_water",
+                "shark-tick-3": "seek_empty_block",
+                "shark-tick-4": "seek_player_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0790": {
+              "true_case_names": [
+                "random_direction_water",
+                "seek_water"
+              ],
+              "false_case_names": [
+                "seek_empty_block",
+                "seek_player_attack"
+              ],
+              "not_reached_case_names": [],
+              "mapping_basis": "S: controlled destinations are Water in cases 1-2, Empty in case 3, and Player in case 4.",
+              "route_names_by_case_id": {
+                "shark-tick-1": "random_direction_water",
+                "shark-tick-2": "seek_water",
+                "shark-tick-3": "seek_empty_block",
+                "shark-tick-4": "seek_player_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0792": {
+              "true_case_names": [
+                "seek_player_attack"
+              ],
+              "false_case_names": [
+                "seek_empty_block"
+              ],
+              "not_reached_case_names": [
+                "random_direction_water",
+                "seek_water"
+              ],
+              "mapping_basis": "S: case 4 reaches Player after the Water test is false; case 3 reaches this test with Empty; cases 1-2 move through Water first.",
+              "route_names_by_case_id": {
+                "shark-tick-1": "random_direction_water",
+                "shark-tick-2": "seek_water",
+                "shark-tick-3": "seek_empty_block",
+                "shark-tick-4": "seek_player_attack"
+              }
+            }
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTSLIMETICK",
@@ -12820,15 +12907,16 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:780"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/SHARKPRB.PAS::ElementSharkTick",
           "tools/pascal-compat/compare-shark-tick.js",
           "tools/runtime-compat/oop_movement.c::run_shark_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::SharkTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
         ],
-        "verification_result": "partial: four direct Pascal/production cases match 124/124 captured integers across both RNG choices, both Water outcomes, and the player attack path. Integrated gameplay and authentic shipped ZZT.EXE comparison remain open.",
+        "verification_result": "Partial: the 2026-11-30 current-production recheck reused the existing direct compiled-Pascal output and matched 4/4 cases and 124/124 captured integers (120 behavior fields plus four case IDs): random-direction Water move, seek Water move, seek into Empty, and Player attack. Integrated gameplay and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_shark_tick"
         ],
@@ -12856,6 +12944,91 @@
             "bytes": 198217,
             "sha256": "A72D26CE37F696E23A291F78DFF896F45147130DD676B3EB1D891DC27160E7D5"
           }
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "current_production_recheck": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "command": "node tools/pascal-compat/compare-shark-tick.js build/pascal-compat-shark-tick/SHARK.OUT build/runtime-compatibility/oop_movement.wasm",
+          "exit_code": 0,
+          "cases_matched": 4,
+          "cases_total": 4,
+          "fields_matched": 124,
+          "fields_total": 124,
+          "evidence_class": "D+DP+S",
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-shark-tick/SHARK.OUT",
+            "bytes": 331,
+            "sha256": "A3BA221D30F7D19431271EB598400504563791B1186B13CBCE9874C2BCE2FA7E",
+            "reused": true,
+            "source_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87",
+            "source_revision": "ff2ecef7663d84cee403f4d29b021734ef1ab6a0",
+            "source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011"
+          },
+          "branch_site_outcomes": {
+            "E2-04-BR-ELEMENTS-0785": {
+              "true_case_names": [
+                "random_direction_water"
+              ],
+              "false_case_names": [
+                "seek_water",
+                "seek_empty_block",
+                "seek_player_attack"
+              ],
+              "not_reached_case_names": [],
+              "mapping_basis": "S: with P1=0, random_direction_water captures first Random(10)=9; seek_water, seek_empty_block, and seek_player_attack capture first Random(10)=0.",
+              "route_names_by_case_id": {
+                "shark-tick-1": "random_direction_water",
+                "shark-tick-2": "seek_water",
+                "shark-tick-3": "seek_empty_block",
+                "shark-tick-4": "seek_player_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0790": {
+              "true_case_names": [
+                "random_direction_water",
+                "seek_water"
+              ],
+              "false_case_names": [
+                "seek_empty_block",
+                "seek_player_attack"
+              ],
+              "not_reached_case_names": [],
+              "mapping_basis": "S: controlled destinations are Water in cases 1-2, Empty in case 3, and Player in case 4.",
+              "route_names_by_case_id": {
+                "shark-tick-1": "random_direction_water",
+                "shark-tick-2": "seek_water",
+                "shark-tick-3": "seek_empty_block",
+                "shark-tick-4": "seek_player_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0792": {
+              "true_case_names": [
+                "seek_player_attack"
+              ],
+              "false_case_names": [
+                "seek_empty_block"
+              ],
+              "not_reached_case_names": [
+                "random_direction_water",
+                "seek_water"
+              ],
+              "mapping_basis": "S: case 4 reaches Player after the Water test is false; case 3 reaches this test with Empty; cases 1-2 move through Water first.",
+              "route_names_by_case_id": {
+                "shark-tick-1": "random_direction_water",
+                "shark-tick-2": "seek_water",
+                "shark-tick-3": "seek_empty_block",
+                "shark-tick-4": "seek_player_attack"
+              }
+            }
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
         }
       },
       {
@@ -21950,15 +22123,16 @@
         "routine": "ElementSharkTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:785",
         "source_text": "if P1 < Random(10) then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/SHARKPRB.PAS::ElementSharkTick",
           "tools/pascal-compat/compare-shark-tick.js",
           "tools/runtime-compat/oop_movement.c::run_shark_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::SharkTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
         ],
-        "verification_result": "D/DP true/false coverage: Both outcomes of `P1 < Random(10)` are covered: case 1 selects random direction with draws 9/2; cases 2 through 4 seek with draws 0/0. Final RNG state matches. Four direct cases match 124/124 captured integers. The callback evidence is not an integrated replay and does not close E2-04.",
+        "verification_result": "Partial D/DP comparison with S-mapped outcomes: current production matches all four existing SharkTick cases and 124/124 fields. True/false/not-reached routes are recorded by the evidence; predicate booleans are not directly instrumented. Integrated Shark gameplay and authentic shipped ZZT.EXE remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_shark_tick"
         ],
@@ -21974,6 +22148,27 @@
           ],
           "fields_matched": 124,
           "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/SHARKPRB.PAS::ElementSharkTick",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "random_direction_water"
+          ],
+          "false_case_names": [
+            "seek_water",
+            "seek_empty_block",
+            "seek_player_attack"
+          ],
+          "not_reached_case_names": [],
+          "mapping_basis": "S: with P1=0, random_direction_water captures first Random(10)=9; seek_water, seek_empty_block, and seek_player_attack capture first Random(10)=0.",
+          "route_names_by_case_id": {
+            "shark-tick-1": "random_direction_water",
+            "shark-tick-2": "seek_water",
+            "shark-tick-3": "seek_empty_block",
+            "shark-tick-4": "seek_player_attack"
+          }
         }
       },
       {
@@ -21986,15 +22181,16 @@
         "routine": "ElementSharkTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:790",
         "source_text": "if Board.Tiles[X + deltaX][Y + deltaY].Element = E_WATER then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/SHARKPRB.PAS::ElementSharkTick",
           "tools/pascal-compat/compare-shark-tick.js",
           "tools/runtime-compat/oop_movement.c::run_shark_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::SharkTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
         ],
-        "verification_result": "D/DP true/false coverage: The Water branch moves in cases 1 and 2; the non-Water branch is covered by empty blocking in case 3 and player handling in case 4. Four direct cases match 124/124 captured integers. The callback evidence is not an integrated replay and does not close E2-04.",
+        "verification_result": "Partial D/DP comparison with S-mapped outcomes: current production matches all four existing SharkTick cases and 124/124 fields. True/false/not-reached routes are recorded by the evidence; predicate booleans are not directly instrumented. Integrated Shark gameplay and authentic shipped ZZT.EXE remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_shark_tick"
         ],
@@ -22010,6 +22206,27 @@
           ],
           "fields_matched": 124,
           "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/SHARKPRB.PAS::ElementSharkTick",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "random_direction_water",
+            "seek_water"
+          ],
+          "false_case_names": [
+            "seek_empty_block",
+            "seek_player_attack"
+          ],
+          "not_reached_case_names": [],
+          "mapping_basis": "S: controlled destinations are Water in cases 1-2, Empty in case 3, and Player in case 4.",
+          "route_names_by_case_id": {
+            "shark-tick-1": "random_direction_water",
+            "shark-tick-2": "seek_water",
+            "shark-tick-3": "seek_empty_block",
+            "shark-tick-4": "seek_player_attack"
+          }
         }
       },
       {
@@ -22022,15 +22239,16 @@
         "routine": "ElementSharkTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:792",
         "source_text": "else if Board.Tiles[X + deltaX][Y + deltaY].Element = E_PLAYER then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/SHARKPRB.PAS::ElementSharkTick",
           "tools/pascal-compat/compare-shark-tick.js",
           "tools/runtime-compat/oop_movement.c::run_shark_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::SharkTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-shark-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
         ],
-        "verification_result": "D/DP true/false coverage: The player branch is taken in case 4; the non-player path is covered by the empty-tile case 3. Four direct cases match 124/124 captured integers. The callback evidence is not an integrated replay and does not close E2-04.",
+        "verification_result": "Partial D/DP comparison with S-mapped outcomes: current production matches all four existing SharkTick cases and 124/124 fields. True/false/not-reached routes are recorded by the evidence; predicate booleans are not directly instrumented. Integrated Shark gameplay and authentic shipped ZZT.EXE remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_shark_tick"
         ],
@@ -22046,6 +22264,28 @@
           ],
           "fields_matched": 124,
           "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/SHARKPRB.PAS::ElementSharkTick",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seek_player_attack"
+          ],
+          "false_case_names": [
+            "seek_empty_block"
+          ],
+          "not_reached_case_names": [
+            "random_direction_water",
+            "seek_water"
+          ],
+          "mapping_basis": "S: case 4 reaches Player after the Water test is false; case 3 reaches this test with Empty; cases 1-2 move through Water first.",
+          "route_names_by_case_id": {
+            "shark-tick-1": "random_direction_water",
+            "shark-tick-2": "seek_water",
+            "shark-tick-3": "seek_empty_block",
+            "shark-tick-4": "seek_player_attack"
+          }
         }
       },
       {
