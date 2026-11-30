@@ -11,6 +11,7 @@ param(
 	[switch]$BlinkWallTickOnly,
 	[switch]$SpinningGunTickOnly,
 	[switch]$ConveyorTickOnly,
+	[switch]$PusherDuplicatorTickOnly,
 	[switch]$CentipedeTickOnly,
 	[switch]$BearTickOnly,
 	[switch]$SharkTickOnly,
@@ -58,7 +59,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -1108,6 +1109,48 @@ if ($ConveyorTickOnly) {
 		throw "Focused Conveyor tick output differs from CONV-TICK.EXPECTED. See $conveyorOutput."
 	}
 	Write-Host 'Focused Conveyor tick matrix direct Pascal, production differential, and pin passed.'
+	return
+}
+
+if ($PusherDuplicatorTickOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PUSHDUP.PAS') -Destination (Join-Path $stageRoot 'PUSHDUP.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Pusher/Duplicator tick matrix.'
+	Invoke-DosboxSession 'PUSHDUP-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal PUSHDUP matrix.'
+	Invoke-DosboxSession 'PUSHDUP-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN PUSHDUP.PAS > PUSHDUP.LOG',
+		'BIN\PUSHDUP.EXE'
+	) '5000'
+	$pushDupOutput = Join-Path $stageRoot 'PUSHDUP.OUT'
+	if (-not (Test-Path -LiteralPath $pushDupOutput -PathType Leaf)) {
+		throw "Focused Pusher/Duplicator probe did not write PUSHDUP.OUT. See $stageRoot\PUSHDUP-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-pusher-duplicator-tick.js' `
+			$pushDupOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Pusher and Duplicator tick comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	$pushDupExpectedPath = Join-Path $PSScriptRoot 'PUSHDUP-TICK.EXPECTED'
+	if (-not (Test-Path -LiteralPath $pushDupExpectedPath -PathType Leaf)) {
+		throw "Pinned Pusher/Duplicator tick output is missing: $pushDupExpectedPath."
+	}
+	$pushDupActualLines = [IO.File]::ReadAllLines($pushDupOutput)
+	$pushDupExpectedLines = [IO.File]::ReadAllLines($pushDupExpectedPath)
+	if ([string]::Join([char]10, $pushDupActualLines) -cne [string]::Join([char]10, $pushDupExpectedLines)) {
+		throw "Focused Pusher/Duplicator tick output differs from PUSHDUP-TICK.EXPECTED. See $pushDupOutput."
+	}
+	Write-Host 'Focused Pusher/Duplicator direct Pascal, D/DP comparison, and output pin passed.'
 	return
 }
 
@@ -3495,15 +3538,7 @@ $expectedOutputs = [ordered]@{
         'random-calls 50',
         'randseed 32598 46406'
     )
-    'PUSHDUP.OUT' = @(
-        'dup-tick 1 2 10 10 1 0 21 5 2 0 -1 -1 0 112 11 10 -1 1 4 6 7 8 -1 -1 0 112 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 112 12 14 36 42 0 0 0 0 0 0 -1 0 0 -1 -1 -1 -1 -1 -1 -1 -1',
-        'dup-tick 2 3 10 10 1 0 21 0 2 0 -1 -1 0 112 11 10 -1 1 4 6 7 8 -1 -1 0 112 9 10 -1 1 4 6 7 8 -1 -1 0 112 36 42 12 14 36 42 0 0 0 0 0 0 3 1 10 48 2 50 2 52 2 53 2',
-        'dup-tick 3 1 10 10 1 0 21 0 2 0 -1 -1 0 112 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 24 42 12 14 24 42 0 0 0 0 0 0 3 1 10 48 2 50 2 52 2 53 2',
-        'dup-tick 4 150 10 10 1 0 21 0 2 0 -1 -1 0 112 11 10 -1 1 4 6 7 8 -1 -1 0 112 9 10 -1 1 4 6 7 8 -1 -1 0 112 36 42 12 14 36 42 0 0 0 0 0 0 3 1 10 48 2 50 2 52 2 53 2',
-        'dup-tick 5 150 10 10 1 0 21 0 2 0 -1 -1 0 112 11 10 -1 1 4 6 7 8 -1 -1 0 112 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 112 12 14 36 42 0 0 0 0 0 0 3 1 10 48 2 50 2 52 2 53 2',
-        'pusher-tick 1 2 11 10 1 0 0 0 0 0 -1 -1 0 112 12 10 1 0 0 0 0 0 -1 -1 0 14 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 0 112 40 15 40 15 24 14 0 112 2 1 2 21 1 -1 -1 -1 -1 -1 -1',
-        'pusher-tick 2 2 10 10 1 0 0 0 0 0 -1 -1 0 112 11 10 1 0 0 0 0 0 -1 -1 0 112 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 40 15 40 15 24 14 21 15 0 112 -1 0 0 -1 -1 -1 -1 -1 -1 -1 -1'
-    )
+    'PUSHDUP.OUT' = @([IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'PUSHDUP-TICK.EXPECTED')))
     'PUSHTCH.OUT' = @(
         'push-touch 1 1 0 10 10 4 31 0 14 24 14 0 112 0 112 0 255 255 0 0 2 1 2 21 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 2 11 9 14 254 10 9 15 32 -1 -1 -1 -1 -1 -1 -1 -1',
         'push-touch 2 1 0 10 10 4 31 24 14 21 15 0 112 0 112 0 255 255 0 0 2 1 2 21 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',

@@ -12,6 +12,7 @@ static zoo_video_driver video;
 static int video_write_count;
 static int sidebar_update_count;
 static uint16_t sidebar_update_flags;
+static bool test_enable_production_callstack;
 static int centipede_random_count;
 static int16_t centipede_random_max[4];
 static int16_t centipede_random_value[4];
@@ -102,7 +103,7 @@ static int lion_random_count;
 static int16_t lion_random_max[3];
 static int16_t lion_random_value[3];
 static int16_t pusher_tick_outputs[2 * 61];
-static int16_t duplicator_tick_outputs[5 * 61];
+static int16_t duplicator_tick_outputs[8 * 61];
 #define PUSHABLE_TOUCH_CASE_COUNT 8
 #define PUSHABLE_TOUCH_OUTPUT_STRIDE 56
 static const uint8_t pushable_touch_elements[PUSHABLE_TOUCH_CASE_COUNT] = {
@@ -641,6 +642,21 @@ static void capture_window_append(const char *text) {
 #include "../../third_party/libzoo/src/libzoo/zoo_callstack.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_editor_brd.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_high_scores.c"
+#elif defined(ZZT_TEST_CALLSTACK)
+#define zoo_call_push zoo_call_push_production
+#define zoo_call_pop zoo_call_pop_production
+#include "../../third_party/libzoo/src/libzoo/zoo_callstack.c"
+#undef zoo_call_push
+#undef zoo_call_pop
+zoo_call *zoo_call_push_production(zoo_call_stack *stack, zoo_call_type type, uint8_t call_state);
+void zoo_call_pop_production(zoo_call_stack *stack);
+zoo_call *zoo_call_push(zoo_call_stack *stack, zoo_call_type type, uint8_t call_state) {
+	return test_enable_production_callstack
+		? zoo_call_push_production(stack, type, call_state) : NULL;
+}
+void zoo_call_pop(zoo_call_stack *stack) {
+	zoo_call_pop_production(stack);
+}
 #endif
 #include "../../third_party/libzoo/src/libzoo/zoo_io.c"
 #define zoo_board_change zoo_board_change_actual
@@ -1235,6 +1251,38 @@ int32_t run_duplicator_tick_capture_checks(void) {
 	reset_duplicator_capture_state(ZOO_MAX_STAT, ZOO_E_OBJECT);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
 	capture_push_tick_state(&duplicator_tick_outputs[4 * 61], 5, 0);
+
+	reset_duplicator_capture_state(1, ZOO_E_PLAYER);
+	state.board.stats[0].x = 11;
+	state.board.stats[0].y = 10;
+	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	capture_push_tick_state(&duplicator_tick_outputs[5 * 61], 6, 0);
+
+	reset_duplicator_capture_state(2, ZOO_E_OBJECT);
+	state.board.tiles[9][10].element = ZOO_E_SOLID;
+	state.board.tiles[9][10].color = 0x0F;
+	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	capture_push_tick_state(&duplicator_tick_outputs[6 * 61], 7, 0);
+
+	reset_duplicator_capture_state(2, ZOO_E_OBJECT);
+	state.board.stats[0].x = 9;
+	state.board.stats[0].y = 10;
+	state.board.tiles[9][10].element = ZOO_E_PLAYER;
+	state.board.tiles[9][10].color = 0x1F;
+	test_enable_production_callstack = true;
+	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	if (state.error_value != 0) {
+		test_enable_production_callstack = false;
+		return 100 - state.error_value;
+	}
+	{
+		zoo_tick_retval tick_result = zoo_tick(&state);
+		test_enable_production_callstack = false;
+		if (tick_result != RETURN_IMMEDIATE) return 10 + (int32_t) tick_result;
+	}
+	if (state.error_value != 0) return 200 - state.error_value;
+	if (state.call_stack.call != NULL || state.call_stack.curr_call != NULL) return 2;
+	capture_push_tick_state(&duplicator_tick_outputs[7 * 61], 8, 0);
 	return 0;
 }
 

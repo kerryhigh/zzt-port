@@ -7,7 +7,7 @@ if (!pascalPath || !wasmPath) {
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 const cases = [
-  ...Array.from({ length: 5 }, (_, i) => ['dup-tick', i + 1]),
+  ...Array.from({ length: 8 }, (_, i) => ['dup-tick', i + 1]),
   ...Array.from({ length: 2 }, (_, i) => ['pusher-tick', i + 1]),
 ];
 const fieldsPerCase = 61;
@@ -28,15 +28,48 @@ const pascalValues = rows.map((row, index) => {
 
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
-  const instance = await WebAssembly.instantiate(module, {
-    env: new Proxy({}, { get: () => () => 0 })
+  let instance;
+  let heapTop = 8 * 1024 * 1024;
+  const allocations = new Map();
+  const malloc = size => {
+    const length = Math.max(1, Number(size) >>> 0);
+    const pointer = heapTop;
+    heapTop = (heapTop + length + 7) & ~7;
+    if (heapTop > 15 * 1024 * 1024) return 0;
+    allocations.set(pointer, length);
+    return pointer;
+  };
+  const environment = new Proxy({}, {
+    get: (_target, name) => {
+      if (name === 'malloc') return malloc;
+      if (name === 'free') return pointer => { allocations.delete(Number(pointer)); };
+      if (name === 'realloc') return (pointer, size) => {
+        pointer = Number(pointer);
+        const length = Math.max(1, Number(size) >>> 0);
+        if (!pointer) return malloc(length);
+        const oldLength = allocations.get(pointer) || 0;
+        if (length <= oldLength) {
+          allocations.set(pointer, length);
+          return pointer;
+        }
+        const nextPointer = malloc(length);
+        if (!nextPointer) return 0;
+        if (instance) {
+          new Uint8Array(instance.exports.memory.buffer)
+            .copyWithin(nextPointer, pointer, pointer + oldLength);
+        }
+        return nextPointer;
+      };
+      return () => 0;
+    }
   });
+  instance = await WebAssembly.instantiate(module, { env: environment });
   const exports = instance.exports;
 
   const duplicateStatus = exports.run_duplicator_tick_capture_checks();
   if (duplicateStatus !== 0) throw new Error(`Production Duplicator tick capture returned ${duplicateStatus}`);
   const duplicatePointer = exports.duplicator_tick_output_ptr();
-  const duplicateValues = new Int16Array(exports.memory.buffer, duplicatePointer, 5 * fieldsPerCase);
+  const duplicateValues = new Int16Array(exports.memory.buffer, duplicatePointer, 8 * fieldsPerCase);
 
   const pusherStatus = exports.run_pusher_tick_capture_checks();
   if (pusherStatus !== 0) throw new Error(`Production Pusher tick capture returned ${pusherStatus}`);
@@ -65,5 +98,5 @@ const pascalValues = rows.map((row, index) => {
     }
   }
 
-  console.log('Turbo Pascal versus production Pusher/Duplicator ticks: cooldown, stat cloning/copy, stat limits, recursive push and blocked-chain snapshots match across seven cases.');
+  console.log('Turbo Pascal versus production Pusher/Duplicator ticks: cooldown, stat cloning/copy, player touch continuation, source-player handling, target blocking, stat limits, recursive push and blocked-chain snapshots match across ten cases.');
 })();

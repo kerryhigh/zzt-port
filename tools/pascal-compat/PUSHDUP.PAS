@@ -162,6 +162,26 @@ begin
 	ElementDefs[E_DUPLICATOR].TickProc(1);
 	PrintSnapshot('dup-tick', 5, 0);
 
+	SetupDuplicator(1, E_PLAYER);
+	Board.Stats[0].X := 11;
+	Board.Stats[0].Y := 10;
+	ElementDefs[E_DUPLICATOR].TickProc(1);
+	PrintSnapshot('dup-tick', 6, 0);
+
+	SetupDuplicator(2, E_OBJECT);
+	Board.Tiles[9][10].Element := E_SOLID;
+	Board.Tiles[9][10].Color := $0F;
+	ElementDefs[E_DUPLICATOR].TickProc(1);
+	PrintSnapshot('dup-tick', 7, 0);
+
+	SetupDuplicator(2, E_OBJECT);
+	Board.Stats[0].X := 9;
+	Board.Stats[0].Y := 10;
+	Board.Tiles[9][10].Element := E_PLAYER;
+	Board.Tiles[9][10].Color := $1F;
+	ElementDefs[E_DUPLICATOR].TickProc(1);
+	PrintSnapshot('dup-tick', 8, 0);
+
 	SetupPusher(false);
 	ElementDefs[E_PUSHER].TickProc(2);
 	PrintSnapshot('pusher-tick', 1, 0);

@@ -345,7 +345,7 @@ $boardShootArgs = @(
 & $clang @boardShootArgs
 if ($LASTEXITCODE -ne 0) { throw "Board-shoot compatibility harness compilation failed with exit code $LASTEXITCODE." }
 $oopMovementArgs = @(
-    '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+    '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin', '-DZZT_TEST_CALLSTACK',
     '-ffunction-sections', '-fdata-sections',
     '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
