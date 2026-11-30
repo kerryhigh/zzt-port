@@ -951,7 +951,8 @@
         "tools/pascal-compat/TIGRPRB.PAS",
         "tools/pascal-compat/compare-tiger-tick.js",
         "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
-        "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md",
+        "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -6678,12 +6679,49 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:85"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_lion_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/LIONPRB.PAS::ElementLionTick",
+          "tools/pascal-compat/compare-lion-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_lion_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::LionTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/LION.OUT",
+          "bytes": 429,
+          "sha256": "76FF7C707F21E87779C4BCC3924B11689B270D58F3424445110F47CFC4F9BBEC",
+          "matched_cases": 5,
+          "total_cases": 5,
+          "production_fields_matched": 155,
+          "production_fields_total": 155,
+          "behavior_fields_matched": 150,
+          "behavior_fields_total": 150,
+          "case_identifier_fields": 5,
+          "case_names": [
+            "random_horizontal_empty",
+            "random_vertical_empty",
+            "seek_horizontal_empty",
+            "random_solid_block",
+            "seek_player_attack"
+          ],
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: current production matches the five existing direct compiled-Pascal cases and all 155 captured fields. Source mapping covers true and false routes for all three frozen LionTick branches. The callback capture omits logical sound queue output; lethal damage, broader element interactions, integrated gameplay, and authentic shipped ZZT.EXE comparison remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "oracle_probe": "tools/pascal-compat/LIONPRB.PAS::ElementDefs[E_LION].TickProc",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTMESSAGETIMERTICK",
@@ -11634,20 +11672,21 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:85"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/LIONPRB.PAS::ElementLionTick",
           "tools/pascal-compat/compare-lion-tick.js",
           "tools/runtime-compat/oop_movement.c::run_lion_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::LionTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
         ],
-        "verification_result": "partial: five direct reconstructed-Pascal/production cases match 155/155 fields across random horizontal and vertical movement, seek movement, a Solid block, and a player attack. Final RNG seed and captured state match. Sound queue, lethal player damage, integrated gameplay, and authentic shipped ZZT.EXE comparison remain open.",
+        "verification_result": "Partial: current production matches the five existing direct compiled-Pascal cases and all 155 captured fields. Source mapping covers true and false routes for all three frozen LionTick branches. The callback capture omits logical sound queue output; lethal damage, broader element interactions, integrated gameplay, and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_lion_tick"
         ],
         "oracle_output": {
-          "direct_pascal_file": "build/pascal-compat-lion-tick/LION.OUT",
+          "direct_pascal_file": "build/pascal-compat-verification/LION.OUT",
           "bytes": 429,
           "sha256": "76FF7C707F21E87779C4BCC3924B11689B270D58F3424445110F47CFC4F9BBEC",
           "matched_cases": 5,
@@ -11665,15 +11704,15 @@
             "seek_player_attack"
           ],
           "comparison_class": "D+DP",
-          "limits": "All three ElementLionTick branch sites have direct true/false route coverage. Logical sound queue, lethal player damage, integrated gameplay, and authentic shipped ZZT.EXE comparison remain open.",
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 195955,
-            "sha256": "8F884698DC81A9DA2963B2F787CDC089C6EF1CCCBFF039DFEBE76FD9966E2B2A"
-          }
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
         },
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md",
-        "last_evidence_date": "2026-11-29"
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTMESSAGETIMERTICK",
@@ -16482,22 +16521,24 @@
         "routine": "ElementLionTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:90",
         "source_text": "if P1 < Random(10) then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/LIONPRB.PAS::ElementLionTick",
           "tools/pascal-compat/compare-lion-tick.js",
           "tools/runtime-compat/oop_movement.c::run_lion_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::LionTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
         ],
-        "verification_result": "D/DP true/false coverage: cases 1, 2, and 4 take the random branch with Random(10)=9; cases 3 and 5 take the seek branch with Random(10)=0. The five cases match 155/155 captured fields, including final RNG state. The callback probe does not include the logical sound queue and is not an integrated replay.",
+        "verification_result": "Partial: current production matches the five existing direct compiled-Pascal cases and all 155 captured fields. Source mapping covers true and false routes for all three frozen LionTick branches. The callback capture omits logical sound queue output; lethal damage, broader element interactions, integrated gameplay, and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_lion_tick"
         ],
         "oracle_output": {
-          "probe": "tools/pascal-compat/LIONPRB.PAS",
-          "direct_pascal_file": "build/pascal-compat-lion-tick/LION.OUT",
+          "path": "build/pascal-compat-verification/LION.OUT",
+          "bytes": 429,
           "sha256": "76FF7C707F21E87779C4BCC3924B11689B270D58F3424445110F47CFC4F9BBEC",
+          "comparison_class": "D+DP",
           "case_ids": [
             1,
             2,
@@ -16505,8 +16546,45 @@
             4,
             5
           ],
+          "case_names": [
+            "random_horizontal_empty",
+            "random_vertical_empty",
+            "seek_horizontal_empty",
+            "random_solid_block",
+            "seek_player_attack"
+          ],
+          "cases_matched": 5,
+          "cases_total": 5,
           "fields_matched": 155,
-          "comparison_class": "D+DP"
+          "fields_total": 155,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/LIONPRB.PAS::ElementDefs[E_LION].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "random_horizontal_empty",
+            "random_vertical_empty",
+            "random_solid_block"
+          ],
+          "false_case_names": [
+            "seek_horizontal_empty",
+            "seek_player_attack"
+          ],
+          "route_names_by_case_id": {
+            "lion-tick-1": "random_horizontal_empty",
+            "lion-tick-2": "random_vertical_empty",
+            "lion-tick-3": "seek_horizontal_empty",
+            "lion-tick-4": "random_solid_block",
+            "lion-tick-5": "seek_player_attack"
+          },
+          "mapping_basis": "S: fixture setups and captured Random sequences are mapped through source order; Pascal and production predicate booleans are not instrumented. The nested Player check is mapped only for non-walkable targets."
         }
       },
       {
@@ -16519,22 +16597,24 @@
         "routine": "ElementLionTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:95",
         "source_text": "if ElementDefs[Board.Tiles[X + deltaX][Y + deltaY].Element].Walkable then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/LIONPRB.PAS::ElementLionTick",
           "tools/pascal-compat/compare-lion-tick.js",
           "tools/runtime-compat/oop_movement.c::run_lion_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::LionTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
         ],
-        "verification_result": "D/DP true/false coverage: the Walkable branch is taken by cases 1-3. Cases 4 (Solid) and 5 (Player) take its false path. The five cases match 155/155 captured fields. The callback probe does not include the logical sound queue and is not an integrated replay.",
+        "verification_result": "Partial: current production matches the five existing direct compiled-Pascal cases and all 155 captured fields. Source mapping covers true and false routes for all three frozen LionTick branches. The callback capture omits logical sound queue output; lethal damage, broader element interactions, integrated gameplay, and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_lion_tick"
         ],
         "oracle_output": {
-          "probe": "tools/pascal-compat/LIONPRB.PAS",
-          "direct_pascal_file": "build/pascal-compat-lion-tick/LION.OUT",
+          "path": "build/pascal-compat-verification/LION.OUT",
+          "bytes": 429,
           "sha256": "76FF7C707F21E87779C4BCC3924B11689B270D58F3424445110F47CFC4F9BBEC",
+          "comparison_class": "D+DP",
           "case_ids": [
             1,
             2,
@@ -16542,8 +16622,45 @@
             4,
             5
           ],
+          "case_names": [
+            "random_horizontal_empty",
+            "random_vertical_empty",
+            "seek_horizontal_empty",
+            "random_solid_block",
+            "seek_player_attack"
+          ],
+          "cases_matched": 5,
+          "cases_total": 5,
           "fields_matched": 155,
-          "comparison_class": "D+DP"
+          "fields_total": 155,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/LIONPRB.PAS::ElementDefs[E_LION].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "random_horizontal_empty",
+            "random_vertical_empty",
+            "seek_horizontal_empty"
+          ],
+          "false_case_names": [
+            "random_solid_block",
+            "seek_player_attack"
+          ],
+          "route_names_by_case_id": {
+            "lion-tick-1": "random_horizontal_empty",
+            "lion-tick-2": "random_vertical_empty",
+            "lion-tick-3": "seek_horizontal_empty",
+            "lion-tick-4": "random_solid_block",
+            "lion-tick-5": "seek_player_attack"
+          },
+          "mapping_basis": "S: fixture setups and captured Random sequences are mapped through source order; Pascal and production predicate booleans are not instrumented. The nested Player check is mapped only for non-walkable targets."
         }
       },
       {
@@ -16556,22 +16673,24 @@
         "routine": "ElementLionTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:97",
         "source_text": "end else if Board.Tiles[X + deltaX][Y + deltaY].Element = E_PLAYER then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/LIONPRB.PAS::ElementLionTick",
           "tools/pascal-compat/compare-lion-tick.js",
           "tools/runtime-compat/oop_movement.c::run_lion_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::LionTickOnly",
-          "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-lion-tick-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
         ],
-        "verification_result": "D/DP true/false coverage: the Player branch is taken by case 5; case 4 (Solid) takes the false path after the non-walkable check. The five cases match 155/155 captured fields. The callback probe does not include the logical sound queue and is not an integrated replay.",
+        "verification_result": "Partial: current production matches the five existing direct compiled-Pascal cases and all 155 captured fields. Source mapping covers true and false routes for all three frozen LionTick branches. The callback capture omits logical sound queue output; lethal damage, broader element interactions, integrated gameplay, and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_lion_tick"
         ],
         "oracle_output": {
-          "probe": "tools/pascal-compat/LIONPRB.PAS",
-          "direct_pascal_file": "build/pascal-compat-lion-tick/LION.OUT",
+          "path": "build/pascal-compat-verification/LION.OUT",
+          "bytes": 429,
           "sha256": "76FF7C707F21E87779C4BCC3924B11689B270D58F3424445110F47CFC4F9BBEC",
+          "comparison_class": "D+DP",
           "case_ids": [
             1,
             2,
@@ -16579,8 +16698,42 @@
             4,
             5
           ],
+          "case_names": [
+            "random_horizontal_empty",
+            "random_vertical_empty",
+            "seek_horizontal_empty",
+            "random_solid_block",
+            "seek_player_attack"
+          ],
+          "cases_matched": 5,
+          "cases_total": 5,
           "fields_matched": 155,
-          "comparison_class": "D+DP"
+          "fields_total": 155,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/LIONPRB.PAS::ElementDefs[E_LION].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seek_player_attack"
+          ],
+          "false_case_names": [
+            "random_solid_block"
+          ],
+          "route_names_by_case_id": {
+            "lion-tick-1": "random_horizontal_empty",
+            "lion-tick-2": "random_vertical_empty",
+            "lion-tick-3": "seek_horizontal_empty",
+            "lion-tick-4": "random_solid_block",
+            "lion-tick-5": "seek_player_attack"
+          },
+          "mapping_basis": "S: fixture setups and captured Random sequences are mapped through source order; Pascal and production predicate booleans are not instrumented. The nested Player check is mapped only for non-walkable targets."
         }
       },
       {

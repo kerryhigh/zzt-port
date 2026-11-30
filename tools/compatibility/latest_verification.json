@@ -15553,7 +15553,151 @@
         "release_blockers_closed": 0,
         "clean_suite_credit": false,
         "coverage_limitation": "Selected two Tiger routes only. The false outcome at E2-04-BR-ELEMENTS-0113 and E2-04-BR-ELEMENTS-0120 remains unforced; no new Pascal session, runtime-suite rerun, integrated replay fixture, acceptance completion, or blocker closure.",
-        "source_revision_note": "The direct Pascal output is reused from clean-suite source c785d2a46b359879cbfacc6fda45af4d128beb6d; the current production capture comes from tested code commit ff2ecef7663d84cee403f4d29b021734ef1ab6a0, tree 4e64111ffea8955d254ccf5d062990dc911ec011. The published source mirror has that same tree."
+        "source_revision_note": "The direct Pascal output is reused from clean-suite source c785d2a46b359879cbfacc6fda45af4d128beb6d; the current production capture comes from tested code commit ff2ecef7663d84cee403f4d29b021734ef1ab6a0, tree 4e64111ffea8955d254ccf5d062990dc911ec011. The published source mirror has that same tree.",
+        "toolchain": {
+          "turbo_pascal": "not invoked; compiled-Pascal output reused",
+          "dosbox_x_file_version": "not invoked; compiled-Pascal output reused",
+          "android_ndk": "27.2.12479018 / Clang 18.0.3; production capture reused",
+          "node": "v22.19.0",
+          "python": "3.13.7; manifest/report generation only"
+        },
+        "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1"
+      },
+      {
+        "id": "2026-11-30-e2-04-lion-current-production-recheck",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC003",
+        "routine": "ElementLionTick",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 155,
+        "fields_total": 155,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-04-pusher-step-y-predicate",
+        "differential_exit_code": 0,
+        "command": "node tools/pascal-compat/compare-lion-tick.js build/pascal-compat-verification/LION.OUT build/runtime-compatibility/oop_movement.wasm",
+        "direct_pascal_invocation": "No Pascal invocation in this recheck; LION.OUT is reused from the completed clean 2026-11-29 suite. The current production comparator was run once against the current focused-build WebAssembly capture.",
+        "source_revision": "ff2ecef7663d84cee403f4d29b021734ef1ab6a0",
+        "source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011",
+        "published_source_commit": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1",
+        "published_source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011",
+        "publication_verified_through_github_integration": true,
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/LION.OUT",
+          "bytes": 429,
+          "sha256": "76FF7C707F21E87779C4BCC3924B11689B270D58F3424445110F47CFC4F9BBEC",
+          "comparison_class": "D+DP",
+          "cases_matched": 5,
+          "cases_total": 5,
+          "fields_matched": 155,
+          "fields_total": 155,
+          "case_names": [
+            "random_horizontal_empty",
+            "random_vertical_empty",
+            "seek_horizontal_empty",
+            "random_solid_block",
+            "seek_player_attack"
+          ],
+          "pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 220899,
+          "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+        },
+        "source_sha256": {
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "tools/pascal-compat/LIONPRB.PAS": "B958CF52A3AC845846CB577B8F9AED64A7EC7D27CFBD60F10DFB762950398BBD",
+          "tools/pascal-compat/compare-lion-tick.js": "8DC1104DC5EC02E1CD38E9DB97E85C1BE3724399B8AF98D17D6A73F3821FD435",
+          "tools/runtime-compat/oop_movement.c": "DA62137748FF118C9EA2FEEA2569027301635BE0D4EFE905C180B60C75013607",
+          "build/pascal-compat-verification/LION.OUT": "76FF7C707F21E87779C4BCC3924B11689B270D58F3424445110F47CFC4F9BBEC",
+          "build/runtime-compatibility/oop_movement.wasm": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+        },
+        "branch_site_outcomes": {
+          "E2-04-BR-ELEMENTS-0090": {
+            "true_case_names": [
+              "random_horizontal_empty",
+              "random_vertical_empty",
+              "random_solid_block"
+            ],
+            "false_case_names": [
+              "seek_horizontal_empty",
+              "seek_player_attack"
+            ],
+            "route_names_by_case_id": {
+              "lion-tick-1": "random_horizontal_empty",
+              "lion-tick-2": "random_vertical_empty",
+              "lion-tick-3": "seek_horizontal_empty",
+              "lion-tick-4": "random_solid_block",
+              "lion-tick-5": "seek_player_attack"
+            }
+          },
+          "E2-04-BR-ELEMENTS-0095": {
+            "true_case_names": [
+              "random_horizontal_empty",
+              "random_vertical_empty",
+              "seek_horizontal_empty"
+            ],
+            "false_case_names": [
+              "random_solid_block",
+              "seek_player_attack"
+            ],
+            "route_names_by_case_id": {
+              "lion-tick-1": "random_horizontal_empty",
+              "lion-tick-2": "random_vertical_empty",
+              "lion-tick-3": "seek_horizontal_empty",
+              "lion-tick-4": "random_solid_block",
+              "lion-tick-5": "seek_player_attack"
+            }
+          },
+          "E2-04-BR-ELEMENTS-0097": {
+            "true_case_names": [
+              "seek_player_attack"
+            ],
+            "false_case_names": [
+              "random_solid_block"
+            ],
+            "route_names_by_case_id": {
+              "lion-tick-1": "random_horizontal_empty",
+              "lion-tick-2": "random_vertical_empty",
+              "lion-tick-3": "seek_horizontal_empty",
+              "lion-tick-4": "random_solid_block",
+              "lion-tick-5": "seek_player_attack"
+            }
+          }
+        },
+        "branch_mapping_basis": "S maps the five controlled route setups and captured Random sequences through source order. Neither Pascal nor production predicate booleans are instrumented; the nested Player equality check is mapped only for non-walkable targets.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "coverage_limitation": "Selected five Lion routes only. Sound queue capture in this callback, lethal damage, broader element interactions, integrated gameplay, and authentic shipped ZZT.EXE comparison remain open. No new Pascal session, runtime-suite rerun, integrated replay, acceptance completion, or blocker closure.",
+        "source_revision_note": "The direct Pascal output is reused from clean-suite source c785d2a46b359879cbfacc6fda45af4d128beb6d; the current production capture comes from tested engine source ff2ecef7663d84cee403f4d29b021734ef1ab6a0, tree 4e64111ffea8955d254ccf5d062990dc911ec011.",
+        "toolchain": {
+          "turbo_pascal": "not invoked; compiled-Pascal output reused",
+          "dosbox_x_file_version": "not invoked; compiled-Pascal output reused",
+          "android_ndk": "27.2.12479018 / Clang 18.0.3; production capture reused",
+          "node": "v22.19.0",
+          "python": "3.13.7; manifest/report generation only"
+        },
+        "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1"
       }
     ],
     "clean_verification_runs": [
@@ -15689,7 +15833,8 @@
       "2026-11-30 E2-04: added a Pusher route with an opposite-direction predecessor; all 11 Duplicator/Pusher Pascal/production cases and 671/671 fields pass. All four frozen Pusher branch rows are source-mapped. No acceptance ID, clean-suite, integrated-fixture credit, or blocker closure.",
       "2026-11-30 E2-04: reused the passing PusherDraw D/DP/P four-direction run and source-mapped all three frozen conditional rows. The production callback body is unchanged from the tested revision. No Pascal session, direct differential invocation, E2-10 fixture, or blocker closure was added.",
       "2026-11-30 E2-04: added a matching-StepX/mismatching-StepY Pusher predecessor route. The compiled-Pascal/production focused matrix now passes 12/12 cases and 732/732 fields; the four Pusher branch rows source-map both direction operands. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure.",
-      "2026-11-30 E2-04: reran the TigerTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Both routes and all 46 fields match; five frozen branch rows now carry source-to-route mappings, with two false outcomes still untested. No Pascal session, clean-suite, integrated fixture, acceptance closure, or blocker credit was added."
+      "2026-11-30 E2-04: reran the TigerTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Both routes and all 46 fields match; five frozen branch rows now carry source-to-route mappings, with two false outcomes still untested. No Pascal session, clean-suite, integrated fixture, acceptance closure, or blocker credit was added.",
+      "2026-11-30 E2-04: reran the LionTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Five routes and all 155 fields match; all three frozen branch rows now map true/false paths from controlled setups and source-order RNG traces. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure."
     ]
   },
   "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1"
