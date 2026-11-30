@@ -2143,9 +2143,9 @@ int32_t run_centipede_tick_capture_checks(void) {
 	zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].tick_func(&state, 1);
 	capture_centipede_tick_state(8);
 
-	reset_centipede_state(2);
-	state.board.stats[1].follower = -1;
-	state.board.stats[2].leader = -1;
+	reset_centipede_state(3);
+	state.board.stats[2].follower = -1;
+	state.board.stats[3].leader = -1;
 	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
 	capture_centipede_tick_state(9);
 	return 0;

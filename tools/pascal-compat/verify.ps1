@@ -3421,7 +3421,7 @@ $expectedOutputs = [ordered]@{
         'segment-pending seed 0 draws  count 1 s1 10 10 1 0 -2 -1 4 0 row 0 0 0 0 45 255 0 112 stat1-tile 45 255 seed-after 0',
         'segment-head seed 0 draws  count 1 s1 10 10 1 0 -2 -1 4 0 row 0 0 0 0 44 255 0 112 stat1-tile 44 255 seed-after 0',
         'segment-linked seed 0 draws  count 1 s1 10 10 1 0 0 -1 4 0 row 0 0 0 0 45 255 0 112 stat1-tile 45 255 seed-after 0',
-        'detached-first-neighbor seed 0 draws 0 count 2 s1 11 10 1 0 -1 2 4 0 s2 10 10 1 0 1 -1 4 0 row 0 0 0 112 45 15 44 15 stat1-tile 44 15 seed-after 1'
+        'detached-first-neighbor seed 0 draws 0 count 3 s1 11 10 1 0 -1 2 4 0 s2 10 10 1 0 1 3 4 0 s3 9 10 1 0 2 -1 4 0 row 0 112 45 15 45 15 44 15 stat1-tile 44 15 seed-after 1'
     )
     'CENTIA1.OUT' = @(
         'attack-no-follower 1 2 10 0 10 6 -1 -1 -1 -1 134775814 5 1 0 0 11 10 127 1 2 0 20 5 79 117 99 104 33 4 127 0 112 0 0 11 10 0 0 1 0 0 0 0 4 127 0 0 0 0 1 -1 -1 0 20 2 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 4 8 1 1 16 1 32 1 19 1 35 1 0 0 0 0 0 0 0 0'
