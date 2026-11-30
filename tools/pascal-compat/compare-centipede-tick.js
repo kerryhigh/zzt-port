@@ -6,18 +6,18 @@ if (!pascalPath || !wasmPath || !attackNoFollowerPath || !attackFollowerPath || 
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/)
-  .filter((row) => /^(follow|reverse|perpendicular-first-open|perpendicular-second-open|perpendicular-prior-open|segment-pending|segment-head|segment-linked|detached-first-neighbor) /.test(row));
-const caseNames = ['follow', 'reverse', 'perpendicular-first-open', 'perpendicular-second-open', 'perpendicular-prior-open', 'segment-pending', 'segment-head', 'segment-linked', 'detached-first-neighbor'];
+  .filter((row) => /^(follow|reverse|perpendicular-first-open|perpendicular-second-open|perpendicular-prior-open|segment-pending|segment-head|segment-linked|detached-first-neighbor|detached-second-neighbor|detached-third-neighbor) /.test(row));
+const caseNames = ['follow', 'reverse', 'perpendicular-first-open', 'perpendicular-second-open', 'perpendicular-prior-open', 'segment-pending', 'segment-head', 'segment-linked', 'detached-first-neighbor', 'detached-second-neighbor', 'detached-third-neighbor'];
 if (rows.length !== caseNames.length) {
   throw new Error(`Turbo Pascal Centipede tick output should contain ${caseNames.length} cases; got ${rows.length}`);
 }
 
 const pascalValues = [];
 for (let i = 0; i < rows.length; i++) {
-  const match = rows[i].match(/^(follow|reverse|perpendicular-first-open|perpendicular-second-open|perpendicular-prior-open|segment-pending|segment-head|segment-linked|detached-first-neighbor) seed (-?\d+) draws (.*?) count (-?\d+) (.*?) row (.*?) stat1-tile (-?\d+) (-?\d+) seed-after (-?\d+)$/);
+  const match = rows[i].match(/^(follow|reverse|perpendicular-first-open|perpendicular-second-open|perpendicular-prior-open|segment-pending|segment-head|segment-linked|detached-first-neighbor|detached-second-neighbor|detached-third-neighbor) seed (-?\d+) draws (.*?) count (-?\d+) (.*?) row (.*?) stat1-tile (-?\d+) (-?\d+) seed-after (-?\d+)$/);
   if (!match) throw new Error(`Malformed Turbo Pascal Centipede tick case ${i + 1}: ${rows[i]}`);
-  const expectedSeed = [0, 256, 256, 256, 256, 0, 0, 0, 0][i];
-  const expectedSeedAfter = [1, 1260005663, 1260005663, 1260005663, 1260005663, 0, 0, 0, 1][i];
+  const expectedSeed = [0, 256, 256, 256, 256, 0, 0, 0, 0, 0, 0][i];
+  const expectedSeedAfter = [1, 1260005663, 1260005663, 1260005663, 1260005663, 0, 0, 0, 1, 1, 1][i];
   if (match[1] !== caseNames[i]
       || Number(match[2]) !== expectedSeed
       || Number(match[9]) !== expectedSeedAfter) {
@@ -44,7 +44,7 @@ for (let i = 0; i < rows.length; i++) {
 
   const tiles = match[6].trim().split(/\s+/).map(Number);
   if (tiles.length !== 8) throw new Error(`Expected four Centipede row tiles in case ${i + 1}`);
-  const randomMaxima = i === 0 || i === 8 ? [10, -1, -1]
+  const randomMaxima = i === 0 || i >= 8 ? [10, -1, -1]
     : i >= 1 && i <= 4 ? [10, 2, 2] : [-1, -1, -1];
   pascalValues.push(
     i + 1,
@@ -76,7 +76,7 @@ for (let i = 0; i < rows.length; i++) {
     }
   }
 
-  console.log(`Turbo Pascal versus production Centipede ticks: chain following, boxed reversal, perpendicular/prior-tile choices, detached-segment reattachment, segment pending/head/linked states, random-call order, stat links, and tile/colors match across ${caseNames.length} cases (${caseNames.length * 40} fields).`);
+  console.log(`Turbo Pascal versus production Centipede ticks: chain following, boxed reversal, perpendicular/prior-tile choices, detached-segment first/second/third neighbors, segment pending/head/linked states, random-call order, stat links, and tile/colors match across ${caseNames.length} cases (${caseNames.length * 40} fields).`);
 
   const attackRows = [attackNoFollowerPath, attackFollowerPath, devianceRandomPath]
     .map((path) => fs.readFileSync(path, 'ascii').trim());
