@@ -2446,7 +2446,8 @@
       "2026-11-30 E2-04: linked the existing seven-case Message Timer direct Pascal/production comparison to its routine and two source-branch inventory rows. It covers X=0/nonzero-X and both P2 expiration outcomes; comparator outputs are reused, not rerun or counted twice. No new acceptance IDs, clean-suite, integrated-fixture, or blocker-closure credit.",
       "E2-04 Blink Wall tick: 15 freshly compiled Turbo Pascal cases matched production across 600 state and tile fields; preserved the vertical left-check/right-move quirk. Focused evidence only; no clean-suite or blocker closure credit.",
       "2026-11-30 E2-04: a fresh Turbo Pascal 5.5 Spinning Gun tick probe and production callback matched 7/7 traces and 84/84 fields, including the aimed no-axis/no-shot route. The focused runtime suite exited 0. Mapped the existing Spinning Gun routine, callback, and six frozen branch-site records; branch routes are labeled S where inferred from source expressions and fixed inputs. No acceptance IDs, integrated-fixture credit, clean-suite rerun, or blocker closure.",
-      "E2-04 Centipede segment: the direct Turbo Pascal fixture and shared production callback match the pending, head-conversion, and linked-stat routes (3/3 segment cases, 114/114 fields); both existing segment branch rows now have source-mapped true/false outcomes. No new acceptance IDs, clean-suite or E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md."
+      "E2-04 Centipede segment: the direct Turbo Pascal fixture and shared production callback match the pending, head-conversion, and linked-stat routes (3/3 segment cases, 114/114 fields); both existing segment branch rows now have source-mapped true/false outcomes. No new acceptance IDs, clean-suite or E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md.",
+      "E2-04 Centipede Head: reused the five-row direct Pascal/production capture to map the Head routine and 14 existing branch rows, including follow and three-block reversal outcomes. The two Head rows match 76/76 fields; branch routes are source-derived where local booleans are not captured. No probe rerun, new acceptance IDs, E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -13517,7 +13518,23 @@
           "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDESEGMENTTICK",
           "E2-04-CALLBACK-ELEMENTCENTIPEDESEGMENTTICK",
           "E2-04-BR-ELEMENTS-0310",
-          "E2-04-BR-ELEMENTS-0311"
+          "E2-04-BR-ELEMENTS-0311",
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-BR-ELEMENTS-0211",
+          "E2-04-BR-ELEMENTS-0215",
+          "E2-04-BR-ELEMENTS-0223",
+          "E2-04-BR-ELEMENTS-0228",
+          "E2-04-BR-ELEMENTS-0231",
+          "E2-04-BR-ELEMENTS-0244",
+          "E2-04-BR-ELEMENTS-0247",
+          "E2-04-BR-ELEMENTS-0255",
+          "E2-04-BR-ELEMENTS-0270",
+          "E2-04-BR-ELEMENTS-0276",
+          "E2-04-BR-ELEMENTS-0277",
+          "E2-04-BR-ELEMENTS-0281",
+          "E2-04-BR-ELEMENTS-0285",
+          "E2-04-BR-ELEMENTS-0292"
         ],
         "branch_outcomes": {
           "evidence_class": "S",
@@ -13559,7 +13576,23 @@
           "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDESEGMENTTICK",
           "E2-04-CALLBACK-ELEMENTCENTIPEDESEGMENTTICK",
           "E2-04-BR-ELEMENTS-0310",
-          "E2-04-BR-ELEMENTS-0311"
+          "E2-04-BR-ELEMENTS-0311",
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-BR-ELEMENTS-0211",
+          "E2-04-BR-ELEMENTS-0215",
+          "E2-04-BR-ELEMENTS-0223",
+          "E2-04-BR-ELEMENTS-0228",
+          "E2-04-BR-ELEMENTS-0231",
+          "E2-04-BR-ELEMENTS-0244",
+          "E2-04-BR-ELEMENTS-0247",
+          "E2-04-BR-ELEMENTS-0255",
+          "E2-04-BR-ELEMENTS-0270",
+          "E2-04-BR-ELEMENTS-0276",
+          "E2-04-BR-ELEMENTS-0277",
+          "E2-04-BR-ELEMENTS-0281",
+          "E2-04-BR-ELEMENTS-0285",
+          "E2-04-BR-ELEMENTS-0292"
         ],
         "acceptance_case_status_changed": false,
         "integrated_fixture_credit": 0,
@@ -13568,7 +13601,45 @@
         "release_blockers_closed_by_this_run": 0,
         "unexplained_comparable_differences": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md",
-        "scope_note": "This focused result classifies one routine and two existing source branch rows only. It adds no acceptance IDs, integrated replay or clean-suite credit, and does not close E2-04."
+        "scope_note": "This focused result classifies one routine and two existing source branch rows only. It adds no acceptance IDs, integrated replay or clean-suite credit, and does not close E2-04.",
+        "supplemental_same_run_mapping": {
+          "routine": "ElementCentipedeHeadTick",
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
+          "evidence_class": "D+DP+S",
+          "direct_pascal_output_reused": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture_reused": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "head_cases_matched": 2,
+          "head_cases_total": 2,
+          "head_fields_matched": 76,
+          "head_fields_total": 76,
+          "branch_ids_updated": [
+            "E2-04-BR-ELEMENTS-0211",
+            "E2-04-BR-ELEMENTS-0215",
+            "E2-04-BR-ELEMENTS-0223",
+            "E2-04-BR-ELEMENTS-0228",
+            "E2-04-BR-ELEMENTS-0231",
+            "E2-04-BR-ELEMENTS-0244",
+            "E2-04-BR-ELEMENTS-0247",
+            "E2-04-BR-ELEMENTS-0255",
+            "E2-04-BR-ELEMENTS-0270",
+            "E2-04-BR-ELEMENTS-0276",
+            "E2-04-BR-ELEMENTS-0277",
+            "E2-04-BR-ELEMENTS-0281",
+            "E2-04-BR-ELEMENTS-0285",
+            "E2-04-BR-ELEMENTS-0292"
+          ],
+          "local_branch_booleans_separately_instrumented": false,
+          "additional_probe_invocations": 0,
+          "additional_run_or_comparison_counts": 0
+        }
       }
     ],
     "clean_verification_runs": [

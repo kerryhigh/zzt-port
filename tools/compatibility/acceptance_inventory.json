@@ -5464,12 +5464,50 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:198"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "oracle_output": {
+          "outputs": [
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+              "bytes": 561,
+              "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723",
+              "matched_cases": 2,
+              "total_cases": 2,
+              "production_fields_matched": 76,
+              "production_fields_total": 76,
+              "comparison_class": "D+DP",
+              "production_capture": {
+                "path": "build/runtime-compatibility/oop_movement.wasm",
+                "bytes": 214831,
+                "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+              },
+              "produced_in_focused_run": "2026-11-30-e2-04-centipede-segment-linked",
+              "case_names": [
+                "follow",
+                "reverse"
+              ],
+              "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+            }
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial: the fresh follow and three-block reversal routes match production across 2/2 cases and 76/76 fields. Source-mapped branch outcomes are recorded separately; player attack, detached-segment reattachment, other chain lengths, and integrated interactions remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_routes",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDESEGMENTTICK",
@@ -9619,7 +9657,7 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:198"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
           "tools/pascal-compat/CENTIRNG.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
@@ -9628,9 +9666,10 @@
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
           "tools/runtime-compat/oop_movement.c::run_centipede_rng_caller_checks",
           "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md",
-          "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
         ],
-        "verification_result": "Partial: aligned-axis RNG routes match 34/34 fields and full-tick follow/reverse routes match 76/76 fields (four head cases total across the two probes). Segment paths, remaining callback branches, and integrated interaction cases remain open.",
+        "verification_result": "Partial: existing aligned-axis RNG and tick probes plus the fresh focused follow/reverse rows match production. This run rechecked the two head routes (76/76 fields); selected Head callback branch rows are mapped with S because Pascal branch booleans are not instrumented. Player-attack and broader integrated interactions remain open.",
         "oracle_output": {
           "outputs": [
             {
@@ -9670,23 +9709,44 @@
                 "follow",
                 "reverse"
               ]
+            },
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+              "bytes": 561,
+              "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723",
+              "matched_cases": 2,
+              "total_cases": 2,
+              "production_fields_matched": 76,
+              "production_fields_total": 76,
+              "comparison_class": "D+DP",
+              "production_capture": {
+                "path": "build/runtime-compatibility/oop_movement.wasm",
+                "bytes": 214831,
+                "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+              },
+              "produced_in_focused_run": "2026-11-30-e2-04-centipede-segment-linked",
+              "case_names": [
+                "follow",
+                "reverse"
+              ],
+              "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
             }
           ],
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
           },
           "evidence": [
             "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md",
-            "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md"
+            "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md",
+            "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
           ]
         },
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick",
-          "third_party/libzoo/src/libzoo/zoo_random.h::zoo_random_next"
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
         ],
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCENTIPEDESEGMENTTICK",
@@ -16388,9 +16448,56 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:211",
         "source_text": "end else if ((Random(10) * 4) < P2) or ((StepX = 0) and (StepY = 0)) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: Both routes false; the true direction-selection route remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 76,
+          "fields_total": 76,
+          "case_names": [
+            "follow",
+            "reverse"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "P2=0; incoming step is (1,0)"
+            },
+            {
+              "fixture": "CENTIPR",
+              "case": "reverse",
+              "route": "P2=0; incoming step is (1,0)"
+            }
+          ],
+          "summary": "Both routes false; the true direction-selection route remains open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0215",
@@ -16402,9 +16509,57 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:215",
         "source_text": "if not ElementDefs[Board.Tiles[X + StepX][Y + StepY].Element].Walkable",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: Both outcomes observed. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 76,
+          "fields_total": 76,
+          "case_names": [
+            "reverse",
+            "follow"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "reverse",
+              "route": "forward cell is Solid"
+            }
+          ],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "forward cell is Empty/walkable"
+            }
+          ],
+          "summary": "Both outcomes observed."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0223",
@@ -16416,9 +16571,50 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:223",
         "source_text": "if not ElementDefs[Board.Tiles[X + StepX][Y + StepY].Element].Walkable",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: True outcome observed; false outcome remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "reverse"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "reverse",
+              "route": "first perpendicular cell is Solid"
+            }
+          ],
+          "false_cases": [],
+          "summary": "True outcome observed; false outcome remains open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0228",
@@ -16430,9 +16626,50 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:228",
         "source_text": "if not ElementDefs[Board.Tiles[X + StepX][Y + StepY].Element].Walkable",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: True outcome observed; false outcome remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "reverse"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "reverse",
+              "route": "opposite perpendicular cell is Solid"
+            }
+          ],
+          "false_cases": [],
+          "summary": "True outcome observed; false outcome remains open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0231",
@@ -16444,9 +16681,50 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:231",
         "source_text": "if ElementDefs[Board.Tiles[X - ix][Y - iy].Element].Walkable",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: False outcome observed; true outcome remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "reverse"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "reverse",
+              "route": "prior-step cell is a non-walkable Centipede Segment; zero-step reversal follows"
+            }
+          ],
+          "summary": "False outcome observed; true outcome remains open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0244",
@@ -16458,9 +16736,57 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:244",
         "source_text": "if (StepX = 0) and (StepY = 0) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: Both outcomes observed. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 76,
+          "fields_total": 76,
+          "case_names": [
+            "reverse",
+            "follow"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "reverse",
+              "route": "step becomes (0,0)"
+            }
+          ],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "step remains (1,0)"
+            }
+          ],
+          "summary": "Both outcomes observed."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0247",
@@ -16472,9 +16798,56 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:247",
         "source_text": "while Board.Stats[statId].Follower > 0 do begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: Both outcomes observed in the same reversal route. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "reverse"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "reverse",
+              "route": "true twice while followers 2 and 3 are linked"
+            }
+          ],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "reverse",
+              "route": "false at terminal follower -1"
+            }
+          ],
+          "summary": "Both outcomes observed in the same reversal route."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0255",
@@ -16486,9 +16859,50 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:255",
         "source_text": "end else if Board.Tiles[X + StepX][Y + StepY].Element = E_PLAYER then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: False outcome observed; player-attack route remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "follow"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "next tile is Empty"
+            }
+          ],
+          "summary": "False outcome observed; player-attack route remains open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0256",
@@ -16514,9 +16928,50 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:270",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: Repeat body executes twice in follow and terminates when statId becomes -1; broader chain lengths remain open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "follow"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "body_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "body_iterations": 2,
+              "exit_after": "statId=-1"
+            }
+          ],
+          "summary": "Repeat body executes twice in follow and terminates when statId becomes -1; broader chain lengths remain open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0276",
@@ -16528,9 +16983,56 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:276",
         "source_text": "if Follower < 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: Both outcomes observed during follow. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "follow"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "terminal segment has Follower=-1"
+            }
+          ],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "Head has Follower=2"
+            }
+          ],
+          "summary": "Both outcomes observed during follow."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0277",
@@ -16542,9 +17044,50 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:277",
         "source_text": "if (Board.Tiles[tx - ix][ty - iy].Element = E_CENTIPEDE_SEGMENT)",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: False outcome observed; detached-segment match remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "follow"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "first search cell (8,10) is Empty"
+            }
+          ],
+          "summary": "False outcome observed; detached-segment match remains open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0281",
@@ -16556,9 +17099,50 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:281",
         "source_text": "end else if (Board.Tiles[tx - iy][ty - ix].Element = E_CENTIPEDE_SEGMENT)",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: False outcome observed; detached-segment match remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "follow"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "second search cell (9,9) is Empty"
+            }
+          ],
+          "summary": "False outcome observed; detached-segment match remains open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0285",
@@ -16570,9 +17154,50 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:285",
         "source_text": "end else if (Board.Tiles[tx + iy][ty + ix].Element = E_CENTIPEDE_SEGMENT)",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: False outcome observed; detached-segment match remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "follow"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "third search cell (9,11) is Empty"
+            }
+          ],
+          "summary": "False outcome observed; detached-segment match remains open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0292",
@@ -16584,9 +17209,56 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:292",
         "source_text": "if Follower > 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        ],
+        "verification_result": "Partial: Both outcomes observed during follow. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 38,
+          "fields_total": 38,
+          "case_names": [
+            "follow"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "Head stat has Follower=2"
+            }
+          ],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "follow",
+              "route": "terminal segment has Follower=-1"
+            }
+          ],
+          "summary": "Both outcomes observed during follow."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0310",

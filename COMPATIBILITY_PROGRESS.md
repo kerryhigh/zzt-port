@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1199**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1184**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,16 +84,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 39 | 3 | 181 |
+| Pascal routines | 223 | 40 | 3 | 180 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 134 | 12 | 845 |
+| Pascal branch sites | 991 | 148 | 12 | 831 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1199**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1184**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -518,7 +518,6 @@ Total unclassified source inventory entries: **1199**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-29 E2-04: direct compiled Pascal and production match nine ElementBombDraw cases and 27/27 raw-input/stored-byte/character fields, including the <=1 threshold and byte wrap. The direct output confirmed TStat.P1 is a byte; the harness now compares the stored byte rather than treating raw signed probe inputs as field values. The focused runtime suite passed. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal and production match all 16 Spinning Gun CurrentTick phases (two modulo-8 periods) and Blink Wall fixed glyph 206 (17 cases, 33 fields); focused runtime suite passed. Mapped the frozen Spinning Gun branch and both routine/callback pairs as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal exposed a production CCW Conveyor draw mismatch at 18/24 sampled ticks because the callback used the CW cycle length. The shared callback now uses the source-defined CCW cycle; both Conveyor directions match across 24 ticks each (48/48 cases, 96/96 fields), and the focused runtime suite passes. Existing draw branch and routine inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-30 E2-04: mapped the existing compiled-Pascal Monitor tick transcript to an exact production callback matrix. All 28 key/flag cases and 84 logged output fields match; runtime compatibility suite exit 0. The direct Pascal output was reused from the 2026-11-29 clean suite. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure; other callbacks and interactions remain open.
@@ -526,6 +525,7 @@ Total unclassified source inventory entries: **1199**; explicitly excluded: **27
 - E2-04 Blink Wall tick: 15 freshly compiled Turbo Pascal cases matched production across 600 state and tile fields; preserved the vertical left-check/right-move quirk. Focused evidence only; no clean-suite or blocker closure credit.
 - 2026-11-30 E2-04: a fresh Turbo Pascal 5.5 Spinning Gun tick probe and production callback matched 7/7 traces and 84/84 fields, including the aimed no-axis/no-shot route. The focused runtime suite exited 0. Mapped the existing Spinning Gun routine, callback, and six frozen branch-site records; branch routes are labeled S where inferred from source expressions and fixed inputs. No acceptance IDs, integrated-fixture credit, clean-suite rerun, or blocker closure.
 - E2-04 Centipede segment: the direct Turbo Pascal fixture and shared production callback match the pending, head-conversion, and linked-stat routes (3/3 segment cases, 114/114 fields); both existing segment branch rows now have source-mapped true/false outcomes. No new acceptance IDs, clean-suite or E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md.
+- E2-04 Centipede Head: reused the five-row direct Pascal/production capture to map the Head routine and 14 existing branch rows, including follow and three-block reversal outcomes. The two Head rows match 76/76 fields; branch routes are source-derived where local booleans are not captured. No probe rerun, new acceptance IDs, E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md.
 
 ## Supplemental focused direct runs
 
