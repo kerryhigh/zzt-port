@@ -6992,7 +6992,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "885aad3c4e92c7ae388aa547063d70e700f49f7a",
+    "published_revision": "7ff7f54851f0ced96243b70e51ffb937e457c310",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -15132,6 +15132,140 @@
         "release_blockers_closed_by_this_run": 0,
         "unexplained_compatibility_mismatches": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+      },
+      {
+        "id": "2026-11-30-e2-04-pusher-direction-branch-matrix",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementDuplicatorTick + ElementPusherTick",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_program_runs": 1,
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 11,
+        "cases_total": 11,
+        "fields_matched": 671,
+        "fields_total": 671,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "Full production runtime compatibility suite invoked by tools/pascal-compat/verify.ps1; exit 0.",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PusherDuplicatorTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "The focused runner rebuilt the reconstructed Pascal engine units and ran PUSHDUP.PAS in DOSBox-X; the three Pusher routes were compared to the production callback. The new route points the rear Pusher opposite the front Pusher and verifies source-defined recursion gating. Gameplay source semantics were unchanged.",
+        "source_revision": "c8d6c4d9210394ed5ebfff21e53a9d790b2d44d4",
+        "source_tree_sha": "f7c447c00cfc6d0e9a375721567a463aa6d8712d",
+        "published_source_commit": "7ff7f54851f0ced96243b70e51ffb937e457c310",
+        "published_revision": "7ff7f54851f0ced96243b70e51ffb937e457c310",
+        "published_source_tree_sha": "f7c447c00cfc6d0e9a375721567a463aa6d8712d",
+        "publication_verified_through_github_integration": true,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018",
+          "android_clang": "18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1890,
+          "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1890,
+            "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+            "git_blob_sha": "7c290036cdee4a717421bd2583deea1a6452377f",
+            "matched": true
+          },
+          "cases_matched": 11,
+          "cases_total": 11,
+          "fields_matched": 671,
+          "fields_total": 671,
+          "comparison_class": "D+DP",
+          "prior_ten_rows_unchanged": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 220583,
+          "sha256": "fb8af2c14c3280c370cb04b3ac28ba6a134102e1bc2f4ad23384e697f210f639"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "source_sha256": {
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "third_party/libzoo/src/libzoo/zoo_callstack.c": "B4B6BCE17D8798E257D9EE002D19B1E0DCB61288D7650630A6404A639604873A",
+          "tools/pascal-compat/PUSHDUP.PAS": "9CBFB99D76DF19D93BE1831ED1BB057015BA3BFD02BDA01CB6C9031E94B9F15D",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js": "6D91A74B1C38FFC35D9FA65CBB1445D566518837816CDBFED611058B1D0D62F7",
+          "tools/pascal-compat/verify.ps1": "BECC208AAA366A429D0A26F51F35E0A65B51103562F2BA4147C3BD52B1E31EAB",
+          "tools/runtime-compat/oop_movement.c": "21606DFFE6590AF6662E9D0642F6DCA9881290E7A97F85F05825A915F98B3E8A",
+          "tools/runtime-compat/verify.ps1": "F679715577FC9F4AC83267D70870AFD3B679E5256503F641F365D3B96EECE6B8",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED": "25BD4B03B846F5540B84A9EF6DA94DB7315A387496D537F2C984701A49D0D2F9"
+        },
+        "branch_site_outcomes": {
+          "E2-04-BR-ELEMENTS-1146": {
+            "true_case_names": [
+              "same-direction-recursive-chain",
+              "solid-blocked-chain",
+              "opposite-direction-predecessor"
+            ],
+            "false_case_names": [
+              "same-direction-recursive-chain"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-1153": {
+            "true_case_names": [
+              "same-direction-recursive-chain",
+              "opposite-direction-predecessor"
+            ],
+            "false_case_names": [
+              "solid-blocked-chain"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-1157": {
+            "true_case_names": [
+              "same-direction-recursive-chain",
+              "opposite-direction-predecessor"
+            ],
+            "false_case_names": [
+              "same-direction-recursive-chain"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-1159": {
+            "true_case_names": [
+              "same-direction-recursive-chain"
+            ],
+            "false_case_names": [
+              "opposite-direction-predecessor"
+            ]
+          },
+          "mapping_basis": "All branch outcomes are S-mapped from source conditions and controlled fixture values; final callback state/sound outputs are D+DP. Internal Pascal branch booleans are not instrumented."
+        },
+        "integrated_fixture_credit": false,
+        "clean_suite_credit": false,
+        "release_blockers_closed_by_this_run": 0,
+        "unexplained_compatibility_mismatches": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
       }
     ],
     "clean_verification_runs": [
@@ -15263,8 +15397,9 @@
     "recent_progress_entries": [
       "2026-11-30 E2-04: the focused Centipede Head/Segment differential now compares 36 ordered board video writes across eleven cases; all 440 callback fields, 180 event tuple fields, per-case counts, and the checked-in Pascal output pin match production. E2-04 remains open; no clean-suite or integrated-replay credit was added.",
       "2026-11-30 E2-04: expanded the Conveyor direct Pascal/production matrix to seven routes, including adjacent pushable Boulders. All 1,015 output fields and 53 ordered draw writes match; the 11 frozen branch-site rows now carry D/DP evidence references and source-derived outcome mappings. E2-04 remains open; no clean-suite or integrated replay credit was added.",
-      "2026-11-30 E2-04: Duplicator/Pusher direct Pascal and production tick matrix passed 10/10 cases and 610/610 fields; seven branch rows were source-mapped, with the valid-board-unreachable stat-limit false route left partial. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure."
+      "2026-11-30 E2-04: Duplicator/Pusher direct Pascal and production tick matrix passed 10/10 cases and 610/610 fields; seven branch rows were source-mapped, with the valid-board-unreachable stat-limit false route left partial. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure.",
+      "2026-11-30 E2-04: added a Pusher route with an opposite-direction predecessor; all 11 Duplicator/Pusher Pascal/production cases and 671/671 fields pass. All four frozen Pusher branch rows are source-mapped. No acceptance ID, clean-suite, integrated-fixture credit, or blocker closure."
     ]
   },
-  "published_revision": "885aad3c4e92c7ae388aa547063d70e700f49f7a"
+  "published_revision": "7ff7f54851f0ced96243b70e51ffb937e457c310"
 }

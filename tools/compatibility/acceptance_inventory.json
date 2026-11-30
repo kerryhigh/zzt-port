@@ -6357,26 +6357,40 @@
         ],
         "oracle_output": {
           "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
-          "bytes": 1714,
-          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "bytes": 1890,
+          "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
           "comparison_class": "D+DP",
-          "cases_matched": 8,
-          "total_cases": 8,
-          "production_fields_matched": 488,
-          "production_fields_total": 488,
+          "probe_cases_matched": 11,
+          "probe_cases_total": 11,
+          "probe_fields_matched": 671,
+          "probe_fields_total": 671,
           "expected_pin": {
             "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
-            "bytes": 1714,
-            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
-            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "bytes": 1890,
+            "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+            "git_blob_sha": "7c290036cdee4a717421bd2583deea1a6452377f",
             "matched": true
           },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 220265,
-            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+            "bytes": 220583,
+            "sha256": "fb8af2c14c3280c370cb04b3ac28ba6a134102e1bc2f4ad23384e697f210f639"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md",
+          "cases_matched": 8,
+          "total_cases": 8,
+          "production_fields_matched": 488,
+          "production_fields_total": 488,
+          "selected_routes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
         },
         "evidence_class": "D+DP+S",
         "verification_result": "Partial: focused direct Pascal/production comparison matches 8/8 Duplicator cases and 488/488 fields; source-mapped branch outcomes are recorded separately. Broader callbacks and integrated gameplay remain open.",
@@ -7264,29 +7278,38 @@
         ],
         "oracle_output": {
           "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
-          "bytes": 1714,
-          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "bytes": 1890,
+          "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
           "comparison_class": "D+DP",
-          "cases_matched": 2,
-          "total_cases": 2,
-          "production_fields_matched": 122,
-          "production_fields_total": 122,
+          "probe_cases_matched": 11,
+          "probe_cases_total": 11,
+          "probe_fields_matched": 671,
+          "probe_fields_total": 671,
           "expected_pin": {
             "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
-            "bytes": 1714,
-            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
-            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "bytes": 1890,
+            "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+            "git_blob_sha": "7c290036cdee4a717421bd2583deea1a6452377f",
             "matched": true
           },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 220265,
-            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+            "bytes": 220583,
+            "sha256": "fb8af2c14c3280c370cb04b3ac28ba6a134102e1bc2f4ad23384e697f210f639"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md",
+          "cases_matched": 3,
+          "total_cases": 3,
+          "production_fields_matched": 183,
+          "production_fields_total": 183,
+          "selected_routes": [
+            1,
+            2,
+            3
+          ]
         },
         "evidence_class": "D+DP+S",
-        "verification_result": "Partial: focused direct Pascal/production comparison matches 2/2 Pusher cases and 122/122 fields; broader callbacks and integrated gameplay remain open.",
+        "verification_result": "Partial: focused direct Pascal/production comparison matches 3/3 Pusher cases and 183/183 fields across recursive chain, Solid-blocked chain, and opposite-direction predecessor. Four frozen branch rows are source-mapped separately; ordered display writes and integrated gameplay remain open.",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion",
         "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
         "last_evidence_date": "2026-11-30"
@@ -11138,26 +11161,40 @@
         "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
         "oracle_output": {
           "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
-          "bytes": 1714,
-          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "bytes": 1890,
+          "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
           "comparison_class": "D+DP",
-          "cases_matched": 8,
-          "total_cases": 8,
-          "production_fields_matched": 488,
-          "production_fields_total": 488,
+          "probe_cases_matched": 11,
+          "probe_cases_total": 11,
+          "probe_fields_matched": 671,
+          "probe_fields_total": 671,
           "expected_pin": {
             "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
-            "bytes": 1714,
-            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
-            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "bytes": 1890,
+            "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+            "git_blob_sha": "7c290036cdee4a717421bd2583deea1a6452377f",
             "matched": true
           },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 220265,
-            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+            "bytes": 220583,
+            "sha256": "fb8af2c14c3280c370cb04b3ac28ba6a134102e1bc2f4ad23384e697f210f639"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md",
+          "cases_matched": 8,
+          "total_cases": 8,
+          "production_fields_matched": 488,
+          "production_fields_total": 488,
+          "selected_routes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
         },
         "last_evidence_date": "2026-11-30"
       },
@@ -12146,33 +12183,42 @@
           "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
           "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
         ],
-        "verification_result": "Partial: 2/2 cases and 122/122 captured numeric fields match across recursive Pusher/Boulder movement and a Solid-blocked chain. Ordered display writes and integrated gameplay remain open.",
+        "verification_result": "Partial: focused direct Pascal/production comparison matches 3/3 Pusher cases and 183/183 fields across recursive chain, Solid-blocked chain, and opposite-direction predecessor. Four frozen branch rows are source-mapped separately; ordered display writes and integrated gameplay remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick"
         ],
         "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
         "oracle_output": {
           "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
-          "bytes": 1714,
-          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "bytes": 1890,
+          "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
           "comparison_class": "D+DP",
-          "cases_matched": 2,
-          "total_cases": 2,
-          "production_fields_matched": 122,
-          "production_fields_total": 122,
+          "probe_cases_matched": 11,
+          "probe_cases_total": 11,
+          "probe_fields_matched": 671,
+          "probe_fields_total": 671,
           "expected_pin": {
             "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
-            "bytes": 1714,
-            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
-            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "bytes": 1890,
+            "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+            "git_blob_sha": "7c290036cdee4a717421bd2583deea1a6452377f",
             "matched": true
           },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 220265,
-            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+            "bytes": 220583,
+            "sha256": "fb8af2c14c3280c370cb04b3ac28ba6a134102e1bc2f4ad23384e697f210f639"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md",
+          "cases_matched": 3,
+          "total_cases": 3,
+          "production_fields_matched": 183,
+          "production_fields_total": 183,
+          "selected_routes": [
+            1,
+            2,
+            3
+          ]
         },
         "last_evidence_date": "2026-11-30"
       },
@@ -22721,9 +22767,61 @@
         "routine": "ElementPusherTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1146",
         "source_text": "if not ElementDefs[Board.Tiles[X + StepX][Y + StepY].Element].Walkable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to ['same-direction-recursive-chain', 'solid-blocked-chain', 'opposite-direction-predecessor'] and ['same-direction-recursive-chain']; the combined callback state/sound output is D/DP matched, but Pascal predicate booleans are not instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "same-direction-recursive-chain",
+            "solid-blocked-chain",
+            "opposite-direction-predecessor"
+          ],
+          "false_case_names": [
+            "same-direction-recursive-chain"
+          ],
+          "route_names_by_case_id": {
+            "pusher-tick-1": "same-direction-recursive-chain",
+            "pusher-tick-2": "solid-blocked-chain",
+            "pusher-tick-3": "opposite-direction-predecessor"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1890,
+          "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+          "comparison_class": "D+DP",
+          "probe_cases_matched": 11,
+          "probe_cases_total": 11,
+          "probe_fields_matched": 671,
+          "probe_fields_total": 671,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1890,
+            "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+            "git_blob_sha": "7c290036cdee4a717421bd2583deea1a6452377f",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220583,
+            "sha256": "fb8af2c14c3280c370cb04b3ac28ba6a134102e1bc2f4ad23384e697f210f639"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1153",
@@ -22735,9 +22833,60 @@
         "routine": "ElementPusherTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1153",
         "source_text": "if ElementDefs[Board.Tiles[X + StepX][Y + StepY].Element].Walkable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to ['same-direction-recursive-chain', 'opposite-direction-predecessor'] and ['solid-blocked-chain']; the combined callback state/sound output is D/DP matched, but Pascal predicate booleans are not instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "same-direction-recursive-chain",
+            "opposite-direction-predecessor"
+          ],
+          "false_case_names": [
+            "solid-blocked-chain"
+          ],
+          "route_names_by_case_id": {
+            "pusher-tick-1": "same-direction-recursive-chain",
+            "pusher-tick-2": "solid-blocked-chain",
+            "pusher-tick-3": "opposite-direction-predecessor"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1890,
+          "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+          "comparison_class": "D+DP",
+          "probe_cases_matched": 11,
+          "probe_cases_total": 11,
+          "probe_fields_matched": 671,
+          "probe_fields_total": 671,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1890,
+            "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+            "git_blob_sha": "7c290036cdee4a717421bd2583deea1a6452377f",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220583,
+            "sha256": "fb8af2c14c3280c370cb04b3ac28ba6a134102e1bc2f4ad23384e697f210f639"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1157",
@@ -22749,9 +22898,60 @@
         "routine": "ElementPusherTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1157",
         "source_text": "if Board.Tiles[X - (StepX * 2)][Y - (StepY * 2)].Element = E_PUSHER then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to ['same-direction-recursive-chain', 'opposite-direction-predecessor'] and ['same-direction-recursive-chain']; the combined callback state/sound output is D/DP matched, but Pascal predicate booleans are not instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "same-direction-recursive-chain",
+            "opposite-direction-predecessor"
+          ],
+          "false_case_names": [
+            "same-direction-recursive-chain"
+          ],
+          "route_names_by_case_id": {
+            "pusher-tick-1": "same-direction-recursive-chain",
+            "pusher-tick-2": "solid-blocked-chain",
+            "pusher-tick-3": "opposite-direction-predecessor"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1890,
+          "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+          "comparison_class": "D+DP",
+          "probe_cases_matched": 11,
+          "probe_cases_total": 11,
+          "probe_fields_matched": 671,
+          "probe_fields_total": 671,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1890,
+            "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+            "git_blob_sha": "7c290036cdee4a717421bd2583deea1a6452377f",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220583,
+            "sha256": "fb8af2c14c3280c370cb04b3ac28ba6a134102e1bc2f4ad23384e697f210f639"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1159",
@@ -22763,9 +22963,59 @@
         "routine": "ElementPusherTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1159",
         "source_text": "if (Board.Stats[i].StepX = StepX) and (Board.Stats[i].StepY = StepY) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to ['same-direction-recursive-chain'] and ['opposite-direction-predecessor']; the combined callback state/sound output is D/DP matched, but Pascal predicate booleans are not instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "same-direction-recursive-chain"
+          ],
+          "false_case_names": [
+            "opposite-direction-predecessor"
+          ],
+          "route_names_by_case_id": {
+            "pusher-tick-1": "same-direction-recursive-chain",
+            "pusher-tick-2": "solid-blocked-chain",
+            "pusher-tick-3": "opposite-direction-predecessor"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1890,
+          "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+          "comparison_class": "D+DP",
+          "probe_cases_matched": 11,
+          "probe_cases_total": 11,
+          "probe_fields_matched": 671,
+          "probe_fields_total": 671,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1890,
+            "sha256": "25bd4b03b846f5540b84a9ef6da94db7315a387496d537f2c984701a49d0d2f9",
+            "git_blob_sha": "7c290036cdee4a717421bd2583deea1a6452377f",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220583,
+            "sha256": "fb8af2c14c3280c370cb04b3ac28ba6a134102e1bc2f4ad23384e697f210f639"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1174",
