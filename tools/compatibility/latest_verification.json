@@ -16475,6 +16475,67 @@
         "known_unexplained_mismatches": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-08-sound-clear-queue.md",
         "coverage_limitation": "Four controlled SoundClearQueue states only. Sound-device output, full call-context coverage, E2-10 integrated fixture credit, and broader E2-08 producer coverage remain outstanding."
+      },
+      {
+        "id": "2026-11-30-e2-08-sound-parse-differential",
+        "date": "2026-11-30",
+        "blocker": "E2-08",
+        "acceptance_case": "E2-08-AC003",
+        "routine": "SoundParse",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 27,
+        "cases_total": 27,
+        "fields_matched": 409,
+        "fields_total": 409,
+        "behavior_fields_matched": 409,
+        "behavior_fields_total": 409,
+        "parsed_bytes_matched": 382,
+        "parsed_bytes_total": 382,
+        "input_bytes_staged": 285,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "differential_exit_code": 0,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SoundParseOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC SNDPRB.PAS > SNDPRB.LOG; BIN\\SNDPRB.EXE",
+        "tested_root_revision": "7722df00ccf839b44a358f322b03ce8143070961 plus uncommitted SoundParse probe and runner changes",
+        "source_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
+        "source_tree_sha": "74fb72d110d5b2450de5c6546e7f3b98cd35d1c4",
+        "production_source_sha256": "95f8ad506c91cc0ccd115949f05c6bde6ab9efc2840efad5e85d141c710cd3d3",
+        "direct_pascal_source_sha256": "9a24453f13ea86cf832719f204bef135b41a0fd6fed4c1d80657551516406378",
+        "output_sha256": "326c5a1a5baaa2420fd27158df88a5ac2e83bb2c5b9dd3bf873971b6bf982a5e",
+        "output_bytes": 2047,
+        "production_wasm_sha256": "526931e526aa13fe59df89a3ed56d94c851bccef2ac9d36c3b38a09d3d278469",
+        "production_wasm_bytes": 1825,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "android_ndk": "27.2.12479018; Android Clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "harness_sha256": {
+          "tools/pascal-compat/SNDPRB.PAS": "8df785732059dacc9f9e3145ebb1b29243fce4e711603097a54b56d3f72b66e7",
+          "tools/pascal-compat/compare-sound-parse.js": "4d53c7f0fec0537e2789e160765116aa6aaaee242dc3df4b54671f550bbee1f8",
+          "tools/runtime-compat/sound_parse.c": "a6af9db8c9103076fa2bf8a4ac4f7e88036fbc3c2c766243c05e8c2a35f8cefe",
+          "tools/runtime-compat/verify.ps1": "11ea8bb90671f01259bd12b104d0131da74d8cfa6adabf82a57156c6c6e8b4f4",
+          "tools/pascal-compat/verify.ps1": "0111a7ed030b6b506cd0fb7ebf56708f627a47c8b0757905073e1453981cb249"
+        },
+        "published_source_commit": null,
+        "published_source_tree_sha": null,
+        "publication_verified_through_github_integration": false,
+        "published_revision": null,
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "release_blockers_closed": 0,
+        "known_unexplained_mismatches": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md",
+        "coverage_limitation": "27 fixed SoundParse cases cover grammar branches and the safe 254-byte output boundary. 128-note short-string overflow, arbitrary bytes after embedded NUL, physical device output, gameplay-wide producer ordering, and full E2-10 replay credit remain outside this differential."
       }
     ],
     "clean_verification_runs": [
@@ -16618,7 +16679,8 @@
       "2026-11-30 E2-04 SharkTick: reused the existing direct compiled-Pascal output and matched four routes / 124 captured integers against the current production callback. Mapped all three frozen branch rows to true, false, and not-reached routes using controlled inputs, RNG traces, and Pascal source order. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
       "2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. At the time of that audit, 181 routines required shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md",
       "2026-11-30 E2-01: mapped all 11 frozen SOUNDS.PAS routines to shared logical sound code or explicit DOS/audio adapter exclusions, reusing existing D/DP probes. The source inventory re-audit still matches all 326/326 declaration sites and has 171 routine rows requiring mapping/exclusion. Selected SoundClearQueue stale-field routes are now compared; broader parser/producer routes remain open. No probes were rerun, no acceptance IDs changed, and no blocker closed.",
-      "2026-11-30 E2-08: direct Turbo Pascal and production SoundClearQueue comparison passed 4/4 controlled states and 32/32 fields; the adjacent SoundQueue matrix passed 12/12 cases, 634/634 fields, and 538 active bytes. The runtime compatibility suite exited 0. E2-08-AC003 remains partial; no integrated fixture, clean-suite credit, acceptance-ID change, or blocker closure."
+      "2026-11-30 E2-08: direct Turbo Pascal and production SoundClearQueue comparison passed 4/4 controlled states and 32/32 fields; the adjacent SoundQueue matrix passed 12/12 cases, 634/634 fields, and 538 active bytes. The runtime compatibility suite exited 0. E2-08-AC003 remains partial; no integrated fixture, clean-suite credit, acceptance-ID change, or blocker closure.",
+      "2026-11-30 E2-08: direct compiled-Pascal/production SoundParse comparison passed 27/27 grammar and boundary cases, 27/27 output lengths, and 382/382 parsed bytes (409/409 total fields). Runtime compatibility suite exited 0; no clean-suite or integrated-fixture credit, acceptance change, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md"
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -16703,7 +16765,8 @@
         "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md",
         "tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md",
         "tools/compatibility/evidence/2026-11-29-clean-suite-c785d2a.md",
-        "tools/compatibility/evidence/2026-11-30-e2-08-sound-clear-queue.md"
+        "tools/compatibility/evidence/2026-11-30-e2-08-sound-clear-queue.md",
+        "tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md"
       ],
       "new_pascal_sessions": 0,
       "new_runtime_suite_runs": 0,
