@@ -6435,12 +6435,56 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:596"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+              "bytes": 297,
+              "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+            },
+            {
+              "path": "build/runtime-compatibility/transporter.wasm",
+              "bytes": 6375,
+              "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-transporter-touch",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 4,
+            "cases_total": 4,
+            "fields_matched": 56,
+            "fields_total": 56,
+            "production_effect_capture_cases": 4,
+            "source_derived_push_calls": 2
+          },
+          "field_names": [
+            "player x",
+            "player y",
+            "delta x",
+            "delta y",
+            "sound priority",
+            "sound length",
+            "sound bytes 1..16"
+          ],
+          "result": "passed"
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 4/4 routes and 56/56 directly recorded player, delta, and sound fields. Production movement/push/sound calls are captured separately; push-call expectations derive from the matching Pascal source because the direct probe does not instrument ElementPushablePush. Orientation and board-edge cases, complete board-state effects, integrated interactions, and remaining callback coverage are open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTTRANSPORTERTICK",
@@ -6465,12 +6509,55 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:646"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+              "bytes": 297,
+              "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+            },
+            {
+              "path": "build/runtime-compatibility/transporter.wasm",
+              "bytes": 6375,
+              "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-transporter-touch",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 4,
+            "cases_total": 4,
+            "fields_matched": 56,
+            "fields_total": 56,
+            "production_effect_capture_cases": 4,
+            "source_derived_push_calls": 2
+          },
+          "field_names": [
+            "player x",
+            "player y",
+            "delta x",
+            "delta y",
+            "sound priority",
+            "sound length",
+            "sound bytes 1..16"
+          ],
+          "result": "passed"
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 4/4 routes and 56/56 directly recorded player, delta, and sound fields. Production movement/push/sound calls are captured separately; push-call expectations derive from the matching Pascal source because the direct probe does not instrument ElementPushablePush. Orientation and board-edge cases, complete board-state effects, integrated interactions, and remaining callback coverage are open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTWATERTOUCH",
@@ -10547,9 +10634,54 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:646"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P+S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md"
+        ],
+        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 4/4 routes and 56/56 directly recorded player, delta, and sound fields. Production movement/push/sound calls are captured separately; push-call expectations derive from the matching Pascal source because the direct probe does not instrument ElementPushablePush. Orientation and board-edge cases, complete board-state effects, integrated interactions, and remaining callback coverage are open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_touch"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+              "bytes": 297,
+              "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+            },
+            {
+              "path": "build/runtime-compatibility/transporter.wasm",
+              "bytes": 6375,
+              "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-transporter-touch",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 4,
+            "cases_total": 4,
+            "fields_matched": 56,
+            "fields_total": 56,
+            "production_effect_capture_cases": 4,
+            "source_derived_push_calls": 2
+          },
+          "field_names": [
+            "player x",
+            "player y",
+            "delta x",
+            "delta y",
+            "sound priority",
+            "sound length",
+            "sound bytes 1..16"
+          ],
+          "result": "passed"
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTWATERTOUCH",

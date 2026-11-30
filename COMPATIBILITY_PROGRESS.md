@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1266**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1263**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -83,8 +83,8 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 21 | 3 | 199 |
-| Element callback routines | 58 | 46 | 0 | 12 |
+| Pascal routines | 223 | 23 | 3 | 197 |
+| Element callback routines | 58 | 47 | 0 | 11 |
 | Pascal branch sites | 991 | 97 | 12 | 882 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
@@ -92,7 +92,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1266**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1263**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -517,7 +517,6 @@ Total unclassified source inventory entries: **1266**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-29 E2-04: direct compiled Turbo Pascal probe invokes Empty’s default tick, touch, and draw table entries and snapshots after each. Tick/touch/draw state canaries, unchanged touch deltas, `?`, and HasDrawProc=false match production in 1/1 case and 13/13 fields. Runtime suite passed; no clean-suite or E2-10 credit; broader callback and integrated interactions remain open. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md.
 - 2026-11-29 E2-04: Reused five direct compiled-Pascal outputs pinned in clean run 2026-11-29-c785d2a-clean-suite and reran five existing production callback comparators against the current WASM. Slime 5/5 cases and 200/200 fields; Star 4/4 and 52/52; Tiger 2/2 and 46/46; clockwise/counterclockwise Conveyor 2/2 and 44/44; Duplicator/Pusher 7/7 and 427/427. Eight existing callback inventory rows now carry partial D+DP evidence. No new Pascal sessions, acceptance IDs, clean-suite run, E2-10 fixture, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md.
 - 2026-11-29 E2-04: Reused BLINKPRB output from the 2026-11-29 clean run and reran its current-production comparator; 2/2 routes and 42/42 fields matched, including the original left-check/right-move quirk. This maps one existing callback row as partial D+DP; no Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md.
 - 2026-11-29 E2-04: Reused the Scroll direct-Pascal outputs from the clean run and reran two current-production comparators. Scroll tick: 256/256 color-byte routes and 512/512 fields; Scroll touch: 2/2 title/line routes, 9,782/9,782 ordered cell events (39,128/39,128 fields), and 8,000/8,000 final-screen bytes. No new Pascal sessions, clean-suite run, E2-10 fixture, acceptance IDs, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md.
@@ -525,6 +524,7 @@ Total unclassified source inventory entries: **1266**; explicitly excluded: **27
 - 2026-11-29 E2-04: Reused the compiled-Pascal DAMAGE.OUT pin and compared the production Slime-touch callback in a fresh harness run. One case and 19/19 state, tile, stat, sound, message-length, and delta fields matched. The runtime compatibility suite passed. Partial D/DP/P evidence only; no new Pascal session, clean-suite run, E2-10 fixture, acceptance case, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md.
 - E2-04: the direct compiled-Pascal Bear touch callback (ElementDamagingTouch) matches production in 1/1 route and 20/20 state, stat, sound, and delta fields; the shared runtime compatibility suite passed. Existing SlimeTouch direct evidence was also mirrored into its source-routine inventory row. Both callback investigations remain partial; no acceptance case was added, no integrated fixture was credited, and no blocker was closed. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md.
 - E2-04: the direct compiled-Pascal ElementPassageTouch case now matches production in 1/1 route and 47/47 board, transition, delta, and sound fields; the shared runtime suite passed. Existing integrated E2-10-F05 evidence remains separately credited. Passage coverage is still partial; no acceptance case or replay fixture was added and no blocker was closed. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-passage-touch-direct-differential.md.
+- 2026-11-29 E2-04: added a direct Transporter touch differential. The compiled Pascal probe and extracted production callbacks match 4/4 routes and 56/56 player, delta, and sound fields; the runtime compatibility suite passes. Source-derived push-call expectations are recorded separately. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure were added. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md.
 
 ## Supplemental focused direct runs
 
@@ -550,5 +550,6 @@ Total unclassified source inventory entries: **1266**; explicitly excluded: **27
 - 2026-11-29 E2-04 `[ElementSlimeTouch (DAMAGE.OUT reused; fresh DP comparison)]`: D+DP+P; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 1/1 cases and 19/19 fields matched; runtime suite exit 0; source `b29841e8b62962be86e2222d25a5d6402df6f88e`; toolchain: TP 5.5 (direct output reused from clean run); DOSBox-X 2026.10.01 (direct output reused from clean run); NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md).
 - 2026-11-29 E2-04 `[ElementDamagingTouch via E_BEAR mapping (DAMAGE.OUT freshly compiled)]`: D+DP+P; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 1/1 cases and 20/20 fields matched; runtime suite exit 0; source `cff3f4124016cdb172a56d639f02187121182114`; published [`b40e4170757d3f84dbe5ce761b8775b1635fcf21`](https://github.com/kerryhigh/zzt-port/commit/b40e4170757d3f84dbe5ce761b8775b1635fcf21); toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md).
 - 2026-11-29 E2-04 `[ElementPassageTouch (PASSAGE.OUT freshly compiled)]`: D+DP+P; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 1/1 cases and 47/47 fields matched; runtime suite exit 0; source `64ac66cf1659967887b60984de06f9ba62372df5`; published [`e0e874944814e508a3d621fe2df846c71fc6e285`](https://github.com/kerryhigh/zzt-port/commit/e0e874944814e508a3d621fe2df846c71fc6e285); toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-passage-touch-direct-differential.md).
+- 2026-11-29 E2-04 `[ElementTransporterTouch / ElementTransporterMove (TRANSPRT.OUT freshly compiled)]`: D+DP+P+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 4/4 cases and 56/56 fields matched; runtime suite exit 0; source `e6718104e9babfc09abcef1413cbb0a6127a3691`; published [`3258ada05bc63ebe8512e23a84c05c3a9fa1d74f`](https://github.com/kerryhigh/zzt-port/commit/3258ada05bc63ebe8512e23a84c05c3a9fa1d74f); toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.
