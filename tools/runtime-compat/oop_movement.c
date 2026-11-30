@@ -80,8 +80,14 @@ static int16_t lion_random_max[3];
 static int16_t lion_random_value[3];
 static int16_t pusher_tick_outputs[2 * 61];
 static int16_t duplicator_tick_outputs[5 * 61];
-#define PUSHABLE_TOUCH_CASE_COUNT 3
-#define PUSHABLE_TOUCH_OUTPUT_STRIDE 41
+#define PUSHABLE_TOUCH_CASE_COUNT 7
+#define PUSHABLE_TOUCH_OUTPUT_STRIDE 43
+static const uint8_t pushable_touch_elements[PUSHABLE_TOUCH_CASE_COUNT] = {
+	ZOO_E_BOULDER, ZOO_E_BOULDER, ZOO_E_BOULDER,
+	ZOO_E_SLIDER_NS, ZOO_E_SLIDER_NS, ZOO_E_SLIDER_EW, ZOO_E_SLIDER_EW,
+};
+static const int16_t pushable_touch_deltas_x[PUSHABLE_TOUCH_CASE_COUNT] = { 1, 1, 1, 1, 0, 0, 1 };
+static const int16_t pushable_touch_deltas_y[PUSHABLE_TOUCH_CASE_COUNT] = { 0, 0, 0, 0, 1, 1, 0 };
 static int16_t pushable_touch_outputs[PUSHABLE_TOUCH_CASE_COUNT * PUSHABLE_TOUCH_OUTPUT_STRIDE];
 static int16_t pushable_touch_video_outputs[PUSHABLE_TOUCH_CASE_COUNT * 16];
 static int pushable_touch_cell_capture_enabled;
@@ -1201,7 +1207,7 @@ uint32_t duplicator_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) duplicator_tick_outputs;
 }
 
-static void reset_pushable_touch_capture_state(int case_index, bool blocked, bool recursive) {
+static void reset_pushable_touch_capture_state(int case_index, uint8_t element, bool blocked, bool recursive) {
 	memset(&state, 0, sizeof(state));
 	memset(&video, 0, sizeof(video));
 	video.func_write = test_video_write;
@@ -1211,12 +1217,14 @@ static void reset_pushable_touch_capture_state(int case_index, bool blocked, boo
 	state.board.stats[0].y = 10;
 	state.board.tiles[10][10].element = ZOO_E_PLAYER;
 	state.board.tiles[10][10].color = 0x1F;
-	state.board.tiles[11][10].element = ZOO_E_BOULDER;
-	state.board.tiles[11][10].color = 0x0E;
+	state.board.tiles[11][10].element = element;
+	state.board.tiles[11][10].color = element == ZOO_E_BOULDER ? 0x0E : 0x0F;
 	state.board.tiles[12][10].element = ZOO_E_EMPTY;
 	state.board.tiles[12][10].color = 0x70;
 	state.board.tiles[13][10].element = ZOO_E_EMPTY;
 	state.board.tiles[13][10].color = 0x70;
+	state.board.tiles[11][11].element = ZOO_E_EMPTY;
+	state.board.tiles[11][11].color = 0x70;
 	if (blocked) {
 		state.board.tiles[12][10].element = ZOO_E_SOLID;
 		state.board.tiles[12][10].color = 0x0F;
@@ -1241,6 +1249,8 @@ static void capture_pushable_touch_state(int16_t *out, int16_t case_id,
 		*out++ = state.board.tiles[x][10].element;
 		*out++ = state.board.tiles[x][10].color;
 	}
+	*out++ = state.board.tiles[11][11].element;
+	*out++ = state.board.tiles[11][11].color;
 	*out++ = state.sound.current_priority;
 	*out++ = state.sound.is_playing ? 1 : 0;
 	*out++ = state.sound.buffer_len;
@@ -1258,17 +1268,19 @@ int32_t run_pushable_touch_capture_checks(void) {
 	int case_index;
 	pushable_touch_cell_event_overflow = 0;
 	for (case_index = 0; case_index < PUSHABLE_TOUCH_CASE_COUNT; case_index++) {
-		int16_t delta_x = 1, delta_y = 0;
+		int16_t delta_x = pushable_touch_deltas_x[case_index];
+		int16_t delta_y = pushable_touch_deltas_y[case_index];
 		bool blocked = case_index == 1;
 		bool recursive = case_index == 2;
 		int16_t *out;
-		reset_pushable_touch_capture_state(case_index, blocked, recursive);
+		uint8_t element = pushable_touch_elements[case_index];
+		reset_pushable_touch_capture_state(case_index, element, blocked, recursive);
 		pushable_touch_cell_capture_enabled = 1;
-		if (zoo_element_defs[ZOO_E_BOULDER].touch_func == NULL) {
+		if (zoo_element_defs[element].touch_func == NULL) {
 			pushable_touch_cell_capture_enabled = 0;
 			return 1;
 		}
-		zoo_element_defs[ZOO_E_BOULDER].touch_func(&state, 11, 10, 0,
+		zoo_element_defs[element].touch_func(&state, 11, 10, 0,
 			&delta_x, &delta_y);
 		pushable_touch_cell_capture_enabled = 0;
 		out = &pushable_touch_outputs[case_index * PUSHABLE_TOUCH_OUTPUT_STRIDE];

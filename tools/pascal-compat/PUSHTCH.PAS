@@ -52,6 +52,8 @@ begin
 	Board.Tiles[12][10].Color := $70;
 	Board.Tiles[13][10].Element := E_EMPTY;
 	Board.Tiles[13][10].Color := $70;
+	Board.Tiles[11][11].Element := E_EMPTY;
+	Board.Tiles[11][11].Color := $70;
 	if blocked then begin
 		Board.Tiles[12][10].Element := E_SOLID;
 		Board.Tiles[12][10].Color := $0F;
@@ -75,6 +77,7 @@ begin
 		' ', Board.Stats[0].X, ' ', Board.Stats[0].Y);
 	for x := 10 to 13 do
 		Write(output, ' ', Board.Tiles[x][10].Element, ' ', Board.Tiles[x][10].Color);
+	Write(output, ' ', Board.Tiles[11][11].Element, ' ', Board.Tiles[11][11].Color);
 	Write(output, ' ', SoundCurrentPriority, ' ', Ord(SoundIsPlaying),
 		' ', Length(SoundBuffer));
 	for j := 1 to 8 do
@@ -89,6 +92,17 @@ begin
 	end;
 	WriteLn(output);
 	Flush(output);
+end;
+
+procedure RunSliderCase(caseId: integer; element: integer; pushDeltaX, pushDeltaY: integer);
+begin
+	ResetCase(false, false);
+	Board.Tiles[11][10].Element := element;
+	Board.Tiles[11][10].Color := $0F;
+	deltaX := pushDeltaX;
+	deltaY := pushDeltaY;
+	ElementDefs[element].TouchProc(11, 10, 0, deltaX, deltaY);
+	PrintCase(caseId);
 end;
 
 begin
@@ -115,6 +129,11 @@ begin
 	deltaY := 0;
 	ElementDefs[E_BOULDER].TouchProc(11, 10, 0, deltaX, deltaY);
 	PrintCase(3);
+
+	RunSliderCase(4, E_SLIDER_NS, 1, 0);
+	RunSliderCase(5, E_SLIDER_NS, 0, 1);
+	RunSliderCase(6, E_SLIDER_EW, 0, 1);
+	RunSliderCase(7, E_SLIDER_EW, 1, 0);
 
 	Close(output);
 	WorldUnload;
