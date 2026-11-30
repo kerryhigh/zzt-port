@@ -5831,12 +5831,67 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:398"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_line_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureLine",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-line-draw-masks.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2158,
+              "sha256": "0477AA970F433FC4CA2B9BE33E24F15AC38A16441E394FA657B97AAB41A5CD9D",
+              "produced_in_focused_run": "2026-11-29-e2-04-line-draw-masks"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 212202,
+              "sha256": "0C4E4212B478D6BB17758B7BE0072CA5CF6D07760C50041C53A3CDEF7AFAD529"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-line-draw-masks",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 16,
+            "cases_total": 16,
+            "fields_matched": 32,
+            "fields_total": 32,
+            "result": "passed"
+          },
+          "field_names": [
+            "four-neighbor mask",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "mask 0 -> character byte 249",
+            "mask 1 -> character byte 208",
+            "mask 2 -> character byte 210",
+            "mask 3 -> character byte 186",
+            "mask 4 -> character byte 181",
+            "mask 5 -> character byte 188",
+            "mask 6 -> character byte 187",
+            "mask 7 -> character byte 185",
+            "mask 8 -> character byte 198",
+            "mask 9 -> character byte 200",
+            "mask 10 -> character byte 201",
+            "mask 11 -> character byte 204",
+            "mask 12 -> character byte 205",
+            "mask 13 -> character byte 202",
+            "mask 14 -> character byte 203",
+            "mask 15 -> character byte 206"
+          ],
+          "production_effects": "The actual production E_LINE draw_func matched all sixteen direct Pascal character bytes; each direction was exercised as E_LINE, E_BOARD_EDGE, and E_EMPTY across the matrix."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: direct compiled Pascal and shared production match all 16 ElementLineDraw neighbor masks and 32/32 captured mask/character fields; both grouped case values (E_LINE and E_BOARD_EDGE) and the E_EMPTY default are exercised in every direction. Other callback contexts and integrated interactions remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTLIONTICK",
@@ -9897,9 +9952,66 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:398"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureLine",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-line-draw-masks.md"
+        ],
+        "verification_result": "Partial: direct compiled Pascal and shared production match all 16 ElementLineDraw neighbor masks and 32/32 captured mask/character fields; both grouped case values (E_LINE and E_BOARD_EDGE) and the E_EMPTY default are exercised in every direction. Other callback contexts and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_line_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2158,
+              "sha256": "0477AA970F433FC4CA2B9BE33E24F15AC38A16441E394FA657B97AAB41A5CD9D",
+              "produced_in_focused_run": "2026-11-29-e2-04-line-draw-masks"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 212202,
+              "sha256": "0C4E4212B478D6BB17758B7BE0072CA5CF6D07760C50041C53A3CDEF7AFAD529"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-line-draw-masks",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 16,
+            "cases_total": 16,
+            "fields_matched": 32,
+            "fields_total": 32,
+            "result": "passed"
+          },
+          "field_names": [
+            "four-neighbor mask",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "mask 0 -> character byte 249",
+            "mask 1 -> character byte 208",
+            "mask 2 -> character byte 210",
+            "mask 3 -> character byte 186",
+            "mask 4 -> character byte 181",
+            "mask 5 -> character byte 188",
+            "mask 6 -> character byte 187",
+            "mask 7 -> character byte 185",
+            "mask 8 -> character byte 198",
+            "mask 9 -> character byte 200",
+            "mask 10 -> character byte 201",
+            "mask 11 -> character byte 204",
+            "mask 12 -> character byte 205",
+            "mask 13 -> character byte 202",
+            "mask 14 -> character byte 203",
+            "mask 15 -> character byte 206"
+          ],
+          "production_effects": "The actual production E_LINE draw_func matched all sixteen direct Pascal character bytes; each direction was exercised as E_LINE, E_BOARD_EDGE, and E_EMPTY across the matrix."
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTLIONTICK",
@@ -15785,9 +15897,66 @@
         "routine": "ElementLineDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:404",
         "source_text": "for i := 0 to 3 do begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureLine",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-line-draw-masks.md"
+        ],
+        "verification_result": "The direct Pascal draw callback iterated the 0..3 neighbor loop for all sixteen masks (64 iterations), and all sixteen character bytes matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_line_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2158,
+              "sha256": "0477AA970F433FC4CA2B9BE33E24F15AC38A16441E394FA657B97AAB41A5CD9D",
+              "produced_in_focused_run": "2026-11-29-e2-04-line-draw-masks"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 212202,
+              "sha256": "0C4E4212B478D6BB17758B7BE0072CA5CF6D07760C50041C53A3CDEF7AFAD529"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-line-draw-masks",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 16,
+            "cases_total": 16,
+            "fields_matched": 32,
+            "fields_total": 32,
+            "result": "passed"
+          },
+          "field_names": [
+            "four-neighbor mask",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "mask 0 -> character byte 249",
+            "mask 1 -> character byte 208",
+            "mask 2 -> character byte 210",
+            "mask 3 -> character byte 186",
+            "mask 4 -> character byte 181",
+            "mask 5 -> character byte 188",
+            "mask 6 -> character byte 187",
+            "mask 7 -> character byte 185",
+            "mask 8 -> character byte 198",
+            "mask 9 -> character byte 200",
+            "mask 10 -> character byte 201",
+            "mask 11 -> character byte 204",
+            "mask 12 -> character byte 205",
+            "mask 13 -> character byte 202",
+            "mask 14 -> character byte 203",
+            "mask 15 -> character byte 206"
+          ],
+          "production_effects": "The actual production E_LINE draw_func matched all sixteen direct Pascal character bytes; each direction was exercised as E_LINE, E_BOARD_EDGE, and E_EMPTY across the matrix."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0405",
@@ -15799,9 +15968,66 @@
         "routine": "ElementLineDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:405",
         "source_text": "case Board.Tiles[x + NeighborDeltaX[i]][y + NeighborDeltaY[i]].Element of",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureLine",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-line-draw-masks.md"
+        ],
+        "verification_result": "The direct Pascal probe exercised the grouped E_LINE/E_BOARD_EDGE arm and E_EMPTY default across all four directions and sixteen masks; all sixteen bytes matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_line_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2158,
+              "sha256": "0477AA970F433FC4CA2B9BE33E24F15AC38A16441E394FA657B97AAB41A5CD9D",
+              "produced_in_focused_run": "2026-11-29-e2-04-line-draw-masks"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 212202,
+              "sha256": "0C4E4212B478D6BB17758B7BE0072CA5CF6D07760C50041C53A3CDEF7AFAD529"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-line-draw-masks",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 16,
+            "cases_total": 16,
+            "fields_matched": 32,
+            "fields_total": 32,
+            "result": "passed"
+          },
+          "field_names": [
+            "four-neighbor mask",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "mask 0 -> character byte 249",
+            "mask 1 -> character byte 208",
+            "mask 2 -> character byte 210",
+            "mask 3 -> character byte 186",
+            "mask 4 -> character byte 181",
+            "mask 5 -> character byte 188",
+            "mask 6 -> character byte 187",
+            "mask 7 -> character byte 185",
+            "mask 8 -> character byte 198",
+            "mask 9 -> character byte 200",
+            "mask 10 -> character byte 201",
+            "mask 11 -> character byte 204",
+            "mask 12 -> character byte 205",
+            "mask 13 -> character byte 202",
+            "mask 14 -> character byte 203",
+            "mask 15 -> character byte 206"
+          ],
+          "production_effects": "The actual production E_LINE draw_func matched all sixteen direct Pascal character bytes; each direction was exercised as E_LINE, E_BOARD_EDGE, and E_EMPTY across the matrix."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0423",
