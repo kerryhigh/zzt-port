@@ -2442,7 +2442,8 @@
       "2026-11-29 E2-04: direct compiled Pascal and production match nine ElementBombDraw cases and 27/27 raw-input/stored-byte/character fields, including the <=1 threshold and byte wrap. The direct output confirmed TStat.P1 is a byte; the harness now compares the stored byte rather than treating raw signed probe inputs as field values. The focused runtime suite passed. No acceptance IDs, integrated fixture credit, or blocker closure.",
       "2026-11-29 E2-04: direct compiled Pascal and production match all 16 Spinning Gun CurrentTick phases (two modulo-8 periods) and Blink Wall fixed glyph 206 (17 cases, 33 fields); focused runtime suite passed. Mapped the frozen Spinning Gun branch and both routine/callback pairs as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
       "2026-11-29 E2-04: direct compiled Pascal exposed a production CCW Conveyor draw mismatch at 18/24 sampled ticks because the callback used the CW cycle length. The shared callback now uses the source-defined CCW cycle; both Conveyor directions match across 24 ticks each (48/48 cases, 96/96 fields), and the focused runtime suite passes. Existing draw branch and routine inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
-      "2026-11-30 E2-04: mapped the existing compiled-Pascal Monitor tick transcript to an exact production callback matrix. All 28 key/flag cases and 84 logged output fields match; runtime compatibility suite exit 0. The direct Pascal output was reused from the 2026-11-29 clean suite. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure; other callbacks and interactions remain open."
+      "2026-11-30 E2-04: mapped the existing compiled-Pascal Monitor tick transcript to an exact production callback matrix. All 28 key/flag cases and 84 logged output fields match; runtime compatibility suite exit 0. The direct Pascal output was reused from the 2026-11-29 clean suite. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure; other callbacks and interactions remain open.",
+      "2026-11-30 E2-04: linked the existing seven-case Message Timer direct Pascal/production comparison to its routine and two source-branch inventory rows. It covers X=0/nonzero-X and both P2 expiration outcomes; comparator outputs are reused, not rerun or counted twice. No new acceptance IDs, clean-suite, integrated-fixture, or blocker-closure credit."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -11258,7 +11259,12 @@
         "integrated_fixture_credit": 0,
         "release_blockers_closed": 0,
         "coverage_limitation": "The direct Pascal outputs were already counted in the clean suite; this record adds only two DP comparisons. It verifies selected seeded player-draw and message-timer routes, not all callers/branches or full integrated gameplay. No new Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit.",
-        "source_revision_note": "Production and callback harness are from local commit 53986ed22d14bd05818142592dc670d29ab816e2 (published code mirror 665a50902cc661288fb76b51ab10335cc8c61893). Pascal outputs come from the default clean suite at local commit c785d2a46b359879cbfacc6fda45af4d128beb6d."
+        "source_revision_note": "Production and callback harness are from local commit 53986ed22d14bd05818142592dc670d29ab816e2 (published code mirror 665a50902cc661288fb76b51ab10335cc8c61893). Pascal outputs come from the default clean suite at local commit c785d2a46b359879cbfacc6fda45af4d128beb6d.",
+        "additional_inventory_rows_mapped": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTMESSAGETIMERTICK",
+          "E2-04-BR-ELEMENTS-0065",
+          "E2-04-BR-ELEMENTS-0069"
+        ]
       },
       {
         "id": "2026-11-29-e2-04-centipede-head-cross-reference",

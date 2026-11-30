@@ -6133,12 +6133,52 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:62"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/MSGTIK.PAS",
+          "tools/pascal-compat/compare-message-timer.js",
+          "tools/runtime-compat/oop_movement.c::run_message_timer_capture_checks",
+          "tools/runtime-compat/oop_movement.c::test_message_video_write",
+          "tools/pascal-compat/verify.ps1::MSGTIK/compare-message-timer",
+          "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/MSGTIK.OUT",
+              "bytes": 2491,
+              "sha256": "2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8"
+            },
+            {
+              "path": "build/pascal-compat-verification/MSGCEL.OUT",
+              "bytes": 2095,
+              "sha256": "b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63"
+            }
+          ],
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "metrics": {
+            "cases": 7,
+            "state_fields_matched": 966,
+            "state_fields_total": 966,
+            "cell_events_matched": 157,
+            "cell_event_fields_matched": 642,
+            "cell_event_fields_total": 642
+          }
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial: existing seven-case D/DP capture covers both X=0 and nonzero-X case paths and both timer-expiration outcomes; other callback contexts remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTMONITORTICK",
@@ -15256,9 +15296,52 @@
         "routine": "ElementMessageTimerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:65",
         "source_text": "case X of",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/MSGTIK.PAS",
+          "tools/pascal-compat/compare-message-timer.js",
+          "tools/runtime-compat/oop_movement.c::run_message_timer_capture_checks",
+          "tools/runtime-compat/oop_movement.c::test_message_video_write",
+          "tools/pascal-compat/verify.ps1::MSGTIK/compare-message-timer",
+          "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"
+        ],
+        "verification_result": "Both X=0 and nonzero-X default paths are present in the existing seven-case direct Pascal/production matrix.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/MSGTIK.OUT",
+              "bytes": 2491,
+              "sha256": "2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8"
+            },
+            {
+              "path": "build/pascal-compat-verification/MSGCEL.OUT",
+              "bytes": 2095,
+              "sha256": "b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63"
+            }
+          ],
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "metrics": {
+            "cases": 7,
+            "state_fields_matched": 966,
+            "state_fields_total": 966,
+            "cell_events_matched": 157,
+            "cell_event_fields_matched": 642,
+            "cell_event_fields_total": 642
+          }
+        },
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0069",
@@ -15270,9 +15353,52 @@
         "routine": "ElementMessageTimerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:69",
         "source_text": "if P2 <= 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/MSGTIK.PAS",
+          "tools/pascal-compat/compare-message-timer.js",
+          "tools/runtime-compat/oop_movement.c::run_message_timer_capture_checks",
+          "tools/runtime-compat/oop_movement.c::test_message_video_write",
+          "tools/pascal-compat/verify.ps1::MSGTIK/compare-message-timer",
+          "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"
+        ],
+        "verification_result": "Both P2<=0 outcomes are present in the existing seven-case matrix, including hold and expiration routes.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/MSGTIK.OUT",
+              "bytes": 2491,
+              "sha256": "2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8"
+            },
+            {
+              "path": "build/pascal-compat-verification/MSGCEL.OUT",
+              "bytes": 2095,
+              "sha256": "b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63"
+            }
+          ],
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "metrics": {
+            "cases": 7,
+            "state_fields_matched": 966,
+            "state_fields_total": 966,
+            "cell_events_matched": 157,
+            "cell_event_fields_matched": 642,
+            "cell_event_fields_total": 642
+          }
+        },
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0090",

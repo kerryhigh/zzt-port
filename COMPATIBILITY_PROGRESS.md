@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1229**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1226**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -83,16 +83,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 35 | 3 | 185 |
+| Pascal routines | 223 | 36 | 3 | 184 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 108 | 12 | 871 |
+| Pascal branch sites | 991 | 110 | 12 | 869 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1229**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1226**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -517,7 +517,6 @@ Total unclassified source inventory entries: **1229**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-29 E2-04: directly compiled Pascal and production now match all four ElementPusherDraw direction branches and 8/8 fields; the focused runtime suite passed. Mapped the existing PusherDraw routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal and production match all six ElementDuplicatorDraw P1 values (0 through 5) and 12/12 fields, including the default branch; the focused runtime suite passed. Mapped the routine/callback inventory rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal and the shared production callback match all seven ElementObjectDraw P1 inputs and 14/14 fields, including high CP437 bytes and observed byte wrapping for 256 and -1; the focused runtime compatibility suite passed. The two routine/callback inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal and the shared production callback match all 16 ElementLineDraw neighbor masks and 32/32 mask/character fields. Both grouped case values (E_LINE and E_BOARD_EDGE) and the E_EMPTY default were exercised in every direction; the focused runtime compatibility suite passed. Mapped the two existing line-draw branch rows plus the routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
@@ -525,6 +524,7 @@ Total unclassified source inventory entries: **1229**; explicitly excluded: **27
 - 2026-11-29 E2-04: direct compiled Pascal and production match all 16 Spinning Gun CurrentTick phases (two modulo-8 periods) and Blink Wall fixed glyph 206 (17 cases, 33 fields); focused runtime suite passed. Mapped the frozen Spinning Gun branch and both routine/callback pairs as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal exposed a production CCW Conveyor draw mismatch at 18/24 sampled ticks because the callback used the CW cycle length. The shared callback now uses the source-defined CCW cycle; both Conveyor directions match across 24 ticks each (48/48 cases, 96/96 fields), and the focused runtime suite passes. Existing draw branch and routine inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-30 E2-04: mapped the existing compiled-Pascal Monitor tick transcript to an exact production callback matrix. All 28 key/flag cases and 84 logged output fields match; runtime compatibility suite exit 0. The direct Pascal output was reused from the 2026-11-29 clean suite. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure; other callbacks and interactions remain open.
+- 2026-11-30 E2-04: linked the existing seven-case Message Timer direct Pascal/production comparison to its routine and two source-branch inventory rows. It covers X=0/nonzero-X and both P2 expiration outcomes; comparator outputs are reused, not rerun or counted twice. No new acceptance IDs, clean-suite, integrated-fixture, or blocker-closure credit.
 
 ## Supplemental focused direct runs
 
