@@ -2,7 +2,8 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Latest verification date:** 2026-11-29  
+**Most recent focused verification:** 2026-11-30 — `ElementMonitorTick (MONPRB.OUT reused from clean direct-Pascal run)`; source `20ff0a3a500c646cd48773449dafbab518272284`  
+**Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze` (2026-11-24)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
 

@@ -118,6 +118,10 @@ def main() -> None:
     runner = run.get("verification", {})
     probes = runner.get("direct_pascal", {})
     differential = runner.get("direct_differential_comparisons", {})
+    focused_runs = runner.get("focused_differentials", [])
+    latest_focused_run = focused_runs[-1] if focused_runs else {}
+    clean_runs = runner.get("clean_verification_runs", [])
+    latest_clean_run = clean_runs[-1] if clean_runs else {}
     player_draw = runner.get("player_tick_draw_differential", {})
     missing_board_open = runner.get("missing_board_open_heap_diagnostic", {})
     missing_board_open_control = runner.get("missing_board_open_control_differential", {})
@@ -241,7 +245,8 @@ def main() -> None:
         "",
         f"**Milestone status:** {'complete' if closed == 11 and not remaining else 'in progress'}  ",
         f"**Mandatory blockers closed:** {closed}/11  ",
-        f"**Latest verification date:** {runner.get('date', 'not recorded')}  ",
+        f"**Most recent focused verification:** {latest_focused_run.get('date', 'not recorded')} — `{latest_focused_run.get('routine', 'no focused run recorded')}`; source `{latest_focused_run.get('source_revision', 'not recorded')}`  ",
+        f"**Last full clean-suite verification:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}`  ",
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` ({inv['frozen_date']})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
         "",
