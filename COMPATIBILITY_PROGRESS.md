@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1156**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1153**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -86,14 +86,14 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 45 | 3 | 175 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 171 | 12 | 808 |
+| Pascal branch sites | 991 | 174 | 12 | 805 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1156**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1153**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -522,6 +522,7 @@ Total unclassified source inventory entries: **1156**; explicitly excluded: **27
 - 2026-11-30 E2-04: expanded the Conveyor direct Pascal/production matrix to seven routes, including adjacent pushable Boulders. All 1,015 output fields and 53 ordered draw writes match; the 11 frozen branch-site rows now carry D/DP evidence references and source-derived outcome mappings. E2-04 remains open; no clean-suite or integrated replay credit was added.
 - 2026-11-30 E2-04: Duplicator/Pusher direct Pascal and production tick matrix passed 10/10 cases and 610/610 fields; seven branch rows were source-mapped, with the valid-board-unreachable stat-limit false route left partial. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04: added a Pusher route with an opposite-direction predecessor; all 11 Duplicator/Pusher Pascal/production cases and 671/671 fields pass. All four frozen Pusher branch rows are source-mapped. No acceptance ID, clean-suite, integrated-fixture credit, or blocker closure.
+- 2026-11-30 E2-04: reused the passing PusherDraw D/DP/P four-direction run and source-mapped all three frozen conditional rows. The production callback body is unchanged from the tested revision. No Pascal session, direct differential invocation, E2-10 fixture, or blocker closure was added.
 
 ## Supplemental focused direct runs
 

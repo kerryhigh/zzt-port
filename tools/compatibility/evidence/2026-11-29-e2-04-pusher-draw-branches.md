@@ -16,6 +16,18 @@ The focused `DRAWPRB.PAS` probe now invokes `ElementDefs[E_PUSHER].DrawProc` wit
 
 Fresh compiled Turbo Pascal output and the actual shared `zoo_element_defs[ZOO_E_PUSHER].draw_func` capture match all four rows and eight direction/character values. The full existing `DRAWPRB.OUT` differential also passed. The focused command rebuilt/reran the runtime compatibility suite; both the direct comparison and runtime suite exited 0.
 
+## Frozen branch-site mapping
+
+The existing four direction routes also cover all three frozen conditional sites in `ElementPusherDraw`. `D+DP` is the existing direct compiled-Pascal/production evidence; `S` maps the controlled step vector to each source predicate. The source callback does not expose its local branch decisions.
+
+| Frozen inventory ID | Source condition | True route(s) | False route(s) |
+| --- | --- | --- | --- |
+| `E2-04-BR-ELEMENTS-1127` | `StepX = 1` | East | West, North, South |
+| `E2-04-BR-ELEMENTS-1129` | `StepX = -1` in the `else if` | West | North, South |
+| `E2-04-BR-ELEMENTS-1131` | `StepY = -1` in the final `else if` | North | South |
+
+East short-circuits the `StepX = -1` test; East and West both bypass the `StepY = -1` test. The direct fixtures use a valid Pusher stat at the draw coordinates. Reuse of this D/DP output adds no Pascal session or differential invocation. The current production `zoo_e_pusher_draw` function body was compared with the tested local revision and is unchanged.
+
 Reproduction:
 
 ```powershell

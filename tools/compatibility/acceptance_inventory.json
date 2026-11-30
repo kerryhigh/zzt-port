@@ -22725,9 +22725,64 @@
         "routine": "ElementPusherDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1127",
         "source_text": "if StepX = 1 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePusher",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pusher-draw-branches.md"
+        ],
+        "verification_result": "Both evaluated outcomes are source-mapped to the four controlled direction cases; the direct Pascal and shared production character outputs match. No new direct run was performed for this inventory update.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_draw"
+        ],
+        "oracle_probe": "tools/pascal-compat/DRAWPRB.PAS",
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 1754,
+              "sha256": "92674C18BC7CD2775FBAEAE14A613B1C09747DA0D0B9F9FB83ACF733C22CF415",
+              "produced_in_focused_run": "2026-11-29-e2-04-pusher-draw-branches"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 210806,
+              "sha256": "603050807F7A6C69BAD3D9878E7366472379B7F0FB791AD4C3DA9AFFB1182232"
+            }
+          ],
+          "comparison_class": "D+DP+P",
+          "metrics": {
+            "cases_matched": 4,
+            "cases_total": 4,
+            "fields_matched": 8,
+            "fields_total": 8,
+            "result": "passed"
+          },
+          "routes": [
+            "east",
+            "west",
+            "north",
+            "south"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-pusher-draw-branches.md",
+          "reused_existing_run": true
+        },
+        "branch_outcome_mapping": {
+          "condition": "StepX = 1",
+          "true_case_names": [
+            "east"
+          ],
+          "false_case_names": [
+            "west",
+            "north",
+            "south"
+          ],
+          "mapping_basis": "S: controlled Pusher step vectors mapped to source conditions; D/DP output comparison and P runtime suite were reused from the recorded focused run."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1129",
@@ -22739,9 +22794,64 @@
         "routine": "ElementPusherDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1129",
         "source_text": "else if StepX = -1 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePusher",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pusher-draw-branches.md"
+        ],
+        "verification_result": "Both evaluated outcomes are source-mapped to the four controlled direction cases; the direct Pascal and shared production character outputs match. No new direct run was performed for this inventory update.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_draw"
+        ],
+        "oracle_probe": "tools/pascal-compat/DRAWPRB.PAS",
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 1754,
+              "sha256": "92674C18BC7CD2775FBAEAE14A613B1C09747DA0D0B9F9FB83ACF733C22CF415",
+              "produced_in_focused_run": "2026-11-29-e2-04-pusher-draw-branches"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 210806,
+              "sha256": "603050807F7A6C69BAD3D9878E7366472379B7F0FB791AD4C3DA9AFFB1182232"
+            }
+          ],
+          "comparison_class": "D+DP+P",
+          "metrics": {
+            "cases_matched": 4,
+            "cases_total": 4,
+            "fields_matched": 8,
+            "fields_total": 8,
+            "result": "passed"
+          },
+          "routes": [
+            "east",
+            "west",
+            "north",
+            "south"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-pusher-draw-branches.md",
+          "reused_existing_run": true
+        },
+        "branch_outcome_mapping": {
+          "condition": "StepX = -1 in else-if",
+          "true_case_names": [
+            "west"
+          ],
+          "false_case_names": [
+            "north",
+            "south"
+          ],
+          "mapping_basis": "S: controlled Pusher step vectors mapped to source conditions; D/DP output comparison and P runtime suite were reused from the recorded focused run.",
+          "evaluation_note": "East selects the preceding if and does not evaluate this else-if."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1131",
@@ -22753,9 +22863,63 @@
         "routine": "ElementPusherDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1131",
         "source_text": "else if StepY = -1 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CapturePusher",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pusher-draw-branches.md"
+        ],
+        "verification_result": "Both evaluated outcomes are source-mapped to the four controlled direction cases; the direct Pascal and shared production character outputs match. No new direct run was performed for this inventory update.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_draw"
+        ],
+        "oracle_probe": "tools/pascal-compat/DRAWPRB.PAS",
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 1754,
+              "sha256": "92674C18BC7CD2775FBAEAE14A613B1C09747DA0D0B9F9FB83ACF733C22CF415",
+              "produced_in_focused_run": "2026-11-29-e2-04-pusher-draw-branches"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 210806,
+              "sha256": "603050807F7A6C69BAD3D9878E7366472379B7F0FB791AD4C3DA9AFFB1182232"
+            }
+          ],
+          "comparison_class": "D+DP+P",
+          "metrics": {
+            "cases_matched": 4,
+            "cases_total": 4,
+            "fields_matched": 8,
+            "fields_total": 8,
+            "result": "passed"
+          },
+          "routes": [
+            "east",
+            "west",
+            "north",
+            "south"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-pusher-draw-branches.md",
+          "reused_existing_run": true
+        },
+        "branch_outcome_mapping": {
+          "condition": "StepY = -1 in final else-if",
+          "true_case_names": [
+            "north"
+          ],
+          "false_case_names": [
+            "south"
+          ],
+          "mapping_basis": "S: controlled Pusher step vectors mapped to source conditions; D/DP output comparison and P runtime suite were reused from the recorded focused run.",
+          "evaluation_note": "East and West select preceding branches and do not evaluate this else-if."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1146",
