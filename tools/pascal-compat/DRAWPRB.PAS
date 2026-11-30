@@ -153,6 +153,15 @@ begin
 	WriteLn(output, 'duplicator ', p1, ' ', Ord(ch));
 end;
 
+procedure CaptureObject(p1: integer);
+begin
+	SetupDraw(E_OBJECT, $0F, 0, 0, 1);
+	Board.Stats[1].P1 := p1;
+	ch := 0;
+	ElementDefs[E_OBJECT].DrawProc(10, 10, ch);
+	WriteLn(output, 'object ', p1, ' ', Ord(ch));
+end;
+
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -207,6 +216,13 @@ begin
 		CapturePusher(direction);
 	for phase := 0 to 5 do
 		CaptureDuplicator(phase);
+	CaptureObject(0);
+	CaptureObject(1);
+	CaptureObject(65);
+	CaptureObject(130);
+	CaptureObject(255);
+	CaptureObject(256);
+	CaptureObject(-1);
 
 	Close(output);
 end.

@@ -99,7 +99,7 @@ static int pushable_touch_cell_event_overflow;
 #define PLAYER_GLYPH_CASE_COUNT 18
 #define PLAYER_GLYPH_WRITE_CAPACITY 4
 #define PLAYER_GLYPH_OUTPUT_COUNT ((PLAYER_GLYPH_PHASE_COUNT * 8) + 12 + 8 + 8 + 4)
-static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT + (4 * 2) + (6 * 2)];
+static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT + (4 * 2) + (6 * 2) + (7 * 2)];
 static int16_t player_glyph_write_count;
 static int16_t player_glyph_write_events[PLAYER_GLYPH_WRITE_CAPACITY * 4];
 static int16_t object_tick_outputs[4 * 9];
@@ -2284,6 +2284,7 @@ static void capture_star_draws(uint8_t start_color, int16_t phases, int16_t offs
 int32_t run_element_draw_capture_checks(void) {
 	static const int8_t direction_x[4] = { 0, 0, -1, 1 };
 	static const int8_t direction_y[4] = { -1, 1, 0, 0 };
+	static const int16_t object_draw_p1_values[7] = { 0, 1, 65, 130, 255, 256, -1 };
 	static const int16_t player_energizer_ticks[PLAYER_GLYPH_CASE_COUNT] = {
 		2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 0, 0, 0
 	};
@@ -2401,6 +2402,15 @@ int32_t run_element_draw_capture_checks(void) {
 		ch = 0;
 		zoo_element_defs[ZOO_E_DUPLICATOR].draw_func(&state, 10, 10, &ch);
 		element_draw_outputs[index++] = player_case;
+		element_draw_outputs[index++] = ch;
+	}
+	for (player_case = 0; player_case < 7; player_case++) {
+		reset_movement_state("");
+		state.board.tiles[10][10].element = ZOO_E_OBJECT;
+		state.board.stats[1].p1 = object_draw_p1_values[player_case];
+		ch = 0;
+		zoo_element_defs[ZOO_E_OBJECT].draw_func(&state, 10, 10, &ch);
+		element_draw_outputs[index++] = object_draw_p1_values[player_case];
 		element_draw_outputs[index++] = ch;
 	}
 	return index == (int16_t) (sizeof(element_draw_outputs) / sizeof(element_draw_outputs[0])) ? 0 : 1;

@@ -71,6 +71,11 @@ for (const [p1, character] of [[0, 250], [1, 250], [2, 249], [3, 248], [4, 111],
   expectedRows.push(`duplicator ${p1} ${character}`);
   pascalValues.push(p1, character);
 }
+for (const p1 of [0, 1, 65, 130, 255, 256, -1]) {
+  const character = p1 & 0xFF;
+  expectedRows.push(`object ${p1} ${character}`);
+  pascalValues.push(p1, character);
+}
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 if (rows.length !== expectedRows.length) {
@@ -98,7 +103,7 @@ for (let i = 0; i < rows.length; i++) {
     }
   }
 
-  console.log('Turbo Pascal versus production element drawing: Star frames, Transporter draws/ticks, Player glyphs, four Pusher directions, and Duplicator P1 values 0..5 match.');
+  console.log('Turbo Pascal versus production element drawing: Star/Transporter/Player, Pusher directions, Duplicator cases, and Object glyph byte values/wrap match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
