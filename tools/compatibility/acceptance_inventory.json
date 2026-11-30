@@ -5484,7 +5484,10 @@
           "tools/pascal-compat/CENTIPR.PAS::perpendicular-prior-open",
           "tools/compatibility/evidence/2026-11-30-e2-04-centipede-prior-tile-fallback.md",
           "tools/pascal-compat/CENTIPR.PAS::detached-first-neighbor",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md",
+          "tools/pascal-compat/CENTIPR.PAS::detached-second-neighbor",
+          "tools/pascal-compat/CENTIPR.PAS::detached-third-neighbor",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
         ],
         "oracle_output": {
           "outputs": [
@@ -5623,19 +5626,19 @@
           ],
           "latest_revalidation": {
             "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
-            "bytes": 1333,
-            "sha256": "3321E80C5EBF7689D9A8B6D3DD69C2146F18813274C702714B121DA2304DDAB8",
-            "matched_cases": 9,
-            "total_cases": 9,
-            "production_fields_matched": 360,
-            "production_fields_total": 360,
+            "bytes": 1675,
+            "sha256": "C0681D3D64A7BD5933E8890B00D6458933C16AC1D3711CD3A5A4A09DBD94D81F",
+            "matched_cases": 11,
+            "total_cases": 11,
+            "production_fields_matched": 440,
+            "production_fields_total": 440,
             "comparison_class": "D+DP",
             "production_capture": {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 217449,
-              "sha256": "0E36131BA6FB8547E0081EE9FE6D1B1BF03ADAB89F98353EE2EB9A09D0448733"
+              "bytes": 217637,
+              "sha256": "E2FEDF9599A07836009B2052AA6736195E5BB32E190DA872C84360D48DDCEAE8"
             },
-            "produced_in_focused_run": "2026-11-30-e2-04-centipede-detached-tail",
+            "produced_in_focused_run": "2026-11-30-e2-04-centipede-detached-neighbor-order",
             "case_names": [
               "follow",
               "reverse",
@@ -5645,13 +5648,15 @@
               "segment-pending",
               "segment-head",
               "segment-linked",
-              "detached-first-neighbor"
+              "detached-first-neighbor",
+              "detached-second-neighbor",
+              "detached-third-neighbor"
             ],
-            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md"
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
           }
         },
         "evidence_class": "D+DP+S",
-        "verification_result": "Partial: the latest direct Pascal/production replay covers nine Head/Segment cases (360/360 fields) and three attack/deviance cases (261/261 fields), 12/12 cases and 621/621 fields total. It now includes a detached segment being attached by the moving tail and a three-iteration follower loop. Ordered draw writes, broader chain lengths, and integrated interactions remain open.",
+        "verification_result": "Partial: the latest direct Pascal/production replay covers eleven Head/Segment cases (440/440 fields) and three attack/deviance cases (261/261 fields), 14/14 cases and 701/701 fields total. It covers the first, second, and third detached-neighbor routes and a three-iteration follower loop. Ordered draw writes, broader chain lengths, and integrated interactions remain open.",
         "scope_status": "shared_engine_mapping_verified_for_captured_routes",
         "last_evidence_date": "2026-11-30"
       },
@@ -9826,9 +9831,12 @@
           "tools/pascal-compat/CENTIPR.PAS::perpendicular-prior-open",
           "tools/compatibility/evidence/2026-11-30-e2-04-centipede-prior-tile-fallback.md",
           "tools/pascal-compat/CENTIPR.PAS::detached-first-neighbor",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md",
+          "tools/pascal-compat/CENTIPR.PAS::detached-second-neighbor",
+          "tools/pascal-compat/CENTIPR.PAS::detached-third-neighbor",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
         ],
-        "verification_result": "Partial: the latest direct Pascal/production replay covers nine Head/Segment cases (360/360 fields) and three attack/deviance cases (261/261 fields), 12/12 cases and 621/621 fields total. It now includes a detached segment being attached by the moving tail and a three-iteration follower loop. Ordered draw writes, broader chain lengths, and integrated interactions remain open.",
+        "verification_result": "Partial: the latest direct Pascal/production replay covers eleven Head/Segment cases (440/440 fields) and three attack/deviance cases (261/261 fields), 14/14 cases and 701/701 fields total. It covers the first, second, and third detached-neighbor routes and a three-iteration follower loop. Ordered draw writes, broader chain lengths, and integrated interactions remain open.",
         "oracle_output": {
           "outputs": [
             {
@@ -10008,19 +10016,19 @@
           ],
           "latest_revalidation": {
             "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
-            "bytes": 1333,
-            "sha256": "3321E80C5EBF7689D9A8B6D3DD69C2146F18813274C702714B121DA2304DDAB8",
-            "matched_cases": 9,
-            "total_cases": 9,
-            "production_fields_matched": 360,
-            "production_fields_total": 360,
+            "bytes": 1675,
+            "sha256": "C0681D3D64A7BD5933E8890B00D6458933C16AC1D3711CD3A5A4A09DBD94D81F",
+            "matched_cases": 11,
+            "total_cases": 11,
+            "production_fields_matched": 440,
+            "production_fields_total": 440,
             "comparison_class": "D+DP",
             "production_capture": {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 217449,
-              "sha256": "0E36131BA6FB8547E0081EE9FE6D1B1BF03ADAB89F98353EE2EB9A09D0448733"
+              "bytes": 217637,
+              "sha256": "E2FEDF9599A07836009B2052AA6736195E5BB32E190DA872C84360D48DDCEAE8"
             },
-            "produced_in_focused_run": "2026-11-30-e2-04-centipede-detached-tail",
+            "produced_in_focused_run": "2026-11-30-e2-04-centipede-detached-neighbor-order",
             "case_names": [
               "follow",
               "reverse",
@@ -10030,9 +10038,11 @@
               "segment-pending",
               "segment-head",
               "segment-linked",
-              "detached-first-neighbor"
+              "detached-first-neighbor",
+              "detached-second-neighbor",
+              "detached-third-neighbor"
             ],
-            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md"
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
           }
         },
         "production_implementation": [
@@ -17413,9 +17423,12 @@
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
           "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
           "tools/pascal-compat/CENTIPR.PAS::detached-first-neighbor",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md",
+          "tools/pascal-compat/CENTIPR.PAS::detached-second-neighbor",
+          "tools/pascal-compat/CENTIPR.PAS::detached-third-neighbor",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
         ],
-        "verification_result": "Partial: repeat body runs twice in follow and three times in detached-first-neighbor, terminating at statId=-1. Branch-route attribution is S-class; broader chain lengths remain open.",
+        "verification_result": "Partial: repeat body exercised in four routes (one two-iteration and three three-iteration runs), each terminating at statId=-1. Route attribution is S-class; broader chain lengths remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
         ],
@@ -17441,19 +17454,19 @@
           "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
           "latest_revalidation": {
             "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
-            "bytes": 1333,
-            "sha256": "3321E80C5EBF7689D9A8B6D3DD69C2146F18813274C702714B121DA2304DDAB8",
-            "matched_cases": 9,
-            "total_cases": 9,
-            "production_fields_matched": 360,
-            "production_fields_total": 360,
+            "bytes": 1675,
+            "sha256": "C0681D3D64A7BD5933E8890B00D6458933C16AC1D3711CD3A5A4A09DBD94D81F",
+            "matched_cases": 11,
+            "total_cases": 11,
+            "production_fields_matched": 440,
+            "production_fields_total": 440,
             "comparison_class": "D+DP",
             "production_capture": {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 217449,
-              "sha256": "0E36131BA6FB8547E0081EE9FE6D1B1BF03ADAB89F98353EE2EB9A09D0448733"
+              "bytes": 217637,
+              "sha256": "E2FEDF9599A07836009B2052AA6736195E5BB32E190DA872C84360D48DDCEAE8"
             },
-            "produced_in_focused_run": "2026-11-30-e2-04-centipede-detached-tail",
+            "produced_in_focused_run": "2026-11-30-e2-04-centipede-detached-neighbor-order",
             "case_names": [
               "follow",
               "reverse",
@@ -17463,9 +17476,11 @@
               "segment-pending",
               "segment-head",
               "segment-linked",
-              "detached-first-neighbor"
+              "detached-first-neighbor",
+              "detached-second-neighbor",
+              "detached-third-neighbor"
             ],
-            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md"
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
           }
         },
         "branch_outcomes": {
@@ -17482,9 +17497,23 @@
               "body_iterations": 3,
               "exit_after": "statId=-1",
               "route": "Head, attached segment, and newly attached detached segment"
+            },
+            {
+              "fixture": "CENTIPR",
+              "case": "detached-second-neighbor",
+              "body_iterations": 3,
+              "exit_after": "statId=-1",
+              "route": "Head, attached segment, and detached segment from the second candidate"
+            },
+            {
+              "fixture": "CENTIPR",
+              "case": "detached-third-neighbor",
+              "body_iterations": 3,
+              "exit_after": "statId=-1",
+              "route": "Head, attached segment, and detached segment from the third candidate"
             }
           ],
-          "summary": "Repeat body executes twice in follow and three times while attaching the detached tail segment; both terminate when statId becomes -1. Broader chain lengths remain open."
+          "summary": "Repeat body executes twice in follow and three times in each of the first-, second-, and third-neighbor detached-tail routes; each exits when statId becomes -1. Broader chain lengths remain open."
         },
         "last_evidence_date": "2026-11-30"
       },
@@ -17566,9 +17595,12 @@
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
           "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
           "tools/pascal-compat/CENTIPR.PAS::detached-first-neighbor",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md",
+          "tools/pascal-compat/CENTIPR.PAS::detached-second-neighbor",
+          "tools/pascal-compat/CENTIPR.PAS::detached-third-neighbor",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
         ],
-        "verification_result": "Partial: true and false outcomes were exercised through the compiled Pascal callback and compared against production (2 branch cases, 80/80 fields). The branch Boolean is S-class route attribution from controlled fixtures and source semantics; additional detached layouts remain open.",
+        "verification_result": "Partial: true and false outcomes are covered in four controlled routes (4 cases, 160/160 callback fields); branch Boolean attribution remains S-class, and other detached layouts remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
         ],
@@ -17584,16 +17616,48 @@
             "sha256": "0E36131BA6FB8547E0081EE9FE6D1B1BF03ADAB89F98353EE2EB9A09D0448733"
           },
           "comparison_class": "D+DP",
-          "cases_matched": 2,
-          "cases_total": 2,
-          "fields_matched": 80,
-          "fields_total": 80,
-          "direct_output_total_cases": 9,
+          "cases_matched": 4,
+          "cases_total": 4,
+          "fields_matched": 160,
+          "fields_total": 160,
+          "direct_output_total_cases": 11,
           "case_names": [
             "follow",
-            "detached-first-neighbor"
+            "detached-first-neighbor",
+            "detached-second-neighbor",
+            "detached-third-neighbor"
           ],
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md",
+          "latest_revalidation": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 1675,
+            "sha256": "C0681D3D64A7BD5933E8890B00D6458933C16AC1D3711CD3A5A4A09DBD94D81F",
+            "matched_cases": 11,
+            "total_cases": 11,
+            "production_fields_matched": 440,
+            "production_fields_total": 440,
+            "comparison_class": "D+DP",
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 217637,
+              "sha256": "E2FEDF9599A07836009B2052AA6736195E5BB32E190DA872C84360D48DDCEAE8"
+            },
+            "produced_in_focused_run": "2026-11-30-e2-04-centipede-detached-neighbor-order",
+            "case_names": [
+              "follow",
+              "reverse",
+              "perpendicular-first-open",
+              "perpendicular-second-open",
+              "perpendicular-prior-open",
+              "segment-pending",
+              "segment-head",
+              "segment-linked",
+              "detached-first-neighbor",
+              "detached-second-neighbor",
+              "detached-third-neighbor"
+            ],
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
+          }
         },
         "branch_outcomes": {
           "true_cases": [
@@ -17608,9 +17672,19 @@
               "fixture": "CENTIPR",
               "case": "follow",
               "route": "the tail first-search cell (8,10) is Empty"
+            },
+            {
+              "fixture": "CENTIPR",
+              "case": "detached-second-neighbor",
+              "route": "The first reverse-search cell (8,10) is Empty before the detached Stat is found at (9,9)."
+            },
+            {
+              "fixture": "CENTIPR",
+              "case": "detached-third-neighbor",
+              "route": "The first reverse-search cell (8,10) is Empty before the detached Stat is found at (9,11)."
             }
           ],
-          "summary": "Both outcomes observed in direct compiled-Pascal callback routes."
+          "summary": "True in detached-first-neighbor; false in follow and in the second-/third-neighbor routes. Branch truth is source/fixture-attributed; compared callback state is D+DP."
         },
         "last_evidence_date": "2026-11-30"
       },
@@ -17629,43 +17703,54 @@
           "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
           "tools/pascal-compat/compare-centipede-tick.js",
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
+          "tools/pascal-compat/CENTIPR.PAS::follow",
+          "tools/pascal-compat/CENTIPR.PAS::detached-second-neighbor",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
         ],
-        "verification_result": "Partial: False outcome observed; detached-segment match remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "verification_result": "Partial: compiled-Pascal and production callback states match for the false follow route and true detached-second-neighbor route (2 cases, 80/80 fields). Branch Boolean attribution is S-class from controlled fixture inputs and the source expression; local branch booleans were not instrumented.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
         ],
         "oracle_output": {
           "direct_pascal_output": {
             "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
-            "bytes": 561,
-            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+            "bytes": 1675,
+            "sha256": "C0681D3D64A7BD5933E8890B00D6458933C16AC1D3711CD3A5A4A09DBD94D81F"
           },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 214831,
-            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+            "bytes": 217637,
+            "sha256": "E2FEDF9599A07836009B2052AA6736195E5BB32E190DA872C84360D48DDCEAE8"
           },
           "comparison_class": "D+DP",
-          "cases_matched": 1,
-          "cases_total": 1,
-          "fields_matched": 38,
-          "fields_total": 38,
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 80,
+          "fields_total": 80,
+          "direct_output_total_cases": 11,
           "case_names": [
-            "follow"
+            "follow",
+            "detached-second-neighbor"
           ],
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
         },
         "branch_outcomes": {
-          "true_cases": [],
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "detached-second-neighbor",
+              "route": "The first reverse-search cell (8,10) is Empty; the second candidate (9,9) contains detached Centipede Segment Stat 3 with Leader < 0. Stat 3 attaches to Stat 2 and advances to (9,10) with Step=(0,1)."
+            }
+          ],
           "false_cases": [
             {
               "fixture": "CENTIPR",
               "case": "follow",
-              "route": "second search cell (9,9) is Empty"
+              "route": "In follow, the second candidate (9,9) is Empty."
             }
           ],
-          "summary": "False outcome observed; detached-segment match remains open."
+          "summary": "Both controlled source routes were observed; state fields directly matched production, while the local Boolean remains source/fixture-attributed (S)."
         },
         "last_evidence_date": "2026-11-30"
       },
@@ -17684,43 +17769,54 @@
           "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
           "tools/pascal-compat/compare-centipede-tick.js",
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
+          "tools/pascal-compat/CENTIPR.PAS::follow",
+          "tools/pascal-compat/CENTIPR.PAS::detached-third-neighbor",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
         ],
-        "verification_result": "Partial: False outcome observed; detached-segment match remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "verification_result": "Partial: compiled-Pascal and production callback states match for the false follow route and true detached-third-neighbor route (2 cases, 80/80 fields). Branch Boolean attribution is S-class from controlled fixture inputs and the source expression; local branch booleans were not instrumented.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
         ],
         "oracle_output": {
           "direct_pascal_output": {
             "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
-            "bytes": 561,
-            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+            "bytes": 1675,
+            "sha256": "C0681D3D64A7BD5933E8890B00D6458933C16AC1D3711CD3A5A4A09DBD94D81F"
           },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 214831,
-            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+            "bytes": 217637,
+            "sha256": "E2FEDF9599A07836009B2052AA6736195E5BB32E190DA872C84360D48DDCEAE8"
           },
           "comparison_class": "D+DP",
-          "cases_matched": 1,
-          "cases_total": 1,
-          "fields_matched": 38,
-          "fields_total": 38,
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 80,
+          "fields_total": 80,
+          "direct_output_total_cases": 11,
           "case_names": [
-            "follow"
+            "follow",
+            "detached-third-neighbor"
           ],
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
         },
         "branch_outcomes": {
-          "true_cases": [],
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "detached-third-neighbor",
+              "route": "The first and second search cells are Empty; the third candidate (9,11) contains detached Centipede Segment Stat 3 with Leader < 0. Stat 3 attaches to Stat 2 and advances to (9,10) with Step=(0,-1)."
+            }
+          ],
           "false_cases": [
             {
               "fixture": "CENTIPR",
               "case": "follow",
-              "route": "third search cell (9,11) is Empty"
+              "route": "In follow, the third candidate (9,11) is Empty."
             }
           ],
-          "summary": "False outcome observed; detached-segment match remains open."
+          "summary": "Both controlled source routes were observed; state fields directly matched production, while the local Boolean remains source/fixture-attributed (S)."
         },
         "last_evidence_date": "2026-11-30"
       },

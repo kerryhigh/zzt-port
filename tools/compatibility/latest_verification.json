@@ -6992,7 +6992,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "a9cfc3543a64f0649defeceb8b3b9c84eed88ffa",
+    "published_revision": "7cf0e30f2fe1a7a96010463f045d2e8356eb693c",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -14273,6 +14273,201 @@
         "unexplained_comparable_differences": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md",
         "scope_note": "Focused callback and route verification only; adds no acceptance IDs, integrated replay or complete clean-suite credit and closes no blocker."
+      },
+      {
+        "id": "2026-11-30-e2-04-centipede-detached-neighbor-order",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementCentipedeHeadTick",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "direct_pascal_program_runs": 4,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 14,
+        "cases_total": 14,
+        "fields_matched": 701,
+        "fields_total": 701,
+        "head_tick_cases_matched": 11,
+        "head_tick_cases_total": 11,
+        "head_tick_fields_matched": 440,
+        "head_tick_fields_total": 440,
+        "attack_cases_matched": 3,
+        "attack_cases_total": 3,
+        "attack_fields_matched": 261,
+        "attack_fields_total": 261,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by focused Pascal runner; exit 0",
+        "differential_exit_code": 0,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -CentipedeTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "Fresh DOSBox-X sessions compiled the reconstructed Pascal engine units and CENTIPR.PAS with Turbo Pascal 5.5; CENTIPR.EXE and modes 1, 2, and 3 emitted eleven tick rows and three attack/deviance rows. The comparator checked all 14 cases against zoo_e_centipede_head_tick.",
+        "source_revision": "3c1362ccc8ae7a08d38bb7b34af613e762cae6f7",
+        "source_tree_sha": "3193d40989aad14b33b793c87d3b59df7dc3694e",
+        "published_source_commit": "7cf0e30f2fe1a7a96010463f045d2e8356eb693c",
+        "published_revision": "7cf0e30f2fe1a7a96010463f045d2e8356eb693c",
+        "published_source_tree_sha": "3193d40989aad14b33b793c87d3b59df7dc3694e",
+        "publication_verified_through_github_integration": true,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "oracle_output": {
+          "tick": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 1675,
+            "sha256": "C0681D3D64A7BD5933E8890B00D6458933C16AC1D3711CD3A5A4A09DBD94D81F",
+            "matched_cases": 11,
+            "total_cases": 11,
+            "production_fields_matched": 440,
+            "production_fields_total": 440,
+            "comparison_class": "D+DP",
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 217637,
+              "sha256": "E2FEDF9599A07836009B2052AA6736195E5BB32E190DA872C84360D48DDCEAE8"
+            },
+            "produced_in_focused_run": "2026-11-30-e2-04-centipede-detached-neighbor-order",
+            "case_names": [
+              "follow",
+              "reverse",
+              "perpendicular-first-open",
+              "perpendicular-second-open",
+              "perpendicular-prior-open",
+              "segment-pending",
+              "segment-head",
+              "segment-linked",
+              "detached-first-neighbor",
+              "detached-second-neighbor",
+              "detached-third-neighbor"
+            ],
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
+          },
+          "attack_no_follower": {
+            "path": "build/pascal-compat-centipede-tick/CENTIA1.OUT",
+            "bytes": 246,
+            "sha256": "4DF31E049BEF71408C7919B142A90020F12CF3C482FBB52804A4CC9E219AE3A3"
+          },
+          "attack_follower": {
+            "path": "build/pascal-compat-centipede-tick/CENTIA2.OUT",
+            "bytes": 241,
+            "sha256": "5D382E7BC2071AC3F939E036820C0A969AD6911AB6DA1B344B082F87D80769E5"
+          },
+          "attack_deviance": {
+            "path": "build/pascal-compat-centipede-tick/CENTIA3.OUT",
+            "bytes": 242,
+            "sha256": "7906EEC589B02159BEEE76E74992662CFD8B449E27E2D513336B27C6BC55CFDF"
+          }
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 217637,
+          "sha256": "E2FEDF9599A07836009B2052AA6736195E5BB32E190DA872C84360D48DDCEAE8"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::follow",
+          "tools/pascal-compat/CENTIPR.PAS::detached-second-neighbor",
+          "tools/pascal-compat/CENTIPR.PAS::detached-third-neighbor",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
+        ],
+        "source_sha256": {
+          "reconstructed_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "zoo_elements_c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "CENTIPR_PAS": "ED6504FFD274E6ED06A1E87673AF5E6BA3DBDA710AB3DCEDD84815AC4357FB39",
+          "compare_centipede_tick_js": "8C3F296C65D00FBE1164A6C6353CA4946A7736221E2E218F2A96013400BC702E",
+          "pascal_verify_ps1": "863EAC8DFFE57FA7CA6FC348CC2B8F55565230BC5D43B2CBC5A366EB2B527632",
+          "oop_movement_c": "24E6176718F66A0AC1ECF7F07E23372680C26B3B622C3A7820613D057F67D5D6"
+        },
+        "mapped_source_cases": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-BR-ELEMENTS-0270",
+          "E2-04-BR-ELEMENTS-0277",
+          "E2-04-BR-ELEMENTS-0281",
+          "E2-04-BR-ELEMENTS-0285"
+        ],
+        "branch_outcomes": {
+          "evidence_class": "S",
+          "local_branch_booleans_separately_instrumented": false,
+          "ELEMENTS.PAS:281": {
+            "true_cases": [
+              "detached-second-neighbor"
+            ],
+            "false_cases": [
+              "follow"
+            ]
+          },
+          "ELEMENTS.PAS:285": {
+            "true_cases": [
+              "detached-third-neighbor"
+            ],
+            "false_cases": [
+              "follow"
+            ]
+          },
+          "ELEMENTS.PAS:277": {
+            "true_cases": [
+              "detached-first-neighbor"
+            ],
+            "false_cases": [
+              "follow",
+              "detached-second-neighbor",
+              "detached-third-neighbor"
+            ]
+          },
+          "ELEMENTS.PAS:270": {
+            "body_iterations": {
+              "follow": 2,
+              "detached-first-neighbor": 3,
+              "detached-second-neighbor": 3,
+              "detached-third-neighbor": 3
+            },
+            "terminal_condition": "statId=-1"
+          }
+        },
+        "source_route_results": {
+          "second_neighbor": "After the attached follower advances, the second tail-search cell (9,9) contains detached Stat 3; the callback attaches it and moves it to (9,10).",
+          "third_neighbor": "The first and second tail-search cells are Empty; the third cell (9,11) contains detached Stat 3; the callback attaches it and moves it to (9,10).",
+          "false_routes": "The follow route leaves the second and third candidate cells Empty.",
+          "rng": "Each route starts at RandSeed=0, makes the same Random(10) request, and ends with RandSeed=1."
+        },
+        "staging_interventions": [
+          "CENTIPR controls the three-Stat board and detached Stat position, then invokes the original Head TickProc; source gameplay semantics are unchanged.",
+          "Existing QuietWrite suppresses video output only.",
+          "The C/WASM production harness mirrors the same state and captures callback fields; no production gameplay code changed.",
+          "Pascal local branch booleans were not instrumented; branch truth is attributed from source expressions, controlled tiles, and captured state."
+        ],
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-BR-ELEMENTS-0270",
+          "E2-04-BR-ELEMENTS-0277",
+          "E2-04-BR-ELEMENTS-0281",
+          "E2-04-BR-ELEMENTS-0285"
+        ],
+        "acceptance_case_status_changed": false,
+        "integrated_fixture_credit": 0,
+        "complete_clean_suite_credit": false,
+        "clean_suite_credit": false,
+        "release_blockers_closed_by_this_run": 0,
+        "unexplained_comparable_differences": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md",
+        "scope_note": "Focused callback and source-route verification only; adds no acceptance IDs, integrated replay or complete-clean-suite credit, and closes no blocker."
       }
     ],
     "clean_verification_runs": [
@@ -14402,5 +14597,5 @@
       }
     ]
   },
-  "published_revision": "a9cfc3543a64f0649defeceb8b3b9c84eed88ffa"
+  "published_revision": "7cf0e30f2fe1a7a96010463f045d2e8356eb693c"
 }
