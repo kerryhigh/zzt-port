@@ -2427,7 +2427,8 @@
       "2026-11-29 E2-04: Reused five direct compiled-Pascal outputs pinned in clean run 2026-11-29-c785d2a-clean-suite and reran five existing production callback comparators against the current WASM. Slime 5/5 cases and 200/200 fields; Star 4/4 and 52/52; Tiger 2/2 and 46/46; clockwise/counterclockwise Conveyor 2/2 and 44/44; Duplicator/Pusher 7/7 and 427/427. Eight existing callback inventory rows now carry partial D+DP evidence. No new Pascal sessions, acceptance IDs, clean-suite run, E2-10 fixture, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md.",
       "2026-11-29 E2-04: Reused BLINKPRB output from the 2026-11-29 clean run and reran its current-production comparator; 2/2 routes and 42/42 fields matched, including the original left-check/right-move quirk. This maps one existing callback row as partial D+DP; no Pascal, clean-suite, E2-10, acceptance-case, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md.",
       "2026-11-29 E2-04: Reused the Scroll direct-Pascal outputs from the clean run and reran two current-production comparators. Scroll tick: 256/256 color-byte routes and 512/512 fields; Scroll touch: 2/2 title/line routes, 9,782/9,782 ordered cell events (39,128/39,128 fields), and 8,000/8,000 final-screen bytes. No new Pascal sessions, clean-suite run, E2-10 fixture, acceptance IDs, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md.",
-      "2026-11-29 E2-04: Reused SPINGUN.OUT from the existing clean run and reran the production comparator; all 6/6 trace rows and 72/72 captured values match, including projectile and signed RNG state. ElementSpinningGunTick is now partial D+DP; the draw callback and broader interactions remain open. No new Pascal session, clean suite, E2-10 fixture, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md."
+      "2026-11-29 E2-04: Reused SPINGUN.OUT from the existing clean run and reran the production comparator; all 6/6 trace rows and 72/72 captured values match, including projectile and signed RNG state. ElementSpinningGunTick is now partial D+DP; the draw callback and broader interactions remain open. No new Pascal session, clean suite, E2-10 fixture, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md.",
+      "2026-11-29 E2-04: Reused the compiled-Pascal DAMAGE.OUT pin and compared the production Slime-touch callback in a fresh harness run. One case and 19/19 state, tile, stat, sound, message-length, and delta fields matched. The runtime compatibility suite passed. Partial D/DP/P evidence only; no new Pascal session, clean-suite run, E2-10 fixture, acceptance case, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -11868,6 +11869,80 @@
         "release_blockers_closed": 0,
         "coverage_limitation": "Six focused tick traces only; ElementSpinningGunDraw, remaining interactions, and integrated gameplay are open. No new Pascal session, clean-suite, E2-10 fixture, acceptance-case, or blocker-closure credit.",
         "source_revision_note": "Production source/harness checkpoint 53986ed22d14bd05818142592dc670d29ab816e2; direct Pascal output was already included in clean run 2026-11-29-c785d2a-clean-suite."
+      },
+      {
+        "id": "2026-11-29-e2-04-slime-touch-direct-differential",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementSlimeTouch (DAMAGE.OUT reused; fresh DP comparison)",
+        "evidence_class": "D+DP+P",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 19,
+        "fields_total": 19,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "source_revision": "b29841e8b62962be86e2222d25a5d6402df6f88e",
+        "source_tree_sha": "a729cdc6949962c9af3d8f08930a77cf9f47f139",
+        "command": "node tools/pascal-compat/compare-slime-touch.js build/pascal-compat-verification/DAMAGE.OUT build/runtime-compatibility/oop_movement.wasm",
+        "oracle_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/DAMAGE.OUT",
+          "bytes": 385,
+          "sha256": "52b148b5f0f1d2155348ddfd6a1921f050208bb99cecbf96ae73e9677839faed",
+          "comparison_class": "D+DP",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 19,
+          "production_fields_total": 19,
+          "field_names": [
+            "health",
+            "player element",
+            "player color",
+            "touched tile element",
+            "touched tile color",
+            "message length",
+            "stat count",
+            "sound priority",
+            "sound length",
+            "eight sound bytes",
+            "delta x",
+            "delta y"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207474,
+            "sha256": "9d1f4291ce2fa20d2078963940f559e7fbb25844a80605e8edc6050fcf1013de"
+          }
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 207474,
+          "sha256": "9d1f4291ce2fa20d2078963940f559e7fbb25844a80605e8edc6050fcf1013de"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 (direct output reused from clean run)",
+          "dosbox_x_file_version": "2026.10.01 (direct output reused from clean run)",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-CALLBACK-ELEMENTSLIMETOUCH"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "source_revision_note": "Production test harness commit b29841e8b62962be86e2222d25a5d6402df6f88e; the direct Pascal DAMAGE.OUT was already produced in clean run 2026-11-29-c785d2a-clean-suite.",
+        "coverage_limitation": "One Slime-touch state only; other contexts, source-stat arrangements, and integrated interactions remain open. No new Pascal session, clean-suite run, E2-10 fixture, acceptance case, or blocker closure."
       }
     ],
     "clean_verification_runs": [
