@@ -118,6 +118,8 @@ begin
 		' ', Board.Tiles[9][10].Element, ' ', Board.Tiles[9][10].Color,
 		' ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color,
 		' ', Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color,
+		' stat1-tile ', Board.Tiles[Board.Stats[1].X][Board.Stats[1].Y].Element, ' ',
+		Board.Tiles[Board.Stats[1].X][Board.Stats[1].Y].Color,
 		' seed-after ', RandSeed);
 end;
 
@@ -283,6 +285,18 @@ begin
 	RandSeed := reverseSeed;
 	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
 	PrintChain('reverse', reverseSeed, '0 0 0');
+	SetupCentipede(3, true);
+	Board.Tiles[10][9].Element := E_EMPTY;
+	Board.Tiles[10][9].Color := $70;
+	RandSeed := reverseSeed;
+	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	PrintChain('perpendicular-first-open', reverseSeed, '0 0 0');
+	SetupCentipede(3, true);
+	Board.Tiles[10][11].Element := E_EMPTY;
+	Board.Tiles[10][11].Color := $70;
+	RandSeed := reverseSeed;
+	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	PrintChain('perpendicular-second-open', reverseSeed, '0 0 0');
 	SetupCentipede(1, false);
 	RandSeed := 0;
 	Board.Stats[1].Leader := -1;

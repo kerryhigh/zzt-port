@@ -47,7 +47,7 @@ static int16_t key_touch_message_outputs[16 * 65];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
-static int16_t centipede_tick_outputs[5 * 38];
+static int16_t centipede_tick_outputs[7 * 40];
 #define CENTIPEDE_ATTACK_CASE_COUNT 3
 #define CENTIPEDE_ATTACK_STAT_STRIDE 11
 #define CENTIPEDE_ATTACK_OUTPUT_STRIDE 87
@@ -2051,7 +2051,7 @@ static int check_centipede_chain_and_reversal(void) {
 }
 
 static void capture_centipede_tick_state(int16_t case_id) {
-	int16_t *out = &centipede_tick_outputs[(case_id - 1) * 38];
+	int16_t *out = &centipede_tick_outputs[(case_id - 1) * 40];
 	int16_t i, stat_id;
 	*out++ = case_id;
 	*out++ = centipede_random_count;
@@ -2078,6 +2078,8 @@ static void capture_centipede_tick_state(int16_t case_id) {
 		*out++ = state.board.tiles[i][10].element;
 		*out++ = state.board.tiles[i][10].color;
 	}
+	*out++ = state.board.tiles[state.board.stats[1].x][state.board.stats[1].y].element;
+	*out++ = state.board.tiles[state.board.stats[1].x][state.board.stats[1].y].color;
 }
 
 int32_t run_centipede_tick_capture_checks(void) {
@@ -2094,6 +2096,22 @@ int32_t run_centipede_tick_capture_checks(void) {
 	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
 	capture_centipede_tick_state(2);
 
+	reset_centipede_state(3);
+	state.board.tiles[11][10].element = ZOO_E_SOLID;
+	state.board.tiles[10][9].element = ZOO_E_EMPTY;
+	state.board.tiles[10][9].color = 0x70;
+	state.board.tiles[10][11].element = ZOO_E_SOLID;
+	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
+	capture_centipede_tick_state(3);
+
+	reset_centipede_state(3);
+	state.board.tiles[11][10].element = ZOO_E_SOLID;
+	state.board.tiles[10][9].element = ZOO_E_SOLID;
+	state.board.tiles[10][11].element = ZOO_E_EMPTY;
+	state.board.tiles[10][11].color = 0x70;
+	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
+	capture_centipede_tick_state(4);
+
 	reset_centipede_state(1);
 	state.board.stats[1].leader = -1;
 	state.board.stats[1].follower = -1;
@@ -2102,9 +2120,9 @@ int32_t run_centipede_tick_capture_checks(void) {
 	state.board.tiles[11][10].element = ZOO_E_EMPTY;
 	state.board.tiles[11][10].color = 0x70;
 	zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].tick_func(&state, 1);
-	capture_centipede_tick_state(3);
+	capture_centipede_tick_state(5);
 	zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].tick_func(&state, 1);
-	capture_centipede_tick_state(4);
+	capture_centipede_tick_state(6);
 
 	reset_centipede_state(1);
 	state.board.stats[1].leader = 0;
@@ -2114,7 +2132,7 @@ int32_t run_centipede_tick_capture_checks(void) {
 	state.board.tiles[11][10].element = ZOO_E_EMPTY;
 	state.board.tiles[11][10].color = 0x70;
 	zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].tick_func(&state, 1);
-	capture_centipede_tick_state(5);
+	capture_centipede_tick_state(7);
 	return 0;
 }
 
