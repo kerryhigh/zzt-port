@@ -2429,7 +2429,8 @@
       "2026-11-29 E2-04: Reused the Scroll direct-Pascal outputs from the clean run and reran two current-production comparators. Scroll tick: 256/256 color-byte routes and 512/512 fields; Scroll touch: 2/2 title/line routes, 9,782/9,782 ordered cell events (39,128/39,128 fields), and 8,000/8,000 final-screen bytes. No new Pascal sessions, clean-suite run, E2-10 fixture, acceptance IDs, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md.",
       "2026-11-29 E2-04: Reused SPINGUN.OUT from the existing clean run and reran the production comparator; all 6/6 trace rows and 72/72 captured values match, including projectile and signed RNG state. ElementSpinningGunTick is now partial D+DP; the draw callback and broader interactions remain open. No new Pascal session, clean suite, E2-10 fixture, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md.",
       "2026-11-29 E2-04: Reused the compiled-Pascal DAMAGE.OUT pin and compared the production Slime-touch callback in a fresh harness run. One case and 19/19 state, tile, stat, sound, message-length, and delta fields matched. The runtime compatibility suite passed. Partial D/DP/P evidence only; no new Pascal session, clean-suite run, E2-10 fixture, acceptance case, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md.",
-      "E2-04: the direct compiled-Pascal Bear touch callback (ElementDamagingTouch) matches production in 1/1 route and 20/20 state, stat, sound, and delta fields; the shared runtime compatibility suite passed. Existing SlimeTouch direct evidence was also mirrored into its source-routine inventory row. Both callback investigations remain partial; no acceptance case was added, no integrated fixture was credited, and no blocker was closed. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md."
+      "E2-04: the direct compiled-Pascal Bear touch callback (ElementDamagingTouch) matches production in 1/1 route and 20/20 state, stat, sound, and delta fields; the shared runtime compatibility suite passed. Existing SlimeTouch direct evidence was also mirrored into its source-routine inventory row. Both callback investigations remain partial; no acceptance case was added, no integrated fixture was credited, and no blocker was closed. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md.",
+      "E2-04: the direct compiled-Pascal ElementPassageTouch case now matches production in 1/1 route and 47/47 board, transition, delta, and sound fields; the shared runtime suite passed. Existing integrated E2-10-F05 evidence remains separately credited. Passage coverage is still partial; no acceptance case or replay fixture was added and no blocker was closed. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-passage-touch-direct-differential.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -12033,6 +12034,122 @@
         "published_revision": "b40e4170757d3f84dbe5ce761b8775b1635fcf21",
         "source_revision_note": "The probe and runtime harness were committed locally as cff3f4124016cdb172a56d639f02187121182114 and published as b40e4170757d3f84dbe5ce761b8775b1635fcf21 before this evidence record.",
         "coverage_limitation": "One non-energized player-to-Bear collision only. Other ElementDamagingTouch element mappings, source-stat arrangements, energizer behavior, boundary cases, and integrated interactions remain open. No E2-10 fixture or blocker closure is claimed."
+      },
+      {
+        "id": "2026-11-29-e2-04-passage-touch-direct-differential",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementPassageTouch (PASSAGE.OUT freshly compiled)",
+        "evidence_class": "D+DP+P",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 47,
+        "fields_total": 47,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "source_revision": "64ac66cf1659967887b60984de06f9ba62372df5",
+        "source_tree_sha": "534156f50e5d84e563095997579b1a7f8c958c51",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PassageTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "oracle_output": {
+          "path": "build/pascal-compat-passage-touch/PASSAGE.OUT",
+          "bytes": 181,
+          "sha256": "8508b27f6f2086311489d3594e12c30de551001d7617e75058a9bf7666bcfc82",
+          "produced_in_focused_run": "2026-11-29-e2-04-passage-touch",
+          "comparison_class": "D+DP",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 47,
+          "production_fields_total": 47,
+          "field_names": [
+            "current board",
+            "player x",
+            "player y",
+            "start x",
+            "start y",
+            "spawn element",
+            "spawn color",
+            "first passage element",
+            "first passage color",
+            "last passage element",
+            "last passage color",
+            "paused",
+            "board time seconds",
+            "delta x",
+            "delta y",
+            "sound priority",
+            "sound length",
+            "sound byte 1",
+            "sound byte 2",
+            "sound byte 3",
+            "sound byte 4",
+            "sound byte 5",
+            "sound byte 6",
+            "sound byte 7",
+            "sound byte 8",
+            "sound byte 9",
+            "sound byte 10",
+            "sound byte 11",
+            "sound byte 12",
+            "sound byte 13",
+            "sound byte 14",
+            "sound byte 15",
+            "sound byte 16",
+            "sound byte 17",
+            "sound byte 18",
+            "sound byte 19",
+            "sound byte 20",
+            "sound byte 21",
+            "sound byte 22",
+            "sound byte 23",
+            "sound byte 24",
+            "sound byte 25",
+            "sound byte 26",
+            "sound byte 27",
+            "sound byte 28",
+            "sound byte 29",
+            "sound byte 30"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 208758,
+            "sha256": "300d63b2d69f88636a216acc3f5a6f568a58e31609fe34a8bc7764d30fac2d94"
+          },
+          "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+          "runtime_suite_exit_code": 0,
+          "comparison_command": "node tools/pascal-compat/compare-passage-touch.js build/pascal-compat-passage-touch/PASSAGE.OUT build/runtime-compatibility/oop_movement.wasm",
+          "comparison_exit_code": 0,
+          "allocator": "tools/runtime-compat/run.js deterministic bump allocator: starts at 8 MiB, 8-byte alignment, rejects allocations beyond 15 MiB; used by this comparator for board close/open.",
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-passage-touch-direct-differential.md"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 208758,
+          "sha256": "300d63b2d69f88636a216acc3f5a6f568a58e31609fe34a8bc7764d30fac2d94"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-passage-touch-direct-differential.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTPASSAGETOUCH",
+          "E2-04-CALLBACK-ELEMENTPASSAGETOUCH"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "published_revision": "e0e874944814e508a3d621fe2df846c71fc6e285",
+        "source_revision_note": "The probe and runtime capture were committed locally as 64ac66cf1659967887b60984de06f9ba62372df5 and published as e0e874944814e508a3d621fe2df846c71fc6e285 before this evidence record.",
+        "coverage_limitation": "One matching-color last-match Passage transition only. Existing integrated E2-10-F05 evidence remains separate; no new I fixture or blocker closure is claimed. No full clean suite was rerun."
       }
     ],
     "clean_verification_runs": [
@@ -12162,5 +12279,5 @@
       }
     ]
   },
-  "published_revision": "b40e4170757d3f84dbe5ce761b8775b1635fcf21"
+  "published_revision": "e0e874944814e508a3d621fe2df846c71fc6e285"
 }
