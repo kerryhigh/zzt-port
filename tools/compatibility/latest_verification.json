@@ -6992,7 +6992,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "896f414da19d2df34a73e6fdf53d4bedfc09010f",
+    "published_revision": "0c513bdb170ade10b843a384e6deaf1bedc534a2",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -14628,6 +14628,334 @@
         "unexplained_comparable_differences": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md",
         "scope_note": "Focused callback evidence only. E2-04 remains open; the full callback/branch inventory, integrated interactions, and authentic shipped ZZT.EXE check remain required."
+      },
+      {
+        "id": "2026-11-30-e2-04-conveyor-branch-matrix",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementConveyorTick + ElementConveyorCWTick + ElementConveyorCCWTick",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_program_runs": 1,
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 7,
+        "cases_total": 7,
+        "fields_matched": 1015,
+        "fields_total": 1015,
+        "ordered_video_write_cases_matched": 7,
+        "ordered_video_write_cases_total": 7,
+        "ordered_video_write_events_matched": 53,
+        "ordered_video_write_events_total": 53,
+        "ordered_video_write_tuple_fields_matched": 265,
+        "ordered_video_write_tuple_fields_total": 265,
+        "per_case_write_counts_matched": 7,
+        "per_case_write_counts_total": 7,
+        "max_writes_in_case": 10,
+        "capture_capacity": 16,
+        "capture_overflow": false,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "runtime compatibility suite invoked by tools/pascal-compat/verify.ps1; exit 0",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ConveyorTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "The focused runner rebuilt the reconstructed Pascal engine units, compiled CONVPRB.PAS, ran it in DOSBox-X, captured seven ElementConveyorTick routes, and compared all stat/tile/output fields and ordered VideoWriteText events with the production callback capture. Gameplay source semantics were unchanged.",
+        "source_revision": "cb184f17ac64a0e15686fd51af3008f59b19d8d8",
+        "source_tree_sha": "42601d98529309b123e425dd376ebbd3a2bae751",
+        "published_source_commit": "0c513bdb170ade10b843a384e6deaf1bedc534a2",
+        "published_revision": "0c513bdb170ade10b843a384e6deaf1bedc534a2",
+        "published_source_tree_sha": "42601d98529309b123e425dd376ebbd3a2bae751",
+        "publication_verified_through_github_integration": true,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 218905,
+          "sha256": "5089b4171fbc9d635fad32a97130ea47952e7277a2b16e3ca2a6ec5856cd4d50"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "source_sha256": {
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "tools/pascal-compat/CONVPRB.PAS": "7E4E4CF9493A8DFB6B4CB85D62D5181883020CD8DE40CC0DDD4CE31B5E3074C8",
+          "tools/pascal-compat/compare-conveyor-tick.js": "06A05F4C371EF598FE4950D04463B5D14A439375707E6563DCC5595D86CB33B7",
+          "tools/pascal-compat/verify.ps1": "A4F5E91820BC80B6B6D871194DC441702768AE4C453357E5C90F1E0A46DE5DDA",
+          "tools/pascal-compat/CONV-TICK.EXPECTED": "46E8BD185CAFB56E22CEC7B79F7148E635BAF18AECAD364591F74B687E4B4EA0",
+          "tools/runtime-compat/oop_movement.c": "1F25D170C8C5220CA753188F7840423D5F51E530E3FADE7135BE8349D6FCFAF3"
+        },
+        "mapped_source_cases": [
+          {
+            "name": "cw-boulder",
+            "ordered_video_writes": 9
+          },
+          {
+            "name": "ccw-boulder",
+            "ordered_video_writes": 9
+          },
+          {
+            "name": "cw-bomb-stat",
+            "ordered_video_writes": 10
+          },
+          {
+            "name": "cw-adjacent-solid",
+            "ordered_video_writes": 8
+          },
+          {
+            "name": "cw-terminal-solid",
+            "ordered_video_writes": 7
+          },
+          {
+            "name": "cw-solid-ring",
+            "ordered_video_writes": 1
+          },
+          {
+            "name": "cw-adjacent-boulders",
+            "ordered_video_writes": 9
+          }
+        ],
+        "branch_site_outcomes": {
+          "E2-04-BR-ELEMENTS-0457": {
+            "true_case_names": [
+              "cw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "ccw-boulder"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0467": {
+            "repeat_body_iterations_per_case": 8,
+            "until_false_iterations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "until_true_iteration": 8
+          },
+          "E2-04-BR-ELEMENTS-0470": {
+            "true_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring",
+              "cw-adjacent-boulders"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0472": {
+            "true_case_names": [
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring"
+            ],
+            "false_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-boulders"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0479": {
+            "repeat_body_iterations_per_case": 8,
+            "until_false_iterations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "until_true_iteration": 8
+          },
+          "E2-04-BR-ELEMENTS-0481": {
+            "true_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0482": {
+            "true_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-adjacent-boulders"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0485": {
+            "true_case_names": [
+              "cw-bomb-stat"
+            ],
+            "false_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-adjacent-solid",
+              "cw-adjacent-boulders"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0496": {
+            "true_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "cw-adjacent-boulders"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0503": {
+            "true_case_names": [
+              "cw-adjacent-solid",
+              "cw-terminal-solid"
+            ],
+            "false_case_names": [
+              "cw-terminal-solid",
+              "cw-solid-ring"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-0505": {
+            "true_case_names": [
+              "cw-solid-ring"
+            ],
+            "false_case_names": [
+              "cw-terminal-solid"
+            ]
+          }
+        },
+        "branch_site_mapping_note": "S: branch booleans and loop counters are inferred from the controlled initial state and reconstructed Pascal source; direct D/DP captures and compares resulting state/draw outputs.",
+        "staging_interventions": [
+          "CONVPRB.PAS routes VideoWriteText through capture-only QuietWrite around the original ElementConveyor TickProc calls; physical screen output is suppressed.",
+          "Production test harness records test_video_write calls only during the same callbacks.",
+          "The reconstructed ELEMENTS.PAS gameplay source and production zoo_elements.c semantics are unchanged; all fixtures initialize callback state, and the 16-event capture did not overflow."
+        ],
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-CALLBACK-ELEMENTCONVEYORTICK",
+          "E2-04-CALLBACK-ELEMENTCONVEYORCWTICK",
+          "E2-04-CALLBACK-ELEMENTCONVEYORCCWTICK",
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORTICK",
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORCWTICK",
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORCCWTICK",
+          "E2-04-AC003",
+          "E2-04-BR-ELEMENTS-0457",
+          "E2-04-BR-ELEMENTS-0467",
+          "E2-04-BR-ELEMENTS-0470",
+          "E2-04-BR-ELEMENTS-0472",
+          "E2-04-BR-ELEMENTS-0479",
+          "E2-04-BR-ELEMENTS-0481",
+          "E2-04-BR-ELEMENTS-0482",
+          "E2-04-BR-ELEMENTS-0485",
+          "E2-04-BR-ELEMENTS-0496",
+          "E2-04-BR-ELEMENTS-0503",
+          "E2-04-BR-ELEMENTS-0505"
+        ],
+        "acceptance_case_status_changed": false,
+        "integrated_fixture_credit": 0,
+        "complete_clean_suite_credit": false,
+        "clean_suite_credit": false,
+        "release_blockers_closed_by_this_run": 0,
+        "unexplained_comparable_differences": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md",
+        "scope_note": "Focused callback differential and source-mapped branch evidence only. E2-04 remains open; RNG/sound output, broader callback contexts, integrated conveyor gameplay, and authentic shipped ZZT.EXE comparison remain required."
       }
     ],
     "clean_verification_runs": [
@@ -14757,8 +15085,9 @@
       }
     ],
     "recent_progress_entries": [
-      "2026-11-30 E2-04: the focused Centipede Head/Segment differential now compares 36 ordered board video writes across eleven cases; all 440 callback fields, 180 event tuple fields, per-case counts, and the checked-in Pascal output pin match production. E2-04 remains open; no clean-suite or integrated-replay credit was added."
+      "2026-11-30 E2-04: the focused Centipede Head/Segment differential now compares 36 ordered board video writes across eleven cases; all 440 callback fields, 180 event tuple fields, per-case counts, and the checked-in Pascal output pin match production. E2-04 remains open; no clean-suite or integrated-replay credit was added.",
+      "2026-11-30 E2-04: expanded the Conveyor direct Pascal/production matrix to seven routes, including adjacent pushable Boulders. All 1,015 output fields and 53 ordered draw writes match; the 11 frozen branch-site rows now carry D/DP evidence references and source-derived outcome mappings. E2-04 remains open; no clean-suite or integrated replay credit was added."
     ]
   },
-  "published_revision": "7cf0e30f2fe1a7a96010463f045d2e8356eb693c"
+  "published_revision": "0c513bdb170ade10b843a384e6deaf1bedc534a2"
 }

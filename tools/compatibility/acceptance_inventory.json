@@ -893,7 +893,10 @@
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes",
-        "tools/runtime-compat/oop_movement.c::test_video_write"
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
       ],
       "test_fixture": [
         "tools/pascal-compat/DOORPRB.PAS",
@@ -930,7 +933,13 @@
         "tools/pascal-compat/CENTIP-TICK.EXPECTED",
         "tools/pascal-compat/compare-centipede-tick.js",
         "tools/runtime-compat/oop_movement.c::test_video_write Centipede capture",
-        "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md",
+        "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+        "tools/pascal-compat/CONV-TICK.EXPECTED",
+        "tools/pascal-compat/compare-conveyor-tick.js",
+        "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+        "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+        "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -1339,15 +1348,53 @@
             "bytes": 218099,
             "sha256": "139C1C463F1AF4087F080326796AC6DDDD3CCF42A32C46D25794E624C0E8FA88"
           }
+        },
+        "conveyor_tick_branch_matrix": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
         }
       },
-      "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added. Focused direct compiled-Pascal/production Centipede capture also matches 11/11 tick cases (440/440 callback state fields), all 36 ordered VideoWriteText events (180/180 tuple fields), and all 11 per-case event counts; the checked-in CENTIP-TICK.EXPECTED pin matches. This supports AC003 only partially: other callbacks and the authentic shipped-binary check remain open.",
+      "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added. Focused direct compiled-Pascal/production Centipede capture also matches 11/11 tick cases (440/440 callback state fields), all 36 ordered VideoWriteText events (180/180 tuple fields), and all 11 per-case event counts; the checked-in CENTIP-TICK.EXPECTED pin matches. This supports AC003 only partially: other callbacks and the authentic shipped-binary check remain open. Supplemental Conveyor callback evidence: 7/7 direct compiled-Pascal routes, 1,015/1,015 captured output fields, and 53/53 ordered draw writes match production; the 11 callback branch-site outcomes are source-mapped. AC003 remains partial because RNG, sound, broader callback contexts, integrated interaction, and authentic shipped ZZT.EXE coverage remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
       ],
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
-      "last_evidence_date": "2026-11-29",
+      "last_evidence_date": "2026-11-30",
       "supplemental_evidence": [
         "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
@@ -5859,12 +5906,46 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:538"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "oracle_output": {
+          "conveyor_tick_branch_matrix": {
+            "date": "2026-11-30",
+            "result": "passed",
+            "comparison_class": "D+DP",
+            "route_names": [
+              "ccw-boulder"
+            ],
+            "cases_matched": 1,
+            "cases_total": 1,
+            "output_fields_matched": 145,
+            "output_fields_total": 145,
+            "ordered_video_write_events_matched": 9,
+            "ordered_video_write_events_total": 9,
+            "ordered_video_write_tuple_fields_matched": 45,
+            "ordered_video_write_tuple_fields_total": 45,
+            "per_case_write_counts": {
+              "ccw-boulder": 9
+            },
+            "expected_pin_sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "production_capture_sha256": "5089b4171fbc9d635fad32a97130ea47952e7277a2b16e3ca2a6ec5856cd4d50"
+          }
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial: 1/1 direct compiled-Pascal routes and 145/145 captured fields match production, with 9 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open.",
+        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORCWDRAW",
@@ -5953,12 +6034,56 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:521"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "oracle_output": {
+          "conveyor_tick_branch_matrix": {
+            "date": "2026-11-30",
+            "result": "passed",
+            "comparison_class": "D+DP",
+            "route_names": [
+              "cw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring",
+              "cw-adjacent-boulders"
+            ],
+            "cases_matched": 6,
+            "cases_total": 6,
+            "output_fields_matched": 870,
+            "output_fields_total": 870,
+            "ordered_video_write_events_matched": 44,
+            "ordered_video_write_events_total": 44,
+            "ordered_video_write_tuple_fields_matched": 220,
+            "ordered_video_write_tuple_fields_total": 220,
+            "per_case_write_counts": {
+              "cw-boulder": 9,
+              "cw-bomb-stat": 10,
+              "cw-adjacent-solid": 8,
+              "cw-terminal-solid": 7,
+              "cw-solid-ring": 1,
+              "cw-adjacent-boulders": 9
+            },
+            "expected_pin_sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "production_capture_sha256": "5089b4171fbc9d635fad32a97130ea47952e7277a2b16e3ca2a6ec5856cd4d50"
+          }
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial: 6/6 direct compiled-Pascal routes and 870/870 captured fields match production, with 44 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open.",
+        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORTICK",
@@ -5968,12 +6093,58 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:447"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "oracle_output": {
+          "conveyor_tick_branch_matrix": {
+            "date": "2026-11-30",
+            "result": "passed",
+            "comparison_class": "D+DP",
+            "route_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring",
+              "cw-adjacent-boulders"
+            ],
+            "cases_matched": 7,
+            "cases_total": 7,
+            "output_fields_matched": 1015,
+            "output_fields_total": 1015,
+            "ordered_video_write_events_matched": 53,
+            "ordered_video_write_events_total": 53,
+            "ordered_video_write_tuple_fields_matched": 265,
+            "ordered_video_write_tuple_fields_total": 265,
+            "per_case_write_counts": {
+              "cw-boulder": 9,
+              "ccw-boulder": 9,
+              "cw-bomb-stat": 10,
+              "cw-adjacent-solid": 8,
+              "cw-terminal-solid": 7,
+              "cw-solid-ring": 1,
+              "cw-adjacent-boulders": 9
+            },
+            "expected_pin_sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "production_capture_sha256": "5089b4171fbc9d635fad32a97130ea47952e7277a2b16e3ca2a6ec5856cd4d50"
+          }
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial: 7/7 direct compiled-Pascal routes and 1015/1015 captured fields match production, with 53 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open.",
+        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTDAMAGINGTOUCH",
@@ -10311,11 +10482,17 @@
           "tools/pascal-compat/CONVPRB.PAS",
           "tools/pascal-compat/compare-conveyor-tick.js",
           "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
         ],
-        "verification_result": "Partial: 1/1 cases and 22/22 captured numeric fields match the current production callback. Verified routes: Counterclockwise ring movement, boulder color, and tile state. Broader element behavior and integrated gameplay remain open.",
+        "verification_result": "Partial: 1/1 direct compiled-Pascal routes and 145/145 captured fields match production, with 9 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick"
         ],
         "oracle_probe": "tools/pascal-compat/CONVPRB.PAS",
         "oracle_output": {
@@ -10333,9 +10510,30 @@
             "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
           },
           "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "conveyor_tick_branch_matrix": {
+            "date": "2026-11-30",
+            "result": "passed",
+            "comparison_class": "D+DP",
+            "route_names": [
+              "ccw-boulder"
+            ],
+            "cases_matched": 1,
+            "cases_total": 1,
+            "output_fields_matched": 145,
+            "output_fields_total": 145,
+            "ordered_video_write_events_matched": 9,
+            "ordered_video_write_events_total": 9,
+            "ordered_video_write_tuple_fields_matched": 45,
+            "ordered_video_write_tuple_fields_total": 45,
+            "per_case_write_counts": {
+              "ccw-boulder": 9
+            },
+            "expected_pin_sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "production_capture_sha256": "5089b4171fbc9d635fad32a97130ea47952e7277a2b16e3ca2a6ec5856cd4d50"
+          }
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCONVEYORCWDRAW",
@@ -10428,11 +10626,17 @@
           "tools/pascal-compat/CONVPRB.PAS",
           "tools/pascal-compat/compare-conveyor-tick.js",
           "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
         ],
-        "verification_result": "Partial: 1/1 cases and 22/22 captured numeric fields match the current production callback. Verified routes: Clockwise ring movement, boulder color, and tile state. Broader element behavior and integrated gameplay remain open.",
+        "verification_result": "Partial: 6/6 direct compiled-Pascal routes and 870/870 captured fields match production, with 44 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick"
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
         ],
         "oracle_probe": "tools/pascal-compat/CONVPRB.PAS",
         "oracle_output": {
@@ -10450,9 +10654,40 @@
             "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
           },
           "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "conveyor_tick_branch_matrix": {
+            "date": "2026-11-30",
+            "result": "passed",
+            "comparison_class": "D+DP",
+            "route_names": [
+              "cw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring",
+              "cw-adjacent-boulders"
+            ],
+            "cases_matched": 6,
+            "cases_total": 6,
+            "output_fields_matched": 870,
+            "output_fields_total": 870,
+            "ordered_video_write_events_matched": 44,
+            "ordered_video_write_events_total": 44,
+            "ordered_video_write_tuple_fields_matched": 220,
+            "ordered_video_write_tuple_fields_total": 220,
+            "per_case_write_counts": {
+              "cw-boulder": 9,
+              "cw-bomb-stat": 10,
+              "cw-adjacent-solid": 8,
+              "cw-terminal-solid": 7,
+              "cw-solid-ring": 1,
+              "cw-adjacent-boulders": 9
+            },
+            "expected_pin_sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "production_capture_sha256": "5089b4171fbc9d635fad32a97130ea47952e7277a2b16e3ca2a6ec5856cd4d50"
+          }
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCONVEYORTICK",
@@ -10467,11 +10702,17 @@
           "tools/pascal-compat/CONVPRB.PAS",
           "tools/pascal-compat/compare-conveyor-tick.js",
           "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
         ],
-        "verification_result": "Partial: 2/2 cases and 44/44 captured numeric fields match the current production callback. Verified routes: Clockwise and counterclockwise ring movement, boulder color, and tile state through both direction wrappers. Broader element behavior and integrated gameplay remain open.",
+        "verification_result": "Partial: 7/7 direct compiled-Pascal routes and 1015/1015 captured fields match production, with 53 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick"
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
         ],
         "oracle_probe": "tools/pascal-compat/CONVPRB.PAS",
         "oracle_output": {
@@ -10489,9 +10730,42 @@
             "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
           },
           "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "conveyor_tick_branch_matrix": {
+            "date": "2026-11-30",
+            "result": "passed",
+            "comparison_class": "D+DP",
+            "route_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring",
+              "cw-adjacent-boulders"
+            ],
+            "cases_matched": 7,
+            "cases_total": 7,
+            "output_fields_matched": 1015,
+            "output_fields_total": 1015,
+            "ordered_video_write_events_matched": 53,
+            "ordered_video_write_events_total": 53,
+            "ordered_video_write_tuple_fields_matched": 265,
+            "ordered_video_write_tuple_fields_total": 265,
+            "per_case_write_counts": {
+              "cw-boulder": 9,
+              "ccw-boulder": 9,
+              "cw-bomb-stat": 10,
+              "cw-adjacent-solid": 8,
+              "cw-terminal-solid": 7,
+              "cw-solid-ring": 1,
+              "cw-adjacent-boulders": 9
+            },
+            "expected_pin_sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "production_capture_sha256": "5089b4171fbc9d635fad32a97130ea47952e7277a2b16e3ca2a6ec5856cd4d50"
+          }
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDAMAGINGTOUCH",
@@ -18847,9 +19121,76 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:457",
         "source_text": "if direction = 1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "direction = 1",
+          "route_outcomes": {
+            "true_case_names": [
+              "cw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "ccw-boulder"
+            ]
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0467",
@@ -18861,9 +19202,76 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:467",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "first repeat loop",
+          "route_outcomes": {
+            "repeat_body_iterations_per_case": 8,
+            "until_false_iterations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "until_true_iteration": 8
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0470",
@@ -18875,9 +19283,82 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:470",
         "source_text": "if Element = E_EMPTY then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "Element = E_EMPTY",
+          "route_outcomes": {
+            "true_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring",
+              "cw-adjacent-boulders"
+            ]
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0472",
@@ -18889,9 +19370,76 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:472",
         "source_text": "else if not ElementDefs[Element].Pushable then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "not ElementDefs[Element].Pushable",
+          "route_outcomes": {
+            "true_case_names": [
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring"
+            ],
+            "false_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-boulders"
+            ]
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0479",
@@ -18903,9 +19451,76 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:479",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "second repeat loop",
+          "route_outcomes": {
+            "repeat_body_iterations_per_case": 8,
+            "until_false_iterations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "until_true_iteration": 8
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0481",
@@ -18917,9 +19532,78 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:481",
         "source_text": "if canMove then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "canMove",
+          "route_outcomes": {
+            "true_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-solid-ring"
+            ]
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0482",
@@ -18931,9 +19615,80 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:482",
         "source_text": "if ElementDefs[Element].Pushable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "ElementDefs[Element].Pushable",
+          "route_outcomes": {
+            "true_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-terminal-solid",
+              "cw-adjacent-boulders"
+            ]
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0485",
@@ -18945,9 +19700,74 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:485",
         "source_text": "if ElementDefs[Element].Cycle > -1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "ElementDefs[Element].Cycle > -1",
+          "route_outcomes": {
+            "true_case_names": [
+              "cw-bomb-stat"
+            ],
+            "false_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-adjacent-solid",
+              "cw-adjacent-boulders"
+            ]
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0496",
@@ -18959,9 +19779,75 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:496",
         "source_text": "if not ElementDefs[tiles[(i + direction + 8) mod 8].Element].Pushable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "next ring tile is not pushable",
+          "route_outcomes": {
+            "true_case_names": [
+              "cw-boulder",
+              "ccw-boulder",
+              "cw-bomb-stat",
+              "cw-adjacent-solid",
+              "cw-adjacent-boulders"
+            ],
+            "false_case_names": [
+              "cw-adjacent-boulders"
+            ]
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0503",
@@ -18973,9 +19859,73 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:503",
         "source_text": "end else if Element = E_EMPTY then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "Element = E_EMPTY while canMove is false",
+          "route_outcomes": {
+            "true_case_names": [
+              "cw-adjacent-solid",
+              "cw-terminal-solid"
+            ],
+            "false_case_names": [
+              "cw-terminal-solid",
+              "cw-solid-ring"
+            ]
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0505",
@@ -18987,9 +19937,71 @@
         "routine": "ElementConveyorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:505",
         "source_text": "else if not ElementDefs[Element].Pushable then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CONVPRB.PAS::ElementConveyorTick seven-route capture",
+          "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "tools/pascal-compat/compare-conveyor-tick.js",
+          "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+        ],
+        "verification_result": "Partial: both source-mapped outcomes are represented where applicable in the seven-route D/DP matrix. S identifies branch routing inferred from the untouched source; captured state/draw results are direct. This site-level probe does not close broader callback, interaction, integrated, or authentic-binary requirements.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        ],
+        "oracle_output": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "output_fields_matched": 1015,
+          "output_fields_total": 1015,
+          "ordered_video_write_events_matched": 53,
+          "ordered_video_write_events_total": 53,
+          "ordered_video_write_tuple_fields_matched": 265,
+          "ordered_video_write_tuple_fields_total": 265,
+          "per_case_write_counts": {
+            "cw-boulder": 9,
+            "ccw-boulder": 9,
+            "cw-bomb-stat": 10,
+            "cw-adjacent-solid": 8,
+            "cw-terminal-solid": 7,
+            "cw-solid-ring": 1,
+            "cw-adjacent-boulders": 9
+          },
+          "capture_capacity_per_case": 16,
+          "max_writes_in_case": 10,
+          "capture_overflow": false,
+          "pascal_output": {
+            "path": "build/pascal-compat-conveyor-tick/CONVPRB.OUT",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0"
+          },
+          "expected_pin": {
+            "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+            "bytes": 2794,
+            "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+            "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+            "matched": true
+          },
+          "first_six_prior_rows_unchanged": true
+        },
+        "branch_outcome_mapping": {
+          "source_condition": "not ElementDefs[Element].Pushable while canMove is false",
+          "route_outcomes": {
+            "true_case_names": [
+              "cw-solid-ring"
+            ],
+            "false_case_names": [
+              "cw-terminal-solid"
+            ]
+          },
+          "mapping_basis": "S: controlled initial tile/state values mapped through reconstructed Pascal source; D+DP directly compares captured Pascal and production resulting state and ordered writes; condition booleans and loop counters are not instrumented."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0514",
