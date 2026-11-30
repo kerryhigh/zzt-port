@@ -20,7 +20,7 @@ The terrain-touch regression checks Invisible, first/repeat Forest, first/repeat
 
 The shared damage-path regression checks player health 15 to 5 and 5 to zero, Ouch message/timer and death sound bytes. The Slime and Bear touch paths export production callback snapshots and directly compare them with DAMAGE.PAS. These cover player/tile bytes, message state, stat removal, complete selected sound bytes, and unchanged movement deltas for one route per callback.
 
-The Passage transition regression compares the production board change against PASSAGE.PAS: it checks the last matching color passage, updated player and board-start coordinates, cleared old spawn tile, reset board timer, paused transition, zeroed touch deltas, retained passage tiles, and priority-4 transition sound bytes.
+The Passage transition regression directly compares `ElementPassageTouch` with PASSAGE.PAS, including the last matching color passage, updated player and board-start coordinates, cleared old spawn tile, reset board timer, paused transition, zeroed touch deltas, retained passage tiles, and all 30 priority-4 transition sound bytes. The comparator uses the same controlled bump allocator as the runtime replay to make board serialization and reload reproducible.
 
 The Android CP437 keyboard bridge regression sends `ZOO_KEY_CP437_BASE + 0x82` and `+ 0xFF` through libzoo's production `zoo_ui_input_key`, then confirms that the game input queue receives raw bytes 0x82 and 0xFF. `INPUTBUF.PAS` injects the same bytes into Turbo Pascal's `InputKeyBuffer`, and `compare-input-buffer.js` compares both paths.
 

@@ -20,6 +20,7 @@ static int16_t creature_random_max[4];
 static int16_t creature_random_value[4];
 static int16_t slime_touch_output[19];
 static int16_t damaging_touch_output[20];
+static int16_t passage_touch_output[47];
 static bool force_elapsed_for_tick_check;
 static bool integrated_fixed_clock_enabled;
 static int16_t integrated_fixed_clock_hsecs;
@@ -4446,9 +4447,11 @@ static int check_passage_touch(void) {
 	int16_t dx = -1;
 	int16_t dy = 1;
 	int16_t i;
+	int output_index = 0;
 	int result;
 
 	reset_movement_state("");
+	zoo_world_create(&state);
 	zoo_board_create(&state);
 	state.world.board_count = 1;
 	state.world.info.current_board = 0;
@@ -4496,7 +4499,36 @@ static int check_passage_touch(void) {
 	for (i = 0; i < (int16_t) sizeof(expected_sound); i++) {
 		if (state.sound.buffer[i] != expected_sound[i]) return 9 + i;
 	}
+	passage_touch_output[output_index++] = state.world.info.current_board;
+	passage_touch_output[output_index++] = state.board.stats[0].x;
+	passage_touch_output[output_index++] = state.board.stats[0].y;
+	passage_touch_output[output_index++] = state.board.info.start_player_x;
+	passage_touch_output[output_index++] = state.board.info.start_player_y;
+	passage_touch_output[output_index++] = state.board.tiles[30][12].element;
+	passage_touch_output[output_index++] = state.board.tiles[30][12].color;
+	passage_touch_output[output_index++] = state.board.tiles[20][15].element;
+	passage_touch_output[output_index++] = state.board.tiles[20][15].color;
+	passage_touch_output[output_index++] = state.board.tiles[22][17].element;
+	passage_touch_output[output_index++] = state.board.tiles[22][17].color;
+	passage_touch_output[output_index++] = state.game_paused;
+	passage_touch_output[output_index++] = state.world.info.board_time_sec;
+	passage_touch_output[output_index++] = dx;
+	passage_touch_output[output_index++] = dy;
+	passage_touch_output[output_index++] = state.sound.current_priority;
+	passage_touch_output[output_index++] = (int16_t) state.sound.buffer_len;
+	for (i = 0; i < (int16_t) sizeof(expected_sound); i++) {
+		passage_touch_output[output_index++] = state.sound.buffer[i];
+	}
+	if (output_index != (int) (sizeof(passage_touch_output) / sizeof(passage_touch_output[0]))) return 40;
 	return 0;
+}
+
+int32_t run_passage_touch_capture_checks(void) {
+	return check_passage_touch();
+}
+
+uint32_t passage_touch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) passage_touch_output;
 }
 
 static int check_gem_touch_negative_health(void) {
