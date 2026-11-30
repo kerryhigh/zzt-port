@@ -952,7 +952,8 @@
         "tools/pascal-compat/compare-tiger-tick.js",
         "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
         "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md",
-        "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
+        "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -6736,35 +6737,35 @@
           "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border"
         ],
         "test_fixture": [
-          "tools/pascal-compat/MSGTIK.PAS",
+          "tools/pascal-compat/MSGTIK.PAS::ElementMessageTimerTick",
           "tools/pascal-compat/compare-message-timer.js",
           "tools/runtime-compat/oop_movement.c::run_message_timer_capture_checks",
           "tools/runtime-compat/oop_movement.c::test_message_video_write",
           "tools/pascal-compat/verify.ps1::MSGTIK/compare-message-timer",
           "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md",
-          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
         ],
         "oracle_output": {
           "files": [
             {
               "path": "build/pascal-compat-verification/MSGTIK.OUT",
               "bytes": 2491,
-              "sha256": "2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8"
+              "sha256": "2D27F0A4446267DF0C4B5AB9A3FB2A12ED2FD6A7DC4BC4F088E2E2E1F341A4E8"
             },
             {
               "path": "build/pascal-compat-verification/MSGCEL.OUT",
               "bytes": 2095,
-              "sha256": "b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63"
+              "sha256": "B31CD7A34A39C92CF6AFCE1F62BDC0B67A6B451EE932C96CCF58E243A53A8C63"
             }
           ],
           "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
           "comparison_class": "D+DP",
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
           "metrics": {
             "cases": 7,
             "state_fields_matched": 966,
@@ -6772,11 +6773,15 @@
             "cell_events_matched": 157,
             "cell_event_fields_matched": 642,
             "cell_event_fields_total": 642
-          }
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
         },
-        "evidence_class": "D+DP",
-        "verification_result": "Partial: existing seven-case D/DP capture covers both X=0 and nonzero-X case paths and both timer-expiration outcomes; other callback contexts remain open.",
-        "scope_status": "shared_engine_mapping_verified_for_captured_path"
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: current production matches all seven existing direct compiled-Pascal MessageTimer cases, 966/966 state fields, 157 ordered cell writes, and 642/642 event fields. Source mapping covers true and false routes for both frozen branches; byte underflow behavior is preserved in the route inventory. Other callback contexts, message/sidebar behavior, integrated timing, and authentic shipped ZZT.EXE comparison remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "oracle_probe": "tools/pascal-compat/MSGTIK.PAS::ElementDefs[E_MESSAGE_TIMER].TickProc",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTMONITORTICK",
@@ -11722,17 +11727,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:62"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
-          "tools/pascal-compat/MSGTIK.PAS",
+          "tools/pascal-compat/MSGTIK.PAS::ElementMessageTimerTick",
           "tools/pascal-compat/compare-message-timer.js",
           "tools/runtime-compat/oop_movement.c::run_message_timer_capture_checks",
           "tools/runtime-compat/oop_movement.c::test_message_video_write",
           "tools/pascal-compat/verify.ps1::MSGTIK/compare-message-timer",
           "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md",
-          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
         ],
-        "verification_result": "Partial: seven direct message-timer cases match 966/966 callback state fields and 157 ordered bottom-row writes (642 event fields). Other message/sidebar contexts and integrated timing remain open.",
+        "verification_result": "Partial: current production matches all seven existing direct compiled-Pascal MessageTimer cases, 966/966 state fields, 157 ordered cell writes, and 642/642 event fields. Source mapping covers true and false routes for both frozen branches; byte underflow behavior is preserved in the route inventory. Other callback contexts, message/sidebar behavior, integrated timing, and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
           "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border"
@@ -11742,22 +11748,21 @@
             {
               "path": "build/pascal-compat-verification/MSGTIK.OUT",
               "bytes": 2491,
-              "sha256": "2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8"
+              "sha256": "2D27F0A4446267DF0C4B5AB9A3FB2A12ED2FD6A7DC4BC4F088E2E2E1F341A4E8"
             },
             {
               "path": "build/pascal-compat-verification/MSGCEL.OUT",
               "bytes": 2095,
-              "sha256": "b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63"
+              "sha256": "B31CD7A34A39C92CF6AFCE1F62BDC0B67A6B451EE932C96CCF58E243A53A8C63"
             }
           ],
           "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
           "comparison_class": "D+DP",
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
           "metrics": {
             "cases": 7,
             "state_fields_matched": 966,
@@ -11765,9 +11770,11 @@
             "cell_events_matched": 157,
             "cell_event_fields_matched": 642,
             "cell_event_fields_total": 642
-          }
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTMONITORTICK",
@@ -16407,7 +16414,7 @@
         "routine": "ElementMessageTimerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:65",
         "source_text": "case X of",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/MSGTIK.PAS",
           "tools/pascal-compat/compare-message-timer.js",
@@ -16415,9 +16422,11 @@
           "tools/runtime-compat/oop_movement.c::test_message_video_write",
           "tools/pascal-compat/verify.ps1::MSGTIK/compare-message-timer",
           "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md",
-          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/pascal-compat/MSGTIK.PAS::ElementMessageTimerTick",
+          "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
         ],
-        "verification_result": "Both X=0 and nonzero-X default paths are present in the existing seven-case direct Pascal/production matrix.",
+        "verification_result": "Partial: current production matches all seven existing direct compiled-Pascal MessageTimer cases, 966/966 state fields, 157 ordered cell writes, and 642/642 event fields. Source mapping covers true and false routes for both frozen branches; byte underflow behavior is preserved in the route inventory. Other callback contexts, message/sidebar behavior, integrated timing, and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
           "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border"
@@ -16427,32 +16436,57 @@
             {
               "path": "build/pascal-compat-verification/MSGTIK.OUT",
               "bytes": 2491,
-              "sha256": "2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8"
+              "sha256": "2D27F0A4446267DF0C4B5AB9A3FB2A12ED2FD6A7DC4BC4F088E2E2E1F341A4E8"
             },
             {
               "path": "build/pascal-compat-verification/MSGCEL.OUT",
               "bytes": 2095,
-              "sha256": "b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63"
+              "sha256": "B31CD7A34A39C92CF6AFCE1F62BDC0B67A6B451EE932C96CCF58E243A53A8C63"
             }
           ],
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
           "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "state_fields_matched": 966,
+          "state_fields_total": 966,
+          "cell_events_matched": 157,
+          "cell_event_fields_matched": 642,
+          "cell_event_fields_total": 642,
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
-          "metrics": {
-            "cases": 7,
-            "state_fields_matched": 966,
-            "state_fields_total": 966,
-            "cell_events_matched": 157,
-            "cell_event_fields_matched": 642,
-            "cell_event_fields_total": 642
-          }
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
         },
-        "scope_status": "shared_engine_mapping_verified_for_captured_path"
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/MSGTIK.PAS::ElementDefs[E_MESSAGE_TIMER].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "hold",
+            "expire-current",
+            "expire-before",
+            "byte-wrap",
+            "zero-x-side-y",
+            "zero-wrap"
+          ],
+          "false_case_names": [
+            "nonzero-x"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "message-timer-1": "hold",
+            "message-timer-2": "expire-current",
+            "message-timer-3": "expire-before",
+            "message-timer-4": "nonzero-x",
+            "message-timer-5": "byte-wrap",
+            "message-timer-6": "zero-x-side-y",
+            "message-timer-7": "zero-wrap"
+          },
+          "mapping_basis": "S: controlled X/P2 values map through source order. P2 is a byte and decrements before the comparison, so zero wraps to 255 and initial -1 wraps to 255 then decrements to 254. The X!=0 route bypasses the nested P2 test."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0069",
@@ -16464,7 +16498,7 @@
         "routine": "ElementMessageTimerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:69",
         "source_text": "if P2 <= 0 then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/MSGTIK.PAS",
           "tools/pascal-compat/compare-message-timer.js",
@@ -16472,9 +16506,11 @@
           "tools/runtime-compat/oop_movement.c::test_message_video_write",
           "tools/pascal-compat/verify.ps1::MSGTIK/compare-message-timer",
           "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md",
-          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/pascal-compat/MSGTIK.PAS::ElementMessageTimerTick",
+          "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
         ],
-        "verification_result": "Both P2<=0 outcomes are present in the existing seven-case matrix, including hold and expiration routes.",
+        "verification_result": "Partial: current production matches all seven existing direct compiled-Pascal MessageTimer cases, 966/966 state fields, 157 ordered cell writes, and 642/642 event fields. Source mapping covers true and false routes for both frozen branches; byte underflow behavior is preserved in the route inventory. Other callback contexts, message/sidebar behavior, integrated timing, and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_message_timer_tick",
           "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border"
@@ -16484,32 +16520,58 @@
             {
               "path": "build/pascal-compat-verification/MSGTIK.OUT",
               "bytes": 2491,
-              "sha256": "2d27f0a4446267df0c4b5ab9a3fb2a12ed2fd6a7dc4bc4f088e2e2e1f341a4e8"
+              "sha256": "2D27F0A4446267DF0C4B5AB9A3FB2A12ED2FD6A7DC4BC4F088E2E2E1F341A4E8"
             },
             {
               "path": "build/pascal-compat-verification/MSGCEL.OUT",
               "bytes": 2095,
-              "sha256": "b31cd7a34a39c92cf6afce1f62bdc0b67a6b451ee932c96ccf58e243a53a8c63"
+              "sha256": "B31CD7A34A39C92CF6AFCE1F62BDC0B67A6B451EE932C96CCF58E243A53A8C63"
             }
           ],
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
           "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "state_fields_matched": 966,
+          "state_fields_total": 966,
+          "cell_events_matched": 157,
+          "cell_event_fields_matched": 642,
+          "cell_event_fields_total": 642,
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
-          "metrics": {
-            "cases": 7,
-            "state_fields_matched": 966,
-            "state_fields_total": 966,
-            "cell_events_matched": 157,
-            "cell_event_fields_matched": 642,
-            "cell_event_fields_total": 642
-          }
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
         },
-        "scope_status": "shared_engine_mapping_verified_for_captured_path"
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/MSGTIK.PAS::ElementDefs[E_MESSAGE_TIMER].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "expire-current",
+            "expire-before"
+          ],
+          "false_case_names": [
+            "hold",
+            "byte-wrap",
+            "zero-x-side-y",
+            "zero-wrap"
+          ],
+          "not_reached_case_names": [
+            "nonzero-x"
+          ],
+          "route_names_by_case_id": {
+            "message-timer-1": "hold",
+            "message-timer-2": "expire-current",
+            "message-timer-3": "expire-before",
+            "message-timer-4": "nonzero-x",
+            "message-timer-5": "byte-wrap",
+            "message-timer-6": "zero-x-side-y",
+            "message-timer-7": "zero-wrap"
+          },
+          "mapping_basis": "S: controlled X/P2 values map through source order. P2 is a byte and decrements before the comparison, so zero wraps to 255 and initial -1 wraps to 255 then decrements to 254. The X!=0 route bypasses the nested P2 test."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0090",
