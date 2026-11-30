@@ -6343,12 +6343,46 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:963"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 8,
+          "total_cases": 8,
+          "production_fields_matched": 488,
+          "production_fields_total": 488,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: focused direct Pascal/production comparison matches 8/8 Duplicator cases and 488/488 fields; source-mapped branch outcomes are recorded separately. Broader callbacks and integrated gameplay remain open.",
+        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTENERGIZERTOUCH",
@@ -7216,12 +7250,46 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1138"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "total_cases": 2,
+          "production_fields_matched": 122,
+          "production_fields_total": 122,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: focused direct Pascal/production comparison matches 2/2 Pusher cases and 122/122 fields; broader callbacks and integrated gameplay remain open.",
+        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTRUFFIANTICK",
@@ -11056,33 +11124,42 @@
         "evidence_class": "D+DP",
         "test_fixture": [
           "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
           "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
           "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
         ],
-        "verification_result": "Partial: 5/5 cases and 305/305 captured numeric fields match the current production callback. Verified routes: Cooldown, Object stat cloning, non-stat Boulder copy, and stat-limit boundaries. Broader element behavior and integrated gameplay remain open.",
+        "verification_result": "Partial: 8/8 cases and 488/488 captured numeric fields match across cooldown, Object stat copy, non-stat Boulder copy, stat-count boundaries, Player stat index 0, Solid-blocked target, and player-touch continuation. Only final state/sound fields are captured; ordered display writes and integrated gameplay remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
         ],
         "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
         "oracle_output": {
-          "path": "build/pascal-compat-verification/PUSHDUP.OUT",
-          "bytes": 1199,
-          "sha256": "4eaf53f954f3bf49be7934d70e2066766f0de1e60d83a805084d8280996eb2c5",
-          "matched_cases": 5,
-          "total_cases": 5,
-          "production_fields_matched": 305,
-          "production_fields_total": 305,
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
           "comparison_class": "D+DP",
+          "cases_matched": 8,
+          "total_cases": 8,
+          "production_fields_matched": 488,
+          "production_fields_total": 488,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTENERGIZERTOUCH",
@@ -12062,33 +12139,42 @@
         "evidence_class": "D+DP",
         "test_fixture": [
           "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
           "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
           "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
         ],
-        "verification_result": "Partial: 2/2 cases and 122/122 captured numeric fields match the current production callback. Verified routes: Recursive Pusher chain and blocked-chain behavior. Broader element behavior and integrated gameplay remain open.",
+        "verification_result": "Partial: 2/2 cases and 122/122 captured numeric fields match across recursive Pusher/Boulder movement and a Solid-blocked chain. Ordered display writes and integrated gameplay remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick"
         ],
         "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
         "oracle_output": {
-          "path": "build/pascal-compat-verification/PUSHDUP.OUT",
-          "bytes": 1199,
-          "sha256": "4eaf53f954f3bf49be7934d70e2066766f0de1e60d83a805084d8280996eb2c5",
-          "matched_cases": 2,
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
           "total_cases": 2,
           "production_fields_matched": 122,
           "production_fields_total": 122,
-          "comparison_class": "D+DP",
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTRUFFIANTICK",
@@ -21845,9 +21931,70 @@
         "routine": "ElementDuplicatorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:968",
         "source_text": "if P1 <= 4 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to cases [1] and [2, 3, 4, 5, 6, 7, 8], respectively; final state/sound output is directly Pascal/production matched, but predicate booleans are not directly instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_numbers": [
+            1
+          ],
+          "false_case_numbers": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "route_names_by_case_number": {
+            "1": "cooldown",
+            "2": "object-stat-copy",
+            "3": "boulder-without-stat",
+            "4": "stat-count-MAX_STAT-minus-one",
+            "5": "stat-count-MAX_STAT-add-refusal",
+            "6": "player-source-stat-zero",
+            "7": "solid-target-blocked",
+            "8": "player-touch-continuation"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 10,
+          "total_cases": 10,
+          "production_fields_matched": 610,
+          "production_fields_total": 610,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0973",
@@ -21859,9 +22006,68 @@
         "routine": "ElementDuplicatorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:973",
         "source_text": "if Board.Tiles[X - StepX][Y - StepY].Element = E_PLAYER then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to cases [8] and [2, 3, 4, 5, 6, 7], respectively; final state/sound output is directly Pascal/production matched, but predicate booleans are not directly instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_numbers": [
+            8
+          ],
+          "false_case_numbers": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "route_names_by_case_number": {
+            "2": "object-stat-copy",
+            "3": "boulder-without-stat",
+            "4": "stat-count-MAX_STAT-minus-one",
+            "5": "stat-count-MAX_STAT-add-refusal",
+            "6": "player-source-stat-zero",
+            "7": "solid-target-blocked",
+            "8": "player-touch-continuation"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 10,
+          "total_cases": 10,
+          "production_fields_matched": 610,
+          "production_fields_total": 610,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0977",
@@ -21873,9 +22079,66 @@
         "routine": "ElementDuplicatorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:977",
         "source_text": "if Board.Tiles[X - StepX][Y - StepY].Element <> E_EMPTY then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to cases [7] and [2, 3, 4, 5, 6], respectively; final state/sound output is directly Pascal/production matched, but predicate booleans are not directly instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_numbers": [
+            7
+          ],
+          "false_case_numbers": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "route_names_by_case_number": {
+            "2": "object-stat-copy",
+            "3": "boulder-without-stat",
+            "4": "stat-count-MAX_STAT-minus-one",
+            "5": "stat-count-MAX_STAT-add-refusal",
+            "6": "player-source-stat-zero",
+            "7": "solid-target-blocked"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 10,
+          "total_cases": 10,
+          "production_fields_matched": 610,
+          "production_fields_total": 610,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0980",
@@ -21887,9 +22150,66 @@
         "routine": "ElementDuplicatorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:980",
         "source_text": "if Board.Tiles[X - StepX][Y - StepY].Element = E_EMPTY then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to cases [2, 3, 4, 5, 6] and [7], respectively; final state/sound output is directly Pascal/production matched, but predicate booleans are not directly instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_numbers": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "false_case_numbers": [
+            7
+          ],
+          "route_names_by_case_number": {
+            "2": "object-stat-copy",
+            "3": "boulder-without-stat",
+            "4": "stat-count-MAX_STAT-minus-one",
+            "5": "stat-count-MAX_STAT-add-refusal",
+            "6": "player-source-stat-zero",
+            "7": "solid-target-blocked"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 10,
+          "total_cases": 10,
+          "production_fields_matched": 610,
+          "production_fields_total": 610,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0982",
@@ -21901,9 +22221,64 @@
         "routine": "ElementDuplicatorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:982",
         "source_text": "if sourceStatId > 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to cases [2, 4, 5] and [3, 6], respectively; final state/sound output is directly Pascal/production matched, but predicate booleans are not directly instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_numbers": [
+            2,
+            4,
+            5
+          ],
+          "false_case_numbers": [
+            3,
+            6
+          ],
+          "route_names_by_case_number": {
+            "2": "object-stat-copy",
+            "3": "boulder-without-stat",
+            "4": "stat-count-MAX_STAT-minus-one",
+            "5": "stat-count-MAX_STAT-add-refusal",
+            "6": "player-source-stat-zero"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 10,
+          "total_cases": 10,
+          "production_fields_matched": 610,
+          "production_fields_total": 610,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0983",
@@ -21915,9 +22290,60 @@
         "routine": "ElementDuplicatorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:983",
         "source_text": "if Board.StatCount < (MAX_STAT + 24) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true route is present in cases 2, 4, and 5 and directly differential-tested. False route is not forced because valid board StatCount remains below 174; do not manufacture an invalid count.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_numbers": [
+            2,
+            4,
+            5
+          ],
+          "false_case_numbers": [],
+          "unreachable_false_route_note": "Not forced: valid board StatCount is bounded by MAX_STAT=150 and AddStat enforces that limit; the predicate is below MAX_STAT+24.",
+          "route_names_by_case_number": {
+            "2": "object-stat-copy",
+            "4": "stat-count-MAX_STAT-minus-one",
+            "5": "stat-count-MAX_STAT-add-refusal"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 10,
+          "total_cases": 10,
+          "production_fields_matched": 610,
+          "production_fields_total": 610,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0990",
@@ -21929,9 +22355,58 @@
         "routine": "ElementDuplicatorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:990",
         "source_text": "end else if sourceStatId <> 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHDUP.PAS",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js",
+          "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
+          "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        ],
+        "verification_result": "Partial: true and false fixture outcomes are source-mapped to cases [3] and [6], respectively; final state/sound output is directly Pascal/production matched, but predicate booleans are not directly instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
+        "branch_outcome_mapping": {
+          "true_case_numbers": [
+            3
+          ],
+          "false_case_numbers": [
+            6
+          ],
+          "route_names_by_case_number": {
+            "3": "boulder-without-stat",
+            "6": "player-source-stat-zero"
+          },
+          "mapping_basis": "S: controlled fixture values mapped to source predicates; internal Pascal branch booleans are not instrumented."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 1714,
+          "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+          "comparison_class": "D+DP",
+          "cases_matched": 10,
+          "total_cases": 10,
+          "production_fields_matched": 610,
+          "production_fields_total": 610,
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 1714,
+            "sha256": "853be70818154f62c40430a48e3d58106c45eb3f1b60d0a442168f95c4bfd24c",
+            "git_blob_sha": "aac79501ae32c850833815381163030023d471bc",
+            "matched": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220265,
+            "sha256": "b40926409d5ff397d15050c9f40fc2b188b5e5817620ca11498b8ea831c44596"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1014",
