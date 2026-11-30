@@ -320,5 +320,11 @@ begin
 	Board.Tiles[10][10].Color := ElementDefs[E_CENTIPEDE_SEGMENT].Color;
 	ElementDefs[E_CENTIPEDE_SEGMENT].TickProc(1);
 	PrintChain('segment-linked', RandSeed, '');
+	SetupCentipede(2, false);
+	Board.Stats[1].Follower := -1;
+	Board.Stats[2].Leader := -1;
+	RandSeed := chainSeed;
+	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	PrintChain('detached-first-neighbor', chainSeed, '0');
 	Close(output);
 end.
