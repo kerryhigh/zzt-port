@@ -297,6 +297,12 @@ begin
 	RandSeed := reverseSeed;
 	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
 	PrintChain('perpendicular-second-open', reverseSeed, '0 0 0');
+	SetupCentipede(1, true);
+	Board.Tiles[9][10].Element := E_EMPTY;
+	Board.Tiles[9][10].Color := $70;
+	RandSeed := reverseSeed;
+	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	PrintChain('perpendicular-prior-open', reverseSeed, '0 0 0');
 	SetupCentipede(1, false);
 	RandSeed := 0;
 	Board.Stats[1].Leader := -1;

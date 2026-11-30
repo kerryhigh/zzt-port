@@ -3417,6 +3417,7 @@ $expectedOutputs = [ordered]@{
         'reverse seed 256 draws 0 0 0 count 3 s1 10 10 0 0 2 -1 4 0 s2 9 10 1 0 3 1 4 0 s3 8 10 1 0 2 2 4 0 row 44 255 45 255 45 255 21 0 stat1-tile 45 255 seed-after 1260005663',
         'perpendicular-first-open seed 256 draws 0 0 0 count 3 s1 10 9 0 -1 -1 2 4 0 s2 10 10 1 0 1 3 4 0 s3 9 10 1 0 2 -1 4 0 row 0 112 45 15 45 15 21 0 stat1-tile 44 15 seed-after 1260005663',
         'perpendicular-second-open seed 256 draws 0 0 0 count 3 s1 10 11 0 1 -1 2 4 0 s2 10 10 1 0 1 3 4 0 s3 9 10 1 0 2 -1 4 0 row 0 112 45 15 45 15 21 0 stat1-tile 44 15 seed-after 1260005663',
+        'perpendicular-prior-open seed 256 draws 0 0 0 count 1 s1 9 10 -1 0 -1 -1 4 0 row 0 0 44 15 0 112 21 0 stat1-tile 44 15 seed-after 1260005663',
         'segment-pending seed 0 draws  count 1 s1 10 10 1 0 -2 -1 4 0 row 0 0 0 0 45 255 0 112 stat1-tile 45 255 seed-after 0',
         'segment-head seed 0 draws  count 1 s1 10 10 1 0 -2 -1 4 0 row 0 0 0 0 44 255 0 112 stat1-tile 44 255 seed-after 0',
         'segment-linked seed 0 draws  count 1 s1 10 10 1 0 0 -1 4 0 row 0 0 0 0 45 255 0 112 stat1-tile 45 255 seed-after 0'
