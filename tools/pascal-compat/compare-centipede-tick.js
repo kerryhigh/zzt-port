@@ -6,18 +6,18 @@ if (!pascalPath || !wasmPath) {
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/)
-  .filter((row) => /^(follow|reverse|segment-pending|segment-head) /.test(row));
-const caseNames = ['follow', 'reverse', 'segment-pending', 'segment-head'];
+  .filter((row) => /^(follow|reverse|segment-pending|segment-head|segment-linked) /.test(row));
+const caseNames = ['follow', 'reverse', 'segment-pending', 'segment-head', 'segment-linked'];
 if (rows.length !== caseNames.length) {
   throw new Error(`Turbo Pascal Centipede tick output should contain ${caseNames.length} cases; got ${rows.length}`);
 }
 
 const pascalValues = [];
 for (let i = 0; i < rows.length; i++) {
-  const match = rows[i].match(/^(follow|reverse|segment-pending|segment-head) seed (-?\d+) draws (.*?) count (-?\d+) (.*?) row (.*?) seed-after (-?\d+)$/);
+  const match = rows[i].match(/^(follow|reverse|segment-pending|segment-head|segment-linked) seed (-?\d+) draws (.*?) count (-?\d+) (.*?) row (.*?) seed-after (-?\d+)$/);
   if (!match) throw new Error(`Malformed Turbo Pascal Centipede tick case ${i + 1}: ${rows[i]}`);
-  const expectedSeed = [0, 256, 0, 0][i];
-  const expectedSeedAfter = [1, 1260005663, 0, 0][i];
+  const expectedSeed = [0, 256, 0, 0, 0][i];
+  const expectedSeedAfter = [1, 1260005663, 0, 0, 0][i];
   if (match[1] !== caseNames[i]
       || Number(match[2]) !== expectedSeed
       || Number(match[7]) !== expectedSeedAfter) {
@@ -65,7 +65,7 @@ for (let i = 0; i < rows.length; i++) {
   if (status !== 0) throw new Error(`Production Centipede tick capture returned ${status}`);
 
   const pointer = instance.exports.centipede_tick_output_ptr();
-  const productionValues = new Int16Array(instance.exports.memory.buffer, pointer, 4 * 38);
+  const productionValues = new Int16Array(instance.exports.memory.buffer, pointer, caseNames.length * 38);
   for (let i = 0; i < pascalValues.length; i++) {
     if (productionValues[i] !== pascalValues[i]) {
       const caseIndex = Math.floor(i / 38);
@@ -74,7 +74,7 @@ for (let i = 0; i < rows.length; i++) {
     }
   }
 
-  console.log('Turbo Pascal versus production Centipede ticks: chain following, boxed reversal, segment pending state, head conversion, random-call order, stat links, and tile/colors match across four cases.');
+  console.log(`Turbo Pascal versus production Centipede ticks: chain following, boxed reversal, segment pending/head/linked states, random-call order, stat links, and tile/colors match across ${caseNames.length} cases.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

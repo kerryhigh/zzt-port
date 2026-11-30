@@ -47,7 +47,7 @@ static int16_t key_touch_message_outputs[16 * 65];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
-static int16_t centipede_tick_outputs[4 * 38];
+static int16_t centipede_tick_outputs[5 * 38];
 static int32_t centipede_rng_outputs[2 * 17];
 static int draw_surroundings_random_count;
 static int16_t draw_surroundings_random_max[2];
@@ -2100,6 +2100,16 @@ int32_t run_centipede_tick_capture_checks(void) {
 	capture_centipede_tick_state(3);
 	zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].tick_func(&state, 1);
 	capture_centipede_tick_state(4);
+
+	reset_centipede_state(1);
+	state.board.stats[1].leader = 0;
+	state.board.stats[1].follower = -1;
+	state.board.tiles[10][10].element = ZOO_E_CENTIPEDE_SEGMENT;
+	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].color;
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0x70;
+	zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].tick_func(&state, 1);
+	capture_centipede_tick_state(5);
 	return 0;
 }
 

@@ -129,5 +129,12 @@ begin
 	PrintChain('segment-pending', RandSeed, '');
 	ElementDefs[E_CENTIPEDE_SEGMENT].TickProc(1);
 	PrintChain('segment-head', RandSeed, '');
+	SetupCentipede(1, false);
+	Board.Stats[1].Leader := 0;
+	Board.Stats[1].Follower := -1;
+	Board.Tiles[10][10].Element := E_CENTIPEDE_SEGMENT;
+	Board.Tiles[10][10].Color := ElementDefs[E_CENTIPEDE_SEGMENT].Color;
+	ElementDefs[E_CENTIPEDE_SEGMENT].TickProc(1);
+	PrintChain('segment-linked', RandSeed, '');
 	Close(output);
 end.
