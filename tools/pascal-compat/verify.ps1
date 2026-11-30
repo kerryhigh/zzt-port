@@ -3633,6 +3633,10 @@ try {
         (Join-Path $stageRoot 'SLIMEPRB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Slime tick comparison failed with exit code $LASTEXITCODE." }
+	& node 'tools/pascal-compat/compare-slime-touch.js' `
+		(Join-Path $stageRoot 'DAMAGE.OUT') `
+		(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+	if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementSlimeTouch comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-bomb-tick.js' `
         (Join-Path $stageRoot 'BOMB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
