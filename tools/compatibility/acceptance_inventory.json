@@ -6095,12 +6095,58 @@
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:33",
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:894"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_push"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/compare-pushable-touch.js",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-pushable-touch/PUSHTCH.OUT",
+              "bytes": 373,
+              "sha256": "4DE63BE96375E4BE674735672E6325AB18B9BCAE4D57A104DFC63B9F6E799458",
+              "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 210066,
+              "sha256": "0D2E35565677FF8FC492AAAD75AA245C3A2BB64E2EEF0435AEFF15C41DBC6076"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 3,
+            "cases_total": 3,
+            "fields_matched": 123,
+            "fields_total": 123,
+            "production_effect_capture_cases": 3,
+            "result": "passed"
+          },
+          "field_names": [
+            "input deltaX/deltaY and player X/Y",
+            "element and color for board tiles x=10..13 at y=10",
+            "sound priority, playing flag, buffer length, and sound bytes 1..8",
+            "ordered VideoWriteText X/Y/color/character events (up to four writes)"
+          ],
+          "routes": [
+            "open push",
+            "Solid-blocked push",
+            "recursive two-Boulder chain"
+          ],
+          "production_effects": "Compared actual zoo_element_defs[ZOO_E_BOULDER].touch_func callback; includes resulting board cells, delta, priority-2 sound buffer, and ordered video writes."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 3/3 routes and 123/123 recorded fields. Captured routes are an open push, Solid-blocked push, and recursive two-Boulder chain. Other pushable orientations, slider-only eligibility, transporter targets, destructible chains, board edges, and integrated player movement remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTPUSHABLETOUCH",
@@ -6110,12 +6156,58 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1118"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pushable_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/compare-pushable-touch.js",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-pushable-touch/PUSHTCH.OUT",
+              "bytes": 373,
+              "sha256": "4DE63BE96375E4BE674735672E6325AB18B9BCAE4D57A104DFC63B9F6E799458",
+              "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 210066,
+              "sha256": "0D2E35565677FF8FC492AAAD75AA245C3A2BB64E2EEF0435AEFF15C41DBC6076"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 3,
+            "cases_total": 3,
+            "fields_matched": 123,
+            "fields_total": 123,
+            "production_effect_capture_cases": 3,
+            "result": "passed"
+          },
+          "field_names": [
+            "input deltaX/deltaY and player X/Y",
+            "element and color for board tiles x=10..13 at y=10",
+            "sound priority, playing flag, buffer length, and sound bytes 1..8",
+            "ordered VideoWriteText X/Y/color/character events (up to four writes)"
+          ],
+          "routes": [
+            "open push",
+            "Solid-blocked push",
+            "recursive two-Boulder chain"
+          ],
+          "production_effects": "Compared actual zoo_element_defs[ZOO_E_BOULDER].touch_func callback; includes resulting board cells, delta, priority-2 sound buffer, and ordered video writes."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 3/3 routes and 123/123 recorded fields. Captured routes are an open push, Solid-blocked push, and recursive two-Boulder chain. Other pushable orientations, slider-only eligibility, transporter targets, destructible chains, board edges, and integrated player movement remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTPUSHERDRAW",
@@ -9999,9 +10091,58 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1118"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/compare-pushable-touch.js",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+        ],
+        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 3/3 routes and 123/123 recorded fields. Captured routes are an open push, Solid-blocked push, and recursive two-Boulder chain. Other pushable orientations, slider-only eligibility, transporter targets, destructible chains, board edges, and integrated player movement remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pushable_touch"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-pushable-touch/PUSHTCH.OUT",
+              "bytes": 373,
+              "sha256": "4DE63BE96375E4BE674735672E6325AB18B9BCAE4D57A104DFC63B9F6E799458",
+              "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 210066,
+              "sha256": "0D2E35565677FF8FC492AAAD75AA245C3A2BB64E2EEF0435AEFF15C41DBC6076"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 3,
+            "cases_total": 3,
+            "fields_matched": 123,
+            "fields_total": 123,
+            "production_effect_capture_cases": 3,
+            "result": "passed"
+          },
+          "field_names": [
+            "input deltaX/deltaY and player X/Y",
+            "element and color for board tiles x=10..13 at y=10",
+            "sound priority, playing flag, buffer length, and sound bytes 1..8",
+            "ordered VideoWriteText X/Y/color/character events (up to four writes)"
+          ],
+          "routes": [
+            "open push",
+            "Solid-blocked push",
+            "recursive two-Boulder chain"
+          ],
+          "production_effects": "Compared actual zoo_element_defs[ZOO_E_BOULDER].touch_func callback; includes resulting board cells, delta, priority-2 sound buffer, and ordered video writes."
+        },
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTPUSHERDRAW",
@@ -16436,9 +16577,17 @@
         "routine": "ElementPushablePush",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:899",
         "source_text": "if ((Element = E_SLIDER_NS) and (deltaX = 0)) or ((Element = E_SLIDER_EW) and (deltaY = 0))",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/compare-pushable-touch.js",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+        ],
+        "verification_result": "Partial: the captured Boulder routes take the overall pushable eligibility path. Slider-only eligibility and the false outcome remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0902",
@@ -16450,9 +16599,17 @@
         "routine": "ElementPushablePush",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:902",
         "source_text": "if Board.Tiles[x + deltaX][y + deltaY].Element = E_TRANSPORTER then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/compare-pushable-touch.js",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+        ],
+        "verification_result": "Partial: only non-Transporter target routes were captured. Transporter special-case behavior remains open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0904",
@@ -16464,9 +16621,17 @@
         "routine": "ElementPushablePush",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:904",
         "source_text": "else if Board.Tiles[x + deltaX][y + deltaY].Element <> E_EMPTY then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/compare-pushable-touch.js",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+        ],
+        "verification_result": "Partial: Both non-empty recursion and Empty bypass routes are represented by the Solid, recursive Boulder, and open targets; other target classes remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0907",
@@ -16492,9 +16657,17 @@
         "routine": "ElementPushablePush",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:914",
         "source_text": "if ElementDefs[Board.Tiles[x + deltaX][y + deltaY].Element].Walkable then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/compare-pushable-touch.js",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+        ],
+        "verification_result": "Partial: Walkable Empty targets and the non-walkable Solid target were compared; other walkable element classes remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0923",

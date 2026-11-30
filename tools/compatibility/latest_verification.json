@@ -2431,7 +2431,8 @@
       "2026-11-29 E2-04: Reused the compiled-Pascal DAMAGE.OUT pin and compared the production Slime-touch callback in a fresh harness run. One case and 19/19 state, tile, stat, sound, message-length, and delta fields matched. The runtime compatibility suite passed. Partial D/DP/P evidence only; no new Pascal session, clean-suite run, E2-10 fixture, acceptance case, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md.",
       "E2-04: the direct compiled-Pascal Bear touch callback (ElementDamagingTouch) matches production in 1/1 route and 20/20 state, stat, sound, and delta fields; the shared runtime compatibility suite passed. Existing SlimeTouch direct evidence was also mirrored into its source-routine inventory row. Both callback investigations remain partial; no acceptance case was added, no integrated fixture was credited, and no blocker was closed. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md.",
       "E2-04: the direct compiled-Pascal ElementPassageTouch case now matches production in 1/1 route and 47/47 board, transition, delta, and sound fields; the shared runtime suite passed. Existing integrated E2-10-F05 evidence remains separately credited. Passage coverage is still partial; no acceptance case or replay fixture was added and no blocker was closed. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-passage-touch-direct-differential.md.",
-      "2026-11-29 E2-04: added a direct Transporter touch differential. The compiled Pascal probe and extracted production callbacks match 4/4 routes and 56/56 player, delta, and sound fields; the runtime compatibility suite passes. Source-derived push-call expectations are recorded separately. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure were added. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md."
+      "2026-11-29 E2-04: added a direct Transporter touch differential. The compiled Pascal probe and extracted production callbacks match 4/4 routes and 56/56 player, delta, and sound fields; the runtime compatibility suite passes. Source-derived push-call expectations are recorded separately. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure were added. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md.",
+      "2026-11-29 E2-04: added a focused direct pushable-touch differential. Fresh Turbo Pascal output and the production Boulder touch callback match 3/3 routes and 123/123 fields (open push, Solid block, recursive Boulder chain); the runtime compatibility suite passed. Pushable callback/push implementation and selected branch mappings are partial; slider-only, transporter, destructive, edge, and integrated movement coverage remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7120,7 +7121,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "acb8863cbaad4f96151f04c69424553b1a64b1b5",
+    "published_revision": "dcd373ae8d206b145f4f8f24ced2705503e8a926",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -12223,6 +12224,93 @@
         "published_revision": "3258ada05bc63ebe8512e23a84c05c3a9fa1d74f",
         "source_revision_note": "The production capture and comparator were committed locally as e6718104e9babfc09abcef1413cbb0a6127a3691 and published as 3258ada05bc63ebe8512e23a84c05c3a9fa1d74f before this evidence record.",
         "coverage_limitation": "Four direct touch routes only; no all-orientation/board-edge matrix, full board-state replay, integrated fixture credit, or blocker closure. Initial harness failure was an incorrect zero-push assertion; source-derived push expectations corrected it, and the final focused command exited 0."
+      },
+      {
+        "id": "2026-11-29-e2-04-pushable-touch-direct-differential",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementPushableTouch / ElementPushablePush (PUSHTCH.OUT freshly compiled)",
+        "evidence_class": "D+DP+P",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 3,
+        "cases_total": 3,
+        "fields_matched": 123,
+        "fields_total": 123,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "source_revision": "1c5a6ab2cb17545c0d88e10f6e4922e9a4907105",
+        "source_tree_sha": "bafca2a76f0809cac76c52e5947d9a5af1d37d53",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PushableTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "oracle_output": {
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-pushable-touch/PUSHTCH.OUT",
+            "bytes": 373,
+            "sha256": "4DE63BE96375E4BE674735672E6325AB18B9BCAE4D57A104DFC63B9F6E799458",
+            "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 3,
+          "cases_total": 3,
+          "fields_matched": 123,
+          "fields_total": 123,
+          "production_effect_capture_cases": 3,
+          "result": "passed",
+          "field_names": [
+            "input deltaX/deltaY and player X/Y",
+            "element and color for board tiles x=10..13 at y=10",
+            "sound priority, playing flag, buffer length, and sound bytes 1..8",
+            "ordered VideoWriteText X/Y/color/character events (up to four writes)"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 210066,
+            "sha256": "0D2E35565677FF8FC492AAAD75AA245C3A2BB64E2EEF0435AEFF15C41DBC6076"
+          },
+          "production_effects": "Compared actual zoo_element_defs[ZOO_E_BOULDER].touch_func callback; includes resulting board cells, delta, priority-2 sound buffer, and ordered video writes.",
+          "routes": [
+            "open push",
+            "Solid-blocked push",
+            "recursive two-Boulder chain"
+          ],
+          "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+          "runtime_suite_exit_code": 0,
+          "comparison_command": "node tools/pascal-compat/compare-pushable-touch.js build/pascal-compat-pushable-touch/PUSHTCH.OUT build/runtime-compatibility/oop_movement.wasm",
+          "comparison_exit_code": 0,
+          "allocator": "tools/pascal-compat/compare-pushable-touch.js deterministic bump allocator: starts at 8 MiB, 8-byte alignment, rejects allocations beyond 15 MiB."
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 210066,
+          "sha256": "0D2E35565677FF8FC492AAAD75AA245C3A2BB64E2EEF0435AEFF15C41DBC6076"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTPUSHABLEPUSH",
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTPUSHABLETOUCH",
+          "E2-04-CALLBACK-ELEMENTPUSHABLETOUCH",
+          "E2-04-BR-ELEMENTS-0899",
+          "E2-04-BR-ELEMENTS-0902",
+          "E2-04-BR-ELEMENTS-0904",
+          "E2-04-BR-ELEMENTS-0914"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "published_revision": "dcd373ae8d206b145f4f8f24ced2705503e8a926",
+        "source_revision_note": "The probe and production capture harness were committed locally as 1c5a6ab2cb17545c0d88e10f6e4922e9a4907105 (tree bafca2a76f0809cac76c52e5947d9a5af1d37d53) and published to kerryhigh/zzt-port as dcd373ae8d206b145f4f8f24ced2705503e8a926 before this evidence record.",
+        "coverage_limitation": "Three pushable touch routes only. Slider-only eligibility, other pushable orientations, transporter targets, destructible chains, board-edge behavior, complete interactions, and integrated player movement remain open. The runtime suite is a focused regression rerun; no complete clean suite, E2-10 fixture, acceptance-case change, or blocker closure is claimed. Two initial probe setup issues (incorrectly named Pascal delta globals and missing wasm host imports in the comparator) were corrected before the final passing command; neither was an engine compatibility mismatch."
       }
     ],
     "clean_verification_runs": [
@@ -12352,5 +12440,5 @@
       }
     ]
   },
-  "published_revision": "3258ada05bc63ebe8512e23a84c05c3a9fa1d74f"
+  "published_revision": "dcd373ae8d206b145f4f8f24ced2705503e8a926"
 }
