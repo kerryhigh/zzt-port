@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-11-30 — `ElementDuplicatorTick + ElementPusherTick`; source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`  
+**Most recent focused verification:** 2026-11-30 — `ElementTigerTick`; source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze` (2026-11-24)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1153**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1147**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,16 +84,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 45 | 3 | 175 |
+| Pascal routines | 223 | 46 | 3 | 174 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 174 | 12 | 805 |
+| Pascal branch sites | 991 | 179 | 12 | 800 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1153**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1147**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -524,6 +524,7 @@ Total unclassified source inventory entries: **1153**; explicitly excluded: **27
 - 2026-11-30 E2-04: added a Pusher route with an opposite-direction predecessor; all 11 Duplicator/Pusher Pascal/production cases and 671/671 fields pass. All four frozen Pusher branch rows are source-mapped. No acceptance ID, clean-suite, integrated-fixture credit, or blocker closure.
 - 2026-11-30 E2-04: reused the passing PusherDraw D/DP/P four-direction run and source-mapped all three frozen conditional rows. The production callback body is unchanged from the tested revision. No Pascal session, direct differential invocation, E2-10 fixture, or blocker closure was added.
 - 2026-11-30 E2-04: added a matching-StepX/mismatching-StepY Pusher predecessor route. The compiled-Pascal/production focused matrix now passes 12/12 cases and 732/732 fields; the four Pusher branch rows source-map both direction operands. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure.
+- 2026-11-30 E2-04: reran the TigerTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Both routes and all 46 fields match; five frozen branch rows now carry source-to-route mappings, with two false outcomes still untested. No Pascal session, clean-suite, integrated fixture, acceptance closure, or blocker credit was added.
 
 ## Supplemental focused direct runs
 
@@ -575,5 +576,6 @@ Total unclassified source inventory entries: **1153**; explicitly excluded: **27
 - 2026-11-30 E2-04 `[ElementDuplicatorTick + ElementPusherTick]`: D+DP+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 10/10 cases and 610/610 fields matched; runtime suite exit 0; source `55c504815585dee5d598ceafb29e7c53660ca281`; published [`885aad3c4e92c7ae388aa547063d70e700f49f7a`](https://github.com/kerryhigh/zzt-port/commit/885aad3c4e92c7ae388aa547063d70e700f49f7a); toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md).
 - 2026-11-30 E2-04 `[ElementDuplicatorTick + ElementPusherTick]`: D+DP+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 11/11 cases and 671/671 fields matched; runtime suite exit 0; source `c8d6c4d9210394ed5ebfff21e53a9d790b2d44d4`; published [`7ff7f54851f0ced96243b70e51ffb937e457c310`](https://github.com/kerryhigh/zzt-port/commit/7ff7f54851f0ced96243b70e51ffb937e457c310); toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md).
 - 2026-11-30 E2-04 `[ElementDuplicatorTick + ElementPusherTick]`: D+DP+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 12/12 cases and 732/732 fields matched; runtime suite exit 0; source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`; published [`45848243232bb9daba6bf2a97f9ce8ae91d7c9a1`](https://github.com/kerryhigh/zzt-port/commit/45848243232bb9daba6bf2a97f9ce8ae91d7c9a1); toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md).
+- 2026-11-30 E2-04 `[ElementTigerTick]`: D+DP+S; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 2/2 cases and 46/46 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node not recorded; Python not recorded; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

@@ -947,7 +947,11 @@
         "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
         "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
         "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md",
-        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+        "tools/pascal-compat/TIGRPRB.PAS",
+        "tools/pascal-compat/compare-tiger-tick.js",
+        "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
+        "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -7641,12 +7645,36 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:103"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_tiger_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TIGRPRB.PAS",
+          "tools/pascal-compat/compare-tiger-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/TIGER.OUT",
+          "bytes": 236,
+          "sha256": "1d5fc0b04b50f58895f29ec8ad0ecb89fdbccda1cc5616811726d9b0e23a7181",
+          "matched_cases": 2,
+          "total_cases": 2,
+          "production_fields_matched": 46,
+          "production_fields_total": 46,
+          "comparison_class": "D+DP",
+          "pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7bdb4c2b6e9c6d71c6375cf7ad2c55fe7a54d452b1f3d2692879ff3b301a8e87"
+          }
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: the existing direct Pascal output and current production comparator match 2/2 cases and 46/46 fields for blocked vertical-shot fallback and horizontal Star projectile. The five frozen branch rows now have source-to-route mappings; false outcomes for the random threshold and not-shot fallback remain unforced. Other Tiger paths, integrated gameplay, and the authentic shipped executable remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "oracle_probe": "tools/pascal-compat/TIGRPRB.PAS::ElementDefs[E_TIGER].TickProc",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTTORCHTOUCH",
@@ -12737,18 +12765,19 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:103"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/TIGRPRB.PAS",
           "tools/pascal-compat/compare-tiger-tick.js",
           "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
         ],
-        "verification_result": "Partial: 2/2 cases and 46/46 captured numeric fields match the current production callback. Verified routes: Blocked vertical shot fallback and horizontal Star projectile route, including captured RNG draws and resulting projectile/tile state. Broader element behavior and integrated gameplay remain open.",
+        "verification_result": "Partial: current production matches the two existing direct compiled-Pascal cases and all 46 captured fields. Source mapping identifies the Bullet/Star choice, chance check, vertical alignment, fallback, and horizontal alignment routes; two false outcomes remain unforced. Integrated gameplay and authentic shipped executable comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_tiger_tick"
         ],
-        "oracle_probe": "tools/pascal-compat/TIGRPRB.PAS",
+        "oracle_probe": "tools/pascal-compat/TIGRPRB.PAS::ElementDefs[E_TIGER].TickProc",
         "oracle_output": {
           "path": "build/pascal-compat-verification/TIGER.OUT",
           "bytes": 236,
@@ -12758,15 +12787,15 @@
           "production_fields_matched": 46,
           "production_fields_total": 46,
           "comparison_class": "D+DP",
+          "pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 220899,
+            "sha256": "7bdb4c2b6e9c6d71c6375cf7ad2c55fe7a54d452b1f3d2692879ff3b301a8e87"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTTORCHTOUCH",
@@ -16564,9 +16593,50 @@
         "routine": "ElementTigerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:110",
         "source_text": "if P2 >= $80 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TIGRPRB.PAS",
+          "tools/pascal-compat/compare-tiger-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: P2 >= $80 selects Star: the horizontal Star route has P2=$80; the blocked vertical route has P2=0. Both callback outputs compare D/DP across 2/2 cases and 46/46 fields; this branch mapping is source-derived and does not claim direct Boolean instrumentation.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_tiger_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/TIGRPRB.PAS::ElementDefs[E_TIGER].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "star-horizontal"
+          ],
+          "false_case_names": [
+            "blocked-vertical"
+          ],
+          "route_names_by_case_id": {
+            "tiger-tick-1": "blocked-vertical",
+            "tiger-tick-2": "star-horizontal"
+          },
+          "mapping_basis": "S: controlled P2, Player coordinates, seed, shot target, and callback order are mapped to source predicates. The compiled-Pascal output and current production result are D+DP; internal Boolean results are not captured."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/TIGER.OUT",
+          "bytes": 236,
+          "sha256": "1d5fc0b04b50f58895f29ec8ad0ecb89fdbccda1cc5616811726d9b0e23a7181",
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 46,
+          "fields_total": 46,
+          "pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7bdb4c2b6e9c6d71c6375cf7ad2c55fe7a54d452b1f3d2692879ff3b301a8e87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0113",
@@ -16578,9 +16648,49 @@
         "routine": "ElementTigerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:113",
         "source_text": "if (Random(10) * 3) <= (P2 mod $80) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TIGRPRB.PAS",
+          "tools/pascal-compat/compare-tiger-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: Both captured seeds produce Random(10)=0 and both P2 mod $80 values are 0, so the chance predicate is true in both. Its false outcome is not covered. Both callback outputs compare D/DP across 2/2 cases and 46/46 fields; the missing false route remains unverified.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_tiger_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/TIGRPRB.PAS::ElementDefs[E_TIGER].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "blocked-vertical",
+            "star-horizontal"
+          ],
+          "false_case_names": [],
+          "route_names_by_case_id": {
+            "tiger-tick-1": "blocked-vertical",
+            "tiger-tick-2": "star-horizontal"
+          },
+          "mapping_basis": "S: controlled P2, Player coordinates, seed, shot target, and callback order are mapped to source predicates. The compiled-Pascal output and current production result are D+DP; internal Boolean results are not captured."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/TIGER.OUT",
+          "bytes": 236,
+          "sha256": "1d5fc0b04b50f58895f29ec8ad0ecb89fdbccda1cc5616811726d9b0e23a7181",
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 46,
+          "fields_total": 46,
+          "pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7bdb4c2b6e9c6d71c6375cf7ad2c55fe7a54d452b1f3d2692879ff3b301a8e87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0114",
@@ -16592,9 +16702,50 @@
         "routine": "ElementTigerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:114",
         "source_text": "if Difference(X, Board.Stats[0].X) <= 2 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TIGRPRB.PAS",
+          "tools/pascal-compat/compare-tiger-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: Player X distance is 1 in blocked-vertical and 3 in star-horizontal. Both callback outputs compare D/DP across 2/2 cases and 46/46 fields; this branch mapping is source-derived and does not claim direct Boolean instrumentation.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_tiger_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/TIGRPRB.PAS::ElementDefs[E_TIGER].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "blocked-vertical"
+          ],
+          "false_case_names": [
+            "star-horizontal"
+          ],
+          "route_names_by_case_id": {
+            "tiger-tick-1": "blocked-vertical",
+            "tiger-tick-2": "star-horizontal"
+          },
+          "mapping_basis": "S: controlled P2, Player coordinates, seed, shot target, and callback order are mapped to source predicates. The compiled-Pascal output and current production result are D+DP; internal Boolean results are not captured."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/TIGER.OUT",
+          "bytes": 236,
+          "sha256": "1d5fc0b04b50f58895f29ec8ad0ecb89fdbccda1cc5616811726d9b0e23a7181",
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 46,
+          "fields_total": 46,
+          "pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7bdb4c2b6e9c6d71c6375cf7ad2c55fe7a54d452b1f3d2692879ff3b301a8e87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0120",
@@ -16606,9 +16757,49 @@
         "routine": "ElementTigerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:120",
         "source_text": "if not shot then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TIGRPRB.PAS",
+          "tools/pascal-compat/compare-tiger-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: Both routes reach not-shot: the vertical shot is blocked in case 1; case 2 is out of vertical range and explicitly sets shot=false. The false outcome is not covered. Both callback outputs compare D/DP across 2/2 cases and 46/46 fields; the missing false route remains unverified.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_tiger_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/TIGRPRB.PAS::ElementDefs[E_TIGER].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "blocked-vertical",
+            "star-horizontal"
+          ],
+          "false_case_names": [],
+          "route_names_by_case_id": {
+            "tiger-tick-1": "blocked-vertical",
+            "tiger-tick-2": "star-horizontal"
+          },
+          "mapping_basis": "S: controlled P2, Player coordinates, seed, shot target, and callback order are mapped to source predicates. The compiled-Pascal output and current production result are D+DP; internal Boolean results are not captured."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/TIGER.OUT",
+          "bytes": 236,
+          "sha256": "1d5fc0b04b50f58895f29ec8ad0ecb89fdbccda1cc5616811726d9b0e23a7181",
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 46,
+          "fields_total": 46,
+          "pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7bdb4c2b6e9c6d71c6375cf7ad2c55fe7a54d452b1f3d2692879ff3b301a8e87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0121",
@@ -16620,9 +16811,50 @@
         "routine": "ElementTigerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:121",
         "source_text": "if Difference(Y, Board.Stats[0].Y) <= 2 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TIGRPRB.PAS",
+          "tools/pascal-compat/compare-tiger-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: Player Y distance is 0 in star-horizontal and 3 in blocked-vertical. Both callback outputs compare D/DP across 2/2 cases and 46/46 fields; this branch mapping is source-derived and does not claim direct Boolean instrumentation.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_tiger_tick"
+        ],
+        "oracle_probe": "tools/pascal-compat/TIGRPRB.PAS::ElementDefs[E_TIGER].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "star-horizontal"
+          ],
+          "false_case_names": [
+            "blocked-vertical"
+          ],
+          "route_names_by_case_id": {
+            "tiger-tick-1": "blocked-vertical",
+            "tiger-tick-2": "star-horizontal"
+          },
+          "mapping_basis": "S: controlled P2, Player coordinates, seed, shot target, and callback order are mapped to source predicates. The compiled-Pascal output and current production result are D+DP; internal Boolean results are not captured."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/TIGER.OUT",
+          "bytes": 236,
+          "sha256": "1d5fc0b04b50f58895f29ec8ad0ecb89fdbccda1cc5616811726d9b0e23a7181",
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 46,
+          "fields_total": 46,
+          "pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7bdb4c2b6e9c6d71c6375cf7ad2c55fe7a54d452b1f3d2692879ff3b301a8e87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0134",
