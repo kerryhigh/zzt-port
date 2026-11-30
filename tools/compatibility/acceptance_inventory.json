@@ -5471,7 +5471,11 @@
           "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
           "tools/pascal-compat/compare-centipede-tick.js",
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
+          "tools/pascal-compat/CENTIPR.PAS::attack-no-follower",
+          "tools/pascal-compat/CENTIPR.PAS::attack-follower",
+          "tools/runtime-compat/oop_movement.c::run_centipede_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
         ],
         "oracle_output": {
           "outputs": [
@@ -5495,17 +5499,57 @@
                 "reverse"
               ],
               "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+            },
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIA1.OUT",
+              "bytes": 234,
+              "sha256": "893073AE2CFED17304E6B2E8874A4F2C534F3C3752B7B029951FEE16E558F144",
+              "matched_cases": 1,
+              "total_cases": 1,
+              "production_fields_matched": 83,
+              "production_fields_total": 83,
+              "comparison_class": "D+DP",
+              "production_capture": {
+                "path": "build/runtime-compatibility/oop_movement.wasm",
+                "bytes": 216827,
+                "sha256": "8F5D794F157F1584E564258FDCDF2983034EE91020126DF01DBDC6F04A3669A2"
+              },
+              "produced_in_focused_run": "2026-11-30-e2-04-centipede-player-attack",
+              "case_names": [
+                "attack-no-follower"
+              ],
+              "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
+            },
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIA2.OUT",
+              "bytes": 229,
+              "sha256": "8A7FAB16825176A02CE386C4B25828C36539E06D07F1DDCE63076D5EEB52A2F1",
+              "matched_cases": 1,
+              "total_cases": 1,
+              "production_fields_matched": 83,
+              "production_fields_total": 83,
+              "comparison_class": "D+DP",
+              "production_capture": {
+                "path": "build/runtime-compatibility/oop_movement.wasm",
+                "bytes": 216827,
+                "sha256": "8F5D794F157F1584E564258FDCDF2983034EE91020126DF01DBDC6F04A3669A2"
+              },
+              "produced_in_focused_run": "2026-11-30-e2-04-centipede-player-attack",
+              "case_names": [
+                "attack-follower"
+              ],
+              "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
             }
           ],
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 214831,
-            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+            "bytes": 216827,
+            "sha256": "8F5D794F157F1584E564258FDCDF2983034EE91020126DF01DBDC6F04A3669A2"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
         },
-        "evidence_class": "D+DP",
-        "verification_result": "Partial: the fresh follow and three-block reversal routes match production across 2/2 cases and 76/76 fields. Source-mapped branch outcomes are recorded separately; player attack, detached-segment reattachment, other chain lengths, and integrated interactions remain open.",
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: the existing follow/reverse Head routes and two fresh player-attack routes match production; the attack rows match 2/2 cases and 166/166 fields. The combined Centipede comparator passed 7/7 cases and 356/356 fields. Detached-segment reattachment, other chain lengths, ordered display events, and integrated interactions remain open.",
         "scope_status": "shared_engine_mapping_verified_for_captured_routes",
         "last_evidence_date": "2026-11-30"
       },
@@ -9667,9 +9711,13 @@
           "tools/runtime-compat/oop_movement.c::run_centipede_rng_caller_checks",
           "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md",
           "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
+          "tools/pascal-compat/CENTIPR.PAS::attack-no-follower",
+          "tools/pascal-compat/CENTIPR.PAS::attack-follower",
+          "tools/runtime-compat/oop_movement.c::run_centipede_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
         ],
-        "verification_result": "Partial: existing aligned-axis RNG and tick probes plus the fresh focused follow/reverse rows match production. This run rechecked the two head routes (76/76 fields); selected Head callback branch rows are mapped with S because Pascal branch booleans are not instrumented. Player-attack and broader integrated interactions remain open.",
+        "verification_result": "Partial: direct Pascal and production match the existing Head/Segment capture plus both Head player-attack routes; the combined comparator passed 7/7 cases and 356/356 fields. The two attack rows account for 166/166 fields. Selected source branches are mapped as S where branch booleans are not directly captured; display-write ordering and integrated interactions remain open.",
         "oracle_output": {
           "outputs": [
             {
@@ -9730,17 +9778,58 @@
                 "reverse"
               ],
               "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+            },
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIA1.OUT",
+              "bytes": 234,
+              "sha256": "893073AE2CFED17304E6B2E8874A4F2C534F3C3752B7B029951FEE16E558F144",
+              "matched_cases": 1,
+              "total_cases": 1,
+              "production_fields_matched": 83,
+              "production_fields_total": 83,
+              "comparison_class": "D+DP",
+              "production_capture": {
+                "path": "build/runtime-compatibility/oop_movement.wasm",
+                "bytes": 216827,
+                "sha256": "8F5D794F157F1584E564258FDCDF2983034EE91020126DF01DBDC6F04A3669A2"
+              },
+              "produced_in_focused_run": "2026-11-30-e2-04-centipede-player-attack",
+              "case_names": [
+                "attack-no-follower"
+              ],
+              "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
+            },
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIA2.OUT",
+              "bytes": 229,
+              "sha256": "8A7FAB16825176A02CE386C4B25828C36539E06D07F1DDCE63076D5EEB52A2F1",
+              "matched_cases": 1,
+              "total_cases": 1,
+              "production_fields_matched": 83,
+              "production_fields_total": 83,
+              "comparison_class": "D+DP",
+              "production_capture": {
+                "path": "build/runtime-compatibility/oop_movement.wasm",
+                "bytes": 216827,
+                "sha256": "8F5D794F157F1584E564258FDCDF2983034EE91020126DF01DBDC6F04A3669A2"
+              },
+              "produced_in_focused_run": "2026-11-30-e2-04-centipede-player-attack",
+              "case_names": [
+                "attack-follower"
+              ],
+              "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
             }
           ],
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 214831,
-            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+            "bytes": 216827,
+            "sha256": "8F5D794F157F1584E564258FDCDF2983034EE91020126DF01DBDC6F04A3669A2"
           },
           "evidence": [
             "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md",
             "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md",
-            "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+            "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
+            "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
           ]
         },
         "production_implementation": [
@@ -16864,9 +16953,13 @@
           "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
           "tools/pascal-compat/compare-centipede-tick.js",
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
+          "tools/pascal-compat/CENTIPR.PAS::attack-no-follower",
+          "tools/pascal-compat/CENTIPR.PAS::attack-follower",
+          "tools/runtime-compat/oop_movement.c::run_centipede_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
         ],
-        "verification_result": "Partial: False outcome observed; player-attack route remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "verification_result": "Partial: the player-next-tile true route is exercised by both attack cases; both Pascal-to-production state snapshots match (166/166 fields). The existing false route remains recorded. Route attribution is S because the local Pascal branch boolean is not separately emitted.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
         ],
@@ -16878,21 +16971,47 @@
           },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 214831,
-            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+            "bytes": 216827,
+            "sha256": "8F5D794F157F1584E564258FDCDF2983034EE91020126DF01DBDC6F04A3669A2"
           },
           "comparison_class": "D+DP",
-          "cases_matched": 1,
-          "cases_total": 1,
-          "fields_matched": 38,
-          "fields_total": 38,
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 166,
+          "fields_total": 166,
           "case_names": [
-            "follow"
+            "attack-no-follower",
+            "attack-follower"
           ],
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md",
+          "player_attack_outputs": [
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIA1.OUT",
+              "bytes": 234,
+              "sha256": "893073AE2CFED17304E6B2E8874A4F2C534F3C3752B7B029951FEE16E558F144",
+              "case": "attack-no-follower"
+            },
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIA2.OUT",
+              "bytes": 229,
+              "sha256": "8A7FAB16825176A02CE386C4B25828C36539E06D07F1DDCE63076D5EEB52A2F1",
+              "case": "attack-follower"
+            }
+          ]
         },
         "branch_outcomes": {
-          "true_cases": [],
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "attack-no-follower",
+              "route": "next tile (11,10) contains Player"
+            },
+            {
+              "fixture": "CENTIPR",
+              "case": "attack-follower",
+              "route": "next tile (11,10) contains Player"
+            }
+          ],
           "false_cases": [
             {
               "fixture": "CENTIPR",
@@ -16900,7 +17019,7 @@
               "route": "next tile is Empty"
             }
           ],
-          "summary": "False outcome observed; player-attack route remains open."
+          "summary": "Player-next-tile true route matched in both attack cases; the false route is retained from follow. Source route attribution is S because the local Pascal condition boolean is not separately emitted."
         },
         "last_evidence_date": "2026-11-30"
       },
@@ -16914,9 +17033,67 @@
         "routine": "ElementCentipedeHeadTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:256",
         "source_text": "if Follower <> -1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::attack-no-follower",
+          "tools/pascal-compat/CENTIPR.PAS::attack-follower",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_attack_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
+        ],
+        "verification_result": "Partial: the follower-present true route and follower-absent false route are both exercised by direct Pascal and production attack captures (2/2 cases, 166/166 fields). Branch outcome attribution is S because the local Pascal condition boolean is not separately emitted.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "oracle_output": {
+          "player_attack_outputs": [
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIA1.OUT",
+              "bytes": 234,
+              "sha256": "893073AE2CFED17304E6B2E8874A4F2C534F3C3752B7B029951FEE16E558F144",
+              "case": "attack-no-follower"
+            },
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIA2.OUT",
+              "bytes": 229,
+              "sha256": "8A7FAB16825176A02CE386C4B25828C36539E06D07F1DDCE63076D5EEB52A2F1",
+              "case": "attack-follower"
+            }
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 216827,
+            "sha256": "8F5D794F157F1584E564258FDCDF2983034EE91020126DF01DBDC6F04A3669A2"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 166,
+          "fields_total": 166,
+          "case_names": [
+            "attack-no-follower",
+            "attack-follower"
+          ],
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md"
+        },
+        "branch_outcomes": {
+          "true_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "attack-follower",
+              "route": "Head Follower=2; follower is present"
+            }
+          ],
+          "false_cases": [
+            {
+              "fixture": "CENTIPR",
+              "case": "attack-no-follower",
+              "route": "Head Follower=-1; no follower is present"
+            }
+          ],
+          "summary": "Both source-attributed follower-presence outcomes appear in matched attack cases; local Pascal condition booleans are not separately emitted."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0270",

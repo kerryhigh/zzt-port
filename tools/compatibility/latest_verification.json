@@ -2447,7 +2447,8 @@
       "E2-04 Blink Wall tick: 15 freshly compiled Turbo Pascal cases matched production across 600 state and tile fields; preserved the vertical left-check/right-move quirk. Focused evidence only; no clean-suite or blocker closure credit.",
       "2026-11-30 E2-04: a fresh Turbo Pascal 5.5 Spinning Gun tick probe and production callback matched 7/7 traces and 84/84 fields, including the aimed no-axis/no-shot route. The focused runtime suite exited 0. Mapped the existing Spinning Gun routine, callback, and six frozen branch-site records; branch routes are labeled S where inferred from source expressions and fixed inputs. No acceptance IDs, integrated-fixture credit, clean-suite rerun, or blocker closure.",
       "E2-04 Centipede segment: the direct Turbo Pascal fixture and shared production callback match the pending, head-conversion, and linked-stat routes (3/3 segment cases, 114/114 fields); both existing segment branch rows now have source-mapped true/false outcomes. No new acceptance IDs, clean-suite or E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md.",
-      "E2-04 Centipede Head: reused the five-row direct Pascal/production capture to map the Head routine and 14 existing branch rows, including follow and three-block reversal outcomes. The two Head rows match 76/76 fields; branch routes are source-derived where local booleans are not captured. No probe rerun, new acceptance IDs, E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md."
+      "E2-04 Centipede Head: reused the five-row direct Pascal/production capture to map the Head routine and 14 existing branch rows, including follow and three-block reversal outcomes. The two Head rows match 76/76 fields; branch routes are source-derived where local booleans are not captured. No probe rerun, new acceptance IDs, E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md.",
+      "E2-04 Centipede Head: fresh Turbo Pascal player-attack cases with and without a linked follower matched the shared production callback (2/2 cases, 166/166 attack fields); the combined Centipede comparison passed 7/7 cases and 356/356 fields. Runtime compatibility exited 0. Branch outcomes are S where local Pascal booleans are not emitted. No acceptance IDs, integrated replay, clean-suite credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7136,7 +7137,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "f853710496fc277663f098443a9b4ba2cc2e4f2b",
+    "published_revision": "70af9fe38924e9359c8e856d123f030c6d654938",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -13640,6 +13641,139 @@
           "additional_probe_invocations": 0,
           "additional_run_or_comparison_counts": 0
         }
+      },
+      {
+        "id": "2026-11-30-e2-04-centipede-player-attack",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementCentipedeHeadTick player attacks (CENTIA1.OUT/CENTIA2.OUT freshly compiled)",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "direct_pascal_program_runs": 3,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 7,
+        "cases_total": 7,
+        "fields_matched": 356,
+        "fields_total": 356,
+        "attack_cases_matched": 2,
+        "attack_cases_total": 2,
+        "attack_fields_matched": 166,
+        "attack_fields_total": 166,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -CentipedeTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "Fresh DOSBox-X run: compile reconstructed engine units and CENTIPR.PAS with Borland Turbo Pascal 5.5; execute CENTIPR.EXE, CENTIPR.EXE 1, and CENTIPR.EXE 2 as separate Pascal processes. The first writes CENTIP.OUT; each attack process writes CENTIA1.OUT or CENTIA2.OUT. Compare the five original Head/Segment rows plus both attack rows against production.",
+        "source_revision": "9cf767e0d40603af19c30436e84ae1e01fc5de06",
+        "source_tree_sha": "f6062a955bc4cf00bedeb432f0ca7714dbceb88f",
+        "published_source_commit": "70af9fe38924e9359c8e856d123f030c6d654938",
+        "published_revision": "70af9fe38924e9359c8e856d123f030c6d654938",
+        "published_source_tree_sha": "f6062a955bc4cf00bedeb432f0ca7714dbceb88f",
+        "publication_verified_through_github_integration": true,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "not used",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "oracle_output": [
+          {
+            "path": "build/pascal-compat-centipede-tick/CENTIA1.OUT",
+            "bytes": 234,
+            "sha256": "893073AE2CFED17304E6B2E8874A4F2C534F3C3752B7B029951FEE16E558F144",
+            "case": "attack-no-follower"
+          },
+          {
+            "path": "build/pascal-compat-centipede-tick/CENTIA2.OUT",
+            "bytes": 229,
+            "sha256": "8A7FAB16825176A02CE386C4B25828C36539E06D07F1DDCE63076D5EEB52A2F1",
+            "case": "attack-follower"
+          }
+        ],
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 216827,
+          "sha256": "8F5D794F157F1584E564258FDCDF2983034EE91020126DF01DBDC6F04A3669A2"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_attack_capture_checks"
+        ],
+        "source_sha256": {
+          "reconstructed_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "reconstructed_GAME_PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "reconstructed_SOUNDS_PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+          "CENTIPR_PAS": "C9162482FBCF743B6961A615219328D464B03FABFD15829165A3EC692464AEEC",
+          "compare_centipede_tick_js": "B58DA1ED82A89C7DE20EC70207DC12ACFBC9E27D74287FEC9540F5A4DF23C632",
+          "zoo_elements_c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "oop_movement_c": "35DF4366B332684C88F62BBDC7186B2B19EBBE00E77B4158F094EF5F2FC2DB6E",
+          "runtime_run_js": "AF771473E61BD909AAC93016617E2F319C9817BC91B71D5055984BED19BF4C4C",
+          "pascal_verify_ps1": "F73374E643579BE9020CAB02FD672953843C9DE271EA691352C5FF4B73CBD933",
+          "runtime_verify_ps1": "A332BB6EEFD2F8505A7CF23207E0B7560FA027F736CA74B5B0391243DB2820CD"
+        },
+        "mapped_source_cases": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-BR-ELEMENTS-0255",
+          "E2-04-BR-ELEMENTS-0256"
+        ],
+        "branch_outcomes": {
+          "evidence_class": "S",
+          "local_branch_booleans_separately_instrumented": false,
+          "ELEMENTS.PAS:255": {
+            "true_cases": [
+              "attack-no-follower",
+              "attack-follower"
+            ],
+            "false_cases": [
+              "follow"
+            ]
+          },
+          "ELEMENTS.PAS:256": {
+            "true_cases": [
+              "attack-follower"
+            ],
+            "false_cases": [
+              "attack-no-follower"
+            ]
+          }
+        },
+        "source_route_results": {
+          "attack-no-follower": "Player occupies the Head's next tile; Head is removed after damaging the player; Follower=-1 selects the no-follower continuation.",
+          "attack-follower": "Player occupies the Head's next tile; Head is removed after damaging the player; former follower remains and becomes the new Head."
+        },
+        "staging_interventions": [
+          "The probe supplies deterministic board/stat setup, RandSeed := 0, and a quiet VideoWriteText callback; reconstructed gameplay semantics are not patched.",
+          "After each callback, CaptureAttackRandoms replays two Random(10) draws from seed 0, records their values and the original final RandSeed, then restores that final RandSeed. This reads the RNG call trace without changing callback state."
+        ],
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-BR-ELEMENTS-0255",
+          "E2-04-BR-ELEMENTS-0256"
+        ],
+        "acceptance_case_status_changed": false,
+        "integrated_fixture_credit": 0,
+        "complete_clean_suite_credit": false,
+        "clean_suite_credit": false,
+        "release_blockers_closed_by_this_run": 0,
+        "unexplained_comparable_differences": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md",
+        "scope_note": "The two player-attack routes now have direct D/DP state comparisons and S source-route attribution. The combined focused comparator includes the earlier five Centipede rows. This adds no new acceptance IDs, integrated replay or clean-suite credit, and E2-04 remains partial."
       }
     ],
     "clean_verification_runs": [
@@ -13769,5 +13903,5 @@
       }
     ]
   },
-  "published_revision": "fa368e22296bb5b2670a7fbd94b07f647dd9b568"
+  "published_revision": "70af9fe38924e9359c8e856d123f030c6d654938"
 }

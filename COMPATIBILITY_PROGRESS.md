@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-11-30 — `ElementCentipedeSegmentTick (CENTIP.OUT freshly compiled)`; source `0dfbd35f8ccc33a67c36f0e652a93be31b0caaae`  
+**Most recent focused verification:** 2026-11-30 — `ElementCentipedeHeadTick player attacks (CENTIA1.OUT/CENTIA2.OUT freshly compiled)`; source `9cf767e0d40603af19c30436e84ae1e01fc5de06`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze` (2026-11-24)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1184**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1183**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -86,14 +86,14 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 40 | 3 | 180 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 148 | 12 | 831 |
+| Pascal branch sites | 991 | 149 | 12 | 830 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1184**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1183**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -406,7 +406,7 @@ Total unclassified source inventory entries: **1184**; explicitly excluded: **27
 - Latest integrated Pascal differential `E2-10-F10`: exit 0; 24015 snapshot fields, 0 logical sound events, 29 ordered playfield cell writes, 610/610 generated-save stable bytes, and 858/858 loaded-file round-trip stable bytes matched.
 - Toolchain: Borland Turbo Pascal 5.5 (TPC.EXE and TURBO.TPL; excluded from repository); DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; external tool, not redistributed.
 - Platform build toolchains: Windows: Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, x64; CTest 3/3 passed on current shared-engine source; Android: Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64.
-- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `c785d2a46b359879cbfacc6fda45af4d128beb6d`; published GitHub mirror: [`f853710496fc277663f098443a9b4ba2cc2e4f2b`](https://github.com/kerryhigh/zzt-port/commit/f853710496fc277663f098443a9b4ba2cc2e4f2b).
+- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `c785d2a46b359879cbfacc6fda45af4d128beb6d`; published GitHub mirror: [`70af9fe38924e9359c8e856d123f030c6d654938`](https://github.com/kerryhigh/zzt-port/commit/70af9fe38924e9359c8e856d123f030c6d654938).
 - Last completed full Pascal suite exit code: 0; command recorded: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0`.
 - Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).
 
@@ -518,7 +518,6 @@ Total unclassified source inventory entries: **1184**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-29 E2-04: direct compiled Pascal and production match all 16 Spinning Gun CurrentTick phases (two modulo-8 periods) and Blink Wall fixed glyph 206 (17 cases, 33 fields); focused runtime suite passed. Mapped the frozen Spinning Gun branch and both routine/callback pairs as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal exposed a production CCW Conveyor draw mismatch at 18/24 sampled ticks because the callback used the CW cycle length. The shared callback now uses the source-defined CCW cycle; both Conveyor directions match across 24 ticks each (48/48 cases, 96/96 fields), and the focused runtime suite passes. Existing draw branch and routine inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-30 E2-04: mapped the existing compiled-Pascal Monitor tick transcript to an exact production callback matrix. All 28 key/flag cases and 84 logged output fields match; runtime compatibility suite exit 0. The direct Pascal output was reused from the 2026-11-29 clean suite. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure; other callbacks and interactions remain open.
 - 2026-11-30 E2-04: linked the existing seven-case Message Timer direct Pascal/production comparison to its routine and two source-branch inventory rows. It covers X=0/nonzero-X and both P2 expiration outcomes; comparator outputs are reused, not rerun or counted twice. No new acceptance IDs, clean-suite, integrated-fixture, or blocker-closure credit.
@@ -526,6 +525,7 @@ Total unclassified source inventory entries: **1184**; explicitly excluded: **27
 - 2026-11-30 E2-04: a fresh Turbo Pascal 5.5 Spinning Gun tick probe and production callback matched 7/7 traces and 84/84 fields, including the aimed no-axis/no-shot route. The focused runtime suite exited 0. Mapped the existing Spinning Gun routine, callback, and six frozen branch-site records; branch routes are labeled S where inferred from source expressions and fixed inputs. No acceptance IDs, integrated-fixture credit, clean-suite rerun, or blocker closure.
 - E2-04 Centipede segment: the direct Turbo Pascal fixture and shared production callback match the pending, head-conversion, and linked-stat routes (3/3 segment cases, 114/114 fields); both existing segment branch rows now have source-mapped true/false outcomes. No new acceptance IDs, clean-suite or E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md.
 - E2-04 Centipede Head: reused the five-row direct Pascal/production capture to map the Head routine and 14 existing branch rows, including follow and three-block reversal outcomes. The two Head rows match 76/76 fields; branch routes are source-derived where local booleans are not captured. No probe rerun, new acceptance IDs, E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md.
+- E2-04 Centipede Head: fresh Turbo Pascal player-attack cases with and without a linked follower matched the shared production callback (2/2 cases, 166/166 attack fields); the combined Centipede comparison passed 7/7 cases and 356/356 fields. Runtime compatibility exited 0. Branch outcomes are S where local Pascal booleans are not emitted. No acceptance IDs, integrated replay, clean-suite credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md.
 
 ## Supplemental focused direct runs
 
@@ -566,5 +566,6 @@ Total unclassified source inventory entries: **1184**; explicitly excluded: **27
 - 2026-11-30 E2-04 `[ElementBlinkWallTick (BLINKPRB.OUT freshly compiled)]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 15/15 cases and 600/600 fields matched; runtime suite exit 0; source `d1f37f58a9b5a61977b2b913a3337c3dbf3af726`; published [`f853710496fc277663f098443a9b4ba2cc2e4f2b`](https://github.com/kerryhigh/zzt-port/commit/f853710496fc277663f098443a9b4ba2cc2e4f2b); toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Clang 18.0.3 WASM runtime harness; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md).
 - 2026-11-30 E2-04 `[ElementSpinningGunTick (SPINGUN.OUT freshly compiled)]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 7/7 cases and 84/84 fields matched; runtime suite exit 0; source `baf6ffdca247645a2353a8c9342c5b163e469fc0`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](not recorded).
 - 2026-11-30 E2-04 `[ElementCentipedeSegmentTick (CENTIP.OUT freshly compiled)]`: D+DP+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 5/5 cases and 190/190 fields matched; runtime suite exit 0; source `0dfbd35f8ccc33a67c36f0e652a93be31b0caaae`; toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2026.10.01; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md).
+- 2026-11-30 E2-04 `[ElementCentipedeHeadTick player attacks (CENTIA1.OUT/CENTIA2.OUT freshly compiled)]`: D+DP+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 7/7 cases and 356/356 fields matched; runtime suite exit 0; source `9cf767e0d40603af19c30436e84ae1e01fc5de06`; published [`70af9fe38924e9359c8e856d123f030c6d654938`](https://github.com/kerryhigh/zzt-port/commit/70af9fe38924e9359c8e856d123f030c6d654938); toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; NDK/Clang not used; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.
