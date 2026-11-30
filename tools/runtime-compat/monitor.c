@@ -31,12 +31,37 @@ static int check_direction_keys(void) {
 }
 
 int run_monitor_compat_checks(void) {
+	static const struct {
+		uint16_t key;
+		uint8_t exit_before;
+		uint8_t exit_after;
+	} pascal_probe_cases[] = {
+		{27, 0, 1}, {'a', 0, 1}, {'e', 0, 1}, {'h', 0, 1}, {'n', 0, 1},
+		{'p', 0, 1}, {'q', 0, 1}, {'r', 0, 1}, {'s', 0, 1}, {'w', 0, 1},
+		{'A', 0, 1}, {'E', 0, 1}, {'H', 0, 1}, {'N', 0, 1}, {'P', 0, 1},
+		{'Q', 0, 1}, {'R', 0, 1}, {'S', 0, 1}, {'W', 0, 1}, {'|', 0, 1},
+		{' ', 0, 0}, {'b', 0, 0}, {'f', 0, 0}, {'x', 0, 0}, {'0', 0, 0},
+		{13, 0, 0}, {200, 0, 0}, {'x', 1, 1}
+	};
 	static const uint16_t exit_keys[] = {27, 'a', 'e', 'h', 'n', 'p', 'q', 'r', 's', 'w', '|'};
 	static const uint16_t other_keys[] = {' ', 'b', 'f', 'x', '0', 13, 200};
 	static zoo_state state;
 	static zoo_ui_input_state ui_input;
 	size_t i;
 	int direction_result;
+
+	/* Exact key/flag cases from MONPRB.OUT, captured from the compiled Pascal
+	   ElementMonitorTick callback. Keep this direct callback matrix separate
+	   from the input-adapter checks below. */
+	for (i = 0; i < sizeof(pascal_probe_cases) / sizeof(pascal_probe_cases[0]); i++) {
+		state.game_play_exit_requested = pascal_probe_cases[i].exit_before;
+		state.input.key_pressed = pascal_probe_cases[i].key;
+		state.input.key_buffer_head = 0;
+		state.input.key_buffer_count = 0;
+		zoo_e_monitor_tick(&state, 0);
+		if (state.game_play_exit_requested != pascal_probe_cases[i].exit_after
+			|| state.input.key_pressed != pascal_probe_cases[i].key) return (int)i + 1;
+	}
 
 	for (i = 0; i < sizeof(exit_keys) / sizeof(exit_keys[0]); i++) {
 		state.game_play_exit_requested = false;

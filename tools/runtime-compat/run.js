@@ -552,7 +552,7 @@ function pascalSoundParse(input) {
   const monitorInstance = await WebAssembly.instantiate(monitorModule, {});
   const monitorResult = monitorInstance.exports.run_monitor_compat_checks();
   if (monitorResult !== 0) throw new Error(`Monitor compatibility check returned ${monitorResult}`);
-  console.log('Monitor and arrow keys: Pascal exit handling, case folding, one-key buffering, and arrow-key movement mapping match');
+  console.log('Monitor tick: all 28 direct Pascal callback cases match; input adaptation and arrow-key movement mapping match');
 
   const boardShootModule = await WebAssembly.compile(fs.readFileSync(process.argv[18]));
   const boardShootInstance = await WebAssembly.instantiate(boardShootModule, {
