@@ -2433,7 +2433,8 @@
       "E2-04: the direct compiled-Pascal ElementPassageTouch case now matches production in 1/1 route and 47/47 board, transition, delta, and sound fields; the shared runtime suite passed. Existing integrated E2-10-F05 evidence remains separately credited. Passage coverage is still partial; no acceptance case or replay fixture was added and no blocker was closed. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-passage-touch-direct-differential.md.",
       "2026-11-29 E2-04: added a direct Transporter touch differential. The compiled Pascal probe and extracted production callbacks match 4/4 routes and 56/56 player, delta, and sound fields; the runtime compatibility suite passes. Source-derived push-call expectations are recorded separately. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure were added. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md.",
       "2026-11-29 E2-04: added a focused direct pushable-touch differential. Fresh Turbo Pascal output and the production Boulder touch callback match 3/3 routes and 123/123 fields (open push, Solid block, recursive Boulder chain); the runtime compatibility suite passed. Pushable callback/push implementation and selected branch mappings are partial; slider-only, transporter, destructive, edge, and integrated movement coverage remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md.",
-      "2026-11-29 E2-04: expanded the direct pushable-touch differential with matching and mismatching axes for north/south and east/west sliders. Fresh Pascal and production callbacks match 7/7 routes and 301/301 fields; runtime compatibility suite exit 0. Frozen E2-04 branch 0899 now has both slider-axis outcomes plus pushable/non-pushable evidence; transporter, damage, edges, other elements, and integrated movement remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md."
+      "2026-11-29 E2-04: expanded the direct pushable-touch differential with matching and mismatching axes for north/south and east/west sliders. Fresh Pascal and production callbacks match 7/7 routes and 301/301 fields; runtime compatibility suite exit 0. Frozen E2-04 branch 0899 now has both slider-axis outcomes plus pushable/non-pushable evidence; transporter, damage, edges, other elements, and integrated movement remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md.",
+      "2026-11-29 E2-04: extended the direct pushable callback matrix through an aligned Transporter with an open exit. Fresh Pascal and production callbacks match 8/8 routes and 448/448 fields, including transporter stat fields and all 16 priority-3 sound bytes; runtime suite exit 0. E2-04 branch 0902 now has direct true/false evidence, while reverse-facing, wrong-way and blocked push-mediated exits remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-transporter-branch-differential.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7122,7 +7123,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "57784613fc7761951035910e012c6aa38ea2e717",
+    "published_revision": "eda27f3c46f3d174979da8d86a74770575365410",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -12403,6 +12404,100 @@
         "published_revision": "57784613fc7761951035910e012c6aa38ea2e717",
         "source_revision_note": "The expanded direct probe and production capture were committed locally as 86162b51916cc12324b4cc638223aab19df7db1a (tree 81c8650e6b8607ca46ec12290ba7b7857176ab76) and published to kerryhigh/zzt-port as 57784613fc7761951035910e012c6aa38ea2e717 before this evidence record.",
         "coverage_limitation": "Seven direct routes cover Boulder open/blocked/recursive pushes and both axis outcomes for both slider orientations. Transporter targets, destructible chains, board edges, other pushable elements, complete gameplay interactions, and integrated player movement remain open. The focused runtime suite passed; no complete clean suite, E2-10 fixture, acceptance-case change, or blocker closure is claimed."
+      },
+      {
+        "id": "2026-11-29-e2-04-pushable-transporter-branch-differential",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementPushablePush -> ElementTransporterMove via Boulder TouchProc (PUSHTCH.OUT freshly compiled)",
+        "evidence_class": "D+DP+P",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 8,
+        "cases_total": 8,
+        "fields_matched": 448,
+        "fields_total": 448,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "source_revision": "bb2be7167acca2bf84bf9e0ca27191cd3b945e00",
+        "source_tree_sha": "113a8c756f415505aadfd7bb1a8a960270eda2d2",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PushableTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "oracle_output": {
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-pushable-touch/PUSHTCH.OUT",
+            "bytes": 1340,
+            "sha256": "EE466B12992E7B2B7338DBB771437274E16A6DAE00F3F4D3F42AD1A7FD60F34D",
+            "produced_in_focused_run": "2026-11-29-e2-04-pushable-transporter"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 8,
+          "cases_total": 8,
+          "fields_matched": 448,
+          "fields_total": 448,
+          "production_effect_capture_cases": 8,
+          "result": "passed",
+          "field_names": [
+            "case id, deltaX/deltaY, player X/Y",
+            "element/color for x=10..13 at y=10 and (11,11)",
+            "statCount and stat[1] X/Y/stepX/stepY",
+            "sound priority, isPlaying, buffer length, and bytes 1..16",
+            "ordered VideoWriteText X/Y/color/character events (up to four writes)"
+          ],
+          "routes": [
+            "Boulder open push",
+            "Boulder push blocked by Solid",
+            "recursive two-Boulder chain",
+            "north/south slider pushed horizontally (axis mismatch)",
+            "north/south slider pushed vertically (matching axis)",
+            "east/west slider pushed vertically (axis mismatch)",
+            "east/west slider pushed horizontally (matching axis)",
+            "Boulder pushed into an east-facing Transporter with an open exit"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 210311,
+            "sha256": "85EF0786A1D5B586E8418986A7B407D957C60A935DD4DD4B74752B5670EE8CC9"
+          },
+          "production_effects": "Actual Boulder and slider touch callbacks were called. The Transporter route enters zoo_e_transporter_move through zoo_element_push and captures board cells, transporter stat count/position/direction, the complete 16-byte priority-3 cue, and ordered video writes.",
+          "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+          "runtime_suite_exit_code": 0,
+          "comparison_command": "node tools/pascal-compat/compare-pushable-touch.js build/pascal-compat-pushable-touch/PUSHTCH.OUT build/runtime-compatibility/oop_movement.wasm",
+          "comparison_exit_code": 0,
+          "allocator": "tools/pascal-compat/compare-pushable-touch.js deterministic bump allocator: starts at 8 MiB, 8-byte alignment, rejects allocations beyond 15 MiB."
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 210311,
+          "sha256": "85EF0786A1D5B586E8418986A7B407D957C60A935DD4DD4B74752B5670EE8CC9"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-pushable-transporter-branch-differential.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTPUSHABLEPUSH",
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTPUSHABLETOUCH",
+          "E2-04-CALLBACK-ELEMENTPUSHABLETOUCH",
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTTRANSPORTERMOVE",
+          "E2-04-BR-ELEMENTS-0899",
+          "E2-04-BR-ELEMENTS-0902",
+          "E2-04-BR-ELEMENTS-0904",
+          "E2-04-BR-ELEMENTS-0914"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "published_revision": "eda27f3c46f3d174979da8d86a74770575365410",
+        "source_revision_note": "The expanded Pascal probe and production capture were committed locally as bb2be7167acca2bf84bf9e0ca27191cd3b945e00 (tree 113a8c756f415505aadfd7bb1a8a960270eda2d2) and published to kerryhigh/zzt-port as eda27f3c46f3d174979da8d86a74770575365410 before this evidence record.",
+        "coverage_limitation": "Eight routes cover Boulder open/blocked/recursive pushes, both axis outcomes for both slider orientations, and one aligned Transporter destination with an open exit. Reverse-facing transporter chains, wrong-way/blocked push-mediated exits, destructive targets, board edges, other pushable elements, complete gameplay interactions, and integrated player movement remain open. The focused runtime suite passed; no full clean suite, E2-10 fixture, acceptance-case change, or blocker closure is claimed. An initial comparator field-order mismatch was fixed in the probe before the final run; it was a test-output layout error, not a Pascal/production behavior mismatch."
       }
     ],
     "clean_verification_runs": [
@@ -12532,5 +12627,5 @@
       }
     ]
   },
-  "published_revision": "57784613fc7761951035910e012c6aa38ea2e717"
+  "published_revision": "eda27f3c46f3d174979da8d86a74770575365410"
 }
