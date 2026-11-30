@@ -5206,12 +5206,47 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:802"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "bytes": 1580,
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251",
+            "produced_in_focused_run": "2026-11-30-e2-04-blink-wall-tick-matrix"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "cases_total": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214776,
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "production_source": {
+            "path": "third_party/libzoo/src/libzoo/zoo_elements.c",
+            "sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747"
+          },
+          "production_harness_source": {
+            "path": "tools/runtime-compat/oop_movement.c",
+            "sha256": "2afe94401ee5af13e3ab2b75b4b27573da3dded58a0cfff37f02337c47b41cfb"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Direct compiled-Pascal and production callback outputs match 15/15 scenarios and 600/600 captured fields. The source routine and its callback branch outcomes listed in the focused evidence are covered; integrated use, sound queue output, malformed coordinates, and other engine-wide interactions remain in scope.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBOARDEDGETOUCH",
@@ -9221,31 +9256,43 @@
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md"
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
         ],
-        "verification_result": "Partial: both existing direct Pascal cases and 42/42 captured fields match production for right-empty and left-empty openings, including player damage/message state, phase/timer state, tile/under-tile state, and the left-check/right-move quirk. Other phases, ray outcomes, edges, sound state, and integrated interactions remain open.",
+        "verification_result": "Direct compiled-Pascal and production callback outputs match 15/15 scenarios and 600/600 captured fields. The source routine and its callback branch outcomes listed in the focused evidence are covered; integrated use, sound queue output, malformed coordinates, and other engine-wide interactions remain in scope.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_probe": "tools/pascal-compat/BLINKPRB.PAS",
         "oracle_output": {
-          "path": "build/pascal-compat-verification/BLINKPRB.OUT",
-          "bytes": 253,
-          "sha256": "278e02c2c58852d592cce8f62183d2881d6998af606529e52f8a58a03ea6e4c5",
-          "matched_cases": 2,
-          "total_cases": 2,
-          "production_fields_matched": 42,
-          "production_fields_total": 42,
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "bytes": 1580,
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251",
+            "produced_in_focused_run": "2026-11-30-e2-04-blink-wall-tick-matrix"
+          },
           "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "cases_total": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 214776,
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-blink-wall-tick-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "production_source": {
+            "path": "third_party/libzoo/src/libzoo/zoo_elements.c",
+            "sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747"
+          },
+          "production_harness_source": {
+            "path": "tools/runtime-compat/oop_movement.c",
+            "sha256": "2afe94401ee5af13e3ab2b75b4b27573da3dded58a0cfff37f02337c47b41cfb"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBOARDEDGETOUCH",
@@ -17859,9 +17906,39 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:810",
         "source_text": "if P3 = 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 2.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          2
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0812",
@@ -17873,9 +17950,41 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:812",
         "source_text": "if P3 = 1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 1, 2, 3.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          1,
+          2,
+          3
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0816",
@@ -17887,9 +17996,53 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:816",
         "source_text": "if StepX <> 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0821",
@@ -17901,9 +18054,51 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:821",
         "source_text": "while (Board.Tiles[ix][iy].Element = el)",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0831",
@@ -17915,9 +18110,49 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:831",
         "source_text": "if ((X + StepX) = ix) and ((Y + StepY) = iy) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0833",
@@ -17929,9 +18164,49 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:833",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0834",
@@ -17943,9 +18218,41 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:834",
         "source_text": "if (Board.Tiles[ix][iy].Element <> E_EMPTY) and (ElementDefs[Board.Tiles[ix][iy].Element].Destructible) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 6, 7, 15.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          6,
+          7,
+          15
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0837",
@@ -17957,9 +18264,44 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:837",
         "source_text": "if Board.Tiles[ix][iy].Element = E_PLAYER then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 8, 9, 10, 11, 12, 13.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0839",
@@ -17971,9 +18313,44 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:839",
         "source_text": "if StepX <> 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 8, 9, 10, 11, 12, 13.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0840",
@@ -17985,9 +18362,41 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:840",
         "source_text": "if Board.Tiles[ix][iy - 1].Element = E_EMPTY then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 8, 9, 10.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          8,
+          9,
+          10
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0842",
@@ -17999,9 +18408,40 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:842",
         "source_text": "else if Board.Tiles[ix][iy + 1].Element = E_EMPTY then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 9, 10.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          9,
+          10
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0845",
@@ -18013,9 +18453,41 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:845",
         "source_text": "if Board.Tiles[ix + 1][iy].Element = E_EMPTY then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 11, 12, 13.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          11,
+          12,
+          13
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0847",
@@ -18027,9 +18499,40 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:847",
         "source_text": "else if Board.Tiles[ix - 1][iy].Element = E_EMPTY then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 12, 13.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          12,
+          13
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0851",
@@ -18041,9 +18544,44 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:851",
         "source_text": "if Board.Tiles[ix][iy].Element = E_PLAYER then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 8, 9, 10, 11, 12, 13.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0852",
@@ -18055,9 +18593,40 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:852",
         "source_text": "while World.Info.Health > 0 do",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 10, 13.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          10,
+          13
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0858",
@@ -18069,9 +18638,49 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:858",
         "source_text": "if Board.Tiles[ix][iy].Element = E_EMPTY then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BLINKPRB.PAS",
+          "tools/pascal-compat/compare-blink-wall-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        ],
+        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
+        ],
+        "oracle_output": {
+          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+        },
+        "covered_case_ids": [
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15
+        ],
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0884",

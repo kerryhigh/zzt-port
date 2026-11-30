@@ -2443,7 +2443,8 @@
       "2026-11-29 E2-04: direct compiled Pascal and production match all 16 Spinning Gun CurrentTick phases (two modulo-8 periods) and Blink Wall fixed glyph 206 (17 cases, 33 fields); focused runtime suite passed. Mapped the frozen Spinning Gun branch and both routine/callback pairs as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
       "2026-11-29 E2-04: direct compiled Pascal exposed a production CCW Conveyor draw mismatch at 18/24 sampled ticks because the callback used the CW cycle length. The shared callback now uses the source-defined CCW cycle; both Conveyor directions match across 24 ticks each (48/48 cases, 96/96 fields), and the focused runtime suite passes. Existing draw branch and routine inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
       "2026-11-30 E2-04: mapped the existing compiled-Pascal Monitor tick transcript to an exact production callback matrix. All 28 key/flag cases and 84 logged output fields match; runtime compatibility suite exit 0. The direct Pascal output was reused from the 2026-11-29 clean suite. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure; other callbacks and interactions remain open.",
-      "2026-11-30 E2-04: linked the existing seven-case Message Timer direct Pascal/production comparison to its routine and two source-branch inventory rows. It covers X=0/nonzero-X and both P2 expiration outcomes; comparator outputs are reused, not rerun or counted twice. No new acceptance IDs, clean-suite, integrated-fixture, or blocker-closure credit."
+      "2026-11-30 E2-04: linked the existing seven-case Message Timer direct Pascal/production comparison to its routine and two source-branch inventory rows. It covers X=0/nonzero-X and both P2 expiration outcomes; comparator outputs are reused, not rerun or counted twice. No new acceptance IDs, clean-suite, integrated-fixture, or blocker-closure credit.",
+      "E2-04 Blink Wall tick: 15 freshly compiled Turbo Pascal cases matched production across 600 state and tile fields; preserved the vertical left-check/right-move quirk. Focused evidence only; no clean-suite or blocker closure credit."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7132,7 +7133,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "da5ada336045b2c9294542add19bf7f64aa137da",
+    "published_revision": "f853710496fc277663f098443a9b4ba2cc2e4f2b",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -13224,6 +13225,149 @@
         "integrated_fixture_credit": 0,
         "release_blockers_closed": 0,
         "scope_note": "Reuses the direct Pascal output from the clean suite; the focused production matrix adds no Pascal session, acceptance case, integrated fixture, clean-suite credit, or blocker closure."
+      },
+      {
+        "id": "2026-11-30-e2-04-blink-wall-tick-matrix",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementBlinkWallTick (BLINKPRB.OUT freshly compiled)",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 15,
+        "cases_total": 15,
+        "fields_matched": 600,
+        "fields_total": 600,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "source_revision": "d1f37f58a9b5a61977b2b913a3337c3dbf3af726",
+        "source_tree_sha": "82a25bc99d1e356ea4aad43adb9e93d9fc99023e",
+        "published_revision": "f853710496fc277663f098443a9b4ba2cc2e4f2b",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BlinkWallTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "oracle_output": {
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
+            "bytes": 1580,
+            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251",
+            "produced_in_focused_run": "2026-11-30-e2-04-blink-wall-tick-matrix"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 15,
+          "cases_total": 15,
+          "fields_matched": 600,
+          "fields_total": 600,
+          "field_names": [
+            "case id",
+            "player x",
+            "player y",
+            "health",
+            "stat count",
+            "current stat tick",
+            "message timer p2",
+            "message length",
+            "message byte 1",
+            "message byte 2",
+            "message byte 3",
+            "message byte 4",
+            "message byte 5",
+            "player under element",
+            "player under color",
+            "wall x",
+            "wall y",
+            "wall p1",
+            "wall p2",
+            "wall p3",
+            "ray cell 0 element",
+            "ray cell 0 color",
+            "ray cell 1 element",
+            "ray cell 1 color",
+            "ray cell 2 element",
+            "ray cell 2 color",
+            "ray cell 3 element",
+            "ray cell 3 color",
+            "ray cell 4 element",
+            "ray cell 4 color",
+            "first-target right element",
+            "first-target right color",
+            "first-target left element",
+            "first-target left color",
+            "first-target up element",
+            "first-target up color",
+            "first-target down element",
+            "first-target down color",
+            "player tile element",
+            "player tile color"
+          ],
+          "case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214776,
+            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "production_source": {
+            "path": "third_party/libzoo/src/libzoo/zoo_elements.c",
+            "sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747"
+          },
+          "production_harness_source": {
+            "path": "tools/runtime-compat/oop_movement.c",
+            "sha256": "2afe94401ee5af13e3ab2b75b4b27573da3dded58a0cfff37f02337c47b41cfb"
+          }
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+          "android_ndk": "27.2.12479018; Clang 18.0.3 WASM runtime harness",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTBLINKWALLTICK",
+          "E2-04-CALLBACK-ELEMENTBLINKWALLTICK",
+          "E2-04-BR-ELEMENTS-0810",
+          "E2-04-BR-ELEMENTS-0812",
+          "E2-04-BR-ELEMENTS-0816",
+          "E2-04-BR-ELEMENTS-0821",
+          "E2-04-BR-ELEMENTS-0831",
+          "E2-04-BR-ELEMENTS-0833",
+          "E2-04-BR-ELEMENTS-0834",
+          "E2-04-BR-ELEMENTS-0837",
+          "E2-04-BR-ELEMENTS-0839",
+          "E2-04-BR-ELEMENTS-0840",
+          "E2-04-BR-ELEMENTS-0842",
+          "E2-04-BR-ELEMENTS-0845",
+          "E2-04-BR-ELEMENTS-0847",
+          "E2-04-BR-ELEMENTS-0851",
+          "E2-04-BR-ELEMENTS-0852",
+          "E2-04-BR-ELEMENTS-0858"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "source_revision_note": "Implementation and differential fixture are in local 31db95c7d783bf0e80d0e6c7286c5dd5713fc7c6 (tree 6013b2e8f0948a3b6dedd270180017f0fab233db); expected-output pin is in local d1f37f58a9b5a61977b2b913a3337c3dbf3af726 (tree 82a25bc99d1e356ea4aad43adb9e93d9fc99023e), published as f853710496fc277663f098443a9b4ba2cc2e4f2b with the same tree.",
+        "coverage_limitation": "The matrix compares callback state and tile outcomes; it does not capture DamageStat sound queue bytes, malformed or out-of-board Blink Wall coordinates, or integrated replay. It earns no clean-suite, integrated-fixture, acceptance-case, or blocker closure credit."
       }
     ],
     "clean_verification_runs": [
@@ -13353,5 +13497,5 @@
       }
     ]
   },
-  "published_revision": "da5ada336045b2c9294542add19bf7f64aa137da"
+  "published_revision": "f853710496fc277663f098443a9b4ba2cc2e4f2b"
 }
