@@ -179,6 +179,15 @@ begin
 	WriteLn(output, 'line ', mask, ' ', Ord(ch));
 end;
 
+procedure CaptureBomb(p1: integer);
+begin
+	SetupDraw(E_BOMB, $0F, 0, 0, 1);
+	Board.Stats[1].P1 := p1;
+	ch := 0;
+	ElementDefs[E_BOMB].DrawProc(10, 10, ch);
+	WriteLn(output, 'bomb ', p1, ' ', Board.Stats[1].P1, ' ', Ord(ch));
+end;
+
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -242,6 +251,15 @@ begin
 	CaptureObject(-1);
 	for phase := 0 to 15 do
 		CaptureLine(phase);
+	CaptureBomb(-1);
+	CaptureBomb(0);
+	CaptureBomb(1);
+	CaptureBomb(2);
+	CaptureBomb(8);
+	CaptureBomb(207);
+	CaptureBomb(208);
+	CaptureBomb(255);
+	CaptureBomb(256);
 
 	Close(output);
 end.

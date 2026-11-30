@@ -81,6 +81,12 @@ for (let mask = 0; mask < lineChars.length; mask++) {
   expectedRows.push(`line ${mask} ${lineChars[mask]}`);
   pascalValues.push(mask, lineChars[mask]);
 }
+for (const p1 of [-1, 0, 1, 2, 8, 207, 208, 255, 256]) {
+  const storedP1 = p1 & 0xFF;
+  const character = storedP1 <= 1 ? 11 : (48 + storedP1) & 0xFF;
+  expectedRows.push(`bomb ${p1} ${storedP1} ${character}`);
+  pascalValues.push(p1, storedP1, character);
+}
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 if (rows.length !== expectedRows.length) {
@@ -108,7 +114,7 @@ for (let i = 0; i < rows.length; i++) {
     }
   }
 
-  console.log('Turbo Pascal versus production element drawing: Star/Transporter/Player, Pusher directions, Duplicator, Object byte values/wrap, and all Line neighbor masks match.');
+  console.log('Turbo Pascal versus production element drawing: Star/Transporter/Player, Pusher directions, Duplicator, Object byte values/wrap, Bomb thresholds/byte wrap, and all Line neighbor masks match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
