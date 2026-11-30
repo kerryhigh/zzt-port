@@ -1033,6 +1033,15 @@ if ($CentipedeTickOnly) {
 	if (-not (Test-Path -LiteralPath $centipedeOutput -PathType Leaf)) {
 		throw "Focused Centipede tick probe did not write CENTIP.OUT. See $stageRoot\CENTIPR-ONLY.LOG."
 	}
+	$centipedeExpectedOutput = Join-Path $PSScriptRoot 'CENTIP-TICK.EXPECTED'
+	if (-not (Test-Path -LiteralPath $centipedeExpectedOutput -PathType Leaf)) {
+		throw "Pinned Centipede tick output is missing: $centipedeExpectedOutput."
+	}
+	$centipedeActualLines = [IO.File]::ReadAllLines($centipedeOutput)
+	$centipedeExpectedLines = [IO.File]::ReadAllLines($centipedeExpectedOutput)
+	if ([string]::Join([char]10, $centipedeActualLines) -cne [string]::Join([char]10, $centipedeExpectedLines)) {
+		throw "Focused Centipede tick output differs from CENTIP-TICK.EXPECTED. See $centipedeOutput."
+	}
 	$centipedeNoFollowerOutput = Join-Path $stageRoot 'CENTIA1.OUT'
 	$centipedeFollowerOutput = Join-Path $stageRoot 'CENTIA2.OUT'
 	$centipedeDevianceOutput = Join-Path $stageRoot 'CENTIA3.OUT'
@@ -3412,19 +3421,7 @@ $expectedOutputs = [ordered]@{
         'blocked-vertical seed 330 draws 0 0 0 count 1 tiger 11 10 tiles 0 112 21 255 42 11 final-seed -1860696767',
         'star-horizontal seed 330 draws 0 0 0 count 2 tiger 10 10 tiles 42 11 0 0 15 9 projectile 11 10 1 1 0 100 final-seed -1860696767'
     )
-    'CENTIP.OUT' = @(
-        'follow seed 0 draws 0 count 2 s1 11 10 1 0 -1 2 4 0 s2 10 10 1 0 1 -1 4 0 row 0 0 0 112 45 15 44 15 stat1-tile 44 15 seed-after 1',
-        'reverse seed 256 draws 0 0 0 count 3 s1 10 10 0 0 2 -1 4 0 s2 9 10 1 0 3 1 4 0 s3 8 10 1 0 2 2 4 0 row 44 255 45 255 45 255 21 0 stat1-tile 45 255 seed-after 1260005663',
-        'perpendicular-first-open seed 256 draws 0 0 0 count 3 s1 10 9 0 -1 -1 2 4 0 s2 10 10 1 0 1 3 4 0 s3 9 10 1 0 2 -1 4 0 row 0 112 45 15 45 15 21 0 stat1-tile 44 15 seed-after 1260005663',
-        'perpendicular-second-open seed 256 draws 0 0 0 count 3 s1 10 11 0 1 -1 2 4 0 s2 10 10 1 0 1 3 4 0 s3 9 10 1 0 2 -1 4 0 row 0 112 45 15 45 15 21 0 stat1-tile 44 15 seed-after 1260005663',
-        'perpendicular-prior-open seed 256 draws 0 0 0 count 1 s1 9 10 -1 0 -1 -1 4 0 row 0 0 44 15 0 112 21 0 stat1-tile 44 15 seed-after 1260005663',
-        'segment-pending seed 0 draws  count 1 s1 10 10 1 0 -2 -1 4 0 row 0 0 0 0 45 255 0 112 stat1-tile 45 255 seed-after 0',
-        'segment-head seed 0 draws  count 1 s1 10 10 1 0 -2 -1 4 0 row 0 0 0 0 44 255 0 112 stat1-tile 44 255 seed-after 0',
-        'segment-linked seed 0 draws  count 1 s1 10 10 1 0 0 -1 4 0 row 0 0 0 0 45 255 0 112 stat1-tile 45 255 seed-after 0',
-        'detached-first-neighbor seed 0 draws 0 count 3 s1 11 10 1 0 -1 2 4 0 s2 10 10 1 0 1 3 4 0 s3 9 10 1 0 2 -1 4 0 row 0 112 45 15 45 15 44 15 stat1-tile 44 15 seed-after 1',
-        'detached-second-neighbor seed 0 draws 0 count 3 s1 11 10 1 0 -1 2 4 0 s2 10 10 1 0 1 3 4 0 s3 9 10 0 1 2 -1 4 0 row 0 112 45 15 45 15 44 15 stat1-tile 44 15 seed-after 1',
-        'detached-third-neighbor seed 0 draws 0 count 3 s1 11 10 1 0 -1 2 4 0 s2 10 10 1 0 1 3 4 0 s3 9 10 0 -1 2 -1 4 0 row 0 112 45 15 45 15 44 15 stat1-tile 44 15 seed-after 1'
-    )
+    'CENTIP.OUT' = @([IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'CENTIP-TICK.EXPECTED')))
     'CENTIA1.OUT' = @(
         'attack-no-follower 1 2 10 0 10 6 -1 -1 -1 -1 134775814 5 1 0 0 11 10 127 1 2 0 20 5 79 117 99 104 33 4 127 0 112 0 0 11 10 0 0 1 0 0 0 0 4 127 0 0 0 0 1 -1 -1 0 20 2 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 4 8 1 1 16 1 32 1 19 1 35 1 0 0 0 0 0 0 0 0'
     )

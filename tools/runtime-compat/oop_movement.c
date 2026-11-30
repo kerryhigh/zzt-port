@@ -47,7 +47,16 @@ static int16_t key_touch_message_outputs[16 * 65];
 static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
-static int16_t centipede_tick_outputs[11 * 40];
+#define CENTIPEDE_TICK_CASE_COUNT 11
+#define CENTIPEDE_TICK_STATE_FIELD_COUNT 40
+#define CENTIPEDE_TICK_WRITE_CAPACITY 16
+#define CENTIPEDE_TICK_WRITE_FIELD_COUNT 5
+#define CENTIPEDE_TICK_OUTPUT_STRIDE (CENTIPEDE_TICK_STATE_FIELD_COUNT + 1 + (CENTIPEDE_TICK_WRITE_CAPACITY * CENTIPEDE_TICK_WRITE_FIELD_COUNT))
+static int16_t centipede_tick_outputs[CENTIPEDE_TICK_CASE_COUNT * CENTIPEDE_TICK_OUTPUT_STRIDE];
+static int centipede_tick_write_capture_enabled;
+static int centipede_tick_write_count;
+static int centipede_tick_write_overflow;
+static int16_t centipede_tick_write_events[CENTIPEDE_TICK_WRITE_CAPACITY * CENTIPEDE_TICK_WRITE_FIELD_COUNT];
 #define CENTIPEDE_ATTACK_CASE_COUNT 3
 #define CENTIPEDE_ATTACK_STAT_STRIDE 11
 #define CENTIPEDE_ATTACK_OUTPUT_STRIDE 87
@@ -360,6 +369,19 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (centipede_tick_write_capture_enabled) {
+		if (centipede_tick_write_count < CENTIPEDE_TICK_WRITE_CAPACITY) {
+			int offset = centipede_tick_write_count * CENTIPEDE_TICK_WRITE_FIELD_COUNT;
+			centipede_tick_write_events[offset] = x;
+			centipede_tick_write_events[offset + 1] = y;
+			centipede_tick_write_events[offset + 2] = color;
+			centipede_tick_write_events[offset + 3] = 1;
+			centipede_tick_write_events[offset + 4] = character;
+		} else {
+			centipede_tick_write_overflow = 1;
+		}
+		centipede_tick_write_count++;
+	}
 	if (pushable_touch_cell_capture_enabled) {
 		if (pushable_touch_cell_event_count < 4) {
 			int offset = (pushable_touch_case_index * 16) + (pushable_touch_cell_event_count * 4);
@@ -1988,6 +2010,10 @@ static void reset_centipede_state(int chain_length) {
 	}
 	centipede_random_count = 0;
 	memset(centipede_random_max, 0, sizeof(centipede_random_max));
+	centipede_tick_write_capture_enabled = 0;
+	centipede_tick_write_count = 0;
+	centipede_tick_write_overflow = 0;
+	memset(centipede_tick_write_events, 0, sizeof(centipede_tick_write_events));
 	video_write_count = 0;
 }
 
@@ -2051,7 +2077,7 @@ static int check_centipede_chain_and_reversal(void) {
 }
 
 static void capture_centipede_tick_state(int16_t case_id) {
-	int16_t *out = &centipede_tick_outputs[(case_id - 1) * 40];
+	int16_t *out = &centipede_tick_outputs[(case_id - 1) * CENTIPEDE_TICK_OUTPUT_STRIDE];
 	int16_t i, stat_id;
 	*out++ = case_id;
 	*out++ = centipede_random_count;
@@ -2080,37 +2106,53 @@ static void capture_centipede_tick_state(int16_t case_id) {
 	}
 	*out++ = state.board.tiles[state.board.stats[1].x][state.board.stats[1].y].element;
 	*out++ = state.board.tiles[state.board.stats[1].x][state.board.stats[1].y].color;
+	*out++ = (int16_t) centipede_tick_write_count;
+	for (i = 0; i < CENTIPEDE_TICK_WRITE_CAPACITY; i++) {
+		int field;
+		for (field = 0; field < CENTIPEDE_TICK_WRITE_FIELD_COUNT; field++) {
+			*out++ = i < centipede_tick_write_count && !centipede_tick_write_overflow
+				? centipede_tick_write_events[i * CENTIPEDE_TICK_WRITE_FIELD_COUNT + field] : -1;
+		}
+	}
+}
+
+static int tick_centipede_and_capture(int16_t element_id, int16_t stat_id, int16_t case_id) {
+	centipede_tick_write_count = 0;
+	centipede_tick_write_overflow = 0;
+	centipede_tick_write_capture_enabled = 1;
+	zoo_element_defs[element_id].tick_func(&state, stat_id);
+	centipede_tick_write_capture_enabled = 0;
+	if (centipede_tick_write_overflow || centipede_tick_write_count > CENTIPEDE_TICK_WRITE_CAPACITY) return 1;
+	capture_centipede_tick_state(case_id);
+	return 0;
 }
 
 int32_t run_centipede_tick_capture_checks(void) {
+	memset(centipede_tick_outputs, 0, sizeof(centipede_tick_outputs));
 	reset_centipede_state(2);
 	state.board.tiles[11][10].element = ZOO_E_EMPTY;
 	state.board.tiles[11][10].color = 0x70;
-	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
-	capture_centipede_tick_state(1);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_HEAD, 1, 1)) return 20;
 
 	reset_centipede_state(3);
 	state.board.tiles[11][10].element = ZOO_E_SOLID;
 	state.board.tiles[10][9].element = ZOO_E_SOLID;
 	state.board.tiles[10][11].element = ZOO_E_SOLID;
-	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
-	capture_centipede_tick_state(2);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_HEAD, 1, 2)) return 20;
 
 	reset_centipede_state(3);
 	state.board.tiles[11][10].element = ZOO_E_SOLID;
 	state.board.tiles[10][9].element = ZOO_E_EMPTY;
 	state.board.tiles[10][9].color = 0x70;
 	state.board.tiles[10][11].element = ZOO_E_SOLID;
-	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
-	capture_centipede_tick_state(3);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_HEAD, 1, 3)) return 20;
 
 	reset_centipede_state(3);
 	state.board.tiles[11][10].element = ZOO_E_SOLID;
 	state.board.tiles[10][9].element = ZOO_E_SOLID;
 	state.board.tiles[10][11].element = ZOO_E_EMPTY;
 	state.board.tiles[10][11].color = 0x70;
-	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
-	capture_centipede_tick_state(4);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_HEAD, 1, 4)) return 20;
 
 	reset_centipede_state(1);
 	state.board.tiles[11][10].element = ZOO_E_SOLID;
@@ -2118,8 +2160,7 @@ int32_t run_centipede_tick_capture_checks(void) {
 	state.board.tiles[10][11].element = ZOO_E_SOLID;
 	state.board.tiles[9][10].element = ZOO_E_EMPTY;
 	state.board.tiles[9][10].color = 0x70;
-	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
-	capture_centipede_tick_state(5);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_HEAD, 1, 5)) return 20;
 
 	reset_centipede_state(1);
 	state.board.stats[1].leader = -1;
@@ -2128,10 +2169,8 @@ int32_t run_centipede_tick_capture_checks(void) {
 	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].color;
 	state.board.tiles[11][10].element = ZOO_E_EMPTY;
 	state.board.tiles[11][10].color = 0x70;
-	zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].tick_func(&state, 1);
-	capture_centipede_tick_state(6);
-	zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].tick_func(&state, 1);
-	capture_centipede_tick_state(7);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_SEGMENT, 1, 6)) return 20;
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_SEGMENT, 1, 7)) return 20;
 
 	reset_centipede_state(1);
 	state.board.stats[1].leader = 0;
@@ -2140,14 +2179,12 @@ int32_t run_centipede_tick_capture_checks(void) {
 	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].color;
 	state.board.tiles[11][10].element = ZOO_E_EMPTY;
 	state.board.tiles[11][10].color = 0x70;
-	zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].tick_func(&state, 1);
-	capture_centipede_tick_state(8);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_SEGMENT, 1, 8)) return 20;
 
 	reset_centipede_state(3);
 	state.board.stats[2].follower = -1;
 	state.board.stats[3].leader = -1;
-	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
-	capture_centipede_tick_state(9);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_HEAD, 1, 9)) return 20;
 
 	reset_centipede_state(3);
 	state.board.stats[2].follower = -1;
@@ -2158,8 +2195,7 @@ int32_t run_centipede_tick_capture_checks(void) {
 	state.board.tiles[8][10].color = 0x70;
 	state.board.tiles[9][9].element = ZOO_E_CENTIPEDE_SEGMENT;
 	state.board.tiles[9][9].color = zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].color;
-	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
-	capture_centipede_tick_state(10);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_HEAD, 1, 10)) return 20;
 
 	reset_centipede_state(3);
 	state.board.stats[2].follower = -1;
@@ -2170,8 +2206,7 @@ int32_t run_centipede_tick_capture_checks(void) {
 	state.board.tiles[8][10].color = 0x70;
 	state.board.tiles[9][11].element = ZOO_E_CENTIPEDE_SEGMENT;
 	state.board.tiles[9][11].color = zoo_element_defs[ZOO_E_CENTIPEDE_SEGMENT].color;
-	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
-	capture_centipede_tick_state(11);
+	if (tick_centipede_and_capture(ZOO_E_CENTIPEDE_HEAD, 1, 11)) return 20;
 	return 0;
 }
 

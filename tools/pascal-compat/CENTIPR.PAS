@@ -2,13 +2,44 @@ program CentipPr;
 uses Crt, Video, GameVars, Elements, Game, Sounds;
 type
 	TAttackRandomTrace = array[1..4] of integer;
+	TCentipedeDrawWrite = record
+		X, Y, Color, TextLength, Character: integer;
+	end;
+const
+	CentipedeDrawWriteCapacity = 16;
+var
+	centipedeDrawCaptureEnabled: boolean;
+	centipedeDrawWriteCount: integer;
+	centipedeDrawWriteOverflow: boolean;
+	centipedeDrawWrites: array[1..CentipedeDrawWriteCapacity] of TCentipedeDrawWrite;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
+	if centipedeDrawCaptureEnabled then begin
+		if (Length(text) <> 1) or (centipedeDrawWriteCount >= CentipedeDrawWriteCapacity) then
+			centipedeDrawWriteOverflow := true
+		else begin
+			Inc(centipedeDrawWriteCount);
+			centipedeDrawWrites[centipedeDrawWriteCount].X := x;
+			centipedeDrawWrites[centipedeDrawWriteCount].Y := y;
+			centipedeDrawWrites[centipedeDrawWriteCount].Color := color;
+			centipedeDrawWrites[centipedeDrawWriteCount].TextLength := Length(text);
+			centipedeDrawWrites[centipedeDrawWriteCount].Character := Ord(text[1]);
+		end;
+	end;
 end;
 {$F-}
 var
 	output: text;
+
+procedure CaptureCentipedeCallback(elementId, statId: integer);
+begin
+	centipedeDrawWriteCount := 0;
+	centipedeDrawWriteOverflow := false;
+	centipedeDrawCaptureEnabled := true;
+	ElementDefs[elementId].TickProc(statId);
+	centipedeDrawCaptureEnabled := false;
+end;
 
 function FindSeed3(max1, value1, max2, value2, max3, value3: integer): longint;
 var
@@ -96,6 +127,8 @@ begin
 end;
 
 procedure PrintChain(labelText: string; seed: longint; draws: string);
+var
+	i: integer;
 begin
 	Write(output, labelText, ' seed ', seed, ' draws ', draws,
 		' count ', Board.StatCount);
@@ -114,13 +147,22 @@ begin
 			' ', Board.Stats[3].StepX, ' ', Board.Stats[3].StepY,
 			' ', Board.Stats[3].Leader, ' ', Board.Stats[3].Follower,
 			' ', Board.Stats[3].P1, ' ', Board.Stats[3].P2);
-	WriteLn(output, ' row ', Board.Tiles[8][10].Element, ' ', Board.Tiles[8][10].Color,
+	Write(output, ' row ', Board.Tiles[8][10].Element, ' ', Board.Tiles[8][10].Color,
 		' ', Board.Tiles[9][10].Element, ' ', Board.Tiles[9][10].Color,
 		' ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color,
 		' ', Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color,
 		' stat1-tile ', Board.Tiles[Board.Stats[1].X][Board.Stats[1].Y].Element, ' ',
 		Board.Tiles[Board.Stats[1].X][Board.Stats[1].Y].Color,
-		' seed-after ', RandSeed);
+		' seed-after ', RandSeed, ' writes ');
+	if centipedeDrawWriteOverflow then
+		Write(output, -1)
+	else begin
+		Write(output, centipedeDrawWriteCount);
+		for i := 1 to centipedeDrawWriteCount do
+			with centipedeDrawWrites[i] do
+				Write(output, ' ', X, ' ', Y, ' ', Color, ' ', TextLength, ' ', Character);
+	end;
+	WriteLn(output);
 end;
 
 procedure PrintAttack(labelText: string; caseId, drawCount: integer;
@@ -279,29 +321,29 @@ begin
 	Rewrite(output);
 	SetupCentipede(2, false);
 	RandSeed := chainSeed;
-	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_HEAD, 1);
 	PrintChain('follow', chainSeed, '0');
 	SetupCentipede(3, true);
 	RandSeed := reverseSeed;
-	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_HEAD, 1);
 	PrintChain('reverse', reverseSeed, '0 0 0');
 	SetupCentipede(3, true);
 	Board.Tiles[10][9].Element := E_EMPTY;
 	Board.Tiles[10][9].Color := $70;
 	RandSeed := reverseSeed;
-	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_HEAD, 1);
 	PrintChain('perpendicular-first-open', reverseSeed, '0 0 0');
 	SetupCentipede(3, true);
 	Board.Tiles[10][11].Element := E_EMPTY;
 	Board.Tiles[10][11].Color := $70;
 	RandSeed := reverseSeed;
-	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_HEAD, 1);
 	PrintChain('perpendicular-second-open', reverseSeed, '0 0 0');
 	SetupCentipede(1, true);
 	Board.Tiles[9][10].Element := E_EMPTY;
 	Board.Tiles[9][10].Color := $70;
 	RandSeed := reverseSeed;
-	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_HEAD, 1);
 	PrintChain('perpendicular-prior-open', reverseSeed, '0 0 0');
 	SetupCentipede(1, false);
 	RandSeed := 0;
@@ -309,22 +351,22 @@ begin
 	Board.Stats[1].Follower := -1;
 	Board.Tiles[10][10].Element := E_CENTIPEDE_SEGMENT;
 	Board.Tiles[10][10].Color := ElementDefs[E_CENTIPEDE_SEGMENT].Color;
-	ElementDefs[E_CENTIPEDE_SEGMENT].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_SEGMENT, 1);
 	PrintChain('segment-pending', RandSeed, '');
-	ElementDefs[E_CENTIPEDE_SEGMENT].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_SEGMENT, 1);
 	PrintChain('segment-head', RandSeed, '');
 	SetupCentipede(1, false);
 	Board.Stats[1].Leader := 0;
 	Board.Stats[1].Follower := -1;
 	Board.Tiles[10][10].Element := E_CENTIPEDE_SEGMENT;
 	Board.Tiles[10][10].Color := ElementDefs[E_CENTIPEDE_SEGMENT].Color;
-	ElementDefs[E_CENTIPEDE_SEGMENT].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_SEGMENT, 1);
 	PrintChain('segment-linked', RandSeed, '');
 	SetupCentipede(3, false);
 	Board.Stats[2].Follower := -1;
 	Board.Stats[3].Leader := -1;
 	RandSeed := chainSeed;
-	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_HEAD, 1);
 	PrintChain('detached-first-neighbor', chainSeed, '0');
 	SetupCentipede(3, false);
 	Board.Stats[2].Follower := -1;
@@ -336,7 +378,7 @@ begin
 	Board.Tiles[9][9].Element := E_CENTIPEDE_SEGMENT;
 	Board.Tiles[9][9].Color := ElementDefs[E_CENTIPEDE_SEGMENT].Color;
 	RandSeed := chainSeed;
-	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_HEAD, 1);
 	PrintChain('detached-second-neighbor', chainSeed, '0');
 	SetupCentipede(3, false);
 	Board.Stats[2].Follower := -1;
@@ -348,7 +390,7 @@ begin
 	Board.Tiles[9][11].Element := E_CENTIPEDE_SEGMENT;
 	Board.Tiles[9][11].Color := ElementDefs[E_CENTIPEDE_SEGMENT].Color;
 	RandSeed := chainSeed;
-	ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+	CaptureCentipedeCallback(E_CENTIPEDE_HEAD, 1);
 	PrintChain('detached-third-neighbor', chainSeed, '0');
 	Close(output);
 end.
