@@ -2448,7 +2448,8 @@
       "2026-11-30 E2-04: a fresh Turbo Pascal 5.5 Spinning Gun tick probe and production callback matched 7/7 traces and 84/84 fields, including the aimed no-axis/no-shot route. The focused runtime suite exited 0. Mapped the existing Spinning Gun routine, callback, and six frozen branch-site records; branch routes are labeled S where inferred from source expressions and fixed inputs. No acceptance IDs, integrated-fixture credit, clean-suite rerun, or blocker closure.",
       "E2-04 Centipede segment: the direct Turbo Pascal fixture and shared production callback match the pending, head-conversion, and linked-stat routes (3/3 segment cases, 114/114 fields); both existing segment branch rows now have source-mapped true/false outcomes. No new acceptance IDs, clean-suite or E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md.",
       "E2-04 Centipede Head: reused the five-row direct Pascal/production capture to map the Head routine and 14 existing branch rows, including follow and three-block reversal outcomes. The two Head rows match 76/76 fields; branch routes are source-derived where local booleans are not captured. No probe rerun, new acceptance IDs, E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md.",
-      "E2-04 Centipede Head: fresh Turbo Pascal player-attack cases with and without a linked follower matched the shared production callback (2/2 cases, 166/166 attack fields); the combined Centipede comparison passed 7/7 cases and 356/356 fields. Runtime compatibility exited 0. Branch outcomes are S where local Pascal booleans are not emitted. No acceptance IDs, integrated replay, clean-suite credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md."
+      "E2-04 Centipede Head: fresh Turbo Pascal player-attack cases with and without a linked follower matched the shared production callback (2/2 cases, 166/166 attack fields); the combined Centipede comparison passed 7/7 cases and 356/356 fields. Runtime compatibility exited 0. Branch outcomes are S where local Pascal booleans are not emitted. No acceptance IDs, integrated replay, clean-suite credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md.",
+      "E2-04 Centipede Head: a fresh deterministic P2=40 case exercises the true random-direction branch; Turbo Pascal and production match 8/8 cases and 451/451 fields, including 87/87 fields for the new route. RNG draws were 0, 6, and 2 with the expected Random(10), Random(10), Random(3) bounds. Runtime compatibility exited 0. No acceptance IDs, integrated replay, clean-suite credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7137,7 +7138,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "70af9fe38924e9359c8e856d123f030c6d654938",
+    "published_revision": "bab372534c2e26bc91fd9bb9951e92f4a27c50cf",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -13774,6 +13775,164 @@
         "unexplained_comparable_differences": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md",
         "scope_note": "The two player-attack routes now have direct D/DP state comparisons and S source-route attribution. The combined focused comparator includes the earlier five Centipede rows. This adds no new acceptance IDs, integrated replay or clean-suite credit, and E2-04 remains partial."
+      },
+      {
+        "id": "2026-11-30-e2-04-centipede-deviance-random",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementCentipedeHead P2 random-direction route (CENTIA3.OUT freshly compiled)",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "direct_pascal_program_runs": 4,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 8,
+        "cases_total": 8,
+        "fields_matched": 451,
+        "fields_total": 451,
+        "head_route_cases_matched": 3,
+        "head_route_cases_total": 3,
+        "head_route_fields_matched": 261,
+        "head_route_fields_total": 261,
+        "deviance_cases_matched": 1,
+        "deviance_cases_total": 1,
+        "deviance_fields_matched": 87,
+        "deviance_fields_total": 87,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -CentipedeTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "Fresh DOSBox-X sessions: compile the reconstructed engine units and CENTIPR.PAS with Turbo Pascal 5.5; run CENTIPR.EXE plus parameter cases 1, 2, and 3 as separate Pascal processes. The comparator checks five existing Head/Segment rows and three attack/deviation rows against the shared production Head callback.",
+        "source_revision": "9f2f1b80c25607ffc14b676014485cd04de5383c",
+        "source_tree_sha": "5498769f89038eff2271373892ee8ead381c4647",
+        "published_source_commit": "bab372534c2e26bc91fd9bb9951e92f4a27c50cf",
+        "published_revision": "bab372534c2e26bc91fd9bb9951e92f4a27c50cf",
+        "published_source_tree_sha": "5498769f89038eff2271373892ee8ead381c4647",
+        "publication_verified_through_github_integration": true,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "oracle_output": [
+          {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          {
+            "path": "build/pascal-compat-centipede-tick/CENTIA1.OUT",
+            "bytes": 246,
+            "sha256": "4DF31E049BEF71408C7919B142A90020F12CF3C482FBB52804A4CC9E219AE3A3",
+            "case": "attack-no-follower"
+          },
+          {
+            "path": "build/pascal-compat-centipede-tick/CENTIA2.OUT",
+            "bytes": 241,
+            "sha256": "5D382E7BC2071AC3F939E036820C0A969AD6911AB6DA1B344B082F87D80769E5",
+            "case": "attack-follower"
+          },
+          {
+            "path": "build/pascal-compat-centipede-tick/CENTIA3.OUT",
+            "bytes": 242,
+            "sha256": "7906EEC589B02159BEEE76E74992662CFD8B449E27E2D513336B27C6BC55CFDF",
+            "case": "deviance-random"
+          }
+        ],
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 217125,
+          "sha256": "D2336E8DF8D8B25A8D45169FD69F0A6410045BBD8BAF5DDB3AE741A084C59828"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_attack_capture_checks"
+        ],
+        "source_sha256": {
+          "reconstructed_ELEMENTS_PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "reconstructed_GAME_PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "zoo_elements_c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "CENTIPR_PAS": "6AF89F457300E29C652FB12CE396023122472172968960AAAEBB89EAEFBA91EA",
+          "compare_centipede_tick_js": "1BC0CC4B2B63D6477CA282B1D558E9CD21A515B517C4BF96E1141A7867C5FDFF",
+          "pascal_verify_ps1": "62E5AC6FFD109CFEFCD9670D9974F9DC34D2250A7C54866BB45C22064238446B",
+          "oop_movement_c": "4C5CBB09B9C1A0DD8EBE56E467E73EA0060BC3F32F167EFB8B46AA4BF90FBE21",
+          "runtime_run_js": "A13FA60DD3F8EBC234EA55A2D12D770F93704E949FB8157DDBDBA957E7A53158"
+        },
+        "mapped_source_cases": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-BR-ELEMENTS-0211",
+          "E2-04-BR-ELEMENTS-0255",
+          "E2-04-BR-ELEMENTS-0256"
+        ],
+        "branch_outcomes": {
+          "evidence_class": "S",
+          "local_branch_booleans_separately_instrumented": false,
+          "ELEMENTS.PAS:211": {
+            "true_cases": [
+              "deviance-random"
+            ],
+            "false_cases": [
+              "follow",
+              "reverse"
+            ]
+          },
+          "ELEMENTS.PAS:255": {
+            "true_cases": [
+              "attack-no-follower",
+              "attack-follower",
+              "deviance-random"
+            ],
+            "false_cases": [
+              "follow"
+            ]
+          },
+          "ELEMENTS.PAS:256": {
+            "true_cases": [
+              "attack-follower"
+            ],
+            "false_cases": [
+              "attack-no-follower",
+              "deviance-random"
+            ]
+          }
+        },
+        "source_route_results": {
+          "deviance_random": "P2=40; first two Random(10) draws are 0 and 6; the second makes 6*4<40 true; Random(3)=2 produces step (1,0), which reaches Player; no Random(2) call."
+        },
+        "staging_interventions": [
+          "The Pascal probe uses a deterministic board/stat setup, P2=40, RandSeed=0, and QuietWrite only for video output; reconstructed gameplay semantics are not patched.",
+          "After the callback, CaptureAttackRandoms replays the two Random(10) calls and the Random(3) call from seed 0, records the values/final callback seed, and restores the final seed; this case does not call Random(2)."
+        ],
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-BR-ELEMENTS-0211",
+          "E2-04-BR-ELEMENTS-0255",
+          "E2-04-BR-ELEMENTS-0256"
+        ],
+        "acceptance_case_status_changed": false,
+        "integrated_fixture_credit": 0,
+        "complete_clean_suite_credit": false,
+        "clean_suite_credit": false,
+        "release_blockers_closed_by_this_run": 0,
+        "unexplained_comparable_differences": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md",
+        "scope_note": "This focused run verifies one previously open source-derived branch route and rechecks the existing Head/Segment/attack comparison. It adds no acceptance IDs, integrated replay or clean-suite credit, and does not close E2-04."
       }
     ],
     "clean_verification_runs": [
@@ -13903,5 +14062,5 @@
       }
     ]
   },
-  "published_revision": "70af9fe38924e9359c8e856d123f030c6d654938"
+  "published_revision": "bab372534c2e26bc91fd9bb9951e92f4a27c50cf"
 }
