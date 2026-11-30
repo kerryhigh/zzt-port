@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-11-30 — `ElementMessageTimerTick`; source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`  
+**Most recent focused verification:** 2026-11-30 — `DrawPlayerSurroundings`; source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze` (2026-11-24)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1146**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1134**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,16 +84,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 47 | 3 | 173 |
+| Pascal routines | 223 | 48 | 3 | 172 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 179 | 12 | 800 |
+| Pascal branch sites | 991 | 190 | 12 | 789 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1146**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1134**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -518,7 +518,6 @@ Total unclassified source inventory entries: **1146**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-30 E2-04: expanded the Conveyor direct Pascal/production matrix to seven routes, including adjacent pushable Boulders. All 1,015 output fields and 53 ordered draw writes match; the 11 frozen branch-site rows now carry D/DP evidence references and source-derived outcome mappings. E2-04 remains open; no clean-suite or integrated replay credit was added.
 - 2026-11-30 E2-04: Duplicator/Pusher direct Pascal and production tick matrix passed 10/10 cases and 610/610 fields; seven branch rows were source-mapped, with the valid-board-unreachable stat-limit false route left partial. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04: added a Pusher route with an opposite-direction predecessor; all 11 Duplicator/Pusher Pascal/production cases and 671/671 fields pass. All four frozen Pusher branch rows are source-mapped. No acceptance ID, clean-suite, integrated-fixture credit, or blocker closure.
 - 2026-11-30 E2-04: reused the passing PusherDraw D/DP/P four-direction run and source-mapped all three frozen conditional rows. The production callback body is unchanged from the tested revision. No Pascal session, direct differential invocation, E2-10 fixture, or blocker closure was added.
@@ -526,6 +525,7 @@ Total unclassified source inventory entries: **1146**; explicitly excluded: **27
 - 2026-11-30 E2-04: reran the TigerTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Both routes and all 46 fields match; five frozen branch rows now carry source-to-route mappings, with two false outcomes still untested. No Pascal session, clean-suite, integrated fixture, acceptance closure, or blocker credit was added.
 - 2026-11-30 E2-04: reran the LionTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Five routes and all 155 fields match; all three frozen branch rows now map true/false paths from controlled setups and source-order RNG traces. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04: reran the MessageTimer production comparator against the current shared-engine capture, reusing both clean-run Pascal outputs. Seven routes matched 966/966 state fields and 157 ordered row writes / 642 event fields. Source mappings record both branch outcomes and the P2 byte-underflow routes; no Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.
+- 2026-11-30 E2-04: reran DrawPlayerSurroundings against the current production capture, reusing clean-run Pascal outputs. Seven cases match 77/77 RNG fields and 1,736 ordered cell writes / 6,958 event fields. Source mapping records loop extents, in/out-of-radius cells, and selected phase-1 routes; player DamageStat side effects are not captured, and phase/bounds/OOP branches remain open. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.
 
 ## Supplemental focused direct runs
 
@@ -580,5 +580,6 @@ Total unclassified source inventory entries: **1146**; explicitly excluded: **27
 - 2026-11-30 E2-04 `[ElementTigerTick]`: D+DP+S; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 2/2 cases and 46/46 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`; published [`45848243232bb9daba6bf2a97f9ce8ae91d7c9a1`](https://github.com/kerryhigh/zzt-port/commit/45848243232bb9daba6bf2a97f9ce8ae91d7c9a1); toolchain: TP not invoked; compiled-Pascal output reused; DOSBox-X not invoked; compiled-Pascal output reused; NDK/Clang 27.2.12479018 / Clang 18.0.3; production capture reused; Node v22.19.0; Python 3.13.7; manifest/report generation only; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md).
 - 2026-11-30 E2-04 `[ElementLionTick]`: D+DP+S; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 5/5 cases and 155/155 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`; published [`45848243232bb9daba6bf2a97f9ce8ae91d7c9a1`](https://github.com/kerryhigh/zzt-port/commit/45848243232bb9daba6bf2a97f9ce8ae91d7c9a1); toolchain: TP not invoked; compiled-Pascal output reused; DOSBox-X not invoked; compiled-Pascal output reused; NDK/Clang 27.2.12479018 / Clang 18.0.3; production capture reused; Node v22.19.0; Python 3.13.7; manifest/report generation only; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md).
 - 2026-11-30 E2-04 `[ElementMessageTimerTick]`: D+DP+S; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 7/7 cases and 1608/1608 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`; published [`45848243232bb9daba6bf2a97f9ce8ae91d7c9a1`](https://github.com/kerryhigh/zzt-port/commit/45848243232bb9daba6bf2a97f9ce8ae91d7c9a1); toolchain: TP 5.5; compiled output reused (not invoked); DOSBox-X 2026.10.01; compiled output reused (not invoked); NDK/Clang 27.2.12479018 / Clang 18.0.3; production capture reused; Node v22.19.0; Python 3.13.7; manifest/report generation only; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md).
+- 2026-11-30 E2-04 `[DrawPlayerSurroundings]`: D+DP+S; direct compiled-Pascal sessions 0/0 passed; direct differential invocations 1/1 passed; 7/7 cases and 7035/7035 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `ff2ecef7663d84cee403f4d29b021734ef1ab6a0`; published [`45848243232bb9daba6bf2a97f9ce8ae91d7c9a1`](https://github.com/kerryhigh/zzt-port/commit/45848243232bb9daba6bf2a97f9ce8ae91d7c9a1); toolchain: TP 5.5; compiled output reused (not invoked); DOSBox-X 2026.10.01; compiled output reused (not invoked); NDK/Clang 27.2.12479018 / Clang 18.0.3; production capture reused; Node v22.19.0; Python 3.13.7; manifest/report generation only; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

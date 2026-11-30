@@ -953,7 +953,8 @@
         "tools/runtime-compat/oop_movement.c::run_tiger_tick_capture_checks",
         "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
-        "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md",
+        "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -5189,12 +5190,60 @@
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:34",
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1266"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "metrics": {
+            "cases": 7,
+            "rng_fields_matched": 77,
+            "rng_fields_total": 77,
+            "cell_events_matched": 1736,
+            "cell_events_total": 1736,
+            "cell_event_fields_matched": 6958,
+            "cell_event_fields_total": 6958,
+            "combined_fields_matched": 7035,
+            "combined_fields_total": 7035,
+            "events_per_case": 248,
+            "event_overflow_cases": 0
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTAMMOTOUCH",
@@ -9647,17 +9696,18 @@
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:34",
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1266"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
-          "tools/pascal-compat/DRAWRNG.PAS",
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
           "tools/pascal-compat/compare-draw-surroundings-rng.js",
           "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
           "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
           "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
           "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
-          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
         ],
-        "verification_result": "Partial: seven seeded direct cases match 77/77 RNG fields and 1,736 ordered cell writes (6,958 event fields) against production. Other callers, contexts, and integrated draw behavior remain open.",
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings"
         ],
@@ -9666,32 +9716,38 @@
             {
               "path": "build/pascal-compat-verification/DRAWRNG.OUT",
               "bytes": 279,
-              "sha256": "67d816ab231ac99d29df8ebc467da6b29d2e17cef3d59701c4f700aee85e1005"
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
             },
             {
               "path": "build/pascal-compat-verification/DRAWCEL.OUT",
               "bytes": 21992,
-              "sha256": "ab2a9ba4641b9671d9e26a742a300e5c90568c827db0f134640b13c05cdd2f6d"
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
             }
           ],
           "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
           "comparison_class": "D+DP",
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
           "metrics": {
             "cases": 7,
             "rng_fields_matched": 77,
             "rng_fields_total": 77,
             "cell_events_matched": 1736,
+            "cell_events_total": 1736,
             "cell_event_fields_matched": 6958,
-            "cell_event_fields_total": 6958
-          }
+            "cell_event_fields_total": 6958,
+            "combined_fields_matched": 7035,
+            "combined_fields_total": 7035,
+            "events_per_case": 248,
+            "event_overflow_cases": 0
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTAMMOTOUCH",
@@ -24043,9 +24099,87 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1272",
         "source_text": "for ix := ((x - TORCH_DX) - 1) to ((x + TORCH_DX) + 1) do",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "false_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "true_iterations_per_case": 19,
+          "false_loop_exit_per_case": 1,
+          "x_values": [
+            21,
+            39
+          ],
+          "mapping_basis": "S maps the source loop bounds at x=30 with TORCH_DX=8; D/DP cell events match the rendered result."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1273",
@@ -24057,9 +24191,76 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1273",
         "source_text": "if (ix >= 1) and (ix <= BOARD_WIDTH) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "false_case_names": [],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "tested_ix_min": 21,
+          "tested_ix_max": 39,
+          "board_width": 60,
+          "mapping_basis": "S maps all ix values to in-board coordinates; no lower/upper bound false route is present."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1274",
@@ -24071,9 +24272,87 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1274",
         "source_text": "for iy := ((y - TORCH_DY) - 1) to ((y + TORCH_DY) + 1) do",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "false_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "true_iterations_per_case": 247,
+          "false_loop_exits_per_case": 19,
+          "y_values": [
+            6,
+            18
+          ],
+          "mapping_basis": "S maps the 13 y positions for each of 19 valid x positions; D/DP cell events match the rendered result."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1275",
@@ -24085,9 +24364,76 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1275",
         "source_text": "if (iy >= 1) and (iy <= BOARD_HEIGHT) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "false_case_names": [],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "tested_iy_min": 6,
+          "tested_iy_max": 18,
+          "board_height": 25,
+          "mapping_basis": "S maps all iy values to in-board coordinates; no lower/upper bound false route is present."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1277",
@@ -24099,9 +24445,84 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1277",
         "source_text": "if (bombPhase > 0) and ((Sqr(ix-x) + Sqr(iy-y)*2) < TORCH_DIST_SQR) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "false_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "radial_true_cells_per_case": 107,
+          "radial_false_cells_per_case": 140,
+          "bomb_phase": 1,
+          "mapping_basis": "S evaluates the weighted distance for every fixture coordinate. The bombPhase>0 operand is always true, so its false input is untested."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1278",
@@ -24113,9 +24534,74 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1278",
         "source_text": "if bombPhase = 1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "false_case_names": [],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "bomb_phase": 1,
+          "mapping_basis": "S maps the controlled bombPhase value; no non-1 phase takes the false route."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1279",
@@ -24127,9 +24613,79 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1279",
         "source_text": "if Length(ElementDefs[Element].ParamTextName) <> 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [],
+          "false_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "tested_elements": [
+            "E_PLAYER",
+            "E_SOLID",
+            "E_EMPTY"
+          ],
+          "param_text_name_length": 0,
+          "mapping_basis": "S derives empty ParamTextName from the reconstructed element definitions for the fixture's three element types; Object/Scroll is absent, so OOP-send is not exercised."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1281",
@@ -24141,9 +24697,74 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1281",
         "source_text": "if istat > 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [],
+          "false_case_names": [],
+          "not_reached_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "parent_branch": "E2-04-BR-ELEMENTS-1279",
+          "mapping_basis": "S: all tested element definitions have empty ParamTextName, so GetStatIdAt is not called."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1285",
@@ -24155,9 +24776,88 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1285",
         "source_text": "if ElementDefs[Element].Destructible or (Element = E_STAR) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "false_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "true_element": "E_PLAYER",
+          "false_elements": [
+            "E_SOLID",
+            "E_EMPTY"
+          ],
+          "player_stat_id": 0,
+          "side_effect_fields_compared": [],
+          "mapping_basis": "S maps ElementDefs[E_PLAYER].Destructible=true and the other tested types false; the probe captures cell writes but not health, message, stat, or sound effects."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1288",
@@ -24169,9 +24869,87 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1288",
         "source_text": "if (Element = E_EMPTY) or (Element = E_BREAKABLE) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "false_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "true_element": "E_EMPTY",
+          "false_elements": [
+            "E_PLAYER",
+            "E_SOLID"
+          ],
+          "initial_breakable_case": false,
+          "mapping_basis": "S maps the one in-radius Empty cell and the Solid/Player cells; output captures its Random(7) color and ordered writes. No initial Breakable case is present."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1294",
@@ -24183,9 +24961,75 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1294",
         "source_text": "if Element = E_BREAKABLE then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
+          "tools/pascal-compat/compare-draw-surroundings-rng.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+          "tools/pascal-compat/verify.ps1::DRAWRNG/DrawPlayerSurroundings",
+          "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
+          "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        ],
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "branch_outcome_mapping": {
+          "true_case_names": [],
+          "false_case_names": [],
+          "not_reached_case_names": [
+            "seed-0",
+            "seed-1",
+            "seed-2",
+            "seed-3",
+            "seed-4",
+            "seed-5",
+            "seed-7"
+          ],
+          "route_names_by_case_id": {
+            "draw-surroundings-seed-0": "seed-0",
+            "draw-surroundings-seed-1": "seed-1",
+            "draw-surroundings-seed-2": "seed-2",
+            "draw-surroundings-seed-3": "seed-3",
+            "draw-surroundings-seed-4": "seed-4",
+            "draw-surroundings-seed-5": "seed-5",
+            "draw-surroundings-seed-7": "seed-7"
+          },
+          "parent_branch": "E2-04-BR-ELEMENTS-1278",
+          "bomb_phase": 1,
+          "mapping_basis": "S: phase 1 takes the then arm; the outer else containing this Breakable test is not reached."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/DRAWRNG.OUT",
+              "bytes": 279,
+              "sha256": "67D816AB231AC99D29DF8EBC467DA6B29D2E17CEF3D59701C4F700AEE85E1005"
+            },
+            {
+              "path": "build/pascal-compat-verification/DRAWCEL.OUT",
+              "bytes": 21992,
+              "sha256": "AB2A9BA4641B9671D9E26A742A300E5C90568C827DB0F134640B13C05CDD2F6D"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "rng_fields_matched": 77,
+          "rng_fields_total": 77,
+          "cell_events_matched": 1736,
+          "cell_events_total": 1736,
+          "cell_event_fields_matched": 6958,
+          "cell_event_fields_total": 6958,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-1304",
