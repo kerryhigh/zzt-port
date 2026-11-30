@@ -13,7 +13,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 
 | Blocker | Status | Complete / total acceptance cases | Partial | Pending | Checklist coverage |
 |---|---:|---:|---:|---:|---:|
-| E2-01 | partial | 1/5 | 0 | 4 | 20.0% |
+| E2-01 | partial | 1/5 | 1 | 3 | 20.0% |
 | E2-02 | partial | 0/5 | 5 | 0 | 0.0% |
 | E2-03 | partial | 2/4 | 1 | 1 | 50.0% |
 | E2-04 | partial | 0/5 | 1 | 4 | 0.0% |
@@ -29,10 +29,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **16**; partial: **12**; pending: **26**; failing: **0**.
+- Passing/complete: **16**; partial: **13**; pending: **25**; failing: **0**.
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Acceptance cases without an evidence classification: **24**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **1134**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
@@ -518,7 +518,6 @@ Total unclassified source inventory entries: **1134**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-30 E2-04: reused the passing PusherDraw D/DP/P four-direction run and source-mapped all three frozen conditional rows. The production callback body is unchanged from the tested revision. No Pascal session, direct differential invocation, E2-10 fixture, or blocker closure was added.
 - 2026-11-30 E2-04: added a matching-StepX/mismatching-StepY Pusher predecessor route. The compiled-Pascal/production focused matrix now passes 12/12 cases and 732/732 fields; the four Pusher branch rows source-map both direction operands. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04: reran the TigerTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Both routes and all 46 fields match; five frozen branch rows now carry source-to-route mappings, with two false outcomes still untested. No Pascal session, clean-suite, integrated fixture, acceptance closure, or blocker credit was added.
 - 2026-11-30 E2-04: reran the LionTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Five routes and all 155 fields match; all three frozen branch rows now map true/false paths from controlled setups and source-order RNG traces. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.
@@ -526,6 +525,7 @@ Total unclassified source inventory entries: **1134**; explicitly excluded: **27
 - 2026-11-30 E2-04: reran DrawPlayerSurroundings against the current production capture, reusing clean-run Pascal outputs. Seven cases match 77/77 RNG fields and 1,736 ordered cell writes / 6,958 event fields. Source mapping records loop extents, in/out-of-radius cells, and selected phase-1 routes; player DamageStat side effects are not captured, and phase/bounds/OOP branches remain open. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04 BearTick: reused the existing direct compiled-Pascal output and matched six cases / 86 captured integers against the current production callback. Mapped the five frozen branch rows to true, false, and not-reached routes using controlled inputs and Pascal source order; branch predicates are not directly instrumented. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md
 - 2026-11-30 E2-04 SharkTick: reused the existing direct compiled-Pascal output and matched four routes / 124 captured integers against the current production callback. Mapped all three frozen branch rows to true, false, and not-reached routes using controlled inputs, RNG traces, and Pascal source order. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md
+- 2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. 181 routines still require shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md
 
 ## Supplemental focused direct runs
 

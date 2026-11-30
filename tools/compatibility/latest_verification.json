@@ -16553,8 +16553,61 @@
       "2026-11-30 E2-04: reran the MessageTimer production comparator against the current shared-engine capture, reusing both clean-run Pascal outputs. Seven routes matched 966/966 state fields and 157 ordered row writes / 642 event fields. Source mappings record both branch outcomes and the P2 byte-underflow routes; no Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.",
       "2026-11-30 E2-04: reran DrawPlayerSurroundings against the current production capture, reusing clean-run Pascal outputs. Seven cases match 77/77 RNG fields and 1,736 ordered cell writes / 6,958 event fields. Source mapping records loop extents, in/out-of-radius cells, and selected phase-1 routes; player DamageStat side effects are not captured, and phase/bounds/OOP branches remain open. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.",
       "2026-11-30 E2-04 BearTick: reused the existing direct compiled-Pascal output and matched six cases / 86 captured integers against the current production callback. Mapped the five frozen branch rows to true, false, and not-reached routes using controlled inputs and Pascal source order; branch predicates are not directly instrumented. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
-      "2026-11-30 E2-04 SharkTick: reused the existing direct compiled-Pascal output and matched four routes / 124 captured integers against the current production callback. Mapped all three frozen branch rows to true, false, and not-reached routes using controlled inputs, RNG traces, and Pascal source order. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
-    ]
+      "2026-11-30 E2-04 SharkTick: reused the existing direct compiled-Pascal output and matched four routes / 124 captured integers against the current production callback. Mapped all three frozen branch rows to true, false, and not-reached routes using controlled inputs, RNG traces, and Pascal source order. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
+      "2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. 181 routines still require shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md"
+    ],
+    "e2_01_routine_inventory_audit": {
+      "id": "2026-11-30-e2-01-routine-inventory-audit",
+      "date": "2026-11-30",
+      "blocker": "E2-01",
+      "acceptance_case": "E2-01-AC001",
+      "evidence_class": "S",
+      "result": "passed_for_enumeration_only",
+      "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
+      "exit_code": 0,
+      "root_revision": "36940c38e08eab518d910329fd40df27e7ef1b56",
+      "root_tree_sha": "48c7a8282932eb58f10483510875159df7a32666",
+      "inventory_revision": "engine-2.0-initial-freeze",
+      "source_units": 11,
+      "inventory_routine_records": 223,
+      "pascal_declaration_sites": 326,
+      "matched_declaration_sites": 326,
+      "missing_inventory_declarations": 0,
+      "stale_inventory_locations": 0,
+      "scope_status_counts": {
+        "excluded_presentation_adapter": 1,
+        "excluded_ui_presentation": 2,
+        "requires_shared_mapping_or_adapter_exclusion": 181,
+        "shared_engine_mapping_verified_for_captured_path": 32,
+        "shared_engine_mapping_verified_for_captured_routes": 2,
+        "shared_engine_mapping_verified_for_selected_callback_paths": 1,
+        "shared_mapping_present; callback verification remains partial": 1,
+        "shared_record_semantics_verified_platform_file_adapter_separate": 1,
+        "shared_table_semantics_verified_platform_file_adapter_separate": 1,
+        "shared_table_semantics_verified_prompt_ui_remains_frontend_adapter": 1
+      },
+      "scope_mapping_still_required": 181,
+      "source_sha256": {
+        "third_party/reconstruction-of-zzt/SRC/ZZT.PAS": "a7a836cacae96ed3b3657331114d55afd8d429cfd2f4084fac03762c6e2102ec",
+        "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS": "95f0f75261840f15297465e23a40f7c7df592292c810a53a4faa144ac318e1e0",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+        "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS": "7b36ff4a6c3f607db86bef210a7ed8a924b25fafa3acb13c5553702ce933bcea",
+        "third_party/reconstruction-of-zzt/SRC/KEYS.PAS": "6bd5176158956f69a1a33be087c12fbb51fa97c52ed7640e1ead34860e292173",
+        "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS": "9a24453f13ea86cf832719f204bef135b41a0fd6fed4c1d80657551516406378",
+        "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a",
+        "third_party/reconstruction-of-zzt/SRC/VIDEO.PAS": "79becdf46717af20002048c916a4f6274027f8ff6825dfebb0f012e778e601cc"
+      },
+      "pascal_oracle_invoked": false,
+      "production_behavior_invoked": false,
+      "evidence": "tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md",
+      "acceptance_status": "partial",
+      "acceptance_ids_added": [],
+      "blocker_closed": false,
+      "limitation": "This checks declaration enumeration only. Routine-to-production/test mappings and adapter scope decisions are incomplete."
+    }
   },
   "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1"
 }

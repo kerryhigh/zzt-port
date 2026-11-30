@@ -33,13 +33,16 @@
       "blocker": "E2-01",
       "kind": "acceptance_requirement",
       "requirement": "Produce a source-to-subsystem inventory mapping every routine in `ZZT.PAS`, `GAMEVARS.PAS`, `GAME.PAS`, `ELEMENTS.PAS`, `OOP.PAS`, `EDITOR.PAS`, `INPUT.PAS`, `KEYS.PAS`, `SOUNDS.PAS`, `TXTWIND.PAS`, and `VIDEO.PAS` to a shared production routine and at least one test, or mark it explicitly as an adapter/out of engine scope with the reason. Video/input adapters may be excluded; mutations and decisions implemented in shared code may not.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:145",
-      "status": "pending",
-      "evidence_class": null,
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:155",
+      "status": "partial",
+      "evidence_class": "S",
       "production_implementation": [],
-      "test_fixture": [],
+      "test_fixture": [
+        "tools/compatibility/audit_pascal_routine_inventory.py",
+        "tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md"
+      ],
       "oracle_output": null,
-      "verification_result": "pending",
+      "verification_result": "Partial S audit: a reproducible source check matched all 326 declaration locations (including forward declarations) to the 223 frozen routine records across the eleven listed Pascal units, with zero missing or stale locations. The inventory is enumerated; 181 routine records remain marked requires_shared_mapping_or_adapter_exclusion, so source-to-production/test mapping and explicit adapter decisions are incomplete. No D, DP, P, or I evidence is claimed.",
       "required_evidence_classes": [
         "S",
         "P"

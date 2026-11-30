@@ -8,6 +8,8 @@ Engine 2.0 means a stable, platform-independent implementation of the original Z
 
 This is a finite checklist. Close the blockers in [Release blockers](#release-blockers) and the final verification gate. Add a new mandatory requirement only when new evidence demonstrates a material compatibility defect; place other discoveries in [Optional future investigations](#optional-future-investigations). Do not expand this milestone for speculative completeness.
 
+The frozen machine-readable acceptance inventory contains 54 stable case IDs. Supplemental implementation checkboxes and evidence notes may track work within those cases, but they do not add release criteria; `COMPATIBILITY_PROGRESS.md` counts only the frozen inventory.
+
 ## Scope
 
 In scope: shared world and board state, simulation/tick rules, player and object behavior, ZZT-OOP, the game-state effects of normalized input and menu decisions, deterministic clock and random behavior, byte-level serialization, editor board mutations and `.BRD` operations, high-score data/ranking behavior, engine-produced text-cell writes, text-window semantics, and logical sound events.
@@ -150,7 +152,8 @@ Every blocker is mandatory. A blocker closes only with committed automated evide
 
 ### E2-01 — Shared engine boundary and source inventory — [~]
 
-- [ ] Produce a source-to-subsystem inventory mapping every routine in `ZZT.PAS`, `GAMEVARS.PAS`, `GAME.PAS`, `ELEMENTS.PAS`, `OOP.PAS`, `EDITOR.PAS`, `INPUT.PAS`, `KEYS.PAS`, `SOUNDS.PAS`, `TXTWIND.PAS`, and `VIDEO.PAS` to a shared production routine and at least one test, or mark it explicitly as an adapter/out of engine scope with the reason. Video/input adapters may be excluded; mutations and decisions implemented in shared code may not.
+- [~] Produce a source-to-subsystem inventory mapping every routine in `ZZT.PAS`, `GAMEVARS.PAS`, `GAME.PAS`, `ELEMENTS.PAS`, `OOP.PAS`, `EDITOR.PAS`, `INPUT.PAS`, `KEYS.PAS`, `SOUNDS.PAS`, `TXTWIND.PAS`, and `VIDEO.PAS` to a shared production routine and at least one test, or mark it explicitly as an adapter/out of engine scope with the reason. Video/input adapters may be excluded; mutations and decisions implemented in shared code may not.
+- **Partial source enumeration audit (S):** a reproducible declaration-to-inventory check matches all 326 procedure/function declaration sites to the 223 frozen routine records across the eleven listed units, with no missing or stale source locations. This verifies enumeration only: 181 routine records still require a shared implementation mapping or explicit adapter/out-of-scope decision. E2-01-AC001 remains partial. See [source routine inventory audit](tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md).
 - [x] Move `.BRD` record parsing and serialization into the shared LibZoo API (`zoo_editor_brd_*`); Android JNI calls it, and the serializer harness now compiles that same production source.
 - [ ] Move the remaining editor board mutations through platform-neutral APIs; frontend code may only adapt files, controls, prompts, and display. There must be one implementation of each shared semantic operation, with no frontend-specific duplicate game rules.
 - [ ] Keep one canonical test fixture/oracle path for both platform builds; no duplicated game rules or platform-specific engine fork.
