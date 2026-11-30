@@ -172,6 +172,7 @@ def main() -> None:
     evidence = runner.get("evidence_case_counts", {})
     misc = runner.get("other_suites", {})
     source = inv["source_inventory"]
+    branch_audit = runner.get("pascal_branch_inventory_audit", {})
     source_entries = [item for group in source.values() for item in group]
     explicitly_excluded = sum(1 for item in source_entries if item.get("scope_status", "").startswith("excluded_"))
     unclassified = sum(
@@ -339,6 +340,7 @@ def main() -> None:
     lines.extend([
         "",
         f"Total unclassified source inventory entries: **{unclassified}**; explicitly excluded: **{explicitly_excluded}**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.",
+        f"- Pascal branch lexical audit: **{branch_audit.get('executable_branch_lines', inv.get('summary', {}).get('branch_sites_executable', 'not audited'))}** executable branch lines; **{branch_audit.get('non_executable_records_excluded', inv.get('summary', {}).get('branch_sites_non_executable_excluded', 'not audited'))}** frozen non-code branch records excluded (comments: {inv.get('summary', {}).get('branch_comment_text_exclusions', 'not categorized')}; string literals: {inv.get('summary', {}).get('branch_string_text_exclusions', 'not categorized')}); unclassified: **{branch_audit.get('unclassified_non_executable_records', 'not recorded')}**; excluded without a comment/string token: **{branch_audit.get('unverified_exclusions', 'not recorded')}**; missing executable records: **{branch_audit.get('missing_executable_records', 'not recorded')}**; duplicate locations: **{branch_audit.get('duplicate_locations', 'not recorded')}**. This is source inventory accounting, not gameplay coverage.",
         "",
         "## Per-cycle integrated replay",
         "",

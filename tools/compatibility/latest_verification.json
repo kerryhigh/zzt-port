@@ -16680,7 +16680,8 @@
       "2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. At the time of that audit, 181 routines required shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md",
       "2026-11-30 E2-01: mapped all 11 frozen SOUNDS.PAS routines to shared logical sound code or explicit DOS/audio adapter exclusions, reusing existing D/DP probes. The source inventory re-audit still matches all 326/326 declaration sites and has 171 routine rows requiring mapping/exclusion. Selected SoundClearQueue stale-field routes are now compared; broader parser/producer routes remain open. No probes were rerun, no acceptance IDs changed, and no blocker closed.",
       "2026-11-30 E2-08: direct Turbo Pascal and production SoundClearQueue comparison passed 4/4 controlled states and 32/32 fields; the adjacent SoundQueue matrix passed 12/12 cases, 634/634 fields, and 538 active bytes. The runtime compatibility suite exited 0. E2-08-AC003 remains partial; no integrated fixture, clean-suite credit, acceptance-ID change, or blocker closure.",
-      "2026-11-30 E2-08: direct compiled-Pascal/production SoundParse comparison passed 27/27 grammar and boundary cases, 27/27 output lengths, and 382/382 parsed bytes (409/409 total fields). Runtime compatibility suite exited 0; no clean-suite or integrated-fixture credit, acceptance change, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md"
+      "2026-11-30 E2-08: direct compiled-Pascal/production SoundParse comparison passed 27/27 grammar and boundary cases, 27/27 output lengths, and 382/382 parsed bytes (409/409 total fields). Runtime compatibility suite exited 0; no clean-suite or integrated-fixture credit, acceptance change, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md",
+      "2026-11-30 E2-01 Pascal branch inventory: lexical masking found 954 executable branch lines; 37 of 991 frozen branch rows were comment/string false positives (29 comments, 8 strings). All 954 executable locations are represented once; zero missing, duplicate, stale, or unclassified rows. Kept all 54 mandatory acceptance IDs. Source-only accounting, no gameplay test, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -16784,6 +16785,55 @@
         "stale_inventory_locations": 0,
         "current_routines_requiring_mapping_or_exclusion": 171
       }
+    },
+    "pascal_branch_inventory_audit": {
+      "date": "2026-11-30",
+      "result": "passed",
+      "evidence_class": "S",
+      "scope": "Pascal branch source-location inventory accounting only",
+      "reference_source_directory": "third_party/reconstruction-of-zzt/SRC",
+      "reference_source_hash_manifest": "tools/compatibility/reference_source_hashes.sha256",
+      "tested_checkout_parent": "e468da42104357fe1958e6c01a9019a22283ca27",
+      "branch_keywords": [
+        "if",
+        "case",
+        "while",
+        "repeat",
+        "for"
+      ],
+      "lexical_regions_masked": [
+        "brace comments",
+        "nested (* *) comments",
+        "// comments",
+        "single-quoted strings"
+      ],
+      "executable_branch_lines": 954,
+      "frozen_branch_records": 991,
+      "non_executable_records_excluded": 37,
+      "comment_lines_excluded": 29,
+      "string_literal_lines_excluded": 8,
+      "unclassified_non_executable_records": 0,
+      "missing_executable_records": 0,
+      "stale_exclusion_records": 0,
+      "duplicate_locations": 0,
+      "mandatory_acceptance_cases_preserved": 54,
+      "acceptance_ids_added_or_removed": 0,
+      "direct_compiled_pascal_probes": 0,
+      "direct_pascal_production_comparisons": 0,
+      "behavioral_test_credit": 0,
+      "clean_suite_credit": false,
+      "integrated_replay_fixture_credit": 0,
+      "commands": [
+        "python tools/compatibility/audit_pascal_branch_inventory.py",
+        "python tools/compatibility/audit_pascal_branch_inventory.py --apply-confirmed-exclusions",
+        "python tools/compatibility/audit_pascal_branch_inventory.py",
+        "python -m unittest tools/compatibility/test_pascal_lexer.py",
+        "python -m py_compile tools/compatibility/pascal_lexer.py tools/compatibility/audit_pascal_branch_inventory.py tools/compatibility/freeze_inventory.py tools/compatibility/generate_progress.py",
+        "python tools/compatibility/generate_progress.py"
+      ],
+      "python_version": "3.13.7",
+      "evidence": "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md",
+      "unverified_exclusions": 0
     }
   }
 }

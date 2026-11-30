@@ -16,6 +16,8 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+from pascal_lexer import mask_pascal_comments_and_strings
+
 ROOT = Path(__file__).resolve().parents[2]
 CHECKLIST = ROOT / "ENGINE_2.0_CHECKLIST.md"
 OUT = ROOT / "tools/compatibility/acceptance_inventory.json"
@@ -134,7 +136,9 @@ def freeze() -> None:
         rel = path.relative_to(ROOT).as_posix()
         digest = sha256(path)
         hashes.append(f"{digest}  {rel}")
-        lines = path.read_text(encoding="latin-1").splitlines()
+        source = path.read_text(encoding="latin-1")
+        lines = source.splitlines()
+        branch_lines = mask_pascal_comments_and_strings(source).splitlines()
         routine_lines: dict[str, list[int]] = defaultdict(list)
         current = "<unit>"
         for n, line in enumerate(lines, 1):
@@ -142,8 +146,8 @@ def freeze() -> None:
             if rm:
                 current = rm.group(1)
                 routine_lines[current].append(n)
-            if BRANCH_RE.search(line):
-                kinds = [x.lower() for x in BRANCH_RE.findall(line)]
+            if BRANCH_RE.search(branch_lines[n - 1]):
+                kinds = [x.lower() for x in BRANCH_RE.findall(branch_lines[n - 1])]
                 branches.append({
                     "id": f"{blocker_for(unit)}-BR-{unit[:-4]}-{n:04d}",
                     "blocker": "E2-04" if unit == "ELEMENTS.PAS" else ("E2-05" if unit == "OOP.PAS" else blocker_for(unit)),
@@ -156,7 +160,7 @@ def freeze() -> None:
                     "test_fixture": [],
                     "verification_result": "unclassified",
                 })
-            if RANDOM_RE.search(line):
+            if RANDOM_RE.search(branch_lines[n - 1]):
                 rng_sites.append({
                     "id": f"E2-07-RNG-{unit[:-4]}-{n:04d}",
                     "blocker": "E2-07" if unit != "SOUNDS.PAS" else "E2-08",

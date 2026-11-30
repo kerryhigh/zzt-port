@@ -13646,9 +13646,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ZZT.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-01-BR-ZZT-0020",
@@ -13660,9 +13666,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ZZT.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-01-BR-ZZT-0036",
@@ -13842,9 +13854,15 @@
         "routine": "GameConfigure",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ZZT.PAS:190",
         "source_text": "Writeln('  Registered version -- Thank you for playing ZZT.');",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "string_literal"
       },
       {
         "id": "E2-02-BR-GAMEVARS-0019",
@@ -13856,9 +13874,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-02-BR-GAMEVARS-0020",
@@ -13870,9 +13894,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-03-BR-GAME-0019",
@@ -13884,9 +13914,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-03-BR-GAME-0020",
@@ -13898,9 +13934,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-03-BR-GAME-0121",
@@ -14921,9 +14963,15 @@
         "routine": "DisplayIOError",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:670",
         "source_text": "TextWindowAppend(textWindow, 'ZZT files or a bad disk.  If');",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "string_literal"
       },
       {
         "id": "E2-03-BR-GAME-0674",
@@ -14935,9 +14983,15 @@
         "routine": "DisplayIOError",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:674",
         "source_text": "TextWindowAppend(textWindow, 'for saving the game!');",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "string_literal"
       },
       {
         "id": "E2-03-BR-GAME-0687",
@@ -16963,9 +17017,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0020",
@@ -16977,9 +17037,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0065",
@@ -24662,15 +24728,17 @@
         "routine": "ElementTorchTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1175",
         "source_text": "DisplayMessage(200, 'Torch - used for lighting in the underground.');",
-        "evidence_class": "D+DP",
+        "evidence_class": "S",
         "test_fixture": [
-          "tools/pascal-compat/TORCHPR.PAS::ElementTorchTouch",
-          "tools/pascal-compat/compare-torch-touch.js",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
         ],
-        "verification_result": "partial: First-use displays the message and repeat bypasses it; message length is DP while exact text bytes are production-only (P). The remaining callback and interaction branches are not implied verified.",
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-29",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "string_literal"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1200",
@@ -26747,9 +26815,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-05-BR-OOP-0020",
@@ -26761,9 +26835,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-05-BR-OOP-0052",
@@ -27404,9 +27484,15 @@
         "routine": "OopFindLabel",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:274",
         "source_text": "{ if there is no target, we only check statId }",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-05-BR-OOP-0275",
@@ -27460,9 +27546,15 @@
         "routine": "OopFindLabel",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:293",
         "source_text": "{ if lookup target exists, there may be more stats }",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-05-BR-OOP-0294",
@@ -27964,9 +28056,15 @@
         "routine": "OopSend",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:492",
         "source_text": "{ If the statId passed is positive, the passed stat will always }",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-05-BR-OOP-0494",
@@ -27978,9 +28076,15 @@
         "routine": "OopSend",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:494",
         "source_text": "{ or not. ZZT uses positive stat IDs for labels sent by objects, }",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-05-BR-OOP-0495",
@@ -27992,9 +28096,15 @@
         "routine": "OopSend",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:495",
         "source_text": "{ and negative stat IDs for labels sent by in-world events (like }",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-05-BR-OOP-0497",
@@ -29351,9 +29461,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-09-BR-EDITOR-0020",
@@ -29365,9 +29481,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-09-BR-EDITOR-0053",
@@ -29771,9 +29893,15 @@
         "routine": "BoolToString",
         "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:303",
         "source_text": "PopupPromptString('New title for board:', Board.Name);",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "string_literal"
       },
       {
         "id": "E2-09-BR-EDITOR-0310",
@@ -30919,9 +31047,15 @@
         "routine": "EditorFloodFill",
         "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:817",
         "source_text": "i := 3; { Y position for text writing }",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-09-BR-EDITOR-0818",
@@ -31470,12 +31604,17 @@
         "routine": "HighScoresDisplay",
         "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:995",
         "source_text": "state.Title := 'High scores for ' + World.Info.Name;",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "Explicitly excluded UI-only presentation routine under E2-09; menu drawing and interaction are frontend concerns and are not counted as engine evidence.",
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
         "production_implementation": [],
         "oracle_output": null,
-        "scope_status": "excluded_ui_presentation"
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "string_literal"
       },
       {
         "id": "E2-09-BR-EDITOR-1028",
@@ -31591,12 +31730,17 @@
         "routine": "HighScoresAdd",
         "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1056",
         "source_text": "textWindow.Title := 'New high score for ' + World.Info.Name;",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "Explicitly excluded UI-only text-window content routine under E2-09; score-list presentation is not counted as engine evidence.",
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
         "production_implementation": [],
         "oracle_output": null,
-        "scope_status": "excluded_ui_presentation"
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "string_literal"
       },
       {
         "id": "E2-09-BR-EDITOR-1076",
@@ -31664,9 +31808,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-07-BR-INPUT-0020",
@@ -31678,9 +31828,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-07-BR-INPUT-0097",
@@ -31860,9 +32016,15 @@
         "routine": "InputCalibrateJoystick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:178",
         "source_text": "{ if calibration valid range -> successful }",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-07-BR-INPUT-0179",
@@ -32378,9 +32540,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/KEYS.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-07-BR-KEYS-0020",
@@ -32392,9 +32560,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/KEYS.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-08-BR-SOUNDS-0019",
@@ -32406,9 +32580,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-08-BR-SOUNDS-0020",
@@ -32420,9 +32600,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-08-BR-SOUNDS-0062",
@@ -32888,9 +33074,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-06-BR-TXTWIND-0020",
@@ -32902,9 +33094,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-06-BR-TXTWIND-0088",
@@ -33504,9 +33702,15 @@
         "routine": "TextWindowSelect",
         "source_location": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:357",
         "source_text": "TextWindowDrawTitle($1E, #174'Press ENTER for more info'#175);",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "string_literal"
       },
       {
         "id": "E2-06-BR-TXTWIND-0359",
@@ -34134,9 +34338,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/VIDEO.PAS:19",
         "source_text": "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-08-BR-VIDEO-0020",
@@ -34148,9 +34358,15 @@
         "routine": "<unit>",
         "source_location": "third_party/reconstruction-of-zzt/SRC/VIDEO.PAS:20",
         "source_text": "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/compatibility/audit_pascal_branch_inventory.py",
+          "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md"
+        ],
+        "verification_result": "Explicitly excluded as non-executable comment/string text by the position-preserving Pascal lexical audit; no behavioral test credit.",
+        "scope_status": "excluded_non_executable_text",
+        "scope_resolution": "The recorded branch keyword occurs only inside a Pascal comment or string literal; lexical masking leaves no executable branch token at this source line. This source-only exclusion makes no runtime compatibility claim.",
+        "non_executable_text_kind": "comment"
       },
       {
         "id": "E2-08-BR-VIDEO-0176",
@@ -38504,7 +38720,11 @@
     "rng_call_sites": 29,
     "editor_routines": 27,
     "input_paths": 11,
-    "all_source_inventory_entries_initially_unclassified": true
+    "all_source_inventory_entries_initially_unclassified": true,
+    "branch_sites_executable": 954,
+    "branch_sites_non_executable_excluded": 37,
+    "branch_comment_text_exclusions": 29,
+    "branch_string_text_exclusions": 8
   },
   "change_policy": "Frozen inventory. Regeneration is a reviewed compatibility-scope change; do not overwrite this artifact automatically."
 }
