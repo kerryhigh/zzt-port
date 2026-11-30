@@ -188,6 +188,23 @@ begin
 	WriteLn(output, 'bomb ', p1, ' ', Board.Stats[1].P1, ' ', Ord(ch));
 end;
 
+procedure CaptureSpinningGun(tick: integer);
+begin
+	SetupDraw(E_SPINNING_GUN, $0F, 0, 0, 1);
+	CurrentTick := tick;
+	ch := 0;
+	ElementDefs[E_SPINNING_GUN].DrawProc(10, 10, ch);
+	WriteLn(output, 'spinning ', tick, ' ', Ord(ch));
+end;
+
+procedure CaptureBlinkWall;
+begin
+	SetupDraw(E_BLINK_WALL, $0F, 0, 0, 1);
+	ch := 0;
+	ElementDefs[E_BLINK_WALL].DrawProc(10, 10, ch);
+	WriteLn(output, 'blink-wall ', Ord(ch));
+end;
+
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -260,6 +277,9 @@ begin
 	CaptureBomb(208);
 	CaptureBomb(255);
 	CaptureBomb(256);
+	for phase := 0 to 15 do
+		CaptureSpinningGun(phase);
+	CaptureBlinkWall;
 
 	Close(output);
 end.

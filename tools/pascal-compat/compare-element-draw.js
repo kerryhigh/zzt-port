@@ -87,6 +87,14 @@ for (const p1 of [-1, 0, 1, 2, 8, 207, 208, 255, 256]) {
   expectedRows.push(`bomb ${p1} ${storedP1} ${character}`);
   pascalValues.push(p1, storedP1, character);
 }
+const spinningGunChars = [24, 24, 26, 26, 25, 25, 27, 27];
+for (let tick = 0; tick < 16; tick++) {
+  const character = spinningGunChars[tick % 8];
+  expectedRows.push(`spinning ${tick} ${character}`);
+  pascalValues.push(tick, character);
+}
+expectedRows.push('blink-wall 206');
+pascalValues.push(206);
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 if (rows.length !== expectedRows.length) {
@@ -114,7 +122,7 @@ for (let i = 0; i < rows.length; i++) {
     }
   }
 
-  console.log('Turbo Pascal versus production element drawing: Star/Transporter/Player, Pusher directions, Duplicator, Object byte values/wrap, Bomb thresholds/byte wrap, and all Line neighbor masks match.');
+  console.log('Turbo Pascal versus production element drawing: Star/Transporter/Player, Pusher, Duplicator, Object, Bomb byte behavior, all Line masks, Spinning Gun phases, and Blink Wall glyph match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

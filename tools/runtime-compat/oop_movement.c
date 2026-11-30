@@ -99,7 +99,7 @@ static int pushable_touch_cell_event_overflow;
 #define PLAYER_GLYPH_CASE_COUNT 18
 #define PLAYER_GLYPH_WRITE_CAPACITY 4
 #define PLAYER_GLYPH_OUTPUT_COUNT ((PLAYER_GLYPH_PHASE_COUNT * 8) + 12 + 8 + 8 + 4)
-static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT + (4 * 2) + (6 * 2) + (7 * 2) + (16 * 2) + (9 * 3)];
+static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT + (4 * 2) + (6 * 2) + (7 * 2) + (16 * 2) + (9 * 3) + (16 * 2) + 1];
 static int16_t player_glyph_write_count;
 static int16_t player_glyph_write_events[PLAYER_GLYPH_WRITE_CAPACITY * 4];
 static int16_t object_tick_outputs[4 * 9];
@@ -2440,6 +2440,20 @@ int32_t run_element_draw_capture_checks(void) {
 		element_draw_outputs[index++] = state.board.stats[1].p1;
 		element_draw_outputs[index++] = ch;
 	}
+	for (player_case = 0; player_case < 16; player_case++) {
+		reset_movement_state("");
+		state.board.tiles[10][10].element = ZOO_E_SPINNING_GUN;
+		state.current_tick = player_case;
+		ch = 0;
+		zoo_element_defs[ZOO_E_SPINNING_GUN].draw_func(&state, 10, 10, &ch);
+		element_draw_outputs[index++] = player_case;
+		element_draw_outputs[index++] = ch;
+	}
+	reset_movement_state("");
+	state.board.tiles[10][10].element = ZOO_E_BLINK_WALL;
+	ch = 0;
+	zoo_element_defs[ZOO_E_BLINK_WALL].draw_func(&state, 10, 10, &ch);
+	element_draw_outputs[index++] = ch;
 	return index == (int16_t) (sizeof(element_draw_outputs) / sizeof(element_draw_outputs[0])) ? 0 : 1;
 }
 
