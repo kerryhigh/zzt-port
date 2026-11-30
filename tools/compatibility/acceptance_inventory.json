@@ -6099,53 +6099,57 @@
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_push"
         ],
         "test_fixture": [
-          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER/E_SLIDER_NS/E_SLIDER_EW].TouchProc",
           "tools/pascal-compat/compare-pushable-touch.js",
-          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly and clean-manifest PUSHTCH.OUT pin",
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md"
         ],
         "oracle_output": {
           "files": [
             {
               "path": "build/pascal-compat-pushable-touch/PUSHTCH.OUT",
-              "bytes": 373,
-              "sha256": "4DE63BE96375E4BE674735672E6325AB18B9BCAE4D57A104DFC63B9F6E799458",
-              "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch"
+              "bytes": 914,
+              "sha256": "6537C3C1AC374AEFA935D49C1B92656F9F9BD76BFD8EFDB747557A5CF6B969E8",
+              "produced_in_focused_run": "2026-11-29-e2-04-pushable-slider-axis"
             },
             {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 210066,
-              "sha256": "0D2E35565677FF8FC492AAAD75AA245C3A2BB64E2EEF0435AEFF15C41DBC6076"
+              "bytes": 210163,
+              "sha256": "27689260927C42E03B315E98F7AD5A0ACE3035B0537C6E127B9A91A3CB2E685B"
             }
           ],
-          "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch",
+          "produced_in_focused_run": "2026-11-29-e2-04-pushable-slider-axis",
           "comparison_class": "D+DP",
           "metrics": {
-            "cases_matched": 3,
-            "cases_total": 3,
-            "fields_matched": 123,
-            "fields_total": 123,
-            "production_effect_capture_cases": 3,
+            "cases_matched": 7,
+            "cases_total": 7,
+            "fields_matched": 301,
+            "fields_total": 301,
+            "production_effect_capture_cases": 7,
             "result": "passed"
           },
           "field_names": [
-            "input deltaX/deltaY and player X/Y",
-            "element and color for board tiles x=10..13 at y=10",
+            "case id, deltaX/deltaY, player X/Y",
+            "element and color for board cells x=10..13 at y=10 and (11,11)",
             "sound priority, playing flag, buffer length, and sound bytes 1..8",
             "ordered VideoWriteText X/Y/color/character events (up to four writes)"
           ],
           "routes": [
-            "open push",
-            "Solid-blocked push",
-            "recursive two-Boulder chain"
+            "Boulder open push",
+            "Boulder push blocked by Solid",
+            "recursive two-Boulder chain",
+            "north/south slider pushed horizontally (axis mismatch)",
+            "north/south slider pushed vertically (matching axis)",
+            "east/west slider pushed vertically (axis mismatch)",
+            "east/west slider pushed horizontally (matching axis)"
           ],
-          "production_effects": "Compared actual zoo_element_defs[ZOO_E_BOULDER].touch_func callback; includes resulting board cells, delta, priority-2 sound buffer, and ordered video writes."
+          "production_effects": "Actual production callbacks for Boulder and both slider orientations were invoked; captured board cells across two rows, delta values, priority-2 sound buffer, and ordered video writes."
         },
         "evidence_class": "D+DP+P",
-        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 3/3 routes and 123/123 recorded fields. Captured routes are an open push, Solid-blocked push, and recursive two-Boulder chain. Other pushable orientations, slider-only eligibility, transporter targets, destructible chains, board edges, and integrated player movement remain open.",
+        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 7/7 routes and 301/301 captured fields across Boulder push, Solid block, recursive Boulder chain, and matching/mismatching axes for north/south and east/west sliders. Transporter targets, destructible targets, board edges, other pushable elements, and integrated player movement remain open.",
         "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
@@ -6160,53 +6164,57 @@
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pushable_touch"
         ],
         "test_fixture": [
-          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER/E_SLIDER_NS/E_SLIDER_EW].TouchProc",
           "tools/pascal-compat/compare-pushable-touch.js",
-          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly and clean-manifest PUSHTCH.OUT pin",
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md"
         ],
         "oracle_output": {
           "files": [
             {
               "path": "build/pascal-compat-pushable-touch/PUSHTCH.OUT",
-              "bytes": 373,
-              "sha256": "4DE63BE96375E4BE674735672E6325AB18B9BCAE4D57A104DFC63B9F6E799458",
-              "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch"
+              "bytes": 914,
+              "sha256": "6537C3C1AC374AEFA935D49C1B92656F9F9BD76BFD8EFDB747557A5CF6B969E8",
+              "produced_in_focused_run": "2026-11-29-e2-04-pushable-slider-axis"
             },
             {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 210066,
-              "sha256": "0D2E35565677FF8FC492AAAD75AA245C3A2BB64E2EEF0435AEFF15C41DBC6076"
+              "bytes": 210163,
+              "sha256": "27689260927C42E03B315E98F7AD5A0ACE3035B0537C6E127B9A91A3CB2E685B"
             }
           ],
-          "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch",
+          "produced_in_focused_run": "2026-11-29-e2-04-pushable-slider-axis",
           "comparison_class": "D+DP",
           "metrics": {
-            "cases_matched": 3,
-            "cases_total": 3,
-            "fields_matched": 123,
-            "fields_total": 123,
-            "production_effect_capture_cases": 3,
+            "cases_matched": 7,
+            "cases_total": 7,
+            "fields_matched": 301,
+            "fields_total": 301,
+            "production_effect_capture_cases": 7,
             "result": "passed"
           },
           "field_names": [
-            "input deltaX/deltaY and player X/Y",
-            "element and color for board tiles x=10..13 at y=10",
+            "case id, deltaX/deltaY, player X/Y",
+            "element and color for board cells x=10..13 at y=10 and (11,11)",
             "sound priority, playing flag, buffer length, and sound bytes 1..8",
             "ordered VideoWriteText X/Y/color/character events (up to four writes)"
           ],
           "routes": [
-            "open push",
-            "Solid-blocked push",
-            "recursive two-Boulder chain"
+            "Boulder open push",
+            "Boulder push blocked by Solid",
+            "recursive two-Boulder chain",
+            "north/south slider pushed horizontally (axis mismatch)",
+            "north/south slider pushed vertically (matching axis)",
+            "east/west slider pushed vertically (axis mismatch)",
+            "east/west slider pushed horizontally (matching axis)"
           ],
-          "production_effects": "Compared actual zoo_element_defs[ZOO_E_BOULDER].touch_func callback; includes resulting board cells, delta, priority-2 sound buffer, and ordered video writes."
+          "production_effects": "Actual production callbacks for Boulder and both slider orientations were invoked; captured board cells across two rows, delta values, priority-2 sound buffer, and ordered video writes."
         },
         "evidence_class": "D+DP+P",
-        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 3/3 routes and 123/123 recorded fields. Captured routes are an open push, Solid-blocked push, and recursive two-Boulder chain. Other pushable orientations, slider-only eligibility, transporter targets, destructible chains, board edges, and integrated player movement remain open.",
+        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 7/7 routes and 301/301 captured fields across Boulder push, Solid block, recursive Boulder chain, and matching/mismatching axes for north/south and east/west sliders. Transporter targets, destructible targets, board edges, other pushable elements, and integrated player movement remain open.",
         "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
@@ -10093,15 +10101,15 @@
         ],
         "evidence_class": "D+DP+P",
         "test_fixture": [
-          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER/E_SLIDER_NS/E_SLIDER_EW].TouchProc",
           "tools/pascal-compat/compare-pushable-touch.js",
-          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly and clean-manifest PUSHTCH.OUT pin",
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md"
         ],
-        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 3/3 routes and 123/123 recorded fields. Captured routes are an open push, Solid-blocked push, and recursive two-Boulder chain. Other pushable orientations, slider-only eligibility, transporter targets, destructible chains, board edges, and integrated player movement remain open.",
+        "verification_result": "Partial: direct compiled-Pascal/production comparison matches 7/7 routes and 301/301 captured fields across Boulder push, Solid block, recursive Boulder chain, and matching/mismatching axes for north/south and east/west sliders. Transporter targets, destructible targets, board edges, other pushable elements, and integrated player movement remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pushable_touch"
         ],
@@ -10109,38 +10117,42 @@
           "files": [
             {
               "path": "build/pascal-compat-pushable-touch/PUSHTCH.OUT",
-              "bytes": 373,
-              "sha256": "4DE63BE96375E4BE674735672E6325AB18B9BCAE4D57A104DFC63B9F6E799458",
-              "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch"
+              "bytes": 914,
+              "sha256": "6537C3C1AC374AEFA935D49C1B92656F9F9BD76BFD8EFDB747557A5CF6B969E8",
+              "produced_in_focused_run": "2026-11-29-e2-04-pushable-slider-axis"
             },
             {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 210066,
-              "sha256": "0D2E35565677FF8FC492AAAD75AA245C3A2BB64E2EEF0435AEFF15C41DBC6076"
+              "bytes": 210163,
+              "sha256": "27689260927C42E03B315E98F7AD5A0ACE3035B0537C6E127B9A91A3CB2E685B"
             }
           ],
-          "produced_in_focused_run": "2026-11-29-e2-04-pushable-touch",
+          "produced_in_focused_run": "2026-11-29-e2-04-pushable-slider-axis",
           "comparison_class": "D+DP",
           "metrics": {
-            "cases_matched": 3,
-            "cases_total": 3,
-            "fields_matched": 123,
-            "fields_total": 123,
-            "production_effect_capture_cases": 3,
+            "cases_matched": 7,
+            "cases_total": 7,
+            "fields_matched": 301,
+            "fields_total": 301,
+            "production_effect_capture_cases": 7,
             "result": "passed"
           },
           "field_names": [
-            "input deltaX/deltaY and player X/Y",
-            "element and color for board tiles x=10..13 at y=10",
+            "case id, deltaX/deltaY, player X/Y",
+            "element and color for board cells x=10..13 at y=10 and (11,11)",
             "sound priority, playing flag, buffer length, and sound bytes 1..8",
             "ordered VideoWriteText X/Y/color/character events (up to four writes)"
           ],
           "routes": [
-            "open push",
-            "Solid-blocked push",
-            "recursive two-Boulder chain"
+            "Boulder open push",
+            "Boulder push blocked by Solid",
+            "recursive two-Boulder chain",
+            "north/south slider pushed horizontally (axis mismatch)",
+            "north/south slider pushed vertically (matching axis)",
+            "east/west slider pushed vertically (axis mismatch)",
+            "east/west slider pushed horizontally (matching axis)"
           ],
-          "production_effects": "Compared actual zoo_element_defs[ZOO_E_BOULDER].touch_func callback; includes resulting board cells, delta, priority-2 sound buffer, and ordered video writes."
+          "production_effects": "Actual production callbacks for Boulder and both slider orientations were invoked; captured board cells across two rows, delta values, priority-2 sound buffer, and ordered video writes."
         },
         "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
@@ -16579,15 +16591,15 @@
         "source_text": "if ((Element = E_SLIDER_NS) and (deltaX = 0)) or ((Element = E_SLIDER_EW) and (deltaY = 0))",
         "evidence_class": "D+DP",
         "test_fixture": [
-          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER/E_SLIDER_NS/E_SLIDER_EW].TouchProc",
           "tools/pascal-compat/compare-pushable-touch.js",
-          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly and clean-manifest PUSHTCH.OUT pin",
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md"
         ],
-        "verification_result": "Partial: the captured Boulder routes take the overall pushable eligibility path. Slider-only eligibility and the false outcome remain open."
+        "verification_result": "Both outcomes of the eligibility expression were directly compared: Boulder and matching-axis sliders proceed; non-pushable Solid recursion and mismatching slider axes do not. The four NS/EW axis combinations are covered. This source branch is covered for its enumerated alternatives; surrounding push semantics remain partial."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0902",
@@ -16601,15 +16613,15 @@
         "source_text": "if Board.Tiles[x + deltaX][y + deltaY].Element = E_TRANSPORTER then",
         "evidence_class": "D+DP",
         "test_fixture": [
-          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER/E_SLIDER_NS/E_SLIDER_EW].TouchProc",
           "tools/pascal-compat/compare-pushable-touch.js",
-          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly and clean-manifest PUSHTCH.OUT pin",
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md"
         ],
-        "verification_result": "Partial: only non-Transporter target routes were captured. Transporter special-case behavior remains open."
+        "verification_result": "Partial: all seven captured routes use non-Transporter targets. Transporter target dispatch and its effects remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0904",
@@ -16623,15 +16635,15 @@
         "source_text": "else if Board.Tiles[x + deltaX][y + deltaY].Element <> E_EMPTY then",
         "evidence_class": "D+DP",
         "test_fixture": [
-          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER/E_SLIDER_NS/E_SLIDER_EW].TouchProc",
           "tools/pascal-compat/compare-pushable-touch.js",
-          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly and clean-manifest PUSHTCH.OUT pin",
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md"
         ],
-        "verification_result": "Partial: Both non-empty recursion and Empty bypass routes are represented by the Solid, recursive Boulder, and open targets; other target classes remain open."
+        "verification_result": "Partial: Empty bypass and non-empty recursion outcomes are represented by open, Solid, and recursive Boulder cases; other target classes remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0907",
@@ -16659,15 +16671,15 @@
         "source_text": "if ElementDefs[Board.Tiles[x + deltaX][y + deltaY].Element].Walkable then",
         "evidence_class": "D+DP",
         "test_fixture": [
-          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER].TouchProc",
+          "tools/pascal-compat/PUSHTCH.PAS::ElementDefs[E_BOULDER/E_SLIDER_NS/E_SLIDER_EW].TouchProc",
           "tools/pascal-compat/compare-pushable-touch.js",
-          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly and clean-manifest PUSHTCH.OUT pin",
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md"
         ],
-        "verification_result": "Partial: Walkable Empty targets and the non-walkable Solid target were compared; other walkable element classes remain open."
+        "verification_result": "Partial: walkable Empty targets and non-walkable Solid targets were compared, including vertical slider movement; other walkable element classes remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0923",
