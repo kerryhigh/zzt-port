@@ -5151,12 +5151,52 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:797"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-spinning-blink-draw.md",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureBlinkWall"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2554,
+              "sha256": "86139C2CB2B7385DD9A38EF01BDEEA8C4B6CEDB831C39C553AB0CF64CA77DABE",
+              "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213238,
+              "sha256": "A9EA130B0FAE3B826EFE38C68D015EC8C50409374C0B29825635B2762F208735"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 1,
+            "fields_total": 1,
+            "result": "passed"
+          },
+          "field_names": [
+            "CP437 character byte"
+          ],
+          "routes": [
+            "fixed glyph 206"
+          ],
+          "production_effects": "The production ZOO_E_BLINK_WALL draw callback returned character byte 206."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: the direct callback capture and production draw callback both return character byte 206 in the tested valid-board context; broader callback contexts and integrated behavior remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBLINKWALLTICK",
@@ -6649,12 +6689,68 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:389"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-spinning-blink-draw.md",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureSpinningGun"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2554,
+              "sha256": "86139C2CB2B7385DD9A38EF01BDEEA8C4B6CEDB831C39C553AB0CF64CA77DABE",
+              "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213238,
+              "sha256": "A9EA130B0FAE3B826EFE38C68D015EC8C50409374C0B29825635B2762F208735"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 16,
+            "cases_total": 16,
+            "fields_matched": 32,
+            "fields_total": 32,
+            "result": "passed"
+          },
+          "field_names": [
+            "CurrentTick",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "tick 0 -> character byte 24",
+            "tick 1 -> character byte 24",
+            "tick 2 -> character byte 26",
+            "tick 3 -> character byte 26",
+            "tick 4 -> character byte 25",
+            "tick 5 -> character byte 25",
+            "tick 6 -> character byte 27",
+            "tick 7 -> character byte 27",
+            "tick 8 -> character byte 24",
+            "tick 9 -> character byte 24",
+            "tick 10 -> character byte 26",
+            "tick 11 -> character byte 26",
+            "tick 12 -> character byte 25",
+            "tick 13 -> character byte 25",
+            "tick 14 -> character byte 27",
+            "tick 15 -> character byte 27"
+          ],
+          "production_effects": "The production ZOO_E_SPINNING_GUN draw callback matched all eight modulo phases twice."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: all eight ElementSpinningGunDraw CurrentTick modulo-8 arms match production across ticks 0..15 (16 cases, 32 fields); other callback contexts and integrated behavior remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTSPINNINGGUNTICK",
@@ -8864,9 +8960,51 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:797"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-spinning-blink-draw.md",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureBlinkWall"
+        ],
+        "verification_result": "Partial: the direct callback capture and production draw callback both return character byte 206 in the tested valid-board context; broader callback contexts and integrated behavior remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2554,
+              "sha256": "86139C2CB2B7385DD9A38EF01BDEEA8C4B6CEDB831C39C553AB0CF64CA77DABE",
+              "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213238,
+              "sha256": "A9EA130B0FAE3B826EFE38C68D015EC8C50409374C0B29825635B2762F208735"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 1,
+            "fields_total": 1,
+            "result": "passed"
+          },
+          "field_names": [
+            "CP437 character byte"
+          ],
+          "routes": [
+            "fixed glyph 206"
+          ],
+          "production_effects": "The production ZOO_E_BLINK_WALL draw callback returned character byte 206."
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBLINKWALLTICK",
@@ -10993,9 +11131,67 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:389"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-spinning-blink-draw.md",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureSpinningGun"
+        ],
+        "verification_result": "Partial: all eight ElementSpinningGunDraw CurrentTick modulo-8 arms match production across ticks 0..15 (16 cases, 32 fields); other callback contexts and integrated behavior remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2554,
+              "sha256": "86139C2CB2B7385DD9A38EF01BDEEA8C4B6CEDB831C39C553AB0CF64CA77DABE",
+              "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213238,
+              "sha256": "A9EA130B0FAE3B826EFE38C68D015EC8C50409374C0B29825635B2762F208735"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 16,
+            "cases_total": 16,
+            "fields_matched": 32,
+            "fields_total": 32,
+            "result": "passed"
+          },
+          "field_names": [
+            "CurrentTick",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "tick 0 -> character byte 24",
+            "tick 1 -> character byte 24",
+            "tick 2 -> character byte 26",
+            "tick 3 -> character byte 26",
+            "tick 4 -> character byte 25",
+            "tick 5 -> character byte 25",
+            "tick 6 -> character byte 27",
+            "tick 7 -> character byte 27",
+            "tick 8 -> character byte 24",
+            "tick 9 -> character byte 24",
+            "tick 10 -> character byte 26",
+            "tick 11 -> character byte 26",
+            "tick 12 -> character byte 25",
+            "tick 13 -> character byte 25",
+            "tick 14 -> character byte 27",
+            "tick 15 -> character byte 27"
+          ],
+          "production_effects": "The production ZOO_E_SPINNING_GUN draw callback matched all eight modulo phases twice."
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTSPINNINGGUNTICK",
@@ -15983,9 +16179,67 @@
         "routine": "ElementSpinningGunDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:391",
         "source_text": "case CurrentTick mod 8 of",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-spinning-blink-draw.md",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureSpinningGun"
+        ],
+        "verification_result": "All eight CurrentTick mod 8 case arms are exercised twice in direct compiled Pascal and match the corresponding production glyph.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2554,
+              "sha256": "86139C2CB2B7385DD9A38EF01BDEEA8C4B6CEDB831C39C553AB0CF64CA77DABE",
+              "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213238,
+              "sha256": "A9EA130B0FAE3B826EFE38C68D015EC8C50409374C0B29825635B2762F208735"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-spinning-blink-draw",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 16,
+            "cases_total": 16,
+            "fields_matched": 32,
+            "fields_total": 32,
+            "result": "passed"
+          },
+          "field_names": [
+            "CurrentTick",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "tick 0 -> character byte 24",
+            "tick 1 -> character byte 24",
+            "tick 2 -> character byte 26",
+            "tick 3 -> character byte 26",
+            "tick 4 -> character byte 25",
+            "tick 5 -> character byte 25",
+            "tick 6 -> character byte 27",
+            "tick 7 -> character byte 27",
+            "tick 8 -> character byte 24",
+            "tick 9 -> character byte 24",
+            "tick 10 -> character byte 26",
+            "tick 11 -> character byte 26",
+            "tick 12 -> character byte 25",
+            "tick 13 -> character byte 25",
+            "tick 14 -> character byte 27",
+            "tick 15 -> character byte 27"
+          ],
+          "production_effects": "The production ZOO_E_SPINNING_GUN draw callback matched all eight modulo phases twice."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0404",
