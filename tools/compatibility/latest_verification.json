@@ -6992,7 +6992,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "b6eea2b7e0bf6c156e2e98f029438d5832d01fa2",
+    "published_revision": "310192a37ea76316cc5f548c5cb4bc398b4f862d",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -16525,10 +16525,10 @@
           "tools/runtime-compat/verify.ps1": "11ea8bb90671f01259bd12b104d0131da74d8cfa6adabf82a57156c6c6e8b4f4",
           "tools/pascal-compat/verify.ps1": "0111a7ed030b6b506cd0fb7ebf56708f627a47c8b0757905073e1453981cb249"
         },
-        "published_source_commit": null,
-        "published_source_tree_sha": null,
-        "publication_verified_through_github_integration": false,
-        "published_revision": null,
+        "published_source_commit": "310192a37ea76316cc5f548c5cb4bc398b4f862d",
+        "published_source_tree_sha": "802e267172fdb9010b74963b48c38e5bf0980ae5",
+        "publication_verified_through_github_integration": true,
+        "published_revision": "310192a37ea76316cc5f548c5cb4bc398b4f862d",
         "acceptance_ids_changed": [],
         "integrated_fixture_credit": 0,
         "clean_suite_credit": false,
