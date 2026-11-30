@@ -6992,7 +6992,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "7ff7f54851f0ced96243b70e51ffb937e457c310",
+    "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -15266,6 +15266,130 @@
         "release_blockers_closed_by_this_run": 0,
         "unexplained_compatibility_mismatches": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+      },
+      {
+        "id": "2026-11-30-e2-04-pusher-step-y-predicate",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementDuplicatorTick + ElementPusherTick",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_program_runs": 1,
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 12,
+        "cases_total": 12,
+        "fields_matched": 732,
+        "fields_total": 732,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "Full production runtime compatibility suite invoked by tools/pascal-compat/verify.ps1; exit 0.",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PusherDuplicatorTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "The focused runner rebuilt the reconstructed Pascal engine units, compiled and ran PUSHDUP.PAS in DOSBox-X, ran the production runtime compatibility suite, compared all eight Duplicator and four Pusher routes, and checked the deterministic output pin. The added route keeps predecessor StepX equal while making StepY differ; no Pascal gameplay semantics were modified.",
+        "source_revision": "ff2ecef7663d84cee403f4d29b021734ef1ab6a0",
+        "source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011",
+        "published_source_commit": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1",
+        "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1",
+        "published_source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011",
+        "publication_verified_through_github_integration": true,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018",
+          "android_clang": "18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-pusher-duplicator-tick/PUSHDUP.OUT",
+          "bytes": 2065,
+          "sha256": "ded01f42d93a1b654294af93ff1bbfab444f7f7f13156f368aa97fb63f87f3cc",
+          "expected_pin": {
+            "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+            "bytes": 2065,
+            "sha256": "ded01f42d93a1b654294af93ff1bbfab444f7f7f13156f368aa97fb63f87f3cc",
+            "git_blob_sha": "34dcc9f3ecc6cf0e4c5e681b0e10b909d1e4af90",
+            "matched": true
+          },
+          "cases_matched": 12,
+          "cases_total": 12,
+          "fields_matched": 732,
+          "fields_total": 732,
+          "comparison_class": "D+DP",
+          "prior_eleven_rows_unchanged": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 220899,
+          "sha256": "7bdb4c2b6e9c6d71c6375cf7ad2c55fe7a54d452b1f3d2692879ff3b301a8e87"
+        },
+        "source_sha256": {
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "third_party/libzoo/src/libzoo/zoo_callstack.c": "B4B6BCE17D8798E257D9EE002D19B1E0DCB61288D7650630A6404A639604873A",
+          "tools/pascal-compat/PUSHDUP.PAS": "17B7D375D1490F364DF1A23696C18A79266B6E5A172D55C0AF0882C6CCCD0EFF",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js": "C83D8207B3AE21CDC5389B76E3C50BCC5858030712B95791F4624B68F2BE9480",
+          "tools/pascal-compat/verify.ps1": "BECC208AAA366A429D0A26F51F35E0A65B51103562F2BA4147C3BD52B1E31EAB",
+          "tools/runtime-compat/oop_movement.c": "DA62137748FF118C9EA2FEEA2569027301635BE0D4EFE905C180B60C75013607",
+          "tools/runtime-compat/verify.ps1": "F679715577FC9F4AC83267D70870AFD3B679E5256503F641F365D3B96EECE6B8",
+          "tools/pascal-compat/PUSHDUP-TICK.EXPECTED": "DED01F42D93A1B654294AF93FF1BBFAB444F7F7F13156F368AA97FB63F87F3CC"
+        },
+        "branch_site_outcomes": {
+          "E2-04-BR-ELEMENTS-1146": {
+            "true_case_names": [
+              "same-direction-recursive-chain",
+              "solid-blocked-chain",
+              "opposite-StepX-predecessor",
+              "matching-StepX-mismatching-StepY-predecessor"
+            ],
+            "false_case_names": [
+              "same-direction-recursive-chain"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-1153": {
+            "true_case_names": [
+              "same-direction-recursive-chain",
+              "opposite-StepX-predecessor",
+              "matching-StepX-mismatching-StepY-predecessor"
+            ],
+            "false_case_names": [
+              "solid-blocked-chain"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-1157": {
+            "true_case_names": [
+              "same-direction-recursive-chain",
+              "opposite-StepX-predecessor",
+              "matching-StepX-mismatching-StepY-predecessor"
+            ],
+            "false_case_names": [
+              "same-direction-recursive-chain"
+            ]
+          },
+          "E2-04-BR-ELEMENTS-1159": {
+            "true_case_names": [
+              "same-direction-recursive-chain"
+            ],
+            "false_case_names": [
+              "opposite-StepX-predecessor",
+              "matching-StepX-mismatching-StepY-predecessor"
+            ]
+          },
+          "mapping_basis": "S maps fixture values to Pascal source predicates; the direct output capture is D+DP and does not instrument Pascal boolean branches."
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "coverage_limitation": "Focused callback cases only; no ordered display-write check, integrated gameplay, clean-suite credit, E2-10 fixture credit, acceptance-case closure, or blocker closure. The MAX_STAT + 24 false path remains valid-board unreachable and source-derived.",
+        "source_revision_note": "Local tested commit ff2ecef7663d84cee403f4d29b021734ef1ab6a0 and published GitHub mirror commit 45848243232bb9daba6bf2a97f9ce8ae91d7c9a1 have identical tree 4e64111ffea8955d254ccf5d062990dc911ec011; commit IDs differ because the GitHub connector created a mirror commit."
       }
     ],
     "clean_verification_runs": [
@@ -15399,8 +15523,9 @@
       "2026-11-30 E2-04: expanded the Conveyor direct Pascal/production matrix to seven routes, including adjacent pushable Boulders. All 1,015 output fields and 53 ordered draw writes match; the 11 frozen branch-site rows now carry D/DP evidence references and source-derived outcome mappings. E2-04 remains open; no clean-suite or integrated replay credit was added.",
       "2026-11-30 E2-04: Duplicator/Pusher direct Pascal and production tick matrix passed 10/10 cases and 610/610 fields; seven branch rows were source-mapped, with the valid-board-unreachable stat-limit false route left partial. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure.",
       "2026-11-30 E2-04: added a Pusher route with an opposite-direction predecessor; all 11 Duplicator/Pusher Pascal/production cases and 671/671 fields pass. All four frozen Pusher branch rows are source-mapped. No acceptance ID, clean-suite, integrated-fixture credit, or blocker closure.",
-      "2026-11-30 E2-04: reused the passing PusherDraw D/DP/P four-direction run and source-mapped all three frozen conditional rows. The production callback body is unchanged from the tested revision. No Pascal session, direct differential invocation, E2-10 fixture, or blocker closure was added."
+      "2026-11-30 E2-04: reused the passing PusherDraw D/DP/P four-direction run and source-mapped all three frozen conditional rows. The production callback body is unchanged from the tested revision. No Pascal session, direct differential invocation, E2-10 fixture, or blocker closure was added.",
+      "2026-11-30 E2-04: added a matching-StepX/mismatching-StepY Pusher predecessor route. The compiled-Pascal/production focused matrix now passes 12/12 cases and 732/732 fields; the four Pusher branch rows source-map both direction operands. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure."
     ]
   },
-  "published_revision": "7ff7f54851f0ced96243b70e51ffb937e457c310"
+  "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1"
 }
