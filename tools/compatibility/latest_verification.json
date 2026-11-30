@@ -16099,6 +16099,192 @@
         "clean_suite_credit": false,
         "coverage_limitation": "Selected seven center-of-board phase-1 cases only. Board-edge bounds, phase 0 and non-1 phases, text-bearing Object/Scroll OOP sends, initially Breakable targets, and full player-damage state are not covered. No new Pascal session, runtime-suite rerun, integrated replay, acceptance completion, clean-suite credit, or blocker closure.",
         "source_revision_note": "The direct Pascal outputs are reused from clean-suite source c785d2a46b359879cbfacc6fda45af4d128beb6d; current production capture comes from tested engine source ff2ecef7663d84cee403f4d29b021734ef1ab6a0, tree 4e64111ffea8955d254ccf5d062990dc911ec011."
+      },
+      {
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC003",
+        "routine": "ElementBearTick",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_output_reused_from_existing_direct_probe": "2026-11-29-e2-04-bear-attack-branches",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 6,
+        "cases_total": 6,
+        "fields_matched": 86,
+        "fields_total": 86,
+        "behavior_fields_matched": 80,
+        "behavior_fields_total": 80,
+        "case_identifier_fields_matched": 6,
+        "case_identifier_fields_total": 6,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-04-pusher-step-y-predicate",
+        "differential_exit_code": 0,
+        "command": "node tools/pascal-compat/compare-bear-tick.js build/pascal-compat-bear-tick/BEARPROB.OUT build/runtime-compatibility/oop_movement.wasm",
+        "direct_pascal_invocation": "No Pascal invocation in this recheck. The existing direct compiled-Pascal BEARPROB.OUT is reused; one current-production comparator invocation compares its six cases.",
+        "source_revision": "ff2ecef7663d84cee403f4d29b021734ef1ab6a0",
+        "source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011",
+        "published_source_commit": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1",
+        "published_source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011",
+        "publication_verified_through_github_integration": true,
+        "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1",
+        "toolchain": {
+          "turbo_pascal": "5.5; compiled output reused, not invoked",
+          "dosbox_x_file_version": "2022.09.0; compiled output reused, not invoked",
+          "android_ndk": "27.2.12479018 / Clang 18.0.3; production capture reused",
+          "node": "v22.19.0",
+          "python": "3.13.7; manifest/report generation only"
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-bear-tick/BEARPROB.OUT",
+          "bytes": 213,
+          "sha256": "71C26A7DF8C80237BE52AEB887C23397D3508D7E3364144CE3B1C6BF91846A1C",
+          "produced_by_existing_direct_run": "2026-11-29-e2-04-bear-attack-branches",
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
+          },
+          "metrics": {
+            "cases": 6,
+            "behavior_fields_matched": 80,
+            "behavior_fields_total": 80,
+            "case_identifier_fields_matched": 6,
+            "case_identifier_fields_total": 6,
+            "combined_fields_matched": 86,
+            "combined_fields_total": 86
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
+        },
+        "branch_site_outcomes": {
+          "E2-04-BR-ELEMENTS-0171": {
+            "true_case_names": [
+              "horizontal_first",
+              "range_stop",
+              "solid_block",
+              "player_attack_nonlethal",
+              "breakable_attack"
+            ],
+            "false_case_names": [
+              "aligned_vertical"
+            ],
+            "not_reached_case_names": [],
+            "mapping_basis": "S: controlled X coordinates map X <> Player.X; direct Pascal and production outputs match.",
+            "route_names_by_case_id": {
+              "bear-tick-1": "horizontal_first",
+              "bear-tick-2": "aligned_vertical",
+              "bear-tick-3": "range_stop",
+              "bear-tick-4": "solid_block",
+              "bear-tick-5": "player_attack_nonlethal",
+              "bear-tick-6": "breakable_attack"
+            }
+          },
+          "E2-04-BR-ELEMENTS-0172": {
+            "true_case_names": [
+              "horizontal_first",
+              "solid_block",
+              "player_attack_nonlethal",
+              "breakable_attack"
+            ],
+            "false_case_names": [
+              "range_stop"
+            ],
+            "not_reached_case_names": [
+              "aligned_vertical"
+            ],
+            "mapping_basis": "S: P1=0 and Y separation 0 or 3 take true; range_stop uses P1=6 and Y separation 3, above threshold 2; aligned_vertical skips this nested test.",
+            "route_names_by_case_id": {
+              "bear-tick-1": "horizontal_first",
+              "bear-tick-2": "aligned_vertical",
+              "bear-tick-3": "range_stop",
+              "bear-tick-4": "solid_block",
+              "bear-tick-5": "player_attack_nonlethal",
+              "bear-tick-6": "breakable_attack"
+            }
+          },
+          "E2-04-BR-ELEMENTS-0178": {
+            "true_case_names": [
+              "aligned_vertical"
+            ],
+            "false_case_names": [
+              "range_stop"
+            ],
+            "not_reached_case_names": [
+              "horizontal_first",
+              "solid_block",
+              "player_attack_nonlethal",
+              "breakable_attack"
+            ],
+            "mapping_basis": "S: aligned_vertical reaches the X-distance test after X equality; range_stop has X separation 5 and threshold 2; other X-different routes jump to Movement first.",
+            "route_names_by_case_id": {
+              "bear-tick-1": "horizontal_first",
+              "bear-tick-2": "aligned_vertical",
+              "bear-tick-3": "range_stop",
+              "bear-tick-4": "solid_block",
+              "bear-tick-5": "player_attack_nonlethal",
+              "bear-tick-6": "breakable_attack"
+            }
+          },
+          "E2-04-BR-ELEMENTS-0188": {
+            "true_case_names": [
+              "horizontal_first",
+              "aligned_vertical"
+            ],
+            "false_case_names": [
+              "range_stop",
+              "solid_block",
+              "player_attack_nonlethal",
+              "breakable_attack"
+            ],
+            "not_reached_case_names": [],
+            "mapping_basis": "S: destination elements are Empty, Bear (zero-delta range stop), Solid, Player, and Breakable respectively; only Empty destinations are walkable.",
+            "route_names_by_case_id": {
+              "bear-tick-1": "horizontal_first",
+              "bear-tick-2": "aligned_vertical",
+              "bear-tick-3": "range_stop",
+              "bear-tick-4": "solid_block",
+              "bear-tick-5": "player_attack_nonlethal",
+              "bear-tick-6": "breakable_attack"
+            }
+          },
+          "E2-04-BR-ELEMENTS-0190": {
+            "true_case_names": [
+              "player_attack_nonlethal",
+              "breakable_attack"
+            ],
+            "false_case_names": [
+              "range_stop",
+              "solid_block"
+            ],
+            "not_reached_case_names": [
+              "horizontal_first",
+              "aligned_vertical"
+            ],
+            "mapping_basis": "S: controlled destination elements map the compound Player-or-Breakable condition after the non-walkable check; the expression internal short-circuit is not instrumented.",
+            "route_names_by_case_id": {
+              "bear-tick-1": "horizontal_first",
+              "bear-tick-2": "aligned_vertical",
+              "bear-tick-3": "range_stop",
+              "bear-tick-4": "solid_block",
+              "bear-tick-5": "player_attack_nonlethal",
+              "bear-tick-6": "breakable_attack"
+            }
+          }
+        },
+        "branch_mapping_basis": "S maps controlled player/Bear coordinates, P1, destination element, and Pascal source order; branch booleans are not directly instrumented.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "coverage_limitation": "Six callback-only cases. Movement rows compare movement/tile fields only; player attack is nonlethal. Integrated Bear interactions, lethal damage through this callback, and authentic shipped ZZT.EXE comparison remain open. No Pascal session, runtime-suite rerun, clean-suite credit, E2-10 fixture, acceptance completion, or blocker closure.",
+        "source_revision_note": "The existing direct Pascal output comes from the prior Bear probe; the current production capture uses shared engine source ff2ecef7663d84cee403f4d29b021734ef1ab6a0, tree 4e64111ffea8955d254ccf5d062990dc911ec011.",
+        "id": "2026-11-30-e2-04-bear-current-production-recheck"
       }
     ],
     "clean_verification_runs": [
@@ -16237,7 +16423,8 @@
       "2026-11-30 E2-04: reran the TigerTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Both routes and all 46 fields match; five frozen branch rows now carry source-to-route mappings, with two false outcomes still untested. No Pascal session, clean-suite, integrated fixture, acceptance closure, or blocker credit was added.",
       "2026-11-30 E2-04: reran the LionTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Five routes and all 155 fields match; all three frozen branch rows now map true/false paths from controlled setups and source-order RNG traces. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.",
       "2026-11-30 E2-04: reran the MessageTimer production comparator against the current shared-engine capture, reusing both clean-run Pascal outputs. Seven routes matched 966/966 state fields and 157 ordered row writes / 642 event fields. Source mappings record both branch outcomes and the P2 byte-underflow routes; no Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.",
-      "2026-11-30 E2-04: reran DrawPlayerSurroundings against the current production capture, reusing clean-run Pascal outputs. Seven cases match 77/77 RNG fields and 1,736 ordered cell writes / 6,958 event fields. Source mapping records loop extents, in/out-of-radius cells, and selected phase-1 routes; player DamageStat side effects are not captured, and phase/bounds/OOP branches remain open. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure."
+      "2026-11-30 E2-04: reran DrawPlayerSurroundings against the current production capture, reusing clean-run Pascal outputs. Seven cases match 77/77 RNG fields and 1,736 ordered cell writes / 6,958 event fields. Source mapping records loop extents, in/out-of-radius cells, and selected phase-1 routes; player DamageStat side effects are not captured, and phase/bounds/OOP branches remain open. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.",
+      "2026-11-30 E2-04 BearTick: reused the existing direct compiled-Pascal output and matched six cases / 86 captured integers against the current production callback. Mapped the five frozen branch rows to true, false, and not-reached routes using controlled inputs and Pascal source order; branch predicates are not directly instrumented. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
     ]
   },
   "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1"

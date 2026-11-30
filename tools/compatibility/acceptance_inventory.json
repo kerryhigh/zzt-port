@@ -954,7 +954,8 @@
         "tools/compatibility/evidence/2026-11-30-e2-04-tiger-current-production-recheck.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-lion-current-production-recheck.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md",
-        "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+        "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -5278,7 +5279,8 @@
           "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
           "tools/pascal-compat/verify.ps1::BearTickOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
-          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-bear-tick/BEARPROB.OUT",
@@ -5307,9 +5309,152 @@
             "sha256": "D001066D30C65A27F0368B3EB10001EE19ECBBC83BEB649F917E1669A30BCB74"
           }
         },
-        "evidence_class": "D+DP",
-        "verification_result": "partial: six direct Pascal/production routes match 86/86 captured integers. The covered movement, stop, nonlethal player-attack, and Breakable-attack routes are recorded; integrated replay, lethal attack through this Bear path, and authentic shipped ZZT.EXE remain open.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: the 2026-11-30 current-production recheck reused the existing direct compiled-Pascal output and matched 6/6 BearTick cases and 86/86 captured integers. All five frozen branch rows now have source-mapped route outcomes. Movement capture is limited to position/tile fields; lethal attack, integrated interaction, and authentic shipped ZZT.EXE comparison remain open.",
+        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "current_production_recheck": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "command": "node tools/pascal-compat/compare-bear-tick.js build/pascal-compat-bear-tick/BEARPROB.OUT build/runtime-compatibility/oop_movement.wasm",
+          "exit_code": 0,
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 86,
+          "fields_total": 86,
+          "evidence_class": "D+DP+S",
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-bear-tick/BEARPROB.OUT",
+            "bytes": 213,
+            "sha256": "71C26A7DF8C80237BE52AEB887C23397D3508D7E3364144CE3B1C6BF91846A1C",
+            "reused": true,
+            "source_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87",
+            "source_revision": "ff2ecef7663d84cee403f4d29b021734ef1ab6a0",
+            "source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011"
+          },
+          "branch_site_outcomes": {
+            "E2-04-BR-ELEMENTS-0171": {
+              "true_case_names": [
+                "horizontal_first",
+                "range_stop",
+                "solid_block",
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "false_case_names": [
+                "aligned_vertical"
+              ],
+              "not_reached_case_names": [],
+              "mapping_basis": "S: controlled X coordinates map X <> Player.X; direct Pascal and production outputs match.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0172": {
+              "true_case_names": [
+                "horizontal_first",
+                "solid_block",
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "false_case_names": [
+                "range_stop"
+              ],
+              "not_reached_case_names": [
+                "aligned_vertical"
+              ],
+              "mapping_basis": "S: P1=0 and Y separation 0 or 3 take true; range_stop uses P1=6 and Y separation 3, above threshold 2; aligned_vertical skips this nested test.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0178": {
+              "true_case_names": [
+                "aligned_vertical"
+              ],
+              "false_case_names": [
+                "range_stop"
+              ],
+              "not_reached_case_names": [
+                "horizontal_first",
+                "solid_block",
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "mapping_basis": "S: aligned_vertical reaches the X-distance test after X equality; range_stop has X separation 5 and threshold 2; other X-different routes jump to Movement first.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0188": {
+              "true_case_names": [
+                "horizontal_first",
+                "aligned_vertical"
+              ],
+              "false_case_names": [
+                "range_stop",
+                "solid_block",
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "not_reached_case_names": [],
+              "mapping_basis": "S: destination elements are Empty, Bear (zero-delta range stop), Solid, Player, and Breakable respectively; only Empty destinations are walkable.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0190": {
+              "true_case_names": [
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "false_case_names": [
+                "range_stop",
+                "solid_block"
+              ],
+              "not_reached_case_names": [
+                "horizontal_first",
+                "aligned_vertical"
+              ],
+              "mapping_basis": "S: controlled destination elements map the compound Player-or-Breakable condition after the non-walkable check; the expression internal short-circuit is not instrumented.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            }
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBLINKWALLDRAW",
@@ -9871,7 +10016,7 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:165"
         ],
-        "evidence_class": "D+DP+P",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
           "tools/pascal-compat/compare-bear-tick.js",
@@ -9879,9 +10024,10 @@
           "tools/pascal-compat/verify.ps1::BearTickOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
           "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
         ],
-        "verification_result": "partial: six direct reconstructed-Pascal/production cases match 86/86 captured integers (80 behavioral fields plus six row identifiers): horizontal-first chase, aligned vertical chase, range stop, solid-block stop, nonlethal player attack, and Breakable attack. Integrated Bear interaction, lethal attack through this callback, other E2-04 callbacks, and authentic shipped executable comparison remain open.",
+        "verification_result": "Partial: the 2026-11-30 current-production recheck reused the existing direct compiled-Pascal output and matched 6/6 cases and 86/86 captured integers (80 behavior fields plus six case IDs): horizontal chase, aligned vertical chase, range stop, Solid block, nonlethal Player attack, and Breakable attack. Integrated interaction, lethal damage through this callback, and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bear_tick"
         ],
@@ -9912,8 +10058,149 @@
             "sha256": "D001066D30C65A27F0368B3EB10001EE19ECBBC83BEB649F917E1669A30BCB74"
           }
         },
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
-        "last_evidence_date": "2026-11-29"
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "current_production_recheck": {
+          "date": "2026-11-30",
+          "result": "passed",
+          "command": "node tools/pascal-compat/compare-bear-tick.js build/pascal-compat-bear-tick/BEARPROB.OUT build/runtime-compatibility/oop_movement.wasm",
+          "exit_code": 0,
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 86,
+          "fields_total": 86,
+          "evidence_class": "D+DP+S",
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-bear-tick/BEARPROB.OUT",
+            "bytes": 213,
+            "sha256": "71C26A7DF8C80237BE52AEB887C23397D3508D7E3364144CE3B1C6BF91846A1C",
+            "reused": true,
+            "source_evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 220899,
+            "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87",
+            "source_revision": "ff2ecef7663d84cee403f4d29b021734ef1ab6a0",
+            "source_tree_sha": "4e64111ffea8955d254ccf5d062990dc911ec011"
+          },
+          "branch_site_outcomes": {
+            "E2-04-BR-ELEMENTS-0171": {
+              "true_case_names": [
+                "horizontal_first",
+                "range_stop",
+                "solid_block",
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "false_case_names": [
+                "aligned_vertical"
+              ],
+              "not_reached_case_names": [],
+              "mapping_basis": "S: controlled X coordinates map X <> Player.X; direct Pascal and production outputs match.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0172": {
+              "true_case_names": [
+                "horizontal_first",
+                "solid_block",
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "false_case_names": [
+                "range_stop"
+              ],
+              "not_reached_case_names": [
+                "aligned_vertical"
+              ],
+              "mapping_basis": "S: P1=0 and Y separation 0 or 3 take true; range_stop uses P1=6 and Y separation 3, above threshold 2; aligned_vertical skips this nested test.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0178": {
+              "true_case_names": [
+                "aligned_vertical"
+              ],
+              "false_case_names": [
+                "range_stop"
+              ],
+              "not_reached_case_names": [
+                "horizontal_first",
+                "solid_block",
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "mapping_basis": "S: aligned_vertical reaches the X-distance test after X equality; range_stop has X separation 5 and threshold 2; other X-different routes jump to Movement first.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0188": {
+              "true_case_names": [
+                "horizontal_first",
+                "aligned_vertical"
+              ],
+              "false_case_names": [
+                "range_stop",
+                "solid_block",
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "not_reached_case_names": [],
+              "mapping_basis": "S: destination elements are Empty, Bear (zero-delta range stop), Solid, Player, and Breakable respectively; only Empty destinations are walkable.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            },
+            "E2-04-BR-ELEMENTS-0190": {
+              "true_case_names": [
+                "player_attack_nonlethal",
+                "breakable_attack"
+              ],
+              "false_case_names": [
+                "range_stop",
+                "solid_block"
+              ],
+              "not_reached_case_names": [
+                "horizontal_first",
+                "aligned_vertical"
+              ],
+              "mapping_basis": "S: controlled destination elements map the compound Player-or-Breakable condition after the non-walkable check; the expression internal short-circuit is not instrumented.",
+              "route_names_by_case_id": {
+                "bear-tick-1": "horizontal_first",
+                "bear-tick-2": "aligned_vertical",
+                "bear-tick-3": "range_stop",
+                "bear-tick-4": "solid_block",
+                "bear-tick-5": "player_attack_nonlethal",
+                "bear-tick-6": "breakable_attack"
+              }
+            }
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBLINKWALLDRAW",
@@ -17501,15 +17788,41 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:171",
         "source_text": "if X <> Board.Stats[0].X then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
           "tools/pascal-compat/compare-bear-tick.js",
           "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
           "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
         ],
-        "verification_result": "D/DP true/false coverage: X-different horizontal/range/attack routes and X-aligned vertical route match the direct Pascal trace. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
+        "verification_result": "Partial D/DP comparison with S-mapped outcomes: current production matches all six existing BearTick cases and 86/86 fields. True/false/not-reached routes are recorded by the evidence; predicate booleans are not directly instrumented. Integrated Bear behavior and authentic shipped ZZT.EXE remain open.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal_first",
+            "range_stop",
+            "solid_block",
+            "player_attack_nonlethal",
+            "breakable_attack"
+          ],
+          "false_case_names": [
+            "aligned_vertical"
+          ],
+          "not_reached_case_names": [],
+          "mapping_basis": "S: controlled X coordinates map X <> Player.X; direct Pascal and production outputs match.",
+          "route_names_by_case_id": {
+            "bear-tick-1": "horizontal_first",
+            "bear-tick-2": "aligned_vertical",
+            "bear-tick-3": "range_stop",
+            "bear-tick-4": "solid_block",
+            "bear-tick-5": "player_attack_nonlethal",
+            "bear-tick-6": "breakable_attack"
+          }
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0172",
@@ -17521,15 +17834,42 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:172",
         "source_text": "if Difference(Y, Board.Stats[0].Y) <= (8 - P1) then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
           "tools/pascal-compat/compare-bear-tick.js",
           "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
           "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
         ],
-        "verification_result": "D/DP true/false coverage: within-range horizontal/attack routes and the out-of-range P1 threshold route match the direct Pascal trace. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
+        "verification_result": "Partial D/DP comparison with S-mapped outcomes: current production matches all six existing BearTick cases and 86/86 fields. True/false/not-reached routes are recorded by the evidence; predicate booleans are not directly instrumented. Integrated Bear behavior and authentic shipped ZZT.EXE remain open.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal_first",
+            "solid_block",
+            "player_attack_nonlethal",
+            "breakable_attack"
+          ],
+          "false_case_names": [
+            "range_stop"
+          ],
+          "not_reached_case_names": [
+            "aligned_vertical"
+          ],
+          "mapping_basis": "S: P1=0 and Y separation 0 or 3 take true; range_stop uses P1=6 and Y separation 3, above threshold 2; aligned_vertical skips this nested test.",
+          "route_names_by_case_id": {
+            "bear-tick-1": "horizontal_first",
+            "bear-tick-2": "aligned_vertical",
+            "bear-tick-3": "range_stop",
+            "bear-tick-4": "solid_block",
+            "bear-tick-5": "player_attack_nonlethal",
+            "bear-tick-6": "breakable_attack"
+          }
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0178",
@@ -17541,15 +17881,42 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:178",
         "source_text": "if Difference(X, Board.Stats[0].X) <= (8 - P1) then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
           "tools/pascal-compat/compare-bear-tick.js",
           "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
           "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
         ],
-        "verification_result": "D/DP true/false coverage: aligned vertical route and out-of-range P1 threshold route match the direct Pascal trace. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
+        "verification_result": "Partial D/DP comparison with S-mapped outcomes: current production matches all six existing BearTick cases and 86/86 fields. True/false/not-reached routes are recorded by the evidence; predicate booleans are not directly instrumented. Integrated Bear behavior and authentic shipped ZZT.EXE remain open.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "aligned_vertical"
+          ],
+          "false_case_names": [
+            "range_stop"
+          ],
+          "not_reached_case_names": [
+            "horizontal_first",
+            "solid_block",
+            "player_attack_nonlethal",
+            "breakable_attack"
+          ],
+          "mapping_basis": "S: aligned_vertical reaches the X-distance test after X equality; range_stop has X separation 5 and threshold 2; other X-different routes jump to Movement first.",
+          "route_names_by_case_id": {
+            "bear-tick-1": "horizontal_first",
+            "bear-tick-2": "aligned_vertical",
+            "bear-tick-3": "range_stop",
+            "bear-tick-4": "solid_block",
+            "bear-tick-5": "player_attack_nonlethal",
+            "bear-tick-6": "breakable_attack"
+          }
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0188",
@@ -17561,15 +17928,41 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:188",
         "source_text": "if ElementDefs[Element].Walkable then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
           "tools/pascal-compat/compare-bear-tick.js",
           "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
           "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
         ],
-        "verification_result": "D/DP walkable and non-walkable outcomes match: empty destinations move; Solid blocks and player/Breakable targets enter their source-defined routes. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
+        "verification_result": "Partial D/DP comparison with S-mapped outcomes: current production matches all six existing BearTick cases and 86/86 fields. True/false/not-reached routes are recorded by the evidence; predicate booleans are not directly instrumented. Integrated Bear behavior and authentic shipped ZZT.EXE remain open.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal_first",
+            "aligned_vertical"
+          ],
+          "false_case_names": [
+            "range_stop",
+            "solid_block",
+            "player_attack_nonlethal",
+            "breakable_attack"
+          ],
+          "not_reached_case_names": [],
+          "mapping_basis": "S: destination elements are Empty, Bear (zero-delta range stop), Solid, Player, and Breakable respectively; only Empty destinations are walkable.",
+          "route_names_by_case_id": {
+            "bear-tick-1": "horizontal_first",
+            "bear-tick-2": "aligned_vertical",
+            "bear-tick-3": "range_stop",
+            "bear-tick-4": "solid_block",
+            "bear-tick-5": "player_attack_nonlethal",
+            "bear-tick-6": "breakable_attack"
+          }
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0190",
@@ -17581,15 +17974,42 @@
         "routine": "ElementBearTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:190",
         "source_text": "end else if (Element = E_PLAYER) or (Element = E_BREAKABLE) then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
           "tools/pascal-compat/compare-bear-tick.js",
           "tools/runtime-compat/oop_movement.c::run_bear_tick_capture_checks",
           "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
         ],
-        "verification_result": "D/DP coverage exercises both E_PLAYER and E_BREAKABLE arms plus the Solid non-match; complete BoardAttack state and sound results match the direct Pascal trace. Integrated replay and authentic shipped ZZT.EXE comparison remain open; no acceptance-case status changes."
+        "verification_result": "Partial D/DP comparison with S-mapped outcomes: current production matches all six existing BearTick cases and 86/86 fields. True/false/not-reached routes are recorded by the evidence; predicate booleans are not directly instrumented. Integrated Bear behavior and authentic shipped ZZT.EXE remain open.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
+        "last_evidence_date": "2026-11-30",
+        "oracle_probe": "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "player_attack_nonlethal",
+            "breakable_attack"
+          ],
+          "false_case_names": [
+            "range_stop",
+            "solid_block"
+          ],
+          "not_reached_case_names": [
+            "horizontal_first",
+            "aligned_vertical"
+          ],
+          "mapping_basis": "S: controlled destination elements map the compound Player-or-Breakable condition after the non-walkable check; the expression internal short-circuit is not instrumented.",
+          "route_names_by_case_id": {
+            "bear-tick-1": "horizontal_first",
+            "bear-tick-2": "aligned_vertical",
+            "bear-tick-3": "range_stop",
+            "bear-tick-4": "solid_block",
+            "bear-tick-5": "player_attack_nonlethal",
+            "bear-tick-6": "breakable_attack"
+          }
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0205",
