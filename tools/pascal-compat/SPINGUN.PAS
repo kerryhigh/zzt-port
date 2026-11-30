@@ -50,6 +50,7 @@ begin
 	Rewrite(output);
 	RunCase('aimed-vertical-bullet', 10, 20, 12, 10, 8, 1, 0);
 	RunCase('aimed-same-row-bullet', 20, 10, 10, 12, 8, 1, 0);
+	RunCase('aimed-no-axis', 30, 20, 12, 10, 8, 1, 0);
 	RunCase('vertical-bullet', 10, 20, 12, 10, 0, 1, 0);
 	RunCase('same-row-bullet', 20, 10, 10, 12, 0, 1, 0);
 	RunCase('vertical-star', 10, 20, 12, 10, 0, 129, 0);

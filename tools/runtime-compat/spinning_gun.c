@@ -11,7 +11,7 @@ static int16_t shot_dx[4];
 static int16_t shot_dy[4];
 static int16_t shot_source[4];
 static bool shot_succeeds;
-static int32_t spinning_gun_trace[6][12];
+static int32_t spinning_gun_trace[7][12];
 static int spinning_gun_trace_count;
 
 static int16_t zero_random(zoo_state *state, int16_t max) {
@@ -94,7 +94,7 @@ static int check_pascal_random_case(int16_t player_x, int16_t player_y,
 	shot_succeeds = true;
 
 	zoo_e_spinning_gun_tick(&state, 1);
-	if (spinning_gun_trace_count < 6) {
+	if (spinning_gun_trace_count < 7) {
 		int32_t *trace = spinning_gun_trace[spinning_gun_trace_count++];
 		trace[0] = 1 + shot_count;
 		trace[1] = player_x;
@@ -134,6 +134,8 @@ int run_spinning_gun_checks(void) {
 		ZOO_E_BULLET, 0, 1, 134775814U) != 0) return 3;
 	if (check_pascal_random_case(20, 10, 10, 12, 8, 1, 1,
 		ZOO_E_BULLET, 1, 0, 134775814U) != 0) return 4;
+	if (check_pascal_random_case(30, 20, 12, 10, 8, 1, 0,
+		0, 0, 0, 134775814U) != 0) return 9;
 	if (check_pascal_random_case(10, 20, 12, 10, 0, 1, 1,
 		ZOO_E_BULLET, 1, 0, 3698175007U) != 0) return 5;
 	if (check_pascal_random_case(20, 10, 10, 12, 0, 1, 1,
