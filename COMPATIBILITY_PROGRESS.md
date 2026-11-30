@@ -32,7 +32,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **25**; IDs: E2-01-AC001, E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1238**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1232**; explicitly excluded adapter/presentation entries: **27**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -83,16 +83,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 32 | 3 | 188 |
-| Element callback routines | 58 | 55 | 0 | 3 |
-| Pascal branch sites | 991 | 105 | 12 | 874 |
+| Pascal routines | 223 | 34 | 3 | 186 |
+| Element callback routines | 58 | 57 | 0 | 1 |
+| Pascal branch sites | 991 | 107 | 12 | 872 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1238**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1232**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -405,7 +405,7 @@ Total unclassified source inventory entries: **1238**; explicitly excluded: **27
 - Latest integrated Pascal differential `E2-10-F10`: exit 0; 24015 snapshot fields, 0 logical sound events, 29 ordered playfield cell writes, 610/610 generated-save stable bytes, and 858/858 loaded-file round-trip stable bytes matched.
 - Toolchain: Borland Turbo Pascal 5.5 (TPC.EXE and TURBO.TPL; excluded from repository); DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; external tool, not redistributed.
 - Platform build toolchains: Windows: Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, x64; CTest 3/3 passed on current shared-engine source; Android: Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64.
-- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `c785d2a46b359879cbfacc6fda45af4d128beb6d`; published GitHub mirror: [`0546ccc6e3f2c719aad9cd40aa10d1b1dc20cec5`](https://github.com/kerryhigh/zzt-port/commit/0546ccc6e3f2c719aad9cd40aa10d1b1dc20cec5).
+- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `c785d2a46b359879cbfacc6fda45af4d128beb6d`; published GitHub mirror: [`9ecee3c1c2d9af3f52de6f3b44fd7bdcf014869a`](https://github.com/kerryhigh/zzt-port/commit/9ecee3c1c2d9af3f52de6f3b44fd7bdcf014869a).
 - Last completed full Pascal suite exit code: 0; command recorded: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0`.
 - Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).
 
@@ -517,7 +517,6 @@ Total unclassified source inventory entries: **1238**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-29 E2-04: expanded the direct pushable-touch differential with matching and mismatching axes for north/south and east/west sliders. Fresh Pascal and production callbacks match 7/7 routes and 301/301 fields; runtime compatibility suite exit 0. Frozen E2-04 branch 0899 now has both slider-axis outcomes plus pushable/non-pushable evidence; transporter, damage, edges, other elements, and integrated movement remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md.
 - 2026-11-29 E2-04: extended the direct pushable callback matrix through an aligned Transporter with an open exit. Fresh Pascal and production callbacks match 8/8 routes and 448/448 fields, including transporter stat fields and all 16 priority-3 sound bytes; runtime suite exit 0. E2-04 branch 0902 now has direct true/false evidence, while reverse-facing, wrong-way and blocked push-mediated exits remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-transporter-branch-differential.md.
 - 2026-11-29 E2-04: directly compiled Pascal and production now match all four ElementPusherDraw direction branches and 8/8 fields; the focused runtime suite passed. Mapped the existing PusherDraw routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal and production match all six ElementDuplicatorDraw P1 values (0 through 5) and 12/12 fields, including the default branch; the focused runtime suite passed. Mapped the routine/callback inventory rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
@@ -525,6 +524,7 @@ Total unclassified source inventory entries: **1238**; explicitly excluded: **27
 - 2026-11-29 E2-04: direct compiled Pascal and the shared production callback match all 16 ElementLineDraw neighbor masks and 32/32 mask/character fields. Both grouped case values (E_LINE and E_BOARD_EDGE) and the E_EMPTY default were exercised in every direction; the focused runtime compatibility suite passed. Mapped the two existing line-draw branch rows plus the routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal and production match nine ElementBombDraw cases and 27/27 raw-input/stored-byte/character fields, including the <=1 threshold and byte wrap. The direct output confirmed TStat.P1 is a byte; the harness now compares the stored byte rather than treating raw signed probe inputs as field values. The focused runtime suite passed. No acceptance IDs, integrated fixture credit, or blocker closure.
 - 2026-11-29 E2-04: direct compiled Pascal and production match all 16 Spinning Gun CurrentTick phases (two modulo-8 periods) and Blink Wall fixed glyph 206 (17 cases, 33 fields); focused runtime suite passed. Mapped the frozen Spinning Gun branch and both routine/callback pairs as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
+- 2026-11-29 E2-04: direct compiled Pascal exposed a production CCW Conveyor draw mismatch at 18/24 sampled ticks because the callback used the CW cycle length. The shared callback now uses the source-defined CCW cycle; both Conveyor directions match across 24 ticks each (48/48 cases, 96/96 fields), and the focused runtime suite passes. Existing draw branch and routine inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.
 
 ## Supplemental focused direct runs
 
@@ -560,5 +560,6 @@ Total unclassified source inventory entries: **1238**; explicitly excluded: **27
 - 2026-11-29 E2-04 `[ElementLineDraw (DRAWPRB.OUT freshly compiled)]`: D+DP+P; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 16/16 cases and 32/32 fields matched; runtime suite exit 0; source `2a06529a13bd05726f1245adabe193ec7703803d`; published [`d90001c7729b06c76ab61777732fb40575100c54`](https://github.com/kerryhigh/zzt-port/commit/d90001c7729b06c76ab61777732fb40575100c54); toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-line-draw-masks.md).
 - 2026-11-29 E2-04 `[ElementBombDraw (DRAWPRB.OUT freshly compiled)]`: D+DP+P; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 9/9 cases and 27/27 fields matched; runtime suite exit 0; source `1902cb2c8f2f402e59b68e7064aa597d7ce302f6`; published [`3f0625d204e5308f08b62d7488e194925d73faca`](https://github.com/kerryhigh/zzt-port/commit/3f0625d204e5308f08b62d7488e194925d73faca); toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-bomb-draw-byte-boundaries.md).
 - 2026-11-29 E2-04 `[ElementSpinningGunDraw and ElementBlinkWallDraw (DRAWPRB.OUT freshly compiled)]`: D+DP+P; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 17/17 cases and 33/33 fields matched; runtime suite exit 0; source `1a202cee288429799b0e2ce9789b6041d19ba8f9`; published [`0546ccc6e3f2c719aad9cd40aa10d1b1dc20cec5`](https://github.com/kerryhigh/zzt-port/commit/0546ccc6e3f2c719aad9cd40aa10d1b1dc20cec5); toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-spinning-blink-draw.md).
+- 2026-11-29 E2-04 `[ElementConveyorCWDraw and ElementConveyorCCWDraw (DRAWPRB.OUT freshly compiled)]`: D+DP+P; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 48/48 cases and 96/96 fields matched; runtime suite exit 0; source `df8731f7bbcca11b65b0cc6c03b9e0add794f75c`; published [`9ecee3c1c2d9af3f52de6f3b44fd7bdcf014869a`](https://github.com/kerryhigh/zzt-port/commit/9ecee3c1c2d9af3f52de6f3b44fd7bdcf014869a); toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-29-e2-04-conveyor-draw-cycle-matrix.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

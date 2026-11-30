@@ -5459,12 +5459,76 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:529"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCW",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCCW",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-conveyor-draw-cycle-matrix.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 3494,
+              "sha256": "F0FDBA2171CD680DAEE04E4C60A89F9A384BE45E39A3CF2E62886A55A1F17848",
+              "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213849,
+              "sha256": "7F6E3A25CCBFEFA0A9905BEAC3F8E5F47F03A21964413A42D3412331652F2179"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 24,
+            "cases_total": 24,
+            "fields_matched": 48,
+            "fields_total": 48,
+            "result": "passed"
+          },
+          "field_names": [
+            "CurrentTick",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "tick 0 -> character byte 92",
+            "tick 1 -> character byte 92",
+            "tick 2 -> character byte 196",
+            "tick 3 -> character byte 196",
+            "tick 4 -> character byte 47",
+            "tick 5 -> character byte 47",
+            "tick 6 -> character byte 179",
+            "tick 7 -> character byte 179",
+            "tick 8 -> character byte 92",
+            "tick 9 -> character byte 92",
+            "tick 10 -> character byte 196",
+            "tick 11 -> character byte 196",
+            "tick 12 -> character byte 47",
+            "tick 13 -> character byte 47",
+            "tick 14 -> character byte 179",
+            "tick 15 -> character byte 179",
+            "tick 16 -> character byte 92",
+            "tick 17 -> character byte 92",
+            "tick 18 -> character byte 196",
+            "tick 19 -> character byte 196",
+            "tick 20 -> character byte 47",
+            "tick 21 -> character byte 47",
+            "tick 22 -> character byte 179",
+            "tick 23 -> character byte 179"
+          ],
+          "production_effects": "After changing the production divisor to the source-defined Counterclockwise cycle length of 2, all 24 ticks match. Before the fix, 18 ticks differed; the first was tick 2, Pascal byte 196 versus production byte 92."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: the 24-tick matrix initially exposed 18/24 CCW phase mismatches caused by production using the CW cycle. After changing the divisor to the source-defined CCW cycle, all 24 ticks and 48/48 fields match. Other callback contexts and integrated behavior remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORCCWTICK",
@@ -5489,12 +5553,76 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:512"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCW",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCCW",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-conveyor-draw-cycle-matrix.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 3494,
+              "sha256": "F0FDBA2171CD680DAEE04E4C60A89F9A384BE45E39A3CF2E62886A55A1F17848",
+              "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213849,
+              "sha256": "7F6E3A25CCBFEFA0A9905BEAC3F8E5F47F03A21964413A42D3412331652F2179"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 24,
+            "cases_total": 24,
+            "fields_matched": 48,
+            "fields_total": 48,
+            "result": "passed"
+          },
+          "field_names": [
+            "CurrentTick",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "tick 0 -> character byte 179",
+            "tick 1 -> character byte 179",
+            "tick 2 -> character byte 179",
+            "tick 3 -> character byte 47",
+            "tick 4 -> character byte 47",
+            "tick 5 -> character byte 47",
+            "tick 6 -> character byte 196",
+            "tick 7 -> character byte 196",
+            "tick 8 -> character byte 196",
+            "tick 9 -> character byte 92",
+            "tick 10 -> character byte 92",
+            "tick 11 -> character byte 92",
+            "tick 12 -> character byte 179",
+            "tick 13 -> character byte 179",
+            "tick 14 -> character byte 179",
+            "tick 15 -> character byte 47",
+            "tick 16 -> character byte 47",
+            "tick 17 -> character byte 47",
+            "tick 18 -> character byte 196",
+            "tick 19 -> character byte 196",
+            "tick 20 -> character byte 196",
+            "tick 21 -> character byte 92",
+            "tick 22 -> character byte 92",
+            "tick 23 -> character byte 92"
+          ],
+          "production_effects": "All 24 Clockwise ticks match the compiled Pascal callback using the source cycle length of 3."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: all 24 CurrentTick values in the combined two-period matrix match the direct compiled-Pascal callback and production (48/48 tick/character fields). Other callback contexts and integrated draw behavior remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORCWTICK",
@@ -9426,9 +9554,75 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:529"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCW",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCCW",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-conveyor-draw-cycle-matrix.md"
+        ],
+        "verification_result": "Partial: the 24-tick matrix initially exposed 18/24 CCW phase mismatches caused by production using the CW cycle. After changing the divisor to the source-defined CCW cycle, all 24 ticks and 48/48 fields match. Other callback contexts and integrated behavior remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 3494,
+              "sha256": "F0FDBA2171CD680DAEE04E4C60A89F9A384BE45E39A3CF2E62886A55A1F17848",
+              "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213849,
+              "sha256": "7F6E3A25CCBFEFA0A9905BEAC3F8E5F47F03A21964413A42D3412331652F2179"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 24,
+            "cases_total": 24,
+            "fields_matched": 48,
+            "fields_total": 48,
+            "result": "passed"
+          },
+          "field_names": [
+            "CurrentTick",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "tick 0 -> character byte 92",
+            "tick 1 -> character byte 92",
+            "tick 2 -> character byte 196",
+            "tick 3 -> character byte 196",
+            "tick 4 -> character byte 47",
+            "tick 5 -> character byte 47",
+            "tick 6 -> character byte 179",
+            "tick 7 -> character byte 179",
+            "tick 8 -> character byte 92",
+            "tick 9 -> character byte 92",
+            "tick 10 -> character byte 196",
+            "tick 11 -> character byte 196",
+            "tick 12 -> character byte 47",
+            "tick 13 -> character byte 47",
+            "tick 14 -> character byte 179",
+            "tick 15 -> character byte 179",
+            "tick 16 -> character byte 92",
+            "tick 17 -> character byte 92",
+            "tick 18 -> character byte 196",
+            "tick 19 -> character byte 196",
+            "tick 20 -> character byte 47",
+            "tick 21 -> character byte 47",
+            "tick 22 -> character byte 179",
+            "tick 23 -> character byte 179"
+          ],
+          "production_effects": "After changing the production divisor to the source-defined Counterclockwise cycle length of 2, all 24 ticks match. Before the fix, 18 ticks differed; the first was tick 2, Pascal byte 196 versus production byte 92."
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCONVEYORCCWTICK",
@@ -9477,9 +9671,75 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:512"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCW",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCCW",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-conveyor-draw-cycle-matrix.md"
+        ],
+        "verification_result": "Partial: all 24 CurrentTick values in the combined two-period matrix match the direct compiled-Pascal callback and production (48/48 tick/character fields). Other callback contexts and integrated draw behavior remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 3494,
+              "sha256": "F0FDBA2171CD680DAEE04E4C60A89F9A384BE45E39A3CF2E62886A55A1F17848",
+              "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213849,
+              "sha256": "7F6E3A25CCBFEFA0A9905BEAC3F8E5F47F03A21964413A42D3412331652F2179"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 24,
+            "cases_total": 24,
+            "fields_matched": 48,
+            "fields_total": 48,
+            "result": "passed"
+          },
+          "field_names": [
+            "CurrentTick",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "tick 0 -> character byte 179",
+            "tick 1 -> character byte 179",
+            "tick 2 -> character byte 179",
+            "tick 3 -> character byte 47",
+            "tick 4 -> character byte 47",
+            "tick 5 -> character byte 47",
+            "tick 6 -> character byte 196",
+            "tick 7 -> character byte 196",
+            "tick 8 -> character byte 196",
+            "tick 9 -> character byte 92",
+            "tick 10 -> character byte 92",
+            "tick 11 -> character byte 92",
+            "tick 12 -> character byte 179",
+            "tick 13 -> character byte 179",
+            "tick 14 -> character byte 179",
+            "tick 15 -> character byte 47",
+            "tick 16 -> character byte 47",
+            "tick 17 -> character byte 47",
+            "tick 18 -> character byte 196",
+            "tick 19 -> character byte 196",
+            "tick 20 -> character byte 196",
+            "tick 21 -> character byte 92",
+            "tick 22 -> character byte 92",
+            "tick 23 -> character byte 92"
+          ],
+          "production_effects": "All 24 Clockwise ticks match the compiled Pascal callback using the source cycle length of 3."
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCONVEYORCWTICK",
@@ -16631,9 +16891,75 @@
         "routine": "ElementConveyorCWDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:514",
         "source_text": "case (CurrentTick div ElementDefs[E_CONVEYOR_CW].Cycle) mod 4 of",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCW",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCCW",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-conveyor-draw-cycle-matrix.md"
+        ],
+        "verification_result": "All four ElementConveyorCWDraw case arms are exercised across 24 ticks; source cycle length 3 and production match in every case.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 3494,
+              "sha256": "F0FDBA2171CD680DAEE04E4C60A89F9A384BE45E39A3CF2E62886A55A1F17848",
+              "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213849,
+              "sha256": "7F6E3A25CCBFEFA0A9905BEAC3F8E5F47F03A21964413A42D3412331652F2179"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 24,
+            "cases_total": 24,
+            "fields_matched": 48,
+            "fields_total": 48,
+            "result": "passed"
+          },
+          "field_names": [
+            "CurrentTick",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "tick 0 -> character byte 179",
+            "tick 1 -> character byte 179",
+            "tick 2 -> character byte 179",
+            "tick 3 -> character byte 47",
+            "tick 4 -> character byte 47",
+            "tick 5 -> character byte 47",
+            "tick 6 -> character byte 196",
+            "tick 7 -> character byte 196",
+            "tick 8 -> character byte 196",
+            "tick 9 -> character byte 92",
+            "tick 10 -> character byte 92",
+            "tick 11 -> character byte 92",
+            "tick 12 -> character byte 179",
+            "tick 13 -> character byte 179",
+            "tick 14 -> character byte 179",
+            "tick 15 -> character byte 47",
+            "tick 16 -> character byte 47",
+            "tick 17 -> character byte 47",
+            "tick 18 -> character byte 196",
+            "tick 19 -> character byte 196",
+            "tick 20 -> character byte 196",
+            "tick 21 -> character byte 92",
+            "tick 22 -> character byte 92",
+            "tick 23 -> character byte 92"
+          ],
+          "production_effects": "All 24 Clockwise ticks match the compiled Pascal callback using the source cycle length of 3."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0531",
@@ -16645,9 +16971,75 @@
         "routine": "ElementConveyorCCWDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:531",
         "source_text": "case (CurrentTick div ElementDefs[E_CONVEYOR_CCW].Cycle) mod 4 of",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCW",
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureConveyorCCW",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-conveyor-draw-cycle-matrix.md"
+        ],
+        "verification_result": "All four ElementConveyorCCWDraw case arms are exercised across 24 ticks; the pre-fix cycle mismatch was corrected to use the source CCW cycle length 2.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 3494,
+              "sha256": "F0FDBA2171CD680DAEE04E4C60A89F9A384BE45E39A3CF2E62886A55A1F17848",
+              "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 213849,
+              "sha256": "7F6E3A25CCBFEFA0A9905BEAC3F8E5F47F03A21964413A42D3412331652F2179"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 24,
+            "cases_total": 24,
+            "fields_matched": 48,
+            "fields_total": 48,
+            "result": "passed"
+          },
+          "field_names": [
+            "CurrentTick",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "tick 0 -> character byte 92",
+            "tick 1 -> character byte 92",
+            "tick 2 -> character byte 196",
+            "tick 3 -> character byte 196",
+            "tick 4 -> character byte 47",
+            "tick 5 -> character byte 47",
+            "tick 6 -> character byte 179",
+            "tick 7 -> character byte 179",
+            "tick 8 -> character byte 92",
+            "tick 9 -> character byte 92",
+            "tick 10 -> character byte 196",
+            "tick 11 -> character byte 196",
+            "tick 12 -> character byte 47",
+            "tick 13 -> character byte 47",
+            "tick 14 -> character byte 179",
+            "tick 15 -> character byte 179",
+            "tick 16 -> character byte 92",
+            "tick 17 -> character byte 92",
+            "tick 18 -> character byte 196",
+            "tick 19 -> character byte 196",
+            "tick 20 -> character byte 47",
+            "tick 21 -> character byte 47",
+            "tick 22 -> character byte 179",
+            "tick 23 -> character byte 179"
+          ],
+          "production_effects": "After changing the production divisor to the source-defined Counterclockwise cycle length of 2, all 24 ticks match. Before the fix, 18 ticks differed; the first was tick 2, Pascal byte 196 versus production byte 92."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0549",
