@@ -9298,12 +9298,17 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:229"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse (input-position loop)"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLAY.PAS",
+          "tools/pascal-compat/compare-oop-play.js"
+        ],
+        "oracle_output": "Exercised inside five direct OopExecute #PLAY cases; ordinary note tokens reach the matching production parser/queue path. Parser token coverage remains partial.",
+        "evidence_class": "DP",
+        "verification_result": "Partial DP through selected ordinary-note #PLAY paths; modifiers, accidentals, malformed input, and boundary cases remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDCHECKTIMEINTR",
@@ -9313,12 +9318,17 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:144"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_has_hsecs_elapsed (DOS clock-source selection normalized to a logical clock)"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/SOUNDCNT.PAS",
+          "tools/pascal-compat/compare-sound-handoff.js"
+        ],
+        "oracle_output": "Controlled direct Pascal handoff cases compare elapsed decisions and caller counters; Pascal BIOS/PIT selector fields are captured but are not required to equal shared-engine representation.",
+        "evidence_class": "DP",
+        "verification_result": "Partial DP for the selected clock-handoff paths; physical BIOS sampling and internal selector-field equivalence are excluded.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_clock_paths"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDCLEARQUEUE",
@@ -9329,12 +9339,16 @@
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:52",
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:81"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_clear_queue"
+        ],
+        "test_fixture": [
+          "tools/runtime-compat/sound_tick.c (shared sound-state initialization path; not an isolated clear-state assertion)"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Source mapping only. A direct differential of queue clearing from nonzero prior state, including preserved cursor, priority, and duration fields, remains pending.",
+        "scope_status": "shared_engine_mapping_identified_direct_state_differential_pending"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDHASTIMEELAPSED",
@@ -9345,12 +9359,19 @@
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:53",
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:156"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo.c::zoo_has_hsecs_elapsed"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/SOUNDCLK.PAS",
+          "tools/pascal-compat/SOUNDCNT.PAS",
+          "tools/pascal-compat/compare-game-clock.js",
+          "tools/pascal-compat/compare-sound-handoff.js"
+        ],
+        "oracle_output": "Seven elapsed-clock boundaries and six clock-handoff cases compare against the shared logical clock; exact physical BIOS timing is not compared.",
+        "evidence_class": "DP",
+        "verification_result": "Selected elapsed and handoff boundaries passed D/DP; other caller-specific timing remains tracked under E2-07.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_clock_paths"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDINITDRUMTABLE",
@@ -9360,12 +9381,19 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:105"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_drums",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_default_play_note"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRUMRNG.PAS",
+          "tools/pascal-compat/compare-drum-table.js",
+          "tools/runtime-compat/sound_tick.c"
+        ],
+        "oracle_output": "All 50 direct Pascal RNG range/value steps and final seed words match; 56 production-played frequencies match across four randomized drums. The otherwise unplayed Drum 5 Data[16] draw is included.",
+        "evidence_class": "DP",
+        "verification_result": "Direct D/DP coverage passed for the captured startup seed and randomized drum rows; initial RandSeed is inferred because sampling before unit initialization would alter the path.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDINITFREQTABLE",
@@ -9375,12 +9403,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:88"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_freqs",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_default_play_note"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/SOUNDFRQ.PAS",
+          "tools/pascal-compat/compare-sound-frequency.js"
+        ],
+        "oracle_output": "All 72 playable octave/note frequencies match exactly.",
+        "evidence_class": "DP",
+        "verification_result": "Direct D/DP coverage passed for all playable note frequencies; higher unplayable table slots are not directly compared.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDPARSE",
@@ -9391,12 +9425,18 @@
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:55",
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:223"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLAY.PAS",
+          "tools/pascal-compat/compare-oop-play.js",
+          "tools/runtime-compat/sound_parse.c"
+        ],
+        "oracle_output": "Five direct OopExecute #PLAY cases match 72/72 state and active-queue fields for ordinary notes, empty tune, sequential append, active queue trimming, and blocked queueing. Four additional parser checks in sound_parse.c are production-only.",
+        "evidence_class": "DP",
+        "verification_result": "Partial DP through selected ordinary-note and queue paths; duration modifiers, accidentals, drum tokens, malformed strings, and capacity boundaries are not all directly compared.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDPLAYDRUM",
@@ -9406,12 +9446,16 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:133"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_default_play_note (logical drum vector handoff to platform output callback)"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/compare-drum-table.js (logical frequency vectors only)"
+        ],
+        "oracle_output": "The Pascal routine calls Sound/Delay/NoSound on legacy hardware; its physical blocking/device effects are excluded. Randomized logical table values are compared separately.",
+        "evidence_class": "S",
+        "verification_result": "Explicit sound-output adapter exclusion; no physical device timing or audible output equality is claimed.",
+        "scope_status": "excluded_legacy_sound_device_output_adapter"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDQUEUE",
@@ -9426,14 +9470,13 @@
           "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
         ],
         "test_fixture": [
-          "tools/pascal-compat/INTEGPRB.PAS",
-          "tools/pascal-compat/compare-integrated-gameplay.js",
-          "tools/runtime-compat/oop_movement.c"
+          "tools/pascal-compat/SNDQUEUE.PAS",
+          "tools/pascal-compat/compare-sound-queue.js"
         ],
-        "oracle_output": "INTEGSND.OUT; two priority-2 accepted queue requests with matching post-call bytes.",
+        "oracle_output": "The direct 12-case Pascal matrix matches 634/634 state and active-buffer fields, including the strict 254/255-byte append boundary.",
         "evidence_class": "DP",
-        "verification_result": "Partial DP coverage: accepted priority replacement path matches. Blocked/rejected requests, priority -1 append, 255-byte queue boundary, and timer/stop behavior remain unverified.",
-        "scope_status": "shared_engine_mapping_verified_for_captured_path"
+        "verification_result": "Direct D/DP matrix passed for replacement, rejection, append, trimming, blocked/disabled, empty, and length-boundary routes; gameplay-wide producer order remains open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_routes"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDTIMERHANDLER",
@@ -9443,12 +9486,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:184"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_tick",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_default_play_note"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/SOUNDTIK.PAS",
+          "tools/pascal-compat/compare-sound-tick.js"
+        ],
+        "oracle_output": "Eight direct checkpoints match 24/24 queue/timer fields, including the zero-duration byte wrap.",
+        "evidence_class": "DP",
+        "verification_result": "Direct D/DP coverage passed for selected note, stop, and duration-wrap paths; DOS timer installation and device output are outside this mapping.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_routes"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDUNINSTALL",
@@ -9459,12 +9508,14 @@
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:54",
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:218"
         ],
-        "production_implementation": [],
+        "production_implementation": [
+          "platform DOS interrupt-vector adapter: SetIntVec($1C, SoundOldVector)"
+        ],
         "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "oracle_output": "The routine only restores the legacy DOS timer interrupt vector.",
+        "evidence_class": "S",
+        "verification_result": "Explicit DOS interrupt-adapter exclusion; no shared gameplay or logical sound-state mutation is present in the routine.",
+        "scope_status": "excluded_dos_sound_interrupt_vector_adapter"
       },
       {
         "id": "E2-06-ROUTINE-TXTWIND-DELETECURRLINE",
