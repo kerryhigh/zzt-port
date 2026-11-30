@@ -9343,12 +9343,15 @@
           "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_clear_queue"
         ],
         "test_fixture": [
-          "tools/runtime-compat/sound_tick.c (shared sound-state initialization path; not an isolated clear-state assertion)"
+          "tools/pascal-compat/SNDQUEUE.PAS::ClearCase",
+          "tools/pascal-compat/compare-sound-queue.js",
+          "build/pascal-compat-sound-queue/SNDQUE.OUT (generated, not committed)",
+          "tools/compatibility/evidence/2026-11-30-e2-08-sound-clear-queue.md"
         ],
-        "oracle_output": null,
-        "evidence_class": "S",
-        "verification_result": "Source mapping only. A direct differential of queue clearing from nonzero prior state, including preserved cursor, priority, and duration fields, remains pending.",
-        "scope_status": "shared_engine_mapping_identified_direct_state_differential_pending"
+        "oracle_output": "Four direct Pascal cases match 32/32 logical queue fields. Enabled/block flags, priority, playing flag, cursor, duration multiplier/counter, and buffer length are captured; ClearQueue preserves the selected stale state, clears playing, and sets active length to zero.",
+        "evidence_class": "DP",
+        "verification_result": "Partial D/DP: four controlled prior states match exactly; other call contexts and device output are not claimed.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-SOUNDHASTIMEELAPSED",

@@ -27,11 +27,35 @@ begin
 	WriteLn(output);
 end;
 
+procedure ClearCase(name: string; enabled, blocked, playing: boolean;
+		currentPriority, bufferPos, durationMultiplier, durationCounter: integer;
+		existing: string);
+var
+	i: integer;
+begin
+	SoundEnabled := enabled;
+	SoundBlockQueueing := blocked;
+	SoundIsPlaying := playing;
+	SoundCurrentPriority := currentPriority;
+	SoundBufferPos := bufferPos;
+	SoundDurationMultiplier := durationMultiplier;
+	SoundDurationCounter := durationCounter;
+	SoundBuffer := existing;
+	SoundClearQueue;
+	Write(output, name, ' ', Ord(SoundEnabled), ' ', Ord(SoundBlockQueueing), ' ',
+		SoundCurrentPriority, ' ', Ord(SoundIsPlaying), ' ', SoundBufferPos, ' ',
+		SoundDurationMultiplier, ' ', SoundDurationCounter, ' ', Length(SoundBuffer));
+	for i := 1 to Length(SoundBuffer) do Write(output, ' ', Ord(SoundBuffer[i]));
+	WriteLn(output);
+end;
+
 begin
 	Assign(output, 'SNDQUE.OUT');
 	Rewrite(output);
 	longBuffer := '';
 	for i := 0 to 254 do longBuffer := longBuffer + Chr((i mod 251) + 1);
+	{ Restore the prior DOS timer vector so the probe controls queue state without ISR races. }
+	SoundUninstall;
 
 	QueueCase('blocked_idle', true, true, false, 8, 2, 4, 7,
 		'old', #16#1, 10);
@@ -57,5 +81,14 @@ begin
 		'old', #16#1, -2);
 	QueueCase('disabled_empty_append', false, false, true, -1, 2, 11, 17,
 		'abc', '', -1);
+
+	ClearCase('clear_active', true, false, true, 6, 3, 7, 19,
+		'ABCDE');
+	ClearCase('clear_disabled_blocked', false, true, true, -1, 5, 255, 0,
+		'XYZ');
+	ClearCase('clear_empty_stale', true, false, false, -7, 254, 255, 200,
+		'');
+	ClearCase('clear_stale_cursor', true, true, false, 10, 32767, 33, 128,
+		'ABC');
 	Close(output);
 end.

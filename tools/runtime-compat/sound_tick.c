@@ -16,6 +16,9 @@ static int recorded_drum_capture_index = -1;
 #define SOUND_QUEUE_CASE_COUNT 12
 #define SOUND_QUEUE_STATE_STRIDE 263
 static int32_t recorded_sound_queue_state[SOUND_QUEUE_CASE_COUNT * SOUND_QUEUE_STATE_STRIDE];
+#define SOUND_CLEAR_QUEUE_CASE_COUNT 4
+#define SOUND_CLEAR_QUEUE_STATE_STRIDE 263
+static int32_t recorded_sound_clear_queue_state[SOUND_CLEAR_QUEUE_CASE_COUNT * SOUND_CLEAR_QUEUE_STATE_STRIDE];
 
 void *memset(void *dest, int value, size_t count) {
 	uint8_t *bytes = (uint8_t *) dest;
@@ -297,4 +300,55 @@ int run_sound_queue_checks(void) {
 
 uint32_t sound_queue_state_output_ptr(void) {
 	return (uint32_t) (uintptr_t) recorded_sound_queue_state;
+}
+
+static void record_sound_clear_queue_state(int case_index) {
+	int32_t *out = &recorded_sound_clear_queue_state[case_index * SOUND_CLEAR_QUEUE_STATE_STRIDE];
+	int i;
+	*out++ = sound_state.enabled ? 1 : 0;
+	*out++ = sound_state.block_queueing ? 1 : 0;
+	*out++ = sound_state.current_priority;
+	*out++ = sound_state.is_playing ? 1 : 0;
+	*out++ = sound_state.buffer_pos + 1;
+	*out++ = sound_state.duration_multiplier;
+	*out++ = sound_state.duration_counter;
+	*out++ = sound_state.buffer_len;
+	for (i = 0; i < 255; i++) {
+		*out++ = i < sound_state.buffer_len ? sound_state.buffer[i] : 0;
+	}
+}
+
+static void run_sound_clear_queue_case(int case_index, int enabled, int blocked, int playing,
+		int16_t current_priority, int16_t buffer_pos_pascal, uint8_t duration_multiplier,
+		uint8_t duration_counter, const uint8_t *existing, int16_t existing_len) {
+	zoo_sound_state_init(&sound_state);
+	sound_driver.func_play_freqs = test_play_freqs;
+	sound_state.d_sound = &sound_driver;
+	sound_state.enabled = enabled != 0;
+	sound_state.block_queueing = blocked != 0;
+	sound_state.is_playing = playing != 0;
+	sound_state.current_priority = current_priority;
+	sound_state.buffer_pos = (int16_t) (buffer_pos_pascal - 1);
+	sound_state.duration_multiplier = duration_multiplier;
+	sound_state.duration_counter = duration_counter;
+	sound_state.buffer_len = existing_len;
+	if (existing_len > 0) memcpy(sound_state.buffer, existing, (size_t) existing_len);
+	zoo_sound_clear_queue(&sound_state);
+	record_sound_clear_queue_state(case_index);
+}
+
+int run_sound_clear_queue_checks(void) {
+	static const uint8_t active[] = {'A', 'B', 'C', 'D', 'E'};
+	static const uint8_t short_buffer[] = {'X', 'Y', 'Z'};
+	static const uint8_t stale_cursor[] = {'A', 'B', 'C'};
+
+	run_sound_clear_queue_case(0, 1, 0, 1, 6, 3, 7, 19, active, sizeof(active));
+	run_sound_clear_queue_case(1, 0, 1, 1, -1, 5, 255, 0, short_buffer, sizeof(short_buffer));
+	run_sound_clear_queue_case(2, 1, 0, 0, -7, 254, 255, 200, NULL, 0);
+	run_sound_clear_queue_case(3, 1, 1, 0, 10, 32767, 33, 128, stale_cursor, sizeof(stale_cursor));
+	return 0;
+}
+
+uint32_t sound_clear_queue_state_output_ptr(void) {
+	return (uint32_t) (uintptr_t) recorded_sound_clear_queue_state;
 }

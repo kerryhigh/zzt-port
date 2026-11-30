@@ -1,6 +1,6 @@
 # E2-01 source mapping: SOUNDS.PAS routines
 
-**Result:** all 11 frozen `SOUNDS.PAS` routine records now have a shared-engine mapping or an explicit adapter exclusion. This is an inventory/source-mapping checkpoint, not closure of E2-01 or E2-08. No acceptance IDs changed and no emulator or test suite was run for this record; the direct evidence below is reused from existing verification records.
+**Result:** all 11 frozen `SOUNDS.PAS` routine records now have a shared-engine mapping or an explicit adapter exclusion. This is an inventory/source-mapping checkpoint, not closure of E2-01 or E2-08. No acceptance IDs changed and no emulator or test suite was run for this initial mapping record; the direct evidence below was reused from earlier verification. The later direct `SoundClearQueue` differential is recorded separately in [`2026-11-30-e2-08-sound-clear-queue.md`](2026-11-30-e2-08-sound-clear-queue.md).
 
 ## Mapping inventory
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | `AdvanceInput` | `zoo_sound_parse` input-position loop | DP through the `#PLAY` paths in `OOPPLAY.PAS`; only ordinary note tokens/default duration are directly exercised here. |
 | `SoundCheckTimeIntr` | `zoo_has_hsecs_elapsed`; DOS hundredth/TimerTicks source selection is normalized into the shared logical clock | D/DP through the controlled `SOUNDCNT` handoff probe. Pascal selector fields are captured, but production comparison is limited to elapsed result and counter. |
-| `SoundClearQueue` | `zoo_sound_clear_queue` | S mapping only. Production initialization and sound harnesses execute the shared initializer, but no direct Pascal differential currently isolates all fields this procedure intentionally leaves untouched. |
+| `SoundClearQueue` | `zoo_sound_clear_queue` | At initial mapping time this was S-only. A later D/DP comparison covers four prior states and 32/32 fields, including selected stale-field preservation; see [the follow-up differential](2026-11-30-e2-08-sound-clear-queue.md). |
 | `SoundHasTimeElapsed` | `zoo_has_hsecs_elapsed` | D/DP for seven elapsed-clock boundary cases and six controlled handoff cases; host BIOS sampling latency is not compared. |
 | `SoundInitDrumTable` | Static logical drum table in `zoo_sound.c`, consumed by `zoo_default_play_note` | D/DP: all 50 RNG range/value steps and final seed words match; 56 played frequencies match across the four random drums. Startup seed is inferred from compiled output because sampling it before Pascal unit initialization would change the path. |
 | `SoundInitFreqTable` | Static note-frequency table and `zoo_default_play_note` in `zoo_sound.c` | D/DP: all 72 playable octave/note frequencies match exactly. The unplayable higher table slots are not part of this differential. |
@@ -40,7 +40,7 @@ The current inventory now has 171 routine rows still requiring mapping or explic
 
 ## Remaining compatibility work
 
-- Directly compare `SoundClearQueue` field preservation from nonzero prior queue state, including cursor, priority, and duration fields.
+- Extend `SoundClearQueue` verification beyond its four selected prior states if other in-scope call contexts expose materially different state behavior.
 - Expand `SoundParse` differential coverage only within the frozen E2-08 requirement, especially modifiers, accidentals, drum tokens, malformed input, and output-length boundaries.
 - Continue producer-wide logical event ordering, duration, and stop-boundary comparisons under E2-08. This mapping does not add sound producer coverage beyond the cited evidence.
 - Preserve source-defined logical events while treating physical BIOS clock samples, interrupt timing, sound-device output, and audible waveform equality as environment/device-dependent.
