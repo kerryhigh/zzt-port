@@ -8,7 +8,7 @@ if (!pascalPath || !wasmPath) {
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 const cases = [
   ...Array.from({ length: 8 }, (_, i) => ['dup-tick', i + 1]),
-  ...Array.from({ length: 2 }, (_, i) => ['pusher-tick', i + 1]),
+  ...Array.from({ length: 3 }, (_, i) => ['pusher-tick', i + 1]),
 ];
 const fieldsPerCase = 61;
 if (rows.length !== cases.length) {
@@ -74,7 +74,7 @@ const pascalValues = rows.map((row, index) => {
   const pusherStatus = exports.run_pusher_tick_capture_checks();
   if (pusherStatus !== 0) throw new Error(`Production Pusher tick capture returned ${pusherStatus}`);
   const pusherPointer = exports.pusher_tick_output_ptr();
-  const pusherValues = new Int16Array(exports.memory.buffer, pusherPointer, 2 * fieldsPerCase);
+  const pusherValues = new Int16Array(exports.memory.buffer, pusherPointer, 3 * fieldsPerCase);
 
   const productionValues = [...duplicateValues, ...pusherValues];
   const fieldNames = [
@@ -98,5 +98,5 @@ const pascalValues = rows.map((row, index) => {
     }
   }
 
-  console.log('Turbo Pascal versus production Pusher/Duplicator ticks: cooldown, stat cloning/copy, player touch continuation, source-player handling, target blocking, stat limits, recursive push and blocked-chain snapshots match across ten cases.');
+  console.log('Turbo Pascal versus production Pusher/Duplicator ticks: cooldown, stat cloning/copy, player touch continuation, source-player handling, target blocking, stat limits, recursive push, blocked-chain behavior and mismatched predecessor direction match across eleven cases.');
 })();

@@ -190,6 +190,11 @@ begin
 	ElementDefs[E_PUSHER].TickProc(2);
 	PrintSnapshot('pusher-tick', 2, 0);
 
+	SetupPusher(false);
+	Board.Stats[1].StepX := -1;
+	ElementDefs[E_PUSHER].TickProc(2);
+	PrintSnapshot('pusher-tick', 3, 0);
+
 	Close(output);
 	WorldUnload;
 	Dispose(IoTmpBuf);
