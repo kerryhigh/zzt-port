@@ -5196,12 +5196,61 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:546"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureBomb",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-draw-byte-boundaries.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2292,
+              "sha256": "3F566DDBF5BBA7E0B814B403295BF46A8B9D4BC50D45F19E7E048173A703A5A0",
+              "produced_in_focused_run": "2026-11-29-e2-04-bomb-draw-byte-boundaries"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 212697,
+              "sha256": "7980B5917AE62361722EBEC6E93CB219309AEE60DA829A1E62F8DE262115D542"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-bomb-draw-byte-boundaries",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 9,
+            "cases_total": 9,
+            "fields_matched": 27,
+            "fields_total": 27,
+            "result": "passed"
+          },
+          "field_names": [
+            "raw P1 probe input",
+            "stored TStat.P1 byte",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "raw -1 -> stored P1 255 -> character byte 47",
+            "raw 0 -> stored P1 0 -> character byte 11",
+            "raw 1 -> stored P1 1 -> character byte 11",
+            "raw 2 -> stored P1 2 -> character byte 50",
+            "raw 8 -> stored P1 8 -> character byte 56",
+            "raw 207 -> stored P1 207 -> character byte 255",
+            "raw 208 -> stored P1 208 -> character byte 0",
+            "raw 255 -> stored P1 255 -> character byte 47",
+            "raw 256 -> stored P1 0 -> character byte 11"
+          ],
+          "production_effects": "The production ZOO_E_BOMB draw callback matched the stored Pascal byte and output character for all nine cases, including the <=1 threshold and character-byte wrapping."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: direct compiled Pascal and production match nine ElementBombDraw cases and 27/27 raw-input/stored-byte/character fields, including P1 <= 1 and byte wrap. Probe uses a valid stat; no matching-stat absence path or integrated draw context is claimed.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBOMBTICK",
@@ -8921,9 +8970,60 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:546"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureBomb",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-draw-byte-boundaries.md"
+        ],
+        "verification_result": "Partial: direct compiled Pascal and production match nine ElementBombDraw cases and 27/27 raw-input/stored-byte/character fields, including P1 <= 1 and byte wrap. Probe uses a valid stat; no matching-stat absence path or integrated draw context is claimed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2292,
+              "sha256": "3F566DDBF5BBA7E0B814B403295BF46A8B9D4BC50D45F19E7E048173A703A5A0",
+              "produced_in_focused_run": "2026-11-29-e2-04-bomb-draw-byte-boundaries"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 212697,
+              "sha256": "7980B5917AE62361722EBEC6E93CB219309AEE60DA829A1E62F8DE262115D542"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-bomb-draw-byte-boundaries",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 9,
+            "cases_total": 9,
+            "fields_matched": 27,
+            "fields_total": 27,
+            "result": "passed"
+          },
+          "field_names": [
+            "raw P1 probe input",
+            "stored TStat.P1 byte",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "raw -1 -> stored P1 255 -> character byte 47",
+            "raw 0 -> stored P1 0 -> character byte 11",
+            "raw 1 -> stored P1 1 -> character byte 11",
+            "raw 2 -> stored P1 2 -> character byte 50",
+            "raw 8 -> stored P1 8 -> character byte 56",
+            "raw 207 -> stored P1 207 -> character byte 255",
+            "raw 208 -> stored P1 208 -> character byte 0",
+            "raw 255 -> stored P1 255 -> character byte 47",
+            "raw 256 -> stored P1 0 -> character byte 11"
+          ],
+          "production_effects": "The production ZOO_E_BOMB draw callback matched the stored Pascal byte and output character for all nine cases, including the <=1 threshold and character-byte wrapping."
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBOMBTICK",
@@ -16305,9 +16405,60 @@
         "routine": "ElementBombDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:549",
         "source_text": "if P1 <= 1 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureBomb",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-draw-byte-boundaries.md"
+        ],
+        "verification_result": "The direct Pascal callback and production differential cross the P1 <= 1 condition with stored byte values 0, 1, and 2; the nine-case capture also verifies the else path and output byte wrapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 2292,
+              "sha256": "3F566DDBF5BBA7E0B814B403295BF46A8B9D4BC50D45F19E7E048173A703A5A0",
+              "produced_in_focused_run": "2026-11-29-e2-04-bomb-draw-byte-boundaries"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 212697,
+              "sha256": "7980B5917AE62361722EBEC6E93CB219309AEE60DA829A1E62F8DE262115D542"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-bomb-draw-byte-boundaries",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 9,
+            "cases_total": 9,
+            "fields_matched": 27,
+            "fields_total": 27,
+            "result": "passed"
+          },
+          "field_names": [
+            "raw P1 probe input",
+            "stored TStat.P1 byte",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "raw -1 -> stored P1 255 -> character byte 47",
+            "raw 0 -> stored P1 0 -> character byte 11",
+            "raw 1 -> stored P1 1 -> character byte 11",
+            "raw 2 -> stored P1 2 -> character byte 50",
+            "raw 8 -> stored P1 8 -> character byte 56",
+            "raw 207 -> stored P1 207 -> character byte 255",
+            "raw 208 -> stored P1 208 -> character byte 0",
+            "raw 255 -> stored P1 255 -> character byte 47",
+            "raw 256 -> stored P1 0 -> character byte 11"
+          ],
+          "production_effects": "The production ZOO_E_BOMB draw callback matched the stored Pascal byte and output character for all nine cases, including the <=1 threshold and character-byte wrapping."
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0560",

@@ -2438,7 +2438,8 @@
       "2026-11-29 E2-04: directly compiled Pascal and production now match all four ElementPusherDraw direction branches and 8/8 fields; the focused runtime suite passed. Mapped the existing PusherDraw routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
       "2026-11-29 E2-04: direct compiled Pascal and production match all six ElementDuplicatorDraw P1 values (0 through 5) and 12/12 fields, including the default branch; the focused runtime suite passed. Mapped the routine/callback inventory rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
       "2026-11-29 E2-04: direct compiled Pascal and the shared production callback match all seven ElementObjectDraw P1 inputs and 14/14 fields, including high CP437 bytes and observed byte wrapping for 256 and -1; the focused runtime compatibility suite passed. The two routine/callback inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
-      "2026-11-29 E2-04: direct compiled Pascal and the shared production callback match all 16 ElementLineDraw neighbor masks and 32/32 mask/character fields. Both grouped case values (E_LINE and E_BOARD_EDGE) and the E_EMPTY default were exercised in every direction; the focused runtime compatibility suite passed. Mapped the two existing line-draw branch rows plus the routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure."
+      "2026-11-29 E2-04: direct compiled Pascal and the shared production callback match all 16 ElementLineDraw neighbor masks and 32/32 mask/character fields. Both grouped case values (E_LINE and E_BOARD_EDGE) and the E_EMPTY default were exercised in every direction; the focused runtime compatibility suite passed. Mapped the two existing line-draw branch rows plus the routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
+      "2026-11-29 E2-04: direct compiled Pascal and production match nine ElementBombDraw cases and 27/27 raw-input/stored-byte/character fields, including the <=1 threshold and byte wrap. The direct output confirmed TStat.P1 is a byte; the harness now compares the stored byte rather than treating raw signed probe inputs as field values. The focused runtime suite passed. No acceptance IDs, integrated fixture credit, or blocker closure."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7127,7 +7128,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "d90001c7729b06c76ab61777732fb40575100c54",
+    "published_revision": "3f0625d204e5308f08b62d7488e194925d73faca",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -12821,6 +12822,88 @@
         "published_revision": "d90001c7729b06c76ab61777732fb40575100c54",
         "source_revision_note": "The exhaustive Line draw probe and production capture were committed locally as 2a06529a13bd05726f1245adabe193ec7703803d (tree 01ef08636ee71494b9facbfb73a4d1f8a0ef7f5f) and published to kerryhigh/zzt-port as d90001c7729b06c76ab61777732fb40575100c54 before this evidence record.",
         "coverage_limitation": "This directly verifies the complete 16-value ElementLineDraw neighbor mask and its 32 captured fields. It does not close E2-04-AC001 or E2-04: other callback paths, draw contexts, and integrated interactions remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure is claimed."
+      },
+      {
+        "id": "2026-11-29-e2-04-bomb-draw-byte-boundaries",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementBombDraw (DRAWPRB.OUT freshly compiled)",
+        "evidence_class": "D+DP+P",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 9,
+        "cases_total": 9,
+        "fields_matched": 27,
+        "fields_total": 27,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "source_revision": "1902cb2c8f2f402e59b68e7064aa597d7ce302f6",
+        "source_tree_sha": "d7a06c911bf0ebe67a27277b4210a41106630915",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ElementDrawOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "oracle_output": {
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+            "bytes": 2292,
+            "sha256": "3F566DDBF5BBA7E0B814B403295BF46A8B9D4BC50D45F19E7E048173A703A5A0",
+            "produced_in_focused_run": "2026-11-29-e2-04-bomb-draw-byte-boundaries"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 9,
+          "cases_total": 9,
+          "fields_matched": 27,
+          "fields_total": 27,
+          "field_names": [
+            "raw P1 probe input",
+            "stored TStat.P1 byte",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "raw -1 -> stored P1 255 -> character byte 47",
+            "raw 0 -> stored P1 0 -> character byte 11",
+            "raw 1 -> stored P1 1 -> character byte 11",
+            "raw 2 -> stored P1 2 -> character byte 50",
+            "raw 8 -> stored P1 8 -> character byte 56",
+            "raw 207 -> stored P1 207 -> character byte 255",
+            "raw 208 -> stored P1 208 -> character byte 0",
+            "raw 255 -> stored P1 255 -> character byte 47",
+            "raw 256 -> stored P1 0 -> character byte 11"
+          ],
+          "result": "passed",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 212697,
+            "sha256": "7980B5917AE62361722EBEC6E93CB219309AEE60DA829A1E62F8DE262115D542"
+          },
+          "production_effects": "The production ZOO_E_BOMB draw callback matched the stored Pascal byte and output character for all nine cases, including the <=1 threshold and character-byte wrapping."
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 212697,
+          "sha256": "7980B5917AE62361722EBEC6E93CB219309AEE60DA829A1E62F8DE262115D542"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-draw-byte-boundaries.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTBOMBDRAW",
+          "E2-04-CALLBACK-ELEMENTBOMBDRAW",
+          "E2-04-BR-ELEMENTS-0549"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "published_revision": "3f0625d204e5308f08b62d7488e194925d73faca",
+        "source_revision_note": "The Bomb draw boundary probe and production capture were committed locally as 1902cb2c8f2f402e59b68e7064aa597d7ce302f6 (tree d7a06c911bf0ebe67a27277b4210a41106630915) and published to kerryhigh/zzt-port as 3f0625d204e5308f08b62d7488e194925d73faca before this evidence record.",
+        "coverage_limitation": "This directly verifies nine ElementBombDraw raw P1 inputs, stored P1 bytes, and output character bytes. It does not test missing-stat behavior or integrated draw contexts and does not close E2-04-AC001 or E2-04. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure is claimed."
       }
     ],
     "clean_verification_runs": [
@@ -12950,5 +13033,5 @@
       }
     ]
   },
-  "published_revision": "d90001c7729b06c76ab61777732fb40575100c54"
+  "published_revision": "3f0625d204e5308f08b62d7488e194925d73faca"
 }
