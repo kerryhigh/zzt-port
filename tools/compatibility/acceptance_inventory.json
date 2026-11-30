@@ -6997,12 +6997,46 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:413"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/verify.ps1::SpinningGunTickOnly",
+          "tools/pascal-compat/compare-spinning-gun.js",
+          "tools/runtime-compat/spinning_gun.c::run_spinning_gun_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-spinning-gun-tick/SPINGUN.OUT",
+          "bytes": 719,
+          "sha256": "A998242E0379C01A0911FD93C72C57E4A6BF284FA27FB0CA9AE171E71C88063E",
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
+          "comparison_class": "D+DP",
+          "case_labels": [
+            "aimed-vertical-bullet",
+            "aimed-same-row-bullet",
+            "aimed-no-axis",
+            "vertical-bullet",
+            "same-row-bullet",
+            "vertical-star",
+            "fire-rate-zero"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/spinning_gun.wasm",
+            "bytes": 2652,
+            "sha256": "7CC1503A00A72BFF6F1EAC115444BCA5A4766825793B5F1B526FB31E8F834317"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md",
+          "produced_in_focused_run": "2026-11-30-e2-04-spinning-gun-no-axis"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial: seven focused direct Pascal tick rows and 84/84 captured production fields match, including the aimed no-axis/no-shot path; draw behavior, other interactions, and integrated gameplay remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTSTARDRAW",
@@ -11622,33 +11656,44 @@
         "evidence_class": "D+DP",
         "test_fixture": [
           "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/verify.ps1::SpinningGunTickOnly",
           "tools/pascal-compat/compare-spinning-gun.js",
           "tools/runtime-compat/spinning_gun.c::run_spinning_gun_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md"
         ],
-        "verification_result": "Partial: all six existing direct Pascal trace rows and 72/72 captured values match the current production callback for player/gun positions, stat count, projectile/shot state, and signed RNG state. Draw behavior, remaining interactions, and integrated gameplay remain open.",
+        "verification_result": "Partial: seven focused direct Pascal tick rows and 84/84 captured production fields match, including the aimed no-axis/no-shot path; draw behavior, other interactions, and integrated gameplay remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick"
         ],
         "oracle_probe": "tools/pascal-compat/SPINGUN.PAS",
         "oracle_output": {
-          "path": "build/pascal-compat-verification/SPINGUN.OUT",
-          "bytes": 645,
-          "sha256": "0634f1258fbe015d94a4e2df0dbdf6dc8088c02dd5708b77f50ac2b92a065765",
-          "matched_cases": 6,
-          "total_cases": 6,
-          "production_fields_matched": 72,
-          "production_fields_total": 72,
+          "path": "build/pascal-compat-spinning-gun-tick/SPINGUN.OUT",
+          "bytes": 719,
+          "sha256": "A998242E0379C01A0911FD93C72C57E4A6BF284FA27FB0CA9AE171E71C88063E",
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
           "comparison_class": "D+DP",
+          "case_labels": [
+            "aimed-vertical-bullet",
+            "aimed-same-row-bullet",
+            "aimed-no-axis",
+            "vertical-bullet",
+            "same-row-bullet",
+            "vertical-star",
+            "fire-rate-zero"
+          ],
           "production_capture": {
             "path": "build/runtime-compatibility/spinning_gun.wasm",
-            "bytes": 2614,
-            "sha256": "e50543f071347b836b9386bdf8ae370e87a5994bd580c035d77f081800ec7311"
+            "bytes": 2652,
+            "sha256": "7CC1503A00A72BFF6F1EAC115444BCA5A4766825793B5F1B526FB31E8F834317"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-spinning-gun-tick-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md",
+          "produced_in_focused_run": "2026-11-30-e2-04-spinning-gun-no-axis"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTSTARDRAW",
@@ -16897,9 +16942,59 @@
         "routine": "ElementSpinningGunTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:423",
         "source_text": "if P2 >= $80 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/verify.ps1::SpinningGunTickOnly",
+          "tools/pascal-compat/compare-spinning-gun.js",
+          "tools/runtime-compat/spinning_gun.c::run_spinning_gun_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md"
+        ],
+        "verification_result": "Partial: source-derived P2 star selection outcomes include true rows vertical-star and false rows aimed-vertical-bullet, aimed-same-row-bullet, aimed-no-axis, vertical-bullet, same-row-bullet, fire-rate-zero. Seven direct Pascal trace rows match production across 84/84 fields; other tick contexts and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-spinning-gun-tick/SPINGUN.OUT",
+          "bytes": 719,
+          "sha256": "A998242E0379C01A0911FD93C72C57E4A6BF284FA27FB0CA9AE171E71C88063E",
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
+          "comparison_class": "D+DP",
+          "case_labels": [
+            "aimed-vertical-bullet",
+            "aimed-same-row-bullet",
+            "aimed-no-axis",
+            "vertical-bullet",
+            "same-row-bullet",
+            "vertical-star",
+            "fire-rate-zero"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/spinning_gun.wasm",
+            "bytes": 2652,
+            "sha256": "7CC1503A00A72BFF6F1EAC115444BCA5A4766825793B5F1B526FB31E8F834317"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md",
+          "produced_in_focused_run": "2026-11-30-e2-04-spinning-gun-no-axis",
+          "branch_outcomes": {
+            "true": [
+              "vertical-star"
+            ],
+            "false": [
+              "aimed-vertical-bullet",
+              "aimed-same-row-bullet",
+              "aimed-no-axis",
+              "vertical-bullet",
+              "same-row-bullet",
+              "fire-rate-zero"
+            ]
+          }
+        },
+        "branch_outcomes_basis": "S: fixed-seed route inferred from the original Pascal condition and deterministic direct-case setup; local branch booleans are not separately instrumented. State/result fields are D+DP.",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0426",
@@ -16911,9 +17006,59 @@
         "routine": "ElementSpinningGunTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:426",
         "source_text": "if Random(9) < (P2 mod $80) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/verify.ps1::SpinningGunTickOnly",
+          "tools/pascal-compat/compare-spinning-gun.js",
+          "tools/runtime-compat/spinning_gun.c::run_spinning_gun_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md"
+        ],
+        "verification_result": "Partial: source-derived firing-rate gate outcomes include true rows aimed-vertical-bullet, aimed-same-row-bullet, aimed-no-axis, vertical-bullet, same-row-bullet, vertical-star and false rows fire-rate-zero. Seven direct Pascal trace rows match production across 84/84 fields; other tick contexts and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-spinning-gun-tick/SPINGUN.OUT",
+          "bytes": 719,
+          "sha256": "A998242E0379C01A0911FD93C72C57E4A6BF284FA27FB0CA9AE171E71C88063E",
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
+          "comparison_class": "D+DP",
+          "case_labels": [
+            "aimed-vertical-bullet",
+            "aimed-same-row-bullet",
+            "aimed-no-axis",
+            "vertical-bullet",
+            "same-row-bullet",
+            "vertical-star",
+            "fire-rate-zero"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/spinning_gun.wasm",
+            "bytes": 2652,
+            "sha256": "7CC1503A00A72BFF6F1EAC115444BCA5A4766825793B5F1B526FB31E8F834317"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md",
+          "produced_in_focused_run": "2026-11-30-e2-04-spinning-gun-no-axis",
+          "branch_outcomes": {
+            "true": [
+              "aimed-vertical-bullet",
+              "aimed-same-row-bullet",
+              "aimed-no-axis",
+              "vertical-bullet",
+              "same-row-bullet",
+              "vertical-star"
+            ],
+            "false": [
+              "fire-rate-zero"
+            ]
+          }
+        },
+        "branch_outcomes_basis": "S: fixed-seed route inferred from the original Pascal condition and deterministic direct-case setup; local branch booleans are not separately instrumented. State/result fields are D+DP.",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0427",
@@ -16925,9 +17070,58 @@
         "routine": "ElementSpinningGunTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:427",
         "source_text": "if Random(9) <= P1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/verify.ps1::SpinningGunTickOnly",
+          "tools/pascal-compat/compare-spinning-gun.js",
+          "tools/runtime-compat/spinning_gun.c::run_spinning_gun_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md"
+        ],
+        "verification_result": "Partial: source-derived aimed/random gate outcomes include true rows aimed-vertical-bullet, aimed-same-row-bullet, aimed-no-axis and false rows vertical-bullet, same-row-bullet, vertical-star. Seven direct Pascal trace rows match production across 84/84 fields; other tick contexts and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-spinning-gun-tick/SPINGUN.OUT",
+          "bytes": 719,
+          "sha256": "A998242E0379C01A0911FD93C72C57E4A6BF284FA27FB0CA9AE171E71C88063E",
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
+          "comparison_class": "D+DP",
+          "case_labels": [
+            "aimed-vertical-bullet",
+            "aimed-same-row-bullet",
+            "aimed-no-axis",
+            "vertical-bullet",
+            "same-row-bullet",
+            "vertical-star",
+            "fire-rate-zero"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/spinning_gun.wasm",
+            "bytes": 2652,
+            "sha256": "7CC1503A00A72BFF6F1EAC115444BCA5A4766825793B5F1B526FB31E8F834317"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md",
+          "produced_in_focused_run": "2026-11-30-e2-04-spinning-gun-no-axis",
+          "branch_outcomes": {
+            "true": [
+              "aimed-vertical-bullet",
+              "aimed-same-row-bullet",
+              "aimed-no-axis"
+            ],
+            "false": [
+              "vertical-bullet",
+              "same-row-bullet",
+              "vertical-star"
+            ]
+          }
+        },
+        "branch_outcomes_basis": "S: fixed-seed route inferred from the original Pascal condition and deterministic direct-case setup; local branch booleans are not separately instrumented. State/result fields are D+DP.",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0428",
@@ -16939,9 +17133,58 @@
         "routine": "ElementSpinningGunTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:428",
         "source_text": "if Difference(X, Board.Stats[0].X) <= 2 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/verify.ps1::SpinningGunTickOnly",
+          "tools/pascal-compat/compare-spinning-gun.js",
+          "tools/runtime-compat/spinning_gun.c::run_spinning_gun_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md"
+        ],
+        "verification_result": "Partial: source-derived vertical-axis proximity outcomes include true rows aimed-vertical-bullet, vertical-bullet, vertical-star and false rows aimed-same-row-bullet, aimed-no-axis, same-row-bullet. Seven direct Pascal trace rows match production across 84/84 fields; other tick contexts and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-spinning-gun-tick/SPINGUN.OUT",
+          "bytes": 719,
+          "sha256": "A998242E0379C01A0911FD93C72C57E4A6BF284FA27FB0CA9AE171E71C88063E",
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
+          "comparison_class": "D+DP",
+          "case_labels": [
+            "aimed-vertical-bullet",
+            "aimed-same-row-bullet",
+            "aimed-no-axis",
+            "vertical-bullet",
+            "same-row-bullet",
+            "vertical-star",
+            "fire-rate-zero"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/spinning_gun.wasm",
+            "bytes": 2652,
+            "sha256": "7CC1503A00A72BFF6F1EAC115444BCA5A4766825793B5F1B526FB31E8F834317"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md",
+          "produced_in_focused_run": "2026-11-30-e2-04-spinning-gun-no-axis",
+          "branch_outcomes": {
+            "true": [
+              "aimed-vertical-bullet",
+              "vertical-bullet",
+              "vertical-star"
+            ],
+            "false": [
+              "aimed-same-row-bullet",
+              "aimed-no-axis",
+              "same-row-bullet"
+            ]
+          }
+        },
+        "branch_outcomes_basis": "S: fixed-seed route inferred from the original Pascal condition and deterministic direct-case setup; local branch booleans are not separately instrumented. State/result fields are D+DP.",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0434",
@@ -16953,9 +17196,55 @@
         "routine": "ElementSpinningGunTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:434",
         "source_text": "if not shot then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/verify.ps1::SpinningGunTickOnly",
+          "tools/pascal-compat/compare-spinning-gun.js",
+          "tools/runtime-compat/spinning_gun.c::run_spinning_gun_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md"
+        ],
+        "verification_result": "Partial: source-derived failed-first-shot fallback outcomes include true rows aimed-same-row-bullet, aimed-no-axis and false rows aimed-vertical-bullet. Seven direct Pascal trace rows match production across 84/84 fields; other tick contexts and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-spinning-gun-tick/SPINGUN.OUT",
+          "bytes": 719,
+          "sha256": "A998242E0379C01A0911FD93C72C57E4A6BF284FA27FB0CA9AE171E71C88063E",
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
+          "comparison_class": "D+DP",
+          "case_labels": [
+            "aimed-vertical-bullet",
+            "aimed-same-row-bullet",
+            "aimed-no-axis",
+            "vertical-bullet",
+            "same-row-bullet",
+            "vertical-star",
+            "fire-rate-zero"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/spinning_gun.wasm",
+            "bytes": 2652,
+            "sha256": "7CC1503A00A72BFF6F1EAC115444BCA5A4766825793B5F1B526FB31E8F834317"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md",
+          "produced_in_focused_run": "2026-11-30-e2-04-spinning-gun-no-axis",
+          "branch_outcomes": {
+            "true": [
+              "aimed-same-row-bullet",
+              "aimed-no-axis"
+            ],
+            "false": [
+              "aimed-vertical-bullet"
+            ]
+          }
+        },
+        "branch_outcomes_basis": "S: fixed-seed route inferred from the original Pascal condition and deterministic direct-case setup; local branch booleans are not separately instrumented. State/result fields are D+DP.",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0435",
@@ -16967,9 +17256,54 @@
         "routine": "ElementSpinningGunTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:435",
         "source_text": "if Difference(Y, Board.Stats[0].Y) <= 2 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SPINGUN.PAS",
+          "tools/pascal-compat/verify.ps1::SpinningGunTickOnly",
+          "tools/pascal-compat/compare-spinning-gun.js",
+          "tools/runtime-compat/spinning_gun.c::run_spinning_gun_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md"
+        ],
+        "verification_result": "Partial: source-derived horizontal-axis fallback proximity outcomes include true rows aimed-same-row-bullet and false rows aimed-no-axis. Seven direct Pascal trace rows match production across 84/84 fields; other tick contexts and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_spinning_gun_tick"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-spinning-gun-tick/SPINGUN.OUT",
+          "bytes": 719,
+          "sha256": "A998242E0379C01A0911FD93C72C57E4A6BF284FA27FB0CA9AE171E71C88063E",
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 84,
+          "production_fields_total": 84,
+          "comparison_class": "D+DP",
+          "case_labels": [
+            "aimed-vertical-bullet",
+            "aimed-same-row-bullet",
+            "aimed-no-axis",
+            "vertical-bullet",
+            "same-row-bullet",
+            "vertical-star",
+            "fire-rate-zero"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/spinning_gun.wasm",
+            "bytes": 2652,
+            "sha256": "7CC1503A00A72BFF6F1EAC115444BCA5A4766825793B5F1B526FB31E8F834317"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-spinning-gun-no-axis.md",
+          "produced_in_focused_run": "2026-11-30-e2-04-spinning-gun-no-axis",
+          "branch_outcomes": {
+            "true": [
+              "aimed-same-row-bullet"
+            ],
+            "false": [
+              "aimed-no-axis"
+            ]
+          }
+        },
+        "branch_outcomes_basis": "S: fixed-seed route inferred from the original Pascal condition and deterministic direct-case setup; local branch booleans are not separately instrumented. State/result fields are D+DP.",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0457",

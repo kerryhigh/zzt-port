@@ -2444,7 +2444,8 @@
       "2026-11-29 E2-04: direct compiled Pascal exposed a production CCW Conveyor draw mismatch at 18/24 sampled ticks because the callback used the CW cycle length. The shared callback now uses the source-defined CCW cycle; both Conveyor directions match across 24 ticks each (48/48 cases, 96/96 fields), and the focused runtime suite passes. Existing draw branch and routine inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
       "2026-11-30 E2-04: mapped the existing compiled-Pascal Monitor tick transcript to an exact production callback matrix. All 28 key/flag cases and 84 logged output fields match; runtime compatibility suite exit 0. The direct Pascal output was reused from the 2026-11-29 clean suite. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure; other callbacks and interactions remain open.",
       "2026-11-30 E2-04: linked the existing seven-case Message Timer direct Pascal/production comparison to its routine and two source-branch inventory rows. It covers X=0/nonzero-X and both P2 expiration outcomes; comparator outputs are reused, not rerun or counted twice. No new acceptance IDs, clean-suite, integrated-fixture, or blocker-closure credit.",
-      "E2-04 Blink Wall tick: 15 freshly compiled Turbo Pascal cases matched production across 600 state and tile fields; preserved the vertical left-check/right-move quirk. Focused evidence only; no clean-suite or blocker closure credit."
+      "E2-04 Blink Wall tick: 15 freshly compiled Turbo Pascal cases matched production across 600 state and tile fields; preserved the vertical left-check/right-move quirk. Focused evidence only; no clean-suite or blocker closure credit.",
+      "2026-11-30 E2-04: a fresh Turbo Pascal 5.5 Spinning Gun tick probe and production callback matched 7/7 traces and 84/84 fields, including the aimed no-axis/no-shot route. The focused runtime suite exited 0. Mapped the existing Spinning Gun routine, callback, and six frozen branch-site records; branch routes are labeled S where inferred from source expressions and fixed inputs. No acceptance IDs, integrated-fixture credit, clean-suite rerun, or blocker closure."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -13368,6 +13369,82 @@
         "release_blockers_closed": 0,
         "source_revision_note": "Implementation and differential fixture are in local 31db95c7d783bf0e80d0e6c7286c5dd5713fc7c6 (tree 6013b2e8f0948a3b6dedd270180017f0fab233db); expected-output pin is in local d1f37f58a9b5a61977b2b913a3337c3dbf3af726 (tree 82a25bc99d1e356ea4aad43adb9e93d9fc99023e), published as f853710496fc277663f098443a9b4ba2cc2e4f2b with the same tree.",
         "coverage_limitation": "The matrix compares callback state and tile outcomes; it does not capture DamageStat sound queue bytes, malformed or out-of-board Blink Wall coordinates, or integrated replay. It earns no clean-suite, integrated-fixture, acceptance-case, or blocker closure credit."
+      },
+      {
+        "id": "2026-11-30-e2-04-spinning-gun-no-axis",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementSpinningGunTick (SPINGUN.OUT freshly compiled)",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 7,
+        "cases_total": 7,
+        "fields_matched": 84,
+        "fields_total": 84,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SpinningGunTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\\ZZT.PAS; TPC.EXE /B /EBIN /UBIN SPINGUN.PAS; BIN\\SPINGUN.EXE, in fresh DOSBox-X sessions using staged reference units.",
+        "source_revision": "baf6ffdca247645a2353a8c9342c5b163e469fc0",
+        "source_tree_sha": "094b2bf2bc5fab7f1fa5997ccabb7c41a2ce549d",
+        "published_source_commit": "bd6b206c27db931cbd3ed9bce202b8255fe569c8",
+        "published_source_tree_sha": "094b2bf2bc5fab7f1fa5997ccabb7c41a2ce549d",
+        "publication_verified_through_github_integration": true,
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "2026.10.01",
+          "dosbox_x_executable_sha256": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-spinning-gun-tick/SPINGUN.OUT",
+          "bytes": 719,
+          "sha256": "A998242E0379C01A0911FD93C72C57E4A6BF284FA27FB0CA9AE171E71C88063E"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/spinning_gun.wasm",
+          "bytes": 2652,
+          "sha256": "7CC1503A00A72BFF6F1EAC115444BCA5A4766825793B5F1B526FB31E8F834317"
+        },
+        "source_sha256": {
+          "reconstructed_ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "SPINGUN.PAS": "1B858E3B36DB42C67153E8604301F08F31A66793E9B9506BD4C0B6AEB54EA9E1",
+          "zoo_elements.c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "spinning_gun.c": "A403DDA6B6F0BA14DCC3C7C08A2D91FD5DF67C9FEBF8FF116D2038117D081219",
+          "compare-spinning-gun.js": "FA40A52CA02FDAD89D2B0CA770C33642022D734233FF107625843E84089CFBB9"
+        },
+        "mapped_source_cases": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTSPINNINGGUNTICK",
+          "E2-04-CALLBACK-ELEMENTSPINNINGGUNTICK",
+          "E2-04-BR-ELEMENTS-0423",
+          "E2-04-BR-ELEMENTS-0426",
+          "E2-04-BR-ELEMENTS-0427",
+          "E2-04-BR-ELEMENTS-0428",
+          "E2-04-BR-ELEMENTS-0434",
+          "E2-04-BR-ELEMENTS-0435"
+        ],
+        "branch_outcomes": {
+          "source_derived_rows": 6,
+          "local_branch_booleans_separately_instrumented": false,
+          "new_case": "aimed-no-axis exercises the false path at ELEMENTS.PAS:435"
+        },
+        "integrated_fixture_credit": false,
+        "acceptance_case_status_changed": false,
+        "clean_suite_credit": false,
+        "release_blockers_closed_by_this_run": 0,
+        "unexplained_comparable_differences": 0,
+        "notes": [
+          "The focused child run is not added to the latest completed clean-suite probe/comparison totals and does not receive E2-10 fixture credit.",
+          "The finite source inventory IDs are unchanged; one routine and six existing branch-site records gained partial evidence mappings.",
+          "Branch route outcomes are classified S because the probe records output state rather than local condition booleans; the corresponding Pascal state traces and production differential are D+DP."
+        ]
       }
     ],
     "clean_verification_runs": [
@@ -13497,5 +13574,5 @@
       }
     ]
   },
-  "published_revision": "f853710496fc277663f098443a9b4ba2cc2e4f2b"
+  "published_revision": "bd6b206c27db931cbd3ed9bce202b8255fe569c8"
 }
