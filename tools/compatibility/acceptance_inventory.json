@@ -6148,12 +6148,46 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1497"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_monitor_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/MONPRB.PAS::RunCase",
+          "tools/pascal-compat/verify.ps1::MONPRB.OUT",
+          "tools/runtime-compat/monitor.c::run_monitor_compat_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-30-e2-04-monitor-tick-matrix.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/MONPRB.OUT",
+              "bytes": 278,
+              "sha256": "b539a426411a706ad4b18f729eb8473fbeed83f8f275e7a674fabd542366ad51",
+              "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+            },
+            {
+              "path": "build/runtime-compatibility/monitor.wasm",
+              "bytes": 2763,
+              "sha256": "37d7ed3a9e053c1fc3ecd5a9cbe298a6beb463b56f15f22930730e43d986337e"
+            }
+          ],
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_class": "D+DP",
+          "cases_matched": 28,
+          "cases_total": 28,
+          "fields_matched": 84,
+          "fields_total": 84,
+          "field_names": [
+            "InputKeyPressed input",
+            "GamePlayExitRequested output",
+            "InputKeyPressed retained output"
+          ],
+          "production_effects": "The actual Monitor callback sets exit for the 20 matching inputs, leaves it clear for seven non-exit inputs, preserves a preexisting exit request, and does not consume the key."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Passed: production callback matches all 28 direct Pascal key/flag cases and 84 logged output fields; other callbacks and integrated interaction coverage remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTMOVE",
@@ -10623,9 +10657,46 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1497"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/MONPRB.PAS::RunCase",
+          "tools/pascal-compat/verify.ps1::MONPRB.OUT",
+          "tools/runtime-compat/monitor.c::run_monitor_compat_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-30-e2-04-monitor-tick-matrix.md"
+        ],
+        "verification_result": "Passed: production callback matches all 28 direct Pascal key/flag cases and 84 logged output fields; other callbacks and integrated interaction coverage remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_monitor_tick"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/MONPRB.OUT",
+              "bytes": 278,
+              "sha256": "b539a426411a706ad4b18f729eb8473fbeed83f8f275e7a674fabd542366ad51",
+              "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+            },
+            {
+              "path": "build/runtime-compatibility/monitor.wasm",
+              "bytes": 2763,
+              "sha256": "37d7ed3a9e053c1fc3ecd5a9cbe298a6beb463b56f15f22930730e43d986337e"
+            }
+          ],
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_class": "D+DP",
+          "cases_matched": 28,
+          "cases_total": 28,
+          "fields_matched": 84,
+          "fields_total": 84,
+          "field_names": [
+            "InputKeyPressed input",
+            "GamePlayExitRequested output",
+            "InputKeyPressed retained output"
+          ],
+          "production_effects": "The actual Monitor callback sets exit for the 20 matching inputs, leaves it clear for seven non-exit inputs, preserves a preexisting exit request, and does not consume the key."
+        },
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTOBJECTDRAW",
@@ -19856,9 +19927,46 @@
         "routine": "ElementMonitorTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1499",
         "source_text": "if UpCase(InputKeyPressed) in [#27, 'A', 'E', 'H', 'N', 'P', 'Q', 'R', 'S', 'W', '|'] then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/MONPRB.PAS::RunCase",
+          "tools/pascal-compat/verify.ps1::MONPRB.OUT",
+          "tools/runtime-compat/monitor.c::run_monitor_compat_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-30-e2-04-monitor-tick-matrix.md"
+        ],
+        "verification_result": "Passed: production callback matches all 28 direct Pascal key/flag cases and 84 logged output fields; other callbacks and integrated interaction coverage remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_monitor_tick"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-verification/MONPRB.OUT",
+              "bytes": 278,
+              "sha256": "b539a426411a706ad4b18f729eb8473fbeed83f8f275e7a674fabd542366ad51",
+              "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+            },
+            {
+              "path": "build/runtime-compatibility/monitor.wasm",
+              "bytes": 2763,
+              "sha256": "37d7ed3a9e053c1fc3ecd5a9cbe298a6beb463b56f15f22930730e43d986337e"
+            }
+          ],
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_class": "D+DP",
+          "cases_matched": 28,
+          "cases_total": 28,
+          "fields_matched": 84,
+          "fields_total": 84,
+          "field_names": [
+            "InputKeyPressed input",
+            "GamePlayExitRequested output",
+            "InputKeyPressed retained output"
+          ],
+          "production_effects": "The actual Monitor callback sets exit for the 20 matching inputs, leaves it clear for seven non-exit inputs, preserves a preexisting exit request, and does not consume the key."
+        },
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1522",

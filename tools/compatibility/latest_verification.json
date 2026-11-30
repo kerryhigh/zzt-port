@@ -2441,7 +2441,8 @@
       "2026-11-29 E2-04: direct compiled Pascal and the shared production callback match all 16 ElementLineDraw neighbor masks and 32/32 mask/character fields. Both grouped case values (E_LINE and E_BOARD_EDGE) and the E_EMPTY default were exercised in every direction; the focused runtime compatibility suite passed. Mapped the two existing line-draw branch rows plus the routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
       "2026-11-29 E2-04: direct compiled Pascal and production match nine ElementBombDraw cases and 27/27 raw-input/stored-byte/character fields, including the <=1 threshold and byte wrap. The direct output confirmed TStat.P1 is a byte; the harness now compares the stored byte rather than treating raw signed probe inputs as field values. The focused runtime suite passed. No acceptance IDs, integrated fixture credit, or blocker closure.",
       "2026-11-29 E2-04: direct compiled Pascal and production match all 16 Spinning Gun CurrentTick phases (two modulo-8 periods) and Blink Wall fixed glyph 206 (17 cases, 33 fields); focused runtime suite passed. Mapped the frozen Spinning Gun branch and both routine/callback pairs as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
-      "2026-11-29 E2-04: direct compiled Pascal exposed a production CCW Conveyor draw mismatch at 18/24 sampled ticks because the callback used the CW cycle length. The shared callback now uses the source-defined CCW cycle; both Conveyor directions match across 24 ticks each (48/48 cases, 96/96 fields), and the focused runtime suite passes. Existing draw branch and routine inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure."
+      "2026-11-29 E2-04: direct compiled Pascal exposed a production CCW Conveyor draw mismatch at 18/24 sampled ticks because the callback used the CW cycle length. The shared callback now uses the source-defined CCW cycle; both Conveyor directions match across 24 ticks each (48/48 cases, 96/96 fields), and the focused runtime suite passes. Existing draw branch and routine inventory rows now carry D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
+      "2026-11-30 E2-04: mapped the existing compiled-Pascal Monitor tick transcript to an exact production callback matrix. All 28 key/flag cases and 84 logged output fields match; runtime compatibility suite exit 0. The direct Pascal output was reused from the 2026-11-29 clean suite. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure; other callbacks and interactions remain open."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7130,7 +7131,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "9ecee3c1c2d9af3f52de6f3b44fd7bdcf014869a",
+    "published_revision": "da5ada336045b2c9294542add19bf7f64aa137da",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -13151,6 +13152,72 @@
         },
         "source_revision_note": "The 24-tick-per-direction Pascal probe, production fix, and runtime capture were committed locally as df8731f7bbcca11b65b0cc6c03b9e0add794f75c (tree 9f4d5ed1a12927f2ebc5c0a5da3baffddd2f115c) and published to kerryhigh/zzt-port as 9ecee3c1c2d9af3f52de6f3b44fd7bdcf014869a before this evidence record.",
         "coverage_limitation": "This directly verifies 24 tick values for each Conveyor draw callback. It does not complete E2-04-AC001 or E2-04: other callbacks, contexts, and integrated rendering remain in scope. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure is claimed."
+      },
+      {
+        "id": "2026-11-30-e2-04-monitor-tick-matrix",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementMonitorTick (MONPRB.OUT reused from clean direct-Pascal run)",
+        "evidence_class": "D+DP+P",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_output_reused": true,
+        "direct_pascal_output_source_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_differential_comparisons": 1,
+        "cases_matched": 28,
+        "cases_total": 28,
+        "fields_matched": 84,
+        "fields_total": 84,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "source_revision": "20ff0a3a500c646cd48773449dafbab518272284",
+        "source_tree_sha": "a6dbcb7e04e8744e5a6e6294517e144bc89c37bb",
+        "published_revision": "da5ada336045b2c9294542add19bf7f64aa137da",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "oracle_output": {
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-verification/MONPRB.OUT",
+            "bytes": 278,
+            "sha256": "b539a426411a706ad4b18f729eb8473fbeed83f8f275e7a674fabd542366ad51",
+            "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 28,
+          "cases_total": 28,
+          "fields_matched": 84,
+          "fields_total": 84,
+          "field_names": [
+            "InputKeyPressed input",
+            "GamePlayExitRequested output",
+            "InputKeyPressed retained output"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/monitor.wasm",
+            "bytes": 2763,
+            "sha256": "37d7ed3a9e053c1fc3ecd5a9cbe298a6beb463b56f15f22930730e43d986337e"
+          },
+          "routes": [
+            "20 exit-key inputs",
+            "7 non-exit inputs",
+            "1 preexisting-exit sticky-flag input"
+          ],
+          "result": "passed"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; direct output reused from clean run",
+          "dosbox_x_file_version": "2026.10.01; direct output reused from clean run",
+          "android_ndk": "27.2.12479018 (Clang runtime harness)",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-monitor-tick-matrix.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "scope_note": "Reuses the direct Pascal output from the clean suite; the focused production matrix adds no Pascal session, acceptance case, integrated fixture, clean-suite credit, or blocker closure."
       }
     ],
     "clean_verification_runs": [
@@ -13280,5 +13347,5 @@
       }
     ]
   },
-  "published_revision": "9ecee3c1c2d9af3f52de6f3b44fd7bdcf014869a"
+  "published_revision": "da5ada336045b2c9294542add19bf7f64aa137da"
 }
