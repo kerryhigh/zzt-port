@@ -9,6 +9,8 @@ static int16_t moved_from_x, moved_from_y, moved_to_x, moved_to_y;
 static int16_t queued_priority;
 static int16_t queued_length;
 static uint8_t queued_sound[32];
+enum { TRANSPORTER_CASE_COUNT = 4, TRANSPORTER_SOUND_CAPACITY = 32, TRANSPORTER_OUTPUT_STRIDE = 46 };
+static int16_t transporter_outputs[TRANSPORTER_CASE_COUNT * TRANSPORTER_OUTPUT_STRIDE];
 
 static void clear_test_state(void) {
 	unsigned char *bytes = (unsigned char *) &state;
@@ -78,7 +80,7 @@ static void set_transporter(int16_t stat_id, int16_t x, int16_t y, int16_t dx, i
 	state.board.tiles[x][y].element = ZOO_E_TRANSPORTER;
 }
 
-static int check_touch(int16_t first_dx, bool reverse_exit, bool block_exit) {
+static int check_touch(int16_t case_index, int16_t first_dx, bool reverse_exit, bool block_exit) {
 	clear_test_state();
 	state.board.stat_count = reverse_exit ? 2 : 1;
 	state.board.stats[0].x = 10;
@@ -93,6 +95,22 @@ static int check_touch(int16_t first_dx, bool reverse_exit, bool block_exit) {
 	int16_t dx = first_dx;
 	int16_t dy = 0;
 	zoo_e_transporter_touch(&state, 11, 10, 0, &dx, &dy);
+	int16_t *out = &transporter_outputs[case_index * TRANSPORTER_OUTPUT_STRIDE];
+	*out++ = case_index;
+	*out++ = move_count > 0 ? moved_to_x : state.board.stats[0].x;
+	*out++ = move_count > 0 ? moved_to_y : state.board.stats[0].y;
+	*out++ = dx;
+	*out++ = dy;
+	*out++ = move_count;
+	*out++ = moved_from_x;
+	*out++ = moved_from_y;
+	*out++ = moved_to_x;
+	*out++ = moved_to_y;
+	*out++ = push_count;
+	*out++ = sound_count;
+	*out++ = queued_priority;
+	*out++ = queued_length;
+	for (int16_t i = 0; i < TRANSPORTER_SOUND_CAPACITY; i++) *out++ = queued_sound[i];
 	if (dx != 0 || dy != 0) return 1;
 	if (first_dx != 1 || block_exit) {
 		if (move_count != 0 || sound_count != 0 || queued_priority != -1 || queued_length != 0) return 2;
@@ -112,9 +130,15 @@ static int check_touch(int16_t first_dx, bool reverse_exit, bool block_exit) {
 }
 
 int run_transporter_compat_checks(void) {
-	if (check_touch(1, false, false) != 0) return 1;
-	if (check_touch(1, true, false) != 0) return 2;
-	if (check_touch(-1, false, false) != 0) return 3;
-	if (check_touch(1, false, true) != 0) return 4;
+	for (size_t i = 0; i < sizeof(transporter_outputs) / sizeof(transporter_outputs[0]); i++)
+		transporter_outputs[i] = 0;
+	if (check_touch(0, 1, false, false) != 0) return 1;
+	if (check_touch(1, 1, true, false) != 0) return 2;
+	if (check_touch(2, -1, false, false) != 0) return 3;
+	if (check_touch(3, 1, false, true) != 0) return 4;
 	return 0;
+}
+
+uint32_t transporter_output_ptr(void) {
+	return (uint32_t) (uintptr_t) transporter_outputs;
 }

@@ -511,7 +511,7 @@ $transporterArgs = @(
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
     '-I', $buildDir,
-    '-Wl,--no-entry', '-Wl,--export=run_transporter_compat_checks', '-Wl,--export-memory', '-Wl,--gc-sections',
+    '-Wl,--no-entry', '-Wl,--export=run_transporter_compat_checks', '-Wl,--export=transporter_output_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     (Join-Path $PSScriptRoot 'transporter.c'), '-o', $transporterWasm
 )

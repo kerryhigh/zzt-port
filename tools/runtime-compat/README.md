@@ -26,7 +26,7 @@ The Android CP437 keyboard bridge regression sends `ZOO_KEY_CP437_BASE + 0x82` a
 
 The board-edge transition regression now has a compiled Pascal oracle in BOARDENT.PAS. The production deferred-touch check covers all four neighbor directions (including keeping the player's row on west/east entry), blocked rollback with the original input delta preserved, and a destination that already contains the player.
 
-Transporter touch now has a direct Pascal oracle in TRANSPRT.PAS. The production regression checks an aligned route, a reverse-facing chain, wrong-way entry, a blocked exit, zeroed deltas, and the exact priority-3 sound bytes.
+Transporter touch now has a direct Pascal differential in TRANSPRT.PAS and `compare-transporter-touch.js`. The production harness extracts the real `zoo_e_transporter_move` and `zoo_e_transporter_touch` bodies from `zoo_elements.c`; the comparison checks the four Pascal-reported player/delta/sound routes (56 fields) and captures the movement, push, and sound calls. The push-call expectation for reverse-facing and blocked exits is source-derived from the matching Pascal branch; the probe does not instrument Pascal's internal `ElementPushablePush` call.
 
 Bullet movement now has a compiled Pascal oracle in BULLETPR.PAS. The production tick check covers empty/water movement, direct and both side ricochets with exact sound bytes, and removal on a solid hit; it preserves Pascal's side-ricochet direction behavior.
 
