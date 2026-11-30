@@ -102,7 +102,7 @@ static uint32_t lion_random_seed;
 static int lion_random_count;
 static int16_t lion_random_max[3];
 static int16_t lion_random_value[3];
-static int16_t pusher_tick_outputs[3 * 61];
+static int16_t pusher_tick_outputs[4 * 61];
 static int16_t duplicator_tick_outputs[8 * 61];
 #define PUSHABLE_TOUCH_CASE_COUNT 8
 #define PUSHABLE_TOUCH_OUTPUT_STRIDE 56
@@ -1302,6 +1302,12 @@ int32_t run_pusher_tick_capture_checks(void) {
 	state.board.stats[1].step_x = -1;
 	zoo_element_defs[ZOO_E_PUSHER].tick_func(&state, 2);
 	capture_push_tick_state(&pusher_tick_outputs[2 * 61], 3, 0);
+
+	reset_pusher_chain_state(false);
+	state.sound.current_priority = -1;
+	state.board.stats[1].step_y = 1;
+	zoo_element_defs[ZOO_E_PUSHER].tick_func(&state, 2);
+	capture_push_tick_state(&pusher_tick_outputs[3 * 61], 4, 0);
 	return 0;
 }
 
