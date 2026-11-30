@@ -946,7 +946,8 @@
         "tools/pascal-compat/verify.ps1::PusherDuplicatorTickOnly",
         "tools/runtime-compat/oop_movement.c::run_duplicator_tick_capture_checks",
         "tools/runtime-compat/oop_movement.c::run_pusher_tick_capture_checks",
-        "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-duplicator-branch-matrix.md",
+        "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -5454,30 +5455,37 @@
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
           "tools/pascal-compat/compare-bomb-tick.js",
           "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-bomb-touch/BOMB.OUT",
-          "bytes": 536,
-          "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056",
-          "matched_cases": 5,
-          "total_cases": 5,
-          "production_fields_matched": 115,
-          "production_fields_total": 115,
+          "bytes": 719,
+          "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+          "matched_cases": 6,
+          "total_cases": 6,
+          "production_fields_matched": 138,
+          "production_fields_total": 138,
+          "fields_per_case": 23,
           "case_names": [
             "fuse-zero-idle",
+            "countdown-odd-beep",
             "countdown-even-beep",
             "warning-threshold-six-note-melody",
             "detonation-removal",
             "negative-byte-wrap-to-254-even-beep"
           ],
           "comparison_class": "D+DP",
-          "limits": "Five recorded fuse cases match. The even-beep branch is covered; the odd-beep alternative at the final parity check remains unverified."
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 194241,
+            "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79"
+          }
         },
-        "evidence_class": "D+DP+P",
-        "verification_result": "partial: 5/5 focused direct compiled-Pascal cases and 115/115 compared fields match production. Five recorded fuse cases match. The even-beep branch is covered; the odd-beep alternative at the final parity check remains unverified. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Partial: direct compiled-Pascal and production captures match all 6/6 BombTick cases and 138/138 state/logical-sound fields, covering idle fuse, both countdown parities, the warning melody, detonation, and negative-byte wrap. The four frozen branch rows are mapped from controlled inputs and source order; internal predicate booleans and ordered VideoWriteText events are not captured. Other callback interactions and authentic shipped ZZT.EXE comparison remain open.",
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
         "last_evidence_date": "2026-11-29"
       },
       {
@@ -10011,36 +10019,43 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:555"
         ],
-        "evidence_class": "D+DP+P",
+        "evidence_class": "D+DP+P+S",
         "test_fixture": [
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
           "tools/pascal-compat/compare-bomb-tick.js",
           "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
         ],
-        "verification_result": "partial: 5/5 focused direct compiled-Pascal cases and 115/115 compared fields match production. Five recorded fuse cases match. The even-beep branch is covered; the odd-beep alternative at the final parity check remains unverified. Other callback routes/interactions and the authentic shipped executable remain open.",
+        "verification_result": "Partial: direct compiled-Pascal and production captures match all 6/6 BombTick cases and 138/138 state/logical-sound fields, covering idle fuse, both countdown parities, the warning melody, detonation, and negative-byte wrap. The four frozen branch rows are mapped from controlled inputs and source order; internal predicate booleans and ordered VideoWriteText events are not captured. Other callback interactions and authentic shipped ZZT.EXE comparison remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick"
         ],
         "oracle_output": {
           "direct_pascal_file": "build/pascal-compat-bomb-touch/BOMB.OUT",
-          "bytes": 536,
-          "sha256": "F2AB559C7E0CCB93F772934F738B49C91F3B3F695DAC22AA37C511DCFA5D9056",
-          "matched_cases": 5,
-          "total_cases": 5,
-          "production_fields_matched": 115,
-          "production_fields_total": 115,
+          "bytes": 719,
+          "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+          "matched_cases": 6,
+          "total_cases": 6,
+          "production_fields_matched": 138,
+          "production_fields_total": 138,
+          "fields_per_case": 23,
           "case_names": [
             "fuse-zero-idle",
+            "countdown-odd-beep",
             "countdown-even-beep",
             "warning-threshold-six-note-melody",
             "detonation-removal",
             "negative-byte-wrap-to-254-even-beep"
           ],
           "comparison_class": "D+DP",
-          "limits": "Five recorded fuse cases match. The even-beep branch is covered; the odd-beep alternative at the final parity check remains unverified."
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 194241,
+            "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79"
+          }
         },
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
         "last_evidence_date": "2026-11-29"
       },
       {
@@ -20381,15 +20396,65 @@
         "routine": "ElementBombTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:560",
         "source_text": "if P1 > 0 then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
           "tools/pascal-compat/compare-bomb-tick.js",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+          "tools/pascal-compat/BOMBPRB.PAS::ElementDefs[E_BOMB].TickProc",
+          "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
         ],
-        "verification_result": "partial: Fuse-zero idle covers P1 > 0 false; countdown, warning, detonation, and wrapped-byte cases cover true. The remaining callback and interaction branches are not implied verified.",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
-        "last_evidence_date": "2026-11-29"
+        "verification_result": "Partial: Outer P1 > 0 gate: all countdown, warning, detonation, and wrapped-byte cases enter; fuse-zero stays idle. Six direct compiled-Pascal/production cases match 138/138 captured state and logical-sound fields. Fixture outcomes are source-mapped; internal Pascal predicate booleans are not directly instrumented.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+        "last_evidence_date": "2026-11-29",
+        "oracle_probe": "tools/pascal-compat/BOMBPRB.PAS::ElementDefs[E_BOMB].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "false_case_names": [
+            "fuse-zero-idle"
+          ],
+          "route_names_by_case_id": {
+            "bomb-tick-1": "fuse-zero-idle",
+            "bomb-tick-2": "countdown-odd-beep",
+            "bomb-tick-3": "countdown-even-beep",
+            "bomb-tick-4": "warning-threshold-six-note-melody",
+            "bomb-tick-5": "detonation-removal",
+            "bomb-tick-6": "negative-byte-wrap-to-254-even-beep"
+          },
+          "mapping_basis": "S: controlled fuse/P1 values mapped through the reconstructed Pascal source order; direct Pascal/production captures compare resulting state and sound but do not instrument boolean branches. Cases that do not reach a nested branch are not counted as its false outcome."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+          "bytes": 719,
+          "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+          "comparison_class": "D+DP",
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 138,
+          "fields_total": 138,
+          "fields_per_case": 23,
+          "case_names": [
+            "fuse-zero-idle",
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 194241,
+            "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0564",
@@ -20401,15 +20466,64 @@
         "routine": "ElementBombTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:564",
         "source_text": "if P1 = 1 then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
           "tools/pascal-compat/compare-bomb-tick.js",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+          "tools/pascal-compat/BOMBPRB.PAS::ElementDefs[E_BOMB].TickProc",
+          "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
         ],
-        "verification_result": "partial: Warning-threshold case reaches P1 = 1; remaining nonzero countdown cases take the alternative. The remaining callback and interaction branches are not implied verified.",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
-        "last_evidence_date": "2026-11-29"
+        "verification_result": "Partial: After decrement, only the warning-threshold case reaches P1 = 1. Six direct compiled-Pascal/production cases match 138/138 captured state and logical-sound fields. Fixture outcomes are source-mapped; internal Pascal predicate booleans are not directly instrumented.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+        "last_evidence_date": "2026-11-29",
+        "oracle_probe": "tools/pascal-compat/BOMBPRB.PAS::ElementDefs[E_BOMB].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "warning-threshold-six-note-melody"
+          ],
+          "false_case_names": [
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "route_names_by_case_id": {
+            "bomb-tick-1": "fuse-zero-idle",
+            "bomb-tick-2": "countdown-odd-beep",
+            "bomb-tick-3": "countdown-even-beep",
+            "bomb-tick-4": "warning-threshold-six-note-melody",
+            "bomb-tick-5": "detonation-removal",
+            "bomb-tick-6": "negative-byte-wrap-to-254-even-beep"
+          },
+          "mapping_basis": "S: controlled fuse/P1 values mapped through the reconstructed Pascal source order; direct Pascal/production captures compare resulting state and sound but do not instrument boolean branches. Cases that do not reach a nested branch are not counted as its false outcome."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+          "bytes": 719,
+          "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+          "comparison_class": "D+DP",
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 138,
+          "fields_total": 138,
+          "fields_per_case": 23,
+          "case_names": [
+            "fuse-zero-idle",
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 194241,
+            "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0567",
@@ -20421,15 +20535,63 @@
         "routine": "ElementBombTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:567",
         "source_text": "end else if P1 = 0 then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
           "tools/pascal-compat/compare-bomb-tick.js",
-          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
+          "tools/pascal-compat/BOMBPRB.PAS::ElementDefs[E_BOMB].TickProc",
+          "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
         ],
-        "verification_result": "partial: Detonation reaches P1 = 0; warning and countdown cases take the alternative. The remaining callback and interaction branches are not implied verified.",
-        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
-        "last_evidence_date": "2026-11-29"
+        "verification_result": "Partial: The detonation case reaches P1 = 0; the odd, even, and wrapped countdown cases reach a nonzero value other than one. Six direct compiled-Pascal/production cases match 138/138 captured state and logical-sound fields. Fixture outcomes are source-mapped; internal Pascal predicate booleans are not directly instrumented.",
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
+        "last_evidence_date": "2026-11-29",
+        "oracle_probe": "tools/pascal-compat/BOMBPRB.PAS::ElementDefs[E_BOMB].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "detonation-removal"
+          ],
+          "false_case_names": [
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "route_names_by_case_id": {
+            "bomb-tick-1": "fuse-zero-idle",
+            "bomb-tick-2": "countdown-odd-beep",
+            "bomb-tick-3": "countdown-even-beep",
+            "bomb-tick-4": "warning-threshold-six-note-melody",
+            "bomb-tick-5": "detonation-removal",
+            "bomb-tick-6": "negative-byte-wrap-to-254-even-beep"
+          },
+          "mapping_basis": "S: controlled fuse/P1 values mapped through the reconstructed Pascal source order; direct Pascal/production captures compare resulting state and sound but do not instrument boolean branches. Cases that do not reach a nested branch are not counted as its false outcome."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+          "bytes": 719,
+          "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+          "comparison_class": "D+DP",
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 138,
+          "fields_total": 138,
+          "fields_per_case": 23,
+          "case_names": [
+            "fuse-zero-idle",
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 194241,
+            "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0573",
@@ -20441,15 +20603,61 @@
         "routine": "ElementBombTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:573",
         "source_text": "if (P1 mod 2) = 0 then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BOMBPRB.PAS::ElementBombTick",
           "tools/pascal-compat/compare-bomb-tick.js",
-          "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks"
+          "tools/runtime-compat/oop_movement.c::run_bomb_tick_capture_checks",
+          "tools/pascal-compat/BOMBPRB.PAS::ElementDefs[E_BOMB].TickProc",
+          "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
         ],
-        "verification_result": "pass D/DP for both parity outcomes: fuse 4 decrements to P1=3 and queues priority-1 [245,1]; fuse 3 decrements to P1=2 and queues priority-1 [248,1]. Both cases compare all 23 state/sound fields. The separately captured -1 byte input wraps to 254 and emits [248,1]. Other callback branches remain governed by their own inventory rows.",
+        "verification_result": "Partial: Within the final countdown arm, even P1 values take the 248 cue and odd P1 takes the 245 cue. Six direct compiled-Pascal/production cases match 138/138 captured state and logical-sound fields. Fixture outcomes are source-mapped; internal Pascal predicate booleans are not directly instrumented.",
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-29",
+        "oracle_probe": "tools/pascal-compat/BOMBPRB.PAS::ElementDefs[E_BOMB].TickProc",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "countdown-even-beep",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "false_case_names": [
+            "countdown-odd-beep"
+          ],
+          "route_names_by_case_id": {
+            "bomb-tick-1": "fuse-zero-idle",
+            "bomb-tick-2": "countdown-odd-beep",
+            "bomb-tick-3": "countdown-even-beep",
+            "bomb-tick-4": "warning-threshold-six-note-melody",
+            "bomb-tick-5": "detonation-removal",
+            "bomb-tick-6": "negative-byte-wrap-to-254-even-beep"
+          },
+          "mapping_basis": "S: controlled fuse/P1 values mapped through the reconstructed Pascal source order; direct Pascal/production captures compare resulting state and sound but do not instrument boolean branches. Cases that do not reach a nested branch are not counted as its false outcome."
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-bomb-touch/BOMB.OUT",
+          "bytes": 719,
+          "sha256": "471D29EF5FE9ED0DDD8041EB84B69D6FD086D83156F162045AFD28032C8B1875",
+          "comparison_class": "D+DP",
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 138,
+          "fields_total": 138,
+          "fields_per_case": 23,
+          "case_names": [
+            "fuse-zero-idle",
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 194241,
+            "sha256": "3548ED49B5BFE60EA216A401FA25F49809C719406000189B1F932EB5FD40C79"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md"
+        }
       },
       {
         "id": "E2-04-BR-ELEMENTS-0585",

@@ -10249,7 +10249,59 @@
         "negative-byte-wrap-to-254-even-beep"
       ],
       "related_acceptance_case": "E2-08-AC003",
-      "branch_site": "E2-04-BR-ELEMENTS-0573"
+      "branch_site": "E2-04-BR-ELEMENTS-0573",
+      "branch_site_outcomes": {
+        "E2-04-BR-ELEMENTS-0560": {
+          "true_case_names": [
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "warning-threshold-six-note-melody",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "false_case_names": [
+            "fuse-zero-idle"
+          ]
+        },
+        "E2-04-BR-ELEMENTS-0564": {
+          "true_case_names": [
+            "warning-threshold-six-note-melody"
+          ],
+          "false_case_names": [
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "detonation-removal",
+            "negative-byte-wrap-to-254-even-beep"
+          ]
+        },
+        "E2-04-BR-ELEMENTS-0567": {
+          "true_case_names": [
+            "detonation-removal"
+          ],
+          "false_case_names": [
+            "countdown-odd-beep",
+            "countdown-even-beep",
+            "negative-byte-wrap-to-254-even-beep"
+          ]
+        },
+        "E2-04-BR-ELEMENTS-0573": {
+          "true_case_names": [
+            "countdown-even-beep",
+            "negative-byte-wrap-to-254-even-beep"
+          ],
+          "false_case_names": [
+            "countdown-odd-beep"
+          ]
+        }
+      },
+      "branch_mapping_basis": "S maps controlled fuse values to source predicates, with nested branches counted only when reached. D+DP compares the actual compiled-Pascal and production callback outputs; boolean predicates themselves are not instrumented.",
+      "branch_inventory_rows_updated": [
+        "E2-04-BR-ELEMENTS-0560",
+        "E2-04-BR-ELEMENTS-0564",
+        "E2-04-BR-ELEMENTS-0567",
+        "E2-04-BR-ELEMENTS-0573"
+      ],
+      "coverage_note": "This evidence reuses the existing six-case run and adds no probe session, comparison invocation, integrated fixture, acceptance status change, or blocker closure."
     },
     "e2_04_bear_tick_solid_block_differential": {
       "date": "2026-11-29",
