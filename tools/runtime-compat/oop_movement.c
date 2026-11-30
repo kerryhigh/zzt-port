@@ -80,6 +80,14 @@ static int16_t lion_random_max[3];
 static int16_t lion_random_value[3];
 static int16_t pusher_tick_outputs[2 * 61];
 static int16_t duplicator_tick_outputs[5 * 61];
+#define PUSHABLE_TOUCH_CASE_COUNT 3
+#define PUSHABLE_TOUCH_OUTPUT_STRIDE 41
+static int16_t pushable_touch_outputs[PUSHABLE_TOUCH_CASE_COUNT * PUSHABLE_TOUCH_OUTPUT_STRIDE];
+static int16_t pushable_touch_video_outputs[PUSHABLE_TOUCH_CASE_COUNT * 16];
+static int pushable_touch_cell_capture_enabled;
+static int pushable_touch_case_index;
+static int pushable_touch_cell_event_count;
+static int pushable_touch_cell_event_overflow;
 #define PLAYER_GLYPH_PHASE_COUNT 14
 #define PLAYER_GLYPH_CASE_COUNT 18
 #define PLAYER_GLYPH_WRITE_CAPACITY 4
@@ -339,6 +347,18 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (pushable_touch_cell_capture_enabled) {
+		if (pushable_touch_cell_event_count < 4) {
+			int offset = (pushable_touch_case_index * 16) + (pushable_touch_cell_event_count * 4);
+			pushable_touch_video_outputs[offset] = x;
+			pushable_touch_video_outputs[offset + 1] = y;
+			pushable_touch_video_outputs[offset + 2] = color;
+			pushable_touch_video_outputs[offset + 3] = character;
+		} else {
+			pushable_touch_cell_event_overflow = 1;
+		}
+		pushable_touch_cell_event_count++;
+	}
 	if (scroll_window_capture_enabled) {
 		int case_base = scroll_window_case_index * SCROLL_WINDOW_CELL_STRIDE;
 		if (x >= 0 && x < 80 && y >= 0 && y < 25) {
@@ -1179,6 +1199,90 @@ uint32_t pusher_tick_output_ptr(void) {
 
 uint32_t duplicator_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) duplicator_tick_outputs;
+}
+
+static void reset_pushable_touch_capture_state(int case_index, bool blocked, bool recursive) {
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	video.func_write = test_video_write;
+	state.d_video = &video;
+	state.sound.current_priority = -1;
+	state.board.stats[0].x = 10;
+	state.board.stats[0].y = 10;
+	state.board.tiles[10][10].element = ZOO_E_PLAYER;
+	state.board.tiles[10][10].color = 0x1F;
+	state.board.tiles[11][10].element = ZOO_E_BOULDER;
+	state.board.tiles[11][10].color = 0x0E;
+	state.board.tiles[12][10].element = ZOO_E_EMPTY;
+	state.board.tiles[12][10].color = 0x70;
+	state.board.tiles[13][10].element = ZOO_E_EMPTY;
+	state.board.tiles[13][10].color = 0x70;
+	if (blocked) {
+		state.board.tiles[12][10].element = ZOO_E_SOLID;
+		state.board.tiles[12][10].color = 0x0F;
+	} else if (recursive) {
+		state.board.tiles[12][10].element = ZOO_E_BOULDER;
+		state.board.tiles[12][10].color = 0x0E;
+	}
+	video_write_count = 0;
+	pushable_touch_case_index = case_index;
+	pushable_touch_cell_event_count = 0;
+}
+
+static void capture_pushable_touch_state(int16_t *out, int16_t case_id,
+	int16_t delta_x, int16_t delta_y) {
+	int16_t x, i;
+	*out++ = case_id;
+	*out++ = delta_x;
+	*out++ = delta_y;
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	for (x = 10; x <= 13; x++) {
+		*out++ = state.board.tiles[x][10].element;
+		*out++ = state.board.tiles[x][10].color;
+	}
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.is_playing ? 1 : 0;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < 8; i++) {
+		*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : -1;
+	}
+	*out++ = video_write_count;
+	for (i = 0; i < 16; i++) {
+		*out++ = i / 4 < pushable_touch_cell_event_count
+			? pushable_touch_video_outputs[(pushable_touch_case_index * 16) + i] : -1;
+	}
+}
+
+int32_t run_pushable_touch_capture_checks(void) {
+	int case_index;
+	pushable_touch_cell_event_overflow = 0;
+	for (case_index = 0; case_index < PUSHABLE_TOUCH_CASE_COUNT; case_index++) {
+		int16_t delta_x = 1, delta_y = 0;
+		bool blocked = case_index == 1;
+		bool recursive = case_index == 2;
+		int16_t *out;
+		reset_pushable_touch_capture_state(case_index, blocked, recursive);
+		pushable_touch_cell_capture_enabled = 1;
+		if (zoo_element_defs[ZOO_E_BOULDER].touch_func == NULL) {
+			pushable_touch_cell_capture_enabled = 0;
+			return 1;
+		}
+		zoo_element_defs[ZOO_E_BOULDER].touch_func(&state, 11, 10, 0,
+			&delta_x, &delta_y);
+		pushable_touch_cell_capture_enabled = 0;
+		out = &pushable_touch_outputs[case_index * PUSHABLE_TOUCH_OUTPUT_STRIDE];
+		capture_pushable_touch_state(out, (int16_t) (case_index + 1), delta_x, delta_y);
+	}
+	return pushable_touch_cell_event_overflow ? 2 : 0;
+}
+
+uint32_t pushable_touch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) pushable_touch_outputs;
+}
+
+int32_t pushable_touch_output_count(void) {
+	return PUSHABLE_TOUCH_CASE_COUNT * PUSHABLE_TOUCH_OUTPUT_STRIDE;
 }
 
 static void reset_bullet_tick_state(uint8_t target_element, uint8_t target_color) {

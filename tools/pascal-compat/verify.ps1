@@ -6,6 +6,7 @@ param(
 	[switch]$DamagingTouchOnly,
 	[switch]$PassageTouchOnly,
 	[switch]$TransporterTouchOnly,
+	[switch]$PushableTouchOnly,
 	[switch]$BearTickOnly,
 	[switch]$SharkTickOnly,
 	[switch]$LionTickOnly,
@@ -52,7 +53,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -502,6 +503,7 @@ $probeFiles = @(
     @{ Source = 'SCROLLTH.PAS'; DosName = 'SCROLLTH.PAS'; Program = 'SCROLLTH'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'SPINGUN.PAS'; DosName = 'SPINGUN.PAS'; Program = 'SPINGUN'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'TRANSPRT.PAS'; DosName = 'TRANSPRT.PAS'; Program = 'TRANSPRT'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'PUSHTCH.PAS'; DosName = 'PUSHTCH.PAS'; Program = 'PUSHTCH'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'BULLETPR.PAS'; DosName = 'BULLETPR.PAS'; Program = 'BULLETPR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'SHOTPRB.PAS'; DosName = 'SHOTPRB.PAS'; Program = 'SHOTPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BINDPROBE.PAS'; DosName = 'BINDPROB.PAS'; Program = 'BINDPROB'; CompileFlags = '/B /EBIN /UBIN' },
@@ -751,6 +753,38 @@ if ($TransporterTouchOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused ElementTransporterTouch direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($PushableTouchOnly) {
+	Write-Host 'Compiling the reconstructed Pascal engine units for the ElementPushableTouch probe.'
+	Invoke-DosboxSession 'PUSHTOUCH-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal Pushable-touch probe.'
+	Invoke-DosboxSession 'PUSHTOUCH-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN PUSHTCH.PAS > PUSHTCH.LOG',
+		'BIN\PUSHTCH.EXE'
+	) '5000'
+	$pushableOutput = Join-Path $stageRoot 'PUSHTCH.OUT'
+	if (-not (Test-Path -LiteralPath $pushableOutput -PathType Leaf)) {
+		throw "Focused ElementPushableTouch probe did not write PUSHTCH.OUT. See $stageRoot\PUSHTOUCH-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-pushable-touch.js' `
+			$pushableOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementPushableTouch comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused ElementPushableTouch direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -1913,7 +1947,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'CENTIPR', 'PUSHDUP', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -1939,7 +1973,8 @@ foreach ($probe in $probeFiles) {
         # compiler's allocation history; a fresh runtime writes all 768,256.
         # PLAYERBR's repeated WorldCreate and PlayerTick callback cases also
         # wrote an empty output in the combined session; its fresh run produced
-        # all nine rows and matched the production comparison.
+        # all nine rows and matched the production comparison. PUSHTCH resets
+        # the board and exercises the compiled touch callback repeatedly.
         # All are clock-independent.
         Invoke-DosboxSession "$sessionPrefix-RUN" @("BIN\$($probe.Program).EXE") 'max'
     } else {
@@ -3241,6 +3276,11 @@ $expectedOutputs = [ordered]@{
         'pusher-tick 1 2 11 10 1 0 0 0 0 0 -1 -1 0 112 12 10 1 0 0 0 0 0 -1 -1 0 14 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 0 112 40 15 40 15 24 14 0 112 2 1 2 21 1 -1 -1 -1 -1 -1 -1',
         'pusher-tick 2 2 10 10 1 0 0 0 0 0 -1 -1 0 112 11 10 1 0 0 0 0 0 -1 -1 0 112 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 0 40 15 40 15 24 14 21 15 0 112 -1 0 0 -1 -1 -1 -1 -1 -1 -1 -1'
     )
+    'PUSHTCH.OUT' = @(
+        'push-touch 1 1 0 10 10 4 31 0 14 24 14 0 112 2 1 2 21 1 -1 -1 -1 -1 -1 -1 2 11 9 14 254 10 9 15 32 -1 -1 -1 -1 -1 -1 -1 -1',
+        'push-touch 2 1 0 10 10 4 31 24 14 21 15 0 112 2 1 2 21 1 -1 -1 -1 -1 -1 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',
+        'push-touch 3 1 0 10 10 4 31 0 14 24 14 24 14 2 1 2 21 1 -1 -1 -1 -1 -1 -1 4 12 9 14 254 11 9 15 32 11 9 14 254 10 9 15 32'
+    )
     'DOORPRB.OUT' = @(
         'black 1 9 1', 'black 257 0 1', 'black 513 0 1',
         'black-key pickup 1 257 0', 'black-key duplicate 257 8',
@@ -3749,6 +3789,10 @@ try {
 		(Join-Path $stageRoot 'TRANSPRT.OUT') `
 		(Join-Path $repoRoot 'build\runtime-compatibility\transporter.wasm')
 	if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementTransporterTouch comparison failed with exit code $LASTEXITCODE." }
+	& node 'tools/pascal-compat/compare-pushable-touch.js' `
+		(Join-Path $stageRoot 'PUSHTCH.OUT') `
+		(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+	if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementPushableTouch comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-bomb-tick.js' `
         (Join-Path $stageRoot 'BOMB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')

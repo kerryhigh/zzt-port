@@ -101,3 +101,5 @@ The black-key touch regressions exercise Pascal's `TWorldInfo` layout: `Gems` is
 
 The Pascal `#BIND` text-window allocator regression is covered by BINDWIN.PAS and 
 un_oop_bind_text_window_reuse_checks: a 50-byte freed script block cannot satisfy the 51-byte string[50] allocation, while a 51-byte block is reused and overwritten. The runtime harness calls the production `zoo_window_append_pascal` and releases tracked records in Pascal's reverse order. The clean full Pascal verifier now stages BINDWIN.PAS after clearing its staging directory, and its Scroll-touch capture wraps the Pascal-window append entry point.
+
+The focused Pushable touch harness directly calls the production Boulder callback and captures the real recursive `zoo_element_push`/`zoo_element_move` effects for an open push, a Solid-blocked push, and a two-Boulder chain. It includes ordered redraw writes, priority-2 queue bytes, and unchanged delta values. The compiled Pascal probe is `tools/pascal-compat/PUSHTCH.PAS`; the direct differential is `tools/pascal-compat/compare-pushable-touch.js`.
