@@ -554,7 +554,7 @@ static void zoo_e_conveyor_cw_tick(zoo_state *state, int16_t stat_id) {
 }
 
 static void zoo_e_conveyor_ccw_draw(zoo_state *state, int16_t x, int16_t y, uint8_t *ch) {
-	switch ((state->current_tick / zoo_element_defs[ZOO_E_CONVEYOR_CW].cycle) & 3) {
+	switch ((state->current_tick / zoo_element_defs[ZOO_E_CONVEYOR_CCW].cycle) & 3) {
 		case 3: *ch = '\xB3'; break;
 		case 2: *ch = '\x2F'; break;
 		case 1: *ch = '\xC4'; break;

@@ -95,6 +95,16 @@ for (let tick = 0; tick < 16; tick++) {
 }
 expectedRows.push('blink-wall 206');
 pascalValues.push(206);
+const conveyorCWChars = [179, 47, 196, 92];
+const conveyorCCWChars = [92, 196, 47, 179];
+for (let tick = 0; tick < 24; tick++) {
+  const cwCharacter = conveyorCWChars[Math.floor(tick / 3) % 4];
+  expectedRows.push(`conveyor-cw ${tick} ${cwCharacter}`);
+  pascalValues.push(tick, cwCharacter);
+  const ccwCharacter = conveyorCCWChars[Math.floor(tick / 2) % 4];
+  expectedRows.push(`conveyor-ccw ${tick} ${ccwCharacter}`);
+  pascalValues.push(tick, ccwCharacter);
+}
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 if (rows.length !== expectedRows.length) {
@@ -122,7 +132,7 @@ for (let i = 0; i < rows.length; i++) {
     }
   }
 
-  console.log('Turbo Pascal versus production element drawing: Star/Transporter/Player, Pusher, Duplicator, Object, Bomb byte behavior, all Line masks, Spinning Gun phases, and Blink Wall glyph match.');
+  console.log('Turbo Pascal versus production element drawing: Star/Transporter/Player, Pusher, Duplicator, Object, Bomb byte behavior, all Line masks, Spinning Gun, Blink Wall, and 24 Conveyor ticks match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

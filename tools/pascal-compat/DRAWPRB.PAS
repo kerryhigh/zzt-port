@@ -205,6 +205,24 @@ begin
 	WriteLn(output, 'blink-wall ', Ord(ch));
 end;
 
+procedure CaptureConveyorCW(tick: integer);
+begin
+	SetupDraw(E_CONVEYOR_CW, $0F, 0, 0, 1);
+	CurrentTick := tick;
+	ch := 0;
+	ElementDefs[E_CONVEYOR_CW].DrawProc(10, 10, ch);
+	WriteLn(output, 'conveyor-cw ', tick, ' ', Ord(ch));
+end;
+
+procedure CaptureConveyorCCW(tick: integer);
+begin
+	SetupDraw(E_CONVEYOR_CCW, $0F, 0, 0, 1);
+	CurrentTick := tick;
+	ch := 0;
+	ElementDefs[E_CONVEYOR_CCW].DrawProc(10, 10, ch);
+	WriteLn(output, 'conveyor-ccw ', tick, ' ', Ord(ch));
+end;
+
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -280,6 +298,10 @@ begin
 	for phase := 0 to 15 do
 		CaptureSpinningGun(phase);
 	CaptureBlinkWall;
+	for phase := 0 to 23 do begin
+		CaptureConveyorCW(phase);
+		CaptureConveyorCCW(phase);
+	end;
 
 	Close(output);
 end.
