@@ -5479,12 +5479,51 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:307"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_segment_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_SEGMENT].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
+        ],
+        "oracle_output": {
+          "outputs": [
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+              "bytes": 561,
+              "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723",
+              "matched_cases": 3,
+              "total_cases": 3,
+              "production_fields_matched": 114,
+              "production_fields_total": 114,
+              "comparison_class": "D+DP",
+              "production_capture": {
+                "path": "build/runtime-compatibility/oop_movement.wasm",
+                "bytes": 214831,
+                "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+              },
+              "produced_in_focused_run": "2026-11-30-e2-04-centipede-segment-linked",
+              "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md",
+              "case_names": [
+                "segment-pending",
+                "segment-head",
+                "segment-linked"
+              ]
+            }
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial: all three direct Leader routes (pending -1, head conversion -2, and linked 0) match production across 3/3 cases and 114/114 fields. Full-loop behavior, other interactions, and broader Centipede coverage remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_routes",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORCCWDRAW",
@@ -9657,14 +9696,15 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:307"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_SEGMENT].TickProc",
           "tools/pascal-compat/compare-centipede-tick.js",
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
         ],
-        "verification_result": "Partial: segment-pending and segment-head conversion routes match 76/76 production fields; other segment movement and interaction routes remain open.",
+        "verification_result": "Partial: all three segment callback routes (pending, head conversion, and linked stat) match 114/114 fields across 3/3 segment cases. The same focused run rechecked two Centipede Head cases (five total traces, 190/190 fields). The source expressions plus initial/final state map both segment branch outcomes; local Pascal booleans are not instrumented. Full-loop interactions and other callback cases remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_segment_tick"
         ],
@@ -9690,16 +9730,38 @@
                 "segment-pending",
                 "segment-head"
               ]
+            },
+            {
+              "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+              "bytes": 561,
+              "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723",
+              "matched_cases": 3,
+              "total_cases": 3,
+              "production_fields_matched": 114,
+              "production_fields_total": 114,
+              "comparison_class": "D+DP",
+              "production_capture": {
+                "path": "build/runtime-compatibility/oop_movement.wasm",
+                "bytes": 214831,
+                "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+              },
+              "produced_in_focused_run": "2026-11-30-e2-04-centipede-segment-linked",
+              "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md",
+              "case_names": [
+                "segment-pending",
+                "segment-head",
+                "segment-linked"
+              ]
             }
           ],
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTCONVEYORCCWDRAW",
@@ -16536,9 +16598,49 @@
         "routine": "ElementCentipedeSegmentTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:310",
         "source_text": "if Leader < 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_SEGMENT].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
+        ],
+        "verification_result": "Partial: true outcomes on segment-pending and segment-head and false outcome on segment-linked are source-mapped from the compiled-Pascal input/final state and match production. Branch booleans are not separately instrumented (D+DP+S). Other Centipede paths and integrated behavior remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_segment_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 3,
+          "cases_total": 3,
+          "fields_matched": 114,
+          "fields_total": 114,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
+        },
+        "branch_outcomes": {
+          "source_condition": "Leader < 0",
+          "true_cases": [
+            "segment-pending",
+            "segment-head"
+          ],
+          "false_cases": [
+            "segment-linked"
+          ],
+          "cases_matched": 3,
+          "fields_matched": 114,
+          "verification_result": "Partial: true outcomes on segment-pending and segment-head and false outcome on segment-linked are source-mapped from the compiled-Pascal input/final state and match production. Branch booleans are not separately instrumented (D+DP+S). Other Centipede paths and integrated behavior remain open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0311",
@@ -16550,9 +16652,51 @@
         "routine": "ElementCentipedeSegmentTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:311",
         "source_text": "if Leader < -1 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_SEGMENT].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
+        ],
+        "verification_result": "Partial: the true outcome on segment-head and false outcome on segment-pending are source-mapped from compiled-Pascal input/final state and match production. The condition is not evaluated for segment-linked because the outer branch is false. Branch booleans are not separately instrumented (D+DP+S). Other Centipede paths remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_segment_tick"
+        ],
+        "oracle_output": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 561,
+            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 214831,
+            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 76,
+          "fields_total": 76,
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
+        },
+        "branch_outcomes": {
+          "source_condition": "Leader < -1 (evaluated only when Leader < 0)",
+          "true_cases": [
+            "segment-head"
+          ],
+          "false_cases": [
+            "segment-pending"
+          ],
+          "not_evaluated_cases": [
+            "segment-linked"
+          ],
+          "cases_matched": 2,
+          "fields_matched": 76,
+          "verification_result": "Partial: the true outcome on segment-head and false outcome on segment-pending are source-mapped from compiled-Pascal input/final state and match production. The condition is not evaluated for segment-linked because the outer branch is false. Branch booleans are not separately instrumented (D+DP+S). Other Centipede paths remain open."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0335",

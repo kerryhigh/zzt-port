@@ -2445,7 +2445,8 @@
       "2026-11-30 E2-04: mapped the existing compiled-Pascal Monitor tick transcript to an exact production callback matrix. All 28 key/flag cases and 84 logged output fields match; runtime compatibility suite exit 0. The direct Pascal output was reused from the 2026-11-29 clean suite. No acceptance IDs, integrated fixture credit, clean-suite rerun, or blocker closure; other callbacks and interactions remain open.",
       "2026-11-30 E2-04: linked the existing seven-case Message Timer direct Pascal/production comparison to its routine and two source-branch inventory rows. It covers X=0/nonzero-X and both P2 expiration outcomes; comparator outputs are reused, not rerun or counted twice. No new acceptance IDs, clean-suite, integrated-fixture, or blocker-closure credit.",
       "E2-04 Blink Wall tick: 15 freshly compiled Turbo Pascal cases matched production across 600 state and tile fields; preserved the vertical left-check/right-move quirk. Focused evidence only; no clean-suite or blocker closure credit.",
-      "2026-11-30 E2-04: a fresh Turbo Pascal 5.5 Spinning Gun tick probe and production callback matched 7/7 traces and 84/84 fields, including the aimed no-axis/no-shot route. The focused runtime suite exited 0. Mapped the existing Spinning Gun routine, callback, and six frozen branch-site records; branch routes are labeled S where inferred from source expressions and fixed inputs. No acceptance IDs, integrated-fixture credit, clean-suite rerun, or blocker closure."
+      "2026-11-30 E2-04: a fresh Turbo Pascal 5.5 Spinning Gun tick probe and production callback matched 7/7 traces and 84/84 fields, including the aimed no-axis/no-shot route. The focused runtime suite exited 0. Mapped the existing Spinning Gun routine, callback, and six frozen branch-site records; branch routes are labeled S where inferred from source expressions and fixed inputs. No acceptance IDs, integrated-fixture credit, clean-suite rerun, or blocker closure.",
+      "E2-04 Centipede segment: the direct Turbo Pascal fixture and shared production callback match the pending, head-conversion, and linked-stat routes (3/3 segment cases, 114/114 fields); both existing segment branch rows now have source-mapped true/false outcomes. No new acceptance IDs, clean-suite or E2-10 credit, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -13445,6 +13446,129 @@
           "The finite source inventory IDs are unchanged; one routine and six existing branch-site records gained partial evidence mappings.",
           "Branch route outcomes are classified S because the probe records output state rather than local condition booleans; the corresponding Pascal state traces and production differential are D+DP."
         ]
+      },
+      {
+        "id": "2026-11-30-e2-04-centipede-segment-linked",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementCentipedeSegmentTick (CENTIP.OUT freshly compiled)",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 190,
+        "fields_total": 190,
+        "segment_cases_matched": 3,
+        "segment_cases_total": 3,
+        "segment_fields_matched": 114,
+        "segment_fields_total": 114,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -CentipedeTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "Fresh DOSBox-X sessions: TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\\ZZT.PAS; TPC.EXE /B /EBIN /UBIN CENTIPR.PAS; BIN\\CENTIPR.EXE.",
+        "source_revision": "0dfbd35f8ccc33a67c36f0e652a93be31b0caaae",
+        "source_tree_sha": "10984c5edb1ac0a2744541cf7300c92f63d96775",
+        "published_source_commit": "fa368e22296bb5b2670a7fbd94b07f647dd9b568",
+        "published_source_tree_sha": "10984c5edb1ac0a2744541cf7300c92f63d96775",
+        "publication_verified_through_github_integration": true,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2026.10.01",
+          "dosbox_x_executable_sha256": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+          "bytes": 561,
+          "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 214831,
+          "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_segment_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_SEGMENT].TickProc",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
+        ],
+        "source_sha256": {
+          "reconstructed_ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "CENTIPR.PAS": "352D580BE8233FAB8A60DA68726CCDCD1F68151777975F30DFFFF81237D9F91B",
+          "zoo_elements.c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "oop_movement.c": "37840F48F7627A801429411B426C6FD86F5C5EE8E66BE6E853E957C7EBC44C87",
+          "compare-centipede-tick.js": "C37F22756004984B541B4E01BBE61449F92A4BFB023433133571CA26524FC7B8"
+        },
+        "mapped_source_cases": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDESEGMENTTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDESEGMENTTICK",
+          "E2-04-BR-ELEMENTS-0310",
+          "E2-04-BR-ELEMENTS-0311"
+        ],
+        "branch_outcomes": {
+          "evidence_class": "S",
+          "local_branch_booleans_separately_instrumented": false,
+          "ELEMENTS.PAS:310": {
+            "condition": "Leader < 0",
+            "true_cases": [
+              "segment-pending",
+              "segment-head"
+            ],
+            "false_cases": [
+              "segment-linked"
+            ]
+          },
+          "ELEMENTS.PAS:311": {
+            "condition": "Leader < -1",
+            "true_cases": [
+              "segment-head"
+            ],
+            "false_cases": [
+              "segment-pending"
+            ],
+            "not_evaluated_cases": [
+              "segment-linked"
+            ]
+          }
+        },
+        "source_route_results": {
+          "segment-pending": "Leader starts -1; outer condition true, inner condition false; Leader becomes -2; segment tile remains.",
+          "segment-head": "Leader starts -2; both conditions true; tile becomes Centipede Head.",
+          "segment-linked": "Leader starts 0; outer condition false; linked stat and segment tile remain unchanged."
+        },
+        "staging_interventions": [
+          "The probe supplies deterministic board/stat setup and RandSeed := 0 for the segment fixtures.",
+          "QuietWrite replaces only VideoWriteText to suppress output; reconstructed gameplay source and semantics are not patched."
+        ],
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTCENTIPEDESEGMENTTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDESEGMENTTICK",
+          "E2-04-BR-ELEMENTS-0310",
+          "E2-04-BR-ELEMENTS-0311"
+        ],
+        "acceptance_case_status_changed": false,
+        "integrated_fixture_credit": 0,
+        "complete_clean_suite_credit": false,
+        "clean_suite_credit": false,
+        "release_blockers_closed_by_this_run": 0,
+        "unexplained_comparable_differences": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md",
+        "scope_note": "This focused result classifies one routine and two existing source branch rows only. It adds no acceptance IDs, integrated replay or clean-suite credit, and does not close E2-04."
       }
     ],
     "clean_verification_runs": [
@@ -13574,5 +13698,5 @@
       }
     ]
   },
-  "published_revision": "bd6b206c27db931cbd3ed9bce202b8255fe569c8"
+  "published_revision": "fa368e22296bb5b2670a7fbd94b07f647dd9b568"
 }
