@@ -6992,7 +6992,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1",
+    "published_revision": "d7546cc8bbe593323f3d03a633e4467793a03f68",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -16658,6 +16658,5 @@
         "current_routines_requiring_mapping_or_exclusion": 171
       }
     }
-  },
-  "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1"
+  }
 }
