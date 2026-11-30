@@ -884,13 +884,16 @@
       "status": "partial",
       "evidence_class": "D+DP",
       "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch",
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_display_pascal_color_zero_message",
-        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bear_tick",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_segment_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_energizer_touch",
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bear_tick"
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes",
+        "tools/runtime-compat/oop_movement.c::test_video_write"
       ],
       "test_fixture": [
         "tools/pascal-compat/DOORPRB.PAS",
@@ -922,7 +925,12 @@
         "tools/pascal-compat/verify.ps1::BearTickOnly",
         "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
         "tools/runtime-compat/oop_movement.c::run_bear_attack_capture_checks",
-        "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md",
+        "tools/pascal-compat/CENTIPR.PAS::QuietWrite ordered VideoWriteText capture",
+        "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+        "tools/pascal-compat/compare-centipede-tick.js",
+        "tools/runtime-compat/oop_movement.c::test_video_write Centipede capture",
+        "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md"
       ],
       "oracle_output": {
         "door_messages": {
@@ -1281,9 +1289,59 @@
             "bytes": 196497,
             "sha256": "D33F10494D5CAEF1798853A4DC38073619CA1B4E7E58603AF50C410CBC7C813E"
           }
+        },
+        "centipede_tick_ordered_write_differential": {
+          "evidence_class": "D+DP",
+          "date": "2026-11-30",
+          "pascal_output": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 2219,
+            "sha256": "DC84F7BF77FCFBCE2AEF7C5F2365DF3ADAF226A0B591BFA350F98F0A299A2AC9",
+            "expected_pin": "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+            "expected_pin_sha256": "DC84F7BF77FCFBCE2AEF7C5F2365DF3ADAF226A0B591BFA350F98F0A299A2AC9",
+            "expected_pin_git_blob_sha": "25650bf651aadc4c27d07cb043cf7f8867ad0e6c",
+            "pin_matched": true
+          },
+          "tick_cases_matched": 11,
+          "tick_cases_total": 11,
+          "tick_state_fields_matched": 440,
+          "tick_state_fields_total": 440,
+          "attack_deviance_cases_matched": 3,
+          "attack_deviance_cases_total": 3,
+          "attack_deviance_fields_matched": 261,
+          "attack_deviance_fields_total": 261,
+          "ordered_video_write_cases_matched": 11,
+          "ordered_video_write_cases_total": 11,
+          "ordered_video_write_events_matched": 36,
+          "ordered_video_write_events_total": 36,
+          "ordered_video_write_tuple_fields_matched": 180,
+          "ordered_video_write_tuple_fields_total": 180,
+          "per_case_write_counts_matched": 11,
+          "per_case_write_counts_total": 11,
+          "max_writes_in_case": 6,
+          "capture_capacity": 16,
+          "capture_overflow": false,
+          "case_write_counts": {
+            "follow": 4,
+            "reverse": 0,
+            "perpendicular-first-open": 6,
+            "perpendicular-second-open": 6,
+            "perpendicular-prior-open": 2,
+            "segment-pending": 0,
+            "segment-head": 0,
+            "segment-linked": 0,
+            "detached-first-neighbor": 6,
+            "detached-second-neighbor": 6,
+            "detached-third-neighbor": 6
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 218099,
+            "sha256": "139C1C463F1AF4087F080326796AC6DDDD3CCF42A32C46D25794E624C0E8FA88"
+          }
         }
       },
-      "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added.",
+      "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added. Focused direct compiled-Pascal/production Centipede capture also matches 11/11 tick cases (440/440 callback state fields), all 36 ordered VideoWriteText events (180/180 tuple fields), and all 11 per-case event counts; the checked-in CENTIP-TICK.EXPECTED pin matches. This supports AC003 only partially: other callbacks and the authentic shipped-binary check remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -9834,7 +9892,9 @@
           "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md",
           "tools/pascal-compat/CENTIPR.PAS::detached-second-neighbor",
           "tools/pascal-compat/CENTIPR.PAS::detached-third-neighbor",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md",
+          "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md"
         ],
         "verification_result": "Partial: the latest direct Pascal/production replay covers eleven Head/Segment cases (440/440 fields) and three attack/deviance cases (261/261 fields), 14/14 cases and 701/701 fields total. It covers the first, second, and third detached-neighbor routes and a three-iteration follower loop. Ordered draw writes, broader chain lengths, and integrated interactions remain open.",
         "oracle_output": {
@@ -10043,6 +10103,25 @@
               "detached-third-neighbor"
             ],
             "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md"
+          },
+          "latest_ordered_video_write_capture": {
+            "evidence_class": "D+DP",
+            "cases_matched": 8,
+            "cases_total": 8,
+            "case_names": [
+              "follow",
+              "reverse",
+              "perpendicular-first-open",
+              "perpendicular-second-open",
+              "perpendicular-prior-open",
+              "detached-first-neighbor",
+              "detached-second-neighbor",
+              "detached-third-neighbor"
+            ],
+            "ordered_video_write_events_matched": 36,
+            "ordered_video_write_tuple_fields_matched": 180,
+            "expected_pin": "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md"
           }
         },
         "production_implementation": [
@@ -10064,7 +10143,9 @@
           "tools/pascal-compat/compare-centipede-tick.js",
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
           "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md",
+          "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md"
         ],
         "verification_result": "Partial: all three segment callback routes (pending, head conversion, and linked stat) match 114/114 fields across 3/3 segment cases. The same focused run rechecked two Centipede Head cases (five total traces, 190/190 fields). The source expressions plus initial/final state map both segment branch outcomes; local Pascal booleans are not instrumented. Full-loop interactions and other callback cases remain open.",
         "production_implementation": [
@@ -10121,7 +10202,21 @@
             "bytes": 214831,
             "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-segment-linked.md",
+          "latest_ordered_video_write_capture": {
+            "evidence_class": "D+DP",
+            "cases_matched": 3,
+            "cases_total": 3,
+            "case_names": [
+              "segment-pending",
+              "segment-head",
+              "segment-linked"
+            ],
+            "ordered_video_write_events_matched": 0,
+            "ordered_video_write_tuple_fields_matched": 0,
+            "expected_pin": "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md"
+          }
         },
         "last_evidence_date": "2026-11-30"
       },

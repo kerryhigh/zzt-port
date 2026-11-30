@@ -6992,7 +6992,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "7cf0e30f2fe1a7a96010463f045d2e8356eb693c",
+    "published_revision": "896f414da19d2df34a73e6fdf53d4bedfc09010f",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -14468,6 +14468,166 @@
         "unexplained_comparable_differences": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md",
         "scope_note": "Focused callback and source-route verification only; adds no acceptance IDs, integrated replay or complete-clean-suite credit, and closes no blocker."
+      },
+      {
+        "id": "2026-11-30-e2-04-centipede-ordered-video-writes",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "routine": "ElementCentipedeHeadTick + ElementCentipedeSegmentTick",
+        "evidence_class": "D+DP",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_program_runs": 4,
+        "direct_pascal_exit_code": 0,
+        "engine_unit_build_exit_code": 0,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 14,
+        "cases_total": 14,
+        "fields_matched": 701,
+        "fields_total": 701,
+        "tick_cases_matched": 11,
+        "tick_cases_total": 11,
+        "tick_fields_matched": 440,
+        "tick_fields_total": 440,
+        "attack_deviance_cases_matched": 3,
+        "attack_deviance_cases_total": 3,
+        "attack_deviance_fields_matched": 261,
+        "attack_deviance_fields_total": 261,
+        "ordered_video_write_cases_matched": 11,
+        "ordered_video_write_cases_total": 11,
+        "ordered_video_write_events_matched": 36,
+        "ordered_video_write_events_total": 36,
+        "ordered_video_write_tuple_fields_matched": 180,
+        "ordered_video_write_tuple_fields_total": 180,
+        "per_case_write_counts_matched": 11,
+        "per_case_write_counts_total": 11,
+        "max_writes_in_case": 6,
+        "capture_capacity": 16,
+        "capture_overflow": false,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "runtime compatibility suite invoked by tools/pascal-compat/verify.ps1; exit 0",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -CentipedeTickOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "direct_pascal_invocation": "The focused runner rebuilt the Turbo Pascal 5.5 engine and CENTIPR.PAS in DOSBox-X, captured eleven Head/Segment TickProc cases and three attack/deviance cases, checked CENTIP.OUT against CENTIP-TICK.EXPECTED, and compared the resulting state and ordered VideoWriteText events with the production callback capture.",
+        "source_revision": "4dc5c968b805698e92ec53d55c4182a526c53f6f",
+        "source_tree_sha": "4406624ed6146babff76224c0b2e5dafc4bd87d4",
+        "published_source_commit": "896f414da19d2df34a73e6fdf53d4bedfc09010f",
+        "published_revision": "896f414da19d2df34a73e6fdf53d4bedfc09010f",
+        "published_source_tree_sha": "4406624ed6146babff76224c0b2e5dafc4bd87d4",
+        "publication_verified_through_github_integration": true,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "oracle_output": {
+          "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+          "bytes": 2219,
+          "sha256": "DC84F7BF77FCFBCE2AEF7C5F2365DF3ADAF226A0B591BFA350F98F0A299A2AC9",
+          "expected_pin": "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+          "expected_pin_bytes": 2219,
+          "expected_pin_sha256": "DC84F7BF77FCFBCE2AEF7C5F2365DF3ADAF226A0B591BFA350F98F0A299A2AC9",
+          "expected_pin_git_blob_sha": "25650bf651aadc4c27d07cb043cf7f8867ad0e6c",
+          "pin_matched": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 218099,
+          "sha256": "139C1C463F1AF4087F080326796AC6DDDD3CCF42A32C46D25794E624C0E8FA88"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_segment_tick",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/CENTIPR.PAS::QuietWrite ordered VideoWriteText capture",
+          "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+          "tools/pascal-compat/compare-centipede-tick.js",
+          "tools/runtime-compat/oop_movement.c::test_video_write Centipede capture",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md"
+        ],
+        "source_sha256": {
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "tools/pascal-compat/CENTIPR.PAS": "82528A1333230AC9D10EF1996636E060F82B55B8504B8DD64B0FB2DAFC5E2B8C",
+          "tools/pascal-compat/compare-centipede-tick.js": "985D7F0A2FB4752F854BA22E24A6F54DD32F37AFE8EF41CB20CDB96ECCA05C34",
+          "tools/pascal-compat/verify.ps1": "660B54071712C73ED7EBDB00E460FCFA65C054910E4037DFF16A1869C2C4A087",
+          "tools/pascal-compat/CENTIP-TICK.EXPECTED": "DC84F7BF77FCFBCE2AEF7C5F2365DF3ADAF226A0B591BFA350F98F0A299A2AC9",
+          "tools/runtime-compat/oop_movement.c": "B2B290099C3C2CB5C1351AB71E22FDBE18F6AB402525F6EB24938AF24648B56F"
+        },
+        "mapped_source_cases": [
+          {
+            "name": "follow",
+            "ordered_video_writes": 4
+          },
+          {
+            "name": "reverse",
+            "ordered_video_writes": 0
+          },
+          {
+            "name": "perpendicular-first-open",
+            "ordered_video_writes": 6
+          },
+          {
+            "name": "perpendicular-second-open",
+            "ordered_video_writes": 6
+          },
+          {
+            "name": "perpendicular-prior-open",
+            "ordered_video_writes": 2
+          },
+          {
+            "name": "segment-pending",
+            "ordered_video_writes": 0
+          },
+          {
+            "name": "segment-head",
+            "ordered_video_writes": 0
+          },
+          {
+            "name": "segment-linked",
+            "ordered_video_writes": 0
+          },
+          {
+            "name": "detached-first-neighbor",
+            "ordered_video_writes": 6
+          },
+          {
+            "name": "detached-second-neighbor",
+            "ordered_video_writes": 6
+          },
+          {
+            "name": "detached-third-neighbor",
+            "ordered_video_writes": 6
+          }
+        ],
+        "staging_interventions": [
+          "CENTIPR.PAS routes VideoWriteText through capture-only QuietWrite around the original Head/Segment TickProc invocations; physical screen output remains suppressed.",
+          "The production test harness logs test_video_write calls only during the same callbacks; reconstructed gameplay source and production engine semantics were unchanged.",
+          "Both captures use fixed fixtures and initialized callback state. The capture capacity is 16 events per case and did not overflow."
+        ],
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-CALLBACK-ELEMENTCENTIPEDEHEADTICK",
+          "E2-04-CALLBACK-ELEMENTCENTIPEDESEGMENTTICK",
+          "E2-04-AC003"
+        ],
+        "acceptance_case_status_changed": false,
+        "integrated_fixture_credit": 0,
+        "complete_clean_suite_credit": false,
+        "clean_suite_credit": false,
+        "release_blockers_closed_by_this_run": 0,
+        "unexplained_comparable_differences": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md",
+        "scope_note": "Focused callback evidence only. E2-04 remains open; the full callback/branch inventory, integrated interactions, and authentic shipped ZZT.EXE check remain required."
       }
     ],
     "clean_verification_runs": [
@@ -14595,6 +14755,9 @@
           "The expected injected-ammo negative control reported its known first divergence; the Pascal oracle output hash remained unchanged."
         ]
       }
+    ],
+    "recent_progress_entries": [
+      "2026-11-30 E2-04: the focused Centipede Head/Segment differential now compares 36 ordered board video writes across eleven cases; all 440 callback fields, 180 event tuple fields, per-case counts, and the checked-in Pascal output pin match production. E2-04 remains open; no clean-suite or integrated-replay credit was added."
     ]
   },
   "published_revision": "7cf0e30f2fe1a7a96010463f045d2e8356eb693c"

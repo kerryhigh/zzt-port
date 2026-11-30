@@ -609,10 +609,20 @@ def main() -> None:
     ])
     # Keep the published summary readable while preserving the full append-only
     # checkpoint history in latest_verification.json.
-    for item in runner.get("recent_progress", [])[-8:]:
+    recent_progress = runner.get("recent_progress_entries")
+    if not isinstance(recent_progress, list):
+        recent_progress = runner.get("recent_progress", [])
+    if isinstance(recent_progress, str):
+        # Older run records stored the combined history as one string. Do not
+        # accidentally render its final characters as separate progress items.
+        recent_progress = []
+    for item in recent_progress[-8:]:
         lines.append(f"- {item}")
-    if not runner.get("recent_progress"):
-        lines.append("- Compatibility reporting and the frozen source/checklist inventory are being established; Engine 2.0 remains open.")
+    if not recent_progress:
+        if isinstance(runner.get("recent_progress"), str) and runner["recent_progress"]:
+            lines.append("- Earlier unstructured progress history remains in `latest_verification.json`; no structured recent entries are recorded.")
+        else:
+            lines.append("- Compatibility reporting and the frozen source/checklist inventory are being established; Engine 2.0 remains open.")
     focused_differentials = runner.get("focused_differentials", [])
     if focused_differentials:
         lines.extend(["", "## Supplemental focused direct runs", ""])

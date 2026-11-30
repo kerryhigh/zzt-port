@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-11-30 — `ElementCentipedeHeadTick`; source `3c1362ccc8ae7a08d38bb7b34af613e762cae6f7`  
+**Most recent focused verification:** 2026-11-30 — `ElementCentipedeHeadTick + ElementCentipedeSegmentTick`; source `4dc5c968b805698e92ec53d55c4182a526c53f6f`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze` (2026-11-24)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -406,7 +406,7 @@ Total unclassified source inventory entries: **1183**; explicitly excluded: **27
 - Latest integrated Pascal differential `E2-10-F10`: exit 0; 24015 snapshot fields, 0 logical sound events, 29 ordered playfield cell writes, 610/610 generated-save stable bytes, and 858/858 loaded-file round-trip stable bytes matched.
 - Toolchain: Borland Turbo Pascal 5.5 (TPC.EXE and TURBO.TPL; excluded from repository); DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; external tool, not redistributed.
 - Platform build toolchains: Windows: Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, x64; CTest 3/3 passed on current shared-engine source; Android: Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64.
-- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `c785d2a46b359879cbfacc6fda45af4d128beb6d`; published GitHub mirror: [`7cf0e30f2fe1a7a96010463f045d2e8356eb693c`](https://github.com/kerryhigh/zzt-port/commit/7cf0e30f2fe1a7a96010463f045d2e8356eb693c).
+- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `c785d2a46b359879cbfacc6fda45af4d128beb6d`; published GitHub mirror: [`896f414da19d2df34a73e6fdf53d4bedfc09010f`](https://github.com/kerryhigh/zzt-port/commit/896f414da19d2df34a73e6fdf53d4bedfc09010f).
 - Last completed full Pascal suite exit code: 0; command recorded: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0`.
 - Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).
 
@@ -518,14 +518,7 @@ Total unclassified source inventory entries: **1183**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- c
-- l
-- o
-- s
-- u
-- r
-- e
-- .
+- 2026-11-30 E2-04: the focused Centipede Head/Segment differential now compares 36 ordered board video writes across eleven cases; all 440 callback fields, 180 event tuple fields, per-case counts, and the checked-in Pascal output pin match production. E2-04 remains open; no clean-suite or integrated-replay credit was added.
 
 ## Supplemental focused direct runs
 
@@ -572,5 +565,6 @@ Total unclassified source inventory entries: **1183**; explicitly excluded: **27
 - 2026-11-30 E2-04 `[ElementCentipedeHeadTick]`: D+DP+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 11/11 cases and 581/581 fields matched; runtime suite exit 0; source `1efaea740fe276bba044ce896481ce7c13281201`; published [`8f943604a2ff90c275b8bc61f8a85adf3e733997`](https://github.com/kerryhigh/zzt-port/commit/8f943604a2ff90c275b8bc61f8a85adf3e733997); toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-centipede-prior-tile-fallback.md).
 - 2026-11-30 E2-04 `[ElementCentipedeHeadTick]`: D+DP+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 12/12 cases and 621/621 fields matched; runtime suite exit 0; source `fc82cc213313a9680635a5deeb21dd9fcb8dbc21`; published [`a9cfc3543a64f0649defeceb8b3b9c84eed88ffa`](https://github.com/kerryhigh/zzt-port/commit/a9cfc3543a64f0649defeceb8b3b9c84eed88ffa); toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-tail.md).
 - 2026-11-30 E2-04 `[ElementCentipedeHeadTick]`: D+DP+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 14/14 cases and 701/701 fields matched; runtime suite exit 0; source `3c1362ccc8ae7a08d38bb7b34af613e762cae6f7`; published [`7cf0e30f2fe1a7a96010463f045d2e8356eb693c`](https://github.com/kerryhigh/zzt-port/commit/7cf0e30f2fe1a7a96010463f045d2e8356eb693c); toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-centipede-detached-neighbor-order.md).
+- 2026-11-30 E2-04 `[ElementCentipedeHeadTick + ElementCentipedeSegmentTick]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 14/14 cases and 701/701 fields matched; runtime suite exit 0; source `4dc5c968b805698e92ec53d55c4182a526c53f6f`; published [`896f414da19d2df34a73e6fdf53d4bedfc09010f`](https://github.com/kerryhigh/zzt-port/commit/896f414da19d2df34a73e6fdf53d4bedfc09010f); toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-centipede-ordered-video-writes.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.
