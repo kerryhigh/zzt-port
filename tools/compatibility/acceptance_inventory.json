@@ -5907,12 +5907,58 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:949"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureObject",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-object-draw-byte-mapping.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 1960,
+              "sha256": "912BD5D42CC11E1F64AC51AC87B9766DE38DFCDE663DE670263143B57921CEED",
+              "produced_in_focused_run": "2026-11-29-e2-04-object-draw-byte-mapping"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 211692,
+              "sha256": "CD740E907A08A749FE1C88DCA8CA6266967152D1DD570DE31DEC70180DA69FC1"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-object-draw-byte-mapping",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 7,
+            "cases_total": 7,
+            "fields_matched": 14,
+            "fields_total": 14,
+            "result": "passed"
+          },
+          "field_names": [
+            "P1 integer value",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "P1=0 -> character byte 0",
+            "P1=1 -> character byte 1",
+            "P1=65 -> character byte 65",
+            "P1=130 -> character byte 130",
+            "P1=255 -> character byte 255",
+            "P1=256 -> character byte 0",
+            "P1=-1 -> character byte 255"
+          ],
+          "production_effects": "The actual production E_OBJECT draw_func matched all seven direct Pascal DrawProc character bytes, including the observed low-byte results for P1=256 and P1=-1."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: fresh compiled Pascal and the shared production callback match all seven Object draw P1 inputs and 14/14 captured fields, including high CP437 bytes and observed low-byte conversion at 256 and -1. Other callback contexts and integrated interactions remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTOBJECTTICK",
@@ -9979,9 +10025,57 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:949"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureObject",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-object-draw-byte-mapping.md"
+        ],
+        "verification_result": "Partial: fresh compiled Pascal and the shared production callback match all seven Object draw P1 inputs and 14/14 captured fields, including high CP437 bytes and observed low-byte conversion at 256 and -1. Other callback contexts and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 1960,
+              "sha256": "912BD5D42CC11E1F64AC51AC87B9766DE38DFCDE663DE670263143B57921CEED",
+              "produced_in_focused_run": "2026-11-29-e2-04-object-draw-byte-mapping"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 211692,
+              "sha256": "CD740E907A08A749FE1C88DCA8CA6266967152D1DD570DE31DEC70180DA69FC1"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-object-draw-byte-mapping",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 7,
+            "cases_total": 7,
+            "fields_matched": 14,
+            "fields_total": 14,
+            "result": "passed"
+          },
+          "field_names": [
+            "P1 integer value",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "P1=0 -> character byte 0",
+            "P1=1 -> character byte 1",
+            "P1=65 -> character byte 65",
+            "P1=130 -> character byte 130",
+            "P1=255 -> character byte 255",
+            "P1=256 -> character byte 0",
+            "P1=-1 -> character byte 255"
+          ],
+          "production_effects": "The actual production E_OBJECT draw_func matched all seven direct Pascal DrawProc character bytes, including the observed low-byte results for P1=256 and P1=-1."
+        }
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTOBJECTTICK",
