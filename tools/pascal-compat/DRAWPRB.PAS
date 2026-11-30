@@ -162,6 +162,23 @@ begin
 	WriteLn(output, 'object ', p1, ' ', Ord(ch));
 end;
 
+procedure CaptureLine(mask: integer);
+var
+	i: integer;
+begin
+	SetupDraw(E_LINE, $0F, 0, 0, 1);
+	for i := 0 to 3 do
+		if (mask and (1 shl i)) <> 0 then begin
+			if (i mod 2) = 0 then
+				Board.Tiles[10 + NeighborDeltaX[i]][10 + NeighborDeltaY[i]].Element := E_LINE
+			else
+				Board.Tiles[10 + NeighborDeltaX[i]][10 + NeighborDeltaY[i]].Element := E_BOARD_EDGE;
+		end;
+	ch := 0;
+	ElementDefs[E_LINE].DrawProc(10, 10, ch);
+	WriteLn(output, 'line ', mask, ' ', Ord(ch));
+end;
+
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -223,6 +240,8 @@ begin
 	CaptureObject(255);
 	CaptureObject(256);
 	CaptureObject(-1);
+	for phase := 0 to 15 do
+		CaptureLine(phase);
 
 	Close(output);
 end.
