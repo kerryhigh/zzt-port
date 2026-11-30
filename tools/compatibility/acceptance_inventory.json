@@ -5574,12 +5574,57 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:920"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureDuplicator",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-duplicator-draw-cases.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 1861,
+              "sha256": "C66699F31F591A2EA0CF6BB6C99D26E73E206D443693032BB86648BCB862D475",
+              "produced_in_focused_run": "2026-11-29-e2-04-duplicator-draw-cases"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 211251,
+              "sha256": "E77DEAB0BA69AFEDB58BF8D46A084BD28EEF0CEEBE30707721BB9A83E27BD4AA"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-duplicator-draw-cases",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 6,
+            "cases_total": 6,
+            "fields_matched": 12,
+            "fields_total": 12,
+            "result": "passed"
+          },
+          "field_names": [
+            "P1 value",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "P1=0 -> default glyph 250",
+            "P1=1 -> glyph 250",
+            "P1=2 -> glyph 249",
+            "P1=3 -> glyph 248",
+            "P1=4 -> glyph 111",
+            "P1=5 -> glyph 79"
+          ],
+          "production_effects": "The actual production E_DUPLICATOR draw_func matched each direct Pascal DrawProc glyph, including P1=0 default behavior."
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: directly compiled Pascal and shared production callback match all six Duplicator draw P1 values (0 through 5) and 12/12 captured fields, including the default branch. Other callback coverage, draw contexts, and integrated interactions remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTDUPLICATORTICK",
@@ -9401,9 +9446,57 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:920"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureDuplicator",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-duplicator-draw-cases.md"
+        ],
+        "verification_result": "Partial: directly compiled Pascal and shared production callback match all six Duplicator draw P1 values (0 through 5) and 12/12 captured fields, including the default branch. Other callback coverage, draw contexts, and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_draw"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+              "bytes": 1861,
+              "sha256": "C66699F31F591A2EA0CF6BB6C99D26E73E206D443693032BB86648BCB862D475",
+              "produced_in_focused_run": "2026-11-29-e2-04-duplicator-draw-cases"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 211251,
+              "sha256": "E77DEAB0BA69AFEDB58BF8D46A084BD28EEF0CEEBE30707721BB9A83E27BD4AA"
+            }
+          ],
+          "produced_in_focused_run": "2026-11-29-e2-04-duplicator-draw-cases",
+          "comparison_class": "D+DP",
+          "metrics": {
+            "cases_matched": 6,
+            "cases_total": 6,
+            "fields_matched": 12,
+            "fields_total": 12,
+            "result": "passed"
+          },
+          "field_names": [
+            "P1 value",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "P1=0 -> default glyph 250",
+            "P1=1 -> glyph 250",
+            "P1=2 -> glyph 249",
+            "P1=3 -> glyph 248",
+            "P1=4 -> glyph 111",
+            "P1=5 -> glyph 79"
+          ],
+          "production_effects": "The actual production E_DUPLICATOR draw_func matched each direct Pascal DrawProc glyph, including P1=0 default behavior."
+        },
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDUPLICATORTICK",

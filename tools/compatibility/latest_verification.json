@@ -2435,7 +2435,8 @@
       "2026-11-29 E2-04: added a focused direct pushable-touch differential. Fresh Turbo Pascal output and the production Boulder touch callback match 3/3 routes and 123/123 fields (open push, Solid block, recursive Boulder chain); the runtime compatibility suite passed. Pushable callback/push implementation and selected branch mappings are partial; slider-only, transporter, destructive, edge, and integrated movement coverage remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-touch-direct-differential.md.",
       "2026-11-29 E2-04: expanded the direct pushable-touch differential with matching and mismatching axes for north/south and east/west sliders. Fresh Pascal and production callbacks match 7/7 routes and 301/301 fields; runtime compatibility suite exit 0. Frozen E2-04 branch 0899 now has both slider-axis outcomes plus pushable/non-pushable evidence; transporter, damage, edges, other elements, and integrated movement remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-slider-axis-differential.md.",
       "2026-11-29 E2-04: extended the direct pushable callback matrix through an aligned Transporter with an open exit. Fresh Pascal and production callbacks match 8/8 routes and 448/448 fields, including transporter stat fields and all 16 priority-3 sound bytes; runtime suite exit 0. E2-04 branch 0902 now has direct true/false evidence, while reverse-facing, wrong-way and blocked push-mediated exits remain open. No acceptance IDs, E2-10 fixture credit, clean-suite rerun, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-29-e2-04-pushable-transporter-branch-differential.md.",
-      "2026-11-29 E2-04: directly compiled Pascal and production now match all four ElementPusherDraw direction branches and 8/8 fields; the focused runtime suite passed. Mapped the existing PusherDraw routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure."
+      "2026-11-29 E2-04: directly compiled Pascal and production now match all four ElementPusherDraw direction branches and 8/8 fields; the focused runtime suite passed. Mapped the existing PusherDraw routine/callback rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure.",
+      "2026-11-29 E2-04: direct compiled Pascal and production match all six ElementDuplicatorDraw P1 values (0 through 5) and 12/12 fields, including the default branch; the focused runtime suite passed. Mapped the routine/callback inventory rows as D+DP+P partial evidence. No acceptance IDs, integrated fixture credit, or blocker closure."
     ],
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
@@ -7124,7 +7125,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "46740605004df663f3467a74ad7ea8eb90844eb1",
+    "published_revision": "5dc4960f7b75289e44e4031e4c08a26897cfab78",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -12574,6 +12575,83 @@
         "published_revision": "46740605004df663f3467a74ad7ea8eb90844eb1",
         "source_revision_note": "The Pusher direction probe and production capture were committed locally as 26550f27cdfa1e5cf28f0bae69e741724584e207 (tree 453553e5dd28b79ec19024bdd4538d6e320230f5) and published to kerryhigh/zzt-port as 46740605004df663f3467a74ad7ea8eb90844eb1 before this evidence record.",
         "coverage_limitation": "This directly verifies four ElementPusherDraw glyph branches and eight draw fields. It does not close E2-04-AC001 or E2-04: other callback branches, callback contexts, and integrated interactions remain open. No acceptance IDs, E2-10 fixture credit, or clean-suite rerun is claimed."
+      },
+      {
+        "id": "2026-11-29-e2-04-duplicator-draw-cases",
+        "date": "2026-11-29",
+        "blocker": "E2-04",
+        "routine": "ElementDuplicatorDraw (DRAWPRB.OUT freshly compiled)",
+        "evidence_class": "D+DP+P",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 6,
+        "cases_total": 6,
+        "fields_matched": 12,
+        "fields_total": 12,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "differential_exit_code": 0,
+        "source_revision": "a736e96f7a6384e6e422363403c675f14566707d",
+        "source_tree_sha": "5d2eb60a0e13de8913bf1a73b3e3e3f853921692",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ElementDrawOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+        "oracle_output": {
+          "direct_pascal_file": {
+            "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+            "bytes": 1861,
+            "sha256": "C66699F31F591A2EA0CF6BB6C99D26E73E206D443693032BB86648BCB862D475",
+            "produced_in_focused_run": "2026-11-29-e2-04-duplicator-draw-cases"
+          },
+          "comparison_class": "D+DP",
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 12,
+          "fields_total": 12,
+          "field_names": [
+            "P1 value",
+            "CP437 character byte"
+          ],
+          "routes": [
+            "P1=0 -> default glyph 250",
+            "P1=1 -> glyph 250",
+            "P1=2 -> glyph 249",
+            "P1=3 -> glyph 248",
+            "P1=4 -> glyph 111",
+            "P1=5 -> glyph 79"
+          ],
+          "result": "passed",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 211251,
+            "sha256": "E77DEAB0BA69AFEDB58BF8D46A084BD28EEF0CEEBE30707721BB9A83E27BD4AA"
+          },
+          "production_effects": "The full deterministic DRAWPRB text matrix was checked before the actual production callback values; the six Duplicator P1 rows match."
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 211251,
+          "sha256": "E77DEAB0BA69AFEDB58BF8D46A084BD28EEF0CEEBE30707721BB9A83E27BD4AA"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-duplicator-draw-cases.md",
+        "acceptance_ids_changed": [],
+        "source_inventory_rows_updated": [
+          "E2-04-ROUTINE-ELEMENTS-ELEMENTDUPLICATORDRAW",
+          "E2-04-CALLBACK-ELEMENTDUPLICATORDRAW"
+        ],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "published_revision": "5dc4960f7b75289e44e4031e4c08a26897cfab78",
+        "source_revision_note": "The expanded Duplicator draw probe and production capture were committed locally as a736e96f7a6384e6e422363403c675f14566707d (tree 5d2eb60a0e13de8913bf1a73b3e3e3f853921692) and published to kerryhigh/zzt-port as 5dc4960f7b75289e44e4031e4c08a26897cfab78 before this evidence record.",
+        "coverage_limitation": "This directly verifies six ElementDuplicatorDraw P1 values and twelve draw fields. It does not close E2-04-AC001 or E2-04: other callback branches and integrated interactions remain open. No acceptance IDs, E2-10 fixture credit, or clean-suite rerun is claimed."
       }
     ],
     "clean_verification_runs": [
@@ -12703,5 +12781,5 @@
       }
     ]
   },
-  "published_revision": "46740605004df663f3467a74ad7ea8eb90844eb1"
+  "published_revision": "5dc4960f7b75289e44e4031e4c08a26897"
 }
