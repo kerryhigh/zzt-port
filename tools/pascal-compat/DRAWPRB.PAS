@@ -128,6 +128,22 @@ begin
 		' ', lastWriteX, ' ', lastWriteY, ' ', lastWriteColor, ' ', lastWriteChar);
 end;
 
+procedure CapturePusher(direction: integer);
+var
+	stepX, stepY: integer;
+begin
+	case direction of
+		0: begin stepX := 1; stepY := 0; end;
+		1: begin stepX := -1; stepY := 0; end;
+		2: begin stepX := 0; stepY := -1; end;
+	else begin stepX := 0; stepY := 1; end;
+	end;
+	SetupDraw(E_PUSHER, $0F, stepX, stepY, 1);
+	ch := 0;
+	ElementDefs[E_PUSHER].DrawProc(10, 10, ch);
+	WriteLn(output, 'pusher ', direction, ' ', Ord(ch));
+end;
+
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -178,6 +194,8 @@ begin
 	CapturePlayerTick('normal-character-reset', 0, 3, 1, $1F);
 	CapturePlayerTick('normal-color-reset', 0, 3, 2, $0F);
 	CapturePlayerTick('normal-stable', 0, 3, 2, $1F);
+	for direction := 0 to 3 do
+		CapturePusher(direction);
 
 	Close(output);
 end.

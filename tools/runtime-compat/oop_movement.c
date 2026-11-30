@@ -99,7 +99,7 @@ static int pushable_touch_cell_event_overflow;
 #define PLAYER_GLYPH_CASE_COUNT 18
 #define PLAYER_GLYPH_WRITE_CAPACITY 4
 #define PLAYER_GLYPH_OUTPUT_COUNT ((PLAYER_GLYPH_PHASE_COUNT * 8) + 12 + 8 + 8 + 4)
-static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT];
+static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT + (4 * 2)];
 static int16_t player_glyph_write_count;
 static int16_t player_glyph_write_events[PLAYER_GLYPH_WRITE_CAPACITY * 4];
 static int16_t object_tick_outputs[4 * 9];
@@ -2383,6 +2383,16 @@ int32_t run_element_draw_capture_checks(void) {
 			element_draw_outputs[index++] = player_glyph_write_events[event_offset + 2];
 			element_draw_outputs[index++] = player_glyph_write_events[event_offset + 3];
 		}
+	}
+	for (direction = 0; direction < 4; direction++) {
+		reset_movement_state("");
+		state.board.tiles[10][10].element = ZOO_E_PUSHER;
+		state.board.stats[1].step_x = direction == 0 ? 1 : direction == 1 ? -1 : 0;
+		state.board.stats[1].step_y = direction == 2 ? -1 : direction == 3 ? 1 : 0;
+		ch = 0;
+		zoo_element_defs[ZOO_E_PUSHER].draw_func(&state, 10, 10, &ch);
+		element_draw_outputs[index++] = direction;
+		element_draw_outputs[index++] = ch;
 	}
 	return index == (int16_t) (sizeof(element_draw_outputs) / sizeof(element_draw_outputs[0])) ? 0 : 1;
 }
