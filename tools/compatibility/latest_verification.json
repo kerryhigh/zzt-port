@@ -16554,7 +16554,8 @@
       "2026-11-30 E2-04: reran DrawPlayerSurroundings against the current production capture, reusing clean-run Pascal outputs. Seven cases match 77/77 RNG fields and 1,736 ordered cell writes / 6,958 event fields. Source mapping records loop extents, in/out-of-radius cells, and selected phase-1 routes; player DamageStat side effects are not captured, and phase/bounds/OOP branches remain open. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.",
       "2026-11-30 E2-04 BearTick: reused the existing direct compiled-Pascal output and matched six cases / 86 captured integers against the current production callback. Mapped the five frozen branch rows to true, false, and not-reached routes using controlled inputs and Pascal source order; branch predicates are not directly instrumented. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
       "2026-11-30 E2-04 SharkTick: reused the existing direct compiled-Pascal output and matched four routes / 124 captured integers against the current production callback. Mapped all three frozen branch rows to true, false, and not-reached routes using controlled inputs, RNG traces, and Pascal source order. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
-      "2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. 181 routines still require shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md"
+      "2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. At the time of that audit, 181 routines required shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md",
+      "2026-11-30 E2-01: mapped all 11 frozen SOUNDS.PAS routines to shared logical sound code or explicit DOS/audio adapter exclusions, reusing existing D/DP probes. The source inventory re-audit still matches all 326/326 declaration sites and has 171 routine rows requiring mapping/exclusion. SoundClearQueue stale-field behavior and broad parser/producer routes remain open. No probes were rerun, no acceptance IDs changed, and no blocker closed."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -16607,6 +16608,55 @@
       "acceptance_ids_added": [],
       "blocker_closed": false,
       "limitation": "This checks declaration enumeration only. Routine-to-production/test mappings and adapter scope decisions are incomplete."
+    },
+    "sound_routine_source_mapping": {
+      "date": "2026-11-30",
+      "inventory_revision": "engine-2.0-initial-freeze",
+      "source_inventory_ids": [
+        "E2-08-ROUTINE-SOUNDS-ADVANCEINPUT",
+        "E2-08-ROUTINE-SOUNDS-SOUNDCHECKTIMEINTR",
+        "E2-08-ROUTINE-SOUNDS-SOUNDCLEARQUEUE",
+        "E2-08-ROUTINE-SOUNDS-SOUNDHASTIMEELAPSED",
+        "E2-08-ROUTINE-SOUNDS-SOUNDINITDRUMTABLE",
+        "E2-08-ROUTINE-SOUNDS-SOUNDINITFREQTABLE",
+        "E2-08-ROUTINE-SOUNDS-SOUNDPARSE",
+        "E2-08-ROUTINE-SOUNDS-SOUNDPLAYDRUM",
+        "E2-08-ROUTINE-SOUNDS-SOUNDQUEUE",
+        "E2-08-ROUTINE-SOUNDS-SOUNDTIMERHANDLER",
+        "E2-08-ROUTINE-SOUNDS-SOUNDUNINSTALL"
+      ],
+      "source_routine_count": 11,
+      "shared_engine_mapped_count": 9,
+      "adapter_excluded_count": 2,
+      "rows_with_direct_pascal_production_differential_evidence": 8,
+      "rows_with_source_only_mapping_or_exclusion": 3,
+      "pascal_source_sha256": "9a24453f13ea86cf832719f204bef135b41a0fd6fed4c1d80657551516406378",
+      "production_source_sha256": "95f8ad506c91cc0ccd115949f05c6bde6ab9efc2840efad5e85d141c710cd3d3",
+      "production_libzoo_commit": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-30-e2-01-sound-routine-mapping.md",
+        "tools/compatibility/evidence/2026-11-28-e2-07-sound-timer-state.md",
+        "tools/compatibility/evidence/2026-11-28-e2-07-sound-drum-rng.md",
+        "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md",
+        "tools/compatibility/evidence/2026-11-29-e2-08-oop-play-producer.md",
+        "tools/compatibility/evidence/2026-11-29-clean-suite-c785d2a.md"
+      ],
+      "new_pascal_sessions": 0,
+      "new_runtime_suite_runs": 0,
+      "acceptance_ids_added": [],
+      "blocker_closed": false,
+      "limitation": "This records routine-to-shared-engine mapping and explicit hardware-adapter scope using existing evidence. SoundClearQueue stale-field preservation and several SoundParse branches remain pending; no device output or gameplay-wide event-order claim is made.",
+      "source_inventory_reaudit": {
+        "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
+        "exit_code": 0,
+        "source_units": 11,
+        "inventory_routine_records": 223,
+        "pascal_declaration_sites": 326,
+        "matched_declaration_sites": 326,
+        "missing_inventory_declarations": 0,
+        "stale_inventory_locations": 0,
+        "current_routines_requiring_mapping_or_exclusion": 171
+      }
     }
   },
   "published_revision": "45848243232bb9daba6bf2a97f9ce8ae91d7c9a1"
