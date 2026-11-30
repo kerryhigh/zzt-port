@@ -603,7 +603,7 @@ function pascalSoundParse(input) {
   if (oopMovementResult !== 0) throw new Error(`OOP production-movement check returned ${oopMovementResult}`);
   const pushableTouchResult = oopMovementInstance.exports.run_pushable_touch_capture_checks();
   if (pushableTouchResult !== 0) throw new Error(`Pushable-touch capture returned ${pushableTouchResult}`);
-  console.log('Pushable touch: direct Boulder touch invokes production recursive push/move and captures ordered tile writes and priority-2 sound');
+  console.log('Pushable touch: Boulder/slider callbacks and push-to-Transporter movement capture tiles, stat fields, sound bytes, and ordered writes');
   const playerTimeLimitResult = oopMovementInstance.exports.run_player_time_limit_checks();
   if (playerTimeLimitResult !== 0) throw new Error(`Timed-board player tick check returned ${playerTimeLimitResult}`);
   const bindReuseResult = oopMovementInstance.exports.run_oop_bind_reuse_addstat_checks();

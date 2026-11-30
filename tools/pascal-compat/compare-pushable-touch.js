@@ -5,19 +5,20 @@ if (!pascalPath || !wasmPath) {
   throw new Error('Usage: node compare-pushable-touch.js PUSHTCH.OUT oop_movement.wasm');
 }
 
-const stride = 43;
+const stride = 56;
 const labels = [
   'case', 'deltaX', 'deltaY', 'playerX', 'playerY',
   ...Array.from({ length: 4 }, (_, i) => [`tile${i + 10}.element`, `tile${i + 10}.color`]).flat(),
   'tile11,11.element', 'tile11,11.color',
+  'statCount', 'stat1.x', 'stat1.y', 'stat1.stepX', 'stat1.stepY',
   'sound.priority', 'sound.isPlaying', 'sound.length',
-  ...Array.from({ length: 8 }, (_, i) => `sound.byte${i}`),
+  ...Array.from({ length: 16 }, (_, i) => `sound.byte${i}`),
   'video.writeCount',
   ...Array.from({ length: 4 }, (_, i) => [`video${i}.x`, `video${i}.y`, `video${i}.color`, `video${i}.character`]).flat(),
 ];
 
 const lines = fs.readFileSync(pascalPath, 'utf8').trim().split(/\r?\n/);
-if (lines.length !== 7) throw new Error(`Expected seven direct Pascal touch cases, found ${lines.length}`);
+if (lines.length !== 8) throw new Error(`Expected eight direct Pascal touch cases, found ${lines.length}`);
 const expected = lines.map((line, row) => {
   const fields = line.trim().split(/\s+/);
   if (fields.shift() !== 'push-touch') throw new Error(`Unexpected Pascal row ${row + 1}: ${line}`);

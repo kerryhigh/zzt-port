@@ -42,8 +42,11 @@ begin
 		Board.Stats[i].Follower := -1;
 		Board.Stats[i].Leader := -1;
 	end;
+	Board.StatCount := 0;
 	Board.Stats[0].X := 10;
 	Board.Stats[0].Y := 10;
+	Board.Stats[1].X := 255;
+	Board.Stats[1].Y := 255;
 	Board.Tiles[10][10].Element := E_PLAYER;
 	Board.Tiles[10][10].Color := ElementDefs[E_PLAYER].Color;
 	Board.Tiles[11][10].Element := E_BOULDER;
@@ -78,9 +81,11 @@ begin
 	for x := 10 to 13 do
 		Write(output, ' ', Board.Tiles[x][10].Element, ' ', Board.Tiles[x][10].Color);
 	Write(output, ' ', Board.Tiles[11][11].Element, ' ', Board.Tiles[11][11].Color);
+	Write(output, ' ', Board.StatCount, ' ', Board.Stats[1].X, ' ', Board.Stats[1].Y,
+		' ', Board.Stats[1].StepX, ' ', Board.Stats[1].StepY);
 	Write(output, ' ', SoundCurrentPriority, ' ', Ord(SoundIsPlaying),
 		' ', Length(SoundBuffer));
-	for j := 1 to 8 do
+	for j := 1 to 16 do
 		Write(output, ' ', SoundByte(j));
 	Write(output, ' ', videoWriteCount);
 	for j := 1 to 4 do begin
@@ -92,6 +97,25 @@ begin
 	end;
 	WriteLn(output);
 	Flush(output);
+end;
+
+procedure RunTransporterCase(caseId: integer);
+begin
+	ResetCase(false, false);
+	Board.StatCount := 1;
+	Board.Stats[1] := StatTemplateDefault;
+	Board.Stats[1].X := 12;
+	Board.Stats[1].Y := 10;
+	Board.Stats[1].StepX := 1;
+	Board.Stats[1].StepY := 0;
+	Board.Stats[1].Under.Element := E_EMPTY;
+	Board.Stats[1].Under.Color := 0;
+	Board.Tiles[12][10].Element := E_TRANSPORTER;
+	Board.Tiles[12][10].Color := $2A;
+	deltaX := 1;
+	deltaY := 0;
+	ElementDefs[E_BOULDER].TouchProc(11, 10, 0, deltaX, deltaY);
+	PrintCase(caseId);
 end;
 
 procedure RunSliderCase(caseId: integer; element: integer; pushDeltaX, pushDeltaY: integer);
@@ -134,6 +158,7 @@ begin
 	RunSliderCase(5, E_SLIDER_NS, 0, 1);
 	RunSliderCase(6, E_SLIDER_EW, 0, 1);
 	RunSliderCase(7, E_SLIDER_EW, 1, 0);
+	RunTransporterCase(8);
 
 	Close(output);
 	WorldUnload;

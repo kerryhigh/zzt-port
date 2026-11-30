@@ -80,14 +80,15 @@ static int16_t lion_random_max[3];
 static int16_t lion_random_value[3];
 static int16_t pusher_tick_outputs[2 * 61];
 static int16_t duplicator_tick_outputs[5 * 61];
-#define PUSHABLE_TOUCH_CASE_COUNT 7
-#define PUSHABLE_TOUCH_OUTPUT_STRIDE 43
+#define PUSHABLE_TOUCH_CASE_COUNT 8
+#define PUSHABLE_TOUCH_OUTPUT_STRIDE 56
 static const uint8_t pushable_touch_elements[PUSHABLE_TOUCH_CASE_COUNT] = {
 	ZOO_E_BOULDER, ZOO_E_BOULDER, ZOO_E_BOULDER,
 	ZOO_E_SLIDER_NS, ZOO_E_SLIDER_NS, ZOO_E_SLIDER_EW, ZOO_E_SLIDER_EW,
+	ZOO_E_BOULDER,
 };
-static const int16_t pushable_touch_deltas_x[PUSHABLE_TOUCH_CASE_COUNT] = { 1, 1, 1, 1, 0, 0, 1 };
-static const int16_t pushable_touch_deltas_y[PUSHABLE_TOUCH_CASE_COUNT] = { 0, 0, 0, 0, 1, 1, 0 };
+static const int16_t pushable_touch_deltas_x[PUSHABLE_TOUCH_CASE_COUNT] = { 1, 1, 1, 1, 0, 0, 1, 1 };
+static const int16_t pushable_touch_deltas_y[PUSHABLE_TOUCH_CASE_COUNT] = { 0, 0, 0, 0, 1, 1, 0, 0 };
 static int16_t pushable_touch_outputs[PUSHABLE_TOUCH_CASE_COUNT * PUSHABLE_TOUCH_OUTPUT_STRIDE];
 static int16_t pushable_touch_video_outputs[PUSHABLE_TOUCH_CASE_COUNT * 16];
 static int pushable_touch_cell_capture_enabled;
@@ -1207,7 +1208,8 @@ uint32_t duplicator_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) duplicator_tick_outputs;
 }
 
-static void reset_pushable_touch_capture_state(int case_index, uint8_t element, bool blocked, bool recursive) {
+static void reset_pushable_touch_capture_state(int case_index, uint8_t element,
+	bool blocked, bool recursive, bool transporter) {
 	memset(&state, 0, sizeof(state));
 	memset(&video, 0, sizeof(video));
 	video.func_write = test_video_write;
@@ -1215,6 +1217,8 @@ static void reset_pushable_touch_capture_state(int case_index, uint8_t element, 
 	state.sound.current_priority = -1;
 	state.board.stats[0].x = 10;
 	state.board.stats[0].y = 10;
+	state.board.stats[1].x = 255;
+	state.board.stats[1].y = 255;
 	state.board.tiles[10][10].element = ZOO_E_PLAYER;
 	state.board.tiles[10][10].color = 0x1F;
 	state.board.tiles[11][10].element = element;
@@ -1225,6 +1229,17 @@ static void reset_pushable_touch_capture_state(int case_index, uint8_t element, 
 	state.board.tiles[13][10].color = 0x70;
 	state.board.tiles[11][11].element = ZOO_E_EMPTY;
 	state.board.tiles[11][11].color = 0x70;
+	if (transporter) {
+		state.board.stat_count = 1;
+		state.board.stats[1].x = 12;
+		state.board.stats[1].y = 10;
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		state.board.stats[1].under.element = ZOO_E_EMPTY;
+		state.board.stats[1].under.color = 0;
+		state.board.tiles[12][10].element = ZOO_E_TRANSPORTER;
+		state.board.tiles[12][10].color = 0x2A;
+	}
 	if (blocked) {
 		state.board.tiles[12][10].element = ZOO_E_SOLID;
 		state.board.tiles[12][10].color = 0x0F;
@@ -1251,10 +1266,15 @@ static void capture_pushable_touch_state(int16_t *out, int16_t case_id,
 	}
 	*out++ = state.board.tiles[11][11].element;
 	*out++ = state.board.tiles[11][11].color;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].x;
+	*out++ = state.board.stats[1].y;
+	*out++ = state.board.stats[1].step_x;
+	*out++ = state.board.stats[1].step_y;
 	*out++ = state.sound.current_priority;
 	*out++ = state.sound.is_playing ? 1 : 0;
 	*out++ = state.sound.buffer_len;
-	for (i = 0; i < 8; i++) {
+	for (i = 0; i < 16; i++) {
 		*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : -1;
 	}
 	*out++ = video_write_count;
@@ -1272,9 +1292,10 @@ int32_t run_pushable_touch_capture_checks(void) {
 		int16_t delta_y = pushable_touch_deltas_y[case_index];
 		bool blocked = case_index == 1;
 		bool recursive = case_index == 2;
+		bool transporter = case_index == 7;
 		int16_t *out;
 		uint8_t element = pushable_touch_elements[case_index];
-		reset_pushable_touch_capture_state(case_index, element, blocked, recursive);
+		reset_pushable_touch_capture_state(case_index, element, blocked, recursive, transporter);
 		pushable_touch_cell_capture_enabled = 1;
 		if (zoo_element_defs[element].touch_func == NULL) {
 			pushable_touch_cell_capture_enabled = 0;
