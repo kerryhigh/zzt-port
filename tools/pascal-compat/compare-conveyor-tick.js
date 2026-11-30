@@ -7,13 +7,20 @@ if (!pascalPath || !wasmPath) {
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/)
   .filter((row) => row.startsWith('conveyor-tick '));
-const caseCount = 2;
-const fieldsPerCase = 22;
+const caseNames = ['cw-boulder', 'ccw-boulder', 'cw-bomb-stat', 'cw-adjacent-solid', 'cw-terminal-solid', 'cw-solid-ring'];
+const caseCount = caseNames.length;
+const statCount = 3;
+const fieldsPerStat = 14;
+const writeCapacity = 16;
+const fieldsPerWrite = 5;
+const fixedFieldsPerCase = 3 + statCount * fieldsPerStat + 2 + 16 + 2;
+const fieldsPerCase = fixedFieldsPerCase + writeCapacity * fieldsPerWrite;
 if (rows.length !== caseCount) {
   throw new Error(`Turbo Pascal Conveyor tick output should contain ${caseCount} cases; got ${rows.length}`);
 }
 
 const pascalValues = [];
+let totalWriteEvents = 0;
 for (let caseIndex = 0; caseIndex < caseCount; caseIndex++) {
   const [label, ...fields] = rows[caseIndex].trim().split(/\s+/);
   const values = fields.map(Number);
@@ -23,6 +30,22 @@ for (let caseIndex = 0; caseIndex < caseCount; caseIndex++) {
   }
   if (values[0] !== caseIndex + 1) {
     throw new Error(`Turbo Pascal Conveyor tick cases are out of order: ${rows[caseIndex]}`);
+  }
+  const expectedDirection = caseIndex === 1 ? -1 : 1;
+  if (values[1] !== expectedDirection) {
+    throw new Error(`Turbo Pascal Conveyor tick ${caseNames[caseIndex]} has direction ${values[1]}, expected ${expectedDirection}`);
+  }
+  const overflow = values[fixedFieldsPerCase - 2];
+  const writeCount = values[fixedFieldsPerCase - 1];
+  if (overflow !== 0 || !Number.isInteger(writeCount) || writeCount < 0 || writeCount > writeCapacity) {
+    throw new Error(`Invalid ordered-write capture for Conveyor ${caseNames[caseIndex]}: overflow=${overflow}, count=${writeCount}`);
+  }
+  totalWriteEvents += writeCount;
+  for (let writeIndex = 0; writeIndex < writeCount; writeIndex++) {
+    const offset = fixedFieldsPerCase + writeIndex * fieldsPerWrite;
+    if (values[offset + 3] !== 1) {
+      throw new Error(`Expected a one-character BoardDrawTile write for Conveyor ${caseNames[caseIndex]}, event ${writeIndex + 1}`);
+    }
   }
   pascalValues.push(...values);
 }
@@ -41,9 +64,9 @@ for (let caseIndex = 0; caseIndex < caseCount; caseIndex++) {
     if (productionValues[i] !== pascalValues[i]) {
       const caseIndex = Math.floor(i / fieldsPerCase);
       const field = i % fieldsPerCase;
-      throw new Error(`Conveyor tick case ${caseIndex + 1} field ${field + 1} differs: production ${productionValues[i]}, Turbo Pascal ${pascalValues[i]}`);
+      throw new Error(`Conveyor tick ${caseNames[caseIndex]} field ${field + 1}/${fieldsPerCase} differs: production ${productionValues[i]}, Turbo Pascal ${pascalValues[i]}`);
     }
   }
 
-  console.log('Turbo Pascal versus production Conveyor tick: clockwise and counterclockwise eight-tile rings, boulder colors, conveyor stats, and tile colors match across two cases.');
+  console.log(`Turbo Pascal versus production Conveyor tick: clockwise/counterclockwise ring order, Boulder/Bomb stat movement, terminal and adjacent blockers, three stat records, all ring tiles, and ${totalWriteEvents} ordered VideoWriteText events (${totalWriteEvents * fieldsPerWrite} event fields) match across ${caseCount} cases (${caseCount * fieldsPerCase} fixed fields).`);
 })();

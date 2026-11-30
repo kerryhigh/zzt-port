@@ -10,6 +10,7 @@ param(
 	[switch]$ElementDrawOnly,
 	[switch]$BlinkWallTickOnly,
 	[switch]$SpinningGunTickOnly,
+	[switch]$ConveyorTickOnly,
 	[switch]$CentipedeTickOnly,
 	[switch]$BearTickOnly,
 	[switch]$SharkTickOnly,
@@ -57,7 +58,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -1065,6 +1066,48 @@ if ($CentipedeTickOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused Centipede tick direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($ConveyorTickOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'CONVPRB.PAS') -Destination (Join-Path $stageRoot 'CONVPRB.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Conveyor tick matrix.'
+	Invoke-DosboxSession 'CONV-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal Conveyor tick matrix.'
+	Invoke-DosboxSession 'CONV-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN CONVPRB.PAS > CONVPRB.LOG',
+		'BIN\CONVPRB.EXE'
+	) '5000'
+	$conveyorOutput = Join-Path $stageRoot 'CONVPRB.OUT'
+	if (-not (Test-Path -LiteralPath $conveyorOutput -PathType Leaf)) {
+		throw "Focused Conveyor tick probe did not write CONVPRB.OUT. See $stageRoot\CONV-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-conveyor-tick.js' `
+			$conveyorOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Conveyor tick comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	$conveyorExpectedOutput = Join-Path $PSScriptRoot 'CONV-TICK.EXPECTED'
+	if (-not (Test-Path -LiteralPath $conveyorExpectedOutput -PathType Leaf)) {
+		throw "Pinned Conveyor tick output is missing: $conveyorExpectedOutput."
+	}
+	$conveyorActualLines = [IO.File]::ReadAllLines($conveyorOutput)
+	$conveyorExpectedLines = [IO.File]::ReadAllLines($conveyorExpectedOutput)
+	if ([string]::Join([char]10, $conveyorActualLines) -cne [string]::Join([char]10, $conveyorExpectedLines)) {
+		throw "Focused Conveyor tick output differs from CONV-TICK.EXPECTED. See $conveyorOutput."
+	}
+	Write-Host 'Focused Conveyor tick matrix direct Pascal, production differential, and pin passed.'
 	return
 }
 
@@ -3532,10 +3575,7 @@ $expectedOutputs = [ordered]@{
         'bomb-tick 5 0 -1 -1 -1 0 112 0 13 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1',
         'bomb-tick 6 1 254 0 112 13 40 0 80 1 2 248 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1'
     )
-    'CONVPRB.OUT' = @(
-        'conveyor-tick 1 1 10 10 16 7 0 112 0 112 0 112 0 112 0 112 0 112 0 112 24 30',
-        'conveyor-tick 2 1 10 10 17 7 24 46 0 112 0 112 0 112 0 112 0 112 0 112 0 112'
-    )
+    'CONVPRB.OUT' = @([IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'CONV-TICK.EXPECTED')))
     'TERRAIN.OUT' = @(
         'terrain-state',
         'invisible 22 42 37 1 0 0 20 3 4 18 1 16 1 2 -1',

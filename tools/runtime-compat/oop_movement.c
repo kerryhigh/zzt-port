@@ -44,7 +44,17 @@ static int16_t door_touch_sound_outputs[17 * 23];
 static int16_t door_touch_message_outputs[17 * 62];
 static int16_t black_key_message_outputs[2 * 63];
 static int16_t key_touch_message_outputs[16 * 65];
-static int16_t conveyor_tick_outputs[2 * 22];
+#define CONVEYOR_TICK_CASE_COUNT 6
+#define CONVEYOR_TICK_STAT_COUNT 3
+#define CONVEYOR_TICK_STAT_FIELD_COUNT 14
+#define CONVEYOR_TICK_WRITE_CAPACITY 16
+#define CONVEYOR_TICK_WRITE_FIELD_COUNT 5
+#define CONVEYOR_TICK_OUTPUT_STRIDE (3 + (CONVEYOR_TICK_STAT_COUNT * CONVEYOR_TICK_STAT_FIELD_COUNT) + 2 + 16 + 2 + (CONVEYOR_TICK_WRITE_CAPACITY * CONVEYOR_TICK_WRITE_FIELD_COUNT))
+static int16_t conveyor_tick_outputs[CONVEYOR_TICK_CASE_COUNT * CONVEYOR_TICK_OUTPUT_STRIDE];
+static int conveyor_tick_write_capture_enabled;
+static int conveyor_tick_write_count;
+static int conveyor_tick_write_overflow;
+static int16_t conveyor_tick_write_events[CONVEYOR_TICK_WRITE_CAPACITY * CONVEYOR_TICK_WRITE_FIELD_COUNT];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
 #define CENTIPEDE_TICK_CASE_COUNT 11
@@ -369,6 +379,19 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (conveyor_tick_write_capture_enabled) {
+		if (conveyor_tick_write_count < CONVEYOR_TICK_WRITE_CAPACITY) {
+			int offset = conveyor_tick_write_count * CONVEYOR_TICK_WRITE_FIELD_COUNT;
+			conveyor_tick_write_events[offset] = x;
+			conveyor_tick_write_events[offset + 1] = y;
+			conveyor_tick_write_events[offset + 2] = color;
+			conveyor_tick_write_events[offset + 3] = 1;
+			conveyor_tick_write_events[offset + 4] = character;
+		} else {
+			conveyor_tick_write_overflow = 1;
+		}
+		conveyor_tick_write_count++;
+	}
 	if (centipede_tick_write_capture_enabled) {
 		if (centipede_tick_write_count < CENTIPEDE_TICK_WRITE_CAPACITY) {
 			int offset = centipede_tick_write_count * CENTIPEDE_TICK_WRITE_FIELD_COUNT;
@@ -1556,6 +1579,10 @@ static void reset_conveyor_state(uint8_t conveyor_element, int boulder_index, ui
 	state.board.tiles[10 + diagonal_x[boulder_index]][10 + diagonal_y[boulder_index]].element = ZOO_E_BOULDER;
 	state.board.tiles[10 + diagonal_x[boulder_index]][10 + diagonal_y[boulder_index]].color = boulder_color;
 	video_write_count = 0;
+	conveyor_tick_write_capture_enabled = 0;
+	conveyor_tick_write_count = 0;
+	conveyor_tick_write_overflow = 0;
+	memset(conveyor_tick_write_events, 0, sizeof(conveyor_tick_write_events));
 }
 
 static int check_conveyor_rotation(void) {
@@ -1576,31 +1603,138 @@ static int check_conveyor_rotation(void) {
 	return 0;
 }
 
-static void capture_conveyor_tick_state(int16_t case_id) {
-	int16_t *out = &conveyor_tick_outputs[(case_id - 1) * 22];
+static uint8_t setup_conveyor_matrix_case(int16_t case_id) {
+	static const int8_t diagonal_x[8] = {-1, 0, 1, 1, 1, 0, -1, -1};
+	static const int8_t diagonal_y[8] = {1, 1, 1, 0, -1, -1, -1, 0};
+	uint8_t conveyor_element = ZOO_E_CONVEYOR_CW;
 	int16_t i;
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	video.func_write = test_video_write;
+	state.d_video = &video;
+	state.current_tick = 0;
+	state.board.stat_count = 1;
+	for (i = 0; i < CONVEYOR_TICK_STAT_COUNT; i++) {
+		state.board.stats[i].follower = -1;
+		state.board.stats[i].leader = -1;
+		state.board.stats[i].under.element = ZOO_E_EMPTY;
+		state.board.stats[i].under.color = 0x70;
+	}
+	state.board.stats[1].x = 10;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].cycle = zoo_element_defs[conveyor_element].cycle;
+	state.board.tiles[10][10].element = conveyor_element;
+	state.board.tiles[10][10].color = 0x07;
+	for (i = 0; i < 8; i++) {
+		int16_t x = 10 + diagonal_x[i];
+		int16_t y = 10 + diagonal_y[i];
+		state.board.tiles[x][y].element = ZOO_E_EMPTY;
+		state.board.tiles[x][y].color = 0x70;
+	}
+	if (case_id == 1 || case_id == 4 || case_id == 5) {
+		state.board.tiles[10 + diagonal_x[0]][10 + diagonal_y[0]].element = ZOO_E_BOULDER;
+		state.board.tiles[10 + diagonal_x[0]][10 + diagonal_y[0]].color = 0x1E;
+	}
+	if (case_id == 2) {
+		conveyor_element = ZOO_E_CONVEYOR_CCW;
+		state.board.tiles[10][10].element = conveyor_element;
+		state.board.stats[1].cycle = zoo_element_defs[conveyor_element].cycle;
+		state.board.tiles[10 + diagonal_x[7]][10 + diagonal_y[7]].element = ZOO_E_BOULDER;
+		state.board.tiles[10 + diagonal_x[7]][10 + diagonal_y[7]].color = 0x2E;
+	}
+	if (case_id == 3) {
+		zoo_stat *bomb = &state.board.stats[2];
+		state.board.stat_count = 2;
+		bomb->x = 10 + diagonal_x[0];
+		bomb->y = 10 + diagonal_y[0];
+		bomb->cycle = zoo_element_defs[ZOO_E_BOMB].cycle;
+		bomb->p1 = 2;
+		bomb->p2 = 3;
+		bomb->p3 = 4;
+		state.board.tiles[bomb->x][bomb->y].element = ZOO_E_BOMB;
+		state.board.tiles[bomb->x][bomb->y].color = 0x2A;
+	}
+	if (case_id == 4) {
+		state.board.tiles[10 + diagonal_x[1]][10 + diagonal_y[1]].element = ZOO_E_SOLID;
+		state.board.tiles[10 + diagonal_x[1]][10 + diagonal_y[1]].color = 0x1F;
+	}
+	if (case_id == 5) {
+		state.board.tiles[10 + diagonal_x[7]][10 + diagonal_y[7]].element = ZOO_E_SOLID;
+		state.board.tiles[10 + diagonal_x[7]][10 + diagonal_y[7]].color = 0x0B;
+	}
+	if (case_id == 6) {
+		for (i = 0; i < 8; i++) {
+			int16_t x = 10 + diagonal_x[i];
+			int16_t y = 10 + diagonal_y[i];
+			state.board.tiles[x][y].element = ZOO_E_SOLID;
+			state.board.tiles[x][y].color = 0x10 + i;
+		}
+	}
+	video_write_count = 0;
+	conveyor_tick_write_capture_enabled = 0;
+	conveyor_tick_write_count = 0;
+	conveyor_tick_write_overflow = 0;
+	memset(conveyor_tick_write_events, 0, sizeof(conveyor_tick_write_events));
+	return conveyor_element;
+}
+
+static void capture_conveyor_tick_state(int16_t case_id, int16_t direction) {
+	static const int8_t diagonal_x[8] = {-1, 0, 1, 1, 1, 0, -1, -1};
+	static const int8_t diagonal_y[8] = {1, 1, 1, 0, -1, -1, -1, 0};
+	int16_t *out = &conveyor_tick_outputs[(case_id - 1) * CONVEYOR_TICK_OUTPUT_STRIDE];
+	int16_t i, stat_id;
 	*out++ = case_id;
+	*out++ = direction;
 	*out++ = state.board.stat_count;
-	*out++ = state.board.stats[1].x;
-	*out++ = state.board.stats[1].y;
+	for (stat_id = 0; stat_id < CONVEYOR_TICK_STAT_COUNT; stat_id++) {
+		zoo_stat *stat = &state.board.stats[stat_id];
+		*out++ = stat->x;
+		*out++ = stat->y;
+		*out++ = stat->step_x;
+		*out++ = stat->step_y;
+		*out++ = stat->cycle;
+		*out++ = stat->p1;
+		*out++ = stat->p2;
+		*out++ = stat->p3;
+		*out++ = stat->follower;
+		*out++ = stat->leader;
+		*out++ = stat->under.element;
+		*out++ = stat->under.color;
+		*out++ = stat->data_pos;
+		*out++ = stat->data_len;
+	}
 	*out++ = state.board.tiles[10][10].element;
 	*out++ = state.board.tiles[10][10].color;
 	for (i = 0; i < 8; i++) {
-		int16_t x = 10 + zoo_diagonal_delta_x[i];
-		int16_t y = 10 + zoo_diagonal_delta_y[i];
+		int16_t x = 10 + diagonal_x[i];
+		int16_t y = 10 + diagonal_y[i];
 		*out++ = state.board.tiles[x][y].element;
 		*out++ = state.board.tiles[x][y].color;
+	}
+	*out++ = conveyor_tick_write_overflow;
+	*out++ = conveyor_tick_write_count;
+	for (i = 0; i < CONVEYOR_TICK_WRITE_CAPACITY; i++) {
+		int field;
+		for (field = 0; field < CONVEYOR_TICK_WRITE_FIELD_COUNT; field++) {
+			*out++ = i < conveyor_tick_write_count && !conveyor_tick_write_overflow
+				? conveyor_tick_write_events[i * CONVEYOR_TICK_WRITE_FIELD_COUNT + field] : -1;
+		}
 	}
 }
 
 int32_t run_conveyor_tick_capture_checks(void) {
-	reset_conveyor_state(ZOO_E_CONVEYOR_CW, 0, 0x1E);
-	zoo_element_defs[ZOO_E_CONVEYOR_CW].tick_func(&state, 1);
-	capture_conveyor_tick_state(1);
-
-	reset_conveyor_state(ZOO_E_CONVEYOR_CCW, 7, 0x2E);
-	zoo_element_defs[ZOO_E_CONVEYOR_CCW].tick_func(&state, 1);
-	capture_conveyor_tick_state(2);
+	int16_t case_id;
+	for (case_id = 1; case_id <= CONVEYOR_TICK_CASE_COUNT; case_id++) {
+		int16_t direction = case_id == 2 ? -1 : 1;
+		uint8_t conveyor_element = setup_conveyor_matrix_case(case_id);
+		conveyor_tick_write_capture_enabled = 1;
+		zoo_element_defs[conveyor_element].tick_func(&state, 1);
+		conveyor_tick_write_capture_enabled = 0;
+		if (conveyor_tick_write_overflow || conveyor_tick_write_count > CONVEYOR_TICK_WRITE_CAPACITY) {
+			return 60 + case_id;
+		}
+		capture_conveyor_tick_state(case_id, direction);
+	}
 	return 0;
 }
 
