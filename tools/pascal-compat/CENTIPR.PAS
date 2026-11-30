@@ -1,5 +1,5 @@
 program CentipPr;
-uses Crt, Video, GameVars, Elements, Game;
+uses Crt, Video, GameVars, Elements, Game, Sounds;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
@@ -50,10 +50,16 @@ begin
 		Board.Stats[i].StepY := 0;
 		Board.Stats[i].P1 := 4;
 		Board.Stats[i].P2 := 0;
+		Board.Stats[i].P3 := 0;
 		Board.Stats[i].Leader := i - 1;
 		Board.Stats[i].Follower := i + 1;
 		Board.Stats[i].Under.Element := E_EMPTY;
 		Board.Stats[i].Under.Color := $70;
+		Board.Stats[i].Data := nil;
+		Board.Stats[i].DataPos := 0;
+		Board.Stats[i].DataLen := 0;
+		Board.Stats[i].unk1 := nil;
+		Board.Stats[i].unk2 := nil;
 		if i = 1 then begin
 			Board.Stats[i].Leader := -1;
 			Board.Tiles[x][10].Element := E_CENTIPEDE_HEAD;
@@ -63,6 +69,19 @@ begin
 		Board.Tiles[x][10].Color := ElementDefs[Board.Tiles[x][10].Element].Color;
 	end;
 	Board.Stats[chainLength].Follower := -1;
+	Board.Stats[0].StepX := 0;
+	Board.Stats[0].StepY := 0;
+	Board.Stats[0].Cycle := 1;
+	Board.Stats[0].P1 := 0;
+	Board.Stats[0].P2 := 0;
+	Board.Stats[0].P3 := 0;
+	Board.Stats[0].Leader := 0;
+	Board.Stats[0].Follower := 0;
+	Board.Stats[0].Data := nil;
+	Board.Stats[0].DataPos := 0;
+	Board.Stats[0].DataLen := 0;
+	Board.Stats[0].unk1 := nil;
+	Board.Stats[0].unk2 := nil;
 	if blocked then begin
 		Board.Tiles[11][10].Element := E_SOLID;
 		Board.Tiles[10][9].Element := E_SOLID;
@@ -100,8 +119,100 @@ begin
 		' seed-after ', RandSeed);
 end;
 
+procedure PrintAttack(labelText: string; caseId, random1, random2: integer; seedAfter: longint);
+var
+	statId, i: integer;
+	messageStatId: integer;
+begin
+	messageStatId := GetStatIdAt(0, 0);
+	Write(output, labelText, ' ', caseId,
+		' 2 10 ', random1, ' 10 ', random2, ' ', seedAfter,
+		' ', World.Info.Health,
+		' ', Board.StatCount,
+		' ', CurrentStatTicked,
+		' ', World.Info.BoardTimeSec,
+		' ', Board.Stats[0].X, ' ', Board.Stats[0].Y,
+		' ', Board.Tiles[Board.Stats[0].X][Board.Stats[0].Y].Color,
+		' ', messageStatId,
+		' ', Board.Tiles[0][0].Element, ' ', Board.Tiles[0][0].Color);
+	if messageStatId <> -1 then
+		Write(output, ' ', Board.Stats[messageStatId].P2)
+	else
+		Write(output, ' -1');
+	Write(output, ' ', Length(Board.Info.Message));
+	for i := 1 to 5 do begin
+		if i <= Length(Board.Info.Message) then
+			Write(output, ' ', Ord(Board.Info.Message[i]))
+		else
+			Write(output, ' 0');
+	end;
+	Write(output,
+		' ', Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color,
+		' ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color,
+		' ', Board.Tiles[9][10].Element, ' ', Board.Tiles[9][10].Color);
+	for statId := 0 to 2 do begin
+		if statId <= Board.StatCount then begin
+			with Board.Stats[statId] do
+				Write(output,
+					' ', X, ' ', Y, ' ', StepX, ' ', StepY, ' ', Cycle,
+					' ', Leader, ' ', Follower, ' ', P1, ' ', P2,
+					' ', Board.Tiles[X][Y].Element, ' ', Board.Tiles[X][Y].Color);
+		end else
+			for i := 1 to 11 do Write(output, ' -1');
+	end;
+	Write(output, ' ', SoundCurrentPriority,
+		' ', Length(SoundBuffer), ' ', SoundBufferPos,
+		' ', Ord(SoundIsPlaying));
+	for i := 1 to 16 do begin
+		if i <= Length(SoundBuffer) then
+			Write(output, ' ', Ord(SoundBuffer[i]))
+		else
+			Write(output, ' 0');
+	end;
+	WriteLn(output);
+end;
+
+procedure CaptureAttackRandoms(var random1, random2: integer; var seedAfter: longint);
+begin
+	seedAfter := RandSeed;
+	RandSeed := 0;
+	random1 := Random(10);
+	random2 := Random(10);
+	RandSeed := seedAfter;
+end;
+
+procedure SetupCentipedeAttack(chainLength: byte);
+begin
+	SetupCentipede(chainLength, false);
+	Board.Tiles[2][2].Element := E_EMPTY;
+	Board.Tiles[2][2].Color := $70;
+	Board.Stats[0].X := 11;
+	Board.Stats[0].Y := 10;
+	Board.Tiles[11][10].Element := E_PLAYER;
+	Board.Tiles[11][10].Color := ElementDefs[E_PLAYER].Color;
+	Board.Stats[1].P1 := 0;
+	Board.Stats[1].P2 := 0;
+	Board.Stats[1].StepX := 1;
+	Board.Stats[1].StepY := 0;
+	World.Info.Health := 15;
+	World.Info.BoardTimeSec := 7;
+	Board.Info.ReenterWhenZapped := false;
+	Board.Info.Message := '';
+	CurrentStatTicked := 1;
+	TickTimeDuration := 4;
+	SoundEnabled := true;
+	SoundBlockQueueing := false;
+	SoundCurrentPriority := -1;
+	SoundBuffer := '';
+	SoundBufferPos := 0;
+	SoundDurationCounter := 1;
+	SoundIsPlaying := false;
+end;
+
 var
 	chainSeed, reverseSeed: longint;
+	attackSeedAfter: longint;
+	attackRandom1, attackRandom2: integer;
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -109,6 +220,25 @@ begin
 	WorldCreate;
 	chainSeed := 0;
 	reverseSeed := FindSeed3(10, 0, 2, 0, 2, 0);
+	if ParamCount > 0 then begin
+		if ParamStr(1) = '1' then begin
+			Assign(output, 'CENTIA1.OUT');
+			SetupCentipedeAttack(1);
+		end else begin
+			Assign(output, 'CENTIA2.OUT');
+			SetupCentipedeAttack(2);
+		end;
+		Rewrite(output);
+		RandSeed := 0;
+		ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
+		CaptureAttackRandoms(attackRandom1, attackRandom2, attackSeedAfter);
+		if ParamStr(1) = '1' then
+			PrintAttack('attack-no-follower', 1, attackRandom1, attackRandom2, attackSeedAfter)
+		else
+			PrintAttack('attack-follower', 2, attackRandom1, attackRandom2, attackSeedAfter);
+		Close(output);
+		Halt;
+	end;
 	Assign(output, 'CENTIP.OUT');
 	Rewrite(output);
 	SetupCentipede(2, false);

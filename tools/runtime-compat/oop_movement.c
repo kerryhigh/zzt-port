@@ -48,6 +48,10 @@ static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
 static int16_t centipede_tick_outputs[5 * 38];
+#define CENTIPEDE_ATTACK_CASE_COUNT 2
+#define CENTIPEDE_ATTACK_STAT_STRIDE 11
+#define CENTIPEDE_ATTACK_OUTPUT_STRIDE 83
+static int32_t centipede_attack_outputs[CENTIPEDE_ATTACK_CASE_COUNT * CENTIPEDE_ATTACK_OUTPUT_STRIDE];
 static int32_t centipede_rng_outputs[2 * 17];
 static int draw_surroundings_random_count;
 static int16_t draw_surroundings_random_max[2];
@@ -1962,6 +1966,7 @@ static void reset_centipede_state(int chain_length) {
 	state.board.stat_count = (int16_t) chain_length;
 	state.board.stats[0].x = 2;
 	state.board.stats[0].y = 2;
+	state.board.stats[0].cycle = 1;
 	state.board.tiles[2][2].element = ZOO_E_PLAYER;
 	state.board.tiles[2][2].color = zoo_element_defs[ZOO_E_PLAYER].color;
 	for (int i = 1; i <= chain_length; i++) {
@@ -2115,6 +2120,114 @@ int32_t run_centipede_tick_capture_checks(void) {
 
 uint32_t centipede_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) centipede_tick_outputs;
+}
+
+static void reset_centipede_attack_state(int chain_length) {
+	reset_centipede_state(chain_length);
+	state.func_random = centipede_seeded_random;
+	state.random_seed = 0;
+	state.board.tiles[2][2].element = ZOO_E_EMPTY;
+	state.board.tiles[2][2].color = 0x70;
+	state.board.stats[0].x = 11;
+	state.board.stats[0].y = 10;
+	state.board.tiles[11][10].element = ZOO_E_PLAYER;
+	state.board.tiles[11][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	state.board.stats[1].p1 = 0;
+	state.board.stats[1].p2 = 0;
+	state.board.stats[1].step_x = 1;
+	state.board.stats[1].step_y = 0;
+	state.world.info.health = 15;
+	state.world.info.board_time_sec = 7;
+	state.world.info.energizer_ticks = 0;
+	state.board.info.reenter_when_zapped = false;
+	state.game_state = GS_PLAY;
+	state.tick_duration = 4;
+	state.current_stat_tick = 1;
+	state.sound.enabled = true;
+	state.sound.current_priority = -1;
+	state.sound.buffer_len = 0;
+	state.sound.buffer_pos = 0;
+	state.sound.is_playing = false;
+	state.func_draw_sidebar = test_sidebar_update;
+	sidebar_update_count = 0;
+	sidebar_update_flags = 0;
+	video_write_count = 0;
+}
+
+static void capture_centipede_attack_state(int16_t case_id) {
+	int32_t *out = &centipede_attack_outputs[(case_id - 1) * CENTIPEDE_ATTACK_OUTPUT_STRIDE];
+	int16_t stat_id, message_stat_id, message_length, i;
+	*out++ = case_id;
+	*out++ = centipede_random_count;
+	*out++ = centipede_random_count > 0 ? centipede_random_max[0] : -1;
+	*out++ = centipede_random_count > 0 ? centipede_random_value[0] : -1;
+	*out++ = centipede_random_count > 1 ? centipede_random_max[1] : -1;
+	*out++ = centipede_random_count > 1 ? centipede_random_value[1] : -1;
+	*out++ = (int32_t) state.random_seed;
+	*out++ = state.world.info.health;
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.world.info.board_time_sec;
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	*out++ = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].color;
+	message_stat_id = zoo_stat_get_id(&state, 0, 0);
+	*out++ = message_stat_id;
+	*out++ = state.board.tiles[0][0].element;
+	*out++ = state.board.tiles[0][0].color;
+	*out++ = message_stat_id >= 0 ? state.board.stats[message_stat_id].p2 : -1;
+	message_length = (int16_t) strlen(state.board.info.message);
+	*out++ = message_length;
+	for (i = 0; i < 5; i++) {
+		*out++ = i < message_length ? (uint8_t) state.board.info.message[i] : 0;
+	}
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	*out++ = state.board.tiles[9][10].element;
+	*out++ = state.board.tiles[9][10].color;
+	for (stat_id = 0; stat_id <= 2; stat_id++) {
+		if (stat_id <= state.board.stat_count) {
+			zoo_stat *stat = &state.board.stats[stat_id];
+			*out++ = stat->x;
+			*out++ = stat->y;
+			*out++ = stat->step_x;
+			*out++ = stat->step_y;
+			*out++ = stat->cycle;
+			*out++ = stat->leader;
+			*out++ = stat->follower;
+			*out++ = stat->p1;
+			*out++ = stat->p2;
+			*out++ = state.board.tiles[stat->x][stat->y].element;
+			*out++ = state.board.tiles[stat->x][stat->y].color;
+		} else {
+			for (i = 0; i < CENTIPEDE_ATTACK_STAT_STRIDE; i++) *out++ = -1;
+		}
+	}
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_len;
+	/* Normalize C's zero-based byte offset to Pascal's one-based string index. */
+	*out++ = state.sound.buffer_pos + 1;
+	*out++ = state.sound.is_playing ? 1 : 0;
+	for (i = 0; i < 16; i++) {
+		*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
+	}
+}
+
+int32_t run_centipede_attack_capture_checks(void) {
+	reset_centipede_attack_state(1);
+	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
+	capture_centipede_attack_state(1);
+
+	reset_centipede_attack_state(2);
+	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
+	capture_centipede_attack_state(2);
+	return 0;
+}
+
+uint32_t centipede_attack_output_ptr(void) {
+	return (uint32_t) (uintptr_t) centipede_attack_outputs;
 }
 
 static void reset_centipede_rng_state(int16_t player_x, int16_t player_y) {
