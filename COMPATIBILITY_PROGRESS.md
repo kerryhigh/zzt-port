@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **24**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1134**; explicitly excluded adapter/presentation entries: **27**.
+- Unclassified source inventory entries: **1124**; explicitly excluded adapter/presentation entries: **29**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,7 +84,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 48 | 3 | 172 |
+| Pascal routines | 223 | 56 | 5 | 162 |
 | Element callback routines | 58 | 58 | 0 | 0 |
 | Pascal branch sites | 991 | 190 | 12 | 789 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
@@ -93,7 +93,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1134**; explicitly excluded: **27**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1124**; explicitly excluded: **29**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 
 ## Per-cycle integrated replay
 
@@ -518,14 +518,14 @@ Total unclassified source inventory entries: **1134**; explicitly excluded: **27
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-30 E2-04: added a matching-StepX/mismatching-StepY Pusher predecessor route. The compiled-Pascal/production focused matrix now passes 12/12 cases and 732/732 fields; the four Pusher branch rows source-map both direction operands. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04: reran the TigerTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Both routes and all 46 fields match; five frozen branch rows now carry source-to-route mappings, with two false outcomes still untested. No Pascal session, clean-suite, integrated fixture, acceptance closure, or blocker credit was added.
 - 2026-11-30 E2-04: reran the LionTick production comparator against the current shared-engine capture, reusing the clean-run compiled-Pascal output. Five routes and all 155 fields match; all three frozen branch rows now map true/false paths from controlled setups and source-order RNG traces. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04: reran the MessageTimer production comparator against the current shared-engine capture, reusing both clean-run Pascal outputs. Seven routes matched 966/966 state fields and 157 ordered row writes / 642 event fields. Source mappings record both branch outcomes and the P2 byte-underflow routes; no Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04: reran DrawPlayerSurroundings against the current production capture, reusing clean-run Pascal outputs. Seven cases match 77/77 RNG fields and 1,736 ordered cell writes / 6,958 event fields. Source mapping records loop extents, in/out-of-radius cells, and selected phase-1 routes; player DamageStat side effects are not captured, and phase/bounds/OOP branches remain open. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04 BearTick: reused the existing direct compiled-Pascal output and matched six cases / 86 captured integers against the current production callback. Mapped the five frozen branch rows to true, false, and not-reached routes using controlled inputs and Pascal source order; branch predicates are not directly instrumented. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md
 - 2026-11-30 E2-04 SharkTick: reused the existing direct compiled-Pascal output and matched four routes / 124 captured integers against the current production callback. Mapped all three frozen branch rows to true, false, and not-reached routes using controlled inputs, RNG traces, and Pascal source order. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md
-- 2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. 181 routines still require shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md
+- 2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. At the time of that audit, 181 routines required shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md
+- 2026-11-30 E2-01: mapped all 11 frozen SOUNDS.PAS routines to shared logical sound code or explicit DOS/audio adapter exclusions, reusing existing D/DP probes. The source inventory re-audit still matches all 326/326 declaration sites and has 171 routine rows requiring mapping/exclusion. SoundClearQueue stale-field behavior and broad parser/producer routes remain open. No probes were rerun, no acceptance IDs changed, and no blocker closed.
 
 ## Supplemental focused direct runs
 
