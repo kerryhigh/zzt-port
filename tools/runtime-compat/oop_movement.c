@@ -119,7 +119,9 @@ static int16_t message_row_event_fields[MESSAGE_TIMER_CELL_EVENT_CAPACITY * 4];
 static int message_row_event_count;
 static int message_row_event_overflow;
 static bool message_row_event_capture_enabled;
-static int16_t blink_wall_tick_outputs[2 * 21];
+#define BLINK_WALL_TICK_CASE_COUNT 15
+#define BLINK_WALL_TICK_OUTPUT_STRIDE 40
+static int16_t blink_wall_tick_outputs[BLINK_WALL_TICK_CASE_COUNT * BLINK_WALL_TICK_OUTPUT_STRIDE];
 static int16_t scroll_tick_outputs[256 * 2];
 static int16_t scroll_touch_outputs[2 * 155];
 #define SCROLL_WINDOW_CELL_CAPACITY 8192
@@ -2705,7 +2707,21 @@ uint32_t message_timer_cell_output_ptr(void) {
 	return (uint32_t) (uintptr_t) message_timer_cell_outputs;
 }
 
-static void reset_blink_wall_tick_state(bool right_is_empty) {
+static void blink_wall_tick_set_tile(int16_t x, int16_t y, uint8_t element, uint8_t color) {
+	state.board.tiles[x][y].element = element;
+	state.board.tiles[x][y].color = color;
+}
+
+static void blink_wall_tick_set_player(int16_t x, int16_t y) {
+	state.board.stats[0].x = x;
+	state.board.stats[0].y = y;
+	state.board.stats[0].under.element = ZOO_E_EMPTY;
+	state.board.stats[0].under.color = 0x70;
+	state.board.tiles[x][y].element = ZOO_E_PLAYER;
+	state.board.tiles[x][y].color = zoo_element_defs[ZOO_E_PLAYER].color;
+}
+
+static void reset_blink_wall_tick_state(int16_t case_id) {
 	memset(&state, 0, sizeof(state));
 	memset(&video, 0, sizeof(video));
 	video.func_write = test_video_write;
@@ -2715,13 +2731,9 @@ static void reset_blink_wall_tick_state(bool right_is_empty) {
 	zoo_world_create(&state);
 	zoo_board_create(&state);
 	state.world.info.health = 100;
+	state.world.info.board_time_sec = 0;
 	state.board.stat_count = 1;
-	state.board.stats[0].x = 20;
-	state.board.stats[0].y = 11;
-	state.board.stats[0].under.element = ZOO_E_EMPTY;
-	state.board.stats[0].under.color = 0x70;
-	state.board.tiles[20][11].element = ZOO_E_PLAYER;
-	state.board.tiles[20][11].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	blink_wall_tick_set_player(5, 5);
 	state.board.stats[1].x = 20;
 	state.board.stats[1].y = 10;
 	state.board.stats[1].step_x = 0;
@@ -2733,12 +2745,73 @@ static void reset_blink_wall_tick_state(bool right_is_empty) {
 	state.board.stats[1].under.color = 0x70;
 	state.board.tiles[20][10].element = ZOO_E_BLINK_WALL;
 	state.board.tiles[20][10].color = 7;
-	state.board.tiles[21][11].element = right_is_empty ? ZOO_E_EMPTY : ZOO_E_SOLID;
-	state.board.tiles[21][11].color = 0x70;
-	state.board.tiles[19][11].element = right_is_empty ? ZOO_E_SOLID : ZOO_E_EMPTY;
-	state.board.tiles[19][11].color = 0x70;
-	state.board.tiles[20][15].element = ZOO_E_SOLID;
-	state.board.tiles[20][15].color = 0x70;
+	if (case_id == 1) {
+		state.board.stats[1].p3 = 3;
+	} else if (case_id == 2) {
+		state.board.stats[1].p1 = 2;
+	} else if (case_id == 3) {
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		blink_wall_tick_set_tile(23, 10, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 4) {
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		blink_wall_tick_set_tile(21, 10, ZOO_E_BLINK_RAY_EW, 7);
+		blink_wall_tick_set_tile(22, 10, ZOO_E_BLINK_RAY_EW, 7);
+		blink_wall_tick_set_tile(23, 10, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 5) {
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		blink_wall_tick_set_tile(21, 10, ZOO_E_BLINK_RAY_EW, 8);
+		blink_wall_tick_set_tile(22, 10, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 6) {
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		blink_wall_tick_set_tile(21, 10, ZOO_E_GEM, 0x0e);
+		blink_wall_tick_set_tile(22, 10, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 7) {
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		blink_wall_tick_set_tile(21, 10, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 8) {
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		blink_wall_tick_set_player(21, 10);
+		blink_wall_tick_set_tile(21, 11, ZOO_E_SOLID, 0x70);
+		blink_wall_tick_set_tile(22, 10, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 9) {
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		blink_wall_tick_set_player(21, 10);
+		blink_wall_tick_set_tile(21, 9, ZOO_E_SOLID, 0x70);
+		blink_wall_tick_set_tile(22, 10, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 10) {
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		blink_wall_tick_set_player(21, 10);
+		blink_wall_tick_set_tile(21, 9, ZOO_E_SOLID, 0x70);
+		blink_wall_tick_set_tile(21, 11, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 11) {
+		blink_wall_tick_set_player(20, 11);
+		blink_wall_tick_set_tile(19, 11, ZOO_E_SOLID, 0x70);
+		blink_wall_tick_set_tile(20, 12, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 12) {
+		blink_wall_tick_set_player(20, 11);
+		blink_wall_tick_set_tile(21, 11, ZOO_E_SOLID, 0x70);
+		blink_wall_tick_set_tile(20, 12, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 13) {
+		blink_wall_tick_set_player(20, 11);
+		blink_wall_tick_set_tile(19, 11, ZOO_E_SOLID, 0x70);
+		blink_wall_tick_set_tile(21, 11, ZOO_E_SOLID, 0x70);
+		blink_wall_tick_set_tile(20, 12, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 14) {
+		blink_wall_tick_set_tile(20, 11, ZOO_E_BLINK_RAY_NS, 7);
+		blink_wall_tick_set_tile(20, 12, ZOO_E_BLINK_RAY_NS, 7);
+		blink_wall_tick_set_tile(20, 13, ZOO_E_SOLID, 0x70);
+	} else if (case_id == 15) {
+		blink_wall_tick_set_tile(20, 11, ZOO_E_GEM, 0x0e);
+		blink_wall_tick_set_tile(20, 12, ZOO_E_SOLID, 0x70);
+	}
 	state.current_stat_tick = 1;
 	video_write_count = 0;
 	sidebar_update_count = 0;
@@ -2746,10 +2819,12 @@ static void reset_blink_wall_tick_state(bool right_is_empty) {
 }
 
 static void capture_blink_wall_tick_state(int16_t case_id) {
-	int16_t *out = &blink_wall_tick_outputs[(case_id - 1) * 21];
+	int16_t *out = &blink_wall_tick_outputs[(case_id - 1) * BLINK_WALL_TICK_OUTPUT_STRIDE];
 	int16_t timer_stat = zoo_stat_get_id(&state, 0, 0);
 	int16_t message_len = 0;
 	int16_t i;
+	int16_t ray_x;
+	int16_t ray_y;
 	while (message_len < ZOO_LEN_MESSAGE && state.board.info.message[message_len] != '\0') {
 		message_len++;
 	}
@@ -2758,6 +2833,7 @@ static void capture_blink_wall_tick_state(int16_t case_id) {
 	*out++ = state.board.stats[0].y;
 	*out++ = state.world.info.health;
 	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
 	*out++ = timer_stat > 0 ? state.board.stats[timer_stat].p2 : -1;
 	*out++ = message_len;
 	for (i = 0; i < 5; i++) {
@@ -2765,23 +2841,38 @@ static void capture_blink_wall_tick_state(int16_t case_id) {
 	}
 	*out++ = state.board.stats[0].under.element;
 	*out++ = state.board.stats[0].under.color;
-	*out++ = state.board.tiles[20][11].element;
-	*out++ = state.board.tiles[20][11].color;
-	*out++ = state.board.tiles[21][11].element;
-	*out++ = state.board.tiles[21][11].color;
-	*out++ = state.board.tiles[19][11].element;
-	*out++ = state.board.tiles[19][11].color;
+	*out++ = state.board.stats[1].x;
+	*out++ = state.board.stats[1].y;
+	*out++ = state.board.stats[1].p1;
+	*out++ = state.board.stats[1].p2;
 	*out++ = state.board.stats[1].p3;
+	for (i = 0; i < 5; i++) {
+		ray_x = state.board.stats[1].x + (i * state.board.stats[1].step_x);
+		ray_y = state.board.stats[1].y + (i * state.board.stats[1].step_y);
+		*out++ = state.board.tiles[ray_x][ray_y].element;
+		*out++ = state.board.tiles[ray_x][ray_y].color;
+	}
+	ray_x = state.board.stats[1].x + state.board.stats[1].step_x;
+	ray_y = state.board.stats[1].y + state.board.stats[1].step_y;
+	*out++ = state.board.tiles[ray_x + 1][ray_y].element;
+	*out++ = state.board.tiles[ray_x + 1][ray_y].color;
+	*out++ = state.board.tiles[ray_x - 1][ray_y].element;
+	*out++ = state.board.tiles[ray_x - 1][ray_y].color;
+	*out++ = state.board.tiles[ray_x][ray_y - 1].element;
+	*out++ = state.board.tiles[ray_x][ray_y - 1].color;
+	*out++ = state.board.tiles[ray_x][ray_y + 1].element;
+	*out++ = state.board.tiles[ray_x][ray_y + 1].color;
+	*out++ = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].element;
+	*out++ = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].color;
 }
 
 int32_t run_blink_wall_tick_capture_checks(void) {
-	reset_blink_wall_tick_state(true);
-	zoo_element_defs[ZOO_E_BLINK_WALL].tick_func(&state, 1);
-	capture_blink_wall_tick_state(1);
-
-	reset_blink_wall_tick_state(false);
-	zoo_element_defs[ZOO_E_BLINK_WALL].tick_func(&state, 1);
-	capture_blink_wall_tick_state(2);
+	int16_t case_id;
+	for (case_id = 1; case_id <= BLINK_WALL_TICK_CASE_COUNT; case_id++) {
+		reset_blink_wall_tick_state(case_id);
+		zoo_element_defs[ZOO_E_BLINK_WALL].tick_func(&state, 1);
+		capture_blink_wall_tick_state(case_id);
+	}
 	return 0;
 }
 

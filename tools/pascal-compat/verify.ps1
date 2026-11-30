@@ -8,6 +8,7 @@ param(
 	[switch]$TransporterTouchOnly,
 	[switch]$PushableTouchOnly,
 	[switch]$ElementDrawOnly,
+	[switch]$BlinkWallTickOnly,
 	[switch]$BearTickOnly,
 	[switch]$SharkTickOnly,
 	[switch]$LionTickOnly,
@@ -54,7 +55,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -941,6 +942,38 @@ if ($PlayerMoveSoundOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused PlayerTick movement-sound direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($BlinkWallTickOnly) {
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Blink Wall tick probe.'
+	Invoke-DosboxSession 'BLINKWALL-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal Blink Wall tick probe.'
+	Invoke-DosboxSession 'BLINKWALL-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN BLINKPRB.PAS > BLINKPRB.LOG',
+		'BIN\BLINKPRB.EXE'
+	) '5000'
+	$blinkWallOutput = Join-Path $stageRoot 'BLINKPRB.OUT'
+	if (-not (Test-Path -LiteralPath $blinkWallOutput -PathType Leaf)) {
+		throw "Focused Blink Wall tick probe did not write BLINKPRB.OUT. See $stageRoot\BLINKWALL-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-blink-wall-tick.js' `
+			$blinkWallOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Blink Wall tick comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused Blink Wall tick direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -3225,8 +3258,21 @@ $expectedOutputs = [ordered]@{
         '13 0 13', '200 0 200', '120 1 120'
     )
     'BLINKPRB.OUT' = @(
-        'right-empty player 21 11 origin 43 7 right 4 127 left 21 112 player-under 0 112 p3 3 health 90 stats 2 timer 11 message Ouch!',
-        'left-empty player 21 11 origin 43 7 right 4 127 left 0 112 player-under 21 112 p3 3 health 90 stats 2 timer 11 message Ouch!'
+        '1 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 2 29 7 0 0 0 0 0 0 0 0 0 0 0 0 29 7 0 0 4 31',
+        '2 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 2 1 2 29 7 0 0 0 0 0 0 0 0 0 0 0 0 29 7 0 0 4 31',
+        '3 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 3 29 7 33 7 33 7 21 112 0 0 33 7 29 7 0 0 0 0 4 31',
+        '4 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 3 29 7 0 7 0 7 21 112 0 0 0 7 29 7 0 0 0 0 4 31',
+        '5 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 3 29 7 33 8 21 112 0 0 0 0 21 112 29 7 0 0 0 0 4 31',
+        '6 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 3 29 7 33 7 21 112 0 0 0 0 21 112 29 7 0 0 0 0 4 31',
+        '7 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 3 29 7 21 112 0 0 0 0 0 0 0 0 29 7 0 0 0 0 4 31',
+        '8 21 9 90 2 1 11 5 79 117 99 104 33 0 0 20 10 0 1 3 29 7 33 7 21 112 0 0 0 0 21 112 29 7 0 0 4 127 4 127',
+        '9 21 11 90 2 1 11 5 79 117 99 104 33 0 0 20 10 0 1 3 29 7 33 7 21 112 0 0 0 0 21 112 29 7 21 112 4 127 4 127',
+        '10 21 10 0 2 1 11 5 79 117 99 104 33 0 112 20 10 0 1 3 29 7 4 127 0 0 0 0 0 0 0 0 29 7 21 112 21 112 4 127',
+        '11 21 11 90 2 1 11 5 79 117 99 104 33 0 0 20 10 0 1 3 29 7 43 7 21 112 0 0 0 0 4 127 21 112 29 7 21 112 4 127',
+        '12 21 11 90 2 1 11 5 79 117 99 104 33 21 112 20 10 0 1 3 29 7 43 7 21 112 0 0 0 0 4 127 0 0 29 7 21 112 4 127',
+        '13 20 11 0 2 1 11 5 79 117 99 104 33 0 112 20 10 0 1 3 29 7 4 127 21 112 0 0 0 0 21 112 21 112 29 7 21 112 4 127',
+        '14 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 3 29 7 0 7 0 7 21 112 0 0 0 0 0 0 29 7 0 7 4 31',
+        '15 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 3 29 7 43 7 21 112 0 0 0 0 0 0 0 0 29 7 21 112 4 31'
     )
     'SCROLLTH.OUT' = @(
         'default 6 83 99 114 111 108 108 2 10 70 105 114 115 116 32 108 105 110 101 11 83 101 99 111 110 100 32 108 105 110 101 4 0 0 2 -1',
