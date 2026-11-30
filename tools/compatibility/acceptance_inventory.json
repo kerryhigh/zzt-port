@@ -5445,11 +5445,65 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:80"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_damaging_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_attack_tile",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DAMAGE.PAS::ElementDefs[E_BEAR].TouchProc",
+          "tools/pascal-compat/compare-damaging-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_damaging_touch_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/pascal-compat/verify.ps1 -DamagingTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-damaging-touch/DAMAGE.OUT",
+          "bytes": 503,
+          "sha256": "78507a828bba6ae101317ba218488ebcb130461e31bc3af591a00af68270b0db",
+          "produced_in_focused_run": "2026-11-29-e2-04-damaging-touch",
+          "comparison_class": "D+DP",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 20,
+          "production_fields_total": 20,
+          "field_names": [
+            "health",
+            "player element",
+            "player color",
+            "touched tile element",
+            "touched tile color",
+            "message length",
+            "stat count",
+            "stat P2",
+            "sound priority",
+            "sound length",
+            "sound byte 1",
+            "sound byte 2",
+            "sound byte 3",
+            "sound byte 4",
+            "sound byte 5",
+            "sound byte 6",
+            "sound byte 7",
+            "sound byte 8",
+            "delta x",
+            "delta y"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 208305,
+            "sha256": "b704f494923e3077bf1d9d083b1f5786e27cf6a6d7acda17eb6980469b9521a2"
+          },
+          "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+          "runtime_suite_exit_code": 0,
+          "comparison_command": "node tools/pascal-compat/compare-damaging-touch.js build/pascal-compat-damaging-touch/DAMAGE.OUT build/runtime-compatibility/oop_movement.wasm",
+          "comparison_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md"
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: the direct compiled-Pascal DAMAGE.PAS Bear-touch case matches the production ElementDamagingTouch callback in one focused differential, 20/20 fields. The runtime suite passed. Other damaging element mappings, source-stat arrangements, energizer behavior, boundaries, and integrated interactions remain open.",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
       {
@@ -6090,11 +6144,41 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:768"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DAMAGE.PAS::ElementDefs[E_SLIME].TouchProc",
+          "tools/pascal-compat/compare-slime-touch.js",
+          "tools/runtime-compat/oop_movement.c::check_shared_damage_and_slime_touch/run_slime_touch_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/pascal-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/DAMAGE.OUT",
+          "bytes": 385,
+          "sha256": "52b148b5f0f1d2155348ddfd6a1921f050208bb99cecbf96ae73e9677839faed",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_class": "D+DP+P",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 19,
+          "production_fields_total": 19,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207474,
+            "sha256": "9d1f4291ce2fa20d2078963940f559e7fbb25844a80605e8edc6050fcf1013de"
+          },
+          "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+          "runtime_suite_exit_code": 0,
+          "comparison_command": "node tools/pascal-compat/compare-slime-touch.js build/pascal-compat-verification/DAMAGE.OUT build/runtime-compatibility/oop_movement.wasm",
+          "comparison_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md"
+        },
+        "evidence_class": "D+DP+P",
+        "verification_result": "Partial: the existing compiled-Pascal DAMAGE.PAS Slime-touch case matches the production callback in one fresh direct comparison, 19/19 fields: health, player/tile attributes, message length, stat removal, complete sound queue/priority, and touch deltas. The runtime suite passed. Other Slime contexts, source-stat arrangements, and integrated interactions remain open; the two DamageStat routes are not counted as additional SlimeTouch differentials.",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
       {
@@ -8741,9 +8825,67 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:80"
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/DAMAGE.PAS::ElementDefs[E_BEAR].TouchProc",
+          "tools/pascal-compat/compare-damaging-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_damaging_touch_capture_checks",
+          "tools/runtime-compat/verify.ps1",
+          "tools/pascal-compat/verify.ps1 -DamagingTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md"
+        ],
+        "verification_result": "Partial: the direct compiled-Pascal DAMAGE.PAS Bear-touch case matches the production ElementDamagingTouch callback in one focused differential, 20/20 fields. The runtime suite passed. Other damaging element mappings, source-stat arrangements, energizer behavior, boundaries, and integrated interactions remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_damaging_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_attack_tile",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-damaging-touch/DAMAGE.OUT",
+          "bytes": 503,
+          "sha256": "78507a828bba6ae101317ba218488ebcb130461e31bc3af591a00af68270b0db",
+          "produced_in_focused_run": "2026-11-29-e2-04-damaging-touch",
+          "comparison_class": "D+DP",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 20,
+          "production_fields_total": 20,
+          "field_names": [
+            "health",
+            "player element",
+            "player color",
+            "touched tile element",
+            "touched tile color",
+            "message length",
+            "stat count",
+            "stat P2",
+            "sound priority",
+            "sound length",
+            "sound byte 1",
+            "sound byte 2",
+            "sound byte 3",
+            "sound byte 4",
+            "sound byte 5",
+            "sound byte 6",
+            "sound byte 7",
+            "sound byte 8",
+            "delta x",
+            "delta y"
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 208305,
+            "sha256": "b704f494923e3077bf1d9d083b1f5786e27cf6a6d7acda17eb6980469b9521a2"
+          },
+          "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+          "runtime_suite_exit_code": 0,
+          "comparison_command": "node tools/pascal-compat/compare-damaging-touch.js build/pascal-compat-damaging-touch/DAMAGE.OUT build/runtime-compatibility/oop_movement.wasm",
+          "comparison_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md"
+        },
+        "oracle_probe": "tools/pascal-compat/DAMAGE.PAS::ElementDefs[E_BEAR].TouchProc",
+        "last_evidence_date": "2026-11-29"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDEFAULTDRAW",
