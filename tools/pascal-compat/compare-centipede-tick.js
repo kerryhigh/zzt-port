@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 
-const [pascalPath, wasmPath, attackNoFollowerPath, attackFollowerPath] = process.argv.slice(2);
-if (!pascalPath || !wasmPath || !attackNoFollowerPath || !attackFollowerPath) {
-  throw new Error('Usage: node compare-centipede-tick.js CENTIP.OUT oop_movement.wasm CENTIA1.OUT CENTIA2.OUT');
+const [pascalPath, wasmPath, attackNoFollowerPath, attackFollowerPath, devianceRandomPath] = process.argv.slice(2);
+if (!pascalPath || !wasmPath || !attackNoFollowerPath || !attackFollowerPath || !devianceRandomPath) {
+  throw new Error('Usage: node compare-centipede-tick.js CENTIP.OUT oop_movement.wasm CENTIA1.OUT CENTIA2.OUT CENTIA3.OUT');
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/)
@@ -76,9 +76,9 @@ for (let i = 0; i < rows.length; i++) {
 
   console.log(`Turbo Pascal versus production Centipede ticks: chain following, boxed reversal, segment pending/head/linked states, random-call order, stat links, and tile/colors match across ${caseNames.length} cases.`);
 
-  const attackRows = [attackNoFollowerPath, attackFollowerPath]
+  const attackRows = [attackNoFollowerPath, attackFollowerPath, devianceRandomPath]
     .map((path) => fs.readFileSync(path, 'ascii').trim());
-  const attackCaseNames = ['attack-no-follower', 'attack-follower'];
+  const attackCaseNames = ['attack-no-follower', 'attack-follower', 'deviance-random'];
   if (attackRows.length !== attackCaseNames.length) {
     throw new Error(`Turbo Pascal Centipede player-attack output should contain ${attackCaseNames.length} cases; got ${attackRows.length}`);
   }
@@ -86,7 +86,7 @@ for (let i = 0; i < rows.length; i++) {
   for (let i = 0; i < attackRows.length; i++) {
     const [name, ...rawValues] = attackRows[i].split(/\s+/);
     const values = rawValues.map(Number);
-    if (name !== attackCaseNames[i] || values.length !== 83 || values.some((value) => !Number.isInteger(value))) {
+    if (name !== attackCaseNames[i] || values.length !== 87 || values.some((value) => !Number.isInteger(value))) {
       throw new Error(`Malformed Turbo Pascal Centipede attack case ${i + 1}: ${attackRows[i]}`);
     }
     attackValues.push(...values);
@@ -95,15 +95,15 @@ for (let i = 0; i < rows.length; i++) {
   if (attackStatus !== 0) throw new Error(`Production Centipede attack capture returned ${attackStatus}`);
   const attackPointer = instance.exports.centipede_attack_output_ptr();
   const attackProductionValues = new Int32Array(instance.exports.memory.buffer,
-    attackPointer, attackCaseNames.length * 83);
+    attackPointer, attackCaseNames.length * 87);
   for (let i = 0; i < attackValues.length; i++) {
     if (attackProductionValues[i] !== attackValues[i]) {
-      const caseIndex = Math.floor(i / 83);
-      const field = i % 83;
+      const caseIndex = Math.floor(i / 87);
+      const field = i % 87;
       throw new Error(`Centipede player-attack case ${attackCaseNames[caseIndex]} field ${field + 1} differs: production ${attackProductionValues[i]}, Turbo Pascal ${attackValues[i]}`);
     }
   }
-  console.log(`Turbo Pascal versus production Centipede player attacks: damage, stat removal/order, message timer, board timer, movement/link state, RNG draws/seed, tile/color, and sound queue match across ${attackCaseNames.length} cases (166 fields).`);
+  console.log(`Turbo Pascal versus production Centipede Head routes: player attacks with/without a follower and P2 random-direction selection match state, RNG draw order, and sound across ${attackCaseNames.length} cases (${attackCaseNames.length * 87} fields).`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

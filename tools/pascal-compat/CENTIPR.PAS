@@ -1,5 +1,7 @@
 program CentipPr;
 uses Crt, Video, GameVars, Elements, Game, Sounds;
+type
+	TAttackRandomTrace = array[1..4] of integer;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
@@ -119,14 +121,17 @@ begin
 		' seed-after ', RandSeed);
 end;
 
-procedure PrintAttack(labelText: string; caseId, random1, random2: integer; seedAfter: longint);
+procedure PrintAttack(labelText: string; caseId, drawCount: integer;
+	randomMax, randomValues: TAttackRandomTrace; seedAfter: longint);
 var
 	statId, i: integer;
 	messageStatId: integer;
 begin
 	messageStatId := GetStatIdAt(0, 0);
-	Write(output, labelText, ' ', caseId,
-		' 2 10 ', random1, ' 10 ', random2, ' ', seedAfter,
+	Write(output, labelText, ' ', caseId, ' ', drawCount);
+	for i := 1 to 4 do
+		Write(output, ' ', randomMax[i], ' ', randomValues[i]);
+	Write(output, ' ', seedAfter,
 		' ', World.Info.Health,
 		' ', Board.StatCount,
 		' ', CurrentStatTicked,
@@ -172,12 +177,34 @@ begin
 	WriteLn(output);
 end;
 
-procedure CaptureAttackRandoms(var random1, random2: integer; var seedAfter: longint);
+procedure CaptureAttackRandoms(var drawCount: integer;
+	var randomMax, randomValues: TAttackRandomTrace; var seedAfter: longint);
+var
+	i: integer;
 begin
 	seedAfter := RandSeed;
 	RandSeed := 0;
-	random1 := Random(10);
-	random2 := Random(10);
+	drawCount := 0;
+	for i := 1 to 4 do begin
+		randomMax[i] := -1;
+		randomValues[i] := -1;
+	end;
+	randomMax[1] := 10;
+	randomValues[1] := Random(10);
+	Inc(drawCount);
+	randomMax[2] := 10;
+	randomValues[2] := Random(10);
+	Inc(drawCount);
+	if ParamStr(1) = '3' then begin
+		randomMax[3] := 3;
+		randomValues[3] := Random(3);
+		Inc(drawCount);
+		if randomValues[3] = 0 then begin
+			randomMax[4] := 2;
+			randomValues[4] := Random(2);
+			Inc(drawCount);
+		end;
+	end;
 	RandSeed := seedAfter;
 end;
 
@@ -212,7 +239,8 @@ end;
 var
 	chainSeed, reverseSeed: longint;
 	attackSeedAfter: longint;
-	attackRandom1, attackRandom2: integer;
+	attackDrawCount: integer;
+	attackRandomMax, attackRandomValues: TAttackRandomTrace;
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -224,18 +252,24 @@ begin
 		if ParamStr(1) = '1' then begin
 			Assign(output, 'CENTIA1.OUT');
 			SetupCentipedeAttack(1);
-		end else begin
+		end else if ParamStr(1) = '2' then begin
 			Assign(output, 'CENTIA2.OUT');
 			SetupCentipedeAttack(2);
+		end else begin
+			Assign(output, 'CENTIA3.OUT');
+			SetupCentipedeAttack(1);
+			Board.Stats[1].P2 := 40;
 		end;
 		Rewrite(output);
 		RandSeed := 0;
 		ElementDefs[E_CENTIPEDE_HEAD].TickProc(1);
-		CaptureAttackRandoms(attackRandom1, attackRandom2, attackSeedAfter);
+		CaptureAttackRandoms(attackDrawCount, attackRandomMax, attackRandomValues, attackSeedAfter);
 		if ParamStr(1) = '1' then
-			PrintAttack('attack-no-follower', 1, attackRandom1, attackRandom2, attackSeedAfter)
+			PrintAttack('attack-no-follower', 1, attackDrawCount, attackRandomMax, attackRandomValues, attackSeedAfter)
+		else if ParamStr(1) = '2' then
+			PrintAttack('attack-follower', 2, attackDrawCount, attackRandomMax, attackRandomValues, attackSeedAfter)
 		else
-			PrintAttack('attack-follower', 2, attackRandom1, attackRandom2, attackSeedAfter);
+			PrintAttack('deviance-random', 3, attackDrawCount, attackRandomMax, attackRandomValues, attackSeedAfter);
 		Close(output);
 		Halt;
 	end;

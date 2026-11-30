@@ -48,9 +48,9 @@ static int16_t conveyor_tick_outputs[2 * 22];
 static int16_t star_tick_outputs[4 * 13];
 static int16_t tiger_tick_outputs[2 * 23];
 static int16_t centipede_tick_outputs[5 * 38];
-#define CENTIPEDE_ATTACK_CASE_COUNT 2
+#define CENTIPEDE_ATTACK_CASE_COUNT 3
 #define CENTIPEDE_ATTACK_STAT_STRIDE 11
-#define CENTIPEDE_ATTACK_OUTPUT_STRIDE 83
+#define CENTIPEDE_ATTACK_OUTPUT_STRIDE 87
 static int32_t centipede_attack_outputs[CENTIPEDE_ATTACK_CASE_COUNT * CENTIPEDE_ATTACK_OUTPUT_STRIDE];
 static int32_t centipede_rng_outputs[2 * 17];
 static int draw_surroundings_random_count;
@@ -2159,10 +2159,10 @@ static void capture_centipede_attack_state(int16_t case_id) {
 	int16_t stat_id, message_stat_id, message_length, i;
 	*out++ = case_id;
 	*out++ = centipede_random_count;
-	*out++ = centipede_random_count > 0 ? centipede_random_max[0] : -1;
-	*out++ = centipede_random_count > 0 ? centipede_random_value[0] : -1;
-	*out++ = centipede_random_count > 1 ? centipede_random_max[1] : -1;
-	*out++ = centipede_random_count > 1 ? centipede_random_value[1] : -1;
+	for (i = 0; i < 4; i++) {
+		*out++ = i < centipede_random_count ? centipede_random_max[i] : -1;
+		*out++ = i < centipede_random_count ? centipede_random_value[i] : -1;
+	}
 	*out++ = (int32_t) state.random_seed;
 	*out++ = state.world.info.health;
 	*out++ = state.board.stat_count;
@@ -2223,6 +2223,11 @@ int32_t run_centipede_attack_capture_checks(void) {
 	reset_centipede_attack_state(2);
 	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
 	capture_centipede_attack_state(2);
+
+	reset_centipede_attack_state(1);
+	state.board.stats[1].p2 = 40;
+	zoo_element_defs[ZOO_E_CENTIPEDE_HEAD].tick_func(&state, 1);
+	capture_centipede_attack_state(3);
 	return 0;
 }
 

@@ -1026,7 +1026,8 @@ if ($CentipedeTickOnly) {
 		'TPC.EXE /B /EBIN /UBIN CENTIPR.PAS > CENTIPR.LOG',
 		'BIN\CENTIPR.EXE',
 		'BIN\CENTIPR.EXE 1',
-		'BIN\CENTIPR.EXE 2'
+		'BIN\CENTIPR.EXE 2',
+		'BIN\CENTIPR.EXE 3'
 	) '5000'
 	$centipedeOutput = Join-Path $stageRoot 'CENTIP.OUT'
 	if (-not (Test-Path -LiteralPath $centipedeOutput -PathType Leaf)) {
@@ -1034,7 +1035,8 @@ if ($CentipedeTickOnly) {
 	}
 	$centipedeNoFollowerOutput = Join-Path $stageRoot 'CENTIA1.OUT'
 	$centipedeFollowerOutput = Join-Path $stageRoot 'CENTIA2.OUT'
-	foreach ($attackOutput in @($centipedeNoFollowerOutput, $centipedeFollowerOutput)) {
+	$centipedeDevianceOutput = Join-Path $stageRoot 'CENTIA3.OUT'
+	foreach ($attackOutput in @($centipedeNoFollowerOutput, $centipedeFollowerOutput, $centipedeDevianceOutput)) {
 		if (-not (Test-Path -LiteralPath $attackOutput -PathType Leaf)) {
 			throw "Focused Centipede player-attack probe did not write $attackOutput. See $stageRoot\CENTIPR-ONLY.LOG."
 		}
@@ -1047,7 +1049,8 @@ if ($CentipedeTickOnly) {
 			$centipedeOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm') `
 			$centipedeNoFollowerOutput `
-			$centipedeFollowerOutput
+			$centipedeFollowerOutput `
+			$centipedeDevianceOutput
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Centipede tick comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
@@ -2126,7 +2129,8 @@ foreach ($probe in $probeFiles) {
             Invoke-DosboxSession "$sessionPrefix-RUN" @(
                 "BIN\$($probe.Program).EXE",
                 "BIN\$($probe.Program).EXE 1",
-                "BIN\$($probe.Program).EXE 2"
+                "BIN\$($probe.Program).EXE 2",
+                "BIN\$($probe.Program).EXE 3"
             ) 'max'
         } else {
             Invoke-DosboxSession "$sessionPrefix-RUN" @("BIN\$($probe.Program).EXE") 'max'
@@ -3416,10 +3420,13 @@ $expectedOutputs = [ordered]@{
         'segment-linked seed 0 draws  count 1 s1 10 10 1 0 0 -1 4 0 row 0 0 0 0 45 255 0 112 seed-after 0'
     )
     'CENTIA1.OUT' = @(
-        'attack-no-follower 1 2 10 0 10 6 134775814 5 1 0 0 11 10 127 1 2 0 20 5 79 117 99 104 33 4 127 0 112 0 0 11 10 0 0 1 0 0 0 0 4 127 0 0 0 0 1 -1 -1 0 20 2 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 4 8 1 1 16 1 32 1 19 1 35 1 0 0 0 0 0 0 0 0'
+        'attack-no-follower 1 2 10 0 10 6 -1 -1 -1 -1 134775814 5 1 0 0 11 10 127 1 2 0 20 5 79 117 99 104 33 4 127 0 112 0 0 11 10 0 0 1 0 0 0 0 4 127 0 0 0 0 1 -1 -1 0 20 2 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 4 8 1 1 16 1 32 1 19 1 35 1 0 0 0 0 0 0 0 0'
     )
     'CENTIA2.OUT' = @(
-        'attack-follower 2 2 10 0 10 6 134775814 5 2 0 0 11 10 127 2 2 0 20 5 79 117 99 104 33 4 127 0 112 44 255 11 10 0 0 1 0 0 0 0 4 127 9 10 1 0 1 -1 -1 4 0 44 255 0 0 0 0 1 -1 -1 0 20 2 0 4 8 1 1 16 1 32 1 19 1 35 1 0 0 0 0 0 0 0 0'
+        'attack-follower 2 2 10 0 10 6 -1 -1 -1 -1 134775814 5 2 0 0 11 10 127 2 2 0 20 5 79 117 99 104 33 4 127 0 112 44 255 11 10 0 0 1 0 0 0 0 4 127 9 10 1 0 1 -1 -1 4 0 44 255 0 0 0 0 1 -1 -1 0 20 2 0 4 8 1 1 16 1 32 1 19 1 35 1 0 0 0 0 0 0 0 0'
+    )
+    'CENTIA3.OUT' = @(
+        'deviance-random 3 3 10 0 10 6 3 2 -1 -1 -596792289 5 1 0 0 11 10 127 1 2 0 20 5 79 117 99 104 33 4 127 0 112 0 0 11 10 0 0 1 0 0 0 0 4 127 0 0 0 0 1 -1 -1 0 20 2 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 4 8 1 1 16 1 32 1 19 1 35 1 0 0 0 0 0 0 0 0'
     )
     'CENTIRNG.OUT' = @(
         'x-aligned 0 0 1 10 0 1 0 10 9 0 -1 0 112 10 9 44 15',
@@ -3993,7 +4000,8 @@ try {
         (Join-Path $stageRoot 'CENTIP.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm') `
         (Join-Path $stageRoot 'CENTIA1.OUT') `
-        (Join-Path $stageRoot 'CENTIA2.OUT')
+        (Join-Path $stageRoot 'CENTIA2.OUT') `
+        (Join-Path $stageRoot 'CENTIA3.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Centipede tick comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-centipede-rng.js' `
         (Join-Path $stageRoot 'CENTIRNG.OUT') `
