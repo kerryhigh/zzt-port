@@ -5477,7 +5477,10 @@
           "tools/runtime-compat/oop_movement.c::run_centipede_attack_capture_checks",
           "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md",
           "tools/pascal-compat/CENTIPR.PAS::deviance-random",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md",
+          "tools/pascal-compat/CENTIPR.PAS::perpendicular-first-open",
+          "tools/pascal-compat/CENTIPR.PAS::perpendicular-second-open",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md"
         ],
         "oracle_output": {
           "outputs": [
@@ -5605,13 +5608,42 @@
           ],
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 217125,
-            "sha256": "D2336E8DF8D8B25A8D45169FD69F0A6410045BBD8BAF5DDB3AE741A084C59828"
+            "bytes": 217317,
+            "sha256": "30E1525B398E2CABF177FBBD7E815D28EC6AA6D48F73F82892C4BEBEB72541A4"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md"
+          "evidence": [
+            "tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md",
+            "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md"
+          ],
+          "latest_revalidation": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 1021,
+            "sha256": "A0C7847F2B45E617725774D7CDD69A4119836579F2967752E2FEC494E0033B45",
+            "cases_matched": 7,
+            "total_cases": 7,
+            "production_fields_matched": 280,
+            "production_fields_total": 280,
+            "comparison_class": "D+DP",
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 217317,
+              "sha256": "30E1525B398E2CABF177FBBD7E815D28EC6AA6D48F73F82892C4BEBEB72541A4"
+            },
+            "produced_in_focused_run": "2026-11-30-e2-04-centipede-perpendicular-choices",
+            "case_names": [
+              "follow",
+              "reverse",
+              "perpendicular-first-open",
+              "perpendicular-second-open",
+              "segment-pending",
+              "segment-head",
+              "segment-linked"
+            ],
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md"
+          }
         },
         "evidence_class": "D+DP+S",
-        "verification_result": "Partial: the existing follow/reverse rows, both player-attack routes, and the fresh P2 random-direction route match production. The combined comparison passed 8/8 cases and 451/451 fields; the three Head-route rows contributed 261/261 fields. Detached-segment reattachment, ordered display writes, broader chain lengths, and integrated interactions remain open.",
+        "verification_result": "Partial: the latest direct Pascal/production replay covers seven Head/Segment cases (280/280 fields) and three Head attack/deviance cases (261/261 fields), 10/10 cases and 541/541 fields total. Both outcomes for frozen perpendicular-choice branches 0223 and 0228 are represented with S-class route attribution. Ordered draw writes, detached-segment reattachment, broader chain lengths, and integrated interactions remain open.",
         "scope_status": "shared_engine_mapping_verified_for_captured_routes",
         "last_evidence_date": "2026-11-30"
       },
@@ -9779,9 +9811,12 @@
           "tools/runtime-compat/oop_movement.c::run_centipede_attack_capture_checks",
           "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md",
           "tools/pascal-compat/CENTIPR.PAS::deviance-random",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md",
+          "tools/pascal-compat/CENTIPR.PAS::perpendicular-first-open",
+          "tools/pascal-compat/CENTIPR.PAS::perpendicular-second-open",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md"
         ],
-        "verification_result": "Partial: direct Pascal and production match the existing Centipede rows, two player attacks, and the P2 random-direction route (8/8 cases, 451/451 fields). The three Head-route rows account for 261/261 fields. Selected source branches are S where the local Pascal Boolean is not separately captured; display-write ordering and integrated interactions remain open.",
+        "verification_result": "Partial: the latest direct Pascal/production replay covers seven Head/Segment cases (280/280 fields) and three Head attack/deviance cases (261/261 fields), 10/10 cases and 541/541 fields total. Both outcomes for frozen perpendicular-choice branches 0223 and 0228 are represented with S-class route attribution. Ordered draw writes, detached-segment reattachment, broader chain lengths, and integrated interactions remain open.",
         "oracle_output": {
           "outputs": [
             {
@@ -9946,16 +9981,43 @@
           ],
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 217125,
-            "sha256": "D2336E8DF8D8B25A8D45169FD69F0A6410045BBD8BAF5DDB3AE741A084C59828"
+            "bytes": 217317,
+            "sha256": "30E1525B398E2CABF177FBBD7E815D28EC6AA6D48F73F82892C4BEBEB72541A4"
           },
           "evidence": [
             "tools/compatibility/evidence/2026-11-29-e2-04-centipede-head-cross-reference.md",
             "tools/compatibility/evidence/2026-11-29-e2-04-centipede-tick-cross-reference.md",
             "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
             "tools/compatibility/evidence/2026-11-30-e2-04-centipede-player-attack.md",
-            "tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md"
-          ]
+            "tools/compatibility/evidence/2026-11-30-e2-04-centipede-deviance-random.md",
+            "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md"
+          ],
+          "latest_revalidation": {
+            "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
+            "bytes": 1021,
+            "sha256": "A0C7847F2B45E617725774D7CDD69A4119836579F2967752E2FEC494E0033B45",
+            "cases_matched": 7,
+            "total_cases": 7,
+            "production_fields_matched": 280,
+            "production_fields_total": 280,
+            "comparison_class": "D+DP",
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 217317,
+              "sha256": "30E1525B398E2CABF177FBBD7E815D28EC6AA6D48F73F82892C4BEBEB72541A4"
+            },
+            "produced_in_focused_run": "2026-11-30-e2-04-centipede-perpendicular-choices",
+            "case_names": [
+              "follow",
+              "reverse",
+              "perpendicular-first-open",
+              "perpendicular-second-open",
+              "segment-pending",
+              "segment-head",
+              "segment-linked"
+            ],
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md"
+          }
         },
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
@@ -16818,43 +16880,48 @@
           "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
           "tools/pascal-compat/compare-centipede-tick.js",
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
+          "tools/pascal-compat/CENTIPR.PAS::perpendicular-first-open",
+          "tools/pascal-compat/CENTIPR.PAS::perpendicular-second-open",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md"
         ],
-        "verification_result": "Partial: True outcome observed; false outcome remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "verification_result": "Partial: both source-level outcomes were exercised through the compiled Pascal callback and compared against production (7 tick cases, 280/280 fields). The branch Boolean is S-class route attribution from controlled fixtures and the source expression; broader callback coverage remains open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
         ],
         "oracle_output": {
           "direct_pascal_output": {
             "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
-            "bytes": 561,
-            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+            "bytes": 1021,
+            "sha256": "A0C7847F2B45E617725774D7CDD69A4119836579F2967752E2FEC494E0033B45"
           },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 214831,
-            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+            "bytes": 217317,
+            "sha256": "30E1525B398E2CABF177FBBD7E815D28EC6AA6D48F73F82892C4BEBEB72541A4"
           },
           "comparison_class": "D+DP",
-          "cases_matched": 1,
-          "cases_total": 1,
-          "fields_matched": 38,
-          "fields_total": 38,
+          "cases_matched": 3,
+          "cases_total": 3,
+          "fields_matched": 120,
+          "fields_total": 120,
           "case_names": [
-            "reverse"
+            "reverse",
+            "perpendicular-first-open",
+            "perpendicular-second-open"
           ],
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md",
+          "direct_output_total_cases": 7
         },
         "branch_outcomes": {
           "true_cases": [
-            {
-              "fixture": "CENTIPR",
-              "case": "reverse",
-              "route": "first perpendicular cell is Solid"
-            }
+            "reverse",
+            "perpendicular-second-open"
           ],
-          "false_cases": [],
-          "summary": "True outcome observed; false outcome remains open."
+          "false_cases": [
+            "perpendicular-first-open"
+          ],
+          "summary": "Both outcomes observed: the first perpendicular tile is blocked in reverse/perpendicular-second-open and open in perpendicular-first-open."
         },
         "last_evidence_date": "2026-11-30"
       },
@@ -16873,43 +16940,46 @@
           "tools/pascal-compat/CENTIPR.PAS::ElementDefs[E_CENTIPEDE_HEAD].TickProc",
           "tools/pascal-compat/compare-centipede-tick.js",
           "tools/runtime-compat/oop_movement.c::run_centipede_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md",
+          "tools/pascal-compat/CENTIPR.PAS::perpendicular-first-open",
+          "tools/pascal-compat/CENTIPR.PAS::perpendicular-second-open",
+          "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md"
         ],
-        "verification_result": "Partial: True outcome observed; false outcome remains open. Pascal local branch booleans were not instrumented; route attribution derives from controlled fixture inputs, source expressions, and compared callback state.",
+        "verification_result": "Partial: both source-level outcomes were exercised through the compiled Pascal callback and compared against production (7 tick cases, 280/280 fields). The branch Boolean is S-class route attribution from controlled fixtures and the source expression; broader callback coverage remains open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_centipede_head_tick"
         ],
         "oracle_output": {
           "direct_pascal_output": {
             "path": "build/pascal-compat-centipede-tick/CENTIP.OUT",
-            "bytes": 561,
-            "sha256": "5752E88CF3CB5BCE8B8547C4C68BC79E84D36851E28D767155EC93DE21AE8723"
+            "bytes": 1021,
+            "sha256": "A0C7847F2B45E617725774D7CDD69A4119836579F2967752E2FEC494E0033B45"
           },
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 214831,
-            "sha256": "231275907A4B01B5D0722D7BD437F89F8684875B5A2A9D4ECEF32BF55B97B0B7"
+            "bytes": 217317,
+            "sha256": "30E1525B398E2CABF177FBBD7E815D28EC6AA6D48F73F82892C4BEBEB72541A4"
           },
           "comparison_class": "D+DP",
-          "cases_matched": 1,
-          "cases_total": 1,
-          "fields_matched": 38,
-          "fields_total": 38,
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 80,
+          "fields_total": 80,
           "case_names": [
-            "reverse"
+            "reverse",
+            "perpendicular-second-open"
           ],
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-head-rerun.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-centipede-perpendicular-choices.md",
+          "direct_output_total_cases": 7
         },
         "branch_outcomes": {
           "true_cases": [
-            {
-              "fixture": "CENTIPR",
-              "case": "reverse",
-              "route": "opposite perpendicular cell is Solid"
-            }
+            "reverse"
           ],
-          "false_cases": [],
-          "summary": "True outcome observed; false outcome remains open."
+          "false_cases": [
+            "perpendicular-second-open"
+          ],
+          "summary": "Both outcomes observed: the opposite perpendicular tile is blocked in reverse and open in perpendicular-second-open."
         },
         "last_evidence_date": "2026-11-30"
       },
