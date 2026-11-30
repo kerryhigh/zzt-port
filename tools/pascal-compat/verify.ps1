@@ -3,6 +3,7 @@ param(
     [string]$DosboxExecutable,
     [switch]$SoundQueueOnly,
 	[switch]$DefaultCallbacksOnly,
+	[switch]$DamagingTouchOnly,
 	[switch]$BearTickOnly,
 	[switch]$SharkTickOnly,
 	[switch]$LionTickOnly,
@@ -49,7 +50,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -652,6 +653,38 @@ if ($DefaultCallbacksOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused default callback direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($DamagingTouchOnly) {
+	Write-Host 'Compiling the reconstructed Pascal engine units for the ElementDamagingTouch probe.'
+	Invoke-DosboxSession 'DAMTOUCH-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal damaging-touch probe.'
+	Invoke-DosboxSession 'DAMTOUCH-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN DAMAGE.PAS > DAMAGE.LOG',
+		'BIN\DAMAGE.EXE'
+	) '5000'
+	$damageOutput = Join-Path $stageRoot 'DAMAGE.OUT'
+	if (-not (Test-Path -LiteralPath $damageOutput -PathType Leaf)) {
+		throw "Focused ElementDamagingTouch probe did not write DAMAGE.OUT. See $stageRoot\DAMTOUCH-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-damaging-touch.js' `
+			$damageOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementDamagingTouch comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused ElementDamagingTouch direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -3219,7 +3252,8 @@ $expectedOutputs = [ordered]@{
     'DAMAGE.OUT' = @(
         'damage-nonlethal health 5 player 4 127 tile 0 0 message "Ouch!" stats 1 20 sound 4 8 16 1 32 1 19 1 35 1 delta 2 -1',
         'damage-lethal health 0 player 4 127 tile 0 0 message "Ouch!" stats 1 20 sound 5 26 32 3 35 3 39 3 48 3 39 3 42 3 50 3 55 3 53 3 56 3 64 3 69 3 16 10 delta 2 -1',
-        'slime-touch health 100 player 4 31 tile 23 58 message "" stats 0 sound 3 8 64 1 16 1 80 1 48 1 delta 2 -1'
+        'slime-touch health 100 player 4 31 tile 23 58 message "" stats 0 sound 3 8 64 1 16 1 80 1 48 1 delta 2 -1',
+        'damaging-touch health 90 player 4 127 tile 0 112 message "Ouch!" stats 1 20 sound 4 8 16 1 32 1 19 1 35 1 delta 2 -1'
     )
     'PASSAGE.OUT' = @('passage 1 player 22 17 start 22 17 spawn 0 0 first 11 42 last 11 42 paused 1 time 0 delta 0 0 sound 4 30 48 1 52 1 55 1 49 1 53 1 56 1 50 1 54 1 57 1 51 1 55 1 58 1 52 1 56 1 64 1')
     'BOARDENT.OUT' = @(
@@ -3637,6 +3671,10 @@ try {
 		(Join-Path $stageRoot 'DAMAGE.OUT') `
 		(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 	if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementSlimeTouch comparison failed with exit code $LASTEXITCODE." }
+	& node 'tools/pascal-compat/compare-damaging-touch.js' `
+		(Join-Path $stageRoot 'DAMAGE.OUT') `
+		(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+	if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementDamagingTouch comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-bomb-tick.js' `
         (Join-Path $stageRoot 'BOMB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')

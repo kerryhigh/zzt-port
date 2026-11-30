@@ -19,6 +19,7 @@ static int creature_random_count;
 static int16_t creature_random_max[4];
 static int16_t creature_random_value[4];
 static int16_t slime_touch_output[19];
+static int16_t damaging_touch_output[20];
 static bool force_elapsed_for_tick_check;
 static bool integrated_fixed_clock_enabled;
 static int16_t integrated_fixed_clock_hsecs;
@@ -4381,6 +4382,60 @@ int32_t run_slime_touch_capture_checks(void) {
 
 uint32_t slime_touch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) slime_touch_output;
+}
+
+int32_t run_damaging_touch_capture_checks(void) {
+	int16_t dx = 2;
+	int16_t dy = -1;
+	int message_length = 0;
+	int i = 0;
+
+	reset_movement_state("");
+	state.board.stat_count = 1;
+	state.board.stats[0].x = 30;
+	state.board.stats[0].y = 12;
+	state.board.stats[1].x = 11;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].under.element = ZOO_E_EMPTY;
+	state.board.stats[1].under.color = 0x70;
+	state.board.tiles[10][10].element = ZOO_E_EMPTY;
+	state.board.tiles[30][12].element = ZOO_E_PLAYER;
+	state.board.tiles[30][12].color = 0x1F;
+	state.board.tiles[11][10].element = ZOO_E_BEAR;
+	state.board.tiles[11][10].color = zoo_element_defs[ZOO_E_BEAR].color;
+	state.world.info.health = 100;
+	state.game_state = GS_PLAY;
+	state.tick_duration = 4;
+	state.current_stat_tick = 0;
+	state.board.info.reenter_when_zapped = false;
+	state.sound.current_priority = -1;
+	state.func_draw_sidebar = test_sidebar_update;
+	zoo_element_defs[ZOO_E_BEAR].touch_func(&state, 11, 10, 0, &dx, &dy);
+
+	while (message_length < ZOO_LEN_MESSAGE && state.board.info.message[message_length] != '\0') {
+		message_length++;
+	}
+	damaging_touch_output[i++] = state.world.info.health;
+	damaging_touch_output[i++] = state.board.tiles[30][12].element;
+	damaging_touch_output[i++] = state.board.tiles[30][12].color;
+	damaging_touch_output[i++] = state.board.tiles[11][10].element;
+	damaging_touch_output[i++] = state.board.tiles[11][10].color;
+	damaging_touch_output[i++] = (int16_t) message_length;
+	damaging_touch_output[i++] = state.board.stat_count;
+	damaging_touch_output[i++] = state.board.stat_count > 0 ? state.board.stats[1].p2 : -1;
+	damaging_touch_output[i++] = state.sound.current_priority;
+	damaging_touch_output[i++] = (int16_t) state.sound.buffer_len;
+	if (state.sound.buffer_len != 8) return 72;
+	for (int sound_index = 0; sound_index < 8; sound_index++) {
+		damaging_touch_output[i++] = state.sound.buffer[sound_index];
+	}
+	damaging_touch_output[i++] = dx;
+	damaging_touch_output[i++] = dy;
+	return i == (int) (sizeof(damaging_touch_output) / sizeof(damaging_touch_output[0])) ? 0 : 73;
+}
+
+uint32_t damaging_touch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) damaging_touch_output;
 }
 
 static int check_passage_touch(void) {

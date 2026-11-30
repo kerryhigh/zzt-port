@@ -18,7 +18,7 @@ The checks cover tick exit behavior, title/save board-entry fields and Pascal ti
 
 The terrain-touch regression checks Invisible, first/repeat Forest, first/repeat Fake, and Water against the direct TERRAIN.PAS oracle, including message/timer state, sound bytes, tile/color changes, one-time flags, and unchanged deltas. It preserves Pascal's 150-tick Fake wall message.
 
-The shared damage-path regression checks player health 15 to 5 and 5 to zero, Ouch message/timer and death sound bytes. Its Slime touch path now exports a production callback snapshot and directly compares it with DAMAGE.PAS, including player and touched-tile bytes, message length, stat removal, all sound bytes, and unchanged movement deltas.
+The shared damage-path regression checks player health 15 to 5 and 5 to zero, Ouch message/timer and death sound bytes. The Slime and Bear touch paths export production callback snapshots and directly compare them with DAMAGE.PAS. These cover player/tile bytes, message state, stat removal, complete selected sound bytes, and unchanged movement deltas for one route per callback.
 
 The Passage transition regression compares the production board change against PASSAGE.PAS: it checks the last matching color passage, updated player and board-start coordinates, cleared old spawn tile, reset board timer, paused transition, zeroed touch deltas, retained passage tiles, and priority-4 transition sound bytes.
 

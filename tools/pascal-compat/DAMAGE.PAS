@@ -75,6 +75,17 @@ begin
 	ElementDefs[E_SLIME].TouchProc(11, 10, 0, deltaX, deltaY);
 	PrintState('slime-touch');
 
+	ResetScene;
+	Board.StatCount := 1;
+	Board.Stats[1].X := 11;
+	Board.Stats[1].Y := 10;
+	Board.Stats[1].Under.Element := E_EMPTY;
+	Board.Stats[1].Under.Color := $70;
+	Board.Tiles[11][10].Element := E_BEAR;
+	Board.Tiles[11][10].Color := ElementDefs[E_BEAR].Color;
+	ElementDefs[E_BEAR].TouchProc(11, 10, 0, deltaX, deltaY);
+	PrintState('damaging-touch');
+
 	Close(output);
 	Dispose(IoTmpBuf);
 end.
