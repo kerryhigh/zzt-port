@@ -17,6 +17,7 @@ from datetime import date
 from pathlib import Path
 
 from pascal_lexer import mask_pascal_comments_and_strings
+from oop_source_inventory import dynamic_oop_word_records, parser_error_records
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKLIST = ROOT / "ENGINE_2.0_CHECKLIST.md"
@@ -262,6 +263,8 @@ def freeze() -> None:
             "test_fixture": [],
             "verification_result": "unclassified",
         })
+    command_cases.extend(dynamic_oop_word_records())
+    parser_errors = parser_error_records()
 
     acceptance = parse_checklist(CHECKLIST.read_text(encoding="utf-8"))
     inventory = {
@@ -281,6 +284,7 @@ def freeze() -> None:
             "element_callback_routines": callbacks,
             "pascal_branch_sites": branches,
             "oop_words_aliases_and_parser_tokens": command_cases,
+            "oop_parser_error_paths": parser_errors,
             "oop_alias_groups": alias_groups,
             "serialized_fields": serialized_fields,
             "rng_call_sites": rng_sites,
@@ -293,6 +297,7 @@ def freeze() -> None:
             "element_callbacks": len(callbacks),
             "branch_sites": len(branches),
             "oop_words": len(command_cases),
+            "oop_parser_error_paths": len(parser_errors),
             "oop_alias_groups": len(alias_groups),
             "serialized_fields": len(serialized_fields),
             "rng_call_sites": len(rng_sites),

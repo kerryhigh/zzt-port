@@ -4,7 +4,7 @@
     "E2-10"
   ],
   "verification": {
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "root_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
@@ -2287,7 +2287,8 @@
       "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo’s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
       "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator matched only procedure completion/success and CurrentBoard=1 (2/2 outcomes). A W/P replay on the CurrentBoard=0 truncated file matched 10,278 state fields through GameTitleLoop while staying on complete board 0. A second W/P route selected CurrentBoard=1 and opened the missing zero-length board; 36/36 defined world/game fields matched across P/C/T. Its 12-byte stale `Title screen` Pascal board-name tail and all other out-of-record state are allocator-dependent and excluded. The latter route is counted in the latest clean suite, but neither route adds E2-10 credit or closes AC001/AC003/AC004; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
       "The Pascal sidebar is emitted by GAME.PAS::SidebarClearLine as x=60-79 VideoWriteText presentation cells, while LibZoo exposes sidebar state through func_draw_sidebar update flags for the frontend. A temporary widened cell-counter trace therefore compared different capture scopes (T1 count 35 versus 5); it is classified as frontend presentation scope, excluded from clean-suite and unexplained-mismatch totals, and does not demonstrate a shared-engine behavior mismatch. See tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md.",
-      "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md."
+      "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
+      "Malformed OOP #CHANGE error paths can continue with uninitialized Pascal local tile bytes after OopParseTile rejects a tile name; observed tile mutations can therefore depend on stack/allocation history. Production initializes these locals to EMPTY to avoid C undefined reads, while preserving earlier successful parses within an execution. The focused 2026-11-30 comparison excludes those mutation values and PIT cursor/duration; stable error/message/timer/script/queued-sound fields match. This is an environment-dependent limitation, not an unexplained comparable mismatch. See tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md."
     ],
     "remaining_mandatory_work": [
       "E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.",
@@ -16799,6 +16800,216 @@
         "published_revision": "0b72cd25ddc65394dcbd1cc8c78cff7575f2e114",
         "published_tree_sha": "2c395d70d13b3b2118c8376043c88450c2e60b02",
         "remote_parent": "d944234526c019a7a427c94d0bd164e1d96905c6"
+      },
+      {
+        "id": "2026-11-30-e2-05-oop-any-dynamic-tokens",
+        "date": "2026-11-30",
+        "blocker": "E2-05",
+        "routine": "OopParseTile / OOP #IF ANY element names",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 42,
+        "cases_total": 42,
+        "outcome_fields_matched": 84,
+        "outcome_fields_total": 84,
+        "empty_element_ids_skipped": 12,
+        "element_ids_checked": 54,
+        "command": "node tools/pascal-compat/compare-oop-any.js build/pascal-compat-verification/OOPANY.OUT build/runtime-compatibility/oop_label.wasm",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90",
+          "build_source_revision": "f1893c5a50c9b35dddf3537d8e8e8eacba6ed5cf"
+        },
+        "source_revision": "f1893c5a50c9b35dddf3537d8e8e8eacba6ed5cf",
+        "local_revision_reviewed": "89c276fa11cad63ef2ab243d4cfc6279adb5dfcd",
+        "local_tree_reviewed": "5f54a5fb36f479d8416af8d73f1b87047ac23a62",
+        "clean_suite_record": "2026-11-29-c785d2a-clean-suite",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "release_blockers_closed": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md",
+        "limitation": "Reused direct Pascal output; focused current-production comparison only. This maps 42 table-driven element names and does not close E2-05.",
+        "direct_pascal_sessions_passed": 0,
+        "fields_matched": 84,
+        "fields_total": 84,
+        "runtime_suite_rerun_for_this_record": false,
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        }
+      },
+      {
+        "id": "2026-11-30-e2-05-oop-bind-selector-recheck",
+        "date": "2026-11-30",
+        "blocker": "E2-05",
+        "routine": "OopIterateStat / OOP #BIND selectors",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 25,
+        "fields_total": 25,
+        "command": "node tools/pascal-compat/compare-oop-bind.js build/pascal-compat-verification/BINDSEL.OUT build/runtime-compatibility/oop_label.wasm",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/BINDSEL.OUT",
+          "bytes": 61,
+          "sha256": "ab8298aebc840856a2e71783af301f262b8f8a88cdfc08ce059d3b5d95ba7b02"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90",
+          "build_source_revision": "f1893c5a50c9b35dddf3537d8e8e8eacba6ed5cf"
+        },
+        "source_revision": "f1893c5a50c9b35dddf3537d8e8e8eacba6ed5cf",
+        "local_revision_reviewed": "89c276fa11cad63ef2ab243d4cfc6279adb5dfcd",
+        "local_tree_reviewed": "5f54a5fb36f479d8416af8d73f1b87047ac23a62",
+        "clean_suite_record": "2026-11-29-c785d2a-clean-suite",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "release_blockers_closed": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md",
+        "limitation": "Reused direct Pascal output; focused current-production comparison only. Five BINDSEL scenarios cover ALL, OTHERS, named lookup, and missing target; SELF remains D+P without a DP comparison.",
+        "direct_pascal_sessions_passed": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        }
+      },
+      {
+        "id": "2026-11-30-e2-05-oop-bind-self-differential",
+        "date": "2026-11-30",
+        "blocker": "E2-05",
+        "routine": "OopIterateStat / OOP #BIND SELF",
+        "evidence_class": "D+DP+P+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 6,
+        "fields_total": 6,
+        "self_acceptance_case": {
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 3,
+          "fields_total": 3
+        },
+        "cross_object_control": {
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 3,
+          "fields_total": 3
+        },
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "command": "node tools/pascal-compat/compare-oop-bind-self.js build/pascal-compat-verification/BINDPROB.OUT build/runtime-compatibility/oop_label.wasm",
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/BINDPROB.OUT",
+          "bytes": 16,
+          "sha256": "c269d83df1cb8d74dd7fe763925d53221fc71990667999c8be7c34b4de158ef1",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62702,
+          "sha256": "0a21a98127db0d3d9be47e5842048be2ddc17e2abe72220ff6e8eac0fd0ca2c5",
+          "build_source_revision": "f3aad350354ad9b59be6de439cb2b626f1eaeb4f"
+        },
+        "source_revision": "f3aad350354ad9b59be6de439cb2b626f1eaeb4f",
+        "source_tree_sha": "9811c0e838cc4186f2e98db0f6bff3d7f12a6f88",
+        "local_revision_reviewed": "f3aad350354ad9b59be6de439cb2b626f1eaeb4f",
+        "local_tree_reviewed": "9811c0e838cc4186f2e98db0f6bff3d7f12a6f88",
+        "clean_suite_record": "2026-11-29-c785d2a-clean-suite",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "release_blockers_closed": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md",
+        "limitation": "BINDPROB.OUT was reused from the clean suite; no new Turbo Pascal compilation/session. The differential compares cycle, script length, and cursor position for SELF plus a cross-object control. Pointer retention and no-free behavior remain production-only assertions. E2-05 acceptance criteria remain open.",
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "android_ndk": "27.2.12479018",
+          "android_ndk_clang": "18.0.3 (NDK 27.2.12479018)",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        }
+      },
+      {
+        "id": "2026-11-30-e2-05-oop-error-path-differential",
+        "date": "2026-11-30",
+        "blocker": "E2-05",
+        "routine": "Nine OopError call sites",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes": 1,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 9,
+        "cases_total": 9,
+        "fields_matched": 144,
+        "fields_total": 144,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopErrorsOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\Users\\Kerry\\Downloads\\MallVR_v0.13.2_Loader\\MallVR_v0.13.2_Loader\\engine\\dosbox-x.exe'; exit 0",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+          "bytes": 625,
+          "sha256": "e7b1ffa47ef82518b1376f35483d2615d50df0d1fad5233acb94c816565a20cb"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_errors.wasm",
+          "bytes": 71911,
+          "sha256": "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119"
+        },
+        "source_revision": "70f4cd3c9bea7a111bce56b99e29bc1c33385f11",
+        "source_tree_sha": "432183fedbc317fb85a1cd08e6818dde27370e3b",
+        "local_revision_reviewed": "70f4cd3c9bea7a111bce56b99e29bc1c33385f11",
+        "local_tree_reviewed": "432183fedbc317fb85a1cd08e6818dde27370e3b",
+        "clean_suite_record": "2026-11-29-c785d2a-clean-suite",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "release_blockers_closed": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md",
+        "limitation": "The malformed #CHANGE paths can depend on uninitialized Pascal local tile bytes and remain environment-dependent; those board mutations are excluded from equality. PIT playback cursor/duration are also excluded. Stable error, timer, script, and queued sound fields matched; no acceptance closure or blocker credit.",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2026.10.01; SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "android_ndk": "27.2.12479018",
+          "android_ndk_clang": "18.0.3",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        }
       }
     ],
     "clean_verification_runs": [
@@ -16953,7 +17164,9 @@
       "2026-11-30 E2-04: mapped frozen ElementDoorTouch key-presence branch 1103 from the existing two-session direct Pascal output and rechecked current production. Seventeen routes match; message fields 1054/1054, sound fields 272/272, full callback fields 391/391. AC002 moved pending to partial for this one handler; other required touch contexts remain open. No new acceptance case, integrated fixture, clean-suite, or blocker closure.",
       "2026-11-30 E2-04: compiled the missing ElementBoardEdgeTouch zero-neighbor route; seven direct Pascal routes match 70/70 callback fields and 70/70 actual-transition fields. The NeighborBoards[0]=0 false route preserves board/player/delta/time and issues no transition; predicate-to-branch mapping is source-derived. The focused runner and full runtime compatibility suite exited 0. No acceptance ID, E2-10 fixture, clean-suite, or blocker-closure credit. Published as GitHub mirror 46517796c9042df1bb1d343ab9e026a8ecf6739b (tree d6b1cb8eff171dc08796c373e58c36c91bbb6abb).",
       "2026-11-30 E2-04: mapped ElementMonitorTick branch 1499 to 20 true and 8 false key/flag routes using the existing 28-case compiled-Pascal/production matrix. The sticky preexisting exit case is correctly labeled false even though its final flag stays true. Route membership is S-derived; no new Pascal or differential invocation, acceptance ID, fixture, clean-suite, or blocker closure is counted. Published as GitHub mirror e7219ad06cd6cf3a0a478d6355c46f10ce78cc02 (tree 3565b1beced12ecac30aeb41b5415364d085f6b5).",
-      "2026-11-30 E2-05: source-mapped six frozen #IF condition words (ALLIGNED, ANY, BLOCKED, CONTACT, ENERGIZED, NOT) to 61 word-case associations across 53 unique cases. Reused direct compiled-Pascal output from the 2026-11-29 clean suite and ran one current production differential; all 55 #IF outcomes matched. No new Pascal session, integrated fixture, acceptance closure, or blocker closure. Other OOP word rows remain pending. Evidence: tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md. Published as GitHub mirror 0b72cd25ddc65394dcbd1cc8c78cff7575f2e114 (tree 2c395d70d13b3b2118c8376043c88450c2e60b02)."
+      "2026-11-30 E2-05: source-mapped six frozen #IF condition words (ALLIGNED, ANY, BLOCKED, CONTACT, ENERGIZED, NOT) to 61 word-case associations across 53 unique cases. Reused direct compiled-Pascal output from the 2026-11-29 clean suite and ran one current production differential; all 55 #IF outcomes matched. No new Pascal session, integrated fixture, acceptance closure, or blocker closure. Other OOP word rows remain pending. Evidence: tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md. Published as GitHub mirror 0b72cd25ddc65394dcbd1cc8c78cff7575f2e114 (tree 2c395d70d13b3b2118c8376043c88450c2e60b02).",
+      "2026-11-30 E2-05: added and passed a direct Pascal/production #BIND SELF differential (1 SELF case, 3 fields; cross-object control 1 case, 3 fields); complete runtime compatibility verifier passed. Reused the compiled-Pascal output; no new Pascal session, acceptance closure, or blocker closure.",
+      "2026-11-30 E2-05: compiled OOPERR.PAS and compared all nine OopError call paths against the real LibZoo OOP/message/sound routines; 9/9 cases and 144/144 stable fields match, including exact message and queued sound bytes. The runtime compatibility suite passed. PIT playback position and malformed #CHANGE uninitialized local tile mutations remain documented exclusions; no acceptance ID, E2-10 fixture, or blocker was closed."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -18504,9 +18717,74 @@
       "current_production_source_note": "The current capture was built after the sole post-clean-suite LibZoo delta, a conveyor counterclockwise draw cycle reference in zoo_elements.c; zoo_oop.c is unchanged. The current 55-outcome #IF comparison passes.",
       "published_revision": "0b72cd25ddc65394dcbd1cc8c78cff7575f2e114",
       "published_tree_sha": "2c395d70d13b3b2118c8376043c88450c2e60b02",
-      "remote_parent": "d944234526c019a7a427c94d0bd164e1d96905c6"
+      "remote_parent": "d944234526c019a7a427c94d0bd164e1d96905c6",
+      "direct_pascal_sessions": 0,
+      "direct_pascal_sessions_passed": 0,
+      "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+      "runtime_suite_rerun_for_this_record": false,
+      "toolchain": {
+        "turbo_pascal": "not invoked; direct output reused",
+        "dosbox_x_file_version": "not invoked; direct output reused",
+        "node": "v22.19.0",
+        "python": "Python 3.13.7"
+      }
     },
     "published_tree_sha": "2c395d70d13b3b2118c8376043c88450c2e60b02",
-    "remote_parent": "d944234526c019a7a427c94d0bd164e1d96905c6"
+    "remote_parent": "d944234526c019a7a427c94d0bd164e1d96905c6",
+    "oop_dynamic_token_inventory_audit": {
+      "date": "2026-11-30",
+      "blocker": "E2-05",
+      "result": "passed_source_inventory_audit_with_reused_direct_pascal_outputs",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-1",
+      "command": "python tools/compatibility/audit_oop_dispatch_inventory.py",
+      "exit_code": 0,
+      "static_oop_word_literals": 58,
+      "element_ids_enumerated": 54,
+      "named_element_tokens": 42,
+      "empty_element_names": 12,
+      "color_names": 7,
+      "special_bind_selectors": 3,
+      "oop_error_call_sites": 9,
+      "top_level_acceptance_cases": 54,
+      "acceptance_case_ids_changed": [],
+      "direct_pascal_sessions_added": 0,
+      "direct_differential_invocations_added": 2,
+      "reused_clean_pascal_run": "2026-11-29-c785d2a-clean-suite",
+      "reused_pascal_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+      "reused_pascal_source_tree": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+      "current_production_artifact": {
+        "path": "build/runtime-compatibility/oop_label.wasm",
+        "bytes": 62531,
+        "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90",
+        "build_source_revision": "f1893c5a50c9b35dddf3537d8e8e8eacba6ed5cf"
+      },
+      "source_audit_script_sha256": "bc0329dc018f2bd1d7df7dda5813c499fa5643584140017f8a020e8a60e8f6b0",
+      "source_enumerator_sha256": "896e236de9c26aa193be7ea04e098d00c001e571639053da2ca08009ab793f73",
+      "local_revision_reviewed": "89c276fa11cad63ef2ab243d4cfc6279adb5dfcd",
+      "local_tree_reviewed": "5f54a5fb36f479d8416af8d73f1b87047ac23a62",
+      "toolchain": {
+        "node": "v22.19.0",
+        "python": "Python 3.13.7",
+        "turbo_pascal": "not invoked; oracle output reused",
+        "dosbox_x": "not invoked; oracle output reused"
+      },
+      "integrated_fixture_credit": 0,
+      "acceptance_case_closures": 0,
+      "release_blockers_closed": 0,
+      "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md",
+      "remaining_direct_error_verification": "All nine source-enumerated OopError paths now have direct compiled-Pascal and production-differential evidence: 9/9 cases and 144/144 stable fields. Malformed #CHANGE mutation bytes and PIT cursor timing remain excluded under the nondeterminism contract; no top-level acceptance closure.",
+      "self_selector_limit": "#BIND SELF now has direct compiled-Pascal and production differential evidence plus production-only pointer-retention coverage: 1/1 SELF cases and 3/3 fields matched; E2-05 remains open.",
+      "audit_script_sha256": "64cfa54b48108bf286e66dadac98d903185266e710a9905fd037aba4c82f429b",
+      "literal_alias_groups": 6,
+      "audit_checks": [
+        "58 literal OopWord values",
+        "6 literal alias groups",
+        "54 ElementDefs IDs and normalized names",
+        "7 ColorNames",
+        "3 #BIND selectors",
+        "9 OopError call sites"
+      ],
+      "audit_result": "passed"
+    }
   }
 }

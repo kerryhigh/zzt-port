@@ -25,6 +25,7 @@ $soundTickWasm = Join-Path $buildDir 'sound_tick.wasm'
 $gameClockWasm = Join-Path $buildDir 'game_clock.wasm'
 $soundPcmWasm = Join-Path $buildDir 'sound_pcm.wasm'
 $oopWasm = Join-Path $buildDir 'oop_label.wasm'
+$oopErrorsWasm = Join-Path $buildDir 'oop_errors.wasm'
 $rngWasm = Join-Path $buildDir 'rng.wasm'
 $playerInputWasm = Join-Path $buildDir 'player_input.wasm'
 $playerGlyphWasm = Join-Path $buildDir 'player_glyph.wasm'
@@ -61,6 +62,7 @@ $soundTickSource = Join-Path $PSScriptRoot 'sound_tick.c'
 $gameClockSource = Join-Path $PSScriptRoot 'game_clock.c'
 $soundPcmSource = Join-Path $PSScriptRoot 'sound_pcm.c'
 $oopSource = Join-Path $PSScriptRoot 'oop_label.c'
+$oopErrorsSource = Join-Path $PSScriptRoot 'oop_errors.c'
 $rngSource = Join-Path $PSScriptRoot 'rng.c'
 $playerInputSource = Join-Path $PSScriptRoot 'player_input.c'
 $playerGlyphSource = Join-Path $PSScriptRoot 'player_glyph.c'
@@ -224,6 +226,7 @@ $oopArgs = @(
 	'-Wl,--export=oop_counter_output_ptr',
 	'-Wl,--export=run_oop_zap_restore_checks',
 	'-Wl,--export=run_oop_bind_self_checks',
+	'-Wl,--export=oop_bind_self_output_ptr',
 	'-Wl,--export=run_oop_bind_selector_checks', '-Wl,--export=oop_bind_selector_output_ptr',
 	'-Wl,--export=run_oop_flow_control_checks',
 	'-Wl,--export=run_oop_flow_capture_checks', '-Wl,--export=oop_flow_output_ptr',
@@ -250,6 +253,21 @@ $oopArgs = @(
 )
 & $clang @oopArgs
 if ($LASTEXITCODE -ne 0) { throw "WASM OOP-label harness compilation failed with exit code $LASTEXITCODE." }
+$oopErrorsArgs = @(
+	'--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+	'-ffunction-sections', '-fdata-sections',
+	'-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
+	'-I', $buildDir,
+	'-Wl,--no-entry', '-Wl,--export=run_oop_error_checks', '-Wl,--export=oop_error_output_ptr',
+	'-Wl,--export-memory', '-Wl,--gc-sections', '-Wl,--allow-undefined',
+	'-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
+	$oopErrorsSource, '-o', $oopErrorsWasm
+)
+& $clang @oopErrorsArgs
+if ($LASTEXITCODE -ne 0) { throw "WASM OOP error-path harness compilation failed with exit code $LASTEXITCODE." }
 $rngArgs = @(
     '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
     '-ffunction-sections', '-fdata-sections',

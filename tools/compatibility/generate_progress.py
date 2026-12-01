@@ -224,6 +224,36 @@ def main() -> None:
     evidence = runner.get("evidence_case_counts", {})
     misc = runner.get("other_suites", {})
     source = inv["source_inventory"]
+    oop_token_rows = source.get("oop_words_aliases_and_parser_tokens", [])
+    oop_parser_errors = source.get("oop_parser_error_paths", [])
+    oop_empty_elements = sum(
+        1 for item in oop_token_rows
+        if item.get("kind") == "oop_tile_element_token"
+        and item.get("scope_status") == "excluded_empty_normalized_element_name"
+    )
+    oop_named_elements = sum(
+        1 for item in oop_token_rows
+        if item.get("kind") == "oop_tile_element_token" and item.get("word")
+    )
+    oop_colors = sum(1 for item in oop_token_rows if item.get("kind") == "oop_tile_color_token")
+    oop_selectors = [item for item in oop_token_rows if item.get("kind") == "oop_bind_selector"]
+    oop_error_dp_pending = sum(
+        1 for item in oop_parser_errors
+        if not {"D", "DP"}.issubset(set((item.get("evidence_class") or "").split("+")))
+    )
+    oop_self_selector = next((item for item in oop_selectors if item.get("word") == "SELF"), {})
+    oop_self_comparison = oop_self_selector.get("comparison_result", {})
+    if oop_self_comparison.get("result") == "passed" and oop_self_comparison.get("direct_differential"):
+        oop_self_dp_summary = (
+            "direct differential passed "
+            f"({oop_self_comparison.get('self_cases_matched', 'not recorded')}/"
+            f"{oop_self_comparison.get('self_cases_total', 'not recorded')} SELF cases, "
+            f"{oop_self_comparison.get('self_fields_matched', 'not recorded')}/"
+            f"{oop_self_comparison.get('self_fields_total', 'not recorded')} fields)"
+        )
+    else:
+        oop_self_dp_summary = "direct differential pending"
+    inventory_correction_date = inv.get("source_inventory_correction", {}).get("date")
     branch_audit = runner.get("pascal_branch_inventory_audit", {})
     source_entries = [item for group in source.values() for item in group]
     explicitly_excluded = sum(1 for item in source_entries if item.get("scope_status", "").startswith("excluded_"))
@@ -300,7 +330,7 @@ def main() -> None:
         f"**Mandatory blockers closed:** {closed}/11  ",
         f"**Most recent focused verification:** {latest_focused_run.get('date', 'not recorded')} — `{latest_focused_run.get('routine', 'no focused run recorded')}`; source `{latest_focused_run.get('source_revision', 'not recorded')}`  ",
         f"**Last full clean-suite verification:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}`  ",
-        f"**Frozen inventory:** revision `{inv['inventory_revision']}` ({inv['frozen_date']})  ",
+        f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-row correction {inventory_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
         "",
         "Counts below are generated from the frozen checklist inventory and the latest recorded verification run. Checklist completion markers do not close a release blocker until the blocker pass gate and clean rerun pass.",
@@ -376,6 +406,7 @@ def main() -> None:
         ("Element callback routines", "element_callback_routines"),
         ("Pascal branch sites", "pascal_branch_sites"),
         ("OOP words and aliases", "oop_words_aliases_and_parser_tokens"),
+        ("OOP parser error paths", "oop_parser_error_paths"),
         ("Serialized fields", "serialized_fields"),
         ("RNG call sites", "rng_call_sites"),
         ("Editor routines requiring scope/mutation mapping", "editor_routines_requiring_scope_or_mutation_mapping"),
@@ -392,6 +423,7 @@ def main() -> None:
     lines.extend([
         "",
         f"Total unclassified source inventory entries: **{unclassified}**; explicitly excluded: **{explicitly_excluded}**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.",
+        f"- E2-05 finite OOP token/error inventory: {len(oop_token_rows)} token rows include {oop_named_elements} normalized element names, {oop_empty_elements} explicit empty-name element exclusions, {oop_colors} colors, and {len(oop_selectors)} special #BIND selectors. All {len(oop_parser_errors)} OopError call sites are enumerated; {oop_error_dp_pending} still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is {oop_self_selector.get('evidence_class', 'unclassified')}; {oop_self_dp_summary}. This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).",
         f"- Pascal branch lexical audit: **{branch_audit.get('executable_branch_lines', inv.get('summary', {}).get('branch_sites_executable', 'not audited'))}** executable branch lines; **{branch_audit.get('non_executable_records_excluded', inv.get('summary', {}).get('branch_sites_non_executable_excluded', 'not audited'))}** frozen non-code branch records excluded (comments: {inv.get('summary', {}).get('branch_comment_text_exclusions', 'not categorized')}; string literals: {inv.get('summary', {}).get('branch_string_text_exclusions', 'not categorized')}); unclassified: **{branch_audit.get('unclassified_non_executable_records', 'not recorded')}**; excluded without a comment/string token: **{branch_audit.get('unverified_exclusions', 'not recorded')}**; missing executable records: **{branch_audit.get('missing_executable_records', 'not recorded')}**; duplicate locations: **{branch_audit.get('duplicate_locations', 'not recorded')}**. This is source inventory accounting, not gameplay coverage.",
         "",
         "## Per-cycle integrated replay",
@@ -761,10 +793,21 @@ def main() -> None:
                 f"Node {toolchain.get('node', 'not recorded')}; "
                 f"Python {toolchain.get('python', 'not recorded')}"
             )
+            pascal_sessions = item.get("direct_pascal_sessions", 0)
+            if pascal_sessions:
+                pascal_summary = (
+                    f"{item.get('direct_pascal_sessions_passed', 'not recorded')}/{pascal_sessions} sessions passed"
+                )
+            else:
+                reused = item.get("direct_pascal_output_reused_from_clean_run")
+                pascal_summary = (
+                    f"no new session; direct output reused from {reused}"
+                    if reused
+                    else "no new session; prior oracle use not recorded"
+                )
             lines.append(
                 f"- {item.get('date', 'date not recorded')} {item.get('blocker', 'blocker not recorded')} `[{item.get('routine', 'routine not recorded')}]`: "
-                f"{item.get('evidence_class', 'unclassified')}; direct compiled-Pascal sessions "
-                f"{item.get('direct_pascal_sessions_passed', 'not recorded')}/{item.get('direct_pascal_sessions', 'not recorded')} passed; "
+                f"{item.get('evidence_class', 'unclassified')}; {pascal_summary}; "
                 f"direct differential invocations {item.get('direct_differential_comparisons', 'not recorded')}/"
                 f"{item.get('direct_differential_comparisons', 'not recorded')} passed; "
                 f"{item.get('cases_matched', 'not recorded')}/{item.get('cases_total', 'not recorded')} cases and "

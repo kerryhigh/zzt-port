@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-1",
   "frozen_date": "2026-11-24",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -37664,6 +37664,3593 @@
         "evidence_class": null,
         "test_fixture": [],
         "verification_result": "unclassified"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-00",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 0,
+        "name": "Empty",
+        "word": "EMPTY",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1553",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[0].Name := 'Empty';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-01",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 1,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-02",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 2,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-03",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 3,
+        "name": "Monitor",
+        "word": "MONITOR",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1559",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[3].Name := 'Monitor';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-04",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 4,
+        "name": "Player",
+        "word": "PLAYER",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1587",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[4].Name := 'Player';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-05",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 5,
+        "name": "Ammo",
+        "word": "AMMO",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1673",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[5].Name := 'Ammo';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-06",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 6,
+        "name": "Torch",
+        "word": "TORCH",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1729",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[6].Name := 'Torch';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-07",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 7,
+        "name": "Gem",
+        "word": "GEM",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1681",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[7].Name := 'Gem';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-08",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 8,
+        "name": "Key",
+        "word": "KEY",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1665",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[8].Name := 'Key';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-09",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 9,
+        "name": "Door",
+        "word": "DOOR",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1698",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[9].Name := 'Door';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-10",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 10,
+        "name": "Scroll",
+        "word": "SCROLL",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1708",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[10].Name := 'Scroll';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-11",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 11,
+        "name": "Passage",
+        "word": "PASSAGE",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1690",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[11].Name := 'Passage';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-12",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 12,
+        "name": "Duplicator",
+        "word": "DUPLICATOR",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1719",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[12].Name := 'Duplicator';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-13",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 13,
+        "name": "Bomb",
+        "word": "BOMB",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1893",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[13].Name := 'Bomb';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-14",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 14,
+        "name": "Energizer",
+        "word": "ENERGIZER",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1900",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[14].Name := 'Energizer';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-15",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 15,
+        "name": "Star",
+        "word": "STAR",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1658",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[15].Name := 'Star';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-16",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 16,
+        "name": "Clockwise",
+        "word": "CLOCKWISE",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1799",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[16].Name := 'Clockwise';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-17",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 17,
+        "name": "Counter",
+        "word": "COUNTER",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1809",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[17].Name := 'Counter';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-18",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 18,
+        "name": "Bullet",
+        "word": "BULLET",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1648",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[18].Name := 'Bullet';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-19",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 19,
+        "name": "Water",
+        "word": "WATER",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1567",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[19].Name := 'Water';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-20",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 20,
+        "name": "Forest",
+        "word": "FOREST",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1576",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[20].Name := 'Forest';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-21",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 21,
+        "name": "Solid",
+        "word": "SOLID",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1815",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[21].Name := 'Solid';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-22",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 22,
+        "name": "Normal",
+        "word": "NORMAL",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1820",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[22].Name := 'Normal';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-23",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 23,
+        "name": "Breakable",
+        "word": "BREAKABLE",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1841",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[23].Name := 'Breakable';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-24",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 24,
+        "name": "Boulder",
+        "word": "BOULDER",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1848",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[24].Name := 'Boulder';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-25",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 25,
+        "name": "Slider (NS)",
+        "word": "SLIDERNS",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1854",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[25].Name := 'Slider (NS)';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-26",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 26,
+        "name": "Slider (EW)",
+        "word": "SLIDEREW",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1860",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[26].Name := 'Slider (EW)';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-27",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 27,
+        "name": "Fake",
+        "word": "FAKE",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1920",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[27].Name := 'Fake';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-28",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 28,
+        "name": "Invisible",
+        "word": "INVISIBLE",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1926",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[28].Name := 'Invisible';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-29",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 29,
+        "name": "Blink wall",
+        "word": "BLINKWALL",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1909",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[29].Name := 'Blink wall';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-30",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 30,
+        "name": "Transporter",
+        "word": "TRANSPORTER",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1870",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[30].Name := 'Transporter';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-31",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 31,
+        "name": "Line",
+        "word": "LINE",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1825",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[31].Name := 'Line';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-32",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 32,
+        "name": "Ricochet",
+        "word": "RICOCHET",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1835",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[32].Name := 'Ricochet';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-33",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 33,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-34",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 34,
+        "name": "Bear",
+        "word": "BEAR",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1766",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[34].Name := 'Bear';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-35",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 35,
+        "name": "Ruffian",
+        "word": "RUFFIAN",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1752",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[35].Name := 'Ruffian';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-36",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 36,
+        "name": "Object",
+        "word": "OBJECT",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1936",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[36].Name := 'Object';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-37",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 37,
+        "name": "Slime",
+        "word": "SLIME",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1779",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[37].Name := 'Slime';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-38",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 38,
+        "name": "Shark",
+        "word": "SHARK",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1789",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[38].Name := 'Shark';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-39",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 39,
+        "name": "Spinning gun",
+        "word": "SPINNINGGUN",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1738",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[39].Name := 'Spinning gun';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-40",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 40,
+        "name": "Pusher",
+        "word": "PUSHER",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1881",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[40].Name := 'Pusher';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-41",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 41,
+        "name": "Lion",
+        "word": "LION",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1599",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[41].Name := 'Lion';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-42",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 42,
+        "name": "Tiger",
+        "word": "TIGER",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1613",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[42].Name := 'Tiger';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-43",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 43,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-44",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 44,
+        "name": "Head",
+        "word": "HEAD",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1626",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[44].Name := 'Head';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-45",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 45,
+        "name": "Segment",
+        "word": "SEGMENT",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1639",
+            "routine": "InitElementDefs",
+            "source_text": "ElementDefs[45].Name := 'Segment';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-46",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 46,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-47",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 47,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-48",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 48,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-49",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 49,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-50",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 50,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-51",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 51,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-52",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 52,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-TILE-ID-53",
+        "blocker": "E2-05",
+        "kind": "oop_tile_element_token",
+        "element_id": 53,
+        "name": "",
+        "word": "",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1538",
+            "routine": "InitElementDefs",
+            "source_text": "Name := '';"
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:369",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ElementDefs[i].Name) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS (element IDs 0..53)",
+          "tools/pascal-compat/compare-oop-any.js"
+        ],
+        "verification_result": "All 54 source element IDs are represented; the 42 normalized nonempty names matched positive and negative OOPANY outcomes, and all 12 empty names were skipped by the direct Pascal probe.",
+        "scope_status": "excluded_empty_normalized_element_name",
+        "scope_resolution": "The element table initializes this entry to an empty name and OopStringToWord produces no token; the OOPANY probe reports this ID as SKIP.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPANY.OUT",
+          "bytes": 738,
+          "sha256": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "source_element_ids_checked": 54,
+          "named_tokens_matched": 42,
+          "named_tokens_total": 42,
+          "empty_name_skips_matched": 12,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-any.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-COLOR-BLUE",
+        "blocker": "E2-05",
+        "kind": "oop_tile_color_token",
+        "color_index": 1,
+        "name": "Blue",
+        "word": "BLUE",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:92",
+            "routine": "ColorNames",
+            "source_text": "ColorNames: array[1 .. 7] of string[8] ="
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:360",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ColorNames[i]) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [13, 14]",
+          "tools/runtime-compat/oop_label.c::run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "The Blue ColorNames tile modifier matched its positive and negative door-color cases; the complete 55-case #IF differential passed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "case_ids": [
+          13,
+          14
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "full_probe_cases_matched": 55,
+          "full_probe_cases_total": 55,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-if.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-COLOR-GREEN",
+        "blocker": "E2-05",
+        "kind": "oop_tile_color_token",
+        "color_index": 2,
+        "name": "Green",
+        "word": "GREEN",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:92",
+            "routine": "ColorNames",
+            "source_text": "ColorNames: array[1 .. 7] of string[8] ="
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:360",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ColorNames[i]) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [15, 16]",
+          "tools/runtime-compat/oop_label.c::run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "The Green ColorNames tile modifier matched its positive and negative door-color cases; the complete 55-case #IF differential passed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "case_ids": [
+          15,
+          16
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "full_probe_cases_matched": 55,
+          "full_probe_cases_total": 55,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-if.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-COLOR-CYAN",
+        "blocker": "E2-05",
+        "kind": "oop_tile_color_token",
+        "color_index": 3,
+        "name": "Cyan",
+        "word": "CYAN",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:92",
+            "routine": "ColorNames",
+            "source_text": "ColorNames: array[1 .. 7] of string[8] ="
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:360",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ColorNames[i]) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [17, 18]",
+          "tools/runtime-compat/oop_label.c::run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "The Cyan ColorNames tile modifier matched its positive and negative door-color cases; the complete 55-case #IF differential passed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "case_ids": [
+          17,
+          18
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "full_probe_cases_matched": 55,
+          "full_probe_cases_total": 55,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-if.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-COLOR-RED",
+        "blocker": "E2-05",
+        "kind": "oop_tile_color_token",
+        "color_index": 4,
+        "name": "Red",
+        "word": "RED",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:92",
+            "routine": "ColorNames",
+            "source_text": "ColorNames: array[1 .. 7] of string[8] ="
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:360",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ColorNames[i]) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [19, 20]",
+          "tools/runtime-compat/oop_label.c::run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "The Red ColorNames tile modifier matched its positive and negative door-color cases; the complete 55-case #IF differential passed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "case_ids": [
+          19,
+          20
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "full_probe_cases_matched": 55,
+          "full_probe_cases_total": 55,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-if.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-COLOR-PURPLE",
+        "blocker": "E2-05",
+        "kind": "oop_tile_color_token",
+        "color_index": 5,
+        "name": "Purple",
+        "word": "PURPLE",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:92",
+            "routine": "ColorNames",
+            "source_text": "ColorNames: array[1 .. 7] of string[8] ="
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:360",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ColorNames[i]) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [21, 22]",
+          "tools/runtime-compat/oop_label.c::run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "The Purple ColorNames tile modifier matched its positive and negative door-color cases; the complete 55-case #IF differential passed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "case_ids": [
+          21,
+          22
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "full_probe_cases_matched": 55,
+          "full_probe_cases_total": 55,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-if.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-COLOR-YELLOW",
+        "blocker": "E2-05",
+        "kind": "oop_tile_color_token",
+        "color_index": 6,
+        "name": "Yellow",
+        "word": "YELLOW",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:92",
+            "routine": "ColorNames",
+            "source_text": "ColorNames: array[1 .. 7] of string[8] ="
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:360",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ColorNames[i]) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [23, 24]",
+          "tools/runtime-compat/oop_label.c::run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "The Yellow ColorNames tile modifier matched its positive and negative door-color cases; the complete 55-case #IF differential passed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "case_ids": [
+          23,
+          24
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "full_probe_cases_matched": 55,
+          "full_probe_cases_total": 55,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-if.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-COLOR-WHITE",
+        "blocker": "E2-05",
+        "kind": "oop_tile_color_token",
+        "color_index": 7,
+        "name": "White",
+        "word": "WHITE",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:92",
+            "routine": "ColorNames",
+            "source_text": "ColorNames: array[1 .. 7] of string[8] ="
+          },
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:360",
+            "routine": "OopParseTile",
+            "source_text": "if OopWord = OopStringToWord(ColorNames[i]) then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [25, 26]",
+          "tools/runtime-compat/oop_label.c::run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "The White ColorNames tile modifier matched its positive and negative door-color cases; the complete 55-case #IF differential passed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (#IF ANY dispatch)"
+        ],
+        "case_ids": [
+          25,
+          26
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "full_probe_cases_matched": 55,
+          "full_probe_cases_total": 55,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-if.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-BIND-SELECTOR-ALL",
+        "blocker": "E2-05",
+        "kind": "oop_bind_selector",
+        "word": "ALL",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:225",
+            "routine": "OopIterateStat",
+            "source_text": "if lookup = 'ALL' then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BINDSEL.PAS#cases [2]",
+          "tools/runtime-compat/oop_label.c::run_oop_bind_selector_checks",
+          "tools/pascal-compat/compare-oop-bind.js"
+        ],
+        "verification_result": "The #BIND ALL selector matched its direct Pascal case(s); all five BINDSEL scenarios and 25 fields passed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_iterate_stat",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#BIND dispatch)"
+        ],
+        "case_ids": [
+          2
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/BINDSEL.OUT",
+          "bytes": 61,
+          "sha256": "ab8298aebc840856a2e71783af301f262b8f8a88cdfc08ce059d3b5d95ba7b02",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "selector_cases_matched": 1,
+          "selector_cases_total": 1,
+          "full_probe_cases_matched": 5,
+          "full_probe_cases_total": 5,
+          "numeric_fields_matched": 25,
+          "numeric_fields_total": 25,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-bind.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-BIND-SELECTOR-OTHERS",
+        "blocker": "E2-05",
+        "kind": "oop_bind_selector",
+        "word": "OTHERS",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:228",
+            "routine": "OopIterateStat",
+            "source_text": "end else if lookup = 'OTHERS' then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BINDSEL.PAS#cases [1, 5]",
+          "tools/runtime-compat/oop_label.c::run_oop_bind_selector_checks",
+          "tools/pascal-compat/compare-oop-bind.js"
+        ],
+        "verification_result": "The #BIND OTHERS selector matched its direct Pascal case(s); all five BINDSEL scenarios and 25 fields passed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_iterate_stat",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#BIND dispatch)"
+        ],
+        "case_ids": [
+          1,
+          5
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/BINDSEL.OUT",
+          "bytes": 61,
+          "sha256": "ab8298aebc840856a2e71783af301f262b8f8a88cdfc08ce059d3b5d95ba7b02",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "selector_cases_matched": 2,
+          "selector_cases_total": 2,
+          "full_probe_cases_matched": 5,
+          "full_probe_cases_total": 5,
+          "numeric_fields_matched": 25,
+          "numeric_fields_total": 25,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-bind.js; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+      },
+      {
+        "id": "E2-05-OOP-BIND-SELECTOR-SELF",
+        "blocker": "E2-05",
+        "kind": "oop_bind_selector",
+        "word": "SELF",
+        "source_occurrences": [
+          {
+            "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:237",
+            "routine": "OopIterateStat",
+            "source_text": "end else if lookup = 'SELF' then begin"
+          }
+        ],
+        "evidence_class": "S+D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/BINDPROBE.PAS#BIND SELF (first BINDPROB.OUT row)",
+          "tools/pascal-compat/compare-oop-bind-self.js",
+          "tools/runtime-compat/oop_label.c::run_oop_bind_self_checks",
+          "tools/runtime-compat/run.js::run_oop_bind_self_checks"
+        ],
+        "verification_result": "Reused direct Pascal BINDPROB.OUT; current production differential passed the SELF row (1/1 case, 3/3 fields), with its cross-object control also passing (1/1 case, 3/3 fields). The runtime harness additionally checks retained script pointer/length, following #CYCLE 7 execution, and no self-buffer free.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_iterate_stat",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#BIND dispatch)"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/BINDPROB.OUT",
+          "bytes": 16,
+          "sha256": "c269d83df1cb8d74dd7fe763925d53221fc71990667999c8be7c34b4de158ef1",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "retained_in_repository": false
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62702,
+          "sha256": "0a21a98127db0d3d9be47e5842048be2ddc17e2abe72220ff6e8eac0fd0ca2c5",
+          "build_source_revision": "f3aad350354ad9b59be6de439cb2b626f1eaeb4f"
+        },
+        "production_regression_result": {
+          "result": "passed_production_only_assertion",
+          "checks": [
+            "self-bound script pointer and length retained",
+            "following #CYCLE 7 executed",
+            "no self-buffer free recorded"
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md",
+        "comparison_result": {
+          "result": "passed",
+          "self_cases_matched": 1,
+          "self_cases_total": 1,
+          "self_fields_matched": 3,
+          "self_fields_total": 3,
+          "cross_object_control_cases_matched": 1,
+          "cross_object_control_cases_total": 1,
+          "cross_object_control_fields_matched": 3,
+          "cross_object_control_fields_total": 3,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "current_comparison_invocation": "2026-11-30 compare-oop-bind-self.js; exit 0",
+          "runtime_suite_exit_code": 0
+        }
       }
     ],
     "oop_alias_groups": [
@@ -40724,6 +44311,212 @@
         "scope_status": "excluded_platform_input_adapter",
         "scope_resolution": "Reads BIOS keyboard modifier flags; the normalized shift action is tested through E2-07-AC002, while BIOS scan status is adapter behavior."
       }
+    ],
+    "oop_parser_error_paths": [
+      {
+        "id": "E2-05-OOP-ERROR-READ-DIRECTION",
+        "blocker": "E2-05",
+        "kind": "oop_parser_error_path",
+        "error_message_prefix": "Bad direction",
+        "trigger": "OopReadDirection receives a direction word that OopParseDirection rejects.",
+        "routine": "OopReadDirection",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:179",
+        "source_text": "OopError(statId, 'Bad direction');",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+        "evidence_class": "D+DP+S",
+        "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
+        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+      },
+      {
+        "id": "E2-05-OOP-ERROR-OBJECT-KIND",
+        "blocker": "E2-05",
+        "kind": "oop_parser_error_path",
+        "error_message_prefix": "Bad object kind",
+        "trigger": "#IF ANY is followed by a tile name that OopParseTile does not recognize.",
+        "routine": "OopCheckCondition",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:463",
+        "source_text": "OopError(statId, 'Bad object kind');",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+        "evidence_class": "D+DP+S",
+        "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
+        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+      },
+      {
+        "id": "E2-05-OOP-ERROR-DIRECTION-ARGUMENT",
+        "blocker": "E2-05",
+        "kind": "oop_parser_error_path",
+        "error_message_prefix": "Bad direction",
+        "trigger": "A command direction argument is rejected by OopParseDirection.",
+        "routine": "OopExecute",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:595",
+        "source_text": "OopError(statId, 'Bad direction');",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+        "evidence_class": "D+DP+S",
+        "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
+        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+      },
+      {
+        "id": "E2-05-OOP-ERROR-BECOME-TILE",
+        "blocker": "E2-05",
+        "kind": "oop_parser_error_path",
+        "error_message_prefix": "Bad #BECOME",
+        "trigger": "#BECOME is followed by a word that OopParseTile does not recognize.",
+        "routine": "OopExecute",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:739",
+        "source_text": "OopError(statId, 'Bad #BECOME');",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+        "evidence_class": "D+DP+S",
+        "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
+        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+      },
+      {
+        "id": "E2-05-OOP-ERROR-PUT-ZERO-DIRECTION",
+        "blocker": "E2-05",
+        "kind": "oop_parser_error_path",
+        "error_message_prefix": "Bad #PUT",
+        "trigger": "#PUT receives a zero direction vector.",
+        "routine": "OopExecute",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:744",
+        "source_text": "OopError(statId, 'Bad #PUT')",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+        "evidence_class": "D+DP+S",
+        "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
+        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+      },
+      {
+        "id": "E2-05-OOP-ERROR-PUT-TILE",
+        "blocker": "E2-05",
+        "kind": "oop_parser_error_path",
+        "error_message_prefix": "Bad #PUT",
+        "trigger": "#PUT receives an unrecognized tile after a valid direction.",
+        "routine": "OopExecute",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:746",
+        "source_text": "OopError(statId, 'Bad #PUT')",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+        "evidence_class": "D+DP+S",
+        "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
+        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+      },
+      {
+        "id": "E2-05-OOP-ERROR-CHANGE-SOURCE-TILE",
+        "blocker": "E2-05",
+        "kind": "oop_parser_error_path",
+        "error_message_prefix": "Bad #CHANGE",
+        "trigger": "#CHANGE receives an unrecognized source tile.",
+        "routine": "OopExecute",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:759",
+        "source_text": "OopError(statId, 'Bad #CHANGE');",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+        "evidence_class": "D+DP+S",
+        "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
+        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+      },
+      {
+        "id": "E2-05-OOP-ERROR-CHANGE-DESTINATION-TILE",
+        "blocker": "E2-05",
+        "kind": "oop_parser_error_path",
+        "error_message_prefix": "Bad #CHANGE",
+        "trigger": "#CHANGE receives an unrecognized destination tile.",
+        "routine": "OopExecute",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:761",
+        "source_text": "OopError(statId, 'Bad #CHANGE');",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+        "evidence_class": "D+DP+S",
+        "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
+        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+      },
+      {
+        "id": "E2-05-OOP-ERROR-UNKNOWN-COMMAND",
+        "blocker": "E2-05",
+        "kind": "oop_parser_error_path",
+        "error_message_prefix": "Bad command ",
+        "trigger": "An unrecognized command word reaches the Bad command fallback.",
+        "routine": "OopExecute",
+        "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:806",
+        "source_text": "OopError(statId, 'Bad command ' + textLine);",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+        "evidence_class": "D+DP+S",
+        "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
+        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+      }
     ]
   },
   "summary": {
@@ -40731,7 +44524,7 @@
     "routines": 223,
     "element_callbacks": 58,
     "branch_sites": 991,
-    "oop_words": 58,
+    "oop_words": 122,
     "oop_alias_groups": 6,
     "serialized_fields": 87,
     "rng_call_sites": 29,
@@ -40741,7 +44534,20 @@
     "branch_sites_executable": 954,
     "branch_sites_non_executable_excluded": 37,
     "branch_comment_text_exclusions": 29,
-    "branch_string_text_exclusions": 8
+    "branch_string_text_exclusions": 8,
+    "oop_tile_element_tokens": 54,
+    "oop_tile_color_tokens": 7,
+    "oop_bind_selectors": 3,
+    "oop_parser_error_paths": 9
   },
-  "change_policy": "Frozen inventory. Regeneration is a reviewed compatibility-scope change; do not overwrite this artifact automatically."
+  "change_policy": "Frozen finite acceptance scope. Correction 1 completes the source inventory required by existing E2-05-AC001; it adds no acceptance case or release blocker. Further mandatory additions require evidence of a material compatibility defect.",
+  "source_inventory_correction": {
+    "revision": "engine-2.0-initial-freeze-correction-1",
+    "date": "2026-11-30",
+    "reason": "The original finite source inventory omitted table-driven OopParseTile tokens, OopIterateStat's special #BIND selectors, and the OopError call sites, although E2-05-AC001 already requires them. This records existing checklist scope and adds no acceptance case or blocker.",
+    "added_oop_word_records": 64,
+    "added_parser_error_records": 9,
+    "acceptance_case_ids_changed": [],
+    "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+  }
 }

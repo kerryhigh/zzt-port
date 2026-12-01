@@ -711,7 +711,12 @@ void zoo_oop_execute(zoo_state *state, int16_t stat_id, int16_t *position, const
 	bool counter_subtract;
 	int16_t bind_stat_id;
 	int16_t ins_count;
-	zoo_tile arg_tile, arg_tile2;
+	// Pascal's corresponding locals can retain allocator/stack bytes when an
+	// invalid tile name is parsed. Start them from a controlled empty tile so
+	// invalid OOP does not read C indeterminate data. Later failed parses in the
+	// same execution still preserve a prior successful element, as Pascal does.
+	zoo_tile arg_tile = {ZOO_E_EMPTY, 0};
+	zoo_tile arg_tile2 = {ZOO_E_EMPTY, 0};
 	//
 	zoo_text_window text_window;
 

@@ -1,0 +1,9 @@
+read-direction|ERR: Bad direction|0|-1|0|2|0|0|1|0|200|0|5|2|80|10
+object-kind|ERR: Bad object kind|-1|-1|0|2|0|0|1|0|200|0|5|2|80|10
+direction-argument|ERR: Bad direction|0|-1|0|2|0|0|1|0|200|0|5|2|80|10
+become-tile|ERR: Bad #BECOME|-1|-1|0|2|0|0|1|0|200|0|5|2|80|10
+put-zero-direction|ERR: Bad #PUT|-1|-1|0|2|0|0|1|0|200|0|5|2|80|10
+put-tile|ERR: Bad #PUT|-1|-1|0|2|0|0|1|0|200|0|5|2|80|10
+change-source-tile|ERR: Bad #CHANGE|-1|-1|0|2|0|0|1|0|200|0|5|2|80|10
+change-destination-tile|ERR: Bad #CHANGE|-1|-1|0|2|0|0|1|0|200|0|5|2|80|10
+unknown-command|ERR: Bad command NONEXISTENT|-1|-1|0|2|0|0|1|0|200|0|5|2|80|10

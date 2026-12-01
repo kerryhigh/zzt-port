@@ -59,6 +59,7 @@ static zoo_state test_state;
 static uint8_t oop_if_outputs[55];
 static uint8_t oop_any_outputs[(ZOO_MAX_ELEMENT + 1) * 2];
 static uint8_t oop_bind_selector_outputs[5 * 5];
+static uint8_t oop_bind_self_outputs[2 * 3];
 static int16_t oop_counter_outputs[24 * 3];
 static int16_t oop_char_outputs[8 * 4];
 static int16_t oop_put_outputs[8 * 10];
@@ -696,6 +697,7 @@ int32_t run_oop_bind_self_checks(void) {
 	static char alias_source[] = "#BIND TARGET\r#CYCLE 5\r#END\r";
 	static char alias_target_source[] = "@TARGET\r#CYCLE 9\r#END\r";
 	int16_t position;
+	uint8_t *output = oop_bind_self_outputs;
 
 	memset(&test_state, 0, sizeof(test_state));
 	test_state.board.stat_count = 1;
@@ -709,6 +711,9 @@ int32_t run_oop_bind_self_checks(void) {
 	oop_tracked_free_count = 0;
 	zoo_oop_execute(&test_state, 1, &position, "Test");
 	oop_tracked_free_data = NULL;
+	output[0] = (uint8_t) test_state.board.stats[1].cycle;
+	output[1] = (uint8_t) test_state.board.stats[1].data_len;
+	output[2] = (uint8_t) test_state.board.stats[1].data_pos;
 	if (test_state.board.stats[1].data != source) return 1;
 	if (test_state.board.stats[1].data_len != (int16_t) (sizeof(source) - 1)) return 2;
 	if (test_state.board.stats[1].cycle != 7) return 3;
@@ -730,6 +735,10 @@ int32_t run_oop_bind_self_checks(void) {
 	oop_tracked_free_count = 0;
 	zoo_oop_execute(&test_state, 1, &position, "Test");
 	oop_tracked_free_data = NULL;
+	output = &oop_bind_self_outputs[3];
+	output[0] = (uint8_t) test_state.board.stats[1].cycle;
+	output[1] = (uint8_t) test_state.board.stats[1].data_len;
+	output[2] = (uint8_t) test_state.board.stats[1].data_pos;
 	if (test_state.board.stats[1].data != target_source) return 5;
 	if (test_state.board.stats[1].data_len != (int16_t) (sizeof(target_source) - 1)) return 6;
 	if (test_state.board.stats[1].cycle != 9) return 7;
@@ -771,6 +780,10 @@ int32_t run_oop_bind_self_checks(void) {
 	zoo_oop_execute(&test_state, 3, &position, "Bind alias follower");
 	if (test_state.board.stats[3].cycle != 5) return 19;
 	return 0;
+}
+
+uint32_t oop_bind_self_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_bind_self_outputs;
 }
 
 static int32_t run_oop_bind_selector_case(int32_t case_id) {
