@@ -26,10 +26,18 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	write_count++;
 }
 
+static void test_star_draw(zoo_state *test_state, int16_t x, int16_t y, uint8_t *character) {
+	static const uint8_t star_chars[4] = {0xB3, '/', 0xC4, '\\'};
+	uint8_t *color = &test_state->board.tiles[x][y].color;
+	*character = star_chars[test_state->current_tick & 3];
+	*color += 1;
+	if (*color > 15) *color = 9;
+}
+
 const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 	[ZOO_E_EMPTY] = {.color = 0x70, .walkable = true, .cycle = -1},
 	[ZOO_E_PLAYER] = {.color = 0x0F, .destructible = true, .character = 2, .cycle = -1},
-	[ZOO_E_STAR] = {.color = 0x0E, .cycle = -1},
+	[ZOO_E_STAR] = {.color = 0x0F, .has_draw_func = true, .draw_func = test_star_draw, .cycle = -1},
 	[ZOO_E_BULLET] = {.color = 0x0F, .cycle = -1},
 	[ZOO_E_WATER] = {.color = 0x17, .placeable_on_top = true, .cycle = -1},
 	[ZOO_E_DOOR] = {.color = 0x1F, .cycle = -1},
@@ -39,6 +47,26 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 };
 
 #include "../../third_party/libzoo/src/libzoo/zoo_game.c"
+#include "../../third_party/libzoo/src/libzoo/zoo_oop.c"
+
+int strncmp(const char *left, const char *right, size_t count) {
+	size_t i;
+	for (i = 0; i < count; i++) {
+		unsigned char a = (unsigned char) left[i];
+		unsigned char b = (unsigned char) right[i];
+		if (a != b) return (int) a - (int) b;
+		if (a == 0) return 0;
+	}
+	return 0;
+}
+
+int strcmp(const char *left, const char *right) {
+	while (*left != '\0' && *left == *right) {
+		left++;
+		right++;
+	}
+	return (int) (unsigned char) *left - (int) (unsigned char) *right;
+}
 
 void zoo_sound_queue(zoo_sound_state *sound, int16_t priority,
 	const uint8_t *data, int16_t len) {
@@ -111,7 +139,7 @@ int32_t run_board_shoot_checks(void) {
 	result = zoo_board_shoot(&state, ZOO_E_STAR, 10, 10, 0, -1, 1);
 	if (!result || state.board.stat_count != 2) return 5;
 	if (state.board.tiles[10][9].element != ZOO_E_STAR
-		|| state.board.tiles[10][9].color != 0x1E
+		|| state.board.tiles[10][9].color != 9
 		|| state.board.stats[2].under.element != ZOO_E_WATER
 		|| state.board.stats[2].step_x != 0 || state.board.stats[2].step_y != -1
 		|| state.board.stats[2].p1 != 1 || state.board.stats[2].p2 != 100) return 6;
@@ -171,6 +199,83 @@ int32_t run_board_shoot_checks(void) {
 	result = zoo_board_shoot(&state, ZOO_E_BULLET, 10, 10, 1, 0, 0);
 	if (result || state.board.tiles[11][10].element != ZOO_E_LION
 		|| state.board.tiles[11][10].color != 0x0C || sound_count != 0) return 16;
+
+	return 0;
+}
+
+static int16_t oop_throwstar_outputs[3 * 21];
+static int16_t oop_throwstar_debug[3 * 3];
+
+int32_t oop_throwstar_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_throwstar_outputs;
+}
+
+int32_t oop_throwstar_debug_ptr(void) {
+	return (int32_t) (uintptr_t) oop_throwstar_debug;
+}
+
+int32_t run_oop_throwstar_checks(void) {
+	static char throwstar_source[] = "#THROWSTAR FLOW\r#CYCLE 9\r";
+	static const uint8_t target_elements[3] = {
+		ZOO_E_EMPTY, ZOO_E_WATER, ZOO_E_SOLID
+	};
+	int16_t case_id;
+
+	for (case_id = 0; case_id < 3; case_id++) {
+		int16_t position = 0;
+		int16_t *out;
+		zoo_stat *star = NULL;
+		int16_t i;
+
+		reset_test_state();
+		state.board.stats[1].step_x = -1;
+		state.board.stats[1].step_y = 1;
+		state.board.stats[1].cycle = 3;
+		state.board.stats[1].data = throwstar_source;
+		state.board.stats[1].data_len = (int16_t) (sizeof(throwstar_source) - 1);
+		state.board.tiles[10][10].color = 0x0F;
+		state.board.tiles[9][11].element = target_elements[case_id];
+		state.board.tiles[9][11].color = target_elements[case_id] == ZOO_E_WATER
+			? 0x17 : target_elements[case_id] == ZOO_E_SOLID ? 0x0F : 0x2A;
+		zoo_oop_execute(&state, 1, &position, "THROWSTAR differential");
+		if ((case_id < 2 && (state.board.stat_count != 2
+			|| state.board.tiles[9][11].element != ZOO_E_STAR))
+			|| (case_id == 2 && state.board.stat_count != 1)) return 2 + case_id;
+		oop_throwstar_debug[case_id * 3] = position;
+		oop_throwstar_debug[case_id * 3 + 1] = state.oop_char;
+		oop_throwstar_debug[case_id * 3 + 2] = state.board.stats[1].data_pos;
+
+		if (state.board.stat_count > 1) star = &state.board.stats[2];
+		if (sound_count != 0 || last_sound_length != 0) return 1;
+		out = &oop_throwstar_outputs[case_id * 21];
+		*out++ = case_id + 1;
+		*out++ = position;
+		*out++ = state.board.stats[1].cycle;
+		*out++ = state.board.stat_count;
+		*out++ = state.board.tiles[10][10].element;
+		*out++ = state.board.tiles[10][10].color;
+		*out++ = state.board.tiles[9][11].element;
+		*out++ = state.board.tiles[9][11].color;
+		*out++ = last_sound_length;
+		for (i = 0; i < 12; i++) {
+			*out++ = star == NULL ? -1 : 0;
+		}
+		if (star != NULL) {
+			int16_t *star_out = &oop_throwstar_outputs[case_id * 21 + 9];
+			star_out[0] = star->x;
+			star_out[1] = star->y;
+			star_out[2] = star->cycle;
+			star_out[3] = star->p1;
+			star_out[4] = star->p2;
+			star_out[5] = star->p3;
+			star_out[6] = star->step_x;
+			star_out[7] = star->step_y;
+			star_out[8] = star->under.element;
+			star_out[9] = star->under.color;
+			star_out[10] = star->data_pos;
+			star_out[11] = star->data_len;
+		}
+	}
 
 	return 0;
 }

@@ -569,6 +569,9 @@ function pascalSoundParse(input) {
   const boardShootResult = boardShootInstance.exports.run_board_shoot_checks();
   if (boardShootResult !== 0) throw new Error(`Board-shoot compatibility check returned ${boardShootResult}`);
   console.log('Board shoot: production helper creates bullets/stars on walkable/water cells and preserves source, damage, and energizer rules');
+  const oopThrowstarResult = boardShootInstance.exports.run_oop_throwstar_checks();
+  if (oopThrowstarResult !== 0) throw new Error(`OOP #THROWSTAR production check returned ${oopThrowstarResult}`);
+  console.log('OOP #THROWSTAR: production dispatcher calls real BoardShoot for empty, water, and blocked targets');
 
   const oopMovementModule = await WebAssembly.compile(fs.readFileSync(process.argv[19]));
   let oopMovementInstance;

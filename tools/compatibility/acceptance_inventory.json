@@ -39115,25 +39115,66 @@
             "source_text": "end else if OopWord = 'THROWSTAR' then begin"
           }
         ],
-        "evidence_class": "S+P",
+        "evidence_class": "S+D+DP+P",
         "test_fixture": [
-          "tools/runtime-compat/oop_label.c::run_oop_combat_and_play_checks",
-          "tools/runtime-compat/run.js::production OOP runtime suite"
+          "tools/pascal-compat/OOPTHRW.PAS (direct compiled-Pascal OopExecute probe)",
+          "tools/pascal-compat/compare-oop-throwstar.js",
+          "tools/runtime-compat/board_shoot.c::run_oop_throwstar_checks (production zoo_oop_execute and zoo_board_shoot)",
+          "tools/runtime-compat/run.js::OOP #THROWSTAR production runtime check"
         ],
-        "verification_result": "Production-only runtime regression passed; direct compiled-Pascal and direct differential evidence remain pending.",
-        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute TOK_INS_THROWSTAR",
+        "verification_result": "Direct compiled Pascal and production match #THROWSTAR FLOW for empty, water, and solid targets: 3/3 cases and 63/63 fields. Star creation, retained under-tile, blocked behavior, final draw color, sound queue length, object cycle, and script cursor match. Full production runtime suite exited 0. No E2-10 fixture or blocker closure.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute TOK_INS_THROWSTAR; third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot,zoo_stat_add",
         "production_regression_result": {
-          "result": "passed_production_only_assertion",
+          "result": "passed_with_direct_differential",
           "checks": [
-            "one Star request",
-            "uses stat position and movement vector",
-            "FLOW parameter is 1",
-            "current instruction stops"
+            "actual production OOP dispatcher requests a Star using the FLOW vector (-1,1)",
+            "empty and water targets create a Star stat at (9,11)",
+            "solid target remains unchanged and does not create a Star stat",
+            "Star draw color wraps to 9",
+            "object cycle remains 3 and script cursor remains 16 after #THROWSTAR",
+            "no sound queue bytes are emitted"
           ],
           "runtime_suite_exit_code": 0,
-          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar.out",
+          "bytes": 165,
+          "sha256": "b9b2d2307f59a037a52a3b8b304ae4b686b68568ef7f03219e22978afba9b3e0",
+          "cases_matched": 3,
+          "fields_matched": 63,
+          "source_revision": "377a5f3d00096df5abf8268c916830d0410c9976",
+          "reference_source_hash": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "direct_compiled_pascal": true,
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/board_shoot.wasm",
+          "bytes": 32272,
+          "sha256": "29b3dada27b5769f9a4fafefd32f387000272aa137f39c789f09dea67c7c6633",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 3,
+          "configured_cases": 3,
+          "fields_matched": 63,
+          "fields_total": 63,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "exit_code": 0,
+          "current_comparison_invocation": "node tools/pascal-compat/compare-oop-throwstar.js tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar.out build/runtime-compatibility/board_shoot.wasm"
+        },
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPTHRW.PAS": "6dcef564059819d0a145cec8d9707752ec4e30fa3fceb5a02527766a8b0f5396",
+          "compare-oop-throwstar.js": "269c010bf96d16f3dc0c64be3be832cf4872f92c8821ff5b52d46ab412bc942d",
+          "runtime-compat/board_shoot.c": "da01512dcdeb0c16563f90f814d76a0a00a392ec87c21573a2f848fc59f66240",
+          "zoo_oop.c": "5e07c22a48227ad17c743112667bf3767b5cf8caf04c06ff382836eb64e507b1",
+          "zoo_game.c": "17757078359757b6de4335da04758d66bd36760e5f4f52e1d82df33cc91275a6"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-TIME",

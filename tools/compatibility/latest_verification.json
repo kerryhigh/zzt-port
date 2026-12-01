@@ -18476,6 +18476,69 @@
         ],
         "production_only_regression_groups_added": 0,
         "production_regression_assertions_updated": 1
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-throwstar-differential",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #THROWSTAR FLOW through production BoardShoot",
+        "evidence_class": "D+DP+S+P",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "tools/pascal-compat/OOPTHRW.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 3,
+        "cases_total": 3,
+        "fields_matched": 63,
+        "fields_total": 63,
+        "mapped_token_rows": [
+          "THROWSTAR"
+        ],
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar.out",
+          "bytes": 165,
+          "sha256": "b9b2d2307f59a037a52a3b8b304ae4b686b68568ef7f03219e22978afba9b3e0",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/board_shoot.wasm",
+          "bytes": 32272,
+          "sha256": "29b3dada27b5769f9a4fafefd32f387000272aa137f39c789f09dea67c7c6633",
+          "retained_in_repository": false
+        },
+        "source_revision": "377a5f3d00096df5abf8268c916830d0410c9976",
+        "reference_source_hash": "OOP.PAS d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPTHRW.PAS": "6dcef564059819d0a145cec8d9707752ec4e30fa3fceb5a02527766a8b0f5396",
+          "compare-oop-throwstar.js": "269c010bf96d16f3dc0c64be3be832cf4872f92c8821ff5b52d46ab412bc942d",
+          "runtime-compat/board_shoot.c": "da01512dcdeb0c16563f90f814d76a0a00a392ec87c21573a2f848fc59f66240",
+          "zoo_oop.c": "5e07c22a48227ad17c743112667bf3767b5cf8caf04c06ff382836eb64e507b1",
+          "zoo_game.c": "17757078359757b6de4335da04758d66bd36760e5f4f52e1d82df33cc91275a6"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "DOSBox-X 2026.10.01; SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "android_ndk": "Android NDK 27.2.12479018 Clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        },
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
+        "limitation": "Focused command-route evidence only: three targets through #THROWSTAR FLOW. Other parser interactions and all E2-10 integrated-play requirements remain separate."
       }
     ],
     "clean_verification_runs": [
@@ -18641,7 +18704,8 @@
       "E2-05 OOP command cross-reference: reused OOPERR/BINDSEL/OOPIF/OOPPLAY/OOPPUT/OOPSEND/OOPSHOT/OOPDIR/OOPRND outputs; nine current-production differential invocations passed across eight rechecked command rows plus the second WALK matrix. CYCLE maps from the prior #GIVE/#TAKE run. Inventory is 117/122 token rows with D+DP and S mapping; remaining unclassified words are DIE, RESTORE, THEN, THROWSTAR, and ZAP. Successful #BECOME remains open. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure. Published exact-tree mirror b7e0499a7606fe27c1a0a8ca21462f11413f6da6 on kerryhigh/zzt-port main.",
       "E2-05 OOP: compiled a new direct Pascal #IF ... THEN true/false probe; 2/2 cases and 14/14 fields matched current production. The full runtime suite passed with P-only checks for successful #BECOME, #DIE, #ZAP/#RESTORE, and #THROWSTAR. OOP inventory is 118/122 D+DP, 122/122 S, and 7/122 with P; DIE, RESTORE, THROWSTAR, ZAP, and successful BECOME still need direct D/DP evidence. No acceptance ID, E2-10 fixture, or blocker closure. Published exact-tree mirror 91ed0b825da1da7b6a10a98527e5d6da2bd7f234 on kerryhigh/zzt-port main.",
       "E2-05 OOP #BECOME/#DIE: a fresh Turbo Pascal 5.5 probe and production differential matched 2/2 cases and 14/14 fields after compiling the actual source-extracted zoo_board_damage_stat and zoo_stat_remove routines. The earlier #BECOME color-retention P assertion was invalid because the harness stubbed stat removal; corrected regression now expects Solid/0x0F/stat_count 0. OOP inventory is 119/122 D+DP, 122/122 S, and 7/122 P; RESTORE, THROWSTAR, and ZAP remain pending. Full runtime suite exit 0. No acceptance IDs, E2-10 fixture, clean-suite, or blocker closure.",
-      "E2-05 OOP #ZAP/#RESTORE: direct Turbo Pascal and production matched 2/2 checkpoints and 116/116 fields, including the one-marker-per-#ZAP quirk and #RESTORE scan. Runtime suite exit 0; inventory is 121/122 OOP rows with D+DP and only THROWSTAR pending. No acceptance closure, integrated fixture, or clean-suite credit. Published exact-tree mirror 4286868a634d2b67b11d234f1cec7e5013962051 on kerryhigh/zzt-port main."
+      "E2-05 OOP #ZAP/#RESTORE: direct Turbo Pascal and production matched 2/2 checkpoints and 116/116 fields, including the one-marker-per-#ZAP quirk and #RESTORE scan. Runtime suite exit 0; inventory is 121/122 OOP rows with D+DP and only THROWSTAR pending. No acceptance closure, integrated fixture, or clean-suite credit. Published exact-tree mirror 4286868a634d2b67b11d234f1cec7e5013962051 on kerryhigh/zzt-port main.",
+      "E2-05 #THROWSTAR: a fresh direct Turbo Pascal and production differential through the real OOP dispatcher and BoardShoot matched 3/3 empty/water/solid cases and 63/63 fields; runtime suite exit 0. All 122/122 frozen OOP token rows now have S and D/DP evidence; E2-05 remains open for broader parser/interaction and integrated replay requirements. No acceptance closure, E2-10 fixture credit, or clean-suite credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -20395,6 +20459,69 @@
       "remote_parent": "136002f4adc1b973c1983dcfe533113710448710",
       "published_local_source_commit": "95e0200dc9e16575fab62580a555ea8b410a775e",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree 46e93c4269bfb873dcacf527c8829ecdefb3f3da; remote parent was 136002f4adc1b973c1983dcfe533113710448710; local source commit 95e0200dc9e16575fab62580a555ea8b410a775e (local parent 6256637e99c472f04f582ebef8f0f05e9e3204a6)."
+    },
+    "e2_05_oop_throwstar_differential": {
+      "id": "2026-12-01-e2-05-oop-throwstar-differential",
+      "date": "2026-12-01",
+      "blocker": "E2-05",
+      "routine": "OopExecute / #THROWSTAR FLOW through production BoardShoot",
+      "evidence_class": "D+DP+S+P",
+      "result": "passed",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_probes_added": 1,
+      "direct_pascal_probe": "tools/pascal-compat/OOPTHRW.PAS",
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
+      "cases_matched": 3,
+      "cases_total": 3,
+      "fields_matched": 63,
+      "fields_total": 63,
+      "mapped_token_rows": [
+        "THROWSTAR"
+      ],
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_rerun_for_this_record": true,
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar.out",
+        "bytes": 165,
+        "sha256": "b9b2d2307f59a037a52a3b8b304ae4b686b68568ef7f03219e22978afba9b3e0",
+        "pinned_exact_bytes": true,
+        "retained_in_repository": true
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/board_shoot.wasm",
+        "bytes": 32272,
+        "sha256": "29b3dada27b5769f9a4fafefd32f387000272aa137f39c789f09dea67c7c6633",
+        "retained_in_repository": false
+      },
+      "source_revision": "377a5f3d00096df5abf8268c916830d0410c9976",
+      "reference_source_hash": "OOP.PAS d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+      "source_hashes": {
+        "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+        "OOPTHRW.PAS": "6dcef564059819d0a145cec8d9707752ec4e30fa3fceb5a02527766a8b0f5396",
+        "compare-oop-throwstar.js": "269c010bf96d16f3dc0c64be3be832cf4872f92c8821ff5b52d46ab412bc942d",
+        "runtime-compat/board_shoot.c": "da01512dcdeb0c16563f90f814d76a0a00a392ec87c21573a2f848fc59f66240",
+        "zoo_oop.c": "5e07c22a48227ad17c743112667bf3767b5cf8caf04c06ff382836eb64e507b1",
+        "zoo_game.c": "17757078359757b6de4335da04758d66bd36760e5f4f52e1d82df33cc91275a6"
+      },
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "DOSBox-X 2026.10.01; SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+        "android_ndk": "Android NDK 27.2.12479018 Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "Python 3.13.7"
+      },
+      "acceptance_case_closures": 0,
+      "new_unique_acceptance_cases": 0,
+      "acceptance_case_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
+      "limitation": "Focused command-route evidence only: three targets through #THROWSTAR FLOW. Other parser interactions and all E2-10 integrated-play requirements remain separate."
     }
   }
 }
