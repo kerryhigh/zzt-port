@@ -193,6 +193,8 @@ static int scroll_window_cell_overflow;
 static int scroll_window_case_index;
 static bool scroll_window_capture_enabled;
 static int16_t player_movement_outputs[4 * 17];
+#define OOP_STAT_REMOVE_OUTPUT_FIELDS 95
+static int16_t oop_stat_remove_outputs[OOP_STAT_REMOVE_OUTPUT_FIELDS];
 #define PLAYER_MOVEMENT_SOUND_CASE_COUNT 3
 #define PLAYER_MOVEMENT_SOUND_STRIDE 22
 static int16_t player_movement_sound_outputs[PLAYER_MOVEMENT_SOUND_CASE_COUNT * PLAYER_MOVEMENT_SOUND_STRIDE];
@@ -7225,6 +7227,123 @@ int32_t run_oop_bind_alias_reuse_capture_checks(void) {
 	}
 	if (out != oop_bind_alias_reuse_outputs + OOP_BIND_ALIAS_REUSE_STRIDE) return 5;
 	return 0;
+}
+
+static int init_stat_remove_script(int16_t stat_id, const char *data, uint32_t length) {
+	zoo_stat *stat = &state.board.stats[stat_id];
+	uint32_t offset = 0;
+	char *copy = zoo_board_data_heap_alloc(&state.board, length, &offset);
+	if (copy == NULL) return 0;
+	memcpy(copy, data, length);
+	stat->data = copy;
+	stat->data_len = (int16_t) length;
+	stat->data_in_heap = true;
+	stat->data_heap_offset = offset;
+	return 1;
+}
+
+static void capture_stat_remove_record(int16_t **out, const zoo_stat *stat) {
+	*(*out)++ = stat->x;
+	*(*out)++ = stat->y;
+	*(*out)++ = stat->step_x;
+	*(*out)++ = stat->step_y;
+	*(*out)++ = stat->cycle;
+	*(*out)++ = stat->follower;
+	*(*out)++ = stat->leader;
+	*(*out)++ = stat->data_pos;
+	*(*out)++ = stat->data_len;
+	*(*out)++ = stat->data != NULL ? 1 : 0;
+}
+
+int32_t run_oop_stat_remove_alias_checks(void) {
+	static const char data_a[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZA";
+	static const char data_b[] = "B-DATA!!";
+	static const char data_c[] = "C-DATA!!!";
+	static const char replacement[] = "0123456789ABCDEFGHIJKLMNOPQ";
+	zoo_stat template_stat;
+	char *alias_data;
+	int16_t *out = oop_stat_remove_outputs;
+	int stat_id, byte_index;
+
+	reset_movement_state("X");
+	state.board.stat_count = 4;
+	memset(&state.board.stats[1], 0, sizeof(zoo_stat) * 4);
+	for (stat_id = 1; stat_id <= 4; stat_id++) {
+		zoo_stat *stat = &state.board.stats[stat_id];
+		stat->x = (uint8_t) (9 + stat_id);
+		stat->y = 10;
+		stat->cycle = (int16_t) (stat_id * 3);
+		stat->step_x = (int16_t) (stat_id - 2);
+		stat->step_y = (int16_t) (2 - stat_id);
+		stat->under.element = ZOO_E_EMPTY;
+		stat->under.color = (uint8_t) (0x70 + stat_id);
+		state.board.tiles[stat->x][10].element = ZOO_E_OBJECT;
+		state.board.tiles[stat->x][10].color = (uint8_t) (0x2A + stat_id);
+	}
+	if (!init_stat_remove_script(1, data_a, sizeof(data_a) - 1)
+		|| !init_stat_remove_script(3, data_b, sizeof(data_b) - 1)
+		|| !init_stat_remove_script(4, data_c, sizeof(data_c) - 1)) return 1;
+	alias_data = state.board.stats[1].data;
+	state.board.stats[1].data_pos = 5;
+	state.board.stats[2].data = alias_data;
+	state.board.stats[2].data_len = state.board.stats[1].data_len;
+	state.board.stats[2].data_pos = 2;
+	state.board.stats[2].data_in_heap = true;
+	state.board.stats[2].data_heap_offset = state.board.stats[1].data_heap_offset;
+	state.board.stats[1].follower = 4;
+	state.board.stats[1].leader = 2;
+	state.board.stats[2].follower = 4;
+	state.board.stats[2].leader = 3;
+	state.board.stats[3].follower = 2;
+	state.board.stats[3].leader = 1;
+	state.board.stats[4].follower = 0;
+	state.board.stats[4].leader = 4;
+	state.current_stat_tick = 4;
+	state.board.tiles[14][10].element = ZOO_E_EMPTY;
+	state.board.tiles[14][10].color = 0x70;
+
+	zoo_stat_remove(&state, 1);
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.board.stats[1].data == alias_data ? 1 : 0;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = state.board.stats[1].data_pos;
+	*out++ = state.board.stats[1].data != NULL ? (uint8_t) state.board.stats[1].data[0] : -1;
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	for (stat_id = 1; stat_id <= state.board.stat_count; stat_id++) {
+		capture_stat_remove_record(&out, &state.board.stats[stat_id]);
+	}
+
+	zoo_stat_remove(&state, 1);
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	for (stat_id = 1; stat_id <= state.board.stat_count; stat_id++) {
+		capture_stat_remove_record(&out, &state.board.stats[stat_id]);
+	}
+
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = (char *) replacement;
+	template_stat.data_len = (int16_t) (sizeof(replacement) - 1);
+	zoo_stat_add(&state, 14, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.board.stats[3].data == alias_data ? 1 : 0;
+	*out++ = state.board.stats[3].data_len;
+	*out++ = state.board.tiles[14][10].element;
+	*out++ = state.board.tiles[14][10].color;
+	for (byte_index = 0; byte_index < (int) sizeof(replacement) - 1; byte_index++) {
+		*out++ = state.board.stats[3].data != NULL
+			? (uint8_t) state.board.stats[3].data[byte_index] : -1;
+	}
+	if (out != oop_stat_remove_outputs + OOP_STAT_REMOVE_OUTPUT_FIELDS) return 2;
+	return 0;
+}
+
+int32_t oop_stat_remove_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_stat_remove_outputs;
 }
 
 static int check_oop_bind_text_window_case(uint32_t source_len, int expected_reuse) {

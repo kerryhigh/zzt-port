@@ -677,6 +677,9 @@ function pascalSoundParse(input) {
   const bindReuseResult = oopMovementInstance.exports.run_oop_bind_reuse_addstat_checks();
   if (bindReuseResult !== 0) throw new Error(`OOP #BIND AddStat reuse check returned ${bindReuseResult}`);
 	console.log('ZZT-OOP BIND: AddStat matches eleven measured allocation sizes, contiguous tail splits, stale-alias bytes, and the 26/27/28-byte reuse transition');
+  const statRemoveResult = oopMovementInstance.exports.run_oop_stat_remove_alias_checks();
+  if (statRemoveResult !== 0) throw new Error(`Stat removal shared-script check returned ${statRemoveResult}`);
+	console.log('Stats: RemoveStat retains shared script data until its final alias is removed, then AddStat reuses the released block');
   const bindTextWindowResult = oopMovementInstance.exports.run_oop_bind_text_window_reuse_checks();
   if (bindTextWindowResult !== 0) throw new Error(`OOP #BIND TextWindow allocation check returned ${bindTextWindowResult}`);
   console.log('ZZT-OOP #BIND: Pascal TextWindow short-string allocations reuse and overwrite aliased script blocks at the measured 50/51-byte boundary');
