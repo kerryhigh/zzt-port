@@ -16,6 +16,7 @@ param(
     [switch]$OopParserOnly,
     [switch]$SoundQueueOnly,
     [switch]$SoundParseOnly,
+    [switch]$SoundTickOnly,
 	[switch]$DefaultCallbacksOnly,
 	[switch]$DamagingTouchOnly,
 	[switch]$PassageTouchOnly,
@@ -51,6 +52,15 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$expectedSoundTickRows = @(
+    'single 1 1 0 0 1 0',
+    'odd-first 1 3 1 1 3 64', 'odd-end 2 3 0 0 3 64',
+    'even-first 1 3 1 1 2 1', 'even-end 2 3 0 0 2 1',
+    'zero-first 1 3 0 1 4 1', 'zero-wrapped 256 3 1 1 4 1',
+    'zero-next 257 5 1 1 4 1',
+    'parse-255-before-tail 127 255 1 1 255 48',
+    'parse-255-lone-tail 128 255 0 0 255 48'
+)
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 
 $pythonCommand = Get-Command python -ErrorAction SilentlyContinue
@@ -84,7 +94,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } else { 'pascal-compat-verification' }
+$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -635,6 +645,81 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycle
     if ($process.ExitCode -ne 0) {
         throw "DOSBox-X exited with code $($process.ExitCode) in the $Name session. Review $stageRoot\$Name.LOG."
     }
+}
+
+if ($SoundTickOnly) {
+    # Expose the original timer body as an ordinary staged routine. Keep the
+    # hook limited to direct invocation and prevent the unit initializer from
+    # replacing DOSBox's hardware timer vector.
+    $stagedSoundPath = Join-Path $stageSource 'SOUNDS.PAS'
+    $stagedSound = [IO.File]::ReadAllText($stagedSoundPath)
+    $newline = if ($stagedSound.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $soundInterfaceAnchor = "`tprocedure SoundQueue(priority: integer; pattern: string);"
+    $soundHandlerAnchor = 'procedure SoundTimerHandler;' + $newline + "`tinterrupt;"
+    $soundVectorAnchor = "`tSetIntVec(`$1C, SoundNewVector);"
+    if ((-not $stagedSound.Contains($soundInterfaceAnchor)) -or
+        (-not $stagedSound.Contains($soundHandlerAnchor)) -or
+        (-not $stagedSound.Contains($soundVectorAnchor))) {
+        throw 'Could not locate the direct sound-timer probe insertion points in staged SOUNDS.PAS.'
+    }
+    $stagedSound = $stagedSound.Replace(
+        $soundInterfaceAnchor,
+        $soundInterfaceAnchor + $newline + "`tprocedure SoundProbeTick;"
+    )
+    $stagedSound = $stagedSound.Replace($soundHandlerAnchor, 'procedure SoundTimerHandler;')
+    $stagedSound = $stagedSound.Replace($soundVectorAnchor, '')
+    $soundProbeHelper = @'
+procedure SoundProbeTick;
+begin
+	SoundTimerHandler;
+end;
+
+'@
+    $soundUninstallIndex = $stagedSound.LastIndexOf('procedure SoundUninstall;')
+    if ($soundUninstallIndex -lt 0) {
+        throw 'Could not locate SoundUninstall for the staged SoundProbeTick wrapper.'
+    }
+    $stagedSound = $stagedSound.Insert($soundUninstallIndex, $soundProbeHelper)
+    [IO.File]::WriteAllText($stagedSoundPath, $stagedSound, [Text.UTF8Encoding]::new($false))
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDTIK.PAS') -Destination (Join-Path $stageRoot 'SOUNDTIK.PAS')
+
+    Write-Host 'Compiling and running the focused direct Turbo Pascal sound-timer probe: SOUNDTIK'
+    Invoke-DosboxSession 'SOUNDTIK' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC SOUNDTIK.PAS > SOUNDTIK.LOG',
+        'BIN\SOUNDTIK.EXE'
+    )
+    $soundTickLog = Join-Path $stageRoot 'SOUNDTIK.LOG'
+    $soundTickOutput = Join-Path $stageRoot 'SOUNDTIK.OUT'
+    if (-not (Test-Path -LiteralPath $soundTickLog -PathType Leaf) -or
+        [IO.File]::ReadAllText($soundTickLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal sound-timer probe compilation failed. See $soundTickLog."
+    }
+    if (-not (Test-Path -LiteralPath $soundTickOutput -PathType Leaf)) {
+        throw "Direct Turbo Pascal sound-timer probe did not write SOUNDTIK.OUT. See $soundTickLog."
+    }
+    $soundTickRows = [IO.File]::ReadAllLines($soundTickOutput)
+    if ($soundTickRows.Count -ne $expectedSoundTickRows.Count) {
+        throw "Direct Pascal sound-timer probe wrote $($soundTickRows.Count) rows; expected $($expectedSoundTickRows.Count)."
+    }
+    for ($i = 0; $i -lt $expectedSoundTickRows.Count; $i++) {
+        if ($soundTickRows[$i] -cne $expectedSoundTickRows[$i]) {
+            throw "Direct Pascal sound-timer row $i differs. Expected '$($expectedSoundTickRows[$i])'; received '$($soundTickRows[$i])'."
+        }
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-sound-tick.js' `
+            $soundTickOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\sound_tick.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production sound-timer comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused sound-timer direct Pascal and D/DP comparison passed.'
+    return
 }
 
 function Add-OopPlaceTileProbeHook {
@@ -4175,13 +4260,7 @@ $expectedOutputs = [ordered]@{
         'neutral 53 0 0 0 1', 'empty 0 0 0 0 1',
         'wrap-burst 65 1 69 0 0', 'wrap-burst 69 0 0 0 0'
     )
-    'SOUNDTIK.OUT' = @(
-        'single 1 1 0 0',
-        'odd-first 1 3 1 1', 'odd-end 2 3 0 0',
-        'even-first 1 3 1 1', 'even-end 2 3 0 0',
-        'zero-first 1 3 0 1', 'zero-wrapped 256 3 1 1',
-        'zero-next 257 5 1 1'
-    )
+    'SOUNDTIK.OUT' = $expectedSoundTickRows
     'SOUNDCLK.OUT' = @(
         'before-minute-wrap 0 5990',
         'last-centisecond 1 5999',

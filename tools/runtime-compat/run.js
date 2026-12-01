@@ -170,7 +170,7 @@ function pascalSoundParse(input) {
   const soundTickInstance = await WebAssembly.instantiate(soundTickModule, {});
   const soundTickResult = soundTickInstance.exports.run_sound_tick_checks();
   if (soundTickResult !== 0) throw new Error(`Sound tick check returned ${soundTickResult}`);
-  console.log('Sound tick: Pascal byte-boundary stops and zero-duration 256-tick wrap match the production scheduler');
+  console.log('Sound tick: parser-produced 255-byte lone-tail stop and zero-duration 256-tick wrap match the production scheduler');
   const soundPitchResult = soundTickInstance.exports.run_sound_pitch_table_checks();
   if (soundPitchResult !== 0) throw new Error(`Sound pitch-table check returned ${soundPitchResult}`);
   const soundPitchPtr = soundTickInstance.exports.sound_pitch_output_ptr();

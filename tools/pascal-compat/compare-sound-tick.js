@@ -14,6 +14,8 @@ const cases = [
   ['zero-first', 1],
   ['zero-wrapped', 256],
   ['zero-next', 257],
+  ['parse-255-before-tail', 127],
+  ['parse-255-lone-tail', 128],
 ];
 const lines = fs.readFileSync(pascalOutputPath, 'ascii').trim().split(/\r?\n/);
 if (lines.length !== cases.length) {
@@ -22,11 +24,11 @@ if (lines.length !== cases.length) {
 
 const pascalStates = lines.map((line, index) => {
   const fields = line.trim().split(/\s+/);
-  const [label, timerTicks, bufferPos, durationCounter, isPlaying] = fields;
-  if (label !== cases[index][0] || fields.length !== 5) {
+  const [label, timerTicks, bufferPos, durationCounter, isPlaying, bufferLength, finalByte] = fields;
+  if (label !== cases[index][0] || fields.length !== 7) {
     throw new Error(`Malformed Pascal sound-timer row ${index + 1}: ${line}`);
   }
-  const values = [timerTicks, bufferPos, durationCounter, isPlaying].map(Number);
+  const values = [timerTicks, bufferPos, durationCounter, isPlaying, bufferLength, finalByte].map(Number);
   if (values.some((value) => !Number.isInteger(value)) || values[0] !== cases[index][1]) {
     throw new Error(`Unexpected Pascal timer count in ${label}: ${line}`);
   }
@@ -40,19 +42,25 @@ const pascalStates = lines.map((line, index) => {
   if (status !== 0) throw new Error(`Production sound-tick checks returned ${status}`);
 
   const pointer = instance.exports.sound_tick_state_output_ptr();
-  const actual = new Int32Array(instance.exports.memory.buffer, pointer, cases.length * 3);
-  const fields = ['buffer position', 'duration counter', 'playing state'];
+  const actual = new Int32Array(instance.exports.memory.buffer, pointer, cases.length * 5);
+  const fields = ['buffer position', 'duration counter', 'playing state', 'buffer length', 'final byte'];
   for (let row = 0; row < cases.length; row++) {
     const expected = pascalStates[row];
     // Turbo Pascal stores SoundBufferPos as one-based; LibZoo stores its cursor zero-based.
-    const production = [actual[row * 3] + 1, actual[row * 3 + 1], actual[row * 3 + 2]];
+    const production = [
+      actual[row * 5] + 1,
+      actual[row * 5 + 1],
+      actual[row * 5 + 2],
+      actual[row * 5 + 3],
+      actual[row * 5 + 4],
+    ];
     for (let field = 0; field < fields.length; field++) {
       if (production[field] !== expected[field]) {
         throw new Error(`${cases[row][0]} ${fields[field]} differs: production=${production[field]}, Pascal=${expected[field]}`);
       }
     }
   }
-  console.log('Turbo Pascal versus production sound-timer state: 8 checkpoints match for buffer cursor, duration counter, and playing state, including the zero-duration 256-tick wrap.');
+  console.log('Turbo Pascal versus production sound-timer state: 10 checkpoints match for cursor, duration, playing state, buffer length, and final byte, including the parser-produced 255-byte lone-tail stop and zero-duration 256-tick wrap.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

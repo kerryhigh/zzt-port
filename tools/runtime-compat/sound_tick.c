@@ -6,7 +6,7 @@
 
 static zoo_sound_driver sound_driver;
 static zoo_sound_state sound_state;
-static int32_t recorded_sound_tick_state[8 * 3];
+static int32_t recorded_sound_tick_state[10 * 5];
 static uint8_t recorded_sound_tick_count;
 static uint16_t recorded_pitch_freqs[72];
 static uint16_t recorded_pitch_count;
@@ -78,11 +78,15 @@ static void reset_sound(const uint8_t *pattern, int16_t len) {
 
 static void record_sound_tick_state(void) {
 	int32_t *out;
-	if (recorded_sound_tick_count >= 8) return;
-	out = &recorded_sound_tick_state[recorded_sound_tick_count * 3];
+	if (recorded_sound_tick_count >= 10) return;
+	out = &recorded_sound_tick_state[recorded_sound_tick_count * 5];
 	*out++ = (int32_t) sound_state.buffer_pos;
 	*out++ = (int32_t) sound_state.duration_counter;
 	*out++ = sound_state.is_playing ? 1 : 0;
+	*out++ = (int32_t) sound_state.buffer_len;
+	*out = sound_state.buffer_len > 0
+		? (int32_t) sound_state.buffer[sound_state.buffer_len - 1]
+		: -1;
 	recorded_sound_tick_count++;
 }
 
@@ -91,6 +95,9 @@ int run_sound_tick_checks(void) {
 	static const uint8_t odd_pattern[] = {0, 1, 64};
 	static const uint8_t even_pattern[] = {0, 1};
 	static const uint8_t zero_duration_pattern[] = {0, 0, 64, 1};
+	uint8_t parsed_pattern[255];
+	char parse_input[128];
+	int16_t parsed_len;
 	int i;
 	recorded_sound_tick_count = 0;
 
@@ -133,7 +140,24 @@ int run_sound_tick_checks(void) {
 	record_sound_tick_state();
 	if (!sound_state.is_playing || sound_state.buffer_pos != 4
 			|| sound_state.duration_counter != 1) return 8;
-	if (recorded_sound_tick_count != 8) return 9;
+
+	for (i = 0; i < 128; i++) parse_input[i] = 'C';
+	parsed_len = zoo_sound_parse_n(parse_input, 128, parsed_pattern,
+		(int16_t) sizeof(parsed_pattern));
+	if (parsed_len != 255 || parsed_pattern[254] != 48) return 9;
+	zoo_sound_state_init(&sound_state);
+	sound_driver.func_play_freqs = test_play_freqs;
+	sound_state.d_sound = &sound_driver;
+	zoo_sound_queue(&sound_state, 1, parsed_pattern, parsed_len);
+	for (i = 0; i < 127; i++) zoo_sound_tick(&sound_state);
+	record_sound_tick_state();
+	if (!sound_state.is_playing || sound_state.buffer_pos != 254
+			|| sound_state.duration_counter != 1 || sound_state.buffer_len != 255) return 10;
+	zoo_sound_tick(&sound_state);
+	record_sound_tick_state();
+	if (sound_state.is_playing || sound_state.buffer_pos != 254
+			|| sound_state.duration_counter != 0 || sound_state.buffer_len != 255) return 11;
+	if (recorded_sound_tick_count != 10) return 12;
 
 	return 0;
 }
