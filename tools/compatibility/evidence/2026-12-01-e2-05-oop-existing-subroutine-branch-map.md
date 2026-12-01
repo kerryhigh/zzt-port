@@ -2,12 +2,13 @@
 
 ## Scope and result
 
-This cross-reference adds **79 `S+D+DP` route records** to already-frozen
-`E2-05-BR-OOP-*` branch rows. It reuses retained direct compiled-Pascal
-outputs and previously passing production differentials. It adds no Pascal
-session, production differential invocation, acceptance case, integrated
-replay fixture, or blocker closure. The inventory revision and its branch IDs
-are unchanged.
+This cross-reference now contains **83 `S+D+DP` route records** for already-
+frozen `E2-05-BR-OOP-*` branch rows. Its initial 79 rows reused retained direct
+compiled-Pascal outputs and prior production differentials. A later focused
+direct-Pascal/production comparison added four `OopPlaceTile` color branches;
+that run and its intervention are recorded in the [dedicated evidence note](2026-12-01-e2-05-oop-place-tile-differential.md).
+No acceptance case, integrated replay fixture, or blocker closure was added.
+The inventory revision and its branch IDs are unchanged.
 
 The source map uses the untouched reconstructed `OOP.PAS` at SHA-256
 `d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50` and the
@@ -29,6 +30,7 @@ route result, and limitation. The updater is
 | `GetColorForTileMatch`: 379, 381 | `OOPIFPRB.PAS` | Ordinary-color `#IF ANY` searches and colored Door matches cover the fixed ElementDefs color and `WHITE_ON_CHOICE` routes. |
 | `FindTileOnBoard`: 390, 392, 395, 399, 400 | `OOPCHG.PAS` | Full-board `#CHANGE EMPTY SOLID` scan, row wrapping, repeated matches, and final no-match termination over all 1,586 cells. |
 | `OopPlaceTile`: 411, 413, 430 | `OOPPUT.PAS`, `OOPCHG.PAS` | Static SOLID replacement and its fixed color. These fixtures take the `Cycle < 0` route; dynamic-element stat allocation and player-target protection are not separately targeted. |
+| `OopPlaceTile`: 416, 419, 422, 426 | `OOPPLC.PAS` | Direct calls compare all 256 inherited color bytes plus nonzero color wrap, WHITE_ON_CHOICE/CHOICE_ON_BLACK, same-element recoloring, and protected-player behavior. Dynamic-element stat allocation remains untested. |
 | `OopCheckCondition`: 449, 452, 454, 456, 459, 461, 462; `OopExecute`: 643 | `OOPIFPRB.PAS` and `OOPANYPRB.PAS` | Recursive `NOT`, `ALLIGNED`, `CONTACT`, `BLOCKED`, `ENERGIZED`, `ANY`, valid tile parsing, and true/false `#IF` outcomes. Results expose the following command's effect; the internal Boolean/source association is S-derived. |
 | `OopSend`: 497, 507, 508, 509; `OopExecute`: 731, 812 | `OOPSEND.PAS` | Positive/negative lock behavior, label search, self/cross-object target outcomes, parsed `#SEND`, and both `lineFinished` outcomes. |
 | `OopExecute`: 597, 605 | `OOPCHAR.PAS` | Eight direct `#CHAR` scripts take `#` command dispatch and nonempty command-word routes. |
@@ -43,7 +45,7 @@ route result, and limitation. The updater is
 | `OopExecute`: 752 | `OOPPUT.PAS` | In-bounds `#PUT` to an empty/walkable tile. A blocked-target push route is not covered by this fixture. |
 | `OopExecute`: 802, 805 | `OOPERR.PAS` | Unknown command fails implicit send and reaches `Bad command`; a successful implicit-label fallback is not covered. |
 
-The output files newly pinned from ignored verification staging are
+The original metadata-only pass pinned these outputs from ignored verification staging:
 `2026-12-01-e2-05-oop-any.out` (738 bytes, SHA-256
 `23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c`) and
 `2026-12-01-e2-05-oop-bind-self.out` (16 bytes, SHA-256
@@ -52,6 +54,12 @@ hashes match the previously recorded Turbo Pascal output. The other outputs
 were already pinned under this evidence directory. Their individual evidence
 notes preserve the applicable Turbo Pascal/DOSBox-X revision, production
 capture, comparator result, and any harness intervention.
+
+The direct OopPlaceTile extension pins `2026-12-01-e2-05-oop-place-tile.out`
+(5,682 bytes, SHA-256
+`14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7`). Its
+Turbo Pascal capture was freshly compiled with the staged forwarding-wrapper
+hook; the production runtime suite and direct differential both exited 0.
 
 ## Interpretation and remaining work
 
@@ -63,8 +71,9 @@ the inventory preserves the limits above for partial-string labels, missing
 target retries, dynamic tile placement, blocked `#PUT`, implicit label sends,
 and the controlled `#SHOOT` harness.
 
-The production-capture hashes come from earlier recorded builds; they are not
-new builds made by this mapping pass. No reference gameplay semantics or
-oracle outputs were changed. No clean verification suite or E2-10 replay was
-run for this metadata-only reuse. E2-05 remains open, and the remaining 22
-OOP branch rows without direct-differential route evidence stay pending.
+The production-capture hashes for the original 79 mapped rows come from earlier
+recorded builds. The OopPlaceTile production capture was built and compared in
+the later focused run. No reference gameplay semantics or oracle outputs were
+changed. No clean full verification suite or E2-10 replay was run for this
+branch-map extension. E2-05 remains open; 18 OOP branch rows still lack direct-
+differential route evidence.

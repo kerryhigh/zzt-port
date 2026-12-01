@@ -69,6 +69,7 @@ static uint8_t oop_bind_self_outputs[2 * 3];
 static int16_t oop_counter_outputs[24 * 3];
 static int16_t oop_char_outputs[8 * 4];
 static int16_t oop_put_outputs[8 * 10];
+static int16_t oop_place_tile_outputs[261 * 8];
 static uint8_t oop_change_outputs[(ZOO_BOARD_WIDTH + 1) * (ZOO_BOARD_HEIGHT + 1) * 2];
 static uint8_t oop_flag_capture_outputs[2 * ZOO_MAX_FLAG * (ZOO_LEN_FLAG + 1) + 7 * sizeof(int16_t)];
 static uint8_t oop_send_capture_outputs[23];
@@ -2086,6 +2087,64 @@ int32_t run_oop_place_tile_checks(void) {
 			return color + 17;
 		}
 	}
+	return 0;
+}
+
+uint32_t oop_place_tile_capture_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_place_tile_outputs;
+}
+
+static void capture_oop_place_tile_case(
+	int case_id, uint8_t target_element, uint8_t target_color,
+	uint8_t tile_element, uint8_t tile_color
+) {
+	zoo_tile tile = {tile_element, tile_color};
+	int output_index = (case_id - 1) * 8;
+	memset(&test_state, 0, sizeof(test_state));
+	test_state.board.tiles[1][1].element = target_element;
+	test_state.board.tiles[1][1].color = target_color;
+	zoo_oop_place_tile(&test_state, 1, 1, tile);
+	oop_place_tile_outputs[output_index] = (int16_t) case_id;
+	oop_place_tile_outputs[output_index + 1] = target_element;
+	oop_place_tile_outputs[output_index + 2] = target_color;
+	oop_place_tile_outputs[output_index + 3] = tile_element;
+	oop_place_tile_outputs[output_index + 4] = tile_color;
+	oop_place_tile_outputs[output_index + 5] = test_state.board.tiles[1][1].element;
+	oop_place_tile_outputs[output_index + 6] = test_state.board.tiles[1][1].color;
+	oop_place_tile_outputs[output_index + 7] = test_state.board.stat_count;
+}
+
+int32_t run_oop_place_tile_capture_checks(void) {
+	int color;
+	for (color = 0; color <= 255; color++) {
+		int expected_color = (((color == 0 ? 0x0F : color) - 8) * 0x10 + 0x0F) & 0xFF;
+		capture_oop_place_tile_case(color + 1, ZOO_E_EMPTY, (uint8_t) color,
+			ZOO_E_DOOR, 0);
+		if (oop_place_tile_outputs[(color * 8) + 5] != ZOO_E_DOOR
+			|| oop_place_tile_outputs[(color * 8) + 6] != expected_color
+			|| oop_place_tile_outputs[(color * 8) + 7] != 0) return color + 1;
+	}
+
+	/* Nonzero tile color preserves Pascal's signed Integer -> byte wrap. */
+	capture_oop_place_tile_case(257, ZOO_E_EMPTY, 0x2A, ZOO_E_DOOR, 7);
+	if (oop_place_tile_outputs[257 * 8 - 3] != ZOO_E_DOOR
+		|| oop_place_tile_outputs[257 * 8 - 2] != 0xFF) return 257;
+
+	/* Choice-on-black takes the special-color route but not white-on-choice. */
+	capture_oop_place_tile_case(258, ZOO_E_EMPTY, 0x2A, ZOO_E_SOLID, 0);
+	if (oop_place_tile_outputs[258 * 8 - 3] != ZOO_E_SOLID
+		|| oop_place_tile_outputs[258 * 8 - 2] != 0x2A) return 258;
+
+	/* Same-element placement changes color in place; player placement is ignored. */
+	capture_oop_place_tile_case(259, ZOO_E_DOOR, 0, ZOO_E_DOOR, 0);
+	if (oop_place_tile_outputs[259 * 8 - 3] != ZOO_E_DOOR
+		|| oop_place_tile_outputs[259 * 8 - 2] != 0x7F) return 259;
+	capture_oop_place_tile_case(260, ZOO_E_DOOR, 0x2A, ZOO_E_DOOR, 0);
+	if (oop_place_tile_outputs[260 * 8 - 3] != ZOO_E_DOOR
+		|| oop_place_tile_outputs[260 * 8 - 2] != 0x2F) return 260;
+	capture_oop_place_tile_case(261, ZOO_E_PLAYER, 0x2A, ZOO_E_DOOR, 0);
+	if (oop_place_tile_outputs[261 * 8 - 3] != ZOO_E_PLAYER
+		|| oop_place_tile_outputs[261 * 8 - 2] != 0x2A) return 261;
 	return 0;
 }
 

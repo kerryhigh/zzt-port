@@ -17,6 +17,7 @@ tools/compatibility/evidence/2026-12-01-e2-05-oop-random-walk.out -text whitespa
 tools/compatibility/evidence/2026-12-01-e2-05-oop-then.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-any.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-bind-self.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die.out -text whitespace=cr-at-eol
 *.PAS whitespace=-blank-at-eol,-blank-at-eof
 *.ZZT -text

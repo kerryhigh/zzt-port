@@ -32466,9 +32466,54 @@
         "routine": "OopPlaceTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:416",
         "source_text": "if color = 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLC.PAS",
+          "tools/pascal-compat/compare-oop-place-tile.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: All 256 target color bytes plus a nonzero incoming color exercise both outcomes of the first special-color fallback. See tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_place_tile"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile.out",
+            "size_bytes": 5682,
+            "sha256": "14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-261; all prior attribute bytes plus special-color, same-element, and protected-player routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 68270,
+            "sha256": "3e976c0b6379044f48f22a4333ef4a0c84439123e52575b986e5b3817cc9e9ec",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "All 256 target color bytes plus a nonzero incoming color exercise both outcomes of the first special-color fallback.",
+          "evidence_groups": [
+            {
+              "group": "place_tile",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 261,
+              "cases_total": 261,
+              "scope": "Calls the original private OopPlaceTile through a documented staged forwarding wrapper. Covers both results of each color fallback and white-on-choice predicate, same/different element, and player protection. Dynamic-element stat allocation remains untested.",
+              "fields_matched": 2088,
+              "fields_total": 2088
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0419",
@@ -32480,9 +32525,54 @@
         "routine": "OopPlaceTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:419",
         "source_text": "if color = 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLC.PAS",
+          "tools/pascal-compat/compare-oop-place-tile.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: The 256-byte matrix and explicit zero/nonzero target colors exercise both outcomes of the fallback-to-white branch. See tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_place_tile"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile.out",
+            "size_bytes": 5682,
+            "sha256": "14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-261; all prior attribute bytes plus special-color, same-element, and protected-player routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 68270,
+            "sha256": "3e976c0b6379044f48f22a4333ef4a0c84439123e52575b986e5b3817cc9e9ec",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "The 256-byte matrix and explicit zero/nonzero target colors exercise both outcomes of the fallback-to-white branch.",
+          "evidence_groups": [
+            {
+              "group": "place_tile",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 261,
+              "cases_total": 261,
+              "scope": "Calls the original private OopPlaceTile through a documented staged forwarding wrapper. Covers both results of each color fallback and white-on-choice predicate, same/different element, and player protection. Dynamic-element stat allocation remains untested.",
+              "fields_matched": 2088,
+              "fields_total": 2088
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0422",
@@ -32494,9 +32584,54 @@
         "routine": "OopPlaceTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:422",
         "source_text": "if ElementDefs[tile.Element].Color = COLOR_WHITE_ON_CHOICE then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLC.PAS",
+          "tools/pascal-compat/compare-oop-place-tile.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Door WHITE_ON_CHOICE and Solid CHOICE_ON_BLACK exercise both outcomes of the special-color transformation. See tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_place_tile"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile.out",
+            "size_bytes": 5682,
+            "sha256": "14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-261; all prior attribute bytes plus special-color, same-element, and protected-player routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 68270,
+            "sha256": "3e976c0b6379044f48f22a4333ef4a0c84439123e52575b986e5b3817cc9e9ec",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "Door WHITE_ON_CHOICE and Solid CHOICE_ON_BLACK exercise both outcomes of the special-color transformation.",
+          "evidence_groups": [
+            {
+              "group": "place_tile",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 261,
+              "cases_total": 261,
+              "scope": "Calls the original private OopPlaceTile through a documented staged forwarding wrapper. Covers both results of each color fallback and white-on-choice predicate, same/different element, and player protection. Dynamic-element stat allocation remains untested.",
+              "fields_matched": 2088,
+              "fields_total": 2088
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0426",
@@ -32508,9 +32643,54 @@
         "routine": "OopPlaceTile",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:426",
         "source_text": "if Board.Tiles[x][y].Element = tile.Element then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLC.PAS",
+          "tools/pascal-compat/compare-oop-place-tile.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Different-element targets and same-Door targets exercise replacement and in-place recoloring. See tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_place_tile"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile.out",
+            "size_bytes": 5682,
+            "sha256": "14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-261; all prior attribute bytes plus special-color, same-element, and protected-player routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 68270,
+            "sha256": "3e976c0b6379044f48f22a4333ef4a0c84439123e52575b986e5b3817cc9e9ec",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "Different-element targets and same-Door targets exercise replacement and in-place recoloring.",
+          "evidence_groups": [
+            {
+              "group": "place_tile",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 261,
+              "cases_total": 261,
+              "scope": "Calls the original private OopPlaceTile through a documented staged forwarding wrapper. Covers both results of each color fallback and white-on-choice predicate, same/different element, and player protection. Dynamic-element stat allocation remains untested.",
+              "fields_matched": 2088,
+              "fields_total": 2088
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0430",

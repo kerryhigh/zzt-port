@@ -405,6 +405,10 @@ function pascalSoundParse(input) {
   if (oopPlaceTileResult !== 0) throw new Error(`OOP place-tile check returned ${oopPlaceTileResult}`);
   console.log('ZZT-OOP tile placement: Pascal byte wrapping for white-on-choice colors matches across all 256 prior tile attribute bytes');
 
+  const oopPlaceTileCaptureResult = oopInstance.exports.run_oop_place_tile_capture_checks();
+  if (oopPlaceTileCaptureResult !== 0) throw new Error(`OOP place-tile capture check returned ${oopPlaceTileCaptureResult}`);
+  console.log('ZZT-OOP tile placement capture: 256 color bytes plus special-color, same-element, and player-protection routes match the direct expectations');
+
   const oopLineReaderResult = oopInstance.exports.run_oop_line_reader_checks();
   if (oopLineReaderResult !== 0) throw new Error(`OOP line-reader check returned ${oopLineReaderResult}`);
   console.log('ZZT-OOP line reader: lengths 0 through 255 and a 300-byte truncation preserve CR cursor positions');

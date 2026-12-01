@@ -26,6 +26,7 @@ CAPTURES = {
     "label_66655": ("build/runtime-compatibility/oop_label.wasm", 66655, "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301"),
     "errors_71911": ("build/runtime-compatibility/oop_errors.wasm", 71911, "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119"),
     "board_shoot_32272": ("build/runtime-compatibility/board_shoot.wasm", 32272, "29b3dada27b5769f9a4fafefd32f387000272aa137f39c789f09dea67c7c6633"),
+    "oop_place_tile_capture": ("build/runtime-compatibility/oop_label.wasm", 68270, "3e976c0b6379044f48f22a4333ef4a0c84439123e52575b986e5b3817cc9e9ec"),
 }
 
 GROUPS = {
@@ -84,6 +85,14 @@ GROUPS = {
         "subset": "cases 1-8; cardinal board-edge #PUT routes",
         "captures": ["label_62716"], "cases": (8, 8), "fields": (80, 80),
         "scope": "Accepted and rejected cardinal boundaries; valid target is empty/walkable, so the nested push-if-blocked route is false only.",
+    },
+    "place_tile": {
+        "probe": "OOPPLC.PAS", "comparator": "compare-oop-place-tile.js",
+        "output": "2026-12-01-e2-05-oop-place-tile.out",
+        "note": "2026-12-01-e2-05-oop-place-tile-differential.md",
+        "subset": "cases 1-261; all prior attribute bytes plus special-color, same-element, and protected-player routes",
+        "captures": ["oop_place_tile_capture"], "cases": (261, 261), "fields": (2088, 2088),
+        "scope": "Calls the original private OopPlaceTile through a documented staged forwarding wrapper. Covers both results of each color fallback and white-on-choice predicate, same/different element, and player protection. Dynamic-element stat allocation remains untested.",
     },
     "send": {
         "probe": "OOPSEND.PAS", "comparator": "compare-oop-send.js",
@@ -211,6 +220,10 @@ ROUTES = {
     400: (["change"], "Matching tile returns true during the complete #CHANGE map."),
     411: (["put", "change"], "Static SOLID placement over non-player targets; the player-protection branch is not separately targeted."),
     413: (["put", "change"], "SOLID uses its fixed ElementDefs color route."),
+    416: (["place_tile"], "All 256 target color bytes plus a nonzero incoming color exercise both outcomes of the first special-color fallback."),
+    419: (["place_tile"], "The 256-byte matrix and explicit zero/nonzero target colors exercise both outcomes of the fallback-to-white branch."),
+    422: (["place_tile"], "Door WHITE_ON_CHOICE and Solid CHOICE_ON_BLACK exercise both outcomes of the special-color transformation."),
+    426: (["place_tile"], "Different-element targets and same-Door targets exercise replacement and in-place recoloring."),
     430: (["put", "change"], "Static SOLID takes Cycle < 0; dynamic-element stat allocation remains unverified here."),
     449: (["if"], "Recursive NOT condition route."),
     452: (["if"], "ALLIGNED condition dispatch."),
@@ -264,6 +277,7 @@ def output(group: dict) -> dict:
     expected = {
         "2026-12-01-e2-05-oop-any.out": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
         "2026-12-01-e2-05-oop-bind-self.out": "c269d83df1cb8d74dd7fe763925d53221fc71990667999c8be7c34b4de158ef1",
+        "2026-12-01-e2-05-oop-place-tile.out": "14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7",
     }.get(group["output"])
     if expected and sha != expected:
         raise SystemExit(f"Oracle output hash changed for {path}: {sha}")
@@ -285,8 +299,8 @@ def main() -> None:
         for row in rows
         if row["source_location"].startswith(f"{OOP_SOURCE}:")
     }
-    if len(ROUTES) != 79:
-        raise SystemExit(f"Expected 79 frozen branch routes, got {len(ROUTES)}")
+    if len(ROUTES) != 83:
+        raise SystemExit(f"Expected 83 frozen branch routes, got {len(ROUTES)}")
 
     already_mapped = 0
     newly_mapped = 0
@@ -358,7 +372,7 @@ def main() -> None:
         newly_mapped += 1
 
     INVENTORY.write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Verified {already_mapped} existing rows and mapped {newly_mapped} additional frozen OOP branch rows; no Pascal or differential invocation added.")
+    print(f"Verified {already_mapped} existing rows and mapped {newly_mapped} additional frozen OOP branch rows from pinned artifacts; this updater ran no Pascal or comparator probes.")
 
 
 if __name__ == "__main__":

@@ -96,8 +96,8 @@ The latest clean-suite record dated 2026-11-29 reports 167 direct Turbo Pascal 5
 
 - [x] Direct parser probes include 775 word reads, 524 numeric reads, and 1,538 line reads; direct execution checks include 55 `#IF` outcomes, 42 named `#IF ANY` lookups, ten raw 21-byte flag slots, 24 `#GIVE`/`#TAKE` cases, 11 flow/movement snapshots, eight `#CHAR` cases, eight `#PUT` edge placements, and the full 1,497-cell `#CHANGE` map.
 - [x] Direct cases cover `#SEND` self/cross-object locks and duplicate targets, `#BIND` selectors and alias/reuse behavior, plus commands such as `#CYCLE`, `#END`, `#GO`, and tested tile/flag/counter paths.
-- [~] The source command/alias inventory is now complete and audited (122 token rows, six alias groups, nine error paths); E2-10 has ten integrated fixtures. The direction parser's 15 source branches are now mapped to existing D/DP evidence; error/cursor matrices, malformed/unterminated source, and 162 executable OOP branch rows remain unclassified.
-- [~] The source inventory is generated and audited; direct coverage for every OOP branch remains outstanding. Interacting scripts with real ticks are covered by the existing E2-10 F01-F10 corpus.
+- [~] The source command/alias inventory is complete and audited (122 token rows, six alias groups, nine error paths); E2-10 has ten integrated fixtures. The direction parser's 15 source branches are mapped to D/DP evidence. OOP error/cursor matrices and malformed/unterminated source remain open; 160/178 executable OOP branch rows now have direct D/DP route evidence, leaving 18 without it. The new OopPlaceTile probe compares all 256 destination color bytes plus special-color, same-element, and player-protection cases.
+- [~] Direct D/DP coverage for every OOP branch remains outstanding. Interacting scripts with real ticks are covered by the existing E2-10 F01-F10 corpus; the new OopPlaceTile routine probe adds no integrated fixture credit.
 
 ### Stats, heap, script data, and `#BIND` — [~]
 
