@@ -13,7 +13,7 @@ static int16_t destination_entry_y;
 static int16_t source_player_x;
 static int16_t source_player_y;
 static bool destination_player_at_edge;
-static int32_t board_edge_output[6][10];
+static int32_t board_edge_output[7][10];
 
 static void clear_test_state(void) {
 	unsigned char *bytes = (unsigned char *) &state;
@@ -44,7 +44,7 @@ uint32_t board_edge_output_ptr(void) {
 }
 
 int32_t board_edge_output_rows(void) {
-	return 6;
+	return 7;
 }
 
 int32_t board_edge_output_columns(void) {
@@ -150,6 +150,7 @@ static int invoke_edge_touch(int destination, bool player_at_edge, int16_t targe
 	zoo_e_board_edge_touch(&state, source_x + dx, source_y + dy, 0,
 		&state.input.delta_x, &state.input.delta_y);
 	if (player_at_edge) return 0;
+	if (state.call_stack.call == NULL) return 0;
 	if (state.call_stack.call != &call_storage) return 1;
 
 	// The engine pops the queued touch before resuming the production callback.
@@ -210,5 +211,14 @@ int run_board_edge_compat_checks(void) {
 	if (state.world.info.current_board != 1 || state.board.stats[0].x != 30
 		|| state.board.stats[0].y != 25 || state.input.delta_y != 0
 		|| transition_count != 1 || board_enter_count != 1 || board_change_count != 1) return 12;
+
+	if (invoke_edge_touch(ZOO_E_EMPTY, false, 0, 30, 1, 0, -1, 30, 25) != 0) return 13;
+	capture_board_edge_row(6);
+	if (state.world.info.current_board != 0 || state.board.stats[0].x != 30
+		|| state.board.stats[0].y != 1 || state.board.tiles[30][1].element != ZOO_E_PLAYER
+		|| state.input.delta_x != 0 || state.input.delta_y != -1
+		|| transition_count != 0 || board_enter_count != 0 || board_change_count != 0
+		|| state.board.info.start_player_x != 30 || state.board.info.start_player_y != 1
+		|| state.world.info.board_time_sec != 42) return 14;
 	return 0;
 }

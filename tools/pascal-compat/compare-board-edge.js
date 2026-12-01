@@ -7,7 +7,7 @@ if (!pascalPath || !wasmPath || !integratedWasmPath) {
   throw new Error('Usage: compare-board-edge.js <BOARDENT.OUT> <board_edge.wasm> <integrated_gameplay.wasm>');
 }
 
-const labels = ['edge-north', 'edge-south', 'edge-west', 'edge-east', 'edge-blocked', 'edge-existing-player'];
+const labels = ['edge-north', 'edge-south', 'edge-west', 'edge-east', 'edge-blocked', 'edge-existing-player', 'edge-no-neighbor'];
 const fieldNames = [
   'current board', 'player x', 'player y', 'tile at player', 'input delta x', 'input delta y',
   'board start x', 'board start y', 'board time seconds', 'paused',

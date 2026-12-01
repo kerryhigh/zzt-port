@@ -736,8 +736,8 @@ function pascalSoundParse(input) {
   }
   const actualBoardEdgeRows = integratedInstance.exports.integrated_board_edge_actual_output_rows();
   const actualBoardEdgeColumns = integratedInstance.exports.integrated_board_edge_actual_output_columns();
-  if (actualBoardEdgeRows !== 6 || actualBoardEdgeColumns !== 10) {
-    throw new Error(`Actual production board-edge replay emitted ${actualBoardEdgeRows}x${actualBoardEdgeColumns}; expected 6x10`);
+  if (actualBoardEdgeRows !== 7 || actualBoardEdgeColumns !== 10) {
+    throw new Error(`Actual production board-edge replay emitted ${actualBoardEdgeRows}x${actualBoardEdgeColumns}; expected 7x10`);
   }
-  console.log('Board edge: full production BoardChange, serialized board open/close, call-stack continuation, and BoardEnter ran across six routes');
+  console.log('Board edge: full production BoardChange, serialized board open/close, call-stack continuation, and BoardEnter ran across seven routes');
 })().catch(error => { console.error(error); process.exitCode = 99; });

@@ -55,11 +55,12 @@ begin
 	GamePaused := false;
 end;
 
-procedure RunEdge(labelText: string; sourceX, sourceY, dx, dy: integer);
+procedure RunEdge(labelText: string; sourceX, sourceY, dx, dy: integer; noNorthNeighbor: boolean);
 var
 	oldX, oldY: integer;
 begin
 	ReturnToSource;
+	if noNorthNeighbor then Board.Info.NeighborBoards[0] := 0;
 	oldX := Board.Stats[0].X;
 	oldY := Board.Stats[0].Y;
 	Board.Tiles[oldX][oldY].Element := E_EMPTY;
@@ -118,15 +119,16 @@ begin
 	SetDestinationBoard(4, 1, 12);
 	BoardChange(0);
 
-	RunEdge('edge-north', 30, 1, 0, -1);
-	RunEdge('edge-south', 30, 25, 0, 1);
-	RunEdge('edge-west', 1, 12, -1, 0);
-	RunEdge('edge-east', 60, 12, 1, 0);
+	RunEdge('edge-north', 30, 1, 0, -1, false);
+	RunEdge('edge-south', 30, 25, 0, 1, false);
+	RunEdge('edge-west', 1, 12, -1, 0, false);
+	RunEdge('edge-east', 60, 12, 1, 0, false);
 
 	ConfigureTarget(1, 30, 25, E_SOLID, false);
-	RunEdge('edge-blocked', 30, 1, 0, -1);
+	RunEdge('edge-blocked', 30, 1, 0, -1, false);
 	ConfigureTarget(1, 30, 25, E_EMPTY, true);
-	RunEdge('edge-existing-player', 30, 1, 0, -1);
+	RunEdge('edge-existing-player', 30, 1, 0, -1, false);
+	RunEdge('edge-no-neighbor', 30, 1, 0, -1, true);
 
 	Close(output);
 	WorldUnload;

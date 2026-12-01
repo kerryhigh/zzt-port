@@ -884,7 +884,8 @@
         "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
         "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
         "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
-        "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md",
+        "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-no-neighbor-branch.md"
       ],
       "oracle_output": {
         "files": [
@@ -950,9 +951,31 @@
           "full_transition_fields_matched": 60,
           "comparison_class": "D+DP",
           "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        },
+        "latest_board_edge_no_neighbor_recheck": {
+          "output": {
+            "path": "build/pascal-compat-board-edge/BOARDENT.OUT",
+            "bytes": 558,
+            "sha256": "073d3f1b2674d201bf9d174294bb717a7536b8c7a4d63e990c3f0d51e6f90e52"
+          },
+          "routes_matched": 7,
+          "routes_total": 7,
+          "callback_boundary_fields_matched": 70,
+          "callback_boundary_fields_total": 70,
+          "full_transition_fields_matched": 70,
+          "full_transition_fields_total": 70,
+          "direct_pascal_sessions": 1,
+          "direct_differential_invocations": 1,
+          "runtime_suite_exit_code": 0,
+          "comparison_class": "D+DP+S",
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-no-neighbor-branch.md",
+          "source_revision": "bdf4e3eaad6fe8e8c37d88b249343feefe46692e",
+          "source_tree_sha": "4ce175179a1bb7e88854d7fb2db8f8f409a00818",
+          "branch": "E2-04-BR-ELEMENTS-1236",
+          "false_route": "edge-no-neighbor"
         }
       },
-      "verification_result": "Partial: ElementStarTick 10/10 cases and 226/226 fields; ElementSlimeTick 5/5 and 200/200; ElementScrollTick 256/256 inputs and 512/512 values; ElementBoardEdgeTouch six routes match 60/60 callback-boundary plus 60/60 full-transition fields. Source-derived route maps are recorded for these selected callbacks, but the BoardEdgeTouch selected-neighbor false outcome and the remaining callback branch/default paths are still open. No callback-wide completion is claimed.",
+      "verification_result": "Partial: seven ElementBoardEdgeTouch routes match 70/70 callback-boundary fields and 70/70 fields through the actual production BoardChange/serialized BoardClose/Open/call-stack/stat-move/transition-draw/BoardEnter path. The selected-neighbor true/false outcomes are now represented, including the zero-neighbor no-transition route. The other element definitions/callback branches, Draw/cell-write contexts, integrated gameplay fixtures, and defaults remain outstanding. No callback-wide completion or E2-10 fixture credit is claimed.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -5733,7 +5756,8 @@
           "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
           "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
           "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
-          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-no-neighbor-branch.md"
         ],
         "oracle_output": {
           "path": "build/pascal-compat-verification/BOARDENT.OUT",
@@ -5744,10 +5768,32 @@
           "callback_boundary_fields_matched": 60,
           "full_transition_fields_matched": 60,
           "comparison_class": "D+DP",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "latest_no_neighbor_recheck": {
+            "output": {
+              "path": "build/pascal-compat-board-edge/BOARDENT.OUT",
+              "bytes": 558,
+              "sha256": "073d3f1b2674d201bf9d174294bb717a7536b8c7a4d63e990c3f0d51e6f90e52"
+            },
+            "routes_matched": 7,
+            "routes_total": 7,
+            "callback_boundary_fields_matched": 70,
+            "callback_boundary_fields_total": 70,
+            "full_transition_fields_matched": 70,
+            "full_transition_fields_total": 70,
+            "direct_pascal_sessions": 1,
+            "direct_differential_invocations": 1,
+            "runtime_suite_exit_code": 0,
+            "comparison_class": "D+DP+S",
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-no-neighbor-branch.md",
+            "source_revision": "bdf4e3eaad6fe8e8c37d88b249343feefe46692e",
+            "source_tree_sha": "4ce175179a1bb7e88854d7fb2db8f8f409a00818",
+            "branch": "E2-04-BR-ELEMENTS-1236",
+            "false_route": "edge-no-neighbor"
+          }
         },
         "evidence_class": "D+DP+S",
-        "verification_result": "Partial source-to-production mapping: six direct-Pascal routes match 60 callback-boundary fields and 60 fields through the actual production BoardChange/BoardEnter transition. The selected-neighbor false branch and other touch interactions remain open.",
+        "verification_result": "Partial source-to-production mapping: seven direct-Pascal routes now match 70 callback-boundary fields and 70 fields through the production BoardChange/BoardEnter transition. The selected-neighbor nonzero and zero outcomes are covered; other element callbacks, draw contexts, and default paths remain open.",
         "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths"
       },
       {
@@ -10790,9 +10836,10 @@
           "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
           "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
           "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
-          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-no-neighbor-branch.md"
         ],
-        "verification_result": "Partial: current production recheck matches six direct-Pascal routes at both callback boundary (60/60 fields) and full BoardChange/serialized BoardClose/Open/call-stack/stat-move/transition-draw/BoardEnter path (60/60 fields). Seven branch rows have source-derived route maps, but E2-04-BR-ELEMENTS-1236 has true routes only; a NeighborBoards[neighborId]=0 false route remains untested. No E2-10 fixture credit.",
+        "verification_result": "Partial: seven directly compiled-Pascal routes match 70/70 callback-boundary fields and 70/70 full-transition fields. The selected-neighbor zero case now covers the false route at E2-04-BR-ELEMENTS-1236; remaining callback branch/default and wider interaction coverage is open. No E2-10 fixture credit.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_board_edge_touch",
           "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change",
@@ -10844,7 +10891,29 @@
               "fields_total": 60
             }
           },
-          "branch_map_evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+          "branch_map_evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md",
+          "latest_no_neighbor_recheck": {
+            "output": {
+              "path": "build/pascal-compat-board-edge/BOARDENT.OUT",
+              "bytes": 558,
+              "sha256": "073d3f1b2674d201bf9d174294bb717a7536b8c7a4d63e990c3f0d51e6f90e52"
+            },
+            "routes_matched": 7,
+            "routes_total": 7,
+            "callback_boundary_fields_matched": 70,
+            "callback_boundary_fields_total": 70,
+            "full_transition_fields_matched": 70,
+            "full_transition_fields_total": 70,
+            "direct_pascal_sessions": 1,
+            "direct_differential_invocations": 1,
+            "runtime_suite_exit_code": 0,
+            "comparison_class": "D+DP+S",
+            "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-no-neighbor-branch.md",
+            "source_revision": "bdf4e3eaad6fe8e8c37d88b249343feefe46692e",
+            "source_tree_sha": "4ce175179a1bb7e88854d7fb2db8f8f409a00818",
+            "branch": "E2-04-BR-ELEMENTS-1236",
+            "false_route": "edge-no-neighbor"
+          }
         },
         "last_evidence_date": "2026-11-30"
       },
@@ -26373,9 +26442,10 @@
           "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
           "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
           "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
-          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-no-neighbor-branch.md"
         ],
-        "verification_result": "Partial branch map from D/DP state transitions plus S-derived source-route assignment. See source_derived_route_outcomes; the selected-neighbor branch has no false route in this matrix.",
+        "verification_result": "Both outcomes are exercised in the focused direct-Pascal/production replay: six nonzero neighbor routes and edge-no-neighbor with NeighborBoards[0]=0. Resulting state is D/DP; predicate-to-source-branch assignment is S-derived. This closes only this frozen branch route; E2-04-AC001 remains partial.",
         "source_derived_route_outcomes": {
           "true_case_names": [
             "edge-north",
@@ -26385,9 +26455,11 @@
             "edge-blocked",
             "edge-existing-player"
           ],
-          "false_case_names": [],
+          "false_case_names": [
+            "edge-no-neighbor"
+          ],
           "not_reached_case_names": [],
-          "source_derived_outcome": "All six controlled routes configure a nonzero selected NeighborBoards entry. The neighborId=0 arm is not included and remains unverified."
+          "source_derived_outcome": "The direct Pascal probe sets Board.Info.NeighborBoards[0] to zero for edge-no-neighbor. Reading the Pascal <> 0 condition maps that input to the false arm; the compiled trace preserves board 0, player position, delta, start position, and board time, and production call counters show no BoardChange/BoardEnter/transition."
         },
         "last_evidence_date": "2026-11-30"
       },

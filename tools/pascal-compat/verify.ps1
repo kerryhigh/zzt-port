@@ -33,7 +33,8 @@ param(
     [switch]$ScrollTouchOnly,
     [switch]$TextWindowLabelOnly,
     [switch]$TextWindowAppendOnly,
-    [switch]$TextWindowCloseOnly
+    [switch]$TextWindowCloseOnly,
+    [switch]$BoardEdgeOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -61,7 +62,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -662,6 +663,61 @@ if ($SoundParseOnly) {
         Pop-Location
     }
     Write-Host 'Focused SoundParse direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($BoardEdgeOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BOARDENT.PAS') -Destination (Join-Path $stageRoot 'BOARDENT.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine and focused BoardEdgeTouch probe.'
+    Invoke-DosboxSession 'BOARDENT' @(
+        'TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG',
+        'TPC.EXE /B /EBIN /UBIN BOARDENT.PAS > BOARDENT.LOG',
+        'BIN\BOARDENT.EXE'
+    ) '5000'
+    foreach ($logName in @('ENGINE.LOG', 'BOARDENT.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "Focused BoardEdgeTouch compile did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $boardEdgeOutput = Join-Path $stageRoot 'BOARDENT.OUT'
+    if (-not (Test-Path -LiteralPath $boardEdgeOutput -PathType Leaf)) {
+        throw "Focused BoardEdgeTouch probe did not write BOARDENT.OUT. See $stageRoot\BOARDENT.LOG."
+    }
+    $expectedBoardEdge = @(
+        'edge-north board 1 player 30 25 tile 4 delta 0 0 start 30 25 time 0 paused 0',
+        'edge-south board 2 player 30 1 tile 4 delta 0 0 start 30 1 time 0 paused 0',
+        'edge-west board 3 player 60 12 tile 4 delta 0 0 start 60 12 time 0 paused 0',
+        'edge-east board 4 player 1 12 tile 4 delta 0 0 start 1 12 time 0 paused 0',
+        'edge-blocked board 0 player 30 1 tile 4 delta 0 -1 start 30 1 time 42 paused 0',
+        'edge-existing-player board 1 player 30 25 tile 4 delta 0 0 start 30 25 time 0 paused 0',
+        'edge-no-neighbor board 0 player 30 1 tile 4 delta 0 -1 start 30 1 time 42 paused 0'
+    )
+    $actualBoardEdge = [IO.File]::ReadAllLines($boardEdgeOutput)
+    if ($actualBoardEdge.Count -ne $expectedBoardEdge.Count) {
+        throw "Focused BoardEdgeTouch probe wrote $($actualBoardEdge.Count) rows; expected $($expectedBoardEdge.Count)."
+    }
+    for ($i = 0; $i -lt $expectedBoardEdge.Count; $i++) {
+        if ($actualBoardEdge[$i] -cne $expectedBoardEdge[$i]) {
+            throw "BoardEdgeTouch Pascal row $i differs. Expected '$($expectedBoardEdge[$i])'; received '$($actualBoardEdge[$i])'."
+        }
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-board-edge.js' `
+            $boardEdgeOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\board_edge.wasm') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BoardEdgeTouch differential failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused BoardEdgeTouch Pascal, callback, and full-transition comparisons passed.'
     return
 }
 
@@ -3720,7 +3776,8 @@ $expectedOutputs = [ordered]@{
         'edge-west board 3 player 60 12 tile 4 delta 0 0 start 60 12 time 0 paused 0',
         'edge-east board 4 player 1 12 tile 4 delta 0 0 start 1 12 time 0 paused 0',
         'edge-blocked board 0 player 30 1 tile 4 delta 0 -1 start 30 1 time 42 paused 0',
-        'edge-existing-player board 1 player 30 25 tile 4 delta 0 0 start 30 25 time 0 paused 0'
+        'edge-existing-player board 1 player 30 25 tile 4 delta 0 0 start 30 25 time 0 paused 0',
+        'edge-no-neighbor board 0 player 30 1 tile 4 delta 0 -1 start 30 1 time 42 paused 0'
     )
     'BOARDIN.OUT' = @(
         'light start 12 19 time 0 hint 1 stats 0 message-length 0',

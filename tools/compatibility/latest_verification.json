@@ -2273,7 +2273,7 @@
     "other_suites": {
       "serializer": "Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open.",
       "highscore": "passed; shared LibZoo table code compared against 16 direct Pascal outputs (one save, eight load/reset, seven add); 256 source-derived model rows; five Android CP437 adapter assertions",
-      "runtime": "Passed on the tested shared-engine/tooling tree associated with local source commit 55a4d241814a136b79726fcc022f7489fc74f36b; tools/runtime-compat/verify.ps1 exited 0 after rebuilding the production WASM harnesses. The full clean Pascal runner also exited 0.",
+      "runtime": "Latest focused runtime compatibility suite passed on 2026-11-30 via tools/runtime-compat/verify.ps1 (exit 0) while checking the new seven-route BoardEdge production captures. This is not a full clean Pascal suite or E2-10 fixture run.",
       "android_compat": "Passed after shared-source revision 29522c73662c1e8b029fff23ba29d5fc01297769; powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1 exited 0; all 256 CP437 bytes, colors, blink phases, monochrome mapping, and DOS keyboard mapping passed.",
       "android_build": "Passed on source commit 05d15023eed608a0c4598fcb65456294ce821203; gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug; exit 0; 38 actionable tasks (7 executed, 31 up-to-date); CMake built arm64-v8a and x86_64. No device test. Non-fatal sandbox metrics-settings permission and Android SDK XML-version warnings did not prevent the build.",
       "windows_ctest": "Passed on source commit 05d15023eed608a0c4598fcb65456294ce821203; powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1; exit 0; Release x64 targets built; CTest 3/3 passed: Win32 engine I/O/80x25, sharp-bilinear integer/fractional scaling, and Pascal drum timing."
@@ -16902,7 +16902,8 @@
       "2026-11-30 E2-04 Star tick: the four existing tick snapshots plus three direct Turbo Pascal branch routes match production in 7/7 cases and 133/133 fields. All five frozen ElementStarTick branch rows at ELEMENTS.PAS:681-692 now have source-derived route mappings; the fixtures do not emit internal predicate values or push-call counts. Runtime suite exit 0. No acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md.",
       "2026-11-30 E2-04: expanded the frozen ElementStarTick matrix with Player-hit, successful Boulder push, and blocked Boulder push routes. Direct Pascal/production comparison passes 10/10 cases and 226/226 fields; five branch-site rows carry updated D/DP/source mappings. The initial Player-hit mismatch came from the controlled harness omitting BoardCreate's (0,0) BoardEdge and disappeared after setup alignment. No acceptance ID or blocker was closed; no clean-suite or E2-10 fixture credit.",
       "2026-11-30 E2-04: mapped frozen ElementStarDraw color branch 0673 using the existing direct-Pascal DRAWPRB output and one current production differential; 166/166 matrix rows and 512/512 production values match, with the Star partition at 9/9 rows and 18/18 character/color values. Source-derived routes preserve the 255-to-0 byte wrap. No new acceptance case, clean-suite, integrated fixture, or blocker-closure credit.",
-      "2026-11-30 E2-04: mapped frozen ElementDoorTouch key-presence branch 1103 from the existing two-session direct Pascal output and rechecked current production. Seventeen routes match; message fields 1054/1054, sound fields 272/272, full callback fields 391/391. AC002 moved pending to partial for this one handler; other required touch contexts remain open. No new acceptance case, integrated fixture, clean-suite, or blocker closure."
+      "2026-11-30 E2-04: mapped frozen ElementDoorTouch key-presence branch 1103 from the existing two-session direct Pascal output and rechecked current production. Seventeen routes match; message fields 1054/1054, sound fields 272/272, full callback fields 391/391. AC002 moved pending to partial for this one handler; other required touch contexts remain open. No new acceptance case, integrated fixture, clean-suite, or blocker closure.",
+      "2026-11-30 E2-04: compiled the missing ElementBoardEdgeTouch zero-neighbor route; seven direct Pascal routes match 70/70 callback fields and 70/70 actual-transition fields. The NeighborBoards[0]=0 false route preserves board/player/delta/time and issues no transition; predicate-to-branch mapping is source-derived. The focused runner and full runtime compatibility suite exited 0. No acceptance ID, E2-10 fixture, clean-suite, or blocker-closure credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -18216,6 +18217,99 @@
       ],
       "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md",
       "coverage_limitation": "Six routes all use nonzero neighbor-board entries; E2-04-BR-ELEMENTS-1236 has no false route. No zero-neighbor case, new Pascal session, E2-10 fixture, clean-suite credit, acceptance case, or blocker closure."
+    },
+    "board_edge_no_neighbor_branch_cross_reference": {
+      "date": "2026-11-30",
+      "result": "passed_direct_compiled_pascal_zero_neighbor_route_and_current_production_differentials",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "acceptance_case_status": "partial_remains_partial",
+      "branch_site": "E2-04-BR-ELEMENTS-1236",
+      "evidence_class": "D+DP+S",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_reused": false,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_scopes": 2,
+      "differential_exit_code": 0,
+      "routes_matched": 7,
+      "routes_total": 7,
+      "callback_boundary_fields_matched": 70,
+      "callback_boundary_fields_total": 70,
+      "full_transition_fields_matched": 70,
+      "full_transition_fields_total": 70,
+      "runtime_suite_command": ".\\tools\\runtime-compat\\verify.ps1",
+      "runtime_suite_exit_code": 0,
+      "zero_neighbor_route": {
+        "case": "edge-no-neighbor",
+        "configured_input": "Board.Info.NeighborBoards[0] := 0",
+        "pascal_output": "edge-no-neighbor board 0 player 30 1 tile 4 delta 0 -1 start 30 1 time 42 paused 0",
+        "production_board_change_calls": 0,
+        "production_board_enter_calls": 0,
+        "production_transition_draw_calls": 0
+      },
+      "source_derived_route_outcomes": {
+        "true_case_names": [
+          "edge-north",
+          "edge-south",
+          "edge-west",
+          "edge-east",
+          "edge-blocked",
+          "edge-existing-player"
+        ],
+        "false_case_names": [
+          "edge-no-neighbor"
+        ],
+        "not_reached_case_names": [],
+        "note": "The compiled trace emits state but not a predicate bit; mapping zero input to the <> 0 false arm is source-derived."
+      },
+      "pascal_output": {
+        "path": "build/pascal-compat-board-edge/BOARDENT.OUT",
+        "bytes": 558,
+        "sha256": "073d3f1b2674d201bf9d174294bb717a7536b8c7a4d63e990c3f0d51e6f90e52",
+        "probe": "tools/pascal-compat/BOARDENT.PAS",
+        "probe_sha256": "f10bdebcbe41d7e9a68fc461b374a5faf45bdf6574b02db7cb3f96fa592cd35e",
+        "engine_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "source_revision": "bdf4e3eaad6fe8e8c37d88b249343feefe46692e",
+        "source_tree_sha": "4ce175179a1bb7e88854d7fb2db8f8f409a00818"
+      },
+      "production_captures": {
+        "callback_boundary": {
+          "path": "build/runtime-compatibility/board_edge.wasm",
+          "bytes": 8636,
+          "sha256": "13e1e7dbcf29f76113ce9cf2627ee992b028d2ca1d8f130f962dd542fa418174",
+          "harness_sha256": "38582512f9f4998e32023c32252c5332124e0347a957324a997ba5e4c8db08b5"
+        },
+        "full_transition": {
+          "path": "build/runtime-compatibility/integrated_gameplay.wasm",
+          "bytes": 150056,
+          "sha256": "90845fdb140077ca2d3f358520dbd1c11d8b6d18d0385dfe899c908730fc469c",
+          "harness_sha256": "ae53c457da3d499fce9d827bf816cd1ab5f38fcb484c925e84971b407c095e2f"
+        }
+      },
+      "comparator_sha256": "8d05cfb6f8159259a74ec114a6eff3300962e88702741a9489eddd4e95185539",
+      "runner_sha256": "ba8332f4e5d33d44d7d10925faa8c3c4b44c3889854130ef86134890245d391e",
+      "integrated_harness_run_sha256": "d360f31379b359014546f61e94a95b3d9efe7157c2523adafad601b4c555b585",
+      "production_source_hashes": {
+        "zoo_elements.c": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747",
+        "zoo_game.c": "17757078359757b6de4335da04758d66bd36760e5f4f52e1d82df33cc91275a6",
+        "zoo_game_io.c": "95394f82d31869cc5fa764fef440ab25683d50e816864dffa8d5039b4b193c4d"
+      },
+      "toolchain": {
+        "turbo_pascal": "Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_file_version": "2026.10.01; SHA-256 b8d6a5d0fb7c6c3bb4ce18bb3e306eed77f0865b898e262322ac94c7d11971d3"
+      },
+      "focused_command": ".\\tools\\pascal-compat\\verify.ps1 -BoardEdgeOnly -DosboxExecutable 'C:\\Users\\Kerry\\Downloads\\MallVR_v0.13.2_Loader\\MallVR_v0.13.2_Loader\\engine\\dosbox-x.exe'",
+      "new_unique_acceptance_cases": 0,
+      "acceptance_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "release_blockers_closed": 0,
+      "recheck_source_revision": "bdf4e3eaad6fe8e8c37d88b249343feefe46692e",
+      "recheck_source_tree_sha": "4ce175179a1bb7e88854d7fb2db8f8f409a00818",
+      "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-no-neighbor-branch.md",
+      "limitation": "Focused callback/transition coverage only. No E2-10 fixture credit; no full clean-suite rerun; AC001 and E2-04 remain partial."
     }
   }
 }

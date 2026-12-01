@@ -261,7 +261,7 @@ static int32_t integrated_f10_bad_world_load_result_value;
 static zoo_high_score_table integrated_f10_high_score_table;
 static uint8_t integrated_f10_high_score_save_bytes[ZOO_HIGH_SCORE_TABLE_BYTES];
 #ifdef ZZT_INTEGRATED_GAMEPLAY_ONLY
-static int32_t integrated_board_edge_actual_output[6][10];
+static int32_t integrated_board_edge_actual_output[7][10];
 #endif
 static bool integrated_gameplay_initial_paused = true;
 static uint16_t integrated_gameplay_post_loop_key_pressed;
@@ -9006,6 +9006,13 @@ int32_t run_integrated_board_edge_actual_transition_checks(void) {
 	if (result != 0) return 44 + result;
 	result = integrated_board_edge_run_route(5, 30, 1, 0, -1);
 	if (result != 0) return 48 + result;
+	zoo_board_change(&state, 0);
+	if (state.error_value != 0) return 52;
+	state.board.info.neighbor_boards[0] = 0;
+	result = zoo_board_close(&state);
+	if (result != 0) return 53;
+	result = integrated_board_edge_run_route(6, 30, 1, 0, -1);
+	if (result != 0) return 54 + result;
 	return 0;
 }
 
@@ -9014,7 +9021,7 @@ uint32_t integrated_board_edge_actual_output_ptr(void) {
 }
 
 int32_t integrated_board_edge_actual_output_rows(void) {
-	return 6;
+	return 7;
 }
 
 int32_t integrated_board_edge_actual_output_columns(void) {
