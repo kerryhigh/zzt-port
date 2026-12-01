@@ -2305,7 +2305,7 @@
       "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.",
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
-    "recent_progress": "2026-12-02: direct Pascal and production comparisons matched two #BIND alias/AddStat reuse traces (344/344 fields); runtime suite passed. E2-06 remains open; no acceptance case closure, integrated replay credit, or clean-suite credit.",
+    "recent_progress": "2026-12-02: direct Pascal and production comparisons matched two #BIND alias/AddStat reuse traces (344/344 fields); runtime suite passed. Byte inspection corrected the oracle record separator to DOS CRLF (0D 0A); result hashes and comparisons are unchanged. E2-06 remains open.",
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -19947,10 +19947,11 @@
           "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
           "size_bytes": 513,
           "line_count": 5,
-          "raw_record_separator": "0D 0D 0A",
+          "raw_record_separator": "0D 0A",
           "sha256": "699FB61629BD3B4632707F47D497E00682790846BA740DAE402779EBB904A1C4",
           "repeat_sessions": 2,
-          "repeat_output_identical": true
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
         },
         "production_capture": {
           "path": "build/runtime-compatibility/oop_movement.wasm",
@@ -20191,7 +20192,8 @@
       "2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.",
       "2026-12-01: shared LibZoo source/header built for Windows Release x64 (CTest 3/3) and Android assembleDebug (exit 0) after the SoundParse changes; no physical device/emulator smoke was performed.",
       "2026-12-02 E2-08-AC003: extended the existing direct Scroll-touch probe to compare its full logical SoundParse queue; 2/2 routes, 522/522 queue fields, 40/40 active bytes, and repeated Pascal output matched. AC003 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
-      "2026-12-02 E2-06: two fresh compiled-Pascal #BIND alias/AddStat traces were byte-identical and matched production in 344/344 fields; runtime suite passed. AC003/AC004 are partial only; no integrated fixture, clean-suite credit, or blocker closure."
+      "2026-12-02 E2-06: two fresh compiled-Pascal #BIND alias/AddStat traces were byte-identical and matched production in 344/344 fields; runtime suite passed. AC003/AC004 are partial only; no integrated fixture, clean-suite credit, or blocker closure.",
+      "2026-12-02 E2-06 evidence correction: byte inspection confirms the 513-byte direct Pascal capture uses five DOS CRLF separators (0D 0A), not CRCRLF. The oracle hash and 344/344 D/DP comparison are unchanged."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

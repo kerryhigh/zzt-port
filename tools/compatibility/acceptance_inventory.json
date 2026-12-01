@@ -2174,10 +2174,11 @@
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
         "size_bytes": 513,
         "line_count": 5,
-        "raw_record_separator": "0D 0D 0A",
+        "raw_record_separator": "0D 0A",
         "sha256": "699FB61629BD3B4632707F47D497E00682790846BA740DAE402779EBB904A1C4",
         "repeat_sessions": 2,
-        "repeat_output_identical": true
+        "repeat_output_identical": true,
+        "line_endings": "DOS CRLF"
       },
       "verification_result": "Partial D/DP: this single controlled #BIND alias followed by AddStat reuse trace matched 172/172 fields against production in each of two fresh direct Pascal runs (344/344 total). Stat fields/order, five logical alias relations, destination tile, and 27 bytes exposed by each of four stats matched. Other required allocation histories and stat operations remain unverified.",
       "required_evidence_classes": [
@@ -2214,10 +2215,11 @@
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
         "size_bytes": 513,
         "line_count": 5,
-        "raw_record_separator": "0D 0D 0A",
+        "raw_record_separator": "0D 0A",
         "sha256": "699FB61629BD3B4632707F47D497E00682790846BA740DAE402779EBB904A1C4",
         "repeat_sessions": 2,
-        "repeat_output_identical": true
+        "repeat_output_identical": true,
+        "line_endings": "DOS CRLF"
       },
       "verification_result": "Partial D/DP: the selected allocation trace was repeated in two fresh Turbo Pascal/DOSBox-X sessions and the 513-byte outputs were identical; each was compared in a fresh production execution and matched 172/172 fields. This does not repeat the full required allocation trace matrix or establish allocator invariance for unmeasured histories.",
       "required_evidence_classes": [
