@@ -17190,6 +17190,88 @@
         "published_tree_sha": "a62ac7a1d868d26350949f54ed9c3a1378bc0ef7",
         "remote_parent": "d3cf31ea819ad42c598caae11d34d794a98fc9aa",
         "publication_method": "Connected @GitHub integration: nine changed blobs and the resulting tree matched the local commit exactly; main advanced by expected-SHA fast-forward. The progress report and evidence file were fetched successfully."
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-flags-cross-reference",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #SET, #CLEAR, #END and flag lookup",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "flag_lookup_values_matched": 7,
+        "flag_lookup_values_total": 7,
+        "flag_bytes_matched": 420,
+        "flag_bytes_total": 420,
+        "fields_matched": 427,
+        "fields_total": 427,
+        "output_rows_matched": 22,
+        "output_rows_total": 22,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "command": "node tools/pascal-compat/compare-oop-flags.js build/pascal-compat-verification/OOPFLAGS.OUT build/runtime-compatibility/oop_label.wasm",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out",
+          "bytes": 1724,
+          "sha256": "7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683",
+          "pinned_exact_bytes": true,
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "local_revision_reviewed": "75df7c0899c834a8fcf999ea453e4f87ccca17e2",
+        "local_tree_reviewed": "fadddb2039f12b053551b81833cb1e1d00aa7abb",
+        "clean_suite_record": "2026-11-29-c785d2a-clean-suite",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md",
+        "limitation": "The shared probe compares two flag maps, 420 length/data bytes, and seven lookup results. It maps only SET, CLEAR, and END on those fixtures; malformed or empty flag names and remaining OopExecute behaviors remain open.",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPFLAGS.PAS": "a21b54ea37061546bf674be5c5780a7829842b05afce77a50f5ef6001cfbc4e2",
+          "compare-oop-flags.js": "a4be64b065e309677db3855596a5bea93e209f404fb7e1482d2a41f21e822640"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 direct output reused; not invoked for this recheck",
+          "dosbox_x": "2026.10.01 direct output reused; not invoked for this recheck",
+          "node": "v22.19.0",
+          "runtime_compatibility": "full suite exit 0 on 2026-11-30 direction differential build"
+        },
+        "source_inventory_audit": {
+          "command": "python tools/compatibility/audit_oop_dispatch_inventory.py",
+          "exit_code": 0,
+          "inventory_revision": "engine-2.0-initial-freeze-correction-1",
+          "top_level_acceptance_cases": 54,
+          "acceptance_case_ids_changed": [],
+          "oop_token_rows_with_D_and_DP": 100,
+          "oop_token_rows_with_S": 100,
+          "oop_token_rows_total": 122,
+          "oop_alias_groups_with_D_and_DP": 6,
+          "oop_alias_groups_total": 6,
+          "oop_error_paths_with_D_and_DP": 9,
+          "oop_error_paths_total": 9
+        }
       }
     ],
     "clean_verification_runs": [
@@ -17349,7 +17431,8 @@
       "2026-11-30 E2-05: compiled OOPERR.PAS and compared all nine OopError call paths against the real LibZoo OOP/message/sound routines; 9/9 cases and 144/144 stable fields match, including exact message and queued sound bytes. The runtime compatibility suite passed. PIT playback position and malformed #CHANGE uninitialized local tile mutations remain documented exclusions; no acceptance ID, E2-10 fixture, or blocker was closed. Published exact-tree mirror 1dae3a650d40ba651a4a84f60e2faed97283384d on kerryhigh/zzt-port main.",
       "2026-11-30 E2-05: compiled and compared all 19 frozen #WALK direction words across 28 direct Pascal cases and 420 stable fields; the complete runtime compatibility suite passed. Published exact-tree mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 on kerryhigh/zzt-port main. No acceptance IDs, E2-10 fixtures, clean-suite credit, or blocker closures were added.",
       "2026-12-01 E2-05: reused the clean-run 24-case #GIVE/#TAKE Pascal counter matrix and matched 24/24 cases, 72/72 fields against current production. Mapped eight existing token rows and the GIVE/TAKE alias group; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror a165d40fa9f6598076c92bd8d92627e856cad9ed on kerryhigh/zzt-port main.",
-      "2026-12-01 provenance correction: mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 has an incorrect abbreviated local-source reference in its commit message; the exact local code commit is ee2c24537676f906924c4cc7e3ba49effebdec23 and its tree matches exactly. Remote history is preserved."
+      "2026-12-01 provenance correction: mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 has an incorrect abbreviated local-source reference in its commit message; the exact local code commit is ee2c24537676f906924c4cc7e3ba49effebdec23 and its tree matches exactly. Remote history is preserved.",
+      "2026-12-01 E2-05: reused the clean-run 22-row OOPFLAGS Pascal capture; current production matched both ten-slot flag maps, seven lookups, and 427 compared values. Mapped existing SET/CLEAR/END token rows; no new Pascal session, acceptance ID, integrated fixture, or blocker closure."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

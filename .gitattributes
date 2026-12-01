@@ -3,6 +3,7 @@
 *.PAS -text
 tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out -text whitespace=cr-at-eol
 *.PAS whitespace=-blank-at-eol,-blank-at-eof
 *.ZZT -text

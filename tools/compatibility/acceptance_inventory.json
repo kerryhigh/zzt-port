@@ -36783,9 +36783,39 @@
             "source_text": "end else if OopWord = 'CLEAR' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLAGS.PAS#first_map_duplicate_clear_and_noop",
+          "tools/runtime-compat/oop_label.c#run_oop_flag_state_capture_checks",
+          "tools/pascal-compat/compare-oop-flags.js"
+        ],
+        "verification_result": "Reused direct Pascal flag-map output and matched the current production flag maps, lookups, and short-string bytes; this token is exercised by the named fixture routes.",
+        "probe_cases": [
+          "first_map_duplicate_clear_and_noop"
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute; WorldSetFlag/WorldClearFlag",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out",
+          "bytes": 1724,
+          "sha256": "7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "evidence_run": "2026-11-29-c785d2a-clean-suite",
+          "shared_flag_maps": 2,
+          "lookup_values": 7,
+          "fields_matched": 427,
+          "fields_configured": 427
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-CONTACT",
@@ -36994,9 +37024,40 @@
             "source_text": "end else if OopWord = 'END' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLAGS.PAS#terminate_first_flag_script, terminate_full_table_script",
+          "tools/runtime-compat/oop_label.c#run_oop_flag_state_capture_checks",
+          "tools/pascal-compat/compare-oop-flags.js"
+        ],
+        "verification_result": "Reused direct Pascal flag-map output and matched the current production flag maps, lookups, and short-string bytes; this token is exercised by the named fixture routes.",
+        "probe_cases": [
+          "terminate_first_flag_script",
+          "terminate_full_table_script"
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute; WorldSetFlag/WorldClearFlag",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out",
+          "bytes": 1724,
+          "sha256": "7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "evidence_run": "2026-11-29-c785d2a-clean-suite",
+          "shared_flag_maps": 2,
+          "lookup_values": 7,
+          "fields_matched": 427,
+          "fields_configured": 427
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-ENDGAME",
@@ -37917,9 +37978,40 @@
             "source_text": "end else if OopWord = 'SET' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLAGS.PAS#first_empty_slot_and_case_insensitive_duplicate, full_table_last_slot_overwrite",
+          "tools/runtime-compat/oop_label.c#run_oop_flag_state_capture_checks",
+          "tools/pascal-compat/compare-oop-flags.js"
+        ],
+        "verification_result": "Reused direct Pascal flag-map output and matched the current production flag maps, lookups, and short-string bytes; this token is exercised by the named fixture routes.",
+        "probe_cases": [
+          "first_empty_slot_and_case_insensitive_duplicate",
+          "full_table_last_slot_overwrite"
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute; WorldSetFlag/WorldClearFlag",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out",
+          "bytes": 1724,
+          "sha256": "7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "evidence_run": "2026-11-29-c785d2a-clean-suite",
+          "shared_flag_maps": 2,
+          "lookup_values": 7,
+          "fields_matched": 427,
+          "fields_configured": 427
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-SHOOT",

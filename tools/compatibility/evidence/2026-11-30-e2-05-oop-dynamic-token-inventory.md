@@ -10,6 +10,8 @@ The 19 direction words in this inventory now have direct compiled-Pascal and pro
 
 All six frozen literal alias groups are now mapped to direct evidence: the five cardinal/idle direction pairs from `OOPDIR.PAS` and the `GIVE`/`TAKE` command pair from the existing 24-case `OOPGIV.PAS` counter matrix. The latter reuses the clean-run Pascal output and passes a current 24-case production comparison; details and the pinned output are in [`2026-12-01-e2-05-oop-give-take-counter-cross-reference.md`](2026-12-01-e2-05-oop-give-take-counter-cross-reference.md).
 
+The existing `OOPFLAGS.PAS` map also directly exercises the `SET`, `CLEAR`, and `END` command tokens; its current production comparison is recorded in [`2026-12-01-e2-05-oop-flags-cross-reference.md`](2026-12-01-e2-05-oop-flags-cross-reference.md).
+
 The untouched reconstructed source files are identified by `tools/compatibility/reference_source_hashes.sha256`. Relevant hashes are:
 
 | Pascal source | SHA-256 |
