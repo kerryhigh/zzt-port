@@ -224,6 +224,7 @@ Scope note: `GamePrintRegisterMessage` is called by `ZZT.PAS` after `SoundUninst
 - [ ] Retain existing direct parser counts and edge tests; add missing command branches, not redundant copies of passing probes.
 - [ ] Run scripts with multiple interacting objects and real cycles in E2-10.
 - [x] Directly compile and compare all nine existing `OopError` call sites. The deterministic comparison covers exact messages, parser position, `DataPos`, object/message-timer stats, and error sound queue bytes; see [the focused OOP error evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md). Failed-tile `#CHANGE` board mutations that depend on unseeded Pascal stack residue remain governed by the nondeterminism row above.
+- [x] Directly compile and compare the 19 source direction words through 28 `#WALK` cases and 420 stable state fields; see [the OOP direction alias differential](tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md). Command dispatch and broader parser compatibility remain open.
 - **Pass:** 100% of the source command/alias dispatch inventory has direct Pascal coverage and a production comparison; all source-defined error/edge paths are represented; no unclassified command remains.
 
 ### E2-06 — Stat operations, heap, text-window allocations, and `#BIND` — [~]

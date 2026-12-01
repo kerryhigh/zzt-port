@@ -36679,9 +36679,28 @@
             "source_text": "end else if (OopWord = 'CCW') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          22,
+          28
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-CHANGE",
@@ -36795,9 +36814,29 @@
             "source_text": "end else if (OopWord = 'CW') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          21,
+          26,
+          27
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-CYCLE",
@@ -36846,9 +36885,27 @@
             "source_text": "end else if (OopWord = 'E') or (OopWord = 'EAST') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          5
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-EAST",
@@ -36863,9 +36920,32 @@
             "source_text": "end else if (OopWord = 'E') or (OopWord = 'EAST') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          6,
+          21,
+          22,
+          23,
+          24,
+          27
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-END",
@@ -36966,9 +37046,27 @@
             "source_text": "end else if (OopWord = 'FLOW') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          11
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-GEMS",
@@ -37051,9 +37149,27 @@
             "source_text": "end else if (OopWord = 'I') or (OopWord = 'IDLE') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          9
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-IDLE",
@@ -37074,9 +37190,27 @@
             "source_text": "end else if OopWord = 'IDLE' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          10
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-IF",
@@ -37125,9 +37259,27 @@
             "source_text": "if (OopWord = 'N') or (OopWord = 'NORTH') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          1
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-NORTH",
@@ -37142,9 +37294,28 @@
             "source_text": "if (OopWord = 'N') or (OopWord = 'NORTH') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          2,
+          28
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-NOT",
@@ -37213,9 +37384,28 @@
             "source_text": "end else if (OopWord = 'OPP') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          25,
+          26
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-PLAY",
@@ -37298,9 +37488,28 @@
             "source_text": "end else if (OopWord = 'RND') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          15,
+          16
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-RNDNE",
@@ -37315,9 +37524,28 @@
             "source_text": "end else if (OopWord = 'RNDNE') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          19,
+          20
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-RNDNS",
@@ -37332,9 +37560,28 @@
             "source_text": "end else if (OopWord = 'RNDNS') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          17,
+          18
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-RNDP",
@@ -37349,9 +37596,29 @@
             "source_text": "end else if (OopWord = 'RNDP') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          23,
+          24,
+          27
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-S",
@@ -37366,9 +37633,27 @@
             "source_text": "end else if (OopWord = 'S') or (OopWord = 'SOUTH') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          3
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-SCORE",
@@ -37400,9 +37685,29 @@
             "source_text": "end else if (OopWord = 'SEEK') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          12,
+          13,
+          14
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-SEND",
@@ -37468,9 +37773,28 @@
             "source_text": "end else if (OopWord = 'S') or (OopWord = 'SOUTH') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          4,
+          26
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-TAKE",
@@ -37610,9 +37934,27 @@
             "source_text": "end else if (OopWord = 'W') or (OopWord = 'WEST') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          7
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-WALK",
@@ -37644,9 +37986,27 @@
             "source_text": "end else if (OopWord = 'W') or (OopWord = 'WEST') then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
+          "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "case_ids": [
+          8
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+        "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-OOP-WORD-ZAP",

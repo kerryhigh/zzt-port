@@ -6,6 +6,8 @@ The original frozen OOP word inventory contained 58 literal `OopWord` comparison
 
 The corrected inventory has 122 OOP token rows: 58 literal comparisons, 54 element-table IDs (42 normalized names and 12 empty names), seven color names, and three special `#BIND` selectors. It separately records all nine `OopError` call sites and audits the six source literal alias groups. Stable row IDs use element IDs or token names; source changes that alter this finite set fail `audit_oop_dispatch_inventory.py` until explicitly reviewed. `inventory_revision` is `engine-2.0-initial-freeze-correction-1`.
 
+The 19 direction words in this inventory now have direct compiled-Pascal and production evidence. A pinned 28-case `#WALK` matrix compares 420 stable fields across all cardinal and idle aliases, `FLOW`, `SEEK`, seeded random directions, and nested `CW`/`CCW`/`RNDP`/`OPP` operations. This updates existing word rows only; it adds no acceptance ID or integrated fixture. See [`2026-11-30-e2-05-oop-directions.md`](2026-11-30-e2-05-oop-directions.md).
+
 The untouched reconstructed source files are identified by `tools/compatibility/reference_source_hashes.sha256`. Relevant hashes are:
 
 | Pascal source | SHA-256 |

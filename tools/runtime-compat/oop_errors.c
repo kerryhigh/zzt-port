@@ -116,10 +116,107 @@ char *strstr(const char *text, const char *pattern) {
 
 #define OOP_ERROR_CASE_COUNT 9
 #define OOP_ERROR_ROW_SIZE (16 + ZOO_LEN_MESSAGE)
+#define OOP_DIRECTION_CASE_COUNT 28
+#define OOP_DIRECTION_ROW_SIZE 15
 
 static zoo_state test_state;
 static zoo_video_driver test_video;
 static int32_t oop_error_outputs[OOP_ERROR_CASE_COUNT * OOP_ERROR_ROW_SIZE];
+static int16_t oop_direction_outputs[OOP_DIRECTION_CASE_COUNT * OOP_DIRECTION_ROW_SIZE];
+
+static int16_t production_direction_random(zoo_state *state, int16_t max) {
+	return zoo_random_next(&state->random_seed, max);
+}
+
+static void reset_oop_direction_case(const char *source, uint32_t seed,
+	int16_t step_x, int16_t step_y, int16_t player_x, int16_t player_y,
+	int16_t energizer_ticks) {
+	memset(&test_state, 0, sizeof(test_state));
+	test_state.func_random = production_direction_random;
+	test_state.random_seed = seed;
+	test_state.world.info.health = 10;
+	test_state.world.info.energizer_ticks = energizer_ticks;
+	test_state.board.stat_count = 1;
+	test_state.board.stats[0].x = player_x;
+	test_state.board.stats[0].y = player_y;
+	test_state.board.stats[1].x = 10;
+	test_state.board.stats[1].y = 10;
+	test_state.board.stats[1].cycle = 1;
+	test_state.board.stats[1].p2 = 0;
+	test_state.board.stats[1].step_x = step_x;
+	test_state.board.stats[1].step_y = step_y;
+	test_state.board.stats[1].under.element = ZOO_E_EMPTY;
+	test_state.board.stats[1].under.color = 0x70;
+	test_state.board.stats[1].data = (char *) source;
+	test_state.board.stats[1].data_len = (int16_t) strlen(source);
+	test_state.board.tiles[10][10].element = ZOO_E_OBJECT;
+	test_state.board.tiles[10][10].color = 0x0F;
+}
+
+static void capture_oop_direction_case(int case_id, int16_t position) {
+	int16_t *out = &oop_direction_outputs[case_id * OOP_DIRECTION_ROW_SIZE];
+	const zoo_stat *stat = &test_state.board.stats[1];
+	out[0] = case_id + 1;
+	out[1] = position;
+	out[2] = stat->data_pos;
+	out[3] = stat->step_x;
+	out[4] = stat->step_y;
+	out[5] = stat->cycle;
+	out[6] = stat->p2;
+	out[7] = stat->x;
+	out[8] = stat->y;
+	out[9] = (int16_t) (test_state.random_seed & 0xFFFFU);
+	out[10] = (int16_t) ((test_state.random_seed >> 16) & 0xFFFFU);
+	out[11] = test_state.world.info.energizer_ticks;
+	out[12] = test_state.board.stats[0].x;
+	out[13] = test_state.board.stats[0].y;
+	out[14] = stat->data_len;
+}
+
+uint32_t oop_direction_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_direction_outputs;
+}
+
+int32_t run_oop_direction_alias_checks(void) {
+	static const char *sources[OOP_DIRECTION_CASE_COUNT] = {
+		"#WALK N\r", "#WALK NORTH\r", "#WALK S\r", "#WALK SOUTH\r",
+		"#WALK E\r", "#WALK EAST\r", "#WALK W\r", "#WALK WEST\r",
+		"#WALK I\r", "#WALK IDLE\r", "#WALK FLOW\r",
+		"#WALK SEEK\r", "#WALK SEEK\r", "#WALK SEEK\r",
+		"#WALK RND\r", "#WALK RND\r",
+		"#WALK RNDNS\r", "#WALK RNDNS\r",
+		"#WALK RNDNE\r", "#WALK RNDNE\r",
+		"#WALK CW EAST\r", "#WALK CCW EAST\r",
+		"#WALK RNDP EAST\r", "#WALK RNDP EAST\r",
+		"#WALK OPP EAST\r", "#WALK CW OPP SOUTH\r",
+		"#WALK RNDP CW EAST\r", "#WALK CCW NORTH\r"
+	};
+	static const uint32_t seeds[OOP_DIRECTION_CASE_COUNT] = {
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0,
+		0, 2, 0, 2, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0
+	};
+	static const int16_t step_x[OOP_DIRECTION_CASE_COUNT] = {
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+	};
+	static const int16_t step_y[OOP_DIRECTION_CASE_COUNT] = {
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0,
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+	};
+	static const int16_t energizer[OOP_DIRECTION_CASE_COUNT] = {
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+	};
+	int case_id;
+	for (case_id = 0; case_id < OOP_DIRECTION_CASE_COUNT; case_id++) {
+		int16_t position = 0;
+		reset_oop_direction_case(sources[case_id], seeds[case_id], step_x[case_id],
+			step_y[case_id], 5, 7, energizer[case_id]);
+		zoo_oop_execute(&test_state, 1, &position, "Direction alias probe");
+		capture_oop_direction_case(case_id, position);
+	}
+	return 0;
+}
 
 static int32_t run_oop_error_case(int case_id, const char *source) {
 	int16_t position = 0;

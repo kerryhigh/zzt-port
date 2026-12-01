@@ -2,6 +2,7 @@ param(
     [string]$PascalToolchain = 'build\pascal-compat-run\Z',
     [string]$DosboxExecutable,
     [switch]$OopErrorsOnly,
+    [switch]$OopDirectionsOnly,
     [switch]$SoundQueueOnly,
     [switch]$SoundParseOnly,
 	[switch]$DefaultCallbacksOnly,
@@ -63,7 +64,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } else { 'pascal-compat-verification' }
+$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -649,6 +650,61 @@ if ($OopErrorsOnly) {
         Pop-Location
     }
     Write-Host 'Focused OOP error-path direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($OopDirectionsOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPDIR.PAS') -Destination (Join-Path $stageRoot 'OOPDIR.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine and direct OOP direction-alias probe.'
+    Invoke-DosboxSession 'OOPDIR-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    Invoke-DosboxSession 'OOPDIR-COMPILE-RUN' @(
+        'TPC.EXE /B /EBIN /UBIN OOPDIR.PAS > OOPDIR.LOG',
+        'BIN\OOPDIR.EXE'
+    ) '5000'
+    foreach ($logName in @('ENGINE.LOG', 'OOPDIR.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "OOP direction probe did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $oopDirectionOutput = Join-Path $stageRoot 'OOPDIR.OUT'
+    if (-not (Test-Path -LiteralPath $oopDirectionOutput -PathType Leaf)) {
+        throw "Direct Turbo Pascal OOP direction probe did not write OOPDIR.OUT. See $stageRoot\OOPDIR-COMPILE-RUN.LOG."
+    }
+    $oopDirectionRows = [IO.File]::ReadAllLines($oopDirectionOutput)
+    if ($oopDirectionRows.Count -ne 28) {
+        throw "Direct Turbo Pascal OOP direction probe wrote $($oopDirectionRows.Count) cases; expected 28."
+    }
+    for ($caseId = 1; $caseId -le 28; $caseId++) {
+        if ($oopDirectionRows[$caseId - 1] -notmatch ('^{0}(?:\s+-?\d+){{14}}$' -f $caseId)) {
+            throw "Unexpected Turbo Pascal OOP direction case $caseId output: $($oopDirectionRows[$caseId - 1])"
+        }
+    }
+    $expectedDirectionOutput = Join-Path $repoRoot 'tools\compatibility\evidence\2026-11-30-e2-05-oop-directions.out'
+    if (-not (Test-Path -LiteralPath $expectedDirectionOutput -PathType Leaf)) {
+        throw "Pinned OOP direction oracle output is missing: $expectedDirectionOutput"
+    }
+    $actualDirectionHash = (Get-FileHash -LiteralPath $oopDirectionOutput -Algorithm SHA256).Hash
+    $expectedDirectionHash = (Get-FileHash -LiteralPath $expectedDirectionOutput -Algorithm SHA256).Hash
+    if ($actualDirectionHash -ne $expectedDirectionHash) {
+        throw "OOP direction oracle output changed: generated SHA-256 $actualDirectionHash does not match the pinned $expectedDirectionHash."
+    }
+    Write-Host "Direct compiled-Pascal OOP direction probe captured $($oopDirectionRows.Count)/28 cases."
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-directions.js' `
+            $oopDirectionOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_errors.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP direction comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused OOP direction alias direct Pascal and D/DP comparison passed.'
     return
 }
 

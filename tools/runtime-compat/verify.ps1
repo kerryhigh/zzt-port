@@ -231,6 +231,7 @@ $oopArgs = @(
 	'-Wl,--export=run_oop_flow_control_checks',
 	'-Wl,--export=run_oop_flow_capture_checks', '-Wl,--export=oop_flow_output_ptr',
 	'-Wl,--export=run_oop_random_walk_capture_checks', '-Wl,--export=oop_random_walk_output_ptr',
+	'-Wl,--export=run_oop_direction_alias_checks', '-Wl,--export=oop_direction_alias_output_ptr',
 	'-Wl,--export=run_oop_object_command_checks',
 	'-Wl,--export=run_oop_char_capture_checks', '-Wl,--export=oop_char_output_ptr',
 	'-Wl,--export=run_oop_put_capture_checks', '-Wl,--export=oop_put_output_ptr',
@@ -262,6 +263,7 @@ $oopErrorsArgs = @(
 	'-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
 	'-I', $buildDir,
 	'-Wl,--no-entry', '-Wl,--export=run_oop_error_checks', '-Wl,--export=oop_error_output_ptr',
+	'-Wl,--export=run_oop_direction_alias_checks', '-Wl,--export=oop_direction_output_ptr',
 	'-Wl,--export-memory', '-Wl,--gc-sections', '-Wl,--allow-undefined',
 	'-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
 	$oopErrorsSource, '-o', $oopErrorsWasm
