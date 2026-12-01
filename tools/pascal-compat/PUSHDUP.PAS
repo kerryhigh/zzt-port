@@ -76,7 +76,7 @@ begin
 	for x := 9 to 14 do
 		Write(output, ' ', Board.Tiles[x][10].Element, ' ', Board.Tiles[x][10].Color);
 	Write(output, ' ', SoundCurrentPriority, ' ', Ord(SoundIsPlaying), ' ', Length(SoundBuffer));
-	for x := 1 to 8 do
+	for x := 1 to 16 do
 		Write(output, ' ', SoundByte(x));
 	WriteLn(output);
 	Flush(output);

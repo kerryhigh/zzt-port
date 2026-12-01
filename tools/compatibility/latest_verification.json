@@ -19652,6 +19652,77 @@
         "clean_suite_credit": false,
         "remaining_limitation": "Only the DamageStat sound branches were added. Gameplay-wide sound producer ordering and remaining AC003 queue/timer interactions remain open.",
         "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-damage-stat-sound.md"
+      },
+      {
+        "id": "2026-12-01-e2-08-pusher-duplicator-sound-complete",
+        "date": "2026-12-01",
+        "blocker": "E2-08",
+        "routine": "ElementDuplicatorTick / ElementPusherTick full logical sound-buffer capture",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-04-AC003",
+          "E2-08-AC003"
+        ],
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_probe": "Existing PUSHDUP.PAS probe extended from SoundByte(1..8) to SoundByte(1..16); engine/gameplay callbacks remain untouched.",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 12,
+        "cases_total": 12,
+        "fields_matched": 828,
+        "fields_total": 828,
+        "sound_buffer_positions_per_case": 16,
+        "active_sound_bytes_matched": 60,
+        "active_sound_bytes_total": 60,
+        "max_observed_queue_length": 10,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 (invoked by the focused Pascal runner)",
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "oracle_output": {
+          "path": "tools/pascal-compat/PUSHDUP-TICK.EXPECTED",
+          "size_bytes": 2348,
+          "line_count": 12,
+          "line_endings": "DOS CRLF",
+          "sha256": "411689A6C362285B179A0E46097E6B3CC8AE09CB33BB7975B570CCDF91AD25AB"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 226994,
+          "sha256": "AF86AF36F64426CA7C7EE3ECA2A46148FCEE265F4F3DF60CF1A9A2A99EE1BE76"
+        },
+        "direct_pascal_intervention": "PUSHDUP.PAS establishes controlled board/stat state, calls original ElementDuplicatorTick and ElementPusherTick, suppresses screen output through the existing VideoWriteText test callback, and prints queue fields. SoundByte returns -1 beyond Length(SoundBuffer). Only the capture loop was extended from 8 to 16 positions.",
+        "source_revision": "1f63c5baaf21daee399c1479f7a9ccda695c6047",
+        "source_tree_sha": "68f7529f67277c733e70926ddc7b4aba796a7984",
+        "oracle_source_revision": "reference_source_hashes.sha256; reference gameplay source remained unmodified",
+        "source_hashes": {
+          "tools/pascal-compat/PUSHDUP.PAS": "C51490BB2206AF6E7774FF8AFEB93AE0331847EA0AD2D8007B1A82995C59BD82",
+          "tools/pascal-compat/compare-pusher-duplicator-tick.js": "B4110E86B1BF8A61704B7C90328C75ECB0FB46EF74231DFF961EB4F20630F8BC",
+          "tools/runtime-compat/oop_movement.c": "0D1D29218C7BB9423CB3B5D4AD07F8C393BC14BC2B2D1779AA4F96CCBDD07C05",
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+          "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3",
+          "android_ndk": "27.2.12479018; Clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "acceptance_case_closures": [],
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "integrated_fixture_credit": false,
+        "release_blockers_closed": [],
+        "clean_suite_credit": false,
+        "remaining_limitation": "Only these twelve callback routes are compared. Integrated Pusher/Duplicator behavior and gameplay-wide sound producer ordering/timer/stop interactions remain mandatory work.",
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-pusher-duplicator-sound-complete.md"
       }
     ],
     "clean_verification_runs": [

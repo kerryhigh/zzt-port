@@ -110,8 +110,9 @@ static uint32_t lion_random_seed;
 static int lion_random_count;
 static int16_t lion_random_max[3];
 static int16_t lion_random_value[3];
-static int16_t pusher_tick_outputs[4 * 61];
-static int16_t duplicator_tick_outputs[8 * 61];
+#define PUSH_DUP_TICK_OUTPUT_STRIDE 69
+static int16_t pusher_tick_outputs[4 * PUSH_DUP_TICK_OUTPUT_STRIDE];
+static int16_t duplicator_tick_outputs[8 * PUSH_DUP_TICK_OUTPUT_STRIDE];
 #define PUSHABLE_TOUCH_CASE_COUNT 8
 #define PUSHABLE_TOUCH_OUTPUT_STRIDE 56
 static const uint8_t pushable_touch_elements[PUSHABLE_TOUCH_CASE_COUNT] = {
@@ -1193,7 +1194,7 @@ static void capture_push_tick_state(int16_t *out, int16_t case_id, int16_t extra
 	*out++ = state.sound.current_priority;
 	*out++ = state.sound.is_playing ? 1 : 0;
 	*out++ = state.sound.buffer_len;
-	for (i = 0; i < 8; i++) {
+	for (i = 0; i < 16; i++) {
 		*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : -1;
 	}
 }
@@ -1246,31 +1247,31 @@ int32_t run_duplicator_tick_capture_checks(void) {
 
 	reset_duplicator_capture_state(2, ZOO_E_OBJECT);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
-	capture_push_tick_state(&duplicator_tick_outputs[61], 2, 3);
+	capture_push_tick_state(&duplicator_tick_outputs[PUSH_DUP_TICK_OUTPUT_STRIDE], 2, 3);
 
 	reset_duplicator_capture_state(1, ZOO_E_BOULDER);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
-	capture_push_tick_state(&duplicator_tick_outputs[2 * 61], 3, 0);
+	capture_push_tick_state(&duplicator_tick_outputs[2 * PUSH_DUP_TICK_OUTPUT_STRIDE], 3, 0);
 
 	reset_duplicator_capture_state(ZOO_MAX_STAT - 1, ZOO_E_OBJECT);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
-	capture_push_tick_state(&duplicator_tick_outputs[3 * 61], 4, ZOO_MAX_STAT);
+	capture_push_tick_state(&duplicator_tick_outputs[3 * PUSH_DUP_TICK_OUTPUT_STRIDE], 4, ZOO_MAX_STAT);
 
 	reset_duplicator_capture_state(ZOO_MAX_STAT, ZOO_E_OBJECT);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
-	capture_push_tick_state(&duplicator_tick_outputs[4 * 61], 5, 0);
+	capture_push_tick_state(&duplicator_tick_outputs[4 * PUSH_DUP_TICK_OUTPUT_STRIDE], 5, 0);
 
 	reset_duplicator_capture_state(1, ZOO_E_PLAYER);
 	state.board.stats[0].x = 11;
 	state.board.stats[0].y = 10;
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
-	capture_push_tick_state(&duplicator_tick_outputs[5 * 61], 6, 0);
+	capture_push_tick_state(&duplicator_tick_outputs[5 * PUSH_DUP_TICK_OUTPUT_STRIDE], 6, 0);
 
 	reset_duplicator_capture_state(2, ZOO_E_OBJECT);
 	state.board.tiles[9][10].element = ZOO_E_SOLID;
 	state.board.tiles[9][10].color = 0x0F;
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
-	capture_push_tick_state(&duplicator_tick_outputs[6 * 61], 7, 0);
+	capture_push_tick_state(&duplicator_tick_outputs[6 * PUSH_DUP_TICK_OUTPUT_STRIDE], 7, 0);
 
 	reset_duplicator_capture_state(2, ZOO_E_OBJECT);
 	state.board.stats[0].x = 9;
@@ -1290,7 +1291,7 @@ int32_t run_duplicator_tick_capture_checks(void) {
 	}
 	if (state.error_value != 0) return 200 - state.error_value;
 	if (state.call_stack.call != NULL || state.call_stack.curr_call != NULL) return 2;
-	capture_push_tick_state(&duplicator_tick_outputs[7 * 61], 8, 0);
+	capture_push_tick_state(&duplicator_tick_outputs[7 * PUSH_DUP_TICK_OUTPUT_STRIDE], 8, 0);
 	return 0;
 }
 
@@ -1303,19 +1304,19 @@ int32_t run_pusher_tick_capture_checks(void) {
 	reset_pusher_chain_state(true);
 	state.sound.current_priority = -1;
 	zoo_element_defs[ZOO_E_PUSHER].tick_func(&state, 2);
-	capture_push_tick_state(&pusher_tick_outputs[61], 2, 0);
+	capture_push_tick_state(&pusher_tick_outputs[PUSH_DUP_TICK_OUTPUT_STRIDE], 2, 0);
 
 	reset_pusher_chain_state(false);
 	state.sound.current_priority = -1;
 	state.board.stats[1].step_x = -1;
 	zoo_element_defs[ZOO_E_PUSHER].tick_func(&state, 2);
-	capture_push_tick_state(&pusher_tick_outputs[2 * 61], 3, 0);
+	capture_push_tick_state(&pusher_tick_outputs[2 * PUSH_DUP_TICK_OUTPUT_STRIDE], 3, 0);
 
 	reset_pusher_chain_state(false);
 	state.sound.current_priority = -1;
 	state.board.stats[1].step_y = 1;
 	zoo_element_defs[ZOO_E_PUSHER].tick_func(&state, 2);
-	capture_push_tick_state(&pusher_tick_outputs[3 * 61], 4, 0);
+	capture_push_tick_state(&pusher_tick_outputs[3 * PUSH_DUP_TICK_OUTPUT_STRIDE], 4, 0);
 	return 0;
 }
 

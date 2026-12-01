@@ -10,7 +10,7 @@ const cases = [
   ...Array.from({ length: 8 }, (_, i) => ['dup-tick', i + 1]),
   ...Array.from({ length: 4 }, (_, i) => ['pusher-tick', i + 1]),
 ];
-const fieldsPerCase = 61;
+const fieldsPerCase = 69;
 if (rows.length !== cases.length) {
   throw new Error(`Turbo Pascal Pusher/Duplicator probe should contain ${cases.length} cases; got ${rows.length}`);
 }
@@ -86,7 +86,7 @@ const pascalValues = rows.map((row, index) => {
     ]),
     ...Array.from({ length: 6 }, (_, i) => [`tile ${i + 9} element`, `tile ${i + 9} color`]).flat(),
     'sound priority', 'sound playing', 'sound length',
-    ...Array.from({ length: 8 }, (_, i) => `sound byte ${i + 1}`),
+    ...Array.from({ length: 16 }, (_, i) => `sound byte ${i + 1}`),
   ];
 
   for (let caseIndex = 0; caseIndex < cases.length; caseIndex++) {
