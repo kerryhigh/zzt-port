@@ -435,6 +435,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_pusher_tick_capture_checks', '-Wl,--export=pusher_tick_output_ptr',
 	'-Wl,--export=run_duplicator_tick_capture_checks', '-Wl,--export=duplicator_tick_output_ptr',
 	'-Wl,--export=run_pushable_touch_capture_checks', '-Wl,--export=pushable_touch_output_ptr', '-Wl,--export=pushable_touch_output_count',
+	'-Wl,--export=run_oop_put_push_capture_checks', '-Wl,--export=oop_put_push_output_ptr',
     '-Wl,--export-memory', '-Wl,--gc-sections', '-Wl,--allow-undefined',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     $oopMovementSource, '-o', $oopMovementWasm

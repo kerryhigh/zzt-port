@@ -1932,14 +1932,19 @@
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_word",
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_value",
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_line_to_end",
-        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_push",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
       ],
       "test_fixture": [
         "tools/pascal-compat/OOPPARSE.PAS",
         "tools/pascal-compat/compare-oop-parser.js",
         "tools/pascal-compat/OOPRND.PAS",
         "tools/pascal-compat/OOPERR.PAS",
-        "tools/pascal-compat/OOPTHRW.PAS"
+        "tools/pascal-compat/OOPTHRW.PAS",
+        "tools/pascal-compat/OOPPUSH.PAS",
+        "tools/pascal-compat/compare-oop-put-push.js"
       ],
       "oracle_output": {
         "OopReadWord_inputs": 775,
@@ -1947,10 +1952,12 @@
         "OopReadLineToEnd_inputs": 1538,
         "token_rows_with_D_DP": 122,
         "error_paths_with_D_DP": 9,
-        "unclassified_executable_OOP_branch_rows": 162,
-        "row_outputs": "tools/compatibility/acceptance_inventory.json source_inventory"
+        "unclassified_executable_OOP_branch_rows": 0,
+        "row_outputs": "tools/compatibility/acceptance_inventory.json source_inventory",
+        "direct_put_push_cases": 2,
+        "direct_put_push_fields_matched": 142
       },
-      "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete.",
+      "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1961,7 +1968,8 @@
       "evidence": [
         "tools/pascal-compat/README.md",
         "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md",
-        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md"
       ]
     },
     {
@@ -1978,16 +1986,20 @@
       ],
       "test_fixture": [
         "tools/pascal-compat/OOPRND.PAS (additional direct slash-direction parser branches)",
-        "tools/pascal-compat/compare-oop-random-walk.js"
+        "tools/pascal-compat/compare-oop-random-walk.js",
+        "tools/pascal-compat/OOPPUSH.PAS",
+        "tools/pascal-compat/compare-oop-put-push.js"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/OOPRND.OUT",
         "size_bytes": 173,
         "sha256": "5E53A9179A593566FB882EF4C6764A1D92997F5E2992C3749CCE290322170DE7",
         "cases_matched": 6,
-        "numeric_fields_matched": 66
+        "numeric_fields_matched": 66,
+        "direct_put_push_cases": 2,
+        "direct_put_push_fields_matched": 142
       },
-      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain; direct coverage was added only for previously missing routes. All 178 executable OOP branch sites now have D+DP route mappings, but broader parser interactions and state matrices remain under AC002.",
+      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain; direct coverage was added only for previously missing routes. All 178 executable OOP branch sites now have D+DP route mappings, but broader parser interactions and state matrices remain under AC002. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1995,7 +2007,8 @@
       "evidence": [
         "tools/pascal-compat/README.md",
         "tools/compatibility/evidence/2026-11-28-e2-07-oop-random-directions.md",
-        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md"
       ]
     },
     {
@@ -37294,11 +37307,18 @@
         "evidence_class": "S+D+DP",
         "test_fixture": [
           "tools/pascal-compat/OOPPUT.PAS",
-          "tools/pascal-compat/compare-oop-put.js"
+          "tools/pascal-compat/compare-oop-put.js",
+          "tools/pascal-compat/OOPPUSH.PAS",
+          "tools/pascal-compat/compare-oop-put-push.js"
         ],
-        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: In-bounds #PUT target is empty/walkable; blocked-target push route is not covered. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. Route-level cross-reference only; no probe was rerun.",
+        "verification_result": "Direct compiled-Pascal and production D/DP comparison now covers both outcomes of the source branch: the existing eight empty/walkable edge targets and two blocked Boulder targets (one pushes into open space, one is blocked by Solid and then replaced). The new capture matched 142/142 board, stat, parser-position, and sound fields. The blocked case preserves the pre-damage $2A target color and queues the original priority-3 Boulder-destruction bytes. See tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md. This closes the branch-route mapping only; E2-05 AC002/AC003 and the release blocker remain partial.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_push",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_move",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
         ],
         "oracle_output": [
           {
@@ -37308,6 +37328,14 @@
             "retained_in_repository": true,
             "case_subset": "cases 1-8; cardinal board-edge #PUT routes",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.out",
+            "size_bytes": 367,
+            "sha256": "16E8740C319D6D1426CD8BAF7D559D7438078B7B43EEB52576D549BE4759F5CE",
+            "retained_in_repository": true,
+            "case_subset": "two direct OopExecute #PUT push snapshots: open Boulder push; Boulder blocked by Solid",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md"
           }
         ],
         "production_capture": [
@@ -37316,14 +37344,28 @@
             "size_bytes": 62716,
             "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
             "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "size_bytes": 224792,
+            "sha256": "D9E164700C079B35CAA764485FD7B01D457959A24895AF40D469296A92ADB336",
+            "retained_in_repository": false,
+            "production_routines": [
+              "third_party/LibZoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+              "third_party/LibZoo/src/libzoo/zoo_elements.c::zoo_element_push",
+              "third_party/LibZoo/src/libzoo/zoo_elements.c::zoo_element_move",
+              "third_party/LibZoo/src/libzoo/zoo_game.c::zoo_stat_move",
+              "third_party/LibZoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+              "third_party/LibZoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+            ]
           }
         ],
         "comparison_result": {
-          "result": "passed_reused_existing_differentials",
+          "result": "passed_direct_compiled_Pascal_production_differential",
           "direct_pascal": true,
           "direct_differential": true,
           "source_mapping": true,
-          "route_limit": "In-bounds #PUT target is empty/walkable; blocked-target push route is not covered.",
+          "route_limit": "Both source outcomes are directly compared: empty/walkable target and blocked-target push; recursion, transporters, other pushables, and combined parser interactions remain outside this focused probe.",
           "evidence_groups": [
             {
               "group": "put",
@@ -37335,10 +37377,23 @@
               "scope": "Accepted and rejected cardinal boundaries; valid target is empty/walkable, so the nested push-if-blocked route is false only.",
               "fields_matched": 80,
               "fields_total": 80
+            },
+            {
+              "group": "blocked-target push",
+              "result": "passed_direct_compiled_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 2,
+              "cases_total": 2,
+              "scope": "OopExecute #PUT on a Boulder with open space beyond, then on a Boulder blocked by Solid; compare parser position, active stats, row tiles, and sound queue.",
+              "fields_matched": 142,
+              "fields_total": 142
             }
-          ]
+          ],
+          "cases_matched_total": 10,
+          "fields_matched_total": 222
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md"
       },
       {
         "id": "E2-05-BR-OOP-0757",

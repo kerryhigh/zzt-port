@@ -8,6 +8,7 @@
 #include "zoo_random.h"
 
 static zoo_state state;
+static int16_t oop_put_push_outputs[2 * 71];
 static zoo_video_driver video;
 static int video_write_count;
 static int sidebar_update_count;
@@ -9584,4 +9585,99 @@ int32_t integrated_gameplay_save_overflow(void) {
 
 uint32_t integrated_gameplay_trace_ptr(void) {
 	return (uint32_t) (uintptr_t) integrated_gameplay_trace;
+}
+
+uint32_t oop_put_push_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_put_push_outputs;
+}
+
+int32_t run_oop_put_push_capture_checks(void) {
+	static char scripts[2][32] = {
+		"#PUT EAST SOLID\r#END\r",
+		"#PUT EAST SOLID\r#END\r"
+	};
+	int case_index;
+	for (case_index = 0; case_index < 2; case_index++) {
+		int16_t position = 0;
+		int output_index = case_index * 71;
+		int x, y, stat_id, i;
+		memset(&state, 0, sizeof(state));
+		for (y = 0; y <= ZOO_BOARD_HEIGHT; y++) {
+			for (x = 0; x <= ZOO_BOARD_WIDTH; x++) {
+				state.board.tiles[x][y].element = ZOO_E_EMPTY;
+				state.board.tiles[x][y].color = 0;
+			}
+		}
+		state.board.stat_count = 2;
+		state.current_stat_tick = 1;
+		state.board.stats[0] = zoo_stat_template_default;
+		state.board.stats[1] = zoo_stat_template_default;
+		state.board.stats[2] = zoo_stat_template_default;
+		state.board.stats[1].x = 10;
+		state.board.stats[1].y = 10;
+		state.board.stats[1].cycle = 3;
+		state.board.stats[1].under.element = ZOO_E_EMPTY;
+		state.board.stats[1].under.color = 0;
+		state.board.stats[1].data = scripts[case_index];
+		state.board.stats[1].data_len = (int16_t) strlen(scripts[case_index]);
+		state.board.stats[2].x = 11;
+		state.board.stats[2].y = 10;
+		state.board.stats[2].cycle = zoo_element_defs[ZOO_E_BOULDER].cycle;
+		state.board.stats[2].under.element = ZOO_E_EMPTY;
+		state.board.stats[2].under.color = 0;
+		state.board.tiles[10][10].element = ZOO_E_OBJECT;
+		state.board.tiles[10][10].color = 0x0F;
+		state.board.tiles[11][10].element = ZOO_E_BOULDER;
+		state.board.tiles[11][10].color = 0x2A;
+		state.board.tiles[12][10].color = 0x17;
+		if (case_index == 1) {
+			state.board.tiles[12][10].element = ZOO_E_SOLID;
+			state.board.tiles[12][10].color = 0x0F;
+		}
+		state.sound.current_priority = -1;
+		zoo_oop_execute(&state, 1, &position, "PUT push probe");
+		oop_put_push_outputs[output_index++] = (int16_t) (case_index + 1);
+		oop_put_push_outputs[output_index++] = position;
+		oop_put_push_outputs[output_index++] = state.board.stats[1].data_pos;
+		oop_put_push_outputs[output_index++] = state.board.stat_count;
+		oop_put_push_outputs[output_index++] = state.current_stat_tick;
+		for (x = 10; x <= 13; x++) {
+			oop_put_push_outputs[output_index++] = state.board.tiles[x][10].element;
+			oop_put_push_outputs[output_index++] = state.board.tiles[x][10].color;
+		}
+		for (stat_id = 0; stat_id <= 2; stat_id++) {
+			if (stat_id <= state.board.stat_count) {
+				zoo_stat *stat = &state.board.stats[stat_id];
+				oop_put_push_outputs[output_index++] = stat->x;
+				oop_put_push_outputs[output_index++] = stat->y;
+				oop_put_push_outputs[output_index++] = stat->step_x;
+				oop_put_push_outputs[output_index++] = stat->step_y;
+				oop_put_push_outputs[output_index++] = stat->cycle;
+				oop_put_push_outputs[output_index++] = stat->p1;
+				oop_put_push_outputs[output_index++] = stat->p2;
+				oop_put_push_outputs[output_index++] = stat->p3;
+				oop_put_push_outputs[output_index++] = stat->follower;
+				oop_put_push_outputs[output_index++] = stat->leader;
+				oop_put_push_outputs[output_index++] = stat->under.element;
+				oop_put_push_outputs[output_index++] = stat->under.color;
+				oop_put_push_outputs[output_index++] = stat->data_pos;
+				oop_put_push_outputs[output_index++] = stat->data_len;
+			} else {
+				for (i = 0; i < 14; i++) {
+					oop_put_push_outputs[output_index++] = -999;
+				}
+			}
+		}
+		oop_put_push_outputs[output_index++] = state.sound.current_priority;
+		oop_put_push_outputs[output_index++] = state.sound.is_playing ? 1 : 0;
+		oop_put_push_outputs[output_index++] = state.sound.buffer_len;
+		oop_put_push_outputs[output_index++] = state.sound.buffer_pos + 1;
+		for (i = 0; i < 12; i++) {
+			oop_put_push_outputs[output_index++] = i < state.sound.buffer_len
+				? state.sound.buffer[i]
+				: 0;
+		}
+		if (output_index != ((case_index + 1) * 71)) return 1;
+	}
+	return 0;
 }

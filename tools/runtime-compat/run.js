@@ -633,6 +633,28 @@ function pascalSoundParse(input) {
   const pushableTouchResult = oopMovementInstance.exports.run_pushable_touch_capture_checks();
   if (pushableTouchResult !== 0) throw new Error(`Pushable-touch capture returned ${pushableTouchResult}`);
   console.log('Pushable touch: Boulder/slider callbacks and push-to-Transporter movement capture tiles, stat fields, sound bytes, and ordered writes');
+
+  const oopPutPushResult = oopMovementInstance.exports.run_oop_put_push_capture_checks();
+  if (oopPutPushResult !== 0) throw new Error(`OOP #PUT push capture returned ${oopPutPushResult}`);
+  const oopPutPushPointer = oopMovementInstance.exports.oop_put_push_output_ptr();
+  const oopPutPushRows = new Int16Array(oopMovementInstance.exports.memory.buffer, oopPutPushPointer, 2 * 71);
+  const openPush = oopPutPushRows.slice(0, 71);
+  const blockedPush = oopPutPushRows.slice(71, 142);
+  if (openPush[0] !== 1 || openPush[3] !== 2
+      || openPush[7] !== 21 || openPush[8] !== 0x0F
+      || openPush[9] !== 24 || openPush[10] !== 0x0A
+      || openPush[41] !== 12 || openPush[42] !== 10) {
+    throw new Error(`OOP #PUT open push check failed: ${Array.from(openPush).join(' ')}`);
+  }
+  const expectedBlockedSound = [64, 1, 16, 1, 80, 1, 48, 1];
+  if (blockedPush[0] !== 2 || blockedPush[3] !== 1
+      || blockedPush[7] !== 21 || blockedPush[8] !== 0x2A
+      || blockedPush[9] !== 21 || blockedPush[10] !== 0x0F
+      || blockedPush[55] !== 3 || blockedPush[56] !== 1 || blockedPush[57] !== 8
+      || expectedBlockedSound.some((byte, index) => blockedPush[59 + index] !== byte)) {
+    throw new Error(`OOP #PUT blocked push check failed: ${Array.from(blockedPush).join(' ')}`);
+  }
+  console.log('ZZT-OOP #PUT push: open Boulder moves east; blocked Boulder is destroyed while the requested tile replaces it');
   const playerTimeLimitResult = oopMovementInstance.exports.run_player_time_limit_checks();
   if (playerTimeLimitResult !== 0) throw new Error(`Timed-board player tick check returned ${playerTimeLimitResult}`);
   const bindReuseResult = oopMovementInstance.exports.run_oop_bind_reuse_addstat_checks();
