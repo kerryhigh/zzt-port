@@ -17014,6 +17014,88 @@
         "published_tree_sha": "4a196a300255394eea88ef5989ff680bedb4b895",
         "remote_parent": "083f5fe65c36a5621896fba1436d650ce26b58df",
         "publication_method": "Connected GitHub integration; all changed blob SHAs and resulting tree SHA matched the local committed tree; main advanced by expected-SHA fast-forward."
+      },
+      {
+        "id": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "date": "2026-11-30",
+        "blocker": "E2-05",
+        "routine": "OopParseDirection / #WALK direction token dispatch",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes": 1,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 28,
+        "cases_total": 28,
+        "fields_matched": 420,
+        "fields_total": 420,
+        "direction_tokens_covered": [
+          "N",
+          "NORTH",
+          "S",
+          "SOUTH",
+          "E",
+          "EAST",
+          "W",
+          "WEST",
+          "I",
+          "IDLE",
+          "FLOW",
+          "SEEK",
+          "RND",
+          "RNDNS",
+          "RNDNE",
+          "CW",
+          "CCW",
+          "RNDP",
+          "OPP"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopDirectionsOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4",
+          "pinned_exact_bytes": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_errors.wasm",
+          "bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "build_source_revision": "ee2c245d58965056880b4353ae321221bdb934ee"
+        },
+        "source_revision": "ee2c245d58965056880b4353ae321221bdb934ee",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "local_revision_reviewed": "ee2c245d58965056880b4353ae321221bdb934ee",
+        "local_tree_reviewed": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md",
+        "limitation": "Focused #WALK parser/direction coverage only. The 19 existing inventory rows gained D+DP+S evidence; no acceptance ID, E2-10 fixture, clean-suite result, or blocker was closed. An initial comparison against the intentionally stubbed oop_label harness was discarded; the final full-production-source harness matched. Other OOP commands and parser paths remain open.",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPDIR.PAS": "ec3c2858481fcd25477e648ae4563b350154de167bc0068e6e089aab092f36e9"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2026.10.01; SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "android_ndk": "27.2.12479018",
+          "android_ndk_clang": "18.0.3",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        },
+        "published_revision": "f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7",
+        "published_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "remote_parent": "ef9028f14b453139cbd29eeff73ee07dbeed977c",
+        "publication_method": "Connected @GitHub integration: 11 changed blobs were created and the resulting tree matched the local committed tree exactly; main advanced by expected-SHA fast-forward. The published commit and evidence file were fetched successfully through the integration."
       }
     ],
     "clean_verification_runs": [
@@ -17170,7 +17252,8 @@
       "2026-11-30 E2-04: mapped ElementMonitorTick branch 1499 to 20 true and 8 false key/flag routes using the existing 28-case compiled-Pascal/production matrix. The sticky preexisting exit case is correctly labeled false even though its final flag stays true. Route membership is S-derived; no new Pascal or differential invocation, acceptance ID, fixture, clean-suite, or blocker closure is counted. Published as GitHub mirror e7219ad06cd6cf3a0a478d6355c46f10ce78cc02 (tree 3565b1beced12ecac30aeb41b5415364d085f6b5).",
       "2026-11-30 E2-05: source-mapped six frozen #IF condition words (ALLIGNED, ANY, BLOCKED, CONTACT, ENERGIZED, NOT) to 61 word-case associations across 53 unique cases. Reused direct compiled-Pascal output from the 2026-11-29 clean suite and ran one current production differential; all 55 #IF outcomes matched. No new Pascal session, integrated fixture, acceptance closure, or blocker closure. Other OOP word rows remain pending. Evidence: tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md. Published as GitHub mirror 0b72cd25ddc65394dcbd1cc8c78cff7575f2e114 (tree 2c395d70d13b3b2118c8376043c88450c2e60b02).",
       "2026-11-30 E2-05: added and passed a direct Pascal/production #BIND SELF differential (1 SELF case, 3 fields; cross-object control 1 case, 3 fields); complete runtime compatibility verifier passed. Reused the compiled-Pascal output; no new Pascal session, acceptance closure, or blocker closure.",
-      "2026-11-30 E2-05: compiled OOPERR.PAS and compared all nine OopError call paths against the real LibZoo OOP/message/sound routines; 9/9 cases and 144/144 stable fields match, including exact message and queued sound bytes. The runtime compatibility suite passed. PIT playback position and malformed #CHANGE uninitialized local tile mutations remain documented exclusions; no acceptance ID, E2-10 fixture, or blocker was closed. Published exact-tree mirror 1dae3a650d40ba651a4a84f60e2faed97283384d on kerryhigh/zzt-port main."
+      "2026-11-30 E2-05: compiled OOPERR.PAS and compared all nine OopError call paths against the real LibZoo OOP/message/sound routines; 9/9 cases and 144/144 stable fields match, including exact message and queued sound bytes. The runtime compatibility suite passed. PIT playback position and malformed #CHANGE uninitialized local tile mutations remain documented exclusions; no acceptance ID, E2-10 fixture, or blocker was closed. Published exact-tree mirror 1dae3a650d40ba651a4a84f60e2faed97283384d on kerryhigh/zzt-port main.",
+      "2026-11-30 E2-05: compiled and compared all 19 frozen #WALK direction words across 28 direct Pascal cases and 420 stable fields; the complete runtime compatibility suite passed. Published exact-tree mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 on kerryhigh/zzt-port main. No acceptance IDs, E2-10 fixtures, clean-suite credit, or blocker closures were added."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
