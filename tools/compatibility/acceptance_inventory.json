@@ -36457,9 +36457,39 @@
             "source_text": "end else if OopWord = 'ALLIGNED' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [5, 6, 29]",
+          "tools/runtime-compat/oop_label.c#run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "passed; source-mapped routes matched direct compiled-Pascal and production output; condition outcome is observed through following #CYCLE 7, not by internal Boolean instrumentation",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition; zoo_oop_execute #IF dispatch",
+        "case_ids": [
+          5,
+          6,
+          29
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 3,
+          "configured_cases": 3,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "evidence_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_invocation": "OOPIF.OUT vs build/runtime-compatibility/oop_label.wasm"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-AMMO",
@@ -36491,9 +36521,58 @@
             "source_text": "end else if OopWord = 'ANY' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 34, 35, 36, 37, 46, 47]",
+          "tools/runtime-compat/oop_label.c#run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "passed; source-mapped routes matched direct compiled-Pascal and production output; condition outcome is observed through following #CYCLE 7, not by internal Boolean instrumentation",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition; zoo_oop_execute #IF dispatch",
+        "case_ids": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          34,
+          35,
+          36,
+          37,
+          46,
+          47
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 22,
+          "configured_cases": 22,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "evidence_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_invocation": "OOPIF.OUT vs build/runtime-compatibility/oop_label.wasm"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-BECOME",
@@ -36542,9 +36621,50 @@
             "source_text": "end else if OopWord = 'BLOCKED' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [9, 10, 32, 33, 38, 39, 40, 41, 42, 43, 44, 45, 52, 53]",
+          "tools/runtime-compat/oop_label.c#run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "passed; source-mapped routes matched direct compiled-Pascal and production output; condition outcome is observed through following #CYCLE 7, not by internal Boolean instrumentation",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition; zoo_oop_execute #IF dispatch",
+        "case_ids": [
+          9,
+          10,
+          32,
+          33,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          52,
+          53
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 14,
+          "configured_cases": 14,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "evidence_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_invocation": "OOPIF.OUT vs build/runtime-compatibility/oop_label.wasm"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-CCW",
@@ -36627,9 +36747,40 @@
             "source_text": "end else if OopWord = 'CONTACT' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [7, 8, 30, 31]",
+          "tools/runtime-compat/oop_label.c#run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "passed; source-mapped routes matched direct compiled-Pascal and production output; condition outcome is observed through following #CYCLE 7, not by internal Boolean instrumentation",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition; zoo_oop_execute #IF dispatch",
+        "case_ids": [
+          7,
+          8,
+          30,
+          31
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 4,
+          "configured_cases": 4,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "evidence_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_invocation": "OOPIF.OUT vs build/runtime-compatibility/oop_label.wasm"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-CW",
@@ -36763,9 +36914,44 @@
             "source_text": "end else if OopWord = 'ENERGIZED' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [1, 2, 3, 4, 48, 49, 50, 51]",
+          "tools/runtime-compat/oop_label.c#run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "passed; source-mapped routes matched direct compiled-Pascal and production output; condition outcome is observed through following #CYCLE 7, not by internal Boolean instrumentation",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition; zoo_oop_execute #IF dispatch",
+        "case_ids": [
+          1,
+          2,
+          3,
+          4,
+          48,
+          49,
+          50,
+          51
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 8,
+          "configured_cases": 8,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "evidence_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_invocation": "OOPIF.OUT vs build/runtime-compatibility/oop_label.wasm"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-FLOW",
@@ -36973,9 +37159,46 @@
             "source_text": "if OopWord = 'NOT' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS#cases [3, 4, 48, 49, 50, 51, 52, 53, 54, 55]",
+          "tools/runtime-compat/oop_label.c#run_oop_if_condition_checks",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "passed; source-mapped routes matched direct compiled-Pascal and production output; condition outcome is observed through following #CYCLE 7, not by internal Boolean instrumentation",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition; zoo_oop_execute #IF dispatch",
+        "case_ids": [
+          3,
+          4,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OOPIF.OUT",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62531,
+          "sha256": "911798cb6bffb04d4c523e09dfe65dc1ad21ef420a5cbc8669026c5228c9ff90"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 10,
+          "configured_cases": 10,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "evidence_run": "2026-11-29-c785d2a-clean-suite",
+          "comparison_invocation": "OOPIF.OUT vs build/runtime-compatibility/oop_label.wasm"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-OPP",
