@@ -7063,7 +7063,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "1f19859cfe0275afaffb0644ed67b7e50c9b1f7f",
+    "published_revision": "92219294314af96b8f6f28d03afc28d4da76eef3",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -18911,7 +18911,14 @@
         "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md",
         "limitation": "The Pascal window uses staged deterministic Enter input after the original InputUpdate; C completes the asynchronous window handoff by seeding the selected hyperlink. The production OOP route is real, but zoo_display_message is a call-capture stub in this harness, so underlying message timer/board side effects are not asserted here. The seven routes do not cover all hyperlink formats or full OOP compound predicates.",
         "tested_local_source_commit": "c3217e6a299e291a5ce1623dc1878c7f8304abeb",
-        "tested_local_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61"
+        "tested_local_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61",
+        "published_repository": "kerryhigh/zzt-port",
+        "published_branch": "main",
+        "published_remote_commit": "92219294314af96b8f6f28d03afc28d4da76eef3",
+        "published_remote_parent": "15a79d88932479ed567cea7f0e497684f267d4ac",
+        "published_tree_sha": "4b05588c9df82c2649e4c95f04b3d08ab9a6b39a",
+        "published_blob_sha_verification": true,
+        "github_fetch_verified": true
       }
     ],
     "clean_verification_runs": [
@@ -19088,7 +19095,8 @@
       "2026-12-01 E2-05: mapped five more OopExecute routes from existing OOPCHAR and OOPFLOW direct Pascal/production outputs. The shared branch-map note now has 79 rows; cumulative D+DP route evidence is 156/178 OOP branches, with 22 pending. No new probe, comparison, fixture, acceptance closure, or clean-suite credit. Published exact-tree mirror 1f19859cfe0275afaffb0644ed67b7e50c9b1f7f on kerryhigh/zzt-port main; all five changed blobs fetched and SHA-verified through the GitHub integration.",
       "2026-12-01 E2-05 OopPlaceTile: one fresh direct Turbo Pascal probe and one production differential passed, matching 261/261 cases and 2,088/2,088 fields. Mapped four frozen OOP branch rows; executable branch D+DP routes are now 160/178, with 18 pending. Runtime suite exited 0. No top-level acceptance case, E2-10 fixture, clean-suite, or blocker closure credit; E2-05 remains open.",
       "2026-12-01 E2-05 OopFindLabel targeted RESTART: a fresh direct Turbo Pascal probe and real production zoo_oop_send capture matched 2/2 cases and 12/12 fields for unlocked and locked target outcomes. Mapped frozen branch E2-05-BR-OOP-0289; executable branch routes with D+DP are now 161/178, with 17 pending. Runtime suite exited 0. No new acceptance case, integrated fixture, clean-suite, or blocker closure; E2-05 remains open.",
-      "2026-12-01 E2-05 OopExecute script entry: one fresh direct Turbo Pascal probe and one production differential matched 5/5 cases and 55/55 fields. Mapped nine frozen branch rows; executable OOP D+DP route evidence is now 170/178, with 8 pending. Runtime suite exited 0. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit; E2-05 remains open."
+      "2026-12-01 E2-05 OopExecute script entry: one fresh direct Turbo Pascal probe and one production differential matched 5/5 cases and 55/55 fields. Mapped nine frozen branch rows; executable OOP D+DP route evidence is now 170/178, with 8 pending. Runtime suite exited 0. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit; E2-05 remains open.",
+      "2026-12-01 E2-05 OOP text-window dispatch: a fresh direct Turbo Pascal probe and production differential matched 7/7 cases and 756/756 fields; mapped eight frozen OOP branch rows. Runtime suite exited 0; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. Published in the ordered eight-checkpoint sync to kerryhigh/zzt-port main as 92219294314af96b8f6f28d03afc28d4da76eef3; remote tree and changed blob SHAs match local, and the pinned evidence was fetched through GitHub. E2-05 remains open."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -20651,8 +20659,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "8868f1851e796b4e80021aecec5dabce26535a5e",
-    "remote_parent": "069b560475f1243bbf5dd40ada21ddf3456d847f",
+    "published_tree_sha": "4b05588c9df82c2649e4c95f04b3d08ab9a6b39a",
+    "remote_parent": "15a79d88932479ed567cea7f0e497684f267d4ac",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -20806,8 +20814,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "d2fa828241b01299e691eccf49932b4324b925cc",
-    "publication_method": "GitHub integration create_blob/create_tree/create_commit plus expected-head non-force update_ref; remote fetch verified",
+    "published_local_source_commit": "cb63e2a503c480c168ca12e11fcd09ce197a9503",
+    "publication_method": "Mirrored the ordered local commit chain through the connected @GitHub integration using create_blob/create_tree/create_commit and expected-head non-force updates; every remote tree matched its exact local Git tree, every changed blob creation returned the matching local SHA, and the final evidence file and progress report were fetched from main.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
