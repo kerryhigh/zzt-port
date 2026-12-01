@@ -2160,7 +2160,8 @@
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
-        "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks"
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_reuse_addstat_checks"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDREUS.PAS",
@@ -2168,7 +2169,12 @@
         "tools/pascal-compat/verify.ps1 -BindReuseOnly",
         "tools/runtime-compat/verify.ps1",
         "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.md"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.md",
+        "tools/pascal-compat/BINDORDR.PAS",
+        "tools/pascal-compat/compare-oop-bind-order.js",
+        "tools/pascal-compat/verify.ps1 -BindOrderOnly",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.md"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -2180,7 +2186,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: this single controlled #BIND alias followed by AddStat reuse trace matched 172/172 fields against production in each of two fresh direct Pascal runs (344/344 total). Stat fields/order, five logical alias relations, destination tile, and 27 bytes exposed by each of four stats matched. Other required allocation histories and stat operations remain unverified.",
+      "verification_result": "Partial D/DP: the existing single-source alias/AddStat trace matches 172/172 fields per run (344/344 total), and the two-source FIFO reuse-order trace matches 301/301 fields in each of two fresh direct Pascal/production comparisons (602/602 total). The latter compares seven stats, nine logical alias predicates, two replacement tiles, and 27 script-byte slots for each stat. Other required allocation sizes, free histories, selector paths, and stat operations remain unverified.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2188,6 +2194,18 @@
       "oracle_source": [
         "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat (line 898)",
         "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute and #BIND branch (lines 517, 791-797)"
+      ],
+      "supplemental_oracle_outputs": [
+        {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out",
+          "size_bytes": 875,
+          "line_count": 5,
+          "raw_record_separator": "0D 0A",
+          "sha256": "99BA09A6BBC3D2E746926499DE6FB91DD177F2F9624DD8B3C55C74B5356FC27A",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        }
       ]
     },
     {
@@ -2201,7 +2219,8 @@
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
-        "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks"
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_reuse_addstat_checks"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDREUS.PAS",
@@ -2209,7 +2228,12 @@
         "tools/pascal-compat/verify.ps1 -BindReuseOnly",
         "tools/runtime-compat/verify.ps1",
         "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.md"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.md",
+        "tools/pascal-compat/BINDORDR.PAS",
+        "tools/pascal-compat/compare-oop-bind-order.js",
+        "tools/pascal-compat/verify.ps1 -BindOrderOnly",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.md"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -2221,7 +2245,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the selected allocation trace was repeated in two fresh Turbo Pascal/DOSBox-X sessions and the 513-byte outputs were identical; each was compared in a fresh production execution and matched 172/172 fields. This does not repeat the full required allocation trace matrix or establish allocator invariance for unmeasured histories.",
+      "verification_result": "Partial D/DP: both the single-source alias trace and the two-source FIFO reuse-order trace were repeated in two fresh Turbo Pascal/DOSBox-X sessions with byte-identical direct outputs. Each FIFO trace was compared in a separate fresh production execution and matched 301/301 fields; the earlier trace matched 172/172 fields per execution. This does not repeat the full required allocation-history matrix or establish allocator invariance for unmeasured histories.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2229,6 +2253,18 @@
       "oracle_source": [
         "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat (line 898)",
         "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute and #BIND branch (lines 517, 791-797)"
+      ],
+      "supplemental_oracle_outputs": [
+        {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out",
+          "size_bytes": 875,
+          "line_count": 5,
+          "raw_record_separator": "0D 0A",
+          "sha256": "99BA09A6BBC3D2E746926499DE6FB91DD177F2F9624DD8B3C55C74B5356FC27A",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        }
       ]
     },
     {

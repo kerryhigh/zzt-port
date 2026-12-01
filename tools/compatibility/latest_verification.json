@@ -20004,6 +20004,83 @@
         "unexplained_comparable_mismatches": 0,
         "remaining_limitation": "Only one controlled #BIND alias/AddStat reuse history is covered. Other allocation sizes and free histories, repeated binds, stat removal, board cleanup/change, malformed lengths, and the remaining E2-06 stat operations are still mandatory.",
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.md"
+      },
+      {
+        "id": "2026-12-01-e2-06-bind-order-differential",
+        "date": "2026-12-01",
+        "blocker": "E2-06",
+        "routine": "OopExecute #BIND with two-source FIFO AddStat reuse order",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_probe": "Existing BINDORDR.PAS expanded to capture seven stats, logical alias relationships, replacement tiles, and script bytes after both stale followers execute.",
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 602,
+        "fields_total": 602,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out",
+          "size_bytes": 875,
+          "line_count": 5,
+          "raw_record_separator": "0D 0A",
+          "sha256": "99BA09A6BBC3D2E746926499DE6FB91DD177F2F9624DD8B3C55C74B5356FC27A",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 230315,
+          "sha256": "3EA8BC151F8B9ED1D7AA99A66C864EB7BB6661C2B45AE3EB33B9809A91A316CE",
+          "retained": false
+        },
+        "direct_pascal_intervention": "The probe calls original WorldCreate and BoardCreate, then zeroes TStat records 1-5 to define compared fields. It allocates the two source scripts and target script in a fixed GetMem order, assigns stats 4/5 as aliases of source buffers, runs original OopExecute for both #BIND commands, calls original AddStat twice at (15,10)/(16,10), and executes both followers. It captures only state fields, logical pointer-equality predicates, relevant tile attributes, and up to 27 bytes through each stat. No reference gameplay source semantics were changed.",
+        "production_intervention": "The runtime fixture mirrors the Pascal stat/tile setup and calls shared zoo_oop_execute and zoo_stat_add; it does not substitute a behavioral model. A bounded production heap supplies deterministic host allocations. Numeric host pointer values are excluded.",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018; Clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindOrderOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+        "source_revision": "7f328624081561993886ddb6dba312eca0e09f8f",
+        "source_tree_sha": "0b24948332a45e05d88eca7724dc10f3d03c1773",
+        "source_hashes": {
+          "tools/pascal-compat/BINDORDR.PAS": "318E72931AC8988A86B24458126E6443CE3E4191231714E9250464C6A6E4B8FA",
+          "tools/pascal-compat/compare-oop-bind-order.js": "B309329170C3620E77D518A9E1ABD142F21F9B6E9E3C18B01E8E9D2727FE46E1",
+          "tools/pascal-compat/verify.ps1": "D6E564382536E31713234217FB6AA9A4D9D4B1036E1C01EB1F322759488BEA9D",
+          "tools/runtime-compat/oop_movement.c": "C4AD8A6EBA755283A46D47196A919BC63B4DF99819EBCA648569DA59F3D78BB6",
+          "tools/runtime-compat/verify.ps1": "0C973DB2BBDEEEC0D010559E346268AF31B284EE84A13D5399E631B561AF56CE",
+          "third_party/libzoo/src/libzoo/zoo_game.c": "17757078359757B6DE4335DA04758D66BD36760E5F4F52E1D82DF33CC91275A6",
+          "third_party/libzoo/src/libzoo/zoo_oop.c": "5E07C22A48227AD17C743112667BF3767B5CF8CAF04C06FF382836EB64E507B1",
+          "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538"
+        },
+        "unexplained_differences": 0,
+        "acceptance_case_closures": [],
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": [],
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.md",
+        "remaining_limitation": "One controlled two-source FIFO reuse history is verified. The broader E2-06 allocation-size/free-history matrix, all selectors, repeated binds, stat removal, board cleanup, malformed script lengths, and other stat operations remain open."
       }
     ],
     "clean_verification_runs": [
@@ -20193,7 +20270,8 @@
       "2026-12-01: shared LibZoo source/header built for Windows Release x64 (CTest 3/3) and Android assembleDebug (exit 0) after the SoundParse changes; no physical device/emulator smoke was performed.",
       "2026-12-02 E2-08-AC003: extended the existing direct Scroll-touch probe to compare its full logical SoundParse queue; 2/2 routes, 522/522 queue fields, 40/40 active bytes, and repeated Pascal output matched. AC003 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
       "2026-12-02 E2-06: two fresh compiled-Pascal #BIND alias/AddStat traces were byte-identical and matched production in 344/344 fields; runtime suite passed. AC003/AC004 are partial only; no integrated fixture, clean-suite credit, or blocker closure.",
-      "2026-12-02 E2-06 evidence correction: byte inspection confirms the 513-byte direct Pascal capture uses five DOS CRLF separators (0D 0A), not CRCRLF. The oracle hash and 344/344 D/DP comparison are unchanged."
+      "2026-12-02 E2-06 evidence correction: byte inspection confirms the 513-byte direct Pascal capture uses five DOS CRLF separators (0D 0A), not CRCRLF. The oracle hash and 344/344 D/DP comparison are unchanged.",
+      "2026-12-01 E2-06: the existing two-source BINDORDR FIFO-reuse fixture now compares seven stats, nine alias predicates, two replacement tiles, and 189 script-byte slots. Two fresh Turbo Pascal sessions were byte-identical; both direct traces matched production, 301/301 fields each (602/602 total), and the full runtime compatibility suite exited 0. AC003/AC004 stay partial; no integrated fixture, clean-suite, or blocker closure."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

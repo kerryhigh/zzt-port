@@ -164,6 +164,13 @@ static int16_t scroll_touch_outputs[2 * 416];
 #define OOP_BIND_ALIAS_REUSE_STAT_FIELDS 14
 #define OOP_BIND_ALIAS_REUSE_STRIDE (1 + (4 * OOP_BIND_ALIAS_REUSE_STAT_FIELDS) + 5 + 2 + (4 * OOP_BIND_ALIAS_REUSE_DATA_BYTES))
 static int16_t oop_bind_alias_reuse_outputs[OOP_BIND_ALIAS_REUSE_STRIDE];
+#define OOP_BIND_ORDER_STAT_COUNT 7
+#define OOP_BIND_ORDER_STAT_FIELDS 14
+#define OOP_BIND_ORDER_ALIAS_FIELDS 9
+#define OOP_BIND_ORDER_TILE_FIELDS 4
+#define OOP_BIND_ORDER_DATA_BYTES 27
+#define OOP_BIND_ORDER_STRIDE (1 + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_STAT_FIELDS) + OOP_BIND_ORDER_ALIAS_FIELDS + OOP_BIND_ORDER_TILE_FIELDS + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_DATA_BYTES))
+static int16_t oop_bind_order_outputs[OOP_BIND_ORDER_STRIDE];
 #define SCROLL_WINDOW_CELL_CAPACITY 8192
 #define SCROLL_WINDOW_CELL_STRIDE (2 + (SCROLL_WINDOW_CELL_CAPACITY * 4))
 static int16_t scroll_window_cell_outputs[2 * SCROLL_WINDOW_CELL_STRIDE];
@@ -6812,31 +6819,40 @@ int32_t run_oop_bind_reuse_addstat_checks(void) {
 	zoo_stat template_stat;
 	int16_t position = 0;
 	uint32_t source_one_offset, source_two_offset, target_offset;
+	char *source_data_one, *source_data_two, *target_data;
+	int16_t *order_out;
+	int order_stat_id, order_byte_index;
 
 	reset_movement_state(bind_source_one);
+	memset(&state.board.stats[1], 0, sizeof(zoo_stat) * 5);
 	state.board.stat_count = 5;
+	state.board.stats[1].x = 10;
+	state.board.stats[1].y = 10;
 	state.board.stats[1].data = zoo_board_data_heap_alloc(&state.board,
 		(uint32_t) (sizeof(bind_source_one) - 1), &source_one_offset);
 	if (state.board.stats[1].data == NULL) return 20;
 	memcpy(state.board.stats[1].data, bind_source_one, sizeof(bind_source_one) - 1);
+	source_data_one = state.board.stats[1].data;
 	state.board.stats[1].data_len = (int16_t) (sizeof(bind_source_one) - 1);
 	state.board.stats[1].data_in_heap = true;
 	state.board.stats[1].data_heap_offset = source_one_offset;
-	state.board.stats[2].x = 12;
+	state.board.stats[2].x = 11;
 	state.board.stats[2].y = 10;
 	state.board.stats[2].data = zoo_board_data_heap_alloc(&state.board,
 		(uint32_t) (sizeof(bind_source_two) - 1), &source_two_offset);
 	if (state.board.stats[2].data == NULL) return 21;
 	memcpy(state.board.stats[2].data, bind_source_two, sizeof(bind_source_two) - 1);
+	source_data_two = state.board.stats[2].data;
 	state.board.stats[2].data_len = (int16_t) (sizeof(bind_source_two) - 1);
 	state.board.stats[2].data_in_heap = true;
 	state.board.stats[2].data_heap_offset = source_two_offset;
-	state.board.stats[3].x = 11;
+	state.board.stats[3].x = 12;
 	state.board.stats[3].y = 10;
 	state.board.stats[3].data = zoo_board_data_heap_alloc(&state.board,
 		(uint32_t) (sizeof(target_source) - 1), &target_offset);
 	if (state.board.stats[3].data == NULL) return 22;
 	memcpy(state.board.stats[3].data, target_source, sizeof(target_source) - 1);
+	target_data = state.board.stats[3].data;
 	state.board.stats[3].data_len = (int16_t) (sizeof(target_source) - 1);
 	state.board.stats[3].data_in_heap = true;
 	state.board.stats[3].data_heap_offset = target_offset;
@@ -6852,11 +6868,16 @@ int32_t run_oop_bind_reuse_addstat_checks(void) {
 	state.board.stats[5].data_len = (int16_t) (sizeof(bind_source_two) - 1);
 	state.board.stats[5].data_in_heap = true;
 	state.board.stats[5].data_heap_offset = source_two_offset;
-	state.board.tiles[12][10].element = ZOO_E_OBJECT;
+	state.board.tiles[10][10].element = ZOO_E_OBJECT;
+	state.board.tiles[10][10].color = 0;
 	state.board.tiles[11][10].element = ZOO_E_OBJECT;
+	state.board.tiles[11][10].color = 0;
 	state.board.tiles[12][10].element = ZOO_E_OBJECT;
-	state.board.tiles[13][10].element = ZOO_E_EMPTY;
+	state.board.tiles[12][10].color = 0;
+	state.board.tiles[13][10].element = ZOO_E_OBJECT;
+	state.board.tiles[13][10].color = 0;
 	state.board.tiles[14][10].element = ZOO_E_OBJECT;
+	state.board.tiles[14][10].color = 0;
 	state.board.tiles[15][10].element = ZOO_E_EMPTY;
 	state.board.tiles[15][10].color = 0x70;
 	state.board.tiles[16][10].element = ZOO_E_EMPTY;
@@ -6895,6 +6916,53 @@ int32_t run_oop_bind_reuse_addstat_checks(void) {
 		|| state.board.stats[6].data != state.board.data_heap + source_one_offset) return 12;
 	if (state.board.stats[5].data != state.board.stats[7].data
 		|| state.board.stats[7].data != state.board.data_heap + source_two_offset) return 13;
+
+	memset(oop_bind_order_outputs, 0, sizeof(oop_bind_order_outputs));
+	order_out = oop_bind_order_outputs;
+	*order_out++ = state.board.stat_count;
+	for (order_stat_id = 1; order_stat_id <= OOP_BIND_ORDER_STAT_COUNT; order_stat_id++) {
+		zoo_stat *stat = &state.board.stats[order_stat_id];
+		*order_out++ = stat->x;
+		*order_out++ = stat->y;
+		*order_out++ = stat->step_x;
+		*order_out++ = stat->step_y;
+		*order_out++ = stat->cycle;
+		*order_out++ = stat->p1;
+		*order_out++ = stat->p2;
+		*order_out++ = stat->p3;
+		*order_out++ = stat->follower;
+		*order_out++ = stat->leader;
+		*order_out++ = stat->under.element;
+		*order_out++ = stat->under.color;
+		*order_out++ = stat->data_pos;
+		*order_out++ = stat->data_len;
+	}
+	*order_out++ = state.board.stats[1].data == target_data;
+	*order_out++ = state.board.stats[2].data == target_data;
+	*order_out++ = state.board.stats[3].data == target_data;
+	*order_out++ = state.board.stats[1].data == state.board.stats[2].data;
+	*order_out++ = state.board.stats[4].data == source_data_one;
+	*order_out++ = state.board.stats[5].data == source_data_two;
+	*order_out++ = state.board.stats[4].data == state.board.stats[6].data;
+	*order_out++ = state.board.stats[5].data == state.board.stats[7].data;
+	*order_out++ = state.board.stats[6].data != state.board.stats[7].data;
+	*order_out++ = state.board.tiles[15][10].element;
+	*order_out++ = state.board.tiles[15][10].color;
+	*order_out++ = state.board.tiles[16][10].element;
+	*order_out++ = state.board.tiles[16][10].color;
+	for (order_stat_id = 1; order_stat_id <= OOP_BIND_ORDER_STAT_COUNT; order_stat_id++) {
+		zoo_stat *stat = &state.board.stats[order_stat_id];
+		if (stat->data_len < 0 || stat->data_len > OOP_BIND_ORDER_DATA_BYTES) return 14;
+		for (order_byte_index = 0; order_byte_index < OOP_BIND_ORDER_DATA_BYTES; order_byte_index++) {
+			if (order_byte_index < stat->data_len) {
+				if (stat->data == NULL) return 15;
+				*order_out++ = (uint8_t) stat->data[order_byte_index];
+			} else {
+				*order_out++ = -1;
+			}
+		}
+	}
+	if ((size_t) (order_out - oop_bind_order_outputs) != OOP_BIND_ORDER_STRIDE) return 16;
 
 	static char small_source[] = "#BIND TARGET\r#CYCLE 5\r#END\r";
 	static char large_source[] = "#BIND TARGET\r#CYCLE 5\r#END\r123456789";
@@ -7006,6 +7074,10 @@ int32_t run_oop_bind_reuse_addstat_checks(void) {
 
 int32_t oop_bind_alias_reuse_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_bind_alias_reuse_outputs;
+}
+
+int32_t oop_bind_order_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_order_outputs;
 }
 
 int32_t run_oop_bind_alias_reuse_capture_checks(void) {
