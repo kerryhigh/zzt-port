@@ -245,6 +245,10 @@ function pascalSoundParse(input) {
   if (oopIfResult !== 0) throw new Error(`OOP IF condition check returned ${oopIfResult}`);
   console.log('ZZT-OOP IF: 55 Pascal conditions match, including recursive NOT, aligned/contact/blocked, ANY, and flag flow');
 
+  const oopThenResult = oopInstance.exports.run_oop_then_separator_checks();
+  if (oopThenResult !== 0) throw new Error(`OOP IF THEN separator check returned ${oopThenResult}`);
+  console.log('ZZT-OOP IF THEN: a true condition executes the following command and a false condition skips the line remainder');
+
   const oopCounterResult = oopInstance.exports.run_oop_counter_overflow_checks();
   if (oopCounterResult !== 0) throw new Error(`OOP counter-overflow check returned ${oopCounterResult}`);
   console.log('ZZT-OOP GIVE/TAKE: signed 16-bit boundaries for all six counters and same-line flow match Pascal');

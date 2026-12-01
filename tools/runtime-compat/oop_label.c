@@ -57,6 +57,7 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 
 static zoo_state test_state;
 static uint8_t oop_if_outputs[55];
+static int16_t oop_then_outputs[2 * 7];
 static uint8_t oop_any_outputs[(ZOO_MAX_ELEMENT + 1) * 2];
 static uint8_t oop_bind_selector_outputs[5 * 5];
 static uint8_t oop_bind_self_outputs[2 * 3];
@@ -533,6 +534,45 @@ int32_t run_oop_if_condition_checks(void) {
 	if (run_oop_if_case("#IF NOT NOT BLOCKED NORTH #CYCLE 7\r", 0, 10, 10, 5, 5, 0, 0, ZOO_E_EMPTY, 0, NULL, 0, 52)) return 53;
 	if (run_oop_if_case("#IF NOT NOT HELLO #CYCLE 7\r", 0, 10, 10, 5, 5, 0, 0, ZOO_E_EMPTY, 0, "HELLO", 7, 53)) return 54;
 	if (run_oop_if_case("#IF NOT NOT HELLO #CYCLE 7\r", 0, 10, 10, 5, 5, 0, 0, ZOO_E_EMPTY, 0, NULL, 0, 54)) return 55;
+	return 0;
+}
+
+uint32_t oop_then_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_then_outputs;
+}
+
+int32_t run_oop_then_separator_checks(void) {
+	static char source[] = "#IF ENERGIZED THEN #CYCLE 7\r";
+	static const int16_t energized_values[2] = {1, 0};
+	int case_index;
+	for (case_index = 0; case_index < 2; case_index++) {
+		int16_t position = 0;
+		int16_t *out = &oop_then_outputs[case_index * 7];
+		memset(&test_state, 0, sizeof(test_state));
+		test_state.board.stat_count = 1;
+		test_state.board.stats[0].x = 5;
+		test_state.board.stats[0].y = 5;
+		test_state.board.stats[1].x = 10;
+		test_state.board.stats[1].y = 10;
+		test_state.board.stats[1].cycle = 3;
+		test_state.board.stats[1].p1 = 77;
+		test_state.board.stats[1].p2 = 2;
+		test_state.board.stats[1].data = source;
+		test_state.board.stats[1].data_len = (int16_t) (sizeof(source) - 1);
+		test_state.world.info.energizer_ticks = energized_values[case_index];
+		test_state.board.tiles[10][10].element = ZOO_E_OBJECT;
+		test_state.board.tiles[10][10].color = 0x0F;
+		zoo_oop_execute(&test_state, 1, &position, "THEN separator probe");
+		if (test_state.board.stats[1].cycle != (energized_values[case_index] ? 7 : 3))
+			return case_index + 1;
+		out[0] = (int16_t) (case_index + 1);
+		out[1] = energized_values[case_index];
+		out[2] = test_state.board.stats[1].cycle;
+		out[3] = position;
+		out[4] = test_state.board.stats[1].data_pos;
+		out[5] = test_state.board.stats[1].p1;
+		out[6] = test_state.board.stats[1].p2;
+	}
 	return 0;
 }
 

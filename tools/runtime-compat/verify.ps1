@@ -220,6 +220,7 @@ $oopArgs = @(
     '-Wl,--no-entry', '-Wl,--export=run_oop_label_checks', '-Wl,--export=run_oop_flag_checks',
     '-Wl,--export=run_oop_window_title_checks', '-Wl,--export=run_oop_try_command_checks',
 	'-Wl,--export=run_oop_if_condition_checks', '-Wl,--export=oop_if_output_ptr',
+	'-Wl,--export=run_oop_then_separator_checks', '-Wl,--export=oop_then_output_ptr',
 	'-Wl,--export=run_oop_any_element_check', '-Wl,--export=oop_any_name_ptr',
 	'-Wl,--export=oop_any_output_ptr',
 	'-Wl,--export=run_oop_counter_overflow_checks',

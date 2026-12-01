@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-12-01 — `OopExecute / #WALK direction and seeded random branches`; source `ee2c24537676f906924c4cc7e3ba49effebdec23`  
+**Most recent focused verification:** 2026-12-01 — `OopExecute / literal #IF THEN separator`; source `6256637e99c472f04f582ebef8f0f05e9e3204a6`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **22**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **996**; explicitly excluded adapter/presentation entries: **76**.
+- Unclassified source inventory entries: **991**; explicitly excluded adapter/presentation entries: **76**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -70,7 +70,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
   - `.BRD`: 289/289 bytes; SHA-256 `e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd`; pass (DP).
   - `.HI`: 1590/1590 bytes; SHA-256 `419fceab58ebf6880d90ba7d87b3584f08ac8af63564eab0d86276e7544da09c`; pass (DP).
 - Source-derived expectation cases: **256**; these are separate from compiled-Pascal probes.
-- Production-only regression cases: **2**; these remain separate from direct Pascal probes and differentials.
+- Production-only regression cases: **7**; these remain separate from direct Pascal probes and differentials.
 - Integrated replay fixtures: **10/10** complete from [`integrated_replay_fixture_manifest.json`](tools/compatibility/integrated_replay_fixture_manifest.json). Prototype comparisons: 41726 fields across 12 checkpoints; per-cycle checkpoints: present.
 - Integrated generated save: **565/565** deterministic byte positions match; 396 positions are classified as uninitialized Pascal padding or process-specific pointers; differing classified values: 327; production result: 0.
 - Integrated save reload: compiled Pascal WorldLoad=True; production zoo_world_load=0; round-trip save preserved 949/949 bytes; 12 process-pointer positions classified.
@@ -87,16 +87,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Pascal routines | 223 | 62 | 5 | 156 |
 | Element callback routines | 58 | 58 | 0 | 0 |
 | Pascal branch sites | 991 | 218 | 47 | 726 |
-| OOP words and aliases | 122 | 105 | 12 | 5 |
+| OOP words and aliases | 122 | 110 | 12 | 0 |
 | OOP parser error paths | 9 | 9 | 0 | 0 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **996**; explicitly excluded: **76**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **991**; explicitly excluded: **76**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - E2-05 finite OOP token/error inventory: 122 token rows include 42 normalized element names, 12 explicit empty-name element exclusions, 7 colors, and 3 special #BIND selectors. All 9 OopError call sites are enumerated; 0 still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is S+D+DP+P; direct differential passed (1/1 SELF cases, 3/3 fields). This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).
-- E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): 117/122 token rows have both D and DP; 117/122 have S source mapping; 6/6 alias groups have both D and DP; 9/9 parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.
+- E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): 118/122 token rows have both D and DP; 122/122 have S source mapping; 7/122 have P production-only regression evidence; 6/6 alias groups have both D and DP; 9/9 parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.
 - Pascal branch lexical audit: **954** executable branch lines; **37** frozen non-code branch records excluded (comments: 29; string literals: 8); unclassified: **0**; excluded without a comment/string token: **0**; missing executable records: **0**; duplicate locations: **0**. This is source inventory accounting, not gameplay coverage.
 
 ## Per-cycle integrated replay
@@ -523,7 +523,6 @@ Total unclassified source inventory entries: **996**; explicitly excluded: **76*
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-30 E2-05: added and passed a direct Pascal/production #BIND SELF differential (1 SELF case, 3 fields; cross-object control 1 case, 3 fields); complete runtime compatibility verifier passed. Reused the compiled-Pascal output; no new Pascal session, acceptance closure, or blocker closure.
 - 2026-11-30 E2-05: compiled OOPERR.PAS and compared all nine OopError call paths against the real LibZoo OOP/message/sound routines; 9/9 cases and 144/144 stable fields match, including exact message and queued sound bytes. The runtime compatibility suite passed. PIT playback position and malformed #CHANGE uninitialized local tile mutations remain documented exclusions; no acceptance ID, E2-10 fixture, or blocker was closed. Published exact-tree mirror 1dae3a650d40ba651a4a84f60e2faed97283384d on kerryhigh/zzt-port main.
 - 2026-11-30 E2-05: compiled and compared all 19 frozen #WALK direction words across 28 direct Pascal cases and 420 stable fields; the complete runtime compatibility suite passed. Published exact-tree mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 on kerryhigh/zzt-port main. No acceptance IDs, E2-10 fixtures, clean-suite credit, or blocker closures were added.
 - 2026-12-01 E2-05: reused the clean-run 24-case #GIVE/#TAKE Pascal counter matrix and matched 24/24 cases, 72/72 fields against current production. Mapped eight existing token rows and the GIVE/TAKE alias group; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror a165d40fa9f6598076c92bd8d92627e856cad9ed on kerryhigh/zzt-port main.
@@ -531,6 +530,7 @@ Total unclassified source inventory entries: **996**; explicitly excluded: **76*
 - 2026-12-01 E2-05: reused the clean-run 22-row OOPFLAGS Pascal capture; current production matched both ten-slot flag maps, seven lookups, and 427 compared values. Mapped existing SET/CLEAR/END token rows; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror e6335e01326013b3a0c442a24128d1d1bf009170 on kerryhigh/zzt-port main.
 - E2-05 OOP command cross-reference: reused clean-run OOPCHAR/OOPFLOW/OOPCHG direct Pascal outputs; current production comparisons passed 8/8 #CHAR cases (32 fields), 11/11 flow snapshots (121 fields), and the 61x26 #CHANGE map (1,586 cells / 3,172 element-color fields; 1,497 changed cells). Eight previously unclassified token rows now have S+D+DP; IDLE command routing is also recorded. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure. Published exact-tree mirror 6004738e23c8455b3568c5e5e7302b5acd853121 on kerryhigh/zzt-port main.
 - E2-05 OOP command cross-reference: reused OOPERR/BINDSEL/OOPIF/OOPPLAY/OOPPUT/OOPSEND/OOPSHOT/OOPDIR/OOPRND outputs; nine current-production differential invocations passed across eight rechecked command rows plus the second WALK matrix. CYCLE maps from the prior #GIVE/#TAKE run. Inventory is 117/122 token rows with D+DP and S mapping; remaining unclassified words are DIE, RESTORE, THEN, THROWSTAR, and ZAP. Successful #BECOME remains open. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure. Published exact-tree mirror b7e0499a7606fe27c1a0a8ca21462f11413f6da6 on kerryhigh/zzt-port main.
+- E2-05 OOP: compiled a new direct Pascal #IF ... THEN true/false probe; 2/2 cases and 14/14 fields matched current production. The full runtime suite passed with P-only checks for successful #BECOME, #DIE, #ZAP/#RESTORE, and #THROWSTAR. OOP inventory is 118/122 D+DP, 122/122 S, and 7/122 with P; DIE, RESTORE, THROWSTAR, ZAP, and successful BECOME still need direct D/DP evidence. No acceptance ID, E2-10 fixture, or blocker closure.
 
 ## Latest E2-04 focused follow-ups
 
@@ -628,5 +628,6 @@ Total unclassified source inventory entries: **996**; explicitly excluded: **76*
 - 2026-12-01 E2-05 `[OopExecute / #SEND label/event dispatch]`: D+DP+S; no new session; direct output reused from 2026-11-29-c785d2a-clean-suite; direct differential invocations 1/1 passed; 5/5 cases and 13/13 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `ee2c24537676f906924c4cc7e3ba49effebdec23`; published [`b7e0499a7606fe27c1a0a8ca21462f11413f6da6`](https://github.com/kerryhigh/zzt-port/commit/b7e0499a7606fe27c1a0a8ca21462f11413f6da6); toolchain: TP not invoked; direct output reused; DOSBox-X not invoked; direct output reused; NDK/Clang not recorded; Node v22.19.0; Python Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md).
 - 2026-12-01 E2-05 `[OopExecute / #SHOOT sound branch dispatch]`: D+DP+S; no new session; direct output reused from 2026-11-29-e2-08-oop-shoot-sound-differential; direct differential invocations 1/1 passed; 2/2 cases and 24/24 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `ee2c24537676f906924c4cc7e3ba49effebdec23`; published [`b7e0499a7606fe27c1a0a8ca21462f11413f6da6`](https://github.com/kerryhigh/zzt-port/commit/b7e0499a7606fe27c1a0a8ca21462f11413f6da6); toolchain: TP not invoked; direct output reused; DOSBox-X not invoked; direct output reused; NDK/Clang not recorded; Node v22.19.0; Python Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md).
 - 2026-12-01 E2-05 `[OopExecute / #WALK direction and seeded random branches]`: D+DP+S; no new session; direct output reused from 2026-11-29-c785d2a-clean-suite; direct differential invocations 2/2 passed; 34/34 cases and 486/486 fields matched; runtime suite exit 0 (reused from prior same-build run; not rerun); source `ee2c24537676f906924c4cc7e3ba49effebdec23`; published [`b7e0499a7606fe27c1a0a8ca21462f11413f6da6`](https://github.com/kerryhigh/zzt-port/commit/b7e0499a7606fe27c1a0a8ca21462f11413f6da6); toolchain: TP not invoked; direct output reused; DOSBox-X not invoked; direct output reused; NDK/Clang not recorded; Node v22.19.0; Python Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md).
+- 2026-12-01 E2-05 `[OopExecute / literal #IF THEN separator]`: D+DP+S+P; 1/1 sessions passed; direct differential invocations 1/1 passed; 2/2 cases and 14/14 fields matched; runtime suite exit 0; source `6256637e99c472f04f582ebef8f0f05e9e3204a6`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang not recorded; Node v22.19.0; Python Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

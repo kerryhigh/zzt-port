@@ -36621,13 +36621,13 @@
             "source_text": "end else if OopWord = 'BECOME' then begin"
           }
         ],
-        "evidence_class": "S+D+DP",
+        "evidence_class": "S+D+DP+P",
         "test_fixture": [
-          "tools/pascal-compat/OOPERR.PAS#become-tile",
-          "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-          "tools/pascal-compat/compare-oop-errors.js"
+          "tools/pascal-compat/OOPERR.PAS#become-tile (invalid-tile D/DP route)",
+          "tools/runtime-compat/oop_label.c::run_oop_object_command_checks (successful route)",
+          "tools/runtime-compat/run.js::run_oop_object_command_checks"
         ],
-        "verification_result": "The named invalid-tile #BECOME route is present in the passing nine-error matrix (144 stable fields). This verifies dispatch/error behavior only; successful #BECOME tile replacement remains unverified.",
+        "verification_result": "Invalid-tile dispatch/error route remains D+DP (9/9 error cases, 144/144 stable fields); the production-only success regression replaces the object with Solid and retains color 0x2A. Successful #BECOME still needs direct Pascal/production differential evidence.",
         "case_ids": [
           "become-tile"
         ],
@@ -36663,6 +36663,15 @@
           "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
           "OOPERR.PAS": "ba334d1d019e9d79f20141a62354a3a4d0b23671058384ba04823e67d0056b4b",
           "compare-oop-errors.js": "a853fedb440a6517b91e9807c6d37122ea271956b673700cff6ce05454654989"
+        },
+        "production_regression_result": {
+          "result": "passed_production_only_assertion",
+          "checks": [
+            "object tile changed to Solid",
+            "tile color 0x2A retained"
+          ],
+          "runtime_suite_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
         }
       },
       {
@@ -37175,9 +37184,23 @@
             "source_text": "end else if OopWord = 'DIE' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+P",
+        "test_fixture": [
+          "tools/runtime-compat/oop_label.c::run_oop_object_command_checks",
+          "tools/runtime-compat/run.js::production OOP runtime suite"
+        ],
+        "verification_result": "Production-only runtime regression passed; direct compiled-Pascal and direct differential evidence remain pending.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute TOK_INS_DIE",
+        "production_regression_result": {
+          "result": "passed_production_only_assertion",
+          "checks": [
+            "object tile changed to Empty",
+            "tile color set to 0x70"
+          ],
+          "runtime_suite_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-E",
@@ -38313,9 +38336,22 @@
             "source_text": "end else if OopWord = 'RESTORE' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+P",
+        "test_fixture": [
+          "tools/runtime-compat/oop_label.c::run_oop_zap_restore_checks",
+          "tools/runtime-compat/run.js::production OOP runtime suite"
+        ],
+        "verification_result": "Production-only runtime regression passed; direct compiled-Pascal and direct differential evidence remain pending.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute TOK_INS_RESTORE",
+        "production_regression_result": {
+          "result": "passed_production_only_assertion",
+          "checks": [
+            "both repeated :FOO labels restored"
+          ],
+          "runtime_suite_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-RND",
@@ -38866,9 +38902,50 @@
             "source_text": "if OopWord = 'THEN' then"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/OOPTHEN.PAS#energized true and false",
+          "tools/runtime-compat/oop_label.c::run_oop_then_separator_checks",
+          "tools/pascal-compat/compare-oop-then.js"
+        ],
+        "verification_result": "Direct compiled Pascal and current production match for literal #IF ... THEN with both true and false condition routes: 2/2 cases and 14/14 state fields. Production-only runtime regression also passed.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute TOK_INS_IF THEN separator; production harness run_oop_then_separator_checks",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then.out",
+          "bytes": 34,
+          "sha256": "71f83826d3ad03391a4a385796c09c98d1e9edc6cef6599fd5e0c933b8d25273",
+          "source_hash": "OOP.PAS d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "probe_sha256": "31ef317a6dcc914ccd91bfbba7bf8696d10a0cf9ea2d85f8f8aed0a7f987c929",
+          "direct_compiled_pascal": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 63327,
+          "sha256": "2b38827bce91a246c10ee9333acd9e0a7d16cb0312f840093403bcb29285b86d",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "fields_matched": 14,
+          "fields_total": 14,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "case_summary": [
+            "energized true -> Cycle 7",
+            "energized false -> Cycle remains 3"
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPTHEN.PAS": "31ef317a6dcc914ccd91bfbba7bf8696d10a0cf9ea2d85f8f8aed0a7f987c929",
+          "compare-oop-then.js": "e8f9b5e52d5030c4ce997e1242e72739a2c294e7d8294c70414dfb0e2f6b9691",
+          "oop_label.c": "2ceb27e1c05c14f3833618572cb0fd4f623ef4a7a46474c353c00d229d1e112d",
+          "run.js": "3d4a2b68a9c70361db6b85016715479bba5dfde2c4ff443f6372920060c3be81"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-THROWSTAR",
@@ -38883,9 +38960,25 @@
             "source_text": "end else if OopWord = 'THROWSTAR' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+P",
+        "test_fixture": [
+          "tools/runtime-compat/oop_label.c::run_oop_combat_and_play_checks",
+          "tools/runtime-compat/run.js::production OOP runtime suite"
+        ],
+        "verification_result": "Production-only runtime regression passed; direct compiled-Pascal and direct differential evidence remain pending.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute TOK_INS_THROWSTAR",
+        "production_regression_result": {
+          "result": "passed_production_only_assertion",
+          "checks": [
+            "one Star request",
+            "uses stat position and movement vector",
+            "FLOW parameter is 1",
+            "current instruction stops"
+          ],
+          "runtime_suite_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-WORD-TIME",
@@ -39311,9 +39404,22 @@
             "source_text": "end else if OopWord = 'ZAP' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+P",
+        "test_fixture": [
+          "tools/runtime-compat/oop_label.c::run_oop_zap_restore_checks",
+          "tools/runtime-compat/run.js::production OOP runtime suite"
+        ],
+        "verification_result": "Production-only runtime regression passed; direct compiled-Pascal and direct differential evidence remain pending.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute TOK_INS_ZAP",
+        "production_regression_result": {
+          "result": "passed_production_only_assertion",
+          "checks": [
+            "both matching :FOO label markers removed before restore"
+          ],
+          "runtime_suite_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
       },
       {
         "id": "E2-05-OOP-TILE-ID-00",

@@ -66,6 +66,8 @@ The Bear, Shark, and Lion tick regressions now have direct Turbo Pascal 5.5 diff
 
 The OOP flow-control check exercises the production dispatcher for `#IDLE`, `#END`, `#ENDGAME`, `#RESTART`, `#GO`, `#LOCK`, and `#UNLOCK`: idle defers the next instruction line to the next call, end stops the script, endgame sets health to zero while allowing subsequent lines to run, restart resets the cursor under the 33-instruction cap, blocked GO retries from the same instruction next call, and lock state is held in P2.
 
+The `#IF ... THEN` separator check runs a true and false condition through the production dispatcher. The direct Turbo Pascal 5.5 probe compares both outcomes, including the script cursor and unchanged stat fields.
+
 OOP object-command checks exercise production `#BECOME`, `#DIE`, `#PUT`, `#CHANGE`, `#CHAR`, and `#WALK` dispatch. They confirm replacement and placement attributes, reject `#PUT` outside the board interior, scan the complete 60×25 interior for changes, and preserve the parsed character and movement step.
 
 OOP `#SET`, `#CLEAR`, and `#SEND` checks run through the dispatcher. They verify flag creation/removal, a self-label jump using the stat's actual `DataPos` field, cross-object label dispatch through the target stat's `DataPos`, and the locked-target rule for sends from another stat. `OOPSEND.PAS` compares the `OopSend` iterator and parsed command path against compiled Pascal, including positive self-lock bypass, negative event lock enforcement, lowercase object and label text, continuing past a locked duplicate target, self-dispatch during the same call, and the cross-recipient entry and final cursor states.

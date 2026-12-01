@@ -14,6 +14,7 @@ tools/compatibility/evidence/2026-12-01-e2-05-oop-send.out -text whitespace=cr-a
 tools/compatibility/evidence/2026-12-01-e2-05-oop-play.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-random-walk.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-01-e2-05-oop-then.out -text whitespace=cr-at-eol
 *.PAS whitespace=-blank-at-eol,-blank-at-eof
 *.ZZT -text
 *.BRD -text
