@@ -1973,16 +1973,39 @@
       "kind": "acceptance_requirement",
       "requirement": "Run scripts with multiple interacting objects and real cycles in E2-10.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:179",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "complete",
+      "evidence_class": "D+DP+I",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick,zoo_stat_add",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_tick",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/STATORD.PAS",
+        "tools/pascal-compat/compare-integrated-gameplay.js",
+        "tools/compatibility/integrated_replay_fixture_manifest.json#E2-10-F04"
+      ],
+      "oracle_output": {
+        "fixture_id": "E2-10-F04",
+        "checkpoints": 12,
+        "cycles": 6,
+        "state_fields_matched": 41904,
+        "state_fields_total": 41904,
+        "ordered_cell_writes_matched": 5,
+        "stable_save_bytes_matched": 598,
+        "stable_save_bytes_total": 598,
+        "output_hashes": "tools/compatibility/integrated_replay_fixture_manifest.json#E2-10-F04"
+      },
+      "verification_result": "Complete using the already-passing integrated F04 replay. Two objects run interacting #SET/#GIVE and #IF scripts through six cycles of the original GamePlayLoop and production zoo_tick; all 12 checkpoints and 41,904 state fields match. This reuses existing E2-10 evidence and adds no fixture or Pascal invocation.",
       "required_evidence_classes": [
         "DP",
         "I"
-      ]
+      ],
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::GamePlayLoop,AddStat",
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute"
+      ],
+      "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-object-stat-order.md"
     },
     {
       "id": "E2-05-AC005",
