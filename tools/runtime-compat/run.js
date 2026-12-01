@@ -237,6 +237,10 @@ function pascalSoundParse(input) {
   if (oopWindowTitleResult !== 0) throw new Error(`OOP window-title check returned ${oopWindowTitleResult}`);
   console.log('ZZT-OOP text windows: caller default title survives stack reuse, @ titles override it, and empty @ falls back to Interaction');
 
+  const oopWindowDispatchResult = oopInstance.exports.run_oop_window_dispatch_checks();
+  if (oopWindowDispatchResult !== 0) throw new Error(`OOP text-window dispatch check returned ${oopWindowDispatchResult}`);
+  console.log('ZZT-OOP text-window dispatch: CR line counts, one-line messages, titles, empty hyperlinks, and selected OOP sends match the Pascal routes');
+
   const oopTryCommandResult = oopInstance.exports.run_oop_try_command_checks();
   if (oopTryCommandResult !== 0) throw new Error(`OOP TRY command check returned ${oopTryCommandResult}`);
   console.log('ZZT-OOP TRY: a blocked move continues with the next command; a successful move ends the instruction');

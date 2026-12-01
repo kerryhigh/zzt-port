@@ -222,7 +222,7 @@ $oopArgs = @(
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-I', $buildDir,
     '-Wl,--no-entry', '-Wl,--export=run_oop_label_checks', '-Wl,--export=run_oop_flag_checks',
-    '-Wl,--export=run_oop_window_title_checks', '-Wl,--export=run_oop_try_command_checks',
+	'-Wl,--export=run_oop_window_title_checks', '-Wl,--export=run_oop_window_dispatch_checks', '-Wl,--export=oop_window_dispatch_output_ptr', '-Wl,--export=run_oop_try_command_checks',
 	'-Wl,--export=run_oop_if_condition_checks', '-Wl,--export=oop_if_output_ptr',
 	'-Wl,--export=run_oop_then_separator_checks', '-Wl,--export=oop_then_output_ptr',
 	'-Wl,--export=run_oop_become_die_checks', '-Wl,--export=oop_become_die_output_ptr',

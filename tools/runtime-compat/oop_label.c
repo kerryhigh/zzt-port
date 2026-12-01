@@ -83,6 +83,13 @@ static uint8_t oop_value_input[64];
 static uint8_t oop_line_input[320];
 static char oop_line_output[256];
 static char oop_title_source[128];
+static int16_t oop_window_dispatch_outputs[7 * 108];
+static bool oop_window_dispatch_capture;
+static int16_t oop_window_dispatch_message_count;
+static int16_t oop_window_dispatch_message_duration;
+static char oop_window_dispatch_message[51];
+static char oop_window_dispatch_lines[4][51];
+static char *oop_window_dispatch_line_ptrs[4];
 static int16_t oop_value_position_result;
 static int16_t oop_line_position_result;
 static int32_t oop_play_sound_outputs[5 * 265];
@@ -151,14 +158,34 @@ void zoo_calc_direction_seek(zoo_state *state, int16_t x, int16_t y, int16_t *dx
 }
 
 void zoo_window_append(zoo_text_window *window, const char *text) {
-	(void) text;
-	if (window->line_count < 0) window->line_count = 0;
-	window->line_count++;
+	int16_t line_index = window->line_count < 0 ? 0 : window->line_count;
+	if (oop_window_dispatch_capture && line_index < 4) {
+		int16_t length = (int16_t) strlen(text);
+		int16_t i;
+		if (length > 50) length = 50;
+		for (i = 0; i < length; i++) oop_window_dispatch_lines[line_index][i] = text[i];
+		oop_window_dispatch_lines[line_index][length] = '\0';
+		oop_window_dispatch_line_ptrs[line_index] = oop_window_dispatch_lines[line_index];
+		window->lines = oop_window_dispatch_line_ptrs;
+	}
+	window->line_count = line_index + 1;
 }
 
 void zoo_window_append_pascal(zoo_state *state, zoo_text_window *window, const char *text) {
 	(void) state;
 	zoo_window_append(window, text);
+}
+
+void zoo_display_message(zoo_state *state, int16_t duration, char *message) {
+	int16_t i;
+	(void) state;
+	if (!oop_window_dispatch_capture) return;
+	oop_window_dispatch_message_count++;
+	oop_window_dispatch_message_duration = duration;
+	for (i = 0; i < 50 && message[i] != '\0'; i++) {
+		oop_window_dispatch_message[i] = message[i];
+	}
+	oop_window_dispatch_message[i] = '\0';
 }
 
 static void test_draw_sidebar(zoo_state *state, uint16_t flags) {
@@ -253,6 +280,89 @@ int32_t run_oop_window_title_checks(void) {
 	if (run_oop_window_title_case("@\rFirst line\rSecond line\r",
 		"Scroll", "Interaction") != 0) return 3;
 	return 0;
+}
+
+uint32_t oop_window_dispatch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_window_dispatch_outputs;
+}
+
+int32_t run_oop_window_dispatch_checks(void) {
+	static const char *scripts[7] = {
+		"\r",
+		"One line\r",
+		"First line\rSecond line\r",
+		"@Custom title\rFirst line\rSecond line\r",
+		"@\rFirst line\rSecond line\r",
+		"!MISSING;Click\rSecond line\r",
+		"!GO;Click\rSecond line\r:GO\r#CYCLE 13\r#END\r",
+	};
+	int16_t *out = oop_window_dispatch_outputs;
+	int case_index;
+	oop_window_dispatch_capture = true;
+	for (case_index = 0; case_index < 7; case_index++) {
+		int16_t position = 0;
+		int16_t i;
+		int16_t has_window;
+		int16_t title_length = 0;
+		int16_t message_length = 0;
+		zoo_stat *stat;
+		memset(&test_state, 0, sizeof(test_state));
+		test_state.func_draw_sidebar = test_draw_sidebar;
+		test_state.board.stat_count = 1;
+		stat = &test_state.board.stats[1];
+		stat->x = 10;
+		stat->y = 10;
+		stat->cycle = 3;
+		stat->under.element = ZOO_E_EMPTY;
+		stat->under.color = 0x70;
+		stat->data = (char *) scripts[case_index];
+		stat->data_len = (int16_t) strlen(scripts[case_index]);
+		test_state.board.tiles[10][10].element = ZOO_E_OBJECT;
+		test_state.board.tiles[10][10].color = 0x2A;
+		for (i = 0; i < 4; i++) {
+			oop_window_dispatch_lines[i][0] = '\0';
+			oop_window_dispatch_line_ptrs[i] = NULL;
+		}
+		oop_window_dispatch_message_count = 0;
+		oop_window_dispatch_message_duration = -1;
+		oop_window_dispatch_message[0] = '\0';
+		zoo_oop_execute(&test_state, 1, &position, "Scroll");
+		has_window = test_state.object_window_request ? 1 : 0;
+		if (has_window) {
+			if (test_state.object_window.line_count != 2) {
+				oop_window_dispatch_capture = false;
+				return 10 + case_index;
+			}
+			title_length = (int16_t) strlen(test_state.object_window.title);
+			if (case_index >= 5) {
+				/* Model the UI's recorded selection as the deterministic input. */
+				test_state.call_stack.state = 1;
+				if (case_index == 5) {
+					strncpy(test_state.object_window.hyperlink, "MISSING", sizeof(test_state.object_window.hyperlink) - 1);
+				} else {
+					strncpy(test_state.object_window.hyperlink, "GO", sizeof(test_state.object_window.hyperlink) - 1);
+				}
+				zoo_oop_execute(&test_state, 1, &position, "Scroll");
+			}
+		}
+		message_length = (int16_t) strlen(oop_window_dispatch_message);
+		*out++ = (int16_t) (case_index + 1);
+		*out++ = position;
+		*out++ = stat->cycle;
+		*out++ = has_window;
+		*out++ = title_length;
+		for (i = 0; i < 50; i++) {
+			*out++ = i < title_length ? (uint8_t) test_state.object_window.title[i] : 0;
+		}
+		*out++ = oop_window_dispatch_message_count;
+		*out++ = oop_window_dispatch_message_duration;
+		*out++ = message_length;
+		for (i = 0; i < 50; i++) {
+			*out++ = i < message_length ? (uint8_t) oop_window_dispatch_message[i] : 0;
+		}
+	}
+	oop_window_dispatch_capture = false;
+	return (int32_t) (out - oop_window_dispatch_outputs) == (7 * 108) ? 0 : 1;
 }
 
 void *memcpy(void *destination, const void *source, size_t count) {
