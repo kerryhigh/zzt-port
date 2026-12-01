@@ -52,6 +52,7 @@ param(
     [switch]$BindOrderOnly,
     [switch]$BindTailOnly,
     [switch]$StatRemoveOnly,
+    [switch]$StatMoveOnly,
     [switch]$BoardEdgeOnly
 )
 
@@ -103,6 +104,7 @@ if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
 if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
+if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -2663,6 +2665,48 @@ if ($StatRemoveOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat and D/DP shared-script RemoveStat/allocator-reuse comparison passed.'
+    return
+}
+
+if ($StatMoveOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STATMOVE.PAS') -Destination (Join-Path $stageRoot 'STATMOVE.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused MoveStat tile/color history.'
+    Invoke-DosboxSession 'STATMOVE-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'STATMOVE-COMPILE' @('TPC.EXE /EBIN /UBIN STATMOVE.PAS > STATMOVE.LOG')
+    $compileLogPath = Join-Path $stageRoot 'STATMOVE.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal STATMOVE compilation reported an error. See $compileLogPath."
+    }
+
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "STATMOVE-DP-$sessionIndex" @('BIN\STATMOVE.EXE')
+        $capturePath = Join-Path $stageRoot 'STATMOVE.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal STATMOVE session $sessionIndex did not write STATMOVE.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "STATMOVE$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'STATMOVE1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'STATMOVE2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal STATMOVE sessions did not produce byte-identical output.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-move.js' (Join-Path $stageRoot 'STATMOVE1.OUT') (Join-Path $stageRoot 'STATMOVE2.OUT') (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production MoveStat comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat and D/DP MoveStat tile/color comparison passed.'
     return
 }
 

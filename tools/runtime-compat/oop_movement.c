@@ -195,6 +195,8 @@ static bool scroll_window_capture_enabled;
 static int16_t player_movement_outputs[4 * 17];
 #define OOP_STAT_REMOVE_OUTPUT_FIELDS 95
 static int16_t oop_stat_remove_outputs[OOP_STAT_REMOVE_OUTPUT_FIELDS];
+#define OOP_STAT_MOVE_OUTPUT_FIELDS 69
+static int16_t oop_stat_move_outputs[OOP_STAT_MOVE_OUTPUT_FIELDS];
 #define PLAYER_MOVEMENT_SOUND_CASE_COUNT 3
 #define PLAYER_MOVEMENT_SOUND_STRIDE 22
 static int16_t player_movement_sound_outputs[PLAYER_MOVEMENT_SOUND_CASE_COUNT * PLAYER_MOVEMENT_SOUND_STRIDE];
@@ -7344,6 +7346,73 @@ int32_t run_oop_stat_remove_alias_checks(void) {
 
 int32_t oop_stat_remove_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_stat_remove_outputs;
+}
+
+static void capture_stat_move_snapshot(int16_t **out, int16_t snapshot_id) {
+	const zoo_stat *stat = &state.board.stats[1];
+	int x;
+	*(*out)++ = snapshot_id;
+	*(*out)++ = stat->x;
+	*(*out)++ = stat->y;
+	*(*out)++ = stat->step_x;
+	*(*out)++ = stat->step_y;
+	*(*out)++ = stat->cycle;
+	*(*out)++ = stat->follower;
+	*(*out)++ = stat->leader;
+	*(*out)++ = stat->under.element;
+	*(*out)++ = stat->under.color;
+	*(*out)++ = stat->data_pos;
+	*(*out)++ = stat->data_len;
+	*(*out)++ = stat->data != NULL ? 1 : 0;
+	*(*out)++ = stat->data != NULL ? (uint8_t) stat->data[0] : -1;
+	for (x = 10; x <= 13; x++) {
+		*(*out)++ = state.board.tiles[x][10].element;
+		*(*out)++ = state.board.tiles[x][10].color;
+	}
+	*(*out)++ = (int16_t) video_write_count;
+}
+
+int32_t run_oop_stat_move_capture_checks(void) {
+	static char script[] = "X";
+	int16_t *out = oop_stat_move_outputs;
+	reset_movement_state(script);
+	state.board.stat_count = 1;
+	memset(&state.board.stats[1], 0, sizeof(zoo_stat));
+	state.board.stats[1].x = 10;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].step_x = -2;
+	state.board.stats[1].step_y = 3;
+	state.board.stats[1].cycle = 7;
+	state.board.stats[1].follower = 2;
+	state.board.stats[1].leader = 3;
+	state.board.stats[1].under.element = ZOO_E_EMPTY;
+	state.board.stats[1].under.color = 0x70;
+	state.board.stats[1].data = script;
+	state.board.stats[1].data_pos = 1;
+	state.board.stats[1].data_len = 1;
+	state.board.tiles[10][10].element = ZOO_E_OBJECT;
+	state.board.tiles[10][10].color = 0x2B;
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0x34;
+	state.board.tiles[12][10].element = ZOO_E_WATER;
+	state.board.tiles[12][10].color = 0x1F;
+	state.board.tiles[13][10].element = ZOO_E_WATER;
+	state.board.tiles[13][10].color = 0x4E;
+	state.current_stat_tick = 5;
+	video_write_count = 0;
+
+	zoo_stat_move(&state, 1, 11, 10);
+	capture_stat_move_snapshot(&out, 1);
+	zoo_stat_move(&state, 1, 12, 10);
+	capture_stat_move_snapshot(&out, 2);
+	zoo_stat_move(&state, 1, 13, 10);
+	capture_stat_move_snapshot(&out, 3);
+	if (out != oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_FIELDS) return 1;
+	return 0;
+}
+
+int32_t oop_stat_move_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_stat_move_outputs;
 }
 
 static int check_oop_bind_text_window_case(uint32_t source_len, int expected_reuse) {
