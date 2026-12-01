@@ -162,6 +162,13 @@ def main() -> None:
             "routine": "ElementBoardEdgeTouch zero-neighbor direct-Pascal differential",
             "source_revision": board_edge_no_neighbor_run.get("recheck_source_revision"),
         }
+    monitor_tick_run = runner.get("monitor_tick_branch_cross_reference", {})
+    if monitor_tick_run and monitor_tick_run.get("date", "") >= latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": monitor_tick_run.get("date"),
+            "routine": "ElementMonitorTick source branch cross-reference (reused D/DP output)",
+            "source_revision": monitor_tick_run.get("source_revision"),
+        }
     clean_runs = runner.get("clean_verification_runs", [])
     latest_clean_run = clean_runs[-1] if clean_runs else {}
     player_draw = runner.get("player_tick_draw_differential", {})
@@ -686,7 +693,8 @@ def main() -> None:
     scroll_tick_branch = runner.get("scroll_tick_branch_cross_reference", {})
     board_edge_branch = runner.get("board_edge_branch_cross_reference", {})
     board_edge_no_neighbor = runner.get("board_edge_no_neighbor_branch_cross_reference", {})
-    if star_draw_branch or door_touch_branch or slime_tick_branch or scroll_tick_branch or board_edge_branch or board_edge_no_neighbor:
+    monitor_tick_branch = runner.get("monitor_tick_branch_cross_reference", {})
+    if star_draw_branch or door_touch_branch or slime_tick_branch or scroll_tick_branch or board_edge_branch or board_edge_no_neighbor or monitor_tick_branch:
         lines.extend([
             "",
             "## Latest E2-04 focused follow-ups",
@@ -718,6 +726,11 @@ def main() -> None:
             lines.extend([
                 f"- `ElementBoardEdgeTouch`: six reused direct-Pascal routes matched {board_edge_branch.get('callback_boundary_fields_matched', 'not recorded')}/{board_edge_branch.get('callback_boundary_fields_total', 'not recorded')} callback fields and {board_edge_branch.get('full_transition_fields_matched', 'not recorded')}/{board_edge_branch.get('full_transition_fields_total', 'not recorded')} fields through the production board-change path.",
                 f"- Seven frozen branch rows received S-derived route maps; the `NeighborBoards[neighborId] = 0` false route remains untested. No Pascal session was rerun, and this is not E2-10 fixture credit. AC001 remains partial; no new acceptance case, clean-suite, or blocker closure. [Evidence]({board_edge_branch.get('evidence', 'evidence path not recorded')}).",
+            ])
+        if monitor_tick_branch:
+            lines.extend([
+                f"- `ElementMonitorTick` branch `{monitor_tick_branch.get('branch_site_ids', ['unclassified'])[0]}` maps true across {monitor_tick_branch.get('true_route_count', 'not recorded')} key cases and false across {monitor_tick_branch.get('false_route_count', 'not recorded')} cases, including one sticky preexisting exit request; no route is not reached.",
+                f"- D/DP output was reused (28/28 cases, 84/84 fields); no new Pascal session or differential invocation was run. Predicate-to-route assignment is S-derived, and the current production runtime suite exit was {monitor_tick_branch.get('runtime_suite_exit_code', 'not recorded')}. AC001 remains partial with no E2-10 credit. [Evidence]({monitor_tick_branch.get('evidence', 'evidence path not recorded')}).",
             ])
         if star_draw_branch:
             lines.extend([
