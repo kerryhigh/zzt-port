@@ -10,14 +10,14 @@ const [captureDirectory, wasmPath] = args;
 const repeatDirectPascal = args.length === 3;
 const firstPrefix = repeatDirectPascal ? 'BINDTAIL1-' : '';
 const secondPrefix = 'BINDTAIL2-';
-const requestSizes = [0, 1, ...Array.from({ length: 45 }, (_, index) => index + 26), 255];
+const scenarios = [...[0, 1, ...Array.from({ length: 45 }, (_, index) => index + 26), 255].map((size) => `T${size}`), 'N0'];
 const firstPascal = [];
 const secondPascal = [];
 
 function readRun(prefix) {
   const cases = [];
-  for (const requestSize of requestSizes) {
-    const scenario = `T${requestSize}`;
+  for (const scenario of scenarios) {
+    const requestSize = scenario === 'N0' ? 0 : Number(scenario.slice(1));
     const filePath = path.join(captureDirectory, `${prefix}${scenario}.OUT`);
     const bytes = fs.readFileSync(filePath);
     const lines = bytes.toString('ascii').split(/\r?\n/).filter((line) => line.length > 0);
@@ -32,7 +32,7 @@ function readRun(prefix) {
     if (![reusedSmall, sameTailAllocation, reusedLarge].every(Number.isInteger)
       || (reusedSmall !== 0 && reusedSmall !== 1)
       || (sameTailAllocation !== 0 && sameTailAllocation !== 1)
-      || (reusedLarge !== 0 && reusedLarge !== 1)) {
+      || (scenario === 'N0' ? reusedLarge < 0 || reusedLarge > 7 : reusedLarge !== 0 && reusedLarge !== 1)) {
       throw new Error(`Non-integer or invalid allocation result in ${filePath}: ${lines[0]}`);
     }
     cases.push({ scenario, requestSize, reusedSmall, sameTailAllocation, reusedLarge, bytes });
@@ -95,7 +95,11 @@ async function compareRun(module, directCases, runLabel) {
     if (production[offset] !== direct.requestSize) {
       throw new Error(`${runLabel} ${direct.scenario}: production capture ordering differs at request size ${production[offset]}`);
     }
-    const fields = [
+    const fields = direct.scenario === 'N0' ? [
+      ['zero-size AddStat returned a non-nil pointer', production[offset + 1], direct.reusedSmall],
+      ['zero-size alias equals the following one-byte allocation', production[offset + 2], direct.sameTailAllocation],
+      ['following one-byte AddStat length/pointer/copied-byte state mask', production[offset + 3], direct.reusedLarge],
+    ] : [
       ['first AddStat reused small source block', production[offset + 1], direct.reusedSmall],
       ['second AddStat reused the requested tail position', production[offset + 2], direct.sameTailAllocation],
       ['second AddStat reused original large source block', production[offset + 3], direct.reusedLarge],
@@ -117,7 +121,7 @@ async function compareRun(module, directCases, runLabel) {
   const traceCount = repeatDirectPascal ? 2 : 1;
   const fieldsTotal = firstPascal.length * 3 * traceCount;
   const repeatSummary = repeatDirectPascal ? 'two fresh Pascal sessions are byte-identical; ' : '';
-  console.log(`Turbo Pascal versus production #BIND tail split: ${repeatSummary}${traceCount} direct matrix trace(s), ${firstPascal.length}/${firstPascal.length} request sizes each, ${fieldsMatched}/${fieldsTotal} block-reuse and pointer-delta fields match.`);
+  console.log(`Turbo Pascal versus production #BIND tail split: ${repeatSummary}${traceCount} direct matrix trace(s), ${firstPascal.length}/${firstPascal.length} allocation scenarios each, ${fieldsMatched}/${fieldsTotal} allocator relationship and zero-size follow-up fields match.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

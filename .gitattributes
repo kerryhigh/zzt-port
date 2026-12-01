@@ -44,3 +44,4 @@ tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out -text white
 tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.out -text whitespace=cr-at-eol

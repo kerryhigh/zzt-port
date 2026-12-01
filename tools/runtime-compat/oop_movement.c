@@ -171,9 +171,10 @@ static int16_t oop_bind_alias_reuse_outputs[OOP_BIND_ALIAS_REUSE_STRIDE];
 #define OOP_BIND_ORDER_DATA_BYTES 27
 #define OOP_BIND_ORDER_STRIDE (1 + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_STAT_FIELDS) + OOP_BIND_ORDER_ALIAS_FIELDS + OOP_BIND_ORDER_TILE_FIELDS + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_DATA_BYTES))
 static int16_t oop_bind_order_outputs[OOP_BIND_ORDER_STRIDE];
-#define OOP_BIND_TAIL_CASE_COUNT 48
+#define OOP_BIND_TAIL_REQUEST_COUNT 48
+#define OOP_BIND_TAIL_CASE_COUNT (OOP_BIND_TAIL_REQUEST_COUNT + 1)
 #define OOP_BIND_TAIL_FIELDS 4
-static const uint16_t oop_bind_tail_request_sizes[OOP_BIND_TAIL_CASE_COUNT] = {
+static const uint16_t oop_bind_tail_request_sizes[OOP_BIND_TAIL_REQUEST_COUNT] = {
 	0, 1,
 	26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,
 	44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61,
@@ -7083,10 +7084,36 @@ int32_t run_oop_bind_reuse_addstat_checks(void) {
 		if ((uint8_t) state.board.stats[5].data[0] != expected_large_byte) return 33;
 	}
 	memset(oop_bind_tail_outputs, 0, sizeof(oop_bind_tail_outputs));
-	for (uint32_t case_index = 0; case_index < OOP_BIND_TAIL_CASE_COUNT; case_index++) {
+	for (uint32_t case_index = 0; case_index < OOP_BIND_TAIL_REQUEST_COUNT; case_index++) {
 		uint32_t request_size = oop_bind_tail_request_sizes[case_index];
 		int32_t result = check_oop_bind_tail_case(request_size, case_index);
 		if (result != 0) return 1000 + (int32_t) request_size * 10 + result;
+	}
+	{
+		static char zero_source[] = "X";
+		static char positive_source[] = "Q";
+		zoo_stat template_stat;
+		char *zero_data;
+		char *positive_data;
+		uint32_t output_index = OOP_BIND_TAIL_REQUEST_COUNT * OOP_BIND_TAIL_FIELDS;
+
+		reset_movement_state(zero_source);
+		state.board.stat_count = 0;
+		memset(&template_stat, 0, sizeof(template_stat));
+		template_stat.data = zero_source;
+		template_stat.data_len = 0;
+		zoo_stat_add(&state, 15, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+		zero_data = state.board.stats[1].data;
+		template_stat.data = positive_source;
+		template_stat.data_len = 1;
+		zoo_stat_add(&state, 16, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+		positive_data = state.board.stats[2].data;
+		oop_bind_tail_outputs[output_index] = 0;
+		oop_bind_tail_outputs[output_index + 1] = zero_data != NULL;
+		oop_bind_tail_outputs[output_index + 2] = zero_data == positive_data;
+		oop_bind_tail_outputs[output_index + 3] = (state.board.stats[2].data_len == 1 ? 1 : 0)
+			| (positive_data != NULL ? 2 : 0)
+			| (state.board.stats[2].data_len == 1 && positive_data != NULL && positive_data[0] == 'Q' ? 4 : 0);
 	}
 	return 0;
 }

@@ -16,6 +16,7 @@ var
 	template: TStat;
 	position, requestSize, tailSize, errorCode: integer;
 	sameTailAllocation: boolean;
+	positiveAllocationState: integer;
 	scenario: string[4];
 	sourceDataSmall, sourceDataLarge, firstData, secondData: pointer;
 	replacement, tailSource: string[255];
@@ -30,12 +31,44 @@ begin
 	TickSpeed := 4;
 	WorldCreate;
 	scenario := ParamStr(1);
-	if (Length(scenario) < 2) or (Length(scenario) > 4) or (scenario[1] <> 'T') then Halt(1);
-	Val(Copy(scenario, 2, Length(scenario) - 1), requestSize, errorCode);
-	if errorCode <> 0 then Halt(1);
-	if (requestSize <> 0) and (requestSize <> 1) and
-		((requestSize < 26) or (requestSize > 70)) and (requestSize <> 255) then Halt(1);
+	if (Length(scenario) < 2) or (Length(scenario) > 4) then Halt(1);
+	if scenario = 'N0' then
+		requestSize := 0
+	else begin
+		if scenario[1] <> 'T' then Halt(1);
+		Val(Copy(scenario, 2, Length(scenario) - 1), requestSize, errorCode);
+		if errorCode <> 0 then Halt(1);
+		if (requestSize <> 0) and (requestSize <> 1) and
+			((requestSize < 26) or (requestSize > 70)) and (requestSize <> 255) then Halt(1);
+	end;
 	BoardCreate;
+	if scenario = 'N0' then begin
+		FillChar(template, SizeOf(template), 0);
+		FillChar(replacement, SizeOf(replacement), Ord('X'));
+		replacement[0] := Chr(0);
+		template.Data := @replacement[1];
+		template.DataLen := 0;
+		AddStat(15, 10, E_OBJECT, $0F, 4, template);
+		firstData := Board.Stats[1].Data;
+		replacement[0] := Chr(1);
+		replacement[1] := 'Q';
+		template.DataLen := 1;
+		AddStat(16, 10, E_OBJECT, $0F, 4, template);
+		secondData := Board.Stats[2].Data;
+		positiveAllocationState := 0;
+		if Board.Stats[2].DataLen = 1 then
+			positiveAllocationState := positiveAllocationState + 1;
+		if secondData <> nil then
+			positiveAllocationState := positiveAllocationState + 2;
+		if (secondData <> nil) and (Board.Stats[2].DataLen = 1) then
+			if PByte(secondData)^ = Ord('Q') then
+				positiveAllocationState := positiveAllocationState + 4;
+		Assign(output, scenario + '.OUT');
+		Rewrite(output);
+		WriteLn(output, scenario, ' ', Ord(firstData <> nil), ' ',
+			Ord(firstData = secondData), ' ', positiveAllocationState);
+		Close(output);
+	end else begin
 	Board.StatCount := 5;
 	Board.Stats[1].X := 10;
 	Board.Stats[1].Y := 10;
@@ -99,4 +132,5 @@ begin
 	WriteLn(output, scenario, ' ', Ord(firstData = sourceDataSmall), ' ',
 		Ord(sameTailAllocation), ' ', Ord(secondData = sourceDataLarge));
 	Close(output);
+	end;
 end.

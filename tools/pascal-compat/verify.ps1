@@ -2580,7 +2580,7 @@ if ($BindTailOnly) {
     }
 
     $tailRequestSizes = @(0, 1) + @(26..70) + @(255)
-    $scenarioNames = @($tailRequestSizes | ForEach-Object { 'T{0}' -f $_ })
+    $scenarioNames = @('N0') + @($tailRequestSizes | ForEach-Object { 'T{0}' -f $_ })
     foreach ($sessionIndex in 1..2) {
         Write-Host "Running direct Pascal #BIND tail-split matrix in fresh DOSBox-X session $sessionIndex/2."
         $commands = [Collections.Generic.List[string]]::new()
