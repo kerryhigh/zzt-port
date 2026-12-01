@@ -120,50 +120,53 @@ def main() -> None:
     differential = runner.get("direct_differential_comparisons", {})
     focused_runs = runner.get("focused_differentials", [])
     latest_focused_run = focused_runs[-1] if focused_runs else {}
+    # focused_differentials is append-ordered within a date. A branch-map
+    # cross-reference should replace that run only when it is from a later day;
+    # otherwise a same-day map can mask the newer differential at the end.
     star_draw_run = runner.get("star_draw_branch_cross_reference", {})
-    if star_draw_run and star_draw_run.get("date", "") >= latest_focused_run.get("date", ""):
+    if star_draw_run and star_draw_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": star_draw_run.get("date"),
             "routine": "ElementStarDraw color-wrap branch (current production matrix recheck)",
             "source_revision": star_draw_run.get("production_capture", {}).get("recheck_source_revision"),
         }
     door_touch_run = runner.get("e2_04_door_touch_branch_cross_reference", {})
-    if door_touch_run and door_touch_run.get("date", "") >= latest_focused_run.get("date", ""):
+    if door_touch_run and door_touch_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": door_touch_run.get("date"),
             "routine": "ElementDoorTouch key-presence branch (current production recheck)",
             "source_revision": door_touch_run.get("production_capture", {}).get("recheck_source_revision"),
         }
     slime_tick_run = runner.get("slime_tick_branch_cross_reference", {})
-    if slime_tick_run and slime_tick_run.get("date", "") >= latest_focused_run.get("date", ""):
+    if slime_tick_run and slime_tick_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": slime_tick_run.get("date"),
             "routine": "ElementSlimeTick five-branch source map (current production recheck)",
             "source_revision": slime_tick_run.get("production_capture", {}).get("recheck_source_revision"),
         }
     scroll_tick_run = runner.get("scroll_tick_branch_cross_reference", {})
-    if scroll_tick_run and scroll_tick_run.get("date", "") >= latest_focused_run.get("date", ""):
+    if scroll_tick_run and scroll_tick_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": scroll_tick_run.get("date"),
             "routine": "ElementScrollTick byte-wrap branch (current production recheck)",
             "source_revision": scroll_tick_run.get("production_capture", {}).get("recheck_source_revision"),
         }
     board_edge_run = runner.get("board_edge_branch_cross_reference", {})
-    if board_edge_run and board_edge_run.get("date", "") >= latest_focused_run.get("date", ""):
+    if board_edge_run and board_edge_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": board_edge_run.get("date"),
             "routine": "ElementBoardEdgeTouch branch and transition cross-reference",
             "source_revision": board_edge_run.get("recheck_source_revision"),
         }
     board_edge_no_neighbor_run = runner.get("board_edge_no_neighbor_branch_cross_reference", {})
-    if board_edge_no_neighbor_run and board_edge_no_neighbor_run.get("date", "") >= latest_focused_run.get("date", ""):
+    if board_edge_no_neighbor_run and board_edge_no_neighbor_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": board_edge_no_neighbor_run.get("date"),
             "routine": "ElementBoardEdgeTouch zero-neighbor direct-Pascal differential",
             "source_revision": board_edge_no_neighbor_run.get("recheck_source_revision"),
         }
     monitor_tick_run = runner.get("monitor_tick_branch_cross_reference", {})
-    if monitor_tick_run and monitor_tick_run.get("date", "") >= latest_focused_run.get("date", ""):
+    if monitor_tick_run and monitor_tick_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": monitor_tick_run.get("date"),
             "routine": "ElementMonitorTick source branch cross-reference (reused D/DP output)",

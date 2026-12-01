@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-11-30 — `ElementMonitorTick source branch cross-reference (reused D/DP output)`; source `bdf4e3eaad6fe8e8c37d88b249343feefe46692e`  
+**Most recent focused verification:** 2026-11-30 — `OopCheckCondition / zoo_oop_check_condition`; source `f1893c5a50c9b35dddf3537d8e8e8eacba6ed5cf`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze` (2026-11-24)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
