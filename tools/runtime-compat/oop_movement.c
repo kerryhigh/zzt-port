@@ -49,7 +49,10 @@ static int16_t terrain_touch_outputs[70];
 static int16_t door_touch_sound_outputs[17 * 23];
 static int16_t door_touch_message_outputs[17 * 62];
 static int16_t black_key_message_outputs[2 * 63];
-static int16_t key_touch_message_outputs[16 * 65];
+#define KEY_TOUCH_MESSAGE_CASE_COUNT 16
+#define KEY_TOUCH_MESSAGE_OUTPUT_STRIDE 88
+#define KEY_TOUCH_MESSAGE_SOUND_BYTES 20
+static int16_t key_touch_message_outputs[KEY_TOUCH_MESSAGE_CASE_COUNT * KEY_TOUCH_MESSAGE_OUTPUT_STRIDE];
 #define CONVEYOR_TICK_CASE_COUNT 7
 #define CONVEYOR_TICK_STAT_COUNT 3
 #define CONVEYOR_TICK_STAT_FIELD_COUNT 14
@@ -5905,6 +5908,7 @@ static void capture_key_touch_message_case(int16_t *out, int case_id, int key_in
 	}
 	state.board.tiles[10][10].element = ZOO_E_KEY;
 	state.board.tiles[10][10].color = (uint8_t) key_index;
+	state.sound.current_priority = -1;
 	state.func_draw_sidebar = test_sidebar_update;
 	zoo_element_defs[ZOO_E_KEY].touch_func(&state, 10, 10, 0, &dx, &dy);
 	key_owned = key_index == 0
@@ -5921,6 +5925,12 @@ static void capture_key_touch_message_case(int16_t *out, int case_id, int key_in
 		*out++ = i < state.board.info.io_message_length
 			? (uint8_t) state.board.info.message[i] : 0;
 	}
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.is_playing ? 1 : 0;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < KEY_TOUCH_MESSAGE_SOUND_BYTES; i++) {
+		*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : -1;
+	}
 }
 
 int32_t run_key_touch_message_capture_checks(void) {
@@ -5930,9 +5940,9 @@ int32_t run_key_touch_message_capture_checks(void) {
 
 	for (key = 0; key <= 7; key++) {
 		capture_key_touch_message_case(out, case_id++, key, 0);
-		out += 65;
+		out += KEY_TOUCH_MESSAGE_OUTPUT_STRIDE;
 		capture_key_touch_message_case(out, case_id++, key, 1);
-		out += 65;
+		out += KEY_TOUCH_MESSAGE_OUTPUT_STRIDE;
 	}
 	return 0;
 }

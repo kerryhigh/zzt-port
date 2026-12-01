@@ -38,3 +38,4 @@ tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die.out -text whitespac
 *.gif binary
 *.wav binary
 *.mp3 binary
+tools/compatibility/evidence/2026-12-01-e2-08-key-touch-sound.out -text whitespace=cr-at-eol

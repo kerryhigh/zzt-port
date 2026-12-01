@@ -89,6 +89,12 @@ procedure WriteKeyTouchTextCase(keyIndex, duplicate: integer);
 				Write(keyTouchTextOutput, ' ', Ord(Board.Info.Message[i]))
 			else
 				Write(keyTouchTextOutput, ' 0');
+		Write(keyTouchTextOutput, ' ', SoundCurrentPriority, ' ', Ord(SoundIsPlaying), ' ', Length(SoundBuffer));
+		for i := 1 to 20 do
+			if i <= Length(SoundBuffer) then
+				Write(keyTouchTextOutput, ' ', Ord(SoundBuffer[i]))
+			else
+				Write(keyTouchTextOutput, ' -1');
 		WriteLn(keyTouchTextOutput);
 	end;
 
@@ -101,6 +107,7 @@ begin
 		Board.Tiles[10][10].Color := key;
 		deltaX := 0;
 		deltaY := 0;
+		ResetDoorSound;
 		ElementDefs[E_KEY].TouchProc(10, 10, 0, deltaX, deltaY);
 		WriteKeyTouchTextCase(key, 0);
 
@@ -115,6 +122,7 @@ begin
 		Board.Tiles[10][10].Color := key;
 		deltaX := 0;
 		deltaY := 0;
+		ResetDoorSound;
 		ElementDefs[E_KEY].TouchProc(10, 10, 0, deltaX, deltaY);
 		WriteKeyTouchTextCase(key, 1);
 	end;

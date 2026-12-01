@@ -19723,6 +19723,87 @@
         "clean_suite_credit": false,
         "remaining_limitation": "Only these twelve callback routes are compared. Integrated Pusher/Duplicator behavior and gameplay-wide sound producer ordering/timer/stop interactions remain mandatory work.",
         "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-pusher-duplicator-sound-complete.md"
+      },
+      {
+        "id": "2026-12-01-e2-08-key-touch-sound-differential",
+        "date": "2026-12-01",
+        "blocker": "E2-08",
+        "routine": "ElementKeyTouch first-pickup and duplicate-pickup logical sound queue",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-04-AC003",
+          "E2-08-AC003"
+        ],
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_probe": "Existing DOORPRB.PAS KeyTouch output expanded to include SoundCurrentPriority, SoundIsPlaying, Length(SoundBuffer), and SoundBuffer[1..20] for all eight key indices on first and duplicate touch. Gameplay routines remain untouched.",
+        "direct_differential_comparisons": 4,
+        "differential_comparisons_passed": 4,
+        "differential_exit_code": 0,
+        "cases_matched": 16,
+        "cases_total": 16,
+        "fields_matched": 1408,
+        "fields_total": 1408,
+        "prior_state_and_message_fields_matched": 1040,
+        "sound_queue_fields_matched": 368,
+        "active_sound_bytes_matched": 192,
+        "active_sound_bytes_total": 192,
+        "sound_buffer_positions_per_case": 20,
+        "max_observed_queue_length": 20,
+        "sound_enabled_for_probe": false,
+        "sound_is_playing_for_queued_cue": true,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 (invoked by focused -DoorSoundOnly Pascal runner)",
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "other_comparison_summaries": {
+          "door_sound": "17/17 cases; 272/272 sound fields",
+          "door_messages": "17/17 cases; 1054/1054 fields; direct outputs repeated across fresh sessions",
+          "black_key_messages": "2/2 cases; 126/126 fields"
+        },
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-08-key-touch-sound.out",
+          "size_bytes": 4001,
+          "line_count": 16,
+          "line_endings": "DOS CRLF",
+          "sha256": "C220B3C62AD176721C15A0D609BC7A41C1B4728BFDC794A1F1DFF7C288434228",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 227154,
+          "sha256": "9CE81455A422211F78586399C082EEEA5321BCD3ACB99DF83D30CBDA7F118F8F"
+        },
+        "direct_pascal_intervention": "The staged DOORPRB.PAS fixture sets known world/key state, calls original compiled ElementKeyTouch, sets SoundEnabled=false, resets queue state before each route, and captures fields only. Output callbacks suppress screen writes. This verifies logical queue state while excluding physical speaker output.",
+        "source_revision": "af7158ec709e4b140e3cbeac3bf1771ae1e91a7e",
+        "source_tree_sha": "27be6f5c51f87cb2015d45e94c51f13be52e00fc",
+        "oracle_source_revision": "reference_source_hashes.sha256; reconstructed gameplay source remained unmodified",
+        "source_hashes": {
+          "tools/pascal-compat/DOORPRB.PAS": "D9325EB8ABA17BB35EE7650377521605BE9578B2BD5B0A48B11D11C8FAD424CF",
+          "tools/pascal-compat/compare-key-touch-message.js": "CBF5983498FA80DA2A55730A0B99A7EE4E392EACB070F02FEBFE6BCECFD3DFF6",
+          "tools/runtime-compat/oop_movement.c": "D8CE51DD7BBD97DF68A4654930FD490D41341EEF7350C19871B08DE94611417F",
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "4EEFE794F77C28219EBE4090E39B2BA61173B514808351DF88B465E5D3894747",
+          "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+          "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+          "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3",
+          "android_ndk": "27.2.12479018; Clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "acceptance_case_closures": [],
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "integrated_fixture_credit": false,
+        "release_blockers_closed": [],
+        "clean_suite_credit": false,
+        "remaining_limitation": "The sixteen key routes are controlled callback cases. Integrated key collection and game-loop producer order, other sound producers, duration/timer progression, and stop boundaries remain mandatory work.",
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-key-touch-sound.md"
       }
     ],
     "clean_verification_runs": [

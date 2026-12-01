@@ -6,9 +6,11 @@ if (!firstPascalPath || !repeatPascalPath || !wasmPath) {
 }
 
 const caseCount = 16;
-const fieldsPerCase = 65;
+const fieldsPerCase = 88;
 const names = ['case id', 'key index', 'duplicate branch', 'gems', 'resulting tile', 'key owned',
-  'message length', ...Array.from({ length: 58 }, (_, index) => `message byte ${index + 1}`)];
+  'message length', ...Array.from({ length: 58 }, (_, index) => `message byte ${index + 1}`),
+  'sound priority', 'sound playing', 'sound length',
+  ...Array.from({ length: 20 }, (_, index) => `sound byte ${index + 1}`)];
 
 function readPascal(path) {
   const rows = fs.readFileSync(path, 'ascii').split(/\r?\n/)
@@ -33,14 +35,22 @@ function readPascal(path) {
     }
     const messageLength = record[6];
     if (messageLength < 0 || messageLength > 58
-      || record.slice(7 + messageLength).some((value) => value !== 0)) {
+      || record.slice(7 + messageLength, 65).some((value) => value !== 0)) {
       throw new Error(`Invalid message length or nonzero padded tail in ${path} case ${caseIndex + 1}`);
     }
-    if (record.slice(7).some((value) => value < 0 || value > 255)) {
+    if (record.slice(7, 65).some((value) => value < 0 || value > 255)) {
       throw new Error(`Message byte outside 0..255 in ${path} case ${caseIndex + 1}`);
     }
     if (keyIndex === 0 && messageLength !== 58) {
       throw new Error(`Black-key case ${caseIndex + 1} should retain the 58-byte Pascal alias.`);
+    }
+    const soundLength = duplicate ? 4 : 20;
+    if (record[65] !== 2 || record[66] !== 1 || record[67] !== soundLength) {
+      throw new Error(`Unexpected key-touch sound state in ${path} case ${caseIndex + 1}: ${rows[caseIndex]}`);
+    }
+    if (record.slice(68, 68 + soundLength).some((value) => value < 0 || value > 255)
+      || record.slice(68 + soundLength).some((value) => value !== -1)) {
+      throw new Error(`Invalid key-touch sound bytes or padded queue tail in ${path} case ${caseIndex + 1}`);
     }
     values.push(...record);
   }
