@@ -902,16 +902,61 @@
       "kind": "acceptance_requirement",
       "requirement": "For each distinct touch handler, test a triggered and a non-triggered case; include player/enemy/projectile/solid/water/door/key/passages, protected Energizer, blocked and successful push/shoot, board edge, under-tile restore, and stat removal/reordering effects where applicable.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:169",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/DOORPRB.PAS",
+        "tools/pascal-compat/verify.ps1::DoorSoundOnly",
+        "tools/pascal-compat/compare-door-message.js",
+        "tools/pascal-compat/compare-door-sound.js",
+        "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
+        "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md"
+      ],
+      "oracle_output": {
+        "direct_pascal_outputs": [
+          {
+            "path": "build/pascal-compat-door-sound/DOORSND.OUT",
+            "bytes": 1099,
+            "sha256": "1bdc67ba8a1f73d28d82cb479205193aa4dd4bfae179bb9ad745e311015a0b86"
+          },
+          {
+            "path": "build/pascal-compat-door-sound/DOORTXT-FIRST.OUT",
+            "bytes": 3091,
+            "sha256": "d94116931428a1d11b1c1d04d6dc534ccdc4a6744ceed5fdc891ec65d3641d59"
+          },
+          {
+            "path": "build/pascal-compat-door-sound/DOORTXT.OUT",
+            "bytes": 3091,
+            "sha256": "d94116931428a1d11b1c1d04d6dc534ccdc4a6744ceed5fdc891ec65d3641d59"
+          }
+        ],
+        "direct_pascal_sessions": 2,
+        "fresh_sessions_repeat_identically": true,
+        "door_cases_matched": 17,
+        "door_cases_total": 17,
+        "door_message_fields_matched": 1054,
+        "door_message_fields_total": 1054,
+        "door_sound_fields_matched": 272,
+        "door_sound_fields_total": 272,
+        "callback_fields_matched": 391,
+        "callback_fields_total": 391,
+        "comparison_class": "D+DP",
+        "current_production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 222907,
+          "sha256": "e674c34b37f77e858088062369cf241e29d21945f32a50090cdc92913dd9137e"
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md"
+      },
+      "verification_result": "Partial: the ElementDoorTouch key-presence branch now has 17/17 direct Pascal routes compared with the current production capture, including matching-key open and wrong/no-key locked outcomes; message and sound output repeat across two fresh Pascal sessions. Other distinct touch handlers and the required enemy/projectile, protected Energizer, push/shoot, board-edge, under-tile, stat-order, and integrated interactions remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
-      ]
+      ],
+      "last_evidence_date": "2026-11-30"
     },
     {
       "id": "E2-04-AC003",
@@ -6526,12 +6571,57 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1097"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DOORPRB.PAS",
+          "tools/pascal-compat/verify.ps1::DoorSoundOnly",
+          "tools/pascal-compat/compare-door-message.js",
+          "tools/pascal-compat/compare-door-sound.js",
+          "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_outputs": [
+            {
+              "path": "build/pascal-compat-door-sound/DOORSND.OUT",
+              "bytes": 1099,
+              "sha256": "1bdc67ba8a1f73d28d82cb479205193aa4dd4bfae179bb9ad745e311015a0b86"
+            },
+            {
+              "path": "build/pascal-compat-door-sound/DOORTXT-FIRST.OUT",
+              "bytes": 3091,
+              "sha256": "d94116931428a1d11b1c1d04d6dc534ccdc4a6744ceed5fdc891ec65d3641d59"
+            },
+            {
+              "path": "build/pascal-compat-door-sound/DOORTXT.OUT",
+              "bytes": 3091,
+              "sha256": "d94116931428a1d11b1c1d04d6dc534ccdc4a6744ceed5fdc891ec65d3641d59"
+            }
+          ],
+          "direct_pascal_sessions": 2,
+          "fresh_sessions_repeat_identically": true,
+          "door_cases_matched": 17,
+          "door_cases_total": 17,
+          "door_message_fields_matched": 1054,
+          "door_message_fields_total": 1054,
+          "door_sound_fields_matched": 272,
+          "door_sound_fields_total": 272,
+          "callback_fields_matched": 391,
+          "callback_fields_total": 391,
+          "comparison_class": "D+DP",
+          "current_production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 222907,
+            "sha256": "e674c34b37f77e858088062369cf241e29d21945f32a50090cdc92913dd9137e"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial: the shared ElementDoorTouch implementation matches the selected 17 direct Pascal key-open/key-locked routes; this does not inventory every touch caller or interaction.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTDUPLICATORDRAW",
@@ -11747,29 +11837,57 @@
         ],
         "evidence_class": "D+DP+S",
         "test_fixture": [
-          "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_DOOR].TouchProc (17 routes)",
-          "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
+          "tools/pascal-compat/DOORPRB.PAS",
+          "tools/pascal-compat/verify.ps1::DoorSoundOnly",
           "tools/pascal-compat/compare-door-message.js",
-          "tools/pascal-compat/compare-door-sound.js"
+          "tools/pascal-compat/compare-door-sound.js",
+          "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md"
         ],
-        "verification_result": "partial: directly compiled reconstructed Pascal and production match 17/17 locked/open routes, 1,054/1,054 message fields, 272/272 sound fields, and 391/391 full door callback fields. Other callback interactions and the authentic shipped executable remain unverified.",
+        "verification_result": "Partial: current production recheck matches 17/17 direct Pascal open/locked routes, 1,054/1,054 message fields, 272/272 sound fields, and 391/391 full callback fields. Message output repeats across two fresh Pascal sessions. Other callback interactions and the authentic shipped executable remain unverified.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch",
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_display_pascal_color_zero_message",
           "third_party/libzoo/src/libzoo/zoo_game.c::zoo_display_message_bytes"
         ],
         "oracle_output": {
-          "direct_pascal_file": "build/pascal-compat-door-sound/DOORTXT.OUT",
-          "bytes": 3091,
-          "sha256": "D94116931428A1D11B1C1D04D6DC534CCDC4A6744CEED5FDC891EC65D3641D59",
-          "repeat_sessions": 2,
-          "repeat_fields_matched": 1054,
-          "production_fields_matched": 1054,
-          "sound_fields_matched": 272,
-          "full_door_callback_fields_matched": 391
+          "direct_pascal_outputs": [
+            {
+              "path": "build/pascal-compat-door-sound/DOORSND.OUT",
+              "bytes": 1099,
+              "sha256": "1bdc67ba8a1f73d28d82cb479205193aa4dd4bfae179bb9ad745e311015a0b86"
+            },
+            {
+              "path": "build/pascal-compat-door-sound/DOORTXT-FIRST.OUT",
+              "bytes": 3091,
+              "sha256": "d94116931428a1d11b1c1d04d6dc534ccdc4a6744ceed5fdc891ec65d3641d59"
+            },
+            {
+              "path": "build/pascal-compat-door-sound/DOORTXT.OUT",
+              "bytes": 3091,
+              "sha256": "d94116931428a1d11b1c1d04d6dc534ccdc4a6744ceed5fdc891ec65d3641d59"
+            }
+          ],
+          "direct_pascal_sessions": 2,
+          "fresh_sessions_repeat_identically": true,
+          "door_cases_matched": 17,
+          "door_cases_total": 17,
+          "door_message_fields_matched": 1054,
+          "door_message_fields_total": 1054,
+          "door_sound_fields_matched": 272,
+          "door_sound_fields_total": 272,
+          "callback_fields_matched": 391,
+          "callback_fields_total": 391,
+          "comparison_class": "D+DP",
+          "current_production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 222907,
+            "sha256": "e674c34b37f77e858088062369cf241e29d21945f32a50090cdc92913dd9137e"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md"
         },
         "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDUPLICATORDRAW",
@@ -24980,9 +25098,42 @@
         "routine": "ElementDoorTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1103",
         "source_text": "if World.Info.Keys[key] then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DOORPRB.PAS",
+          "tools/pascal-compat/verify.ps1::DoorSoundOnly",
+          "tools/pascal-compat/compare-door-message.js",
+          "tools/pascal-compat/compare-door-sound.js",
+          "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md"
+        ],
+        "verification_result": "Partial branch map: true for black-door gems 257/513 and matching colored keys 1-7; false for black-door gems 1 and wrong colored keys 1-7; no route is not reached. Outcomes are inferred from controlled inputs and callback state/message/sound outputs because internal predicate values are not emitted.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "black-door-gems-257",
+            "black-door-gems-513",
+            "color-door-key-1-match",
+            "color-door-key-2-match",
+            "color-door-key-3-match",
+            "color-door-key-4-match",
+            "color-door-key-5-match",
+            "color-door-key-6-match",
+            "color-door-key-7-match"
+          ],
+          "false_case_names": [
+            "black-door-gems-1",
+            "color-door-key-1-wrong",
+            "color-door-key-2-wrong",
+            "color-door-key-3-wrong",
+            "color-door-key-4-wrong",
+            "color-door-key-5-wrong",
+            "color-door-key-6-wrong",
+            "color-door-key-7-wrong"
+          ],
+          "not_reached_case_names": [],
+          "source_derived_outcome": "The door color selects key=(Color div 16) mod 8. The true route is taken only when World.Info.Keys[key] is set; it opens and draws the door tile as Empty, consumes the matching key, emits the open message and cue. With no matching key, the locked route leaves the door and selected key state intact and emits the locked message and cue."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1127",

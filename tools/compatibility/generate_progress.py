@@ -127,6 +127,13 @@ def main() -> None:
             "routine": "ElementStarDraw color-wrap branch (current production matrix recheck)",
             "source_revision": star_draw_run.get("production_capture", {}).get("recheck_source_revision"),
         }
+    door_touch_run = runner.get("e2_04_door_touch_branch_cross_reference", {})
+    if door_touch_run and door_touch_run.get("date", "") >= latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": door_touch_run.get("date"),
+            "routine": "ElementDoorTouch key-presence branch (current production recheck)",
+            "source_revision": door_touch_run.get("production_capture", {}).get("recheck_source_revision"),
+        }
     clean_runs = runner.get("clean_verification_runs", [])
     latest_clean_run = clean_runs[-1] if clean_runs else {}
     player_draw = runner.get("player_tick_draw_differential", {})
@@ -646,16 +653,25 @@ def main() -> None:
         else:
             lines.append("- Compatibility reporting and the frozen source/checklist inventory are being established; Engine 2.0 remains open.")
     star_draw_branch = runner.get("star_draw_branch_cross_reference", {})
-    if star_draw_branch:
+    door_touch_branch = runner.get("e2_04_door_touch_branch_cross_reference", {})
+    if star_draw_branch or door_touch_branch:
         lines.extend([
             "",
-            "## Latest E2-04 focused follow-up",
+            "## Latest E2-04 focused follow-ups",
             "",
-            f"- `ElementStarDraw` branch `{star_draw_branch.get('branch_site_ids', ['unclassified'])[0]}`: source route map recorded for true `{', '.join(star_draw_branch.get('true_case_names', []))}`, false `{', '.join(star_draw_branch.get('false_case_names', []))}`, and not-reached `{', '.join(star_draw_branch.get('not_reached_case_names', [])) or 'none'}`.",
-            f"- Current draw matrix comparison: {star_draw_branch.get('matrix_rows_matched', 'not recorded')}/{star_draw_branch.get('matrix_rows_total', 'not recorded')} rows and {star_draw_branch.get('matrix_fields_matched', 'not recorded')}/{star_draw_branch.get('matrix_fields_total', 'not recorded')} production values; Star partition {star_draw_branch.get('star_cases_matched', 'not recorded')}/{star_draw_branch.get('star_cases_total', 'not recorded')} rows and {star_draw_branch.get('star_fields_matched', 'not recorded')}/{star_draw_branch.get('star_fields_total', 'not recorded')} character/color values.",
-            f"- One DP comparator invocation passed; direct Pascal output is reused ({star_draw_branch.get('direct_pascal_sessions', 'not recorded')} new Pascal sessions). No unique acceptance cases, clean-suite, integrated-fixture, or blocker-closure credit.",
-            f"- Evidence: [`{star_draw_branch.get('evidence', 'evidence path not recorded')}`]({star_draw_branch.get('evidence', 'evidence path not recorded')}).",
         ])
+        if door_touch_branch:
+            lines.extend([
+                f"- `ElementDoorTouch` branch `{door_touch_branch.get('branch_site_ids', ['unclassified'])[0]}`: true routes `{', '.join(door_touch_branch.get('true_case_names', []))}`; false routes `{', '.join(door_touch_branch.get('false_case_names', []))}`; no not-reached cases.",
+                f"- Current production recheck: {door_touch_branch.get('door_message_fields_matched', 'not recorded')}/{door_touch_branch.get('door_message_fields_total', 'not recorded')} message fields, {door_touch_branch.get('door_sound_fields_matched', 'not recorded')}/{door_touch_branch.get('door_sound_fields_total', 'not recorded')} sound fields, and {door_touch_branch.get('callback_fields_matched', 'not recorded')}/{door_touch_branch.get('callback_fields_total', 'not recorded')} full callback fields matched across {door_touch_branch.get('door_cases_matched', 'not recorded')}/{door_touch_branch.get('door_cases_total', 'not recorded')} routes.",
+                f"- Direct Pascal output reused from two fresh sessions; two DP comparators passed. AC002 is partial; other touch handlers/interactions remain open. No new acceptance case, clean-suite, integrated-fixture, or blocker-closure credit.",
+                f"- Evidence: [`{door_touch_branch.get('evidence', 'evidence path not recorded')}`]({door_touch_branch.get('evidence', 'evidence path not recorded')}).",
+            ])
+        if star_draw_branch:
+            lines.extend([
+                f"- `ElementStarDraw` branch `{star_draw_branch.get('branch_site_ids', ['unclassified'])[0]}`: source routes true `{', '.join(star_draw_branch.get('true_case_names', []))}`, false `{', '.join(star_draw_branch.get('false_case_names', []))}`, not reached `{', '.join(star_draw_branch.get('not_reached_case_names', [])) or 'none'}`; current draw matrix {star_draw_branch.get('matrix_rows_matched', 'not recorded')}/{star_draw_branch.get('matrix_rows_total', 'not recorded')} rows and {star_draw_branch.get('matrix_fields_matched', 'not recorded')}/{star_draw_branch.get('matrix_fields_total', 'not recorded')} production values matched.",
+                f"- One DP comparator invocation passed; direct Pascal output reused ({star_draw_branch.get('direct_pascal_sessions', 'not recorded')} new Pascal sessions). No unique acceptance cases, clean-suite, integrated-fixture, or blocker-closure credit. [Evidence]({star_draw_branch.get('evidence', 'evidence path not recorded')}).",
+            ])
     focused_differentials = runner.get("focused_differentials", [])
     if focused_differentials:
         lines.extend(["", "## Supplemental focused direct runs", ""])
