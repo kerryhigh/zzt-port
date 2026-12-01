@@ -852,7 +852,8 @@
       "status": "partial",
       "evidence_class": "D+DP+S",
       "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick"
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_tick"
       ],
       "test_fixture": [
         "tools/pascal-compat/STARPRB.PAS",
@@ -862,7 +863,11 @@
         "tools/runtime-compat/oop_movement.c::run_star_tick_capture_checks",
         "tools/runtime-compat/oop_movement.c::run_star_tick_branch_capture_checks",
         "tools/pascal-compat/verify.ps1::StarTickOnly",
-        "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md",
+        "tools/pascal-compat/SLIMEPRB.PAS",
+        "tools/pascal-compat/compare-slime-tick.js",
+        "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+        "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md"
       ],
       "oracle_output": {
         "files": [
@@ -887,9 +892,23 @@
           "bytes": 222907,
           "sha256": "e674c34b37f77e858088062369cf241e29d21945f32a50090cdc92913dd9137e"
         },
-        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md",
+        "latest_slime_tick_recheck": {
+          "direct_pascal_output": {
+            "path": "build/pascal-compat-verification/SLIMEPRB.OUT",
+            "bytes": 557,
+            "sha256": "ec6ce0fac5793ea8605ec23e57baa7387e7e896534cdd950a0ecdc21c52440de",
+            "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          },
+          "cases_matched": 5,
+          "cases_total": 5,
+          "production_fields_matched": 200,
+          "production_fields_total": 200,
+          "comparison_class": "D+DP",
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md"
+        }
       },
-      "verification_result": "Partial: ElementStarTick has 10/10 direct Pascal cases and 226/226 production fields matched, covering its five frozen branch sites with six destination routes. The remaining 53 element definitions and callbacks still need inventory and required branch coverage; no callback-wide completion is claimed.",
+      "verification_result": "Partial: ElementStarTick has 10/10 direct Pascal cases and 226/226 production fields matched, covering its five frozen branch sites with six destination routes. ElementSlimeTick reused direct Pascal output and matches 5/5 cases and 200/200 current production fields; five additional frozen branch routes are S-mapped. The remaining element definitions/callback branches, integrated gameplay interactions, and defaults still require the frozen inventory’s broader coverage; no callback-wide completion is claimed.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -7891,12 +7910,29 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:726"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/SLIMEPRB.PAS",
+          "tools/pascal-compat/compare-slime-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/SLIMEPRB.OUT",
+          "bytes": 557,
+          "sha256": "ec6ce0fac5793ea8605ec23e57baa7387e7e896534cdd950a0ecdc21c52440de",
+          "matched_cases": 5,
+          "total_cases": 5,
+          "production_fields_matched": 200,
+          "production_fields_total": 200,
+          "comparison_class": "D+DP",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial source-to-production mapping: the direct compiled-Pascal Slime matrix and current production callback match 5/5 cases and 200/200 fields; five frozen branch routes are source-mapped. Other callbacks and integrated gameplay remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTSLIMETOUCH",
@@ -13327,14 +13363,15 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:726"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/SLIMEPRB.PAS",
           "tools/pascal-compat/compare-slime-tick.js",
           "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md",
           "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
         ],
-        "verification_result": "Partial: 5/5 cases and 200/200 captured numeric fields match the current production callback. Verified routes: Growth delay, four-neighbor scan/spread order, one opening, trapped removal, and child P2 interval inheritance. Broader element behavior and integrated gameplay remain open.",
+        "verification_result": "Partial: reused direct Pascal output and the current production callback match 5/5 cases and 200/200 fields, covering growth delay, four-way scan/spread order, one opening, trapped removal, and child P2 interval inheritance. Five branch routes are source-derived where internal predicates/loop events are not captured. Broader element behavior and integrated gameplay remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_tick"
         ],
@@ -13354,9 +13391,20 @@
             "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
           },
           "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "current_production_recheck": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 222907,
+            "sha256": "e674c34b37f77e858088062369cf241e29d21945f32a50090cdc92913dd9137e",
+            "production_fields_matched": 200,
+            "production_fields_total": 200,
+            "comparison_class": "D+DP",
+            "rechecked_on_root_revision": "5fd7fc6785bac9f346539d79c07313a7ac363eb9"
+          },
+          "branch_map_evidence": "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTSLIMETOUCH",
@@ -23058,9 +23106,29 @@
         "routine": "ElementSlimeTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:732",
         "source_text": "if P1 < P2 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SLIMEPRB.PAS",
+          "tools/pascal-compat/compare-slime-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md"
+        ],
+        "verification_result": "D/DP output covers the resulting callback state; route assignment is source-derived because the probe does not emit this predicate or loop event. See the branch-specific case mapping.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "case-1-delay",
+            "case-5-child-delay"
+          ],
+          "false_case_names": [
+            "case-2-all-open",
+            "case-3-east-only",
+            "case-4-trapped",
+            "case-5-parent-spread"
+          ],
+          "not_reached_case_names": [],
+          "source_derived_outcome": "P1<P2 delays growth; case 5 verifies that the newly created child inherits P2 and delays its first tick."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0741",
@@ -23072,9 +23140,34 @@
         "routine": "ElementSlimeTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:741",
         "source_text": "for dir := 0 to 3 do begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SLIMEPRB.PAS",
+          "tools/pascal-compat/compare-slime-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md"
+        ],
+        "verification_result": "D/DP output covers the resulting callback state; route assignment is source-derived because the probe does not emit this predicate or loop event. See the branch-specific case mapping.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "case-2-body-directions-0-through-3",
+            "case-3-body-directions-0-through-3",
+            "case-4-body-directions-0-through-3",
+            "case-5-parent-body-directions-0-through-3"
+          ],
+          "false_case_names": [
+            "case-2-loop-exit-after-dir-3",
+            "case-3-loop-exit-after-dir-3",
+            "case-4-loop-exit-after-dir-3",
+            "case-5-parent-loop-exit-after-dir-3"
+          ],
+          "not_reached_case_names": [
+            "case-1-delay",
+            "case-5-child-delay"
+          ],
+          "source_derived_outcome": "The Pascal for-loop enters directions 0 through 3 on spread routes and terminates after direction 3; its iteration counter/branch events are not emitted by the probe."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0742",
@@ -23086,9 +23179,42 @@
         "routine": "ElementSlimeTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:742",
         "source_text": "if ElementDefs[Board.Tiles[startX + NeighborDeltaX[dir]][startY + NeighborDeltaY[dir]].Element].Walkable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SLIMEPRB.PAS",
+          "tools/pascal-compat/compare-slime-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md"
+        ],
+        "verification_result": "D/DP output covers the resulting callback state; route assignment is source-derived because the probe does not emit this predicate or loop event. See the branch-specific case mapping.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "case-2-dir-0-north",
+            "case-2-dir-1-south",
+            "case-2-dir-2-west",
+            "case-2-dir-3-east",
+            "case-3-dir-3-east",
+            "case-5-parent-dir-0-north",
+            "case-5-parent-dir-1-south"
+          ],
+          "false_case_names": [
+            "case-3-dir-0-north",
+            "case-3-dir-1-south",
+            "case-3-dir-2-west",
+            "case-4-dir-0-north",
+            "case-4-dir-1-south",
+            "case-4-dir-2-west",
+            "case-4-dir-3-east",
+            "case-5-parent-dir-2-west",
+            "case-5-parent-dir-3-east"
+          ],
+          "not_reached_case_names": [
+            "case-1-delay",
+            "case-5-child-delay"
+          ],
+          "source_derived_outcome": "Neighbor walkability is inferred from the controlled board setup and observed spread/removal result; each named direction follows source scan order N,S,W,E."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0743",
@@ -23100,9 +23226,32 @@
         "routine": "ElementSlimeTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:743",
         "source_text": "if changedTiles = 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SLIMEPRB.PAS",
+          "tools/pascal-compat/compare-slime-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md"
+        ],
+        "verification_result": "D/DP output covers the resulting callback state; route assignment is source-derived because the probe does not emit this predicate or loop event. See the branch-specific case mapping.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "case-2-first-open-dir-0",
+            "case-3-only-open-dir-3",
+            "case-5-parent-first-open-dir-0"
+          ],
+          "false_case_names": [
+            "case-2-later-open-dirs-1-through-3",
+            "case-5-parent-second-open-dir-1"
+          ],
+          "not_reached_case_names": [
+            "case-1-delay",
+            "case-4-no-open",
+            "case-5-child-delay"
+          ],
+          "source_derived_outcome": "The first walkable neighbor moves the slime stat into that neighbor; each subsequent walkable neighbor creates a child stat."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0758",
@@ -23114,9 +23263,30 @@
         "routine": "ElementSlimeTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:758",
         "source_text": "if changedTiles = 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/SLIMEPRB.PAS",
+          "tools/pascal-compat/compare-slime-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+          "tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md"
+        ],
+        "verification_result": "D/DP output covers the resulting callback state; route assignment is source-derived because the probe does not emit this predicate or loop event. See the branch-specific case mapping.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "case-4-no-open"
+          ],
+          "false_case_names": [
+            "case-2-all-open",
+            "case-3-east-only",
+            "case-5-parent-spread"
+          ],
+          "not_reached_case_names": [
+            "case-1-delay",
+            "case-5-child-delay"
+          ],
+          "source_derived_outcome": "After scanning all four neighbors, zero successful moves removes the trapped slime stat; any spread leaves at least one changed tile."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0785",

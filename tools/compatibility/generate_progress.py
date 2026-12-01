@@ -134,6 +134,13 @@ def main() -> None:
             "routine": "ElementDoorTouch key-presence branch (current production recheck)",
             "source_revision": door_touch_run.get("production_capture", {}).get("recheck_source_revision"),
         }
+    slime_tick_run = runner.get("slime_tick_branch_cross_reference", {})
+    if slime_tick_run and slime_tick_run.get("date", "") >= latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": slime_tick_run.get("date"),
+            "routine": "ElementSlimeTick five-branch source map (current production recheck)",
+            "source_revision": slime_tick_run.get("production_capture", {}).get("recheck_source_revision"),
+        }
     clean_runs = runner.get("clean_verification_runs", [])
     latest_clean_run = clean_runs[-1] if clean_runs else {}
     player_draw = runner.get("player_tick_draw_differential", {})
@@ -654,7 +661,8 @@ def main() -> None:
             lines.append("- Compatibility reporting and the frozen source/checklist inventory are being established; Engine 2.0 remains open.")
     star_draw_branch = runner.get("star_draw_branch_cross_reference", {})
     door_touch_branch = runner.get("e2_04_door_touch_branch_cross_reference", {})
-    if star_draw_branch or door_touch_branch:
+    slime_tick_branch = runner.get("slime_tick_branch_cross_reference", {})
+    if star_draw_branch or door_touch_branch or slime_tick_branch:
         lines.extend([
             "",
             "## Latest E2-04 focused follow-ups",
@@ -666,6 +674,11 @@ def main() -> None:
                 f"- Current production recheck: {door_touch_branch.get('door_message_fields_matched', 'not recorded')}/{door_touch_branch.get('door_message_fields_total', 'not recorded')} message fields, {door_touch_branch.get('door_sound_fields_matched', 'not recorded')}/{door_touch_branch.get('door_sound_fields_total', 'not recorded')} sound fields, and {door_touch_branch.get('callback_fields_matched', 'not recorded')}/{door_touch_branch.get('callback_fields_total', 'not recorded')} full callback fields matched across {door_touch_branch.get('door_cases_matched', 'not recorded')}/{door_touch_branch.get('door_cases_total', 'not recorded')} routes.",
                 f"- Direct Pascal output reused from two fresh sessions; two DP comparators passed. AC002 is partial; other touch handlers/interactions remain open. No new acceptance case, clean-suite, integrated-fixture, or blocker-closure credit.",
                 f"- Evidence: [`{door_touch_branch.get('evidence', 'evidence path not recorded')}`]({door_touch_branch.get('evidence', 'evidence path not recorded')}).",
+            ])
+        if slime_tick_branch:
+            lines.extend([
+                f"- `ElementSlimeTick`: five frozen branch rows mapped; the reused direct-Pascal matrix and current production callback match {slime_tick_branch.get('cases_matched', 'not recorded')}/{slime_tick_branch.get('cases_total', 'not recorded')} cases and {slime_tick_branch.get('fields_matched', 'not recorded')}/{slime_tick_branch.get('fields_total', 'not recorded')} fields.",
+                f"- One DP comparator invocation passed; no Pascal session was rerun. Predicate values and loop iterations remain S-derived from controlled cases/source. AC001 remains partial; no new acceptance case, clean-suite, integrated-fixture, or blocker-closure credit. [Evidence]({slime_tick_branch.get('evidence', 'evidence path not recorded')}).",
             ])
         if star_draw_branch:
             lines.extend([
