@@ -17354,7 +17354,12 @@
           "dosbox_x_file_version": "2026.10.01 direct output reused; not invoked for this recheck",
           "node": "v22.19.0",
           "python": "Python 3.13.7"
-        }
+        },
+        "published_revision": "6004738e23c8455b3568c5e5e7302b5acd853121",
+        "published_tree_sha": "e3a3bbd4fe5ce2f0201f474c7873ce565938c6ff",
+        "remote_parent": "88bc3b5d556c4f28e7bcedaa7b4711b0c04a6da3",
+        "published_local_source_commit": "dd1deca2aaf9f6f61d07f7d12082000fb7164671",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. The remote tree exactly matched local tree e3a3bbd4fe5ce2f0201f474c7873ce565938c6ff; main, the progress report, evidence note, and pinned binary were fetched successfully."
       },
       {
         "id": "2026-12-01-e2-05-oop-flow-command-recheck",
@@ -17460,7 +17465,12 @@
           "dosbox_x_file_version": "2026.10.01 direct output reused; not invoked for this recheck",
           "node": "v22.19.0",
           "python": "Python 3.13.7"
-        }
+        },
+        "published_revision": "6004738e23c8455b3568c5e5e7302b5acd853121",
+        "published_tree_sha": "e3a3bbd4fe5ce2f0201f474c7873ce565938c6ff",
+        "remote_parent": "88bc3b5d556c4f28e7bcedaa7b4711b0c04a6da3",
+        "published_local_source_commit": "dd1deca2aaf9f6f61d07f7d12082000fb7164671",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. The remote tree exactly matched local tree e3a3bbd4fe5ce2f0201f474c7873ce565938c6ff; main, the progress report, evidence note, and pinned binary were fetched successfully."
       },
       {
         "id": "2026-12-01-e2-05-oop-change-command-recheck",
@@ -17530,7 +17540,12 @@
           "dosbox_x_file_version": "2026.10.01 direct output reused; not invoked for this recheck",
           "node": "v22.19.0",
           "python": "Python 3.13.7"
-        }
+        },
+        "published_revision": "6004738e23c8455b3568c5e5e7302b5acd853121",
+        "published_tree_sha": "e3a3bbd4fe5ce2f0201f474c7873ce565938c6ff",
+        "remote_parent": "88bc3b5d556c4f28e7bcedaa7b4711b0c04a6da3",
+        "published_local_source_commit": "dd1deca2aaf9f6f61d07f7d12082000fb7164671",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. The remote tree exactly matched local tree e3a3bbd4fe5ce2f0201f474c7873ce565938c6ff; main, the progress report, evidence note, and pinned binary were fetched successfully."
       }
     ],
     "clean_verification_runs": [
@@ -17692,7 +17707,7 @@
       "2026-12-01 E2-05: reused the clean-run 24-case #GIVE/#TAKE Pascal counter matrix and matched 24/24 cases, 72/72 fields against current production. Mapped eight existing token rows and the GIVE/TAKE alias group; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror a165d40fa9f6598076c92bd8d92627e856cad9ed on kerryhigh/zzt-port main.",
       "2026-12-01 provenance correction: mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 has an incorrect abbreviated local-source reference in its commit message; the exact local code commit is ee2c24537676f906924c4cc7e3ba49effebdec23 and its tree matches exactly. Remote history is preserved.",
       "2026-12-01 E2-05: reused the clean-run 22-row OOPFLAGS Pascal capture; current production matched both ten-slot flag maps, seven lookups, and 427 compared values. Mapped existing SET/CLEAR/END token rows; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror e6335e01326013b3a0c442a24128d1d1bf009170 on kerryhigh/zzt-port main.",
-      "E2-05 OOP command cross-reference: reused clean-run OOPCHAR/OOPFLOW/OOPCHG direct Pascal outputs; current production comparisons passed 8/8 #CHAR cases (32 fields), 11/11 flow snapshots (121 fields), and the 61x26 #CHANGE map (1,586 cells / 3,172 element-color fields; 1,497 changed cells). Eight previously unclassified token rows now have S+D+DP; IDLE command routing is also recorded. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure."
+      "E2-05 OOP command cross-reference: reused clean-run OOPCHAR/OOPFLOW/OOPCHG direct Pascal outputs; current production comparisons passed 8/8 #CHAR cases (32 fields), 11/11 flow snapshots (121 fields), and the 61x26 #CHANGE map (1,586 cells / 3,172 element-color fields; 1,497 changed cells). Eight previously unclassified token rows now have S+D+DP; IDLE command routing is also recorded. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure. Published exact-tree mirror 6004738e23c8455b3568c5e5e7302b5acd853121 on kerryhigh/zzt-port main."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
