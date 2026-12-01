@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-11-30 — `ElementSlimeTick five-branch source map (current production recheck)`; source `5fd7fc6785bac9f346539d79c07313a7ac363eb9`  
+**Most recent focused verification:** 2026-11-30 — `ElementScrollTick byte-wrap branch (current production recheck)`; source `f7ee5119ad4cc482ea2f5fb311f410ad49c6e334`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze` (2026-11-24)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **22**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1065**; explicitly excluded adapter/presentation entries: **64**.
+- Unclassified source inventory entries: **1063**; explicitly excluded adapter/presentation entries: **64**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,16 +84,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 60 | 5 | 158 |
+| Pascal routines | 223 | 61 | 5 | 157 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 210 | 47 | 734 |
+| Pascal branch sites | 991 | 211 | 47 | 733 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1065**; explicitly excluded: **64**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1063**; explicitly excluded: **64**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - Pascal branch lexical audit: **954** executable branch lines; **37** frozen non-code branch records excluded (comments: 29; string literals: 8); unclassified: **0**; excluded without a comment/string token: **0**; missing executable records: **0**; duplicate locations: **0**. This is source inventory accounting, not gameplay coverage.
 
 ## Per-cycle integrated replay
@@ -536,6 +536,8 @@ Total unclassified source inventory entries: **1065**; explicitly excluded: **64
 - Evidence: [`tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md`](tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md).
 - `ElementSlimeTick`: five frozen branch rows mapped; the reused direct-Pascal matrix and current production callback match 5/5 cases and 200/200 fields.
 - One DP comparator invocation passed; no Pascal session was rerun. Predicate values and loop iterations remain S-derived from controlled cases/source. AC001 remains partial; no new acceptance case, clean-suite, integrated-fixture, or blocker-closure credit. [Evidence](tools/compatibility/evidence/2026-11-30-e2-04-slime-tick-branch-map.md).
+- `ElementScrollTick` branch `E2-04-BR-ELEMENTS-1014`: current production matched 256/256 color inputs and 512/512 printed values; source routes cover inputs 0-255.
+- One DP comparator invocation passed using reused direct Pascal output; no Pascal session was rerun. Branch outcomes are S-derived, and the capture does not compare BoardDrawTile writes. AC001 remains partial; no new acceptance case, clean-suite, integrated-fixture, or blocker-closure credit. [Evidence](tools/compatibility/evidence/2026-11-30-e2-04-scroll-tick-branch-map.md).
 - `ElementStarDraw` branch `E2-04-BR-ELEMENTS-0673`: source routes true `star-15 phase 0, star-14 phase 1`, false `star-15 phase 1, star-15 phase 2, star-15 phase 3, star-14 phase 0, star-14 phase 2, star-14 phase 3, star-255 phase 0`, not reached `none`; current draw matrix 166/166 rows and 512/512 production values matched.
 - One DP comparator invocation passed; direct Pascal output reused (0 new Pascal sessions). No unique acceptance cases, clean-suite, integrated-fixture, or blocker-closure credit. [Evidence](tools/compatibility/evidence/2026-11-30-e2-04-star-draw-color-wrap-branch.md).
 

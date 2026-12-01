@@ -141,6 +141,13 @@ def main() -> None:
             "routine": "ElementSlimeTick five-branch source map (current production recheck)",
             "source_revision": slime_tick_run.get("production_capture", {}).get("recheck_source_revision"),
         }
+    scroll_tick_run = runner.get("scroll_tick_branch_cross_reference", {})
+    if scroll_tick_run and scroll_tick_run.get("date", "") >= latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": scroll_tick_run.get("date"),
+            "routine": "ElementScrollTick byte-wrap branch (current production recheck)",
+            "source_revision": scroll_tick_run.get("production_capture", {}).get("recheck_source_revision"),
+        }
     clean_runs = runner.get("clean_verification_runs", [])
     latest_clean_run = clean_runs[-1] if clean_runs else {}
     player_draw = runner.get("player_tick_draw_differential", {})
@@ -662,7 +669,8 @@ def main() -> None:
     star_draw_branch = runner.get("star_draw_branch_cross_reference", {})
     door_touch_branch = runner.get("e2_04_door_touch_branch_cross_reference", {})
     slime_tick_branch = runner.get("slime_tick_branch_cross_reference", {})
-    if star_draw_branch or door_touch_branch or slime_tick_branch:
+    scroll_tick_branch = runner.get("scroll_tick_branch_cross_reference", {})
+    if star_draw_branch or door_touch_branch or slime_tick_branch or scroll_tick_branch:
         lines.extend([
             "",
             "## Latest E2-04 focused follow-ups",
@@ -679,6 +687,11 @@ def main() -> None:
             lines.extend([
                 f"- `ElementSlimeTick`: five frozen branch rows mapped; the reused direct-Pascal matrix and current production callback match {slime_tick_branch.get('cases_matched', 'not recorded')}/{slime_tick_branch.get('cases_total', 'not recorded')} cases and {slime_tick_branch.get('fields_matched', 'not recorded')}/{slime_tick_branch.get('fields_total', 'not recorded')} fields.",
                 f"- One DP comparator invocation passed; no Pascal session was rerun. Predicate values and loop iterations remain S-derived from controlled cases/source. AC001 remains partial; no new acceptance case, clean-suite, integrated-fixture, or blocker-closure credit. [Evidence]({slime_tick_branch.get('evidence', 'evidence path not recorded')}).",
+            ])
+        if scroll_tick_branch:
+            lines.extend([
+                f"- `ElementScrollTick` branch `E2-04-BR-ELEMENTS-1014`: current production matched {scroll_tick_branch.get('cases_matched', 'not recorded')}/{scroll_tick_branch.get('cases_total', 'not recorded')} color inputs and {scroll_tick_branch.get('input_result_values_matched', 'not recorded')}/{scroll_tick_branch.get('input_result_values_total', 'not recorded')} printed values; source routes cover inputs 0-255.",
+                f"- One DP comparator invocation passed using reused direct Pascal output; no Pascal session was rerun. Branch outcomes are S-derived, and the capture does not compare BoardDrawTile writes. AC001 remains partial; no new acceptance case, clean-suite, integrated-fixture, or blocker-closure credit. [Evidence]({scroll_tick_branch.get('evidence', 'evidence path not recorded')}).",
             ])
         if star_draw_branch:
             lines.extend([
