@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-12-01 — `ElementKeyTouch first-pickup and duplicate-pickup logical sound queue`; source `af7158ec709e4b140e3cbeac3bf1771ae1e91a7e`  
+**Most recent focused verification:** 2026-12-02 — `ElementScrollTouch default and @Scroll logical sound queue`; source `24b5e9ce068a9feff709741cafb91921a40aeb64`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -529,7 +529,6 @@ Total unclassified source inventory entries: **813**; explicitly excluded: **76*
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-01: direct compiled-Pascal OopExecute #SHOOT through real BoardShoot matched 4/4 Empty/Water/Solid/Breakable cases and 248/248 state fields; runtime suite passed. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure added.
 - 2026-12-01 E2-08: direct Pascal exposed and resolved the 128-note SoundParse 254/255-byte mismatch; parser matrix now passes 28/28 cases and 637/637 output bytes. Actual OopExecute #PLAY-to-SoundQueue matrix passes 6/6 cases and 337/337 fields. Both focused runtime suites exit 0. No acceptance IDs, clean-suite/integrated-fixture credit, or blocker closure added.
 - 2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.
 - 2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.
@@ -537,6 +536,7 @@ Total unclassified source inventory entries: **813**; explicitly excluded: **76*
 - 2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.
 - 2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.
 - 2026-12-01: shared LibZoo source/header built for Windows Release x64 (CTest 3/3) and Android assembleDebug (exit 0) after the SoundParse changes; no physical device/emulator smoke was performed.
+- 2026-12-02 E2-08-AC003: extended the existing direct Scroll-touch probe to compare its full logical SoundParse queue; 2/2 routes, 522/522 queue fields, 40/40 active bytes, and repeated Pascal output matched. AC003 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.
 
 ## Latest E2-04 focused follow-ups
 
@@ -653,5 +653,6 @@ Total unclassified source inventory entries: **813**; explicitly excluded: **76*
 - 2026-12-01 E2-08 `[GAME.PAS::DamageStat player and non-player sound routes]`: D+DP+P; 1/1 sessions passed; direct differential invocations 2/2 passed; 6/6 cases and 139/139 fields matched; runtime suite exit 0; source `7f5619bad4bccd9b056e2472a02dfe026ccadbe7`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2026.10.01; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-08-damage-stat-sound.md).
 - 2026-12-01 E2-08 `[ElementDuplicatorTick / ElementPusherTick full logical sound-buffer capture]`: D+DP; 1/1 sessions passed; direct differential invocations 1/1 passed; 12/12 cases and 828/828 fields matched; runtime suite exit 0; source `1f63c5baaf21daee399c1479f7a9ccda695c6047`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X not recorded; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-08-pusher-duplicator-sound-complete.md).
 - 2026-12-01 E2-08 `[ElementKeyTouch first-pickup and duplicate-pickup logical sound queue]`: D+DP; 2/2 sessions passed; direct differential invocations 4/4 passed; 16/16 cases and 1408/1408 fields matched; runtime suite exit 0; source `af7158ec709e4b140e3cbeac3bf1771ae1e91a7e`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X not recorded; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-08-key-touch-sound.md).
+- 2026-12-02 E2-08 `[ElementScrollTouch default and @Scroll logical sound queue]`: D+DP; 3/3 sessions passed; direct differential invocations 1/1 passed; 2/2 cases and 522/522 fields matched; runtime suite exit 0; source `24b5e9ce068a9feff709741cafb91921a40aeb64`; toolchain: TP 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](not recorded).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

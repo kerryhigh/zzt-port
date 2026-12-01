@@ -96,8 +96,24 @@ procedure RunCase(labelText: string; scriptText: string);
 var
 	charIndex: integer;
 	lineIndex: integer;
+	soundIndex: integer;
+	capturedSoundPriority: integer;
+	capturedSoundPlaying: integer;
+	capturedSoundBufferPos: integer;
+	capturedSoundDurationMultiplier: integer;
+	capturedSoundDurationCounter: integer;
+	capturedSoundLength: integer;
+	capturedSoundBytes: array[1 .. 255] of integer;
 begin
 	WorldCreate;
+	SoundEnabled := false;
+	SoundBlockQueueing := false;
+	SoundCurrentPriority := -1;
+	SoundIsPlaying := false;
+	SoundBuffer := '';
+	SoundBufferPos := 1;
+	SoundDurationMultiplier := 1;
+	SoundDurationCounter := 1;
 	VideoWriteText := CaptureWrite;
 	VideoProbeEnabled := true;
 	TextWindowInit(5, 3, 50, 18);
@@ -129,6 +145,18 @@ begin
 	captureCaseLabel := labelText;
 	cellCaptureEnabled := true;
 	ElementDefs[E_SCROLL].TouchProc(10, 10, 0, deltaX, deltaY);
+	capturedSoundPriority := SoundCurrentPriority;
+	capturedSoundPlaying := Ord(SoundIsPlaying);
+	capturedSoundBufferPos := SoundBufferPos;
+	capturedSoundDurationMultiplier := SoundDurationMultiplier;
+	capturedSoundDurationCounter := SoundDurationCounter;
+	capturedSoundLength := Length(SoundBuffer);
+	for soundIndex := 1 to 255 do begin
+		if soundIndex <= capturedSoundLength then
+			capturedSoundBytes[soundIndex] := Ord(SoundBuffer[soundIndex])
+		else
+			capturedSoundBytes[soundIndex] := -1;
+	end;
 	cellCaptureEnabled := false;
 	VideoProbeEnabled := false;
 	if titleWriteCount = 0 then Halt(2);
@@ -142,8 +170,14 @@ begin
 		for charIndex := 1 to Length(capturedLines[lineIndex]) do
 			Write(output, ' ', Ord(capturedLines[lineIndex][charIndex]));
 	end;
-	WriteLn(output, ' ', titleWriteCount, ' ', Board.StatCount, ' ',
-		Board.Tiles[10][10].Element, ' ', deltaX, ' ', deltaY);
+	Write(output, ' ', titleWriteCount, ' ', Board.StatCount, ' ',
+		Board.Tiles[10][10].Element, ' ', deltaX, ' ', deltaY, ' ',
+		capturedSoundPriority, ' ', capturedSoundPlaying, ' ', capturedSoundBufferPos, ' ',
+		capturedSoundDurationMultiplier, ' ', capturedSoundDurationCounter, ' ', capturedSoundLength);
+	for soundIndex := 1 to 255 do begin
+		Write(output, ' ', capturedSoundBytes[soundIndex]);
+	end;
+	WriteLn(output);
 	WriteCaptureFiles(labelText);
 end;
 
@@ -158,6 +192,11 @@ begin
 	SoundCurrentPriority := -1;
 	SoundIsPlaying := false;
 	SoundBuffer := '';
+	SoundBufferPos := 1;
+	SoundDurationMultiplier := 1;
+	SoundDurationCounter := 1;
+	{ Keep DOS timer input from racing direct callback-queue captures. }
+	SoundUninstall;
 	screenRestoreMismatch := false;
 	Assign(output, 'SCROLLTH.OUT');
 	Assign(cellOutput, 'SCROLLCE.OUT');

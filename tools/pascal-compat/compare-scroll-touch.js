@@ -10,6 +10,7 @@ const cases = [
   { name: 'override', title: 'Scroll custom title' },
 ];
 const expectedLines = ['First line', 'Second line'];
+const expectedSoundBytes = [48, 1, 32, 1, 50, 1, 34, 1, 52, 1, 36, 1, 53, 1, 37, 1, 55, 1, 39, 1];
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 if (rows.length !== cases.length) {
   throw new Error(`Turbo Pascal Scroll touch output should contain ${cases.length} cases; got ${rows.length}`);
@@ -34,10 +35,10 @@ function parsePascalRow(row, expectedCase) {
     || lineCount !== expectedLineBytes.length
     || lines.some((line, i) => line.length !== expectedLineBytes[i].length
       || line.some((byte, j) => byte !== expectedLineBytes[i][j]))
-    || tail.length !== 5 || tail[0] !== 4 || tail[1] !== 0 || tail[2] !== 0 || tail[3] !== 2 || tail[4] !== -1) {
+    || tail.length !== 266 || tail[0] !== 4 || tail[1] !== 0 || tail[2] !== 0 || tail[3] !== 2 || tail[4] !== -1) {
     throw new Error(`Unexpected Turbo Pascal Scroll touch case ${expectedCase.name}: ${row}`);
   }
-  return { titleLength, titleBytes, lineCount, lines };
+  return { titleLength, titleBytes, lineCount, lines, tail };
 }
 
 const pascalValues = rows.map((row, i) => parsePascalRow(row, cases[i]));
@@ -140,7 +141,7 @@ const pascalScreens = cases.map((testCase, caseIndex) => {
   if (status !== 0) throw new Error(`Production Scroll touch capture returned ${status}`);
 
   const pointer = instance.exports.scroll_touch_output_ptr();
-  const production = new Int16Array(instance.exports.memory.buffer, pointer, 2 * 155);
+  const production = new Int16Array(instance.exports.memory.buffer, pointer, 2 * 416);
   const cellPointer = instance.exports.scroll_window_cell_output_ptr();
   const cellStride = 2 + (8192 * 4);
   const productionCells = new Int16Array(instance.exports.memory.buffer, cellPointer, 2 * cellStride);
@@ -149,8 +150,10 @@ const pascalScreens = cases.map((testCase, caseIndex) => {
   let totalCellEvents = 0;
   let totalCellFields = 0;
   let comparedScreenFields = 0;
+  let comparedSoundFields = 0;
+  let comparedSoundBytes = 0;
   for (let caseIndex = 0; caseIndex < cases.length; caseIndex++) {
-    const base = caseIndex * 155;
+    const base = caseIndex * 416;
     const expected = pascalValues[caseIndex];
     const productionLineCount = production[base];
     const productionTitleLength = production[base + 1];
@@ -182,6 +185,44 @@ const pascalScreens = cases.map((testCase, caseIndex) => {
       }
       lineOffset += 50;
     }
+
+    const expectedSound = expected.tail.slice(5);
+    if (expectedSound.length !== 261
+      || expectedSound[0] !== 2
+      || expectedSound[1] !== 1
+      || expectedSound[2] !== 1
+      || expectedSound[3] !== 1
+      || expectedSound[4] !== 1
+      || expectedSound[5] !== expectedSoundBytes.length
+      || expectedSound.slice(6, 6 + expectedSoundBytes.length).some((value, i) => value !== expectedSoundBytes[i])) {
+      throw new Error(`Turbo Pascal Scroll touch case ${cases[caseIndex].name} has an unexpected logical sound state: ${expectedSound.slice(0, 6).join(' ')}`);
+    }
+    const soundBase = base + 155;
+    const soundFieldNames = [
+      'priority', 'playing', 'buffer position', 'duration multiplier', 'duration counter', 'queue length',
+    ];
+    for (let fieldIndex = 0; fieldIndex < expectedSound.length; fieldIndex++) {
+      const actual = production[soundBase + fieldIndex];
+      const value = expectedSound[fieldIndex];
+      const field = fieldIndex < soundFieldNames.length
+        ? soundFieldNames[fieldIndex]
+        : `queue byte ${fieldIndex - soundFieldNames.length + 1}`;
+      if (actual !== value) {
+        throw new Error(`Scroll touch case ${cases[caseIndex].name} ${field} differs: production ${actual}, Turbo Pascal ${value}`);
+      }
+      if (fieldIndex >= soundFieldNames.length) {
+        const queueIndex = fieldIndex - soundFieldNames.length;
+        if (queueIndex < expectedSound[5]) {
+          if (!Number.isInteger(value) || value < 0 || value > 255) {
+            throw new Error(`Turbo Pascal Scroll touch case ${cases[caseIndex].name} queue byte ${queueIndex + 1} is outside 0..255: ${value}`);
+          }
+          comparedSoundBytes++;
+        } else if (value !== -1) {
+          throw new Error(`Turbo Pascal Scroll touch case ${cases[caseIndex].name} queue padding ${queueIndex + 1} is not excluded with -1: ${value}`);
+        }
+      }
+    }
+    comparedSoundFields += expectedSound.length;
 
     const cellBase = caseIndex * cellStride;
     const expectedCells = pascalCellEvents[caseIndex];
@@ -238,7 +279,7 @@ const pascalScreens = cases.map((testCase, caseIndex) => {
     }
   }
 
-  console.log(`Turbo Pascal versus production Scroll text-window: ${cases.length}/${cases.length} title/line cases matched; ${totalCellEvents}/${totalCellEvents} ordered in-window cell events (${totalCellFields}/${totalCellFields} fields) matched; ${comparedScreenFields}/${comparedScreenFields} final screen bytes matched, including the Scroll removal draw.`);
+  console.log(`Turbo Pascal versus production Scroll touch: ${cases.length}/${cases.length} title/line cases and ${comparedSoundFields}/${comparedSoundFields} logical sound-queue fields (${comparedSoundBytes}/${comparedSoundBytes} active bytes) matched; ${totalCellEvents}/${totalCellEvents} ordered in-window cell events (${totalCellFields}/${totalCellFields} fields) matched; ${comparedScreenFields}/${comparedScreenFields} final screen bytes matched, including the Scroll removal draw.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

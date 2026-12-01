@@ -159,7 +159,7 @@ static bool message_row_event_capture_enabled;
 #define BLINK_WALL_TICK_OUTPUT_STRIDE 40
 static int16_t blink_wall_tick_outputs[BLINK_WALL_TICK_CASE_COUNT * BLINK_WALL_TICK_OUTPUT_STRIDE];
 static int16_t scroll_tick_outputs[256 * 2];
-static int16_t scroll_touch_outputs[2 * 155];
+static int16_t scroll_touch_outputs[2 * 416];
 #define SCROLL_WINDOW_CELL_CAPACITY 8192
 #define SCROLL_WINDOW_CELL_STRIDE (2 + (SCROLL_WINDOW_CELL_CAPACITY * 4))
 static int16_t scroll_window_cell_outputs[2 * SCROLL_WINDOW_CELL_STRIDE];
@@ -3356,7 +3356,7 @@ int32_t run_scroll_touch_capture_checks(void) {
 	zoo_window_set_position(5, 3, 50, 19);
 
 	for (case_index = 0; case_index < 2; case_index++) {
-		int16_t *out = scroll_touch_outputs + (case_index * 155);
+		int16_t *out = scroll_touch_outputs + (case_index * 416);
 		int16_t *cell_out = scroll_window_cell_outputs + (case_index * SCROLL_WINDOW_CELL_STRIDE);
 		zoo_tick_retval tick_result;
 		int frame;
@@ -3386,6 +3386,10 @@ int32_t run_scroll_touch_capture_checks(void) {
 		scroll_window_cell_overflow = 0;
 		scroll_window_case_index = case_index;
 		state.board.tiles[10][10].element = ZOO_E_SCROLL;
+		state.sound.enabled = false;
+		state.sound.current_priority = -1;
+		state.sound.duration_multiplier = 1;
+		state.sound.duration_counter = 1;
 		memset(scroll_touch_lines, 0, sizeof(scroll_touch_lines));
 		scroll_touch_line_count = 0;
 		capture_scroll_touch_lines = true;
@@ -3446,6 +3450,15 @@ int32_t run_scroll_touch_capture_checks(void) {
 			for (j = 0; j < 50; j++)
 				*out++ = (j < line_length) ? (uint8_t) scroll_touch_lines[i][j] : 0;
 		}
+		*out++ = state.sound.current_priority;
+		*out++ = state.sound.is_playing ? 1 : 0;
+		*out++ = state.sound.buffer_pos + 1;
+		*out++ = state.sound.duration_multiplier;
+		*out++ = state.sound.duration_counter;
+		*out++ = state.sound.buffer_len;
+		for (i = 0; i < 255; i++)
+			*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : -1;
+		if (out != scroll_touch_outputs + ((case_index + 1) * 416)) return 35 + case_index;
 	}
 	return 0;
 }
