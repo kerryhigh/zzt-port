@@ -2102,7 +2102,7 @@
       "id": "E2-06-AC002",
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
-      "requirement": "Include allocation request sizes 0, 1, 26–70, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
+      "requirement": "Include allocation request sizes 0, 1, 26\u201370, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:185",
       "status": "pending",
       "evidence_class": null,
@@ -2170,7 +2170,7 @@
       "id": "E2-07-AC001",
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
-      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0–255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
+      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0\u2013255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:206",
       "status": "complete",
       "evidence_class": "D+DP",
@@ -3025,7 +3025,7 @@
       "id": "E2-08-AC002",
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
-      "requirement": "Cover the 80×25 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
+      "requirement": "Cover the 80\u00d725 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:218",
       "status": "partial",
       "evidence_class": "D+DP",
@@ -4355,7 +4355,7 @@
       "id": "E2-10-AC004",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "Compare world and board fields, all 60×25 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
+      "requirement": "Compare world and board fields, all 60\u00d725 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:228",
       "status": "complete",
       "evidence_class": "DP",
@@ -4405,7 +4405,7 @@
       "id": "E2-10-AC005",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as “visual only” when engine state/events differ.",
+      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as \u201cvisual only\u201d when engine state/events differ.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:229",
       "status": "complete",
       "evidence_class": "I",
@@ -12125,7 +12125,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_tick"
         ],
@@ -12163,7 +12163,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_touch"
         ],
@@ -28756,9 +28756,41 @@
         "routine": "OopReadChar",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:52",
         "source_text": "if (position >= 0) and (position < DataLen) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS (called by word, value, and line wrappers; 2,837 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "This helper is reached through the word, value, and line-reader wrappers for every captured input. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 2837,
+          "cases_total": 2837,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0064",
@@ -28770,9 +28802,42 @@
         "routine": "OopReadWord",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:64",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS::ProbeWord (775 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "The direct word-reader group covers digit-leading tokens, alphabetic/colon/underscore parsing, empty/end input, every byte value, and cursor rewind. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_word"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 775,
+          "cases_total": 775,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0068",
@@ -28784,9 +28849,42 @@
         "routine": "OopReadWord",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:68",
         "source_text": "if (OopChar < '0') or (OopChar > '9') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS::ProbeWord (775 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "The direct word-reader group covers digit-leading tokens, alphabetic/colon/underscore parsing, empty/end input, every byte value, and cursor rewind. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_word"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 775,
+          "cases_total": 775,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0069",
@@ -28798,9 +28896,42 @@
         "routine": "OopReadWord",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:69",
         "source_text": "while ((OopChar >= 'A') and (OopChar <= 'Z')) or (OopChar = ':')",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS::ProbeWord (775 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "The direct word-reader group covers digit-leading tokens, alphabetic/colon/underscore parsing, empty/end input, every byte value, and cursor rewind. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_word"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 775,
+          "cases_total": 775,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0077",
@@ -28812,9 +28943,42 @@
         "routine": "OopReadWord",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:77",
         "source_text": "if position > 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS::ProbeWord (775 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "The direct word-reader group covers digit-leading tokens, alphabetic/colon/underscore parsing, empty/end input, every byte value, and cursor rewind. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_word"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 775,
+          "cases_total": 775,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0087",
@@ -28826,9 +28990,42 @@
         "routine": "OopReadValue",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:87",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS::ProbeValue (524 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "The direct value-reader group covers empty and nonnumeric values, signed and overflowing numeric text, every byte value, and cursor rewind. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_value"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 524,
+          "cases_total": 524,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0092",
@@ -28840,9 +29037,42 @@
         "routine": "OopReadValue",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:92",
         "source_text": "while (OopChar >= '0') and (OopChar <= '9') do begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS::ProbeValue (524 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "The direct value-reader group covers empty and nonnumeric values, signed and overflowing numeric text, every byte value, and cursor rewind. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_value"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 524,
+          "cases_total": 524,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0098",
@@ -28854,9 +29084,42 @@
         "routine": "OopReadValue",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:98",
         "source_text": "if position > 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS::ProbeValue (524 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "The direct value-reader group covers empty and nonnumeric values, signed and overflowing numeric text, every byte value, and cursor rewind. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_value"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 524,
+          "cases_total": 524,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0101",
@@ -28868,9 +29131,42 @@
         "routine": "OopReadValue",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:101",
         "source_text": "if Length(s) <> 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS::ProbeValue (524 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "The direct value-reader group covers empty and nonnumeric values, signed and overflowing numeric text, every byte value, and cursor rewind. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_value"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 524,
+          "cases_total": 524,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0109",
@@ -28882,9 +29178,39 @@
         "routine": "OopSkipLine",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:109",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPTHEN.PAS (false #IF condition skips through CR)",
+          "tools/pascal-compat/compare-oop-then.js"
+        ],
+        "verification_result": "The direct #IF THEN probe reaches OopSkipLine when the condition is false; the true and false cases matched production on all 14 captured fields. The tested skip terminator is CR; no NUL-terminated skip-specific case is claimed.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_skip_line"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then.out",
+          "size_bytes": 34,
+          "sha256": "71f83826d3ad03391a4a385796c09c98d1e9edc6cef6599fd5e0c933b8d25273"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 63327,
+          "sha256": "2b38827bce91a246c10ee9333acd9e0a7d16cb0312f840093403bcb29285b86d",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 2,
+          "cases_total": 2,
+          "fields_matched": 14,
+          "fields_total": 14,
+          "direct_pascal": true,
+          "direct_differential": true
+        },
+        "evidence": [
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+        ]
       },
       {
         "id": "E2-05-BR-OOP-0119",
@@ -29418,9 +29744,62 @@
         "routine": "OopReadDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:178",
         "source_text": "if not OopParseDirection(statId, position, dx, dy) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 valid #WALK direction routes)",
+          "tools/pascal-compat/OOPERR.PAS (invalid #GO BOGUS route)",
+          "tools/pascal-compat/compare-oop-directions.js",
+          "tools/pascal-compat/compare-oop-errors.js"
+        ],
+        "verification_result": "Valid #WALK direction tokens exercised the successful read path and invalid #GO BOGUS exercised the error path. The pinned direct Pascal comparisons passed 28/28 direction cases (420/420 fields) and 9/9 parser-error cases (144/144 stable fields).",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+            "size_bytes": 1040,
+            "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+            "size_bytes": 625,
+            "sha256": "e7b1ffa47ef82518b1376f35483d2615d50df0d1fad5233acb94c816565a20cb"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_directions.wasm",
+            "size_bytes": 73563,
+            "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_errors.wasm",
+            "size_bytes": 71911,
+            "sha256": "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed",
+          "valid_direction_cases_matched": 28,
+          "valid_direction_cases_total": 28,
+          "valid_direction_fields_matched": 420,
+          "valid_direction_fields_total": 420,
+          "invalid_direction_error_cases_matched": 9,
+          "invalid_direction_error_cases_total": 9,
+          "invalid_direction_error_fields_matched": 144,
+          "invalid_direction_error_fields_total": 144,
+          "direct_pascal": true,
+          "direct_differential": true
+        },
+        "evidence": [
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md",
+          "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md",
+          "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
+        ]
       },
       {
         "id": "E2-05-BR-OOP-0189",
@@ -30228,9 +30607,42 @@
         "routine": "OopReadLineToEnd",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:480",
         "source_text": "while (OopChar <> #0) and (OopChar <> #13) do begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS::ProbeLine (1,538 inputs)",
+          "tools/pascal-compat/compare-oop-parser.js"
+        ],
+        "verification_result": "The direct line-reader group covers lengths 0 through 255 with and without CR, all byte values, embedded NUL, interior bytes, and 300-byte truncation. The output is pinned byte-for-byte and the corresponding parser group matched production.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_line_to_end"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+          "size_bytes": 239527,
+          "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+          "retained_in_repository": true,
+          "tested_source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+          "tested_source_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 66655,
+          "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 1538,
+          "cases_total": 1538,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "full_probe_rows_matched": 2837,
+          "full_probe_rows_total": 2837,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0492",

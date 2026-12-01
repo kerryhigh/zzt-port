@@ -18582,6 +18582,29 @@
         "acceptance_case_ids_changed": [],
         "integrated_fixture_credit": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
+      },
+      {
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OOP parser/line-reader branch evidence map (2,837 input cases)",
+        "evidence_class": "S+D+DP",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_differential_comparisons": 3,
+        "cases_matched": 2837,
+        "cases_total": 2837,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "source_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "dosbox_x_file_version": "DOSBox-X 2026.10.01",
+          "android_ndk": "Android NDK 27.2.12479018; Clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md",
+        "oracle_output_reused_from": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out"
       }
     ],
     "clean_verification_runs": [
@@ -18750,7 +18773,8 @@
       "E2-05 OOP #ZAP/#RESTORE: direct Turbo Pascal and production matched 2/2 checkpoints and 116/116 fields, including the one-marker-per-#ZAP quirk and #RESTORE scan. Runtime suite exit 0; inventory is 121/122 OOP rows with D+DP and only THROWSTAR pending. No acceptance closure, integrated fixture, or clean-suite credit. Published exact-tree mirror 4286868a634d2b67b11d234f1cec7e5013962051 on kerryhigh/zzt-port main.",
       "E2-05 #THROWSTAR: a fresh direct Turbo Pascal and production differential through the real OOP dispatcher and BoardShoot matched 3/3 empty/water/solid cases and 63/63 fields; runtime suite exit 0. All 122/122 frozen OOP token rows now have S and D/DP evidence; E2-05 remains open for broader parser/interaction and integrated replay requirements. No acceptance closure, E2-10 fixture credit, or clean-suite credit.",
       "2026-12-01 E2-05 status: AC001 and AC004 complete; AC002, AC003, and AC005 partial. The audit covers 122/122 token rows, 6/6 aliases, and 9/9 error paths with D/DP; the OOP branch inventory still has 177 executable rows unclassified. Reused E2-10-F04: six cycles, 12 checkpoints, 41,904/41,904 fields. Focused #THROWSTAR rerun: 3/3 cases, 63/63 fields; runtime suite exit 0. E2-05 remains open.",
-      "2026-12-01 E2-05: fresh direct Pascal/production direction rerun passed 28/28 cases and 420/420 fields; mapped 15 OopParseDirection source branch rows. OOP branch inventory is 16/185 D+DP with 162 executable rows still unclassified. Runtime suite exit 0; no new acceptance ID, integrated fixture, or blocker closure."
+      "2026-12-01 E2-05: fresh direct Pascal/production direction rerun passed 28/28 cases and 420/420 fields; mapped 15 OopParseDirection source branch rows. OOP branch inventory is 16/185 D+DP with 162 executable rows still unclassified. Runtime suite exit 0; no new acceptance ID, integrated fixture, or blocker closure.",
+      "2026-12-01 E2-05 OOP parser: two focused direct-Pascal runs passed 2/2 and three comparison invocations passed 3/3 for the 2,837-case parser corpus; the pinned-output guard passed on the final run and the production runtime suite exited 0. Mapped 12 existing parser branch rows, reusing direct THEN and direction/error probes for two adjacent sites. OOP branch rows with D+DP are 28/185 (28/178 executable; 150 executable rows still lack D+DP). No acceptance IDs, integrated fixture, clean-suite credit, or blocker closure."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -20722,6 +20746,126 @@
       "integrated_fixture_credit": 0,
       "release_blockers_closed": 0,
       "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
+    },
+    "e2_05_oop_parser_branch_map": {
+      "id": "2026-12-01-e2-05-oop-parser-branch-map",
+      "date": "2026-12-01",
+      "blocker": "E2-05",
+      "routine": "OopReadChar/OopReadWord/OopReadValue/OopReadLineToEnd parser branch map; reused OopSkipLine and OopReadDirection evidence",
+      "result": "passed_fresh_direct_pascal_and_production_parser_differential",
+      "evidence_class": "S+D+DP",
+      "mapped_branch_rows_added": 12,
+      "mapped_branch_ids_added": [
+        "E2-05-BR-OOP-0052",
+        "E2-05-BR-OOP-0064",
+        "E2-05-BR-OOP-0068",
+        "E2-05-BR-OOP-0069",
+        "E2-05-BR-OOP-0077",
+        "E2-05-BR-OOP-0087",
+        "E2-05-BR-OOP-0092",
+        "E2-05-BR-OOP-0098",
+        "E2-05-BR-OOP-0101",
+        "E2-05-BR-OOP-0109",
+        "E2-05-BR-OOP-0178",
+        "E2-05-BR-OOP-0480"
+      ],
+      "mapped_total_oop_branch_rows_with_D_DP": 28,
+      "total_oop_branch_rows": 185,
+      "executable_oop_branch_rows": 178,
+      "executable_oop_branch_rows_without_D_DP": 150,
+      "non_executable_comment_or_string_rows_excluded": 7,
+      "direct_pascal_sessions_added": 2,
+      "direct_differential_invocations_added": 3,
+      "parser_cases": {
+        "OopReadWord": {
+          "matched": 775,
+          "total": 775
+        },
+        "OopReadValue": {
+          "matched": 524,
+          "total": 524
+        },
+        "OopReadLineToEnd": {
+          "matched": 1538,
+          "total": 1538
+        },
+        "total_matched": 2837,
+        "total": 2837
+      },
+      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopParserOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable <external DOSBox-X path>",
+      "focused_exit_code": 0,
+      "runtime_suite_command": "tools/runtime-compat/verify.ps1 (invoked by the focused Pascal runner)",
+      "runtime_suite_exit_code": 0,
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+        "size_bytes": 239527,
+        "sha256": "524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766",
+        "pinned_exact_bytes": true,
+        "retained_in_repository": true
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_label.wasm",
+        "size_bytes": 66655,
+        "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+        "retained_in_repository": false
+      },
+      "reused_existing_branch_evidence": {
+        "OopSkipLine": "2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md",
+        "OopReadDirection": [
+          "2026-11-30-e2-05-oop-directions.md",
+          "2026-11-30-e2-05-oop-errors-differential.md"
+        ]
+      },
+      "tested_root_revision": "aa9142d9664c9ab7d980173f8cf3c4d4994c12d3",
+      "tested_root_tree": "df01e1d8aa4b316288d85af59840ac21e0863aee",
+      "published_base_revision": "c55a69f03defb822f9b0650eaf8c83d528783468",
+      "reference_source_hashes": {
+        "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+        "OOPPARSE.PAS": "c9b8bf403c66d5dfe7a657d20fc7958bb3b158cc717f8d2f4f03e158a93207bd"
+      },
+      "runner_sha256": "272463e00a676e19bea0625abe80f25293747059e7afe728fcbf5f1eef2ab00e",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "DOSBox-X 2026.10.01; SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+        "android_ndk": "27.2.12479018; Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "acceptance_case_closures": 0,
+      "new_unique_acceptance_cases": 0,
+      "acceptance_case_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md",
+      "limitation": "The fresh direct differential covers the listed parser routes; adjacent OopSkipLine and OopReadDirection rows reuse existing direct evidence. These mappings do not close E2-05 or claim exhaustive parser-state coverage.",
+      "direct_pascal_sessions_passed": 2,
+      "direct_differential_invocations_passed": 3,
+      "focused_runner_invocations": 2,
+      "supplemental_manual_comparator_invocations": 1,
+      "verification_attempts": [
+        {
+          "kind": "focused_runner",
+          "result": "passed",
+          "direct_pascal_sessions": 1,
+          "direct_differential_comparisons": 1,
+          "runtime_suite_exit_code": 0,
+          "pinned_output_check": false
+        },
+        {
+          "kind": "focused_runner",
+          "result": "passed",
+          "direct_pascal_sessions": 1,
+          "direct_differential_comparisons": 1,
+          "runtime_suite_exit_code": 0,
+          "pinned_output_check": true
+        },
+        {
+          "kind": "manual_comparator_recheck",
+          "result": "passed",
+          "direct_differential_comparisons": 1
+        }
+      ]
     }
   }
 }

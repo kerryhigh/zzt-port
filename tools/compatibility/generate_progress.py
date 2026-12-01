@@ -227,6 +227,21 @@ def main() -> None:
     oop_token_rows = source.get("oop_words_aliases_and_parser_tokens", [])
     oop_parser_errors = source.get("oop_parser_error_paths", [])
     oop_alias_groups = source.get("oop_alias_groups", [])
+    oop_branch_rows = [
+        item for item in source.get("pascal_branch_sites", [])
+        if "OOP.PAS:" in item.get("source_location", "")
+    ]
+    oop_branch_excluded = sum(
+        1 for item in oop_branch_rows
+        if item.get("scope_status") == "excluded_non_executable_text"
+    )
+    oop_branch_executable = len(oop_branch_rows) - oop_branch_excluded
+    oop_branch_direct_dp = sum(
+        1 for item in oop_branch_rows
+        if item.get("scope_status") != "excluded_non_executable_text"
+        and {"D", "DP"}.issubset(set((item.get("evidence_class") or "").split("+")))
+    )
+    oop_branch_without_direct_dp = oop_branch_executable - oop_branch_direct_dp
     oop_token_direct_dp = sum(
         1 for item in oop_token_rows
         if {"D", "DP"}.issubset(set((item.get("evidence_class") or "").split("+")))
@@ -442,6 +457,7 @@ def main() -> None:
         f"Total unclassified source inventory entries: **{unclassified}**; explicitly excluded: **{explicitly_excluded}**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.",
         f"- E2-05 finite OOP token/error inventory: {len(oop_token_rows)} token rows include {oop_named_elements} normalized element names, {oop_empty_elements} explicit empty-name element exclusions, {oop_colors} colors, and {len(oop_selectors)} special #BIND selectors. All {len(oop_parser_errors)} OopError call sites are enumerated; {oop_error_dp_pending} still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is {oop_self_selector.get('evidence_class', 'unclassified')}; {oop_self_dp_summary}. This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).",
         f"- E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): {oop_token_direct_dp}/{len(oop_token_rows)} token rows have both D and DP; {oop_token_source_mapped}/{len(oop_token_rows)} have S source mapping; {oop_token_production_only}/{len(oop_token_rows)} have P production-only regression evidence; {oop_alias_direct_dp}/{len(oop_alias_groups)} alias groups have both D and DP; {len(oop_parser_errors) - oop_error_dp_pending}/{len(oop_parser_errors)} parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.",
+        f"- E2-05 OOP executable Pascal branch inventory: **{oop_branch_direct_dp}/{oop_branch_executable}** source branch rows have direct-Pascal plus production-comparison evidence; {oop_branch_without_direct_dp} executable rows still lack D+DP mapping; {oop_branch_excluded} comment/string rows are excluded. A mapped row records exercised route evidence, not exhaustive truth-table coverage for every compound predicate.",
         f"- Pascal branch lexical audit: **{branch_audit.get('executable_branch_lines', inv.get('summary', {}).get('branch_sites_executable', 'not audited'))}** executable branch lines; **{branch_audit.get('non_executable_records_excluded', inv.get('summary', {}).get('branch_sites_non_executable_excluded', 'not audited'))}** frozen non-code branch records excluded (comments: {inv.get('summary', {}).get('branch_comment_text_exclusions', 'not categorized')}; string literals: {inv.get('summary', {}).get('branch_string_text_exclusions', 'not categorized')}); unclassified: **{branch_audit.get('unclassified_non_executable_records', 'not recorded')}**; excluded without a comment/string token: **{branch_audit.get('unverified_exclusions', 'not recorded')}**; missing executable records: **{branch_audit.get('missing_executable_records', 'not recorded')}**; duplicate locations: **{branch_audit.get('duplicate_locations', 'not recorded')}**. This is source inventory accounting, not gameplay coverage.",
         "",
         "## Per-cycle integrated replay",
@@ -826,15 +842,19 @@ def main() -> None:
                     if reused
                     else "no new session; prior oracle use not recorded"
                 )
+            if "fields_matched" in item and "fields_total" in item:
+                field_summary = f"{item['fields_matched']}/{item['fields_total']} fields matched"
+            else:
+                field_summary = "field-level totals not emitted by this comparator"
             lines.append(
                 f"- {item.get('date', 'date not recorded')} {item.get('blocker', 'blocker not recorded')} `[{item.get('routine', 'routine not recorded')}]`: "
                 f"{item.get('evidence_class', 'unclassified')}; {pascal_summary}; "
                 f"direct differential invocations {item.get('direct_differential_comparisons', 'not recorded')}/"
                 f"{item.get('direct_differential_comparisons', 'not recorded')} passed; "
                 f"{item.get('cases_matched', 'not recorded')}/{item.get('cases_total', 'not recorded')} cases and "
-                f"{item.get('fields_matched', 'not recorded')}/{item.get('fields_total', 'not recorded')} fields matched; "
+                f"{field_summary}; "
                 f"runtime suite {runtime_suite_summary}; source `{item.get('source_revision', 'not recorded')}`{published_suffix}; "
-                f"toolchain: {toolchain_summary}; no integrated fixture or blocker closure. "
+                f"toolchain: {toolchain_summary}; no new acceptance case, integrated fixture, or blocker closure. "
                 f"[evidence]({item.get('evidence', 'not recorded')})."
             )
     lines.extend(["", "Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.", ""])
