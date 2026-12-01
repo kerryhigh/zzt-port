@@ -17276,6 +17276,261 @@
         "published_tree_sha": "ab9c7b0e75423d0c080220d0b22c18faa7a14963",
         "remote_parent": "a8383ed8a5647bff5043fbc3ef3e05a4c8d3a6bd",
         "publication_method": "Connected @GitHub integration: eight changed blobs and the resulting tree matched the local commit exactly; main advanced by expected-SHA fast-forward. The progress report and flag evidence were fetched successfully."
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-char-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #CHAR value and same-line cursor behavior",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_pascal_probe": "tools/pascal-compat/OOPCHAR.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 8,
+        "cases_total": 8,
+        "fields_matched": 32,
+        "fields_total": 32,
+        "tested_values": [
+          -32768,
+          -1,
+          0,
+          1,
+          127,
+          255,
+          256,
+          32767
+        ],
+        "mapped_token_rows": [
+          "CHAR"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "command": "node tools/pascal-compat/compare-oop-char.js build/pascal-compat-verification/OOPCHAR.OUT build/runtime-compatibility/oop_label.wasm",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+          "bytes": 94,
+          "sha256": "aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+        "oracle_source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+        "local_revision_reviewed": "2b77f5bb5047a881693168e6ab622abc20c13768",
+        "local_tree_reviewed": "83089a7f274d1bb5f4ad20611bd5904dc5858a79",
+        "clean_suite_record": "2026-11-29-c785d2a-clean-suite",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "limitation": "Current production was compared against reused direct Pascal output; #CYCLE text following #CHAR is skipped and receives no token-dispatch credit.",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPCHAR.PAS": "4e4f3bbc57e91c417b233fee51ca93a7da053d1c390591eda8add1e89956d584",
+          "compare-oop-char.js": "760dfafed24089cc815c0b6c5bc94b88c507e3b0ee1bce6e3a9fa5486e48cbe8"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 direct output reused; not invoked for this recheck",
+          "dosbox_x_file_version": "2026.10.01 direct output reused; not invoked for this recheck",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        }
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-flow-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / flow and movement command dispatch",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_pascal_probe": "tools/pascal-compat/OOPFLOW.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 11,
+        "cases_total": 11,
+        "fields_matched": 121,
+        "fields_total": 121,
+        "flow_token_case_map": {
+          "IDLE": [
+            1,
+            2
+          ],
+          "END": [
+            3
+          ],
+          "ENDGAME": [
+            4
+          ],
+          "LOCK": [
+            5,
+            6
+          ],
+          "UNLOCK": [
+            5,
+            6
+          ],
+          "RESTART": [
+            7
+          ],
+          "GO": [
+            8,
+            9
+          ],
+          "TRY": [
+            10,
+            11
+          ]
+        },
+        "mapped_token_rows": [
+          "IDLE",
+          "ENDGAME",
+          "GO",
+          "LOCK",
+          "RESTART",
+          "TRY",
+          "UNLOCK"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "command": "node tools/pascal-compat/compare-oop-flow.js build/pascal-compat-verification/OOPFLOW.OUT build/runtime-compatibility/oop_label.wasm",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+          "bytes": 306,
+          "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+        "oracle_source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+        "local_revision_reviewed": "2b77f5bb5047a881693168e6ab622abc20c13768",
+        "local_tree_reviewed": "83089a7f274d1bb5f4ad20611bd5904dc5858a79",
+        "clean_suite_record": "2026-11-29-c785d2a-clean-suite",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "limitation": "This is a focused command snapshot matrix, not complete command argument, parser, sound, or integrated multi-object coverage.",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPFLOW.PAS": "8c2b39036b819d371f0a13dcb48b05304048e9634914382a3c03f36cfb690bb7",
+          "compare-oop-flow.js": "b0cba5cc42d80bc57c76ce5a1abbed0aea1038fec0aa6a7b70c9fb8cc07a5110"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 direct output reused; not invoked for this recheck",
+          "dosbox_x_file_version": "2026.10.01 direct output reused; not invoked for this recheck",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        }
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-change-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #CHANGE board-wide tile mutation",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_pascal_probe": "tools/pascal-compat/OOPCHG.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 3172,
+        "fields_total": 3172,
+        "board_cells_matched": 1586,
+        "board_cells_total": 1586,
+        "changed_cells_matched": 1497,
+        "changed_cells_total": 1497,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "command": "node tools/pascal-compat/compare-oop-change.js build/pascal-compat-verification/OOPCHG.OUT build/runtime-compatibility/oop_label.wasm",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-change.out",
+          "bytes": 20570,
+          "sha256": "d3e013994e1794d49dadc2fde17f0544e8fb7adf628050938a034d0b3d249bd5",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+        "oracle_source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+        "local_revision_reviewed": "2b77f5bb5047a881693168e6ab622abc20c13768",
+        "local_tree_reviewed": "83089a7f274d1bb5f4ad20611bd5904dc5858a79",
+        "clean_suite_record": "2026-11-29-c785d2a-clean-suite",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "limitation": "One deterministic #CHANGE board map only; malformed tile mutations and any uninitialized local-buffer outcomes remain governed by the existing nondeterminism contract.",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPCHG.PAS": "7b8e44a90abe3da5d86bc2fdec5905ba0c140a36032ff7d32c119cdf0b9aeaba",
+          "compare-oop-change.js": "00cc6ee25d574c3d63bd31d2805dd33f8d045f28688168832da010731d8f5348"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 direct output reused; not invoked for this recheck",
+          "dosbox_x_file_version": "2026.10.01 direct output reused; not invoked for this recheck",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        }
       }
     ],
     "clean_verification_runs": [
@@ -17436,7 +17691,8 @@
       "2026-11-30 E2-05: compiled and compared all 19 frozen #WALK direction words across 28 direct Pascal cases and 420 stable fields; the complete runtime compatibility suite passed. Published exact-tree mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 on kerryhigh/zzt-port main. No acceptance IDs, E2-10 fixtures, clean-suite credit, or blocker closures were added.",
       "2026-12-01 E2-05: reused the clean-run 24-case #GIVE/#TAKE Pascal counter matrix and matched 24/24 cases, 72/72 fields against current production. Mapped eight existing token rows and the GIVE/TAKE alias group; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror a165d40fa9f6598076c92bd8d92627e856cad9ed on kerryhigh/zzt-port main.",
       "2026-12-01 provenance correction: mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 has an incorrect abbreviated local-source reference in its commit message; the exact local code commit is ee2c24537676f906924c4cc7e3ba49effebdec23 and its tree matches exactly. Remote history is preserved.",
-      "2026-12-01 E2-05: reused the clean-run 22-row OOPFLAGS Pascal capture; current production matched both ten-slot flag maps, seven lookups, and 427 compared values. Mapped existing SET/CLEAR/END token rows; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror e6335e01326013b3a0c442a24128d1d1bf009170 on kerryhigh/zzt-port main."
+      "2026-12-01 E2-05: reused the clean-run 22-row OOPFLAGS Pascal capture; current production matched both ten-slot flag maps, seven lookups, and 427 compared values. Mapped existing SET/CLEAR/END token rows; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror e6335e01326013b3a0c442a24128d1d1bf009170 on kerryhigh/zzt-port main.",
+      "E2-05 OOP command cross-reference: reused clean-run OOPCHAR/OOPFLOW/OOPCHG direct Pascal outputs; current production comparisons passed 8/8 #CHAR cases (32 fields), 11/11 flow snapshots (121 fields), and the 61x26 #CHANGE map (1,586 cells / 3,172 element-color fields; 1,497 changed cells). Eight previously unclassified token rows now have S+D+DP; IDLE command routing is also recorded. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -19055,6 +19311,43 @@
         "9 OopError call sites"
       ],
       "audit_result": "passed"
+    },
+    "e2_05_oop_command_cross_reference": {
+      "date": "2026-12-01",
+      "result": "passed",
+      "records": [
+        "2026-12-01-e2-05-oop-char-command-recheck",
+        "2026-12-01-e2-05-oop-flow-command-recheck",
+        "2026-12-01-e2-05-oop-change-command-recheck"
+      ],
+      "direct_pascal_sessions_added": 0,
+      "direct_differential_comparisons_added": 3,
+      "cases_matched": 20,
+      "cases_total": 20,
+      "fields_matched": 3325,
+      "fields_total": 3325,
+      "change_board_cells_matched": 1586,
+      "change_board_cells_total": 1586,
+      "change_cells_mutated": 1497,
+      "mapped_oop_token_rows": 108,
+      "total_oop_token_rows": 122,
+      "acceptance_case_closures": 0,
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+      "source_inventory_audit": {
+        "command": "python tools/compatibility/audit_oop_dispatch_inventory.py",
+        "exit_code": 0,
+        "top_level_acceptance_cases": 54,
+        "acceptance_case_ids_changed": [],
+        "oop_token_rows_with_D_and_DP": 108,
+        "oop_token_rows_with_S": 108,
+        "oop_token_rows_total": 122,
+        "oop_alias_groups_with_D_and_DP": 6,
+        "oop_alias_groups_total": 6,
+        "oop_error_paths_with_D_and_DP": 9,
+        "oop_error_paths_total": 9
+      }
     }
   }
 }

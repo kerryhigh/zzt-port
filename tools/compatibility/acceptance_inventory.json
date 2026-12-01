@@ -36749,9 +36749,55 @@
             "source_text": "end else if OopWord = 'CHANGE' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHG.PAS#full_61x26_board_map",
+          "tools/runtime-compat/oop_label.c::run_oop_change_capture_checks",
+          "tools/pascal-compat/compare-oop-change.js"
+        ],
+        "verification_result": "The full 61x26 direct Pascal board map matched production at all 1,586 cells and 3,172 element/color values, including 1,497 matching-cell mutations, edge scan limits, nonmatching elements, and retained colors.",
+        "case_ids": [
+          1
+        ],
+        "probe_case_name": "full_61x26_board_map",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#CHANGE dispatch); zoo_oop_parse_tile; zoo_find_tile_on_board; zoo_oop_place_tile",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-change.out",
+          "bytes": 20570,
+          "sha256": "d3e013994e1794d49dadc2fde17f0544e8fb7adf628050938a034d0b3d249bd5",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 1,
+          "configured_cases": 1,
+          "board_cells_matched": 1586,
+          "board_cells_total": 1586,
+          "changed_cells_matched": 1497,
+          "changed_cells_total": 1497,
+          "fields_matched": 3172,
+          "fields_total": 3172,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "clean_output_run": "2026-11-29-c785d2a-clean-suite",
+          "current_comparison_invocation": "2026-12-01 current-production recheck; exit 0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPCHG.PAS": "7b8e44a90abe3da5d86bc2fdec5905ba0c140a36032ff7d32c119cdf0b9aeaba",
+          "compare-oop-change.js": "00cc6ee25d574c3d63bd31d2805dd33f8d045f28688168832da010731d8f5348"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-CHAR",
@@ -36766,9 +36812,58 @@
             "source_text": "end else if OopWord = 'CHAR' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS#cases [1, 2, 3, 4, 5, 6, 7, 8]",
+          "tools/runtime-compat/oop_label.c::run_oop_char_capture_checks",
+          "tools/pascal-compat/compare-oop-char.js"
+        ],
+        "verification_result": "The eight direct Pascal values [-32768, -1, 0, 1, 127, 255, 256, 32767] matched production in glyph retention/replacement, cycle state, and instruction position (32 fields). The same-line #CYCLE text is skipped and is not counted as dispatch coverage.",
+        "case_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (CHAR dispatch)",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+          "bytes": 94,
+          "sha256": "aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 8,
+          "configured_cases": 8,
+          "fields_matched": 32,
+          "fields_configured": 32,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "clean_output_run": "2026-11-29-c785d2a-clean-suite",
+          "current_comparison_invocation": "2026-12-01 current-production recheck; exit 0",
+          "fields_total": 32
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPCHAR.PAS": "4e4f3bbc57e91c417b233fee51ca93a7da053d1c390591eda8add1e89956d584",
+          "compare-oop-char.js": "760dfafed24089cc815c0b6c5bc94b88c507e3b0ee1bce6e3a9fa5486e48cbe8"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-CLEAR",
@@ -37072,9 +37167,51 @@
             "source_text": "end else if OopWord = 'ENDGAME' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS#cases [4]",
+          "tools/runtime-compat/oop_label.c::run_oop_flow_capture_checks",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Direct OOPFLOW case 4 verified #ENDGAME's health-zero effect in the captured object/world state.",
+        "case_ids": [
+          4
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (ENDGAME dispatch)",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+          "bytes": 306,
+          "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 1,
+          "configured_cases": 1,
+          "fields_matched": 11,
+          "fields_configured": 11,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "clean_output_run": "2026-11-29-c785d2a-clean-suite",
+          "current_comparison_invocation": "2026-12-01 current-production recheck; exit 0",
+          "fields_total": 11
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPFLOW.PAS": "8c2b39036b819d371f0a13dcb48b05304048e9634914382a3c03f36cfb690bb7",
+          "compare-oop-flow.js": "b0cba5cc42d80bc57c76ce5a1abbed0aea1038fec0aa6a7b70c9fb8cc07a5110"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-ENERGIZED",
@@ -37286,9 +37423,52 @@
             "source_text": "if OopWord = 'GO' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS#cases [8, 9]",
+          "tools/runtime-compat/oop_label.c::run_oop_flow_capture_checks",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Blocked/open #GO cases 8 and 9 matched production, including object position, tile state, instruction position, and captured control state.",
+        "case_ids": [
+          8,
+          9
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (GO dispatch)",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+          "bytes": 306,
+          "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "fields_matched": 22,
+          "fields_configured": 22,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "clean_output_run": "2026-11-29-c785d2a-clean-suite",
+          "current_comparison_invocation": "2026-12-01 current-production recheck; exit 0",
+          "fields_total": 22
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPFLOW.PAS": "8c2b39036b819d371f0a13dcb48b05304048e9634914382a3c03f36cfb690bb7",
+          "compare-oop-flow.js": "b0cba5cc42d80bc57c76ce5a1abbed0aea1038fec0aa6a7b70c9fb8cc07a5110"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-HEALTH",
@@ -37399,9 +37579,12 @@
         "test_fixture": [
           "tools/pascal-compat/OOPDIR.PAS#cases 1-28",
           "tools/runtime-compat/oop_errors.c::run_oop_direction_alias_checks",
-          "tools/pascal-compat/compare-oop-directions.js"
+          "tools/pascal-compat/compare-oop-directions.js",
+          "tools/pascal-compat/OOPFLOW.PAS#cases 1-2",
+          "tools/runtime-compat/oop_label.c::run_oop_flow_capture_checks",
+          "tools/pascal-compat/compare-oop-flow.js"
         ],
-        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state.",
+        "verification_result": "Direct compiled-Pascal OopExecute and actual shared production direction helpers matched under identical seed, object, player, step, and energizer state. The separate #IDLE command route also matched in OOPFLOW cases 1-2 (22 captured fields); the direction case IDs remain [10].",
         "case_ids": [
           10
         ],
@@ -37412,10 +37595,46 @@
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction",
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#WALK)",
           "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
-          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#IDLE dispatch)"
         ],
         "comparison_result": "28/28 OopExecute cases and 420/420 stable state fields matched; this row is exercised by the listed case IDs.",
-        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md",
+        "additional_probe_coverage": {
+          "command": "#IDLE",
+          "probe": "tools/pascal-compat/OOPFLOW.PAS",
+          "case_ids": [
+            1,
+            2
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+            "bytes": 306,
+            "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+            "clean_run": "2026-11-29-c785d2a-clean-suite",
+            "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+            "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+            "pinned_exact_bytes": true,
+            "retained_in_repository": true
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+          },
+          "comparison_result": {
+            "result": "passed",
+            "matched_cases": 2,
+            "configured_cases": 2,
+            "fields_matched": 22,
+            "fields_total": 22,
+            "direct_pascal": true,
+            "direct_differential": true,
+            "current_comparison_invocation": "2026-12-01 current-production recheck; exit 0"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-IF",
@@ -37447,9 +37666,52 @@
             "source_text": "end else if OopWord = 'LOCK' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS#cases [5, 6]",
+          "tools/runtime-compat/oop_label.c::run_oop_flow_capture_checks",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "The #LOCK route in cases 5 and 6 matched the captured P2 lock state as the script continues through the sequence.",
+        "case_ids": [
+          5,
+          6
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (LOCK dispatch)",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+          "bytes": 306,
+          "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "fields_matched": 22,
+          "fields_configured": 22,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "clean_output_run": "2026-11-29-c785d2a-clean-suite",
+          "current_comparison_invocation": "2026-12-01 current-production recheck; exit 0",
+          "fields_total": 22
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPFLOW.PAS": "8c2b39036b819d371f0a13dcb48b05304048e9634914382a3c03f36cfb690bb7",
+          "compare-oop-flow.js": "b0cba5cc42d80bc57c76ce5a1abbed0aea1038fec0aa6a7b70c9fb8cc07a5110"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-N",
@@ -37659,9 +37921,51 @@
             "source_text": "end else if OopWord = 'RESTART' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS#cases [7]",
+          "tools/runtime-compat/oop_label.c::run_oop_flow_capture_checks",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Direct OOPFLOW case 7 matched #RESTART's captured instruction position and subsequent state.",
+        "case_ids": [
+          7
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (RESTART dispatch)",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+          "bytes": 306,
+          "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 1,
+          "configured_cases": 1,
+          "fields_matched": 11,
+          "fields_configured": 11,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "clean_output_run": "2026-11-29-c785d2a-clean-suite",
+          "current_comparison_invocation": "2026-12-01 current-production recheck; exit 0",
+          "fields_total": 11
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPFLOW.PAS": "8c2b39036b819d371f0a13dcb48b05304048e9634914382a3c03f36cfb690bb7",
+          "compare-oop-flow.js": "b0cba5cc42d80bc57c76ce5a1abbed0aea1038fec0aa6a7b70c9fb8cc07a5110"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-RESTORE",
@@ -38280,9 +38584,52 @@
             "source_text": "end else if OopWord = 'TRY' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS#cases [10, 11]",
+          "tools/runtime-compat/oop_label.c::run_oop_flow_capture_checks",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Blocked/open #TRY cases 10 and 11 matched production, including the blocked-command continuation and successful move.",
+        "case_ids": [
+          10,
+          11
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (TRY dispatch)",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+          "bytes": 306,
+          "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "fields_matched": 22,
+          "fields_configured": 22,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "clean_output_run": "2026-11-29-c785d2a-clean-suite",
+          "current_comparison_invocation": "2026-12-01 current-production recheck; exit 0",
+          "fields_total": 22
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPFLOW.PAS": "8c2b39036b819d371f0a13dcb48b05304048e9634914382a3c03f36cfb690bb7",
+          "compare-oop-flow.js": "b0cba5cc42d80bc57c76ce5a1abbed0aea1038fec0aa6a7b70c9fb8cc07a5110"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-UNLOCK",
@@ -38297,9 +38644,52 @@
             "source_text": "end else if OopWord = 'UNLOCK' then begin"
           }
         ],
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS#cases [5, 6]",
+          "tools/runtime-compat/oop_label.c::run_oop_flow_capture_checks",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "The #UNLOCK route in cases 5 and 6 matched the captured P2 lock state as the script continues through the sequence.",
+        "case_ids": [
+          5,
+          6
+        ],
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (UNLOCK dispatch)",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+          "bytes": 306,
+          "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "fields_matched": 22,
+          "fields_configured": 22,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "clean_output_run": "2026-11-29-c785d2a-clean-suite",
+          "current_comparison_invocation": "2026-12-01 current-production recheck; exit 0",
+          "fields_total": 22
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPFLOW.PAS": "8c2b39036b819d371f0a13dcb48b05304048e9634914382a3c03f36cfb690bb7",
+          "compare-oop-flow.js": "b0cba5cc42d80bc57c76ce5a1abbed0aea1038fec0aa6a7b70c9fb8cc07a5110"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-W",
