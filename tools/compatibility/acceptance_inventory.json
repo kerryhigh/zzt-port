@@ -854,7 +854,12 @@
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_tick",
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_scroll_tick"
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_scroll_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_board_edge_touch",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_enter",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move/zoo_board_draw_transition/zoo_call_stack_tick",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close/zoo_board_open"
       ],
       "test_fixture": [
         "tools/pascal-compat/STARPRB.PAS",
@@ -873,7 +878,13 @@
         "tools/pascal-compat/compare-scroll-tick.js",
         "tools/runtime-compat/oop_movement.c::run_scroll_tick_capture_checks",
         "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md",
-        "tools/compatibility/evidence/2026-11-30-e2-04-scroll-tick-branch-map.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-scroll-tick-branch-map.md",
+        "tools/pascal-compat/BOARDENT.PAS",
+        "tools/pascal-compat/compare-board-edge.js",
+        "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+        "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+        "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+        "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
       ],
       "oracle_output": {
         "files": [
@@ -926,9 +937,22 @@
           "production_fields_total": 512,
           "comparison_class": "D+DP",
           "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-scroll-tick-branch-map.md"
+        },
+        "latest_board_edge_recheck": {
+          "output": {
+            "path": "build/pascal-compat-verification/BOARDENT.OUT",
+            "bytes": 474,
+            "sha256": "debe775c8bca090eba0ced94e3846aaf2c39a834419598036110c7c0ab87c84",
+            "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          },
+          "routes_matched": 6,
+          "callback_boundary_fields_matched": 60,
+          "full_transition_fields_matched": 60,
+          "comparison_class": "D+DP",
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
         }
       },
-      "verification_result": "Partial: ElementStarTick 10/10 cases and 226/226 fields; ElementSlimeTick 5/5 cases and 200/200 fields; ElementScrollTick 256/256 inputs and 512/512 current production values. Slime and Scroll frozen branch rows include S-derived route maps; the other element definitions/callback branches, Draw/cell-write contexts, integrated gameplay, and defaults remain outstanding. No callback-wide completion is claimed.",
+      "verification_result": "Partial: ElementStarTick 10/10 cases and 226/226 fields; ElementSlimeTick 5/5 and 200/200; ElementScrollTick 256/256 inputs and 512/512 values; ElementBoardEdgeTouch six routes match 60/60 callback-boundary plus 60/60 full-transition fields. Source-derived route maps are recorded for these selected callbacks, but the BoardEdgeTouch selected-neighbor false outcome and the remaining callback branch/default paths are still open. No callback-wide completion is claimed.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -5696,12 +5720,35 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1214"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_board_edge_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_enter",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move/zoo_board_draw_transition/zoo_call_stack_tick",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close/zoo_board_open"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/BOARDENT.OUT",
+          "bytes": 474,
+          "sha256": "debe775c8bca090eba0ced94e3846aaf2c39a834419598036110c7c0ab87c84",
+          "cases_matched": 6,
+          "cases_total": 6,
+          "callback_boundary_fields_matched": 60,
+          "full_transition_fields_matched": 60,
+          "comparison_class": "D+DP",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial source-to-production mapping: six direct-Pascal routes match 60 callback-boundary fields and 60 fields through the actual production BoardChange/BoardEnter transition. The selected-neighbor false branch and other touch interactions remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBOMBDRAW",
@@ -10736,15 +10783,16 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1214"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BOARDENT.PAS",
           "tools/pascal-compat/compare-board-edge.js",
           "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
           "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
-          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md"
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
         ],
-        "verification_result": "Partial: six direct Pascal edge routes match 60/60 fields at the callback boundary and 60/60 through the actual production board-change/serialized board/call-stack/entry path. This maps the existing BoardEnter probe to the callback inventory; external-world filesystem loading and the wider lifecycle matrix remain open. Existing clean-run evidence was reused and the comparator was revalidated; no new coverage is credited.",
+        "verification_result": "Partial: current production recheck matches six direct-Pascal routes at both callback boundary (60/60 fields) and full BoardChange/serialized BoardClose/Open/call-stack/stat-move/transition-draw/BoardEnter path (60/60 fields). Seven branch rows have source-derived route maps, but E2-04-BR-ELEMENTS-1236 has true routes only; a NeighborBoards[neighborId]=0 false route remains untested. No E2-10 fixture credit.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_board_edge_touch",
           "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change",
@@ -10779,9 +10827,26 @@
             }
           ],
           "evidence": "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "current_production_recheck": {
+            "callback_boundary": {
+              "path": "build/runtime-compatibility/board_edge.wasm",
+              "bytes": 8377,
+              "sha256": "5b5a181493f7e864ec5e883981a1214b8e953905e89a6379bae1e92bb0d402bb",
+              "fields_matched": 60,
+              "fields_total": 60
+            },
+            "full_transition": {
+              "path": "build/runtime-compatibility/integrated_gameplay.wasm",
+              "bytes": 149966,
+              "sha256": "85a97c00b29e2944a9fd56ae02d6970c18f85d29abf06d0ceb90c75d249831b2",
+              "fields_matched": 60,
+              "fields_total": 60
+            }
+          },
+          "branch_map_evidence": "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTBOMBDRAW",
@@ -26191,9 +26256,31 @@
         "routine": "ElementBoardEdgeTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1222",
         "source_text": "if deltaY = -1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        ],
+        "verification_result": "Partial branch map from D/DP state transitions plus S-derived source-route assignment. See source_derived_route_outcomes; the selected-neighbor branch has no false route in this matrix.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "edge-north",
+            "edge-blocked",
+            "edge-existing-player"
+          ],
+          "false_case_names": [
+            "edge-south",
+            "edge-west",
+            "edge-east"
+          ],
+          "not_reached_case_names": [],
+          "source_derived_outcome": "The north deltaY arm is true for all north-entry cases; south, west, and east reach this test and take false."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1225",
@@ -26205,9 +26292,32 @@
         "routine": "ElementBoardEdgeTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1225",
         "source_text": "end else if deltaY = 1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        ],
+        "verification_result": "Partial branch map from D/DP state transitions plus S-derived source-route assignment. See source_derived_route_outcomes; the selected-neighbor branch has no false route in this matrix.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "edge-south"
+          ],
+          "false_case_names": [
+            "edge-west",
+            "edge-east"
+          ],
+          "not_reached_case_names": [
+            "edge-north",
+            "edge-blocked",
+            "edge-existing-player"
+          ],
+          "source_derived_outcome": "North cases short-circuit at the first arm; south matches deltaY=1; west/east reach this arm and take false."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1228",
@@ -26219,9 +26329,32 @@
         "routine": "ElementBoardEdgeTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1228",
         "source_text": "end else if deltaX = -1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        ],
+        "verification_result": "Partial branch map from D/DP state transitions plus S-derived source-route assignment. See source_derived_route_outcomes; the selected-neighbor branch has no false route in this matrix.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "edge-west"
+          ],
+          "false_case_names": [
+            "edge-east"
+          ],
+          "not_reached_case_names": [
+            "edge-north",
+            "edge-blocked",
+            "edge-south",
+            "edge-existing-player"
+          ],
+          "source_derived_outcome": "North/south direction arms match earlier; west matches deltaX=-1; east reaches the final else."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1236",
@@ -26233,9 +26366,30 @@
         "routine": "ElementBoardEdgeTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1236",
         "source_text": "if Board.Info.NeighborBoards[neighborId] <> 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        ],
+        "verification_result": "Partial branch map from D/DP state transitions plus S-derived source-route assignment. See source_derived_route_outcomes; the selected-neighbor branch has no false route in this matrix.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "edge-north",
+            "edge-south",
+            "edge-west",
+            "edge-east",
+            "edge-blocked",
+            "edge-existing-player"
+          ],
+          "false_case_names": [],
+          "not_reached_case_names": [],
+          "source_derived_outcome": "All six controlled routes configure a nonzero selected NeighborBoards entry. The neighborId=0 arm is not included and remains unverified."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1239",
@@ -26247,9 +26401,31 @@
         "routine": "ElementBoardEdgeTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1239",
         "source_text": "if Board.Tiles[entryX][entryY].Element <> E_PLAYER then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        ],
+        "verification_result": "Partial branch map from D/DP state transitions plus S-derived source-route assignment. See source_derived_route_outcomes; the selected-neighbor branch has no false route in this matrix.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "edge-north",
+            "edge-south",
+            "edge-west",
+            "edge-east",
+            "edge-blocked"
+          ],
+          "false_case_names": [
+            "edge-existing-player"
+          ],
+          "not_reached_case_names": [],
+          "source_derived_outcome": "The first five destination tiles are non-player elements; the final route starts with E_PLAYER and skips the destination touch call."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1244",
@@ -26261,9 +26437,31 @@
         "routine": "ElementBoardEdgeTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1244",
         "source_text": "if ElementDefs[Board.Tiles[entryX][entryY].Element].Walkable",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        ],
+        "verification_result": "Partial branch map from D/DP state transitions plus S-derived source-route assignment. See source_derived_route_outcomes; the selected-neighbor branch has no false route in this matrix.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "edge-north",
+            "edge-south",
+            "edge-west",
+            "edge-east",
+            "edge-existing-player"
+          ],
+          "false_case_names": [
+            "edge-blocked"
+          ],
+          "not_reached_case_names": [],
+          "source_derived_outcome": "Empty entry tiles are Walkable and the existing-player route satisfies the explicit player alternative; the Solid destination satisfies neither."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1247",
@@ -26275,9 +26473,32 @@
         "routine": "ElementBoardEdgeTouch",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1247",
         "source_text": "if Board.Tiles[entryX][entryY].Element <> E_PLAYER then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/board_edge.c::run_board_edge_compat_checks",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+        ],
+        "verification_result": "Partial branch map from D/DP state transitions plus S-derived source-route assignment. See source_derived_route_outcomes; the selected-neighbor branch has no false route in this matrix.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "edge-north",
+            "edge-south",
+            "edge-west",
+            "edge-east"
+          ],
+          "false_case_names": [
+            "edge-existing-player"
+          ],
+          "not_reached_case_names": [
+            "edge-blocked"
+          ],
+          "source_derived_outcome": "A walkable non-player destination is moved into; an existing player is not moved. The blocked Solid route exits at the preceding Walkable-or-player condition."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1272",
