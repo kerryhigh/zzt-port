@@ -322,12 +322,37 @@ def audit(inventory: dict) -> list[str]:
                 if evidence_path and not (ROOT / evidence_path).is_file():
                     errors.append(f"{group_name} {item_id} references missing evidence: {evidence_path}")
 
-    # Keep direct claims on the frozen OOP branch inventory evidence-backed.
-    # Unclassified branch rows are permitted while E2-05 is open; a row marked
-    # D+DP must have a fixture, output record, and checked-in evidence.
-    for record in source.get("pascal_branch_sites", []):
-        if "OOP.PAS:" not in record.get("source_location", ""):
-            continue
+    # AC005's finite route-coverage gate is closed only when every executable
+    # OOP branch site has direct Pascal/production evidence. Compound-condition
+    # truth tables and surrounding interactions remain AC002 work.
+    oop_rows = [
+        record for record in source.get("pascal_branch_sites", [])
+        if "OOP.PAS:" in record.get("source_location", "")
+    ]
+    oop_excluded = [
+        record for record in oop_rows
+        if record.get("scope_status") == "excluded_non_executable_text"
+    ]
+    oop_executable = [record for record in oop_rows if record not in oop_excluded]
+    if len(oop_rows) != 185:
+        errors.append(f"Frozen OOP branch row count changed: expected 185, found {len(oop_rows)}")
+    if len(oop_excluded) != 7:
+        errors.append(f"Frozen OOP non-executable exclusion count changed: expected 7, found {len(oop_excluded)}")
+    if len(oop_executable) != 178:
+        errors.append(f"Frozen OOP executable branch count changed: expected 178, found {len(oop_executable)}")
+
+    for record in oop_executable:
+        evidence_classes = set((record.get("evidence_class") or "").split("+"))
+        missing_classes = {"D", "DP"} - evidence_classes
+        if missing_classes:
+            errors.append(
+                f"AC005 OOP branch {record.get('id', '<missing id>')} lacks direct route evidence: "
+                f"{', '.join(sorted(missing_classes))}"
+            )
+
+    # Every D+DP claim, including malformed rows, must retain a fixture, oracle
+    # output, and checked-in evidence note.
+    for record in oop_rows:
         evidence_classes = set((record.get("evidence_class") or "").split("+"))
         if not {"D", "DP"}.issubset(evidence_classes):
             continue
@@ -439,6 +464,15 @@ def main() -> int:
     words = source["oop_words_aliases_and_parser_tokens"]
     dynamic = [item for item in words if item["kind"] != "oop_command_condition_direction_or_tile_word"]
     errors = source.get("oop_parser_error_paths", [])
+    oop_branch_rows = [
+        row for row in source.get("pascal_branch_sites", [])
+        if "OOP.PAS:" in row.get("source_location", "")
+    ]
+    oop_excluded = [
+        row for row in oop_branch_rows
+        if row.get("scope_status") == "excluded_non_executable_text"
+    ]
+    oop_executable = [row for row in oop_branch_rows if row not in oop_excluded]
     print(f"Static OopWord literals: {sum(item['kind'] == 'oop_command_condition_direction_or_tile_word' for item in words)}")
     print(f"Literal alias groups: {len(source['oop_alias_groups'])}")
     print(f"Dynamic source tokens/selectors: {len(dynamic)}")
@@ -447,6 +481,10 @@ def main() -> int:
     print(f"  #BIND selectors: {sum(item['kind'] == 'oop_bind_selector' for item in dynamic)}")
     print(f"OopError call sites: {len(errors)}")
     print(f"Top-level acceptance cases: {len(inventory['acceptance_cases'])} (unchanged)")
+    print(
+        f"OOP executable branch routes: {len(oop_executable)}/{len(oop_executable)} D+DP; "
+        f"explicit non-executable exclusions: {len(oop_excluded)}"
+    )
     print("OOP source inventory audit: PASS")
     return 0
 
