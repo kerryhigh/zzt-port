@@ -61,6 +61,8 @@ static zoo_state test_state;
 static uint8_t oop_if_outputs[55];
 static int16_t oop_then_outputs[2 * 7];
 static int16_t oop_become_die_outputs[2 * 7];
+#define OOP_ZAP_RESTORE_SOURCE "#ZAP FOO\r#IDLE\r:FOO\r:FOO\r'FOO\r#RESTORE FOO\r#IDLE\r#END\r"
+static int16_t oop_zap_restore_outputs[2 * (1 + 3 + sizeof(OOP_ZAP_RESTORE_SOURCE) - 1)];
 static uint8_t oop_any_outputs[(ZOO_MAX_ELEMENT + 1) * 2];
 static uint8_t oop_bind_selector_outputs[5 * 5];
 static uint8_t oop_bind_self_outputs[2 * 3];
@@ -755,31 +757,52 @@ int32_t run_oop_counter_overflow_checks(void) {
 }
 
 int32_t run_oop_zap_restore_checks(void) {
-	static char source[] = "#ZAP FOO\r:FOO\r'FOO\r#RESTORE FOO\r#END\r";
+	static char source[] = OOP_ZAP_RESTORE_SOURCE;
 	int16_t position = 0;
 	size_t i;
-	int restored_count = 0;
-	int apostrophe_count = 0;
+	int colon_count;
+	int apostrophe_count;
+	int16_t *out = oop_zap_restore_outputs;
+	size_t source_length = sizeof(source) - 1;
 
 	memset(&test_state, 0, sizeof(test_state));
 	test_state.board.stat_count = 1;
 	test_state.board.stats[1].x = 10;
 	test_state.board.stats[1].y = 10;
 	test_state.board.stats[1].data = source;
-	test_state.board.stats[1].data_len = (int16_t) (sizeof(source) - 1);
+	test_state.board.stats[1].data_len = (int16_t) source_length;
 	zoo_oop_execute(&test_state, 1, &position, "Test");
-
-	for (i = 0; i + 5 < sizeof(source) - 1; i++) {
-		if (source[i] == '\r' && source[i + 1] == ':'
-			&& source[i + 2] == 'F' && source[i + 3] == 'O' && source[i + 4] == 'O'
-			&& source[i + 5] == '\r') {
-			restored_count++;
-		}
+	colon_count = 0;
+	apostrophe_count = 0;
+	for (i = 0; i < source_length; i++) {
+		if (source[i] == ':') colon_count++;
 		if (source[i] == '\'') apostrophe_count++;
 	}
-	if (restored_count != 2) return 1;
-	if (apostrophe_count != 0) return 2;
+	if (colon_count != 1 || apostrophe_count != 2) return 1;
+	*out++ = 1;
+	*out++ = position;
+	*out++ = test_state.board.stats[1].data_pos;
+	*out++ = test_state.board.stats[1].data_len;
+	for (i = 0; i < source_length; i++) *out++ = (uint8_t) source[i];
+
+	zoo_oop_execute(&test_state, 1, &position, "Test");
+	colon_count = 0;
+	apostrophe_count = 0;
+	for (i = 0; i < source_length; i++) {
+		if (source[i] == ':') colon_count++;
+		if (source[i] == '\'') apostrophe_count++;
+	}
+	if (colon_count != 3 || apostrophe_count != 0) return 2;
+	*out++ = 2;
+	*out++ = position;
+	*out++ = test_state.board.stats[1].data_pos;
+	*out++ = test_state.board.stats[1].data_len;
+	for (i = 0; i < source_length; i++) *out++ = (uint8_t) source[i];
 	return 0;
+}
+
+uint32_t oop_zap_restore_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_zap_restore_outputs;
 }
 
 int32_t run_oop_bind_self_checks(void) {

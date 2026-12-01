@@ -231,6 +231,7 @@ $oopArgs = @(
 	'-Wl,--export=run_oop_counter_overflow_checks',
 	'-Wl,--export=oop_counter_output_ptr',
 	'-Wl,--export=run_oop_zap_restore_checks',
+	'-Wl,--export=oop_zap_restore_output_ptr',
 	'-Wl,--export=run_oop_bind_self_checks',
 	'-Wl,--export=oop_bind_self_output_ptr',
 	'-Wl,--export=run_oop_bind_selector_checks', '-Wl,--export=oop_bind_selector_output_ptr',
