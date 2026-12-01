@@ -2579,7 +2579,7 @@ if ($BindTailOnly) {
         throw "Turbo Pascal BINDTAIL compilation reported an error. See $compileLogPath."
     }
 
-    $scenarioNames = @(26..64 | ForEach-Object { 'T{0}' -f $_ })
+    $scenarioNames = @(26..70 | ForEach-Object { 'T{0}' -f $_ })
     foreach ($sessionIndex in 1..2) {
         Write-Host "Running direct Pascal #BIND tail-split matrix in fresh DOSBox-X session $sessionIndex/2."
         $commands = [Collections.Generic.List[string]]::new()
@@ -3116,7 +3116,7 @@ foreach ($scenario in $bindSizeScenarios) {
 Write-Host 'Compiling and running direct Turbo Pascal #BIND small-tail allocation cases...'
 $bindTailCommands = [Collections.Generic.List[string]]::new()
 $bindTailCommands.Add('TPC.EXE /EBIN /UBIN BINDTAIL.PAS > BINDTAIL.LOG')
-$bindTailScenarios = @(26..64 | ForEach-Object { 'T{0}' -f $_ })
+$bindTailScenarios = @(26..70 | ForEach-Object { 'T{0}' -f $_ })
 foreach ($scenario in $bindTailScenarios) { $bindTailCommands.Add(('BIN\BINDTAIL.EXE {0}' -f $scenario)) }
 Invoke-DosboxSession 'BINDTAIL' $bindTailCommands.ToArray()
 $bindTailRows = [Collections.Generic.List[string]]::new()
@@ -3151,7 +3151,7 @@ foreach ($scenario in $bindTailScenarios) {
     $bindTailRows.Add($caseLines[0])
 }
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'BINDTAIL.OUT'), $bindTailRows, [Text.Encoding]::ASCII)
-Write-Host 'Turbo Pascal #BIND tail splits: checked contiguous follow-up addresses, exact coalesced-block reuse, and fresh-allocation fallback for requests 26 through 64.'
+Write-Host 'Turbo Pascal #BIND tail splits: checked contiguous follow-up addresses, exact coalesced-block reuse, and fresh-allocation fallback for requests 26 through 70.'
 Write-Host 'Compiling and running direct Turbo Pascal #BIND selector cases...'
 Invoke-DosboxSession 'BINDSEL' @(
     'TPC.EXE /EBIN /UBIN BINDSEL.PAS > BINDSEL.LOG',

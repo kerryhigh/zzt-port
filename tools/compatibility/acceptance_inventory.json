@@ -2151,7 +2151,9 @@
         "tools/pascal-compat/verify.ps1 -BindTailOnly",
         "tools/runtime-compat/verify.ps1",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
-        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.md"
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.md",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.md"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
@@ -2163,7 +2165,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the existing BINDTAIL probe covers every request size 26-64 inclusive in two fresh Turbo Pascal sessions with byte-identical output. Each matrix was compared with a fresh production run: 39/39 sizes and 117/117 small-block-reuse, signed pointer-delta, and large-block-reuse fields per run (234/234 total). Required sizes 0, 1, 65-70, and 255; other free histories; repeated binds; source/recipient removal; and board cleanup remain unverified.",
+      "verification_result": "Partial D/DP: the BINDTAIL allocation history now covers every request size 26-70 inclusive in two fresh Turbo Pascal sessions with byte-identical rows. Each full matrix was compared with a separate production run: 45/45 sizes and 135/135 small-block-reuse, signed pointer-delta, and large-block-reuse fields per run (270/270 total). The added 65-70 tail-split outcomes all report 0, -85, 0. Sizes 0, 1, and 255; other free histories; alias-byte observations; repeated binds; source/recipient removal; and board cleanup remain unverified.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2171,6 +2173,18 @@
       "oracle_source": [
         "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat (line 898)",
         "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute and #BIND branch (lines 517, 791-797)"
+      ],
+      "supplemental_oracle_outputs": [
+        {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out",
+          "size_bytes": 547,
+          "line_count": 45,
+          "raw_record_separator": "0D 0A",
+          "sha256": "02EA563ACEEC1C89E91DDD9D55698F2AF5DA6B7D7F198B96A09C73C896BA48E4",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        }
       ]
     },
     {
@@ -2263,7 +2277,9 @@
         "tools/pascal-compat/compare-oop-bind-tail.js",
         "tools/pascal-compat/verify.ps1 -BindTailOnly",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
-        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.md"
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.md",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.md"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -2275,7 +2291,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the single-source alias trace and two-source FIFO reuse-order trace remain repeated in two fresh direct Pascal sessions. The BINDTAIL allocation matrix also ran twice in fresh Turbo Pascal/DOSBox-X sessions with byte-identical outputs for all 39 request sizes 26-64; each matrix matched production in a separate fresh execution, 117/117 fields per matrix. This does not repeat the full required allocation-history matrix or establish allocator invariance for unmeasured histories.",
+      "verification_result": "Partial D/DP: the single-source alias trace and two-source FIFO reuse-order trace remain repeated in two fresh direct Pascal sessions. The BINDTAIL matrix was rerun twice through size 70 with byte-identical outputs; each 45-size matrix matched production in a separate fresh execution (135/135 fields per matrix; 270/270 total). This does not repeat all required allocation histories or establish allocator invariance for unmeasured histories.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2301,6 +2317,16 @@
           "line_count": 39,
           "raw_record_separator": "0D 0A",
           "sha256": "48693F790B8B3E690F78258E4EEA65FAF14EAA0EA52C4CC5EEC0A29C6F74943F",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out",
+          "size_bytes": 547,
+          "line_count": 45,
+          "raw_record_separator": "0D 0A",
+          "sha256": "02EA563ACEEC1C89E91DDD9D55698F2AF5DA6B7D7F198B96A09C73C896BA48E4",
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"

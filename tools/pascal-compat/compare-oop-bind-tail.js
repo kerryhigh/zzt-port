@@ -15,7 +15,7 @@ const secondPascal = [];
 
 function readRun(prefix) {
   const cases = [];
-  for (let requestSize = 26; requestSize <= 64; requestSize++) {
+  for (let requestSize = 26; requestSize <= 70; requestSize++) {
     const scenario = `T${requestSize}`;
     const filePath = path.join(captureDirectory, `${prefix}${scenario}.OUT`);
     const bytes = fs.readFileSync(filePath);
@@ -85,7 +85,7 @@ async function compareRun(module, directCases, runLabel) {
   const status = instance.exports.run_oop_bind_reuse_addstat_checks();
   if (status !== 0) throw new Error(`Production BIND allocation-matrix capture returned ${status} for ${runLabel}`);
   const pointer = instance.exports.oop_bind_tail_output_ptr();
-  const production = new Int32Array(instance.exports.memory.buffer, pointer, 39 * 4);
+  const production = new Int32Array(instance.exports.memory.buffer, pointer, directCases.length * 4);
   let fieldsMatched = 0;
   for (let index = 0; index < directCases.length; index++) {
     const direct = directCases[index];
@@ -115,7 +115,7 @@ async function compareRun(module, directCases, runLabel) {
   const traceCount = repeatDirectPascal ? 2 : 1;
   const fieldsTotal = firstPascal.length * 3 * traceCount;
   const repeatSummary = repeatDirectPascal ? 'two fresh Pascal sessions are byte-identical; ' : '';
-  console.log(`Turbo Pascal versus production #BIND tail split: ${repeatSummary}${traceCount} direct matrix trace(s), 39/39 request sizes each, ${fieldsMatched}/${fieldsTotal} block-reuse and pointer-delta fields match.`);
+  console.log(`Turbo Pascal versus production #BIND tail split: ${repeatSummary}${traceCount} direct matrix trace(s), ${firstPascal.length}/${firstPascal.length} request sizes each, ${fieldsMatched}/${fieldsTotal} block-reuse and pointer-delta fields match.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

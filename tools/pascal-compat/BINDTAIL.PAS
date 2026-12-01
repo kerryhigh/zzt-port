@@ -32,7 +32,7 @@ begin
 	scenario := ParamStr(1);
 	if (Length(scenario) <> 3) or (scenario[1] <> 'T') then Halt(1);
 	Val(Copy(scenario, 2, 2), requestSize, errorCode);
-	if (errorCode <> 0) or (requestSize < 26) or (requestSize > 64) then Halt(1);
+	if (errorCode <> 0) or (requestSize < 26) or (requestSize > 70) then Halt(1);
 	BoardCreate;
 	Board.StatCount := 5;
 	Board.Stats[1].X := 10;
