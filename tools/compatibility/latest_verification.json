@@ -2305,7 +2305,7 @@
       "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.",
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
-    "recent_progress": "2026-12-01: direct compiled-Pascal OopExecute #PUT push probe matched 2/2 cases and 142/142 fields (open push and blocked Boulder replacement including the inherited color and sound queue). Runtime suite passed; no acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure added.",
+    "recent_progress": "2026-12-02: direct Pascal and production comparisons matched two #BIND alias/AddStat reuse traces (344/344 fields); runtime suite passed. E2-06 remains open; no acceptance case closure, integrated replay credit, or clean-suite credit.",
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -19906,6 +19906,103 @@
         "release_blockers_closed": 0,
         "clean_suite_credit": false,
         "remaining_limitation": "Scroll callback queue only; gameplay-wide producer ordering and remaining sound timer/stop boundaries are still mandatory."
+      },
+      {
+        "id": "2026-12-02-e2-06-bind-alias-addstat",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "OopExecute #BIND alias followed by AddStat free-block reuse",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_probe": "Existing BINDREUS.PAS was extended with deterministic initial stat-field setup and a 172-field capture; reconstructed gameplay routines were unchanged.",
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 344,
+        "fields_total": 344,
+        "fields_per_trace": 172,
+        "captured_field_groups": {
+          "stat_count": 1,
+          "stat_fields": 56,
+          "logical_alias_relations": 5,
+          "destination_tile": 2,
+          "script_bytes": 108
+        },
+        "captured_behavior": "Two source objects initially share script storage through a shallow alias. OopExecute #BIND retargets the source object; AddStat reuses the old block, and the follower reads the replacement script and reaches cycle 7.",
+        "focused_runner_invocations_passed": 1,
+        "focused_runner_exit_code": 0,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 (invoked by tools/pascal-compat/verify.ps1 -BindReuseOnly)",
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
+          "size_bytes": 513,
+          "line_count": 5,
+          "raw_record_separator": "0D 0D 0A",
+          "sha256": "699FB61629BD3B4632707F47D497E00682790846BA740DAE402779EBB904A1C4",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 229234,
+          "sha256": "52C8A4C327A21A1089C324AB8E9CDDF4AC56FF256D98D2AE9358CC888F9F7BD2",
+          "fresh_production_instances": 2,
+          "retained": false
+        },
+        "direct_pascal_intervention": "The probe calls New(IoTmpBuf), creates the world/board, zeros the three seeded TStat records after BoardCreate so captured fields are defined, allocates the source scripts through the original GetMem path, and captures semantic state only. No gameplay source is patched. The comparator confirms the two Pascal outputs are byte-identical, creates a fresh production instance for each output, uses the production routines, and compares alias booleans and observed bytes rather than numeric pointers.",
+        "source_revision": "d8c2a3cc5c97ed7a2ecd1dc48de4942d1f778eab",
+        "source_tree_sha": "2e82670e922c1a861bf172d0ab89e79ba64e408a",
+        "tested_worktree_note": "The focused run used the current uncommitted probe/comparator/runtime-capture changes on top of this baseline; hashes below identify the exact files. Shared LibZoo gameplay and reconstructed Pascal source files were unchanged.",
+        "oracle_source_revision": "Untouched reconstructed Pascal sources pinned by tools/compatibility/reference_source_hashes.sha256; manifest SHA-256 E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538.",
+        "source_hashes": {
+          "tools/pascal-compat/BINDREUS.PAS": "27463F1CA395F639D8242E51ED0B22BA291EE113292AD33CE027D545A686D33B",
+          "tools/pascal-compat/compare-oop-bind-reuse.js": "FC415DF53762C0CDA8E0A8301531AC1CEF39E0EBFA391AD766C5E9882DD13A00",
+          "tools/pascal-compat/verify.ps1": "62279D071EE90DFE236D21BD9AA5D84E06A009E85D90A0EAC62FA716E94AE760",
+          "tools/runtime-compat/oop_movement.c": "D35FC72EE9DB050D8E9980ADE156E8A40A7C1BCDFA3C5543B4EEDC3AFCE3679C",
+          "tools/runtime-compat/verify.ps1": "D79A01A49C06D9C7413ADBBB850879300577D674833A1A801F952919450D6E1D",
+          "third_party/libzoo/src/libzoo/zoo_game.c": "17757078359757B6DE4335DA04758D66BD36760E5F4F52E1D82DF33CC91275A6",
+          "third_party/libzoo/src/libzoo/zoo_oop.c": "5E07C22A48227AD17C743112667BF3767B5CF8CAF04C06FF382836EB64E507B1",
+          "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018; Clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "acceptance_case_updates": [
+          {
+            "id": "E2-06-AC003",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          },
+          {
+            "id": "E2-06-AC004",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          }
+        ],
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": [],
+        "clean_suite_credit": false,
+        "unexplained_comparable_mismatches": 0,
+        "remaining_limitation": "Only one controlled #BIND alias/AddStat reuse history is covered. Other allocation sizes and free histories, repeated binds, stat removal, board cleanup/change, malformed lengths, and the remaining E2-06 stat operations are still mandatory.",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.md"
       }
     ],
     "clean_verification_runs": [
@@ -20093,7 +20190,8 @@
       "2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.",
       "2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.",
       "2026-12-01: shared LibZoo source/header built for Windows Release x64 (CTest 3/3) and Android assembleDebug (exit 0) after the SoundParse changes; no physical device/emulator smoke was performed.",
-      "2026-12-02 E2-08-AC003: extended the existing direct Scroll-touch probe to compare its full logical SoundParse queue; 2/2 routes, 522/522 queue fields, 40/40 active bytes, and repeated Pascal output matched. AC003 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit."
+      "2026-12-02 E2-08-AC003: extended the existing direct Scroll-touch probe to compare its full logical SoundParse queue; 2/2 routes, 522/522 queue fields, 40/40 active bytes, and repeated Pascal output matched. AC003 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
+      "2026-12-02 E2-06: two fresh compiled-Pascal #BIND alias/AddStat traces were byte-identical and matched production in 344/344 fields; runtime suite passed. AC003/AC004 are partial only; no integrated fixture, clean-suite credit, or blocker closure."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

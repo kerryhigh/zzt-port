@@ -160,6 +160,10 @@ static bool message_row_event_capture_enabled;
 static int16_t blink_wall_tick_outputs[BLINK_WALL_TICK_CASE_COUNT * BLINK_WALL_TICK_OUTPUT_STRIDE];
 static int16_t scroll_tick_outputs[256 * 2];
 static int16_t scroll_touch_outputs[2 * 416];
+#define OOP_BIND_ALIAS_REUSE_DATA_BYTES 27
+#define OOP_BIND_ALIAS_REUSE_STAT_FIELDS 14
+#define OOP_BIND_ALIAS_REUSE_STRIDE (1 + (4 * OOP_BIND_ALIAS_REUSE_STAT_FIELDS) + 5 + 2 + (4 * OOP_BIND_ALIAS_REUSE_DATA_BYTES))
+static int16_t oop_bind_alias_reuse_outputs[OOP_BIND_ALIAS_REUSE_STRIDE];
 #define SCROLL_WINDOW_CELL_CAPACITY 8192
 #define SCROLL_WINDOW_CELL_STRIDE (2 + (SCROLL_WINDOW_CELL_CAPACITY * 4))
 static int16_t scroll_window_cell_outputs[2 * SCROLL_WINDOW_CELL_STRIDE];
@@ -6997,6 +7001,107 @@ int32_t run_oop_bind_reuse_addstat_checks(void) {
 		int32_t result = check_oop_bind_tail_case(request_size);
 		if (result != 0) return 1000 + (int32_t) request_size * 10 + result;
 	}
+	return 0;
+}
+
+int32_t oop_bind_alias_reuse_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_alias_reuse_outputs;
+}
+
+int32_t run_oop_bind_alias_reuse_capture_checks(void) {
+	static char bind_source[] = "#BIND TARGET\r#CYCLE 5\r#END\r";
+	static char target_source[] = "@TARGET\r#CYCLE 9\r#END\r";
+	static char replacement_source[] = "XXXXXXXXXXXX\r#CYCLE 7\r#END\r";
+	zoo_stat template_stat;
+	int16_t position = 0;
+	uint32_t source_offset, target_offset;
+	char *source_data, *target_data;
+	int16_t *out = oop_bind_alias_reuse_outputs;
+	int stat_id, byte_index;
+
+	if (sizeof(bind_source) - 1 > OOP_BIND_ALIAS_REUSE_DATA_BYTES
+		|| sizeof(target_source) - 1 > OOP_BIND_ALIAS_REUSE_DATA_BYTES
+		|| sizeof(replacement_source) - 1 > OOP_BIND_ALIAS_REUSE_DATA_BYTES) return 1;
+	reset_movement_state(bind_source);
+	state.board.stat_count = 3;
+	state.board.tiles[10][10].color = 0;
+	state.board.tiles[11][10].element = ZOO_E_OBJECT;
+	state.board.tiles[11][10].color = 0;
+	state.board.tiles[12][10].element = ZOO_E_OBJECT;
+	state.board.tiles[12][10].color = 0;
+	state.board.tiles[13][10].element = ZOO_E_EMPTY;
+	state.board.tiles[13][10].color = 0;
+	state.board.stats[1].under.element = ZOO_E_EMPTY;
+	state.board.stats[1].under.color = 0;
+	state.board.stats[1].x = 10;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].data = zoo_board_data_heap_alloc(&state.board,
+		(uint32_t) (sizeof(bind_source) - 1), &source_offset);
+	if (state.board.stats[1].data == NULL) return 2;
+	source_data = state.board.stats[1].data;
+	memcpy(source_data, bind_source, sizeof(bind_source) - 1);
+	state.board.stats[1].data_len = (int16_t) (sizeof(bind_source) - 1);
+	state.board.stats[1].data_in_heap = true;
+	state.board.stats[1].data_heap_offset = source_offset;
+	state.board.stats[2].x = 11;
+	state.board.stats[2].y = 10;
+	state.board.stats[2].data = zoo_board_data_heap_alloc(&state.board,
+		(uint32_t) (sizeof(target_source) - 1), &target_offset);
+	if (state.board.stats[2].data == NULL) return 3;
+	target_data = state.board.stats[2].data;
+	memcpy(target_data, target_source, sizeof(target_source) - 1);
+	state.board.stats[2].data_len = (int16_t) (sizeof(target_source) - 1);
+	state.board.stats[2].data_in_heap = true;
+	state.board.stats[2].data_heap_offset = target_offset;
+	state.board.stats[3].x = 12;
+	state.board.stats[3].y = 10;
+	state.board.stats[3].data = source_data;
+	state.board.stats[3].data_len = state.board.stats[1].data_len;
+	state.board.stats[3].data_in_heap = true;
+	state.board.stats[3].data_heap_offset = source_offset;
+
+	zoo_oop_execute(&state, 1, &position, "Bind aliased source before AddStat");
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = replacement_source;
+	template_stat.data_len = (int16_t) (sizeof(replacement_source) - 1);
+	zoo_stat_add(&state, 13, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	position = 13;
+	zoo_oop_execute(&state, 3, &position, "Bind follower after AddStat reuse");
+
+	*out++ = state.board.stat_count;
+	for (stat_id = 1; stat_id <= 4; stat_id++) {
+		const zoo_stat *stat = &state.board.stats[stat_id];
+		*out++ = stat->x;
+		*out++ = stat->y;
+		*out++ = stat->step_x;
+		*out++ = stat->step_y;
+		*out++ = stat->cycle;
+		*out++ = stat->p1;
+		*out++ = stat->p2;
+		*out++ = stat->p3;
+		*out++ = stat->follower;
+		*out++ = stat->leader;
+		*out++ = stat->under.element;
+		*out++ = stat->under.color;
+		*out++ = stat->data_pos;
+		*out++ = stat->data_len;
+	}
+	*out++ = state.board.stats[1].data == target_data ? 1 : 0;
+	*out++ = state.board.stats[1].data == state.board.stats[2].data ? 1 : 0;
+	*out++ = state.board.stats[3].data == source_data ? 1 : 0;
+	*out++ = state.board.stats[4].data == source_data ? 1 : 0;
+	*out++ = state.board.stats[3].data == state.board.stats[4].data ? 1 : 0;
+	*out++ = state.board.tiles[13][10].element;
+	*out++ = state.board.tiles[13][10].color;
+	for (stat_id = 1; stat_id <= 4; stat_id++) {
+		const zoo_stat *stat = &state.board.stats[stat_id];
+		if (stat->data_len < 0 || stat->data_len > OOP_BIND_ALIAS_REUSE_DATA_BYTES) return 4;
+		for (byte_index = 0; byte_index < OOP_BIND_ALIAS_REUSE_DATA_BYTES; byte_index++) {
+			*out++ = byte_index < stat->data_len && stat->data != NULL
+				? (uint8_t) stat->data[byte_index] : -1;
+		}
+	}
+	if (out != oop_bind_alias_reuse_outputs + OOP_BIND_ALIAS_REUSE_STRIDE) return 5;
 	return 0;
 }
 

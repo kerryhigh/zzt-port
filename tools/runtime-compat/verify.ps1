@@ -393,6 +393,7 @@ $oopMovementArgs = @(
     '-Wl,--export=player_paused_move_output_ptr',
 	'-Wl,--export=run_player_time_limit_checks', '-Wl,--export=player_time_limit_output_ptr',
     '-Wl,--export=run_oop_bind_reuse_addstat_checks',
+	'-Wl,--export=run_oop_bind_alias_reuse_capture_checks', '-Wl,--export=oop_bind_alias_reuse_output_ptr',
 	'-Wl,--export=run_oop_bind_text_window_reuse_checks',
     '-Wl,--export=run_slime_tick_capture_checks', '-Wl,--export=slime_tick_output_ptr',
     '-Wl,--export=run_bullet_tick_capture_checks', '-Wl,--export=bullet_tick_output_ptr',

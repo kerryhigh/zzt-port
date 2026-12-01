@@ -2154,16 +2154,39 @@
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
       "requirement": "Compare allocation result, stat count/order/fields, `DataLen`/`DataPos`, alias graph, and bytes observed through each alias. Ignore numeric pointer/segment values; compare only where the same logical block aliases and what it exposes.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:186",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:243",
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/BINDREUS.PAS",
+        "tools/pascal-compat/compare-oop-bind-reuse.js",
+        "tools/pascal-compat/verify.ps1 -BindReuseOnly",
+        "tools/runtime-compat/verify.ps1",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.md"
+      ],
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
+        "size_bytes": 513,
+        "line_count": 5,
+        "raw_record_separator": "0D 0D 0A",
+        "sha256": "699FB61629BD3B4632707F47D497E00682790846BA740DAE402779EBB904A1C4",
+        "repeat_sessions": 2,
+        "repeat_output_identical": true
+      },
+      "verification_result": "Partial D/DP: this single controlled #BIND alias followed by AddStat reuse trace matched 172/172 fields against production in each of two fresh direct Pascal runs (344/344 total). Stat fields/order, five logical alias relations, destination tile, and 27 bytes exposed by each of four stats matched. Other required allocation histories and stat operations remain unverified.",
       "required_evidence_classes": [
         "D",
         "DP"
+      ],
+      "oracle_source": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat (line 898)",
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute and #BIND branch (lines 517, 791-797)"
       ]
     },
     {
@@ -2171,16 +2194,39 @@
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
       "requirement": "Repeat each allocation trace in a fresh Pascal run; if the Pascal allocator result itself varies, record the controlled launch/setup and use the behavior-preserving envelope specified in the nondeterminism table.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:187",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:244",
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/BINDREUS.PAS",
+        "tools/pascal-compat/compare-oop-bind-reuse.js",
+        "tools/pascal-compat/verify.ps1 -BindReuseOnly",
+        "tools/runtime-compat/verify.ps1",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.md"
+      ],
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
+        "size_bytes": 513,
+        "line_count": 5,
+        "raw_record_separator": "0D 0D 0A",
+        "sha256": "699FB61629BD3B4632707F47D497E00682790846BA740DAE402779EBB904A1C4",
+        "repeat_sessions": 2,
+        "repeat_output_identical": true
+      },
+      "verification_result": "Partial D/DP: the selected allocation trace was repeated in two fresh Turbo Pascal/DOSBox-X sessions and the 513-byte outputs were identical; each was compared in a fresh production execution and matched 172/172 fields. This does not repeat the full required allocation trace matrix or establish allocator invariance for unmeasured histories.",
       "required_evidence_classes": [
         "D",
         "DP"
+      ],
+      "oracle_source": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat (line 898)",
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute and #BIND branch (lines 517, 791-797)"
       ]
     },
     {
