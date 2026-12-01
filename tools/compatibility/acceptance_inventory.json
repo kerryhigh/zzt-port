@@ -33824,9 +33824,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:569",
         "source_text": "end else if OopChar = '@' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPENT.PAS",
+          "tools/pascal-compat/compare-oop-script-entry.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: An @ object-header line is skipped before the following #CYCLE command; the post-execution state is compared. See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry.out",
+            "size_bytes": 157,
+            "sha256": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
+            "retained_in_repository": true,
+            "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 69762,
+            "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "An @ object-header line is skipped before the following #CYCLE command; the post-execution state is compared.",
+          "evidence_groups": [
+            {
+              "group": "script_entry",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
+              "fields_matched": 55,
+              "fields_total": 55
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0571",
@@ -33838,9 +33883,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:571",
         "source_text": "end else if (OopChar = '/') or (OopChar = '?') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPENT.PAS",
+          "tools/pascal-compat/compare-oop-script-entry.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Both /EAST and ?EAST enter the directional-entry branch; the tested destination is walkable and the following command flow is captured. See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry.out",
+            "size_bytes": 157,
+            "sha256": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
+            "retained_in_repository": true,
+            "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 69762,
+            "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "Both /EAST and ?EAST enter the directional-entry branch; the tested destination is walkable and the following command flow is captured.",
+          "evidence_groups": [
+            {
+              "group": "script_entry",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
+              "fields_matched": 55,
+              "fields_total": 55
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0572",
@@ -33852,9 +33942,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:572",
         "source_text": "if OopChar = '/' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPENT.PAS",
+          "tools/pascal-compat/compare-oop-script-entry.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: The /EAST case sets repeatInsNextTick while ?EAST does not; successful movement later clears the slash flag. The transient local is source-derived, not directly emitted. See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry.out",
+            "size_bytes": 157,
+            "sha256": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
+            "retained_in_repository": true,
+            "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 69762,
+            "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "The /EAST case sets repeatInsNextTick while ?EAST does not; successful movement later clears the slash flag. The transient local is source-derived, not directly emitted.",
+          "evidence_groups": [
+            {
+              "group": "script_entry",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
+              "fields_matched": 55,
+              "fields_total": 55
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0576",
@@ -33866,9 +34001,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:576",
         "source_text": "if OopParseDirection(statId, position, deltaX, deltaY) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPENT.PAS",
+          "tools/pascal-compat/compare-oop-script-entry.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Both directional prefixes parse EAST successfully through OopParseDirection. See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry.out",
+            "size_bytes": 157,
+            "sha256": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
+            "retained_in_repository": true,
+            "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 69762,
+            "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "Both directional prefixes parse EAST successfully through OopParseDirection.",
+          "evidence_groups": [
+            {
+              "group": "script_entry",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
+              "fields_matched": 55,
+              "fields_total": 55
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0577",
@@ -33880,9 +34060,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:577",
         "source_text": "if (deltaX <> 0) or (deltaY <> 0) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPENT.PAS",
+          "tools/pascal-compat/compare-oop-script-entry.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Nonzero east movement deltas are consumed by the tested directional commands. See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry.out",
+            "size_bytes": 157,
+            "sha256": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
+            "retained_in_repository": true,
+            "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 69762,
+            "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "Nonzero east movement deltas are consumed by the tested directional commands.",
+          "evidence_groups": [
+            {
+              "group": "script_entry",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
+              "fields_matched": 55,
+              "fields_total": 55
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0578",
@@ -33894,9 +34119,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:578",
         "source_text": "if not ElementDefs[Board.Tiles[X + deltaX][Y + deltaY].Element].Walkable then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPENT.PAS",
+          "tools/pascal-compat/compare-oop-script-entry.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: The destination is Empty and walkable, so the nested push-if-blocked condition is false; blocked push behavior is not covered. See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry.out",
+            "size_bytes": 157,
+            "sha256": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
+            "retained_in_repository": true,
+            "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 69762,
+            "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "The destination is Empty and walkable, so the nested push-if-blocked condition is false; blocked push behavior is not covered.",
+          "evidence_groups": [
+            {
+              "group": "script_entry",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
+              "fields_matched": 55,
+              "fields_total": 55
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0581",
@@ -33908,9 +34178,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:581",
         "source_text": "if ElementDefs[Board.Tiles[X + deltaX][Y + deltaY].Element].Walkable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPENT.PAS",
+          "tools/pascal-compat/compare-oop-script-entry.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: The walkable destination route moves the object from (10,10) to (11,10). See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry.out",
+            "size_bytes": 157,
+            "sha256": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
+            "retained_in_repository": true,
+            "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 69762,
+            "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "The walkable destination route moves the object from (10,10) to (11,10).",
+          "evidence_groups": [
+            {
+              "group": "script_entry",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
+              "fields_matched": 55,
+              "fields_total": 55
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0590",
@@ -33922,9 +34237,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:590",
         "source_text": "if OopChar <> #13 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPENT.PAS",
+          "tools/pascal-compat/compare-oop-script-entry.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: A CR after EAST preserves the cursor; a space before trailing command text triggers the decrement route. Both final cursor positions are compared. See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry.out",
+            "size_bytes": 157,
+            "sha256": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
+            "retained_in_repository": true,
+            "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 69762,
+            "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "A CR after EAST preserves the cursor; a space before trailing command text triggers the decrement route. Both final cursor positions are compared.",
+          "evidence_groups": [
+            {
+              "group": "script_entry",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
+              "fields_matched": 55,
+              "fields_total": 55
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0597",
@@ -34053,9 +34413,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:602",
         "source_text": "if Length(OopWord) = 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPENT.PAS",
+          "tools/pascal-compat/compare-oop-script-entry.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: An empty # command word takes the ReadInstruction skip and continues to the following #CYCLE. See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry.out",
+            "size_bytes": 157,
+            "sha256": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
+            "retained_in_repository": true,
+            "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 69762,
+            "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "An empty # command word takes the ReadInstruction skip and continues to the following #CYCLE.",
+          "evidence_groups": [
+            {
+              "group": "script_entry",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
+              "fields_matched": 55,
+              "fields_total": 55
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0605",

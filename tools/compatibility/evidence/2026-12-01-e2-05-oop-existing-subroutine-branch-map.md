@@ -2,13 +2,13 @@
 
 ## Scope and result
 
-This cross-reference now contains **84 `S+D+DP` route records** for already-
+This cross-reference now contains **93 `S+D+DP` route records** for already-
 frozen `E2-05-BR-OOP-*` branch rows. Its initial 79 rows reused retained direct
 compiled-Pascal outputs and prior production differentials. A later focused
 direct-Pascal/production comparison added four `OopPlaceTile` color branches;
 that run and its intervention are recorded in the [dedicated evidence note](2026-12-01-e2-05-oop-place-tile-differential.md). A subsequent `OopSend`
 differential maps the targeted `RESTART` message route at `OOP.PAS:289` and
-its setup in the [focused evidence note](2026-12-01-e2-05-oop-restart-label-differential.md).
+its setup in the [focused evidence note](2026-12-01-e2-05-oop-restart-label-differential.md). A new direct OopExecute probe contributes nine script-entry routes in the [focused script-entry evidence note](2026-12-01-e2-05-oop-script-entry-differential.md).
 No acceptance case, integrated replay fixture, or blocker closure was added.
 The inventory revision and its branch IDs are unchanged.
 
@@ -41,7 +41,8 @@ route result, and limitation. The updater is
 | `OopExecute`: 647 | `OOPSHOOT.PAS` | Successful and blocked `#SHOOT` dispatch. The production harness controls the `BoardShoot` result, so it does not independently verify that routine. |
 | `OopExecute`: 652 | `OOPTHRW.PAS` | `#THROWSTAR` against Empty, Water, and Solid through the actual production `BoardShoot` and stat-add path; deterministic drawing is supplied by the harness. |
 | `OopExecute`: 706, 716, 717 | `OOPZR.PAS` | The first-marker `#ZAP` behavior and the repeated `#RESTORE` search/loop, including all captured object-code bytes. |
-| `OopExecute`: 553, 560, 561, 567 | `OOPZR.PAS` | Interpreter repeat body; after `#IDLE`, the second call skips colon-prefixed labels and an apostrophe-prefixed comment. Other entry classes and slash/question movement remain pending. |
+| `OopExecute`: 553, 560, 561, 567 | `OOPZR.PAS` | Interpreter repeat body; after `#IDLE`, the second call skips colon-prefixed labels and an apostrophe-prefixed comment. The separate script-entry probe covers the `@` header and slash/question movement routes. |
+| `OopExecute`: 569, 571, 572, 576, 577, 578, 581, 590, 602 | `OOPENT.PAS` | Object-header and empty-command skips, `/` versus `?` directional entry, successful walkable movement, and cursor handling for CR and trailing text. The transient slash repeat flag is S-derived; the blocked push route is not covered. |
 | `OopExecute`: 817, 828 | `OOPCHAR.PAS` | The no-`#END` scripts end after CR, read NUL, and report the passed instruction position as `-1`. |
 | `OopExecute`: 825 | `OOPFLOW.PAS` | A blocked `#GO` sets `repeatInsNextTick` and rewinds to the instruction start. |
 | `OopExecute`: 734, 855 | `OOPBD.PAS`, `OOPERR.PAS` | Successful `#BECOME` replacement and invalid-tile error route, including actual stat removal before replacement. |
@@ -71,6 +72,14 @@ calls the public Pascal `OopSend` without modifying the oracle source; the
 production capture uses `zoo_oop_send`. Both locked and unlocked target state
 rows matched.
 
+The script-entry extension pins `2026-12-01-e2-05-oop-script-entry.out`
+(157 bytes, SHA-256
+`817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e`). Its
+fresh direct compiled-Pascal/production comparison matched 5/5 rows and 55/55
+fields. The source routes cover the `@` header, both directional prefixes,
+walkable movement, CR versus trailing-text cursor handling, and empty-command
+skip; the blocked destination push side is still open.
+
 ## Interpretation and remaining work
 
 `D+DP+S` means a direct compiled-Pascal output already exists, its existing
@@ -82,8 +91,8 @@ target retries, dynamic tile placement, blocked `#PUT`, implicit label sends,
 and the controlled `#SHOOT` harness.
 
 The production-capture hashes for the original 79 mapped rows come from earlier
-recorded builds. The OopPlaceTile production capture was built and compared in
-the later focused run. No reference gameplay semantics or oracle outputs were
-changed. No clean full verification suite or E2-10 replay was run for this
-branch-map extension. E2-05 remains open; 17 OOP branch rows still lack direct-
-differential route evidence.
+recorded builds. The OopPlaceTile, targeted RESTART, and script-entry
+production captures were built and compared in later focused runs. No reference
+gameplay semantics or oracle outputs were changed. No clean full verification
+suite or E2-10 replay was run for this branch-map extension. E2-05 remains open;
+8 OOP branch rows still lack direct-differential route evidence.

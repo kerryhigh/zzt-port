@@ -28,6 +28,7 @@ CAPTURES = {
     "board_shoot_32272": ("build/runtime-compatibility/board_shoot.wasm", 32272, "29b3dada27b5769f9a4fafefd32f387000272aa137f39c789f09dea67c7c6633"),
     "oop_place_tile_capture": ("build/runtime-compatibility/oop_label.wasm", 68270, "3e976c0b6379044f48f22a4333ef4a0c84439123e52575b986e5b3817cc9e9ec"),
     "oop_restart_label_capture": ("build/runtime-compatibility/oop_label.wasm", 68960, "77c55cf0ef152220f669b33613e730245c842d84c3cdda5bd22afe37d110d456"),
+    "oop_script_entry_capture": ("build/runtime-compatibility/oop_label.wasm", 69762, "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d"),
 }
 
 GROUPS = {
@@ -102,6 +103,14 @@ GROUPS = {
         "subset": "two direct positive targeted sends; unlocked and locked target outcomes for the RESTART message",
         "captures": ["oop_restart_label_capture"], "cases": (2, 2), "fields": (12, 12),
         "scope": "Direct OopSend invokes OopFindLabel with VILLAIN:RESTART while the target has no RESTART label. The true special-case route sets DataPos=0; the locked recipient is found but OopSend leaves its original DataPos=17. No label-line scan or unrelated target-name truncation behavior is implied.",
+    },
+    "script_entry": {
+        "probe": "OOPENT.PAS", "comparator": "compare-oop-script-entry.js",
+        "output": "2026-12-01-e2-05-oop-script-entry.out",
+        "note": "2026-12-01-e2-05-oop-script-entry-differential.md",
+        "subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
+        "captures": ["oop_script_entry_capture"], "cases": (5, 5), "fields": (55, 55),
+        "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
     },
     "send": {
         "probe": "OOPSEND.PAS", "comparator": "compare-oop-send.js",
@@ -250,7 +259,16 @@ ROUTES = {
     560: (["zap_restore"], "After #IDLE, OOPZR resumes at colon-prefixed labels and takes the label-skip loop."),
     561: (["zap_restore"], "OOPZR skips each colon-prefixed line through its CR terminator."),
     567: (["zap_restore"], "OOPZR's apostrophe-prefixed FOO line takes the comment-skip route."),
+    569: (["script_entry"], "An @ object-header line is skipped before the following #CYCLE command; the post-execution state is compared."),
+    571: (["script_entry"], "Both /EAST and ?EAST enter the directional-entry branch; the tested destination is walkable and the following command flow is captured."),
+    572: (["script_entry"], "The /EAST case sets repeatInsNextTick while ?EAST does not; successful movement later clears the slash flag. The transient local is source-derived, not directly emitted."),
+    576: (["script_entry"], "Both directional prefixes parse EAST successfully through OopParseDirection."),
+    577: (["script_entry"], "Nonzero east movement deltas are consumed by the tested directional commands."),
+    578: (["script_entry"], "The destination is Empty and walkable, so the nested push-if-blocked condition is false; blocked push behavior is not covered."),
+    581: (["script_entry"], "The walkable destination route moves the object from (10,10) to (11,10)."),
+    590: (["script_entry"], "A CR after EAST preserves the cursor; a space before trailing command text triggers the decrement route. Both final cursor positions are compared."),
     597: (["char"], "OOPCHAR scripts enter the # command dispatch branch."),
+    602: (["script_entry"], "An empty # command word takes the ReadInstruction skip and continues to the following #CYCLE."),
     605: (["char"], "Each OOPCHAR case dispatches a nonempty command word."),
     609: (["flow"], "#GO blocked and open target checks."),
     612: (["flow"], "#GO open movement and blocked continuation routes."),
@@ -289,6 +307,7 @@ def output(group: dict) -> dict:
         "2026-12-01-e2-05-oop-bind-self.out": "c269d83df1cb8d74dd7fe763925d53221fc71990667999c8be7c34b4de158ef1",
         "2026-12-01-e2-05-oop-place-tile.out": "14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7",
         "2026-12-01-e2-05-oop-restart-label.out": "90d21743c356872493ff39e28957af77e0af7af01024ebcbce98031baF657f99".lower(),
+        "2026-12-01-e2-05-oop-script-entry.out": "817ecc1b080ce1f2f8ec13f8f20fced7de762fb1fd00256807a477f5a50fc07e",
     }.get(group["output"])
     if expected and sha != expected:
         raise SystemExit(f"Oracle output hash changed for {path}: {sha}")
@@ -310,8 +329,8 @@ def main() -> None:
         for row in rows
         if row["source_location"].startswith(f"{OOP_SOURCE}:")
     }
-    if len(ROUTES) != 84:
-        raise SystemExit(f"Expected 84 frozen branch routes, got {len(ROUTES)}")
+    if len(ROUTES) != 93:
+        raise SystemExit(f"Expected 93 frozen branch routes, got {len(ROUTES)}")
 
     already_mapped = 0
     newly_mapped = 0
