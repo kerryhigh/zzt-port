@@ -20285,7 +20285,14 @@
         "release_blockers_closed": [],
         "clean_suite_credit": false,
         "unexplained_comparable_mismatches": 0,
-        "remaining_limitation": "The 26-70 range is now directly repeated and compared for this one controlled allocation history. Sizes 0, 1, and 255; alternate free/allocator histories; all script alias bytes; repeated binds; removals; and board cleanup/change remain mandatory. No integrated replay or clean-suite credit."
+        "remaining_limitation": "The 26-70 range is now directly repeated and compared for this one controlled allocation history. Sizes 0, 1, and 255; alternate free/allocator histories; all script alias bytes; repeated binds; removals; and board cleanup/change remain mandatory. No integrated replay or clean-suite credit.",
+        "published_revision": "f375a2809388e505e39ddb8a955fe603102e8746",
+        "published_tree_sha": "7336bd5b8a6648525111e9cb114cf89a7dd451ee",
+        "remote_parent": "2fff3fabcd0d4354723dc681c04c5e0d226b2db5",
+        "published_local_source_commit": "4a94e8e2f44e7fd1ed74e6a581f9aae3babaed3b",
+        "published_local_source_tree": "7336bd5b8a6648525111e9cb114cf89a7dd451ee",
+        "publication_verified_through_github_integration": true,
+        "publication_method": "Published through connected @GitHub integration using hash-verified blobs, exact local tree, a commit parented on current main, and a non-force expected-head update; fetched main and confirmed the branch commit/tree."
       }
     ],
     "clean_verification_runs": [
