@@ -54,7 +54,7 @@ The Bomb tick regression now has a direct Turbo Pascal 5.5 differential. `BOMBPR
 
 The conveyor tick regression now has a direct Turbo Pascal 5.5 differential. `CONVPRB.PAS` compares clockwise and counterclockwise ring movement, all eight tile element/color pairs, and conveyor stat coordinates against the production C engine.
 
-The Star tick regression now has a direct Turbo Pascal 5.5 differential. `STARPRB.PAS` compares odd/even cadence, movement into Water, color pulses, under-tile restoration, and removal across four tick snapshots.
+The Star tick regression has direct Turbo Pascal 5.5 comparisons. `STARPRB.PAS` covers odd/even cadence, movement into Water, color pulses, under-tile restoration, and removal; `STARBPRB.PAS` adds Empty, Breakable-attack, and Solid-block destinations. The production callback matches all seven cases and 133 compared fields. The five source branch rows are mapped by controlled destinations; internal Pascal predicate values and the `ElementPushablePush` call count are not captured.
 
 The Tiger tick regression now has a direct Turbo Pascal 5.5 differential. `TIGRPRB.PAS` compares the blocked vertical-shot fallback and horizontal Star-projectile cases, including all three random calls, Tiger position, tile/color bytes, and projectile stat fields.
 

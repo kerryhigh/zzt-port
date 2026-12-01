@@ -9,6 +9,7 @@ param(
 	[switch]$TransporterTouchOnly,
 	[switch]$PushableTouchOnly,
 	[switch]$ElementDrawOnly,
+	[switch]$StarTickOnly,
 	[switch]$BlinkWallTickOnly,
 	[switch]$SpinningGunTickOnly,
 	[switch]$ConveyorTickOnly,
@@ -60,7 +61,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
+$stageName = if ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -473,6 +474,7 @@ $probeFiles = @(
     @{ Source = 'LIONPRB.PAS'; DosName = 'LIONPRB.PAS'; Program = 'LIONPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'RUFFPRB.PAS'; DosName = 'RUFFPRB.PAS'; Program = 'RUFFPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'STARPRB.PAS'; DosName = 'STARPRB.PAS'; Program = 'STARPRB'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'STARBPRB.PAS'; DosName = 'STARBPRB.PAS'; Program = 'STARBPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'TIGRPRB.PAS'; DosName = 'TIGRPRB.PAS'; Program = 'TIGRPRB'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'CENTIPR.PAS'; DosName = 'CENTIPR.PAS'; Program = 'CENTIPR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'CENTIRNG.PAS'; DosName = 'CENTIRNG.PAS'; Program = 'CENTIRNG'; CompileFlags = '/B /EBIN /UBIN' },
@@ -975,6 +977,59 @@ if ($PlayerMoveSoundOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused PlayerTick movement-sound direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($StarTickOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STARPRB.PAS') -Destination (Join-Path $stageRoot 'STARPRB.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Star tick branch probe.'
+	Invoke-DosboxSession 'STARTICK-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal Star tick probe.'
+	Invoke-DosboxSession 'STARTICK-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN STARPRB.PAS > STARPRB.LOG',
+		'BIN\STARPRB.EXE'
+	) '5000'
+	$starOutput = Join-Path $stageRoot 'STARPRB.OUT'
+	if (-not (Test-Path -LiteralPath $starOutput -PathType Leaf)) {
+		throw "Focused Star tick probe did not write STARPRB.OUT. See $stageRoot\STARTICK-ONLY.LOG."
+	}
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STARBPRB.PAS') -Destination (Join-Path $stageRoot 'STARBPRB.PAS')
+	Write-Host 'Compiling the separate direct Turbo Pascal Star branch probe.'
+	Invoke-DosboxSession 'STARTICK-BRANCH-COMPILE' @('TPC.EXE /B /EBIN /UBIN STARBPRB.PAS > STARBPRB.LOG') 'max'
+	$branchCompileLog = [IO.File]::ReadAllText((Join-Path $stageRoot 'STARBPRB.LOG'))
+	if ($branchCompileLog -match 'Error\s+\d+:') {
+		throw "Turbo Pascal Star branch compilation reported an error. See $stageRoot\STARBPRB.LOG."
+	}
+	Write-Host 'Running the direct Turbo Pascal Star branch probe in a fresh DOSBox-X process.'
+	Invoke-DosboxSession 'STARTICK-BRANCH-RUN' @('BIN\STARBPRB.EXE') 'max'
+	$branchOutput = Join-Path $stageRoot 'STARBPRB.OUT'
+	if (-not (Test-Path -LiteralPath $branchOutput -PathType Leaf)) {
+		throw "Focused Star branch probe did not write STARBPRB.OUT. See $stageRoot\STARTICK-BRANCH-RUN.LOG."
+	}
+	$expectedBranchLines = [IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'STARBPRB.EXPECTED'))
+	$actualBranchLines = [IO.File]::ReadAllLines($branchOutput)
+	if ($actualBranchLines.Count -ne $expectedBranchLines.Count -or
+		[string]::Join([char]10, $actualBranchLines) -cne [string]::Join([char]10, $expectedBranchLines)) {
+		throw 'Direct Turbo Pascal Star branch output differs from the pinned oracle rows in STARBPRB.EXPECTED.'
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-star-tick.js' `
+			$starOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm') `
+			$branchOutput
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementStarTick comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused ElementStarTick direct Pascal and D/DP branch comparison passed.'
 	return
 }
 
@@ -2220,7 +2275,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -3532,6 +3587,9 @@ $expectedOutputs = [ordered]@{
         'tick3 p2 1 pos 11 10 step 1 0 under 19 19 tiles 0 112 15 10 count 1 seed 1',
         'tick4 count 0 tiles 0 112 19 19 seed 1'
     )
+    'STARBPRB.OUT' = @(
+        [IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'STARBPRB.EXPECTED'))
+    )
     'TIGER.OUT' = @(
         'blocked-vertical seed 330 draws 0 0 0 count 1 tiger 11 10 tiles 0 112 21 255 42 11 final-seed -1860696767',
         'star-horizontal seed 330 draws 0 0 0 count 2 tiger 10 10 tiles 42 11 0 0 15 9 projectile 11 10 1 1 0 100 final-seed -1860696767'
@@ -4097,7 +4155,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Conveyor tick comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-star-tick.js' `
         (Join-Path $stageRoot 'STARPRB.OUT') `
-        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm') `
+        (Join-Path $stageRoot 'STARBPRB.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Star tick comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-tiger-tick.js' `
         (Join-Path $stageRoot 'TIGER.OUT') `

@@ -405,8 +405,21 @@ def main() -> None:
         f"- Last completed full Pascal suite exit code: {runner.get('pascal_exit_code', 'not recorded')}; command recorded: `{runner.get('command', 'not recorded')}`.",
         f"- Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).",
     ])
+    star_tick_attempt = runner.get("star_tick_branch_cross_reference", {})
     colorname_alias = runner.get("e2_04_black_colorname_alias_differential", {})
-    if colorname_alias:
+    if star_tick_attempt:
+        star_toolchain = star_tick_attempt.get("toolchain", {})
+        lines.extend([
+            "",
+            "### Current development attempt",
+            "",
+            f"- Focused `ElementStarTick` D/DP comparison: {star_tick_attempt.get('cases_matched', 'not recorded')}/{star_tick_attempt.get('cases_total', 'not recorded')} routes and {star_tick_attempt.get('direct_fields_matched', 'not recorded')}/{star_tick_attempt.get('direct_fields_total', 'not recorded')} fields matched.",
+            f"- Five frozen branch rows have D/DP output plus S route mappings ({star_tick_attempt.get('branch_site_count', 'not recorded')}/5); internal predicate and push-call values are not emitted. No top-level acceptance IDs changed.",
+            f"- Direct Pascal sessions {star_tick_attempt.get('direct_pascal_sessions_passed', 'not recorded')}/{star_tick_attempt.get('direct_pascal_sessions', 'not recorded')} passed; runtime suite exit {star_tick_attempt.get('runtime_suite_exit_code', 'not recorded')}; focused differential exit {star_tick_attempt.get('differential_exit_code', 'not recorded')}. No clean-suite, integrated-fixture, or blocker-closure credit.",
+            f"- Toolchain: TP {star_toolchain.get('turbo_pascal', 'not recorded')}; DOSBox-X {star_toolchain.get('dosbox_x', 'not recorded')}; NDK/Clang {star_toolchain.get('android_ndk', 'not recorded')}; Node {star_toolchain.get('node', 'not recorded')}; Python {star_toolchain.get('python', 'not recorded')}.",
+            f"- Evidence: [`{star_tick_attempt.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md).",
+        ])
+    elif colorname_alias:
         door_messages = colorname_alias.get("door_messages", {})
         key_messages = colorname_alias.get("black_key_messages", {})
         all_key_messages = colorname_alias.get("all_key_color_messages", {})

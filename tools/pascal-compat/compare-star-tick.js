@@ -1,12 +1,23 @@
 const fs = require('node:fs');
 
-const [pascalPath, wasmPath] = process.argv.slice(2);
-if (!pascalPath || !wasmPath) {
-  throw new Error('Usage: node compare-star-tick.js STARPRB.OUT oop_movement.wasm');
+const [pascalPath, wasmPath, branchPath] = process.argv.slice(2);
+if (!pascalPath || !wasmPath || !branchPath) {
+  throw new Error('Usage: node compare-star-tick.js STARPRB.OUT oop_movement.wasm STARBPRB.OUT');
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/)
   .filter((row) => /^tick[1-4] /.test(row));
+const branchLabels = ['branch-empty', 'branch-breakable', 'branch-wall'];
+const allRows = fs.readFileSync(branchPath, 'ascii').trim().split(/\r?\n/);
+const branchRows = branchLabels.map((label) => {
+  const row = allRows.find((candidate) => candidate.startsWith(`${label} `));
+  if (!row) throw new Error(`Missing Turbo Pascal Star branch case ${label}`);
+  const values = row.slice(label.length).trim().split(/\s+/).map(Number);
+  if (values.length !== 28 || values.some(Number.isNaN)) {
+    throw new Error(`Malformed Turbo Pascal Star branch case ${label}: ${row}`);
+  }
+  return { label, values };
+});
 const caseCount = 4;
 const fieldsPerCase = 13;
 if (rows.length !== caseCount) {
@@ -42,5 +53,31 @@ pascalValues.push(4, -1, -1, -1, -1, -1, -1, -1,
     }
   }
 
-  console.log('Turbo Pascal versus production Star tick: odd/even cadence, water move, tile colors, under-tile restoration, and removal match across four cases.');
+  const branchStatus = instance.exports.run_star_tick_branch_capture_checks();
+  if (branchStatus !== 0) throw new Error(`Production Star branch capture returned ${branchStatus}`);
+  const branchFieldsPerCase = 27;
+  const branchPointer = instance.exports.star_tick_branch_output_ptr();
+  const productionBranchValues = new Int32Array(
+    instance.exports.memory.buffer,
+    branchPointer,
+    branchLabels.length * branchFieldsPerCase
+  );
+  const branchFieldNames = [
+    'caseId', 'P2', 'X', 'Y', 'StepX', 'StepY', 'UnderElement', 'UnderColor',
+    'HomeElement', 'HomeColor', 'TargetElement', 'TargetColor', 'StatCount',
+    'SoundPlaying', 'SoundPriority', 'SoundBufferPos',
+    'SoundBufferLength', 'SoundByte1', 'SoundByte2', 'SoundByte3', 'SoundByte4',
+    'SoundByte5', 'SoundByte6', 'SoundByte7', 'SoundByte8', 'Health', 'Score'
+  ];
+  for (let caseIndex = 0; caseIndex < branchRows.length; caseIndex++) {
+    const { label, values } = branchRows[caseIndex];
+    for (let field = 0; field < branchFieldsPerCase; field++) {
+      const offset = caseIndex * branchFieldsPerCase + field;
+      if (productionBranchValues[offset] !== values[field]) {
+        throw new Error(`Star branch ${label} ${branchFieldNames[field]} differs: production ${productionBranchValues[offset]}, Turbo Pascal ${values[field]}`);
+      }
+    }
+  }
+
+  console.log('Turbo Pascal versus production Star tick: 7/7 cases and 133/133 fields match; cadence, water, empty movement, Breakable attack, Wall blocking, sound queue state, color, under-tile, and expiry are covered.');
 })();

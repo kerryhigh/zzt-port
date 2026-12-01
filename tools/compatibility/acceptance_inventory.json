@@ -7961,12 +7961,50 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:677"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/STARPRB.PAS",
+          "tools/pascal-compat/STARBPRB.PAS",
+          "tools/pascal-compat/STARBPRB.EXPECTED",
+          "tools/pascal-compat/compare-star-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_branch_capture_checks",
+          "tools/pascal-compat/verify.ps1::StarTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-star-tick/STARPRB.OUT",
+              "bytes": 266,
+              "sha256": "d021d8f7ffc66f05d5dd9a39191ddd9259fc544325ff3007cd5a7e6a7902bf6d"
+            },
+            {
+              "path": "build/pascal-compat-star-tick/STARBPRB.OUT",
+              "bytes": 250,
+              "sha256": "2f456fa801883e717fd37b71fe806bbb5024f7521f23697597830e474d3c6bcc"
+            }
+          ],
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 133,
+          "production_fields_total": 133,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 222551,
+            "sha256": "70f180c21c8fc97646967922b16d4a1e98cb5dcff1c06b3ced059ee45b79439e"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: seven direct compiled-Pascal routes and 133 captured production fields match. The five frozen branch rows at ELEMENTS.PAS:681-692 now have source-derived route mappings. Full callback interactions, integrated gameplay, and shipped-executable comparison remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "oracle_probe": "tools/pascal-compat/STARPRB.PAS plus tools/pascal-compat/STARBPRB.PAS; direct ElementDefs[E_STAR].TickProc calls",
+        "last_evidence_date": "2026-11-30",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTTIGERTICK",
@@ -13349,36 +13387,45 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:677"
         ],
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/STARPRB.PAS",
+          "tools/pascal-compat/STARBPRB.PAS",
+          "tools/pascal-compat/STARBPRB.EXPECTED",
           "tools/pascal-compat/compare-star-tick.js",
           "tools/runtime-compat/oop_movement.c::run_star_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
+          "tools/runtime-compat/oop_movement.c::run_star_tick_branch_capture_checks",
+          "tools/pascal-compat/verify.ps1::StarTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
         ],
-        "verification_result": "Partial: 4/4 cases and 52/52 captured numeric fields match the current production callback. Verified routes: Odd/even cadence, water movement, color and under-tile state, and expiration. Broader element behavior and integrated gameplay remain open.",
+        "verification_result": "Partial: 7/7 direct compiled-Pascal routes and 133/133 numeric fields match production, including the prior odd/even cadence, Water movement/color pulse/expiry and new Empty, Breakable attack/sound, and Solid-block routes. Five frozen branch sites have source-derived route mappings; internal predicate values and push-call counts are not captured. Broader interactions and integrated gameplay remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick"
         ],
-        "oracle_probe": "tools/pascal-compat/STARPRB.PAS",
+        "oracle_probe": "tools/pascal-compat/STARPRB.PAS + tools/pascal-compat/STARBPRB.PAS",
         "oracle_output": {
-          "path": "build/pascal-compat-verification/STARPRB.OUT",
+          "path": "build/pascal-compat-star-tick/STARPRB.OUT",
           "bytes": 266,
           "sha256": "d021d8f7ffc66f05d5dd9a39191ddd9259fc544325ff3007cd5a7e6a7902bf6d",
-          "matched_cases": 4,
-          "total_cases": 4,
-          "production_fields_matched": 52,
-          "production_fields_total": 52,
+          "additional_pascal_output": {
+            "path": "build/pascal-compat-star-tick/STARBPRB.OUT",
+            "bytes": 250,
+            "sha256": "2f456fa801883e717fd37b71fe806bbb5024f7521f23697597830e474d3c6bcc"
+          },
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 133,
+          "production_fields_total": 133,
           "comparison_class": "D+DP",
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 207058,
-            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+            "bytes": 222551,
+            "sha256": "70f180c21c8fc97646967922b16d4a1e98cb5dcff1c06b3ced059ee45b79439e"
           },
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md",
-          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md",
+          "produced_in_focused_run": "2026-11-30-e2-04-star-tick-branch-matrix"
         },
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTTIGERTICK",
@@ -22437,9 +22484,55 @@
         "routine": "ElementStarTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:681",
         "source_text": "if P2 <= 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/STARPRB.PAS",
+          "tools/pascal-compat/STARBPRB.PAS",
+          "tools/pascal-compat/STARBPRB.EXPECTED",
+          "tools/pascal-compat/compare-star-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_branch_capture_checks",
+          "tools/pascal-compat/verify.ps1::StarTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        ],
+        "verification_result": "Direct Pascal and production output comparisons pass 7/7 routes and 133/133 fields. P2 is decremented before the test: tick4 reaches it at zero; tick1-tick3 and all new routes reach it above zero. Predicate values are source-derived from controlled destinations and post-state, not directly emitted.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-star-tick/STARPRB.OUT",
+              "bytes": 266,
+              "sha256": "d021d8f7ffc66f05d5dd9a39191ddd9259fc544325ff3007cd5a7e6a7902bf6d"
+            },
+            {
+              "path": "build/pascal-compat-star-tick/STARBPRB.OUT",
+              "bytes": 250,
+              "sha256": "2f456fa801883e717fd37b71fe806bbb5024f7521f23697597830e474d3c6bcc"
+            }
+          ],
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 133,
+          "production_fields_total": 133,
+          "comparison_class": "D+DP",
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        },
+        "source_derived_outcome": "P2 is decremented before the test: tick4 reaches it at zero; tick1-tick3 and all new routes reach it above zero.",
+        "true_case_names": [
+          "tick4"
+        ],
+        "false_case_names": [
+          "tick1",
+          "tick2",
+          "tick3",
+          "branch-empty",
+          "branch-breakable",
+          "branch-wall"
+        ],
+        "not_reached_case_names": [],
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0683",
@@ -22451,9 +22544,56 @@
         "routine": "ElementStarTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:683",
         "source_text": "end else if (P2 mod 2) = 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/STARPRB.PAS",
+          "tools/pascal-compat/STARBPRB.PAS",
+          "tools/pascal-compat/STARBPRB.EXPECTED",
+          "tools/pascal-compat/compare-star-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_branch_capture_checks",
+          "tools/pascal-compat/verify.ps1::StarTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        ],
+        "verification_result": "Direct Pascal and production output comparisons pass 7/7 routes and 133/133 fields. Even post-decrement P2 is true for tick2 and all new routes; tick1/tick3 are odd. tick4 exits through the expiry branch first. Predicate values are source-derived from controlled destinations and post-state, not directly emitted.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-star-tick/STARPRB.OUT",
+              "bytes": 266,
+              "sha256": "d021d8f7ffc66f05d5dd9a39191ddd9259fc544325ff3007cd5a7e6a7902bf6d"
+            },
+            {
+              "path": "build/pascal-compat-star-tick/STARBPRB.OUT",
+              "bytes": 250,
+              "sha256": "2f456fa801883e717fd37b71fe806bbb5024f7521f23697597830e474d3c6bcc"
+            }
+          ],
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 133,
+          "production_fields_total": 133,
+          "comparison_class": "D+DP",
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        },
+        "source_derived_outcome": "Even post-decrement P2 is true for tick2 and all new routes; tick1/tick3 are odd. tick4 exits through the expiry branch first.",
+        "true_case_names": [
+          "tick2",
+          "branch-empty",
+          "branch-breakable",
+          "branch-wall"
+        ],
+        "false_case_names": [
+          "tick1",
+          "tick3"
+        ],
+        "not_reached_case_names": [
+          "tick4"
+        ],
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0686",
@@ -22465,9 +22605,56 @@
         "routine": "ElementStarTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:686",
         "source_text": "if (Element = E_PLAYER) or (Element = E_BREAKABLE) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/STARPRB.PAS",
+          "tools/pascal-compat/STARBPRB.PAS",
+          "tools/pascal-compat/STARBPRB.EXPECTED",
+          "tools/pascal-compat/compare-star-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_branch_capture_checks",
+          "tools/pascal-compat/verify.ps1::StarTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        ],
+        "verification_result": "Direct Pascal and production output comparisons pass 7/7 routes and 133/133 fields. The controlled Breakable destination takes the Player-or-Breakable branch; Empty, Solid, and Water do not. Only even-P2 movement routes reach this expression. Predicate values are source-derived from controlled destinations and post-state, not directly emitted.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-star-tick/STARPRB.OUT",
+              "bytes": 266,
+              "sha256": "d021d8f7ffc66f05d5dd9a39191ddd9259fc544325ff3007cd5a7e6a7902bf6d"
+            },
+            {
+              "path": "build/pascal-compat-star-tick/STARBPRB.OUT",
+              "bytes": 250,
+              "sha256": "2f456fa801883e717fd37b71fe806bbb5024f7521f23697597830e474d3c6bcc"
+            }
+          ],
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 133,
+          "production_fields_total": 133,
+          "comparison_class": "D+DP",
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        },
+        "source_derived_outcome": "The controlled Breakable destination takes the Player-or-Breakable branch; Empty, Solid, and Water do not. Only even-P2 movement routes reach this expression.",
+        "true_case_names": [
+          "branch-breakable"
+        ],
+        "false_case_names": [
+          "tick2",
+          "branch-empty",
+          "branch-wall"
+        ],
+        "not_reached_case_names": [
+          "tick1",
+          "tick3",
+          "tick4"
+        ],
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0689",
@@ -22479,9 +22666,56 @@
         "routine": "ElementStarTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:689",
         "source_text": "if not ElementDefs[Element].Walkable then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/STARPRB.PAS",
+          "tools/pascal-compat/STARBPRB.PAS",
+          "tools/pascal-compat/STARBPRB.EXPECTED",
+          "tools/pascal-compat/compare-star-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_branch_capture_checks",
+          "tools/pascal-compat/verify.ps1::StarTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        ],
+        "verification_result": "Direct Pascal and production output comparisons pass 7/7 routes and 133/133 fields. Solid and Water are non-walkable in the reconstructed element table; Empty is walkable. Breakable is handled by the preceding attack branch. Predicate values are source-derived from controlled destinations and post-state, not directly emitted.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-star-tick/STARPRB.OUT",
+              "bytes": 266,
+              "sha256": "d021d8f7ffc66f05d5dd9a39191ddd9259fc544325ff3007cd5a7e6a7902bf6d"
+            },
+            {
+              "path": "build/pascal-compat-star-tick/STARBPRB.OUT",
+              "bytes": 250,
+              "sha256": "2f456fa801883e717fd37b71fe806bbb5024f7521f23697597830e474d3c6bcc"
+            }
+          ],
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 133,
+          "production_fields_total": 133,
+          "comparison_class": "D+DP",
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        },
+        "source_derived_outcome": "Solid and Water are non-walkable in the reconstructed element table; Empty is walkable. Breakable is handled by the preceding attack branch.",
+        "true_case_names": [
+          "tick2",
+          "branch-wall"
+        ],
+        "false_case_names": [
+          "branch-empty"
+        ],
+        "not_reached_case_names": [
+          "tick1",
+          "tick3",
+          "tick4",
+          "branch-breakable"
+        ],
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0692",
@@ -22493,9 +22727,56 @@
         "routine": "ElementStarTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:692",
         "source_text": "if ElementDefs[Element].Walkable or (Element = E_WATER) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/STARPRB.PAS",
+          "tools/pascal-compat/STARBPRB.PAS",
+          "tools/pascal-compat/STARBPRB.EXPECTED",
+          "tools/pascal-compat/compare-star-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_capture_checks",
+          "tools/runtime-compat/oop_movement.c::run_star_tick_branch_capture_checks",
+          "tools/pascal-compat/verify.ps1::StarTickOnly",
+          "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        ],
+        "verification_result": "Direct Pascal and production output comparisons pass 7/7 routes and 133/133 fields. Empty is walkable and Water is explicitly accepted; Solid is neither. Breakable is handled by the preceding attack branch. Predicate values are source-derived from controlled destinations and post-state, not directly emitted.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "build/pascal-compat-star-tick/STARPRB.OUT",
+              "bytes": 266,
+              "sha256": "d021d8f7ffc66f05d5dd9a39191ddd9259fc544325ff3007cd5a7e6a7902bf6d"
+            },
+            {
+              "path": "build/pascal-compat-star-tick/STARBPRB.OUT",
+              "bytes": 250,
+              "sha256": "2f456fa801883e717fd37b71fe806bbb5024f7521f23697597830e474d3c6bcc"
+            }
+          ],
+          "matched_cases": 7,
+          "total_cases": 7,
+          "production_fields_matched": 133,
+          "production_fields_total": 133,
+          "comparison_class": "D+DP",
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md"
+        },
+        "source_derived_outcome": "Empty is walkable and Water is explicitly accepted; Solid is neither. Breakable is handled by the preceding attack branch.",
+        "true_case_names": [
+          "tick2",
+          "branch-empty"
+        ],
+        "false_case_names": [
+          "branch-wall"
+        ],
+        "not_reached_case_names": [
+          "tick1",
+          "tick3",
+          "tick4",
+          "branch-breakable"
+        ],
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0718",

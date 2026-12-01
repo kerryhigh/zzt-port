@@ -635,6 +635,8 @@ function pascalSoundParse(input) {
   if (conveyorTickCaptureResult !== 0) throw new Error(`Conveyor tick capture returned ${conveyorTickCaptureResult}`);
   const starTickCaptureResult = oopMovementInstance.exports.run_star_tick_capture_checks();
   if (starTickCaptureResult !== 0) throw new Error(`Star tick capture returned ${starTickCaptureResult}`);
+  const starTickBranchCaptureResult = oopMovementInstance.exports.run_star_tick_branch_capture_checks();
+  if (starTickBranchCaptureResult !== 0) throw new Error(`Star tick branch capture returned ${starTickBranchCaptureResult}`);
   const tigerTickCaptureResult = oopMovementInstance.exports.run_tiger_tick_capture_checks();
   if (tigerTickCaptureResult !== 0) throw new Error(`Tiger tick capture returned ${tigerTickCaptureResult}`);
   const centipedeTickCaptureResult = oopMovementInstance.exports.run_centipede_tick_capture_checks();

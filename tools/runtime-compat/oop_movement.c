@@ -56,7 +56,10 @@ static int conveyor_tick_write_capture_enabled;
 static int conveyor_tick_write_count;
 static int conveyor_tick_write_overflow;
 static int16_t conveyor_tick_write_events[CONVEYOR_TICK_WRITE_CAPACITY * CONVEYOR_TICK_WRITE_FIELD_COUNT];
+#define STAR_TICK_BRANCH_CASE_COUNT 3
+#define STAR_TICK_BRANCH_OUTPUT_STRIDE 27
 static int16_t star_tick_outputs[4 * 13];
+static int32_t star_tick_branch_outputs[STAR_TICK_BRANCH_CASE_COUNT * STAR_TICK_BRANCH_OUTPUT_STRIDE];
 static int16_t tiger_tick_outputs[2 * 23];
 #define CENTIPEDE_TICK_CASE_COUNT 11
 #define CENTIPEDE_TICK_STATE_FIELD_COUNT 40
@@ -4300,6 +4303,107 @@ int32_t run_star_tick_capture_checks(void) {
 
 uint32_t star_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) star_tick_outputs;
+}
+
+static void capture_star_tick_branch_state(int16_t case_id) {
+	int32_t *out = &star_tick_branch_outputs[(case_id - 5) * STAR_TICK_BRANCH_OUTPUT_STRIDE];
+	int16_t i;
+	*out++ = case_id;
+	if (state.board.stat_count > 0) {
+		*out++ = state.board.stats[1].p2;
+		*out++ = state.board.stats[1].x;
+		*out++ = state.board.stats[1].y;
+		*out++ = state.board.stats[1].step_x;
+		*out++ = state.board.stats[1].step_y;
+		*out++ = state.board.stats[1].under.element;
+		*out++ = state.board.stats[1].under.color;
+	} else {
+		for (i = 0; i < 7; i++) *out++ = -1;
+	}
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[11][10].color;
+	*out++ = state.board.stat_count;
+	*out++ = state.sound.is_playing ? 1 : 0;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.buffer_pos + 1;
+	*out++ = state.sound.buffer_len;
+	for (i = 0; i < 8; i++) *out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
+	*out++ = state.world.info.health;
+	*out++ = state.world.info.score;
+}
+
+static void setup_star_tick_branch_case(uint8_t target_element) {
+	reset_movement_state("");
+	state.func_random = test_creature_random;
+	creature_random_count = 0;
+	memset(creature_random_max, 0, sizeof(creature_random_max));
+	memset(creature_random_value, 0, sizeof(creature_random_value));
+	state.board.stat_count = 1;
+	state.board.stats[0].x = 13;
+	state.board.stats[0].y = 10;
+	state.board.stats[0].cycle = 1;
+	state.board.stats[0].under.element = ZOO_E_EMPTY;
+	state.board.stats[0].under.color = 0;
+	state.board.tiles[13][10].element = ZOO_E_PLAYER;
+	state.board.tiles[13][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	state.board.stats[1].x = 10;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].step_x = 0;
+	state.board.stats[1].step_y = 0;
+	state.board.stats[1].cycle = zoo_element_defs[ZOO_E_STAR].cycle;
+	state.board.stats[1].p1 = 0;
+	state.board.stats[1].p2 = 3;
+	state.board.stats[1].p3 = 0;
+	state.board.stats[1].follower = -1;
+	state.board.stats[1].leader = -1;
+	state.board.stats[1].under.element = ZOO_E_EMPTY;
+	state.board.stats[1].under.color = 0x70;
+	state.board.stats[1].data = NULL;
+	state.board.stats[1].data_len = 0;
+	state.board.tiles[10][10].element = ZOO_E_STAR;
+	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_STAR].color;
+	state.board.tiles[11][10].element = target_element;
+	state.board.tiles[11][10].color = target_element == ZOO_E_EMPTY
+		? 0 : zoo_element_defs[target_element].color;
+	state.world.info.health = 100;
+	state.world.info.score = 0;
+	state.world.info.energizer_ticks = 0;
+	state.current_stat_tick = 0;
+	state.sound.enabled = true;
+	state.sound.block_queueing = false;
+	state.sound.current_priority = -1;
+	state.sound.buffer_pos = 0;
+	state.sound.buffer_len = 0;
+	state.sound.is_playing = false;
+	memset(state.sound.buffer, 0, sizeof(state.sound.buffer));
+	state.func_draw_sidebar = test_sidebar_update;
+}
+
+int32_t run_star_tick_branch_capture_checks(void) {
+	static const uint8_t targets[STAR_TICK_BRANCH_CASE_COUNT] = {
+		ZOO_E_EMPTY, ZOO_E_BREAKABLE, ZOO_E_SOLID
+	};
+	int16_t i;
+	for (i = 0; i < STAR_TICK_BRANCH_CASE_COUNT; i++) {
+		int16_t case_id = i + 5;
+		setup_star_tick_branch_case(targets[i]);
+		zoo_element_defs[ZOO_E_STAR].tick_func(&state, 1);
+		if (creature_random_count != 1) return 100 + case_id;
+		if (creature_random_max[0] != 2) return 110 + case_id;
+		if (creature_random_value[0] != 0) return 120 + case_id;
+		if (case_id == 5 && (state.board.stat_count != 1 || state.board.stats[1].x != 11)) return 130;
+		if (case_id == 6 && (state.board.stat_count != 0 || state.board.tiles[11][10].element != ZOO_E_EMPTY)) return 131;
+		if (case_id == 7 && (state.board.stat_count != 1 || state.board.stats[1].x != 10
+			|| state.board.tiles[11][10].element != ZOO_E_SOLID)) return 132;
+		capture_star_tick_branch_state(case_id);
+	}
+	return 0;
+}
+
+uint32_t star_tick_branch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) star_tick_branch_outputs;
 }
 
 static void capture_energizer_touch_outputs(int row, int16_t x, int16_t y, int16_t dx, int16_t dy) {
