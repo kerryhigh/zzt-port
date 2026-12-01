@@ -18778,7 +18778,8 @@
       "2026-12-01 E2-05 OOP parser: two focused direct-Pascal runs passed 2/2 and three comparison invocations passed 3/3 for the 2,837-case parser corpus; the pinned-output guard passed on the final run and the production runtime suite exited 0. Mapped 12 existing parser branch rows, reusing direct THEN and direction/error probes for two adjacent sites. OOP branch rows with D+DP are 28/185 (28/178 executable; 150 executable rows still lack D+DP). No acceptance IDs, integrated fixture, clean-suite credit, or blocker closure. Published tree 37aea240138a862e88afac2216a1689d7c2934d1 to kerryhigh/zzt-port; GitHub integration fetch confirmed the report and pinned oracle output blobs.",
       "2026-12-01 E2-05: mapped 49 frozen OOP command-dispatch and internal branch rows to already-passing direct Pascal/production evidence. 77/178 executable OOP branch rows now have D+DP route evidence; 101 remain without it. This metadata-only cross-reference added zero probe sessions, differential invocations, integrated fixtures, acceptance cases, or blocker closures. E2-05 remains open. Published as GitHub mirror 8a1cc0261c3175465d66c089103abde101010d24 in kerryhigh/zzt-port; fetch verified all five changed blobs and the exact local tree.",
       "2026-12-01 E2-05: mapped 68 frozen OOP subroutine and interpreter branch rows from prior direct Pascal/production evidence; 145/178 executable OOP branch rows now have D+DP route evidence and 33 remain without it. Pinned OOPANY and BINDPROBE direct outputs. No Pascal sessions, differential invocations, integrated fixtures, acceptance closures, or clean-suite credit. E2-05 remains open. Published exact-tree mirror 9846ed52cc1d5cd4b5c04efc7461b4c2dadc311b on kerryhigh/zzt-port main; fetched all eight changed blobs through the GitHub integration.",
-      "2026-12-01 E2-05: mapped six additional OOP color-search and interpreter entry branches from existing direct Pascal/production evidence. The branch-map note now covers 74 frozen rows; cumulative OOP branch D+DP route evidence is 151/178, with 27 pending. No probes, differential invocations, fixtures, acceptance closures, or clean-suite credit. Published exact-tree mirror 8234528b39bef4d44128f210b612cffd38dcbf02 on kerryhigh/zzt-port main; GitHub connector confirmed five changed blobs."
+      "2026-12-01 E2-05: mapped six additional OOP color-search and interpreter entry branches from existing direct Pascal/production evidence. The branch-map note now covers 74 frozen rows; cumulative OOP branch D+DP route evidence is 151/178, with 27 pending. No probes, differential invocations, fixtures, acceptance closures, or clean-suite credit. Published exact-tree mirror 8234528b39bef4d44128f210b612cffd38dcbf02 on kerryhigh/zzt-port main; GitHub connector confirmed five changed blobs.",
+      "2026-12-01 E2-05: mapped five more OopExecute routes from existing OOPCHAR and OOPFLOW direct Pascal/production outputs. The shared branch-map note now has 79 rows; cumulative D+DP route evidence is 156/178 OOP branches, with 22 pending. No new probe, comparison, fixture, acceptance closure, or clean-suite credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -21204,6 +21205,37 @@
       "published_tree_sha": "9cce7e2500b0aa252cbdba3e9dac33bb2d594b7a",
       "remote_parent": "12ecdf2db3f7ebcbb33ca4a3d950206380316fe1",
       "remote_blob_fetch_verified": true
+    },
+    "e2_05_oop_subroutine_branch_map_interpreter_extension": {
+      "date": "2026-12-01",
+      "blocker": "E2-05",
+      "result": "mapped_five_existing_direct_pascal_production_routes",
+      "evidence_class": "S+D+DP",
+      "source_file": "third_party/reconstruction-of-zzt/SRC/OOP.PAS",
+      "source_sha256": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+      "mapped_branch_rows_added": 5,
+      "mapped_branch_ids_added": [
+        "E2-05-BR-OOP-0597",
+        "E2-05-BR-OOP-0605",
+        "E2-05-BR-OOP-0817",
+        "E2-05-BR-OOP-0825",
+        "E2-05-BR-OOP-0828"
+      ],
+      "cumulative_rows_in_evidence_note": 79,
+      "cumulative_oop_branch_rows_with_D_DP": 156,
+      "executable_oop_branch_rows_total": 178,
+      "executable_oop_branch_rows_without_D_DP": 22,
+      "routes": "OopExecute # dispatch/nonempty command, NUL termination and instruction position, blocked #GO retry flag.",
+      "new_pascal_sessions": 0,
+      "new_production_differential_invocations": 0,
+      "runtime_suite_rerun": false,
+      "clean_suite_rerun": false,
+      "integrated_fixtures_added_or_rerun": 0,
+      "acceptance_ids_added_or_closed": [],
+      "blocker_closed": false,
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md",
+      "updater": "tools/compatibility/apply_oop_existing_subroutine_branch_map.py",
+      "recorded_against_local_revision": "df30109"
     }
   }
 }

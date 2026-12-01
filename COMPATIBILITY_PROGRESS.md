@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **18**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **841**; explicitly excluded adapter/presentation entries: **76**.
+- Unclassified source inventory entries: **836**; explicitly excluded adapter/presentation entries: **76**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -86,7 +86,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 62 | 5 | 156 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 368 | 47 | 576 |
+| Pascal branch sites | 991 | 373 | 47 | 571 |
 | OOP words and aliases | 122 | 110 | 12 | 0 |
 | OOP parser error paths | 9 | 9 | 0 | 0 |
 | Serialized fields | 87 | 0 | 0 | 87 |
@@ -94,10 +94,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **841**; explicitly excluded: **76**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **836**; explicitly excluded: **76**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - E2-05 finite OOP token/error inventory: 122 token rows include 42 normalized element names, 12 explicit empty-name element exclusions, 7 colors, and 3 special #BIND selectors. All 9 OopError call sites are enumerated; 0 still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is S+D+DP+P; direct differential passed (1/1 SELF cases, 3/3 fields). This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).
 - E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): 122/122 token rows have both D and DP; 122/122 have S source mapping; 7/122 have P production-only regression evidence; 6/6 alias groups have both D and DP; 9/9 parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.
-- E2-05 OOP executable Pascal branch inventory: **151/178** source branch rows have direct-Pascal plus production-comparison evidence; 27 executable rows still lack D+DP mapping; 7 comment/string rows are excluded. A mapped row records exercised route evidence, not exhaustive truth-table coverage for every compound predicate.
+- E2-05 OOP executable Pascal branch inventory: **156/178** source branch rows have direct-Pascal plus production-comparison evidence; 22 executable rows still lack D+DP mapping; 7 comment/string rows are excluded. A mapped row records exercised route evidence, not exhaustive truth-table coverage for every compound predicate.
 - Pascal branch lexical audit: **954** executable branch lines; **37** frozen non-code branch records excluded (comments: 29; string literals: 8); unclassified: **0**; excluded without a comment/string token: **0**; missing executable records: **0**; duplicate locations: **0**. This is source inventory accounting, not gameplay coverage.
 
 ## Per-cycle integrated replay
@@ -524,7 +524,6 @@ Total unclassified source inventory entries: **841**; explicitly excluded: **76*
 
 ## Recent progress (latest 8 recorded entries)
 
-- E2-05 OOP #ZAP/#RESTORE: direct Turbo Pascal and production matched 2/2 checkpoints and 116/116 fields, including the one-marker-per-#ZAP quirk and #RESTORE scan. Runtime suite exit 0; inventory is 121/122 OOP rows with D+DP and only THROWSTAR pending. No acceptance closure, integrated fixture, or clean-suite credit. Published exact-tree mirror 4286868a634d2b67b11d234f1cec7e5013962051 on kerryhigh/zzt-port main.
 - E2-05 #THROWSTAR: a fresh direct Turbo Pascal and production differential through the real OOP dispatcher and BoardShoot matched 3/3 empty/water/solid cases and 63/63 fields; runtime suite exit 0. All 122/122 frozen OOP token rows now have S and D/DP evidence; E2-05 remains open for broader parser/interaction and integrated replay requirements. No acceptance closure, E2-10 fixture credit, or clean-suite credit.
 - 2026-12-01 E2-05 status: AC001 and AC004 complete; AC002, AC003, and AC005 partial. The audit covers 122/122 token rows, 6/6 aliases, and 9/9 error paths with D/DP; the OOP branch inventory still has 177 executable rows unclassified. Reused E2-10-F04: six cycles, 12 checkpoints, 41,904/41,904 fields. Focused #THROWSTAR rerun: 3/3 cases, 63/63 fields; runtime suite exit 0. E2-05 remains open.
 - 2026-12-01 E2-05: fresh direct Pascal/production direction rerun passed 28/28 cases and 420/420 fields; mapped 15 OopParseDirection source branch rows. OOP branch inventory is 16/185 D+DP with 162 executable rows still unclassified. Runtime suite exit 0; no new acceptance ID, integrated fixture, or blocker closure.
@@ -532,6 +531,7 @@ Total unclassified source inventory entries: **841**; explicitly excluded: **76*
 - 2026-12-01 E2-05: mapped 49 frozen OOP command-dispatch and internal branch rows to already-passing direct Pascal/production evidence. 77/178 executable OOP branch rows now have D+DP route evidence; 101 remain without it. This metadata-only cross-reference added zero probe sessions, differential invocations, integrated fixtures, acceptance cases, or blocker closures. E2-05 remains open. Published as GitHub mirror 8a1cc0261c3175465d66c089103abde101010d24 in kerryhigh/zzt-port; fetch verified all five changed blobs and the exact local tree.
 - 2026-12-01 E2-05: mapped 68 frozen OOP subroutine and interpreter branch rows from prior direct Pascal/production evidence; 145/178 executable OOP branch rows now have D+DP route evidence and 33 remain without it. Pinned OOPANY and BINDPROBE direct outputs. No Pascal sessions, differential invocations, integrated fixtures, acceptance closures, or clean-suite credit. E2-05 remains open. Published exact-tree mirror 9846ed52cc1d5cd4b5c04efc7461b4c2dadc311b on kerryhigh/zzt-port main; fetched all eight changed blobs through the GitHub integration.
 - 2026-12-01 E2-05: mapped six additional OOP color-search and interpreter entry branches from existing direct Pascal/production evidence. The branch-map note now covers 74 frozen rows; cumulative OOP branch D+DP route evidence is 151/178, with 27 pending. No probes, differential invocations, fixtures, acceptance closures, or clean-suite credit. Published exact-tree mirror 8234528b39bef4d44128f210b612cffd38dcbf02 on kerryhigh/zzt-port main; GitHub connector confirmed five changed blobs.
+- 2026-12-01 E2-05: mapped five more OopExecute routes from existing OOPCHAR and OOPFLOW direct Pascal/production outputs. The shared branch-map note now has 79 rows; cumulative D+DP route evidence is 156/178 OOP branches, with 22 pending. No new probe, comparison, fixture, acceptance closure, or clean-suite credit.
 
 ## Latest E2-04 focused follow-ups
 

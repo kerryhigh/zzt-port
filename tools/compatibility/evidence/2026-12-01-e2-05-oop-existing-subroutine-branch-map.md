@@ -2,7 +2,7 @@
 
 ## Scope and result
 
-This cross-reference adds **74 `S+D+DP` route records** to already-frozen
+This cross-reference adds **79 `S+D+DP` route records** to already-frozen
 `E2-05-BR-OOP-*` branch rows. It reuses retained direct compiled-Pascal
 outputs and previously passing production differentials. It adds no Pascal
 session, production differential invocation, acceptance case, integrated
@@ -31,11 +31,14 @@ route result, and limitation. The updater is
 | `OopPlaceTile`: 411, 413, 430 | `OOPPUT.PAS`, `OOPCHG.PAS` | Static SOLID replacement and its fixed color. These fixtures take the `Cycle < 0` route; dynamic-element stat allocation and player-target protection are not separately targeted. |
 | `OopCheckCondition`: 449, 452, 454, 456, 459, 461, 462; `OopExecute`: 643 | `OOPIFPRB.PAS` and `OOPANYPRB.PAS` | Recursive `NOT`, `ALLIGNED`, `CONTACT`, `BLOCKED`, `ENERGIZED`, `ANY`, valid tile parsing, and true/false `#IF` outcomes. Results expose the following command's effect; the internal Boolean/source association is S-derived. |
 | `OopSend`: 497, 507, 508, 509; `OopExecute`: 731, 812 | `OOPSEND.PAS` | Positive/negative lock behavior, label search, self/cross-object target outcomes, parsed `#SEND`, and both `lineFinished` outcomes. |
+| `OopExecute`: 597, 605 | `OOPCHAR.PAS` | Eight direct `#CHAR` scripts take `#` command dispatch and nonempty command-word routes. |
 | `OopExecute`: 609, 612, 622, 625 | `OOPFLOW.PAS` | Blocked and open destinations for both `#GO` and `#TRY`. |
 | `OopExecute`: 647 | `OOPSHOOT.PAS` | Successful and blocked `#SHOOT` dispatch. The production harness controls the `BoardShoot` result, so it does not independently verify that routine. |
 | `OopExecute`: 652 | `OOPTHRW.PAS` | `#THROWSTAR` against Empty, Water, and Solid through the actual production `BoardShoot` and stat-add path; deterministic drawing is supplied by the harness. |
 | `OopExecute`: 706, 716, 717 | `OOPZR.PAS` | The first-marker `#ZAP` behavior and the repeated `#RESTORE` search/loop, including all captured object-code bytes. |
 | `OopExecute`: 553, 560, 561, 567 | `OOPZR.PAS` | Interpreter repeat body; after `#IDLE`, the second call skips colon-prefixed labels and an apostrophe-prefixed comment. Other entry classes and slash/question movement remain pending. |
+| `OopExecute`: 817, 828 | `OOPCHAR.PAS` | The no-`#END` scripts end after CR, read NUL, and report the passed instruction position as `-1`. |
+| `OopExecute`: 825 | `OOPFLOW.PAS` | A blocked `#GO` sets `repeatInsNextTick` and rewinds to the instruction start. |
 | `OopExecute`: 734, 855 | `OOPBD.PAS`, `OOPERR.PAS` | Successful `#BECOME` replacement and invalid-tile error route, including actual stat removal before replacement. |
 | `OopExecute`: 752 | `OOPPUT.PAS` | In-bounds `#PUT` to an empty/walkable tile. A blocked-target push route is not covered by this fixture. |
 | `OopExecute`: 802, 805 | `OOPERR.PAS` | Unknown command fails implicit send and reaches `Bad command`; a successful implicit-label fallback is not covered. |
@@ -63,5 +66,5 @@ and the controlled `#SHOOT` harness.
 The production-capture hashes come from earlier recorded builds; they are not
 new builds made by this mapping pass. No reference gameplay semantics or
 oracle outputs were changed. No clean verification suite or E2-10 replay was
-run for this metadata-only reuse. E2-05 remains open, and the remaining 27
+run for this metadata-only reuse. E2-05 remains open, and the remaining 22
 OOP branch rows without direct-differential route evidence stay pending.

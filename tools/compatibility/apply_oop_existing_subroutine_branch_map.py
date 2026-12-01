@@ -101,6 +101,14 @@ GROUPS = {
         "captures": ["label_62716"], "cases": (11, 11), "fields": (121, 121),
         "scope": "Both blocked/open target outcomes for GO and TRY through OopExecute.",
     },
+    "char": {
+        "probe": "OOPCHAR.PAS", "comparator": "compare-oop-char.js",
+        "output": "2026-12-01-e2-05-oop-char.out",
+        "note": "2026-12-01-e2-05-oop-command-cross-reference.md",
+        "subset": "eight direct #CHAR values, including signed extremes and the no-#END termination path",
+        "captures": ["label_62716"], "cases": (8, 8), "fields": (32, 32),
+        "scope": "Captures glyph, Cycle, and passed instruction position; same-line #CYCLE remains skipped by the original parser behavior.",
+    },
     "shoot": {
         "probe": "OOPSHOOT.PAS", "comparator": "compare-oop-shoot.js",
         "output": "2026-12-01-e2-05-oop-shoot.out",
@@ -219,6 +227,8 @@ ROUTES = {
     560: (["zap_restore"], "After #IDLE, OOPZR resumes at colon-prefixed labels and takes the label-skip loop."),
     561: (["zap_restore"], "OOPZR skips each colon-prefixed line through its CR terminator."),
     567: (["zap_restore"], "OOPZR's apostrophe-prefixed FOO line takes the comment-skip route."),
+    597: (["char"], "OOPCHAR scripts enter the # command dispatch branch."),
+    605: (["char"], "Each OOPCHAR case dispatches a nonempty command word."),
     609: (["flow"], "#GO blocked and open target checks."),
     612: (["flow"], "#GO open movement and blocked continuation routes."),
     622: (["flow"], "#TRY blocked and open target checks."),
@@ -235,6 +245,9 @@ ROUTES = {
     802: (["errors"], "Unknown command falls through to an unsuccessful implicit OopSend; successful implicit-label fallback is not covered."),
     805: (["errors"], "Unknown command without ':' reaches the Bad command error route."),
     812: (["send"], "Parsed #SEND captures both lineFinished false (self-send) and true (cross-object continuation) routes."),
+    817: (["char"], "OOPCHAR scripts end after a CR without #END; the next instruction read sees NUL."),
+    825: (["flow"], "Blocked #GO sets repeatInsNextTick and takes the instruction-position rewind route."),
+    828: (["char"], "End-of-script NUL sets the passed instruction position to -1 in OOPCHAR cases."),
     855: (["become_die"], "Successful #BECOME reaches stat removal/replacement."),
 }
 
@@ -272,8 +285,8 @@ def main() -> None:
         for row in rows
         if row["source_location"].startswith(f"{OOP_SOURCE}:")
     }
-    if len(ROUTES) != 74:
-        raise SystemExit(f"Expected 74 frozen branch routes, got {len(ROUTES)}")
+    if len(ROUTES) != 79:
+        raise SystemExit(f"Expected 79 frozen branch routes, got {len(ROUTES)}")
 
     already_mapped = 0
     newly_mapped = 0

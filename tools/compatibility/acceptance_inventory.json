@@ -33711,9 +33711,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:597",
         "source_text": "end else if OopChar = '#' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: OOPCHAR scripts enter the # command dispatch branch. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+            "size_bytes": 94,
+            "sha256": "aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e",
+            "retained_in_repository": true,
+            "case_subset": "eight direct #CHAR values, including signed extremes and the no-#END termination path",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "OOPCHAR scripts enter the # command dispatch branch.",
+          "evidence_groups": [
+            {
+              "group": "char",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 8,
+              "cases_total": 8,
+              "scope": "Captures glyph, Cycle, and passed instruction position; same-line #CYCLE remains skipped by the original parser behavior.",
+              "fields_matched": 32,
+              "fields_total": 32
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0600",
@@ -33797,9 +33842,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:605",
         "source_text": "if Length(OopWord) <> 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Each OOPCHAR case dispatches a nonempty command word. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+            "size_bytes": 94,
+            "sha256": "aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e",
+            "retained_in_repository": true,
+            "case_subset": "eight direct #CHAR values, including signed extremes and the no-#END termination path",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "Each OOPCHAR case dispatches a nonempty command word.",
+          "evidence_groups": [
+            {
+              "group": "char",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 8,
+              "cases_total": 8,
+              "scope": "Captures glyph, Cycle, and passed instruction position; same-line #CYCLE remains skipped by the original parser behavior.",
+              "fields_matched": 32,
+              "fields_total": 32
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0606",
@@ -37672,9 +37762,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:817",
         "source_text": "end else if OopChar = #0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: OOPCHAR scripts end after a CR without #END; the next instruction read sees NUL. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+            "size_bytes": 94,
+            "sha256": "aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e",
+            "retained_in_repository": true,
+            "case_subset": "eight direct #CHAR values, including signed extremes and the no-#END termination path",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "OOPCHAR scripts end after a CR without #END; the next instruction read sees NUL.",
+          "evidence_groups": [
+            {
+              "group": "char",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 8,
+              "cases_total": 8,
+              "scope": "Captures glyph, Cycle, and passed instruction position; same-line #CYCLE remains skipped by the original parser behavior.",
+              "fields_matched": 32,
+              "fields_total": 32
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0825",
@@ -37686,9 +37821,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:825",
         "source_text": "if repeatInsNextTick then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Blocked #GO sets repeatInsNextTick and takes the instruction-position rewind route. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+            "size_bytes": 306,
+            "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-11; flow, blocked/open GO and TRY",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "Blocked #GO sets repeatInsNextTick and takes the instruction-position rewind route.",
+          "evidence_groups": [
+            {
+              "group": "flow",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 11,
+              "cases_total": 11,
+              "scope": "Both blocked/open target outcomes for GO and TRY through OopExecute.",
+              "fields_matched": 121,
+              "fields_total": 121
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0828",
@@ -37700,9 +37880,54 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:828",
         "source_text": "if OopChar = #0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: End-of-script NUL sets the passed instruction position to -1 in OOPCHAR cases. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+            "size_bytes": 94,
+            "sha256": "aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e",
+            "retained_in_repository": true,
+            "case_subset": "eight direct #CHAR values, including signed extremes and the no-#END termination path",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "End-of-script NUL sets the passed instruction position to -1 in OOPCHAR cases.",
+          "evidence_groups": [
+            {
+              "group": "char",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 8,
+              "cases_total": 8,
+              "scope": "Captures glyph, Cycle, and passed instruction position; same-line #CYCLE remains skipped by the original parser behavior.",
+              "fields_matched": 32,
+              "fields_total": 32
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0831",
