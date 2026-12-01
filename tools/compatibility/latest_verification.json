@@ -19092,6 +19092,167 @@
           "E2-05-AC002",
           "E2-05-AC003"
         ]
+      },
+      {
+        "date": "2026-12-01",
+        "blocker": "E2-08",
+        "evidence_class": "D+DP+S+P",
+        "result": "passed",
+        "related_acceptance_cases": [
+          "E2-08-AC003"
+        ],
+        "source_revision": "6e2cdaa8bf96862946e76a6c608df3366a9354cc",
+        "source_tree_sha": "efb32b27165832f2abca6d1b12723890782e6915",
+        "oracle_source_revision": "6e2cdaa8bf96862946e76a6c608df3366a9354cc",
+        "oracle_source_tree_sha": "efb32b27165832f2abca6d1b12723890782e6915",
+        "source_hashes": {
+          "reference_OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+          "SNDPRB.PAS": "64D251E2CBB4F672A05C9E161FC21894402EE190CBB47543DD70F988516DE020",
+          "compare-sound-parse.js": "FEEEEC56879A4743A5467559655B8CA11E776E29EABAFC6B960FAEBDD9C2C798",
+          "production_zoo_sound.c": "8DC9F81CA347EBD9899707974578DF5AB784C792C737A0F26302DE477C5F2115",
+          "runtime_sound_parse.c": "D078719A6DC6855551A1C089C298A49BE7C16F880504EFB2FF091088D86A6E65",
+          "OOPPLAY.PAS": "505B8CF5DCA86D1B55C69E85CFDB3E22515CDB1DEC2A45BBCAC3F2C117BDACA5",
+          "compare-oop-play.js": "14A3D2AF8ADBFC9552279D4B9CB2CDEA6DD8007C6BC9A9E5F9C7CA169C72070F",
+          "production_oop_label.c": "7A9672DC5344E9575B7214BCF3355F9C2553E07EB96EB007E681CF520A047A16",
+          "runtime_run.js": "4EA716194F3C4FC6B61815C6F32D4134DBAC13CC880E6A82A84D5D625FBB4084",
+          "SNDPRB.OUT": "09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367",
+          "OOPPLAY.OUT": "FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93",
+          "sound_parse.wasm": "0AAE239CD9A18C81B969A36CF042F761EACB14FA6EFD69CFAE4437FF572EDC35",
+          "oop_label.wasm": "94EDA39ACF3C27BB736A0092A4B74CF421A855044DF6FFA348EE8062E6C0A09C",
+          "TPC.EXE": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "DOSBox-X": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7",
+          "android_ndk": "27.2.12479018; Clang 18.0.3"
+        },
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md",
+        "id": "2026-12-01-e2-08-sound-parse-255-byte-overflow",
+        "routine": "SOUNDS.PAS::SoundParse 128-note string[255] result boundary",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "tools/pascal-compat/SNDPRB.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 28,
+        "cases_total": 28,
+        "input_bytes_staged": 413,
+        "result_lengths_matched": 28,
+        "output_bytes_matched": 637,
+        "compared_fields": 665,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by -SoundParseOnly",
+        "runtime_suite_exit_code": 0,
+        "pre_fix_differential": {
+          "case": 28,
+          "production_length": 254,
+          "pascal_length": 255,
+          "resolved": true
+        },
+        "production_regression": {
+          "path": "tools/runtime-compat/sound_parse.c::run_sound_parse_checks",
+          "returned_length": 255,
+          "final_tone_byte": 48,
+          "out_of_capacity_sentinel_preserved": true
+        },
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out",
+          "bytes": 3081,
+          "sha256": "09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367",
+          "retained": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/sound_parse.wasm",
+          "bytes": 2152,
+          "sha256": "0AAE239CD9A18C81B969A36CF042F761EACB14FA6EFD69CFAE4437FF572EDC35",
+          "retained": false
+        },
+        "remaining_limitation": "Arbitrary bytes after embedded NUL and broader producer ordering/timer matrices remain open; no sound hardware output was tested."
+      },
+      {
+        "date": "2026-12-01",
+        "blocker": "E2-08",
+        "evidence_class": "D+DP+P",
+        "result": "passed",
+        "related_acceptance_cases": [
+          "E2-08-AC003"
+        ],
+        "source_revision": "6e2cdaa8bf96862946e76a6c608df3366a9354cc",
+        "source_tree_sha": "efb32b27165832f2abca6d1b12723890782e6915",
+        "oracle_source_revision": "6e2cdaa8bf96862946e76a6c608df3366a9354cc",
+        "oracle_source_tree_sha": "efb32b27165832f2abca6d1b12723890782e6915",
+        "source_hashes": {
+          "reference_OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+          "SNDPRB.PAS": "64D251E2CBB4F672A05C9E161FC21894402EE190CBB47543DD70F988516DE020",
+          "compare-sound-parse.js": "FEEEEC56879A4743A5467559655B8CA11E776E29EABAFC6B960FAEBDD9C2C798",
+          "production_zoo_sound.c": "8DC9F81CA347EBD9899707974578DF5AB784C792C737A0F26302DE477C5F2115",
+          "runtime_sound_parse.c": "D078719A6DC6855551A1C089C298A49BE7C16F880504EFB2FF091088D86A6E65",
+          "OOPPLAY.PAS": "505B8CF5DCA86D1B55C69E85CFDB3E22515CDB1DEC2A45BBCAC3F2C117BDACA5",
+          "compare-oop-play.js": "14A3D2AF8ADBFC9552279D4B9CB2CDEA6DD8007C6BC9A9E5F9C7CA169C72070F",
+          "production_oop_label.c": "7A9672DC5344E9575B7214BCF3355F9C2553E07EB96EB007E681CF520A047A16",
+          "runtime_run.js": "4EA716194F3C4FC6B61815C6F32D4134DBAC13CC880E6A82A84D5D625FBB4084",
+          "SNDPRB.OUT": "09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367",
+          "OOPPLAY.OUT": "FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93",
+          "sound_parse.wasm": "0AAE239CD9A18C81B969A36CF042F761EACB14FA6EFD69CFAE4437FF572EDC35",
+          "oop_label.wasm": "94EDA39ACF3C27BB736A0092A4B74CF421A855044DF6FFA348EE8062E6C0A09C",
+          "TPC.EXE": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "DOSBox-X": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7",
+          "android_ndk": "27.2.12479018; Clang 18.0.3"
+        },
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md",
+        "id": "2026-12-01-e2-08-oop-play-128-note-boundary",
+        "routine": "OopExecute #PLAY through real SoundParse and SoundQueue",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "tools/pascal-compat/OOPPLAY.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 6,
+        "cases_total": 6,
+        "fields_matched": 337,
+        "fields_total": 337,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by -SoundPlayOnly",
+        "runtime_suite_exit_code": 0,
+        "production_regression": "128-note #PLAY queues 255 bytes, retains the unmatched tone byte, leaves #CYCLE at 7, and does not touch byte 256.",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out",
+          "bytes": 832,
+          "sha256": "FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93",
+          "retained": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 72138,
+          "sha256": "94EDA39ACF3C27BB736A0092A4B74CF421A855044DF6FFA348EE8062E6C0A09C",
+          "retained": false
+        },
+        "remaining_limitation": "This is a single long-tune boundary route; gameplay-wide sound producer ordering and timer behavior remain open."
       }
     ],
     "clean_verification_runs": [
@@ -19271,7 +19432,8 @@
       "2026-12-01 E2-05 OopExecute script entry: one fresh direct Turbo Pascal probe and one production differential matched 5/5 cases and 55/55 fields. Mapped nine frozen branch rows; executable OOP D+DP route evidence is now 170/178, with 8 pending. Runtime suite exited 0. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit; E2-05 remains open.",
       "2026-12-01 E2-05 OOP text-window dispatch: a fresh direct Turbo Pascal probe and production differential matched 7/7 cases and 756/756 fields; mapped eight frozen OOP branch rows. Runtime suite exited 0; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. Published in the ordered eight-checkpoint sync to kerryhigh/zzt-port main as 92219294314af96b8f6f28d03afc28d4da76eef3; remote tree and changed blob SHAs match local, and the pinned evidence was fetched through GitHub. E2-05 remains open.",
       "2026-12-01 E2-05 AC005: closed the finite OOP source-route gate after the updated audit passed: 122/122 token rows, 6/6 alias groups, 9/9 OopError paths, and 178/178 executable branch sites with D+DP; seven comment/string records are excluded. Reused direct Pascal/production evidence, including the OOPWIN probe; no new Pascal sessions, differential invocations, fixtures, or release-blocker closure. AC002/AC003 remain partial and E2-05 remains open. Evidence: tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md.",
-      "2026-12-01: direct compiled-Pascal OopExecute #SHOOT through real BoardShoot matched 4/4 Empty/Water/Solid/Breakable cases and 248/248 state fields; runtime suite passed. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure added."
+      "2026-12-01: direct compiled-Pascal OopExecute #SHOOT through real BoardShoot matched 4/4 Empty/Water/Solid/Breakable cases and 248/248 state fields; runtime suite passed. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure added.",
+      "2026-12-01 E2-08: direct Pascal exposed and resolved the 128-note SoundParse 254/255-byte mismatch; parser matrix now passes 28/28 cases and 637/637 output bytes. Actual OopExecute #PLAY-to-SoundQueue matrix passes 6/6 cases and 337/337 fields. Both focused runtime suites exit 0. No acceptance IDs, clean-suite/integrated-fixture credit, or blocker closure added."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -19363,7 +19525,7 @@
       "new_runtime_suite_runs": 0,
       "acceptance_ids_added": [],
       "blocker_closed": false,
-      "limitation": "This records routine-to-shared-engine mapping and explicit hardware-adapter scope using existing evidence plus the focused SoundClearQueue differential. Broader SoundParse branches and gameplay-wide sound event ordering remain open; device output is not compared.",
+      "limitation": "This records routine-to-shared-engine mapping and explicit hardware-adapter scope using existing evidence plus the focused SoundClearQueue differential. The 128-note 255-byte SoundParse boundary now has direct D/DP evidence; arbitrary bytes after embedded NUL and gameplay-wide sound event ordering remain open. Device output is not compared.",
       "source_inventory_reaudit": {
         "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
         "exit_code": 0,
@@ -21989,6 +22151,68 @@
       "acceptance_status_changed": false,
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md",
       "scope_note": "Supplemental to the earlier sound-only #SHOOT comparison, whose production BoardShoot result was controlled. The new differential compares actual production projectile, damage, and sound-queue outcomes. E2-08-AC003 remains partial because other producers and ordering/timer behavior remain outstanding."
+    },
+    "e2_08_sound_parse_255_byte_overflow_differential": {
+      "date": "2026-12-01",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed_after_resolving_254_vs_255_byte_mismatch",
+      "evidence_class": "D+DP+S+P",
+      "direct_pascal_probe": "tools/pascal-compat/SNDPRB.PAS",
+      "direct_comparator": "tools/pascal-compat/compare-sound-parse.js",
+      "production_parser": "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse",
+      "cases_matched": 28,
+      "cases_total": 28,
+      "input_bytes_staged": 413,
+      "output_lengths_matched": 28,
+      "output_bytes_matched": 637,
+      "compared_fields": 665,
+      "overflow_case": {
+        "input": "128 C notes",
+        "pascal_output_length": 255,
+        "pascal_output_tail": [
+          48,
+          1,
+          48
+        ],
+        "pre_fix_production_output_length": 254,
+        "post_fix_production_output_length": 255,
+        "out_of_capacity_write": false
+      },
+      "runtime_suite_exit_code": 0,
+      "evidence_output": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out",
+      "evidence_output_sha256": "09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367",
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "acceptance_status_changed": false,
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md",
+      "remaining_scope": "Arbitrary bytes after embedded NUL, broader gameplay sound producer ordering, and duration/stop matrices remain open."
+    },
+    "e2_08_oop_play_128_note_boundary_differential": {
+      "date": "2026-12-01",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed_direct_OopExecute_sound_queue_differential",
+      "evidence_class": "D+DP+P",
+      "direct_pascal_probe": "tools/pascal-compat/OOPPLAY.PAS",
+      "direct_comparator": "tools/pascal-compat/compare-oop-play.js",
+      "production_path": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+      ],
+      "cases_matched": 6,
+      "cases_total": 6,
+      "fields_matched": 337,
+      "fields_total": 337,
+      "128_note_queue_length": 255,
+      "128_note_last_queue_byte": 48,
+      "runtime_suite_exit_code": 0,
+      "runtime_assertion": "real OopExecute #PLAY parser and queue retain 127 complete note pairs plus final tone, leave following #CYCLE at 7, and never touch byte 256",
+      "evidence_output": "tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out",
+      "evidence_output_sha256": "FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93",
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "acceptance_status_changed": false,
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md"
     }
   }
 }

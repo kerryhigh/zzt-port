@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const lines = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-const caseCount = 27;
+const caseCount = 28;
 if (lines.length !== caseCount) {
   throw new Error(`Turbo Pascal SoundParse output should contain ${caseCount} rows; got ${lines.length}`);
 }

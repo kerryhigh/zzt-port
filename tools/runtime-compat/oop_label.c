@@ -92,7 +92,7 @@ static char oop_window_dispatch_lines[4][51];
 static char *oop_window_dispatch_line_ptrs[4];
 static int16_t oop_value_position_result;
 static int16_t oop_line_position_result;
-static int32_t oop_play_sound_outputs[5 * 265];
+static int32_t oop_play_sound_outputs[6 * 265];
 static int32_t oop_shoot_sound_outputs[2 * 265];
 static int16_t direction_random_values[4];
 static int direction_random_count;
@@ -2098,6 +2098,9 @@ static int32_t run_oop_play_sound_case(int case_id, const char *source,
 
 int32_t run_oop_play_sound_checks(void) {
 	static const uint8_t active_buffer[] = {0x30, 1, 0x32, 1, 0x34, 1, 0x36, 1};
+	static const char play_prefix[] = "#PLAY ";
+	static const char play_suffix[] = "\r#CYCLE 7\r#END\r";
+	static char overflow_source[160];
 	static const char *sources[] = {
 		"#PLAY CDE\r#CYCLE 7\r#END\r",
 		"#PLAY \r#CYCLE 7\r#END\r",
@@ -2106,6 +2109,7 @@ int32_t run_oop_play_sound_checks(void) {
 		"#PLAY CDE\r#CYCLE 3\r"
 	};
 	int32_t result;
+	int i;
 	result = run_oop_play_sound_case(0, sources[0], -1, false, 0, 0, NULL, 0, false);
 	if (result) return 10 + result;
 	result = run_oop_play_sound_case(1, sources[1], -1, false, 0, 0, NULL, 0, false);
@@ -2117,6 +2121,18 @@ int32_t run_oop_play_sound_checks(void) {
 	if (result) return 40 + result;
 	result = run_oop_play_sound_case(4, sources[4], -1, false, 0, 0, NULL, 0, true);
 	if (result) return 50 + result;
+	memcpy(overflow_source, play_prefix, sizeof(play_prefix) - 1);
+	memset(overflow_source + sizeof(play_prefix) - 1, 'C', 128);
+	memcpy(overflow_source + sizeof(play_prefix) - 1 + 128, play_suffix, sizeof(play_suffix));
+	result = run_oop_play_sound_case(5, overflow_source, -1, false, 0, 0, NULL, 0, false);
+	if (result) return 60 + result;
+	if (oop_play_sound_outputs[5 * 265 + 2] != 7
+		|| oop_play_sound_outputs[5 * 265 + 7] != 255
+		|| oop_play_sound_outputs[5 * 265 + 10 + 254] != 48) return 66;
+	for (i = 0; i < 127; i++) {
+		if (oop_play_sound_outputs[5 * 265 + 10 + i * 2] != 48
+			|| oop_play_sound_outputs[5 * 265 + 10 + i * 2 + 1] != 1) return 67;
+	}
 	return 0;
 }
 

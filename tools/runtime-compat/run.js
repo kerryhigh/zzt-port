@@ -401,7 +401,7 @@ function pascalSoundParse(input) {
 
   const oopPlaySoundResult = oopInstance.exports.run_oop_play_sound_checks();
   if (oopPlaySoundResult !== 0) throw new Error(`OOP PLAY sound path check returned ${oopPlaySoundResult}`);
-  console.log('ZZT-OOP PLAY sound producer: normal, empty, sequential append, active queue trim, and blocked cases captured');
+  console.log('ZZT-OOP PLAY sound producer: normal, empty, append, trim, blocked, and 128-note short-string boundary captured');
 
   const oopShootSoundResult = oopInstance.exports.run_oop_shoot_sound_checks();
   if (oopShootSoundResult !== 0) throw new Error(`OOP SHOOT sound path check returned ${oopShootSoundResult}`);

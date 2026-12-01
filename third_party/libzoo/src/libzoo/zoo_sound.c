@@ -158,10 +158,16 @@ int16_t zoo_sound_parse(const char *input, uint8_t *output, int16_t out_max) {
 	int16_t note_tone;
 	int16_t inpos;
 	int16_t outpos = 0;
+	int16_t output_limit = out_max;
+
+	// Turbo Pascal's string result is capped at 255 data bytes. In the 128-note
+	// overflow case it retains the last tone byte but truncates its duration.
+	// Model that observable result without writing beyond the caller's buffer.
+	if (output_limit > 255) output_limit = 255;
+	if (output_limit < 0) output_limit = 0;
 
 	for (inpos = 0; inpos < strlen(input); inpos++) {
-		// check for overflow
-		if ((outpos + 2) >= out_max) break;
+		if (outpos >= output_limit) break;
 
 		note_tone = -1;
 		switch (zoo_toupper(input[inpos])) {
@@ -191,12 +197,12 @@ int16_t zoo_sound_parse(const char *input, uint8_t *output, int16_t out_max) {
 				}
 
 				output[outpos++] = (uint8_t)(note_octave * 0x10 + note_tone);
-				output[outpos++] = (uint8_t)note_duration;
+				if (outpos < output_limit) output[outpos++] = (uint8_t)note_duration;
 			} break;
 
 			case 'X': {
 				output[outpos++] = 0;
-				output[outpos++] = (uint8_t)note_duration;
+				if (outpos < output_limit) output[outpos++] = (uint8_t)note_duration;
 			} break;
 
 			case '0':
@@ -209,7 +215,7 @@ int16_t zoo_sound_parse(const char *input, uint8_t *output, int16_t out_max) {
 			case '8':
 			case '9': {
 				output[outpos++] = input[inpos] + 0xF0 - '0';
-				output[outpos++] = (uint8_t)note_duration;
+				if (outpos < output_limit) output[outpos++] = (uint8_t)note_duration;
 			} break;
 		}
 	}

@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const lines = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-const caseCount = 5;
+const caseCount = 6;
 const stride = 265;
 if (lines.length !== caseCount) {
   throw new Error(`Turbo Pascal OOP PLAY output should contain ${caseCount} rows; got ${lines.length}`);
@@ -56,7 +56,7 @@ if (lines.length !== caseCount) {
     }
   }
 
-  console.log(`Direct Turbo Pascal versus production OOP PLAY sound path: ${caseCount}/${caseCount} cases and ${comparedFields}/${comparedFields} state/queue fields match (normal, empty, sequential append, active-buffer trim, blocked queue).`);
+  console.log(`Direct Turbo Pascal versus production OOP PLAY sound path: ${caseCount}/${caseCount} cases and ${comparedFields}/${comparedFields} state/queue fields match (normal, empty, sequential append, active-buffer trim, blocked queue, and the 128-note short-string boundary).`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

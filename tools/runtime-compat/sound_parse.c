@@ -43,10 +43,22 @@ int run_sound_parse_checks(void) {
 	static const uint8_t b_sharp[] = {60, 1};
 	static const uint8_t long_dotted[] = {48, 198};
 	static const uint8_t overflow_dotted[] = {48, 220};
+	char overflow_input[129];
+	uint8_t overflow_output[256];
+	int16_t overflow_len;
+	int16_t i;
 
 	if (!matches("C!", c_flat, sizeof(c_flat))) return 1;
 	if (!matches("B#", b_sharp, sizeof(b_sharp))) return 2;
 	if (!matches("Q..........C", long_dotted, sizeof(long_dotted))) return 3;
 	if (!matches("W....................C", overflow_dotted, sizeof(overflow_dotted))) return 4;
+	for (i = 0; i < 128; i++) overflow_input[i] = 'C';
+	overflow_input[128] = '\0';
+	for (i = 0; i < (int16_t)sizeof(overflow_output); i++) overflow_output[i] = 0xA5;
+	overflow_len = zoo_sound_parse(overflow_input, overflow_output, sizeof(overflow_output));
+	if (overflow_len != 255 || overflow_output[254] != 48 || overflow_output[255] != 0xA5) return 5;
+	for (i = 0; i < 127; i++) {
+		if (overflow_output[i * 2] != 48 || overflow_output[i * 2 + 1] != 1) return 6;
+	}
 	return 0;
 }
