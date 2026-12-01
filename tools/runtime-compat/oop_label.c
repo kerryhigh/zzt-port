@@ -71,6 +71,7 @@ static int16_t oop_char_outputs[8 * 4];
 static int16_t oop_put_outputs[8 * 10];
 static int16_t oop_place_tile_outputs[261 * 8];
 static int16_t oop_restart_label_outputs[2 * 6];
+static int16_t oop_script_entry_outputs[5 * 11];
 static uint8_t oop_change_outputs[(ZOO_BOARD_WIDTH + 1) * (ZOO_BOARD_HEIGHT + 1) * 2];
 static uint8_t oop_flag_capture_outputs[2 * ZOO_MAX_FLAG * (ZOO_LEN_FLAG + 1) + 7 * sizeof(int16_t)];
 static uint8_t oop_send_capture_outputs[23];
@@ -409,6 +410,54 @@ int32_t run_oop_restart_label_capture_checks(void) {
 		oop_restart_label_outputs[output_index++] = test_state.board.stats[2].data_len;
 	}
 	return output_index == (int) (sizeof(oop_restart_label_outputs) / sizeof(oop_restart_label_outputs[0])) ? 0 : 1;
+}
+
+uint32_t oop_script_entry_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_script_entry_outputs;
+}
+
+int32_t run_oop_script_entry_capture_checks(void) {
+	static const char *scripts[5] = {
+		"@SENDER\r#CYCLE 9\r#END\r",
+		"/EAST\r#END\r",
+		"?EAST\r#END\r",
+		"?EAST #CYCLE 9\r",
+		"#\r#CYCLE 9\r#END\r",
+	};
+	int output_index = 0;
+	int case_index;
+	for (case_index = 0; case_index < 5; case_index++) {
+		zoo_stat *stat;
+		int16_t position = 0;
+		memset(&test_state, 0, sizeof(test_state));
+		test_state.func_draw_sidebar = test_draw_sidebar;
+		test_state.board.stat_count = 1;
+		stat = &test_state.board.stats[1];
+		stat->x = 10;
+		stat->y = 10;
+		stat->cycle = 3;
+		stat->under.element = ZOO_E_EMPTY;
+		stat->under.color = 0x70;
+		stat->data = (char *) scripts[case_index];
+		stat->data_len = (int16_t) strlen(scripts[case_index]);
+		test_state.board.tiles[10][10].element = ZOO_E_OBJECT;
+		test_state.board.tiles[10][10].color = 0x2A;
+		test_state.board.tiles[11][10].element = ZOO_E_EMPTY;
+		test_state.board.tiles[11][10].color = 0x70;
+		zoo_oop_execute(&test_state, 1, &position, "Entry probe");
+		oop_script_entry_outputs[output_index++] = (int16_t) (case_index + 1);
+		oop_script_entry_outputs[output_index++] = position;
+		oop_script_entry_outputs[output_index++] = stat->cycle;
+		oop_script_entry_outputs[output_index++] = stat->x;
+		oop_script_entry_outputs[output_index++] = stat->y;
+		oop_script_entry_outputs[output_index++] = test_state.board.tiles[10][10].element;
+		oop_script_entry_outputs[output_index++] = test_state.board.tiles[10][10].color;
+		oop_script_entry_outputs[output_index++] = test_state.board.tiles[11][10].element;
+		oop_script_entry_outputs[output_index++] = test_state.board.tiles[11][10].color;
+		oop_script_entry_outputs[output_index++] = stat->under.element;
+		oop_script_entry_outputs[output_index++] = stat->under.color;
+	}
+	return output_index == (int) (sizeof(oop_script_entry_outputs) / sizeof(oop_script_entry_outputs[0])) ? 0 : 1;
 }
 
 int run_oop_flag_checks(void) {

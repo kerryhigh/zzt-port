@@ -246,6 +246,7 @@ $oopArgs = @(
 	'-Wl,--export=run_oop_flag_and_send_command_checks',
 	'-Wl,--export=run_oop_send_capture_checks', '-Wl,--export=oop_send_capture_output_ptr',
 	'-Wl,--export=run_oop_restart_label_capture_checks', '-Wl,--export=oop_restart_label_output_ptr',
+	'-Wl,--export=run_oop_script_entry_capture_checks', '-Wl,--export=oop_script_entry_output_ptr',
 	'-Wl,--export=run_oop_flag_state_capture_checks', '-Wl,--export=oop_flag_capture_output_ptr',
 	'-Wl,--export=run_oop_combat_and_play_checks', '-Wl,--export=run_oop_shoot_sound_checks', '-Wl,--export=oop_shoot_sound_output_ptr',
 	'-Wl,--export=run_oop_play_sound_checks', '-Wl,--export=oop_play_sound_output_ptr',
