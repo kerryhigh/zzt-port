@@ -1,0 +1,65 @@
+# E2-05 existing OOP subroutine branch map
+
+## Scope and result
+
+This cross-reference adds **68 `S+D+DP` route records** to already-frozen
+`E2-05-BR-OOP-*` branch rows. It reuses retained direct compiled-Pascal
+outputs and previously passing production differentials. It adds no Pascal
+session, production differential invocation, acceptance case, integrated
+replay fixture, or blocker closure. The inventory revision and its branch IDs
+are unchanged.
+
+The source map uses the untouched reconstructed `OOP.PAS` at SHA-256
+`d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50` and the
+shared LibZoo implementations in `third_party/libzoo/src/libzoo/zoo_oop.c`.
+Each mapped row records its exact source ID, production symbol, probe and
+comparator, oracle-output path and hash, production-capture path and hash,
+route result, and limitation. The updater is
+`tools/compatibility/apply_oop_existing_subroutine_branch_map.py`.
+
+## Branch routes mapped
+
+| Pascal routine / frozen source lines | Existing evidence | Route represented and limit |
+|---|---|---|
+| `OopFindString`: 189, 192, 194, 202 | `OOPZR.PAS`, two `#ZAP`/`#RESTORE` checkpoints | Script scan and label-byte comparisons; the tested label is followed by CR, so the word-continuation condition is only mapped on its non-continuation route. |
+| `OopIterateStat`: 225, 226, 228, 229, 230, 237, 238, 243, 244, 247, 249, 254 | `BINDSEL.PAS` plus `BINDPROBE.PAS` | `ALL`, `OTHERS`, `SELF`, named and missing selectors, non-nil script data, and matching/missing stat names. Host pointer identity is not asserted. |
+| `OopFindLabel`: 273, 275, 288, 294 | `OOPSEND.PAS` | Unqualified self target, found target labels, and targeted duplicate-label handling. An absent target label's retry path is not established. |
+| `WorldGetFlagPosition`: 308, 309; `WorldSetFlag`: 318, 320; `WorldClearFlag`: 330 | `OOPFLAGS.PAS` and `OOPIFPRB.PAS` | Existing/missing flag lookups, `#SET` duplicate and insertion behavior, free-slot/full-table behavior, and duplicate `#CLEAR` termination. |
+| `OopStringToWord`: 340, 341, 344; `OopParseTile`: 359, 360, 368, 369 | `OOPANYPRB.PAS`, `OOPIFPRB.PAS` | Named tile and color tokens, mixed-case normalization, named-element matches and misses. The 12 empty-name IDs remain explicit skips. Invalid tile behavior is separately represented by `OOPERR.PAS`. |
+| `FindTileOnBoard`: 390, 392, 395, 399, 400 | `OOPCHG.PAS` | Full-board `#CHANGE EMPTY SOLID` scan, row wrapping, repeated matches, and final no-match termination over all 1,586 cells. |
+| `OopPlaceTile`: 411, 413, 430 | `OOPPUT.PAS`, `OOPCHG.PAS` | Static SOLID replacement and its fixed color. These fixtures take the `Cycle < 0` route; dynamic-element stat allocation and player-target protection are not separately targeted. |
+| `OopCheckCondition`: 449, 452, 454, 456, 459, 461, 462; `OopExecute`: 643 | `OOPIFPRB.PAS` and `OOPANYPRB.PAS` | Recursive `NOT`, `ALLIGNED`, `CONTACT`, `BLOCKED`, `ENERGIZED`, `ANY`, valid tile parsing, and true/false `#IF` outcomes. Results expose the following command's effect; the internal Boolean/source association is S-derived. |
+| `OopSend`: 497, 507, 508, 509; `OopExecute`: 731, 812 | `OOPSEND.PAS` | Positive/negative lock behavior, label search, self/cross-object target outcomes, parsed `#SEND`, and both `lineFinished` outcomes. |
+| `OopExecute`: 609, 612, 622, 625 | `OOPFLOW.PAS` | Blocked and open destinations for both `#GO` and `#TRY`. |
+| `OopExecute`: 647 | `OOPSHOOT.PAS` | Successful and blocked `#SHOOT` dispatch. The production harness controls the `BoardShoot` result, so it does not independently verify that routine. |
+| `OopExecute`: 652 | `OOPTHRW.PAS` | `#THROWSTAR` against Empty, Water, and Solid through the actual production `BoardShoot` and stat-add path; deterministic drawing is supplied by the harness. |
+| `OopExecute`: 706, 716, 717 | `OOPZR.PAS` | The first-marker `#ZAP` behavior and the repeated `#RESTORE` search/loop, including all captured object-code bytes. |
+| `OopExecute`: 734, 855 | `OOPBD.PAS`, `OOPERR.PAS` | Successful `#BECOME` replacement and invalid-tile error route, including actual stat removal before replacement. |
+| `OopExecute`: 752 | `OOPPUT.PAS` | In-bounds `#PUT` to an empty/walkable tile. A blocked-target push route is not covered by this fixture. |
+| `OopExecute`: 802, 805 | `OOPERR.PAS` | Unknown command fails implicit send and reaches `Bad command`; a successful implicit-label fallback is not covered. |
+
+The output files newly pinned from ignored verification staging are
+`2026-12-01-e2-05-oop-any.out` (738 bytes, SHA-256
+`23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c`) and
+`2026-12-01-e2-05-oop-bind-self.out` (16 bytes, SHA-256
+`c269d83df1cb8d74dd7fe763925d53221fc71990667999c8be7c34b4de158ef1`). Both
+hashes match the previously recorded Turbo Pascal output. The other outputs
+were already pinned under this evidence directory. Their individual evidence
+notes preserve the applicable Turbo Pascal/DOSBox-X revision, production
+capture, comparator result, and any harness intervention.
+
+## Interpretation and remaining work
+
+`D+DP+S` means a direct compiled-Pascal output already exists, its existing
+production differential passed, and the source line is associated with the
+observed fixture route. It does **not** mean that every compound predicate
+outcome or every surrounding command interaction is covered. In particular,
+the inventory preserves the limits above for partial-string labels, missing
+target retries, dynamic tile placement, blocked `#PUT`, implicit label sends,
+and the controlled `#SHOOT` harness.
+
+The production-capture hashes come from earlier recorded builds; they are not
+new builds made by this mapping pass. No reference gameplay semantics or
+oracle outputs were changed. No clean verification suite or E2-10 replay was
+run for this metadata-only reuse. E2-05 remains open, and the remaining OOP
+branch rows without direct-differential route evidence stay pending.
