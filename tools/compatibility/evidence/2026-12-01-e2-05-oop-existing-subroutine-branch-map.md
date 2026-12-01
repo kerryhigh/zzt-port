@@ -2,7 +2,7 @@
 
 ## Scope and result
 
-This cross-reference adds **68 `S+D+DP` route records** to already-frozen
+This cross-reference adds **74 `S+D+DP` route records** to already-frozen
 `E2-05-BR-OOP-*` branch rows. It reuses retained direct compiled-Pascal
 outputs and previously passing production differentials. It adds no Pascal
 session, production differential invocation, acceptance case, integrated
@@ -26,6 +26,7 @@ route result, and limitation. The updater is
 | `OopFindLabel`: 273, 275, 288, 294 | `OOPSEND.PAS` | Unqualified self target, found target labels, and targeted duplicate-label handling. An absent target label's retry path is not established. |
 | `WorldGetFlagPosition`: 308, 309; `WorldSetFlag`: 318, 320; `WorldClearFlag`: 330 | `OOPFLAGS.PAS` and `OOPIFPRB.PAS` | Existing/missing flag lookups, `#SET` duplicate and insertion behavior, free-slot/full-table behavior, and duplicate `#CLEAR` termination. |
 | `OopStringToWord`: 340, 341, 344; `OopParseTile`: 359, 360, 368, 369 | `OOPANYPRB.PAS`, `OOPIFPRB.PAS` | Named tile and color tokens, mixed-case normalization, named-element matches and misses. The 12 empty-name IDs remain explicit skips. Invalid tile behavior is separately represented by `OOPERR.PAS`. |
+| `GetColorForTileMatch`: 379, 381 | `OOPIFPRB.PAS` | Ordinary-color `#IF ANY` searches and colored Door matches cover the fixed ElementDefs color and `WHITE_ON_CHOICE` routes. |
 | `FindTileOnBoard`: 390, 392, 395, 399, 400 | `OOPCHG.PAS` | Full-board `#CHANGE EMPTY SOLID` scan, row wrapping, repeated matches, and final no-match termination over all 1,586 cells. |
 | `OopPlaceTile`: 411, 413, 430 | `OOPPUT.PAS`, `OOPCHG.PAS` | Static SOLID replacement and its fixed color. These fixtures take the `Cycle < 0` route; dynamic-element stat allocation and player-target protection are not separately targeted. |
 | `OopCheckCondition`: 449, 452, 454, 456, 459, 461, 462; `OopExecute`: 643 | `OOPIFPRB.PAS` and `OOPANYPRB.PAS` | Recursive `NOT`, `ALLIGNED`, `CONTACT`, `BLOCKED`, `ENERGIZED`, `ANY`, valid tile parsing, and true/false `#IF` outcomes. Results expose the following command's effect; the internal Boolean/source association is S-derived. |
@@ -34,6 +35,7 @@ route result, and limitation. The updater is
 | `OopExecute`: 647 | `OOPSHOOT.PAS` | Successful and blocked `#SHOOT` dispatch. The production harness controls the `BoardShoot` result, so it does not independently verify that routine. |
 | `OopExecute`: 652 | `OOPTHRW.PAS` | `#THROWSTAR` against Empty, Water, and Solid through the actual production `BoardShoot` and stat-add path; deterministic drawing is supplied by the harness. |
 | `OopExecute`: 706, 716, 717 | `OOPZR.PAS` | The first-marker `#ZAP` behavior and the repeated `#RESTORE` search/loop, including all captured object-code bytes. |
+| `OopExecute`: 553, 560, 561, 567 | `OOPZR.PAS` | Interpreter repeat body; after `#IDLE`, the second call skips colon-prefixed labels and an apostrophe-prefixed comment. Other entry classes and slash/question movement remain pending. |
 | `OopExecute`: 734, 855 | `OOPBD.PAS`, `OOPERR.PAS` | Successful `#BECOME` replacement and invalid-tile error route, including actual stat removal before replacement. |
 | `OopExecute`: 752 | `OOPPUT.PAS` | In-bounds `#PUT` to an empty/walkable tile. A blocked-target push route is not covered by this fixture. |
 | `OopExecute`: 802, 805 | `OOPERR.PAS` | Unknown command fails implicit send and reaches `Bad command`; a successful implicit-label fallback is not covered. |
@@ -61,5 +63,5 @@ and the controlled `#SHOOT` harness.
 The production-capture hashes come from earlier recorded builds; they are not
 new builds made by this mapping pass. No reference gameplay semantics or
 oracle outputs were changed. No clean verification suite or E2-10 replay was
-run for this metadata-only reuse. E2-05 remains open, and the remaining OOP
-branch rows without direct-differential route evidence stay pending.
+run for this metadata-only reuse. E2-05 remains open, and the remaining 27
+OOP branch rows without direct-differential route evidence stay pending.

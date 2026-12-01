@@ -2,7 +2,8 @@
 
 This updater only cross-references existing artifacts. It does not invoke
 Turbo Pascal, DOSBox-X, production probes, or gameplay tests. Oracle output
-bytes are hash-checked before they are attached to the source inventory.
+bytes are hash-checked before they are attached to the source inventory; rows
+already mapped by this evidence note are checked and left unchanged.
 """
 
 from __future__ import annotations
@@ -149,6 +150,7 @@ IMPLEMENTATIONS = {
     "OopStringToWord": "zoo_oop_parse_tile (embedded token normalization)",
     "OopParseTile": "zoo_oop_parse_tile",
     "OopPlaceTile": "zoo_oop_place_tile",
+    "GetColorForTileMatch": "zoo_get_color_for_tile_match",
     "OopCheckCondition": "zoo_oop_check_condition",
     "OopSend": "zoo_oop_send",
     "OopExecute": "zoo_oop_execute",
@@ -188,6 +190,8 @@ ROUTES = {
     340: (["any", "if"], "Tile-name and color-name parsing iterates the source token length."),
     341: (["any", "if"], "Uppercase/digit normalization route for names and condition colors."),
     344: (["any", "if"], "Lowercase ASCII normalization route via the mixed-case color names."),
+    379: (["if"], "#IF ANY SOLID and other ordinary-color searches take the direct ElementDefs color branch."),
+    381: (["if"], "#IF ANY colored Door searches take the WHITE_ON_CHOICE branch for color matching."),
     359: (["any", "if"], "Color-name lookup scan for #IF ANY and colored Door condition cases."),
     360: (["any", "if"], "Named and non-matching color-token comparisons."),
     368: (["any", "if"], "Element-name lookup scan for all 42 named tile tokens."),
@@ -211,6 +215,10 @@ ROUTES = {
     507: (["send"], "OOPSEND searches through matching, locked, open, and exhausted label routes."),
     508: (["send"], "Both accepted and lock-rejected target routes."),
     509: (["send"], "Self-send identity route and cross-object route."),
+    553: (["zap_restore"], "Direct OopExecute probe enters the interpreter repeat body and returns at the captured stop conditions."),
+    560: (["zap_restore"], "After #IDLE, OOPZR resumes at colon-prefixed labels and takes the label-skip loop."),
+    561: (["zap_restore"], "OOPZR skips each colon-prefixed line through its CR terminator."),
+    567: (["zap_restore"], "OOPZR's apostrophe-prefixed FOO line takes the comment-skip route."),
     609: (["flow"], "#GO blocked and open target checks."),
     612: (["flow"], "#GO open movement and blocked continuation routes."),
     622: (["flow"], "#TRY blocked and open target checks."),
@@ -264,19 +272,27 @@ def main() -> None:
         for row in rows
         if row["source_location"].startswith(f"{OOP_SOURCE}:")
     }
-    if len(ROUTES) != 68:
-        raise SystemExit(f"Expected 68 frozen branch routes, got {len(ROUTES)}")
+    if len(ROUTES) != 74:
+        raise SystemExit(f"Expected 74 frozen branch routes, got {len(ROUTES)}")
 
+    already_mapped = 0
+    newly_mapped = 0
     for line, (group_ids, route) in ROUTES.items():
         row = by_line.get(line)
         if row is None:
             raise SystemExit(f"Missing frozen branch at {OOP_SOURCE}:{line}")
-        if row.get("evidence_class") is not None or row.get("verification_result") != "unclassified":
-            raise SystemExit(f"Refusing to overwrite classified branch {row['id']}")
         routine = row["routine"]
         implementation = IMPLEMENTATIONS.get(routine)
         if not implementation:
             raise SystemExit(f"No production mapping for {routine} at line {line}")
+        if row.get("evidence") == EVIDENCE:
+            recorded_route = row.get("comparison_result", {}).get("route_limit")
+            if row.get("evidence_class") != "S+D+DP" or recorded_route != route:
+                raise SystemExit(f"Existing mapped row differs from frozen route at {row['id']}")
+            already_mapped += 1
+            continue
+        if row.get("evidence_class") is not None or row.get("verification_result") != "unclassified":
+            raise SystemExit(f"Refusing to overwrite classified branch {row['id']}")
 
         oracle_outputs = []
         captures = []
@@ -326,9 +342,10 @@ def main() -> None:
             },
             "evidence": EVIDENCE,
         })
+        newly_mapped += 1
 
     INVENTORY.write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Mapped {len(ROUTES)} frozen OOP branch rows; no Pascal or differential invocation added.")
+    print(f"Verified {already_mapped} existing rows and mapped {newly_mapped} additional frozen OOP branch rows; no Pascal or differential invocation added.")
 
 
 if __name__ == "__main__":
