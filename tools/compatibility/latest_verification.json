@@ -6993,7 +6993,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "0b72cd25ddc65394dcbd1cc8c78cff7575f2e114",
+    "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -17612,7 +17612,12 @@
           "node": "v22.19.0",
           "python": "Python 3.13.7"
         },
-        "limitation": "The full nine-error matrix passed; the BECOME word route is only the invalid-tile case. Successful replacement remains open."
+        "limitation": "The full nine-error matrix passed; the BECOME word route is only the invalid-tile case. Successful replacement remains open.",
+        "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
+        "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+        "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
+        "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
       },
       {
         "id": "2026-12-01-e2-05-oop-bind-command-recheck",
@@ -17685,7 +17690,12 @@
           3,
           4,
           5
-        ]
+        ],
+        "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
+        "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+        "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
+        "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
       },
       {
         "id": "2026-12-01-e2-05-oop-if-command-recheck",
@@ -17752,7 +17762,12 @@
           "node": "v22.19.0",
           "python": "Python 3.13.7"
         },
-        "limitation": "The probe's same-line command path does not include a literal THEN separator."
+        "limitation": "The probe's same-line command path does not include a literal THEN separator.",
+        "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
+        "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+        "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
+        "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
       },
       {
         "id": "2026-12-01-e2-05-oop-play-command-recheck",
@@ -17819,7 +17834,12 @@
           "node": "v22.19.0",
           "python": "Python 3.13.7"
         },
-        "limitation": "Sound timer progression and physical device output remain out of scope for this comparison."
+        "limitation": "Sound timer progression and physical device output remain out of scope for this comparison.",
+        "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
+        "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+        "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
+        "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
       },
       {
         "id": "2026-12-01-e2-05-oop-put-command-recheck",
@@ -17885,7 +17905,12 @@
           "dosbox_x_file_version": "not invoked; direct output reused",
           "node": "v22.19.0",
           "python": "Python 3.13.7"
-        }
+        },
+        "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
+        "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+        "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
+        "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
       },
       {
         "id": "2026-12-01-e2-05-oop-send-command-recheck",
@@ -17951,7 +17976,12 @@
           "dosbox_x_file_version": "not invoked; direct output reused",
           "node": "v22.19.0",
           "python": "Python 3.13.7"
-        }
+        },
+        "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
+        "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+        "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
+        "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
       },
       {
         "id": "2026-12-01-e2-05-oop-shoot-command-recheck",
@@ -18018,7 +18048,12 @@
           "node": "v22.19.0",
           "python": "Python 3.13.7"
         },
-        "limitation": "The production harness controls BoardShoot success/failure to isolate sound; production BoardShoot is not differentially verified."
+        "limitation": "The production harness controls BoardShoot success/failure to isolate sound; production BoardShoot is not differentially verified.",
+        "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
+        "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+        "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
+        "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
       },
       {
         "id": "2026-12-01-e2-05-oop-walk-command-recheck",
@@ -18117,7 +18152,12 @@
           "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
           "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
         },
-        "limitation": "The two probe matrices cover direction dispatch and seeded random walk; they do not exhaust every integrated #WALK/OOP interaction."
+        "limitation": "The two probe matrices cover direction dispatch and seeded random walk; they do not exhaust every integrated #WALK/OOP interaction.",
+        "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
+        "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+        "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
+        "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+        "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
       }
     ],
     "clean_verification_runs": [
@@ -18280,7 +18320,7 @@
       "2026-12-01 provenance correction: mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 has an incorrect abbreviated local-source reference in its commit message; the exact local code commit is ee2c24537676f906924c4cc7e3ba49effebdec23 and its tree matches exactly. Remote history is preserved.",
       "2026-12-01 E2-05: reused the clean-run 22-row OOPFLAGS Pascal capture; current production matched both ten-slot flag maps, seven lookups, and 427 compared values. Mapped existing SET/CLEAR/END token rows; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror e6335e01326013b3a0c442a24128d1d1bf009170 on kerryhigh/zzt-port main.",
       "E2-05 OOP command cross-reference: reused clean-run OOPCHAR/OOPFLOW/OOPCHG direct Pascal outputs; current production comparisons passed 8/8 #CHAR cases (32 fields), 11/11 flow snapshots (121 fields), and the 61x26 #CHANGE map (1,586 cells / 3,172 element-color fields; 1,497 changed cells). Eight previously unclassified token rows now have S+D+DP; IDLE command routing is also recorded. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure. Published exact-tree mirror 6004738e23c8455b3568c5e5e7302b5acd853121 on kerryhigh/zzt-port main.",
-      "E2-05 OOP command cross-reference: reused OOPERR/BINDSEL/OOPIF/OOPPLAY/OOPPUT/OOPSEND/OOPSHOT/OOPDIR/OOPRND outputs; nine current-production differential invocations passed across eight rechecked command rows plus the second WALK matrix. CYCLE maps from the prior #GIVE/#TAKE run. Inventory is 117/122 token rows with D+DP and S mapping; remaining unclassified words are DIE, RESTORE, THEN, THROWSTAR, and ZAP. Successful #BECOME remains open. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure."
+      "E2-05 OOP command cross-reference: reused OOPERR/BINDSEL/OOPIF/OOPPLAY/OOPPUT/OOPSEND/OOPSHOT/OOPDIR/OOPRND outputs; nine current-production differential invocations passed across eight rechecked command rows plus the second WALK matrix. CYCLE maps from the prior #GIVE/#TAKE run. Inventory is 117/122 token rows with D+DP and S mapping; remaining unclassified words are DIE, RESTORE, THEN, THROWSTAR, and ZAP. Successful #BECOME remains open. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure. Published exact-tree mirror b7e0499a7606fe27c1a0a8ca21462f11413f6da6 on kerryhigh/zzt-port main."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -19843,8 +19883,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "2c395d70d13b3b2118c8376043c88450c2e60b02",
-    "remote_parent": "d944234526c019a7a427c94d0bd164e1d96905c6",
+    "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+    "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -19991,7 +20031,14 @@
       "acceptance_case_closures": 0,
       "integrated_fixture_credit": 0,
       "release_blockers_closed": 0,
-      "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
-    }
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+      "published_revision": "b7e0499a7606fe27c1a0a8ca21462f11413f6da6",
+      "published_tree_sha": "c863acec5a7754628bd3ef7097ef7576e72e9f02",
+      "remote_parent": "08730efcccd8514dedcf09851d899017a82c1e85",
+      "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+      "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
+    },
+    "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
+    "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
   }
 }
