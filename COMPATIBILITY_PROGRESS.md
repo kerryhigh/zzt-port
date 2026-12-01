@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-12-01 — `OopExecute #PUT blocked-target push and placement`; source `dd936f85e08d8d512021a5a1a86da22b570e5e92`  
+**Most recent focused verification:** 2026-12-01 — `OopExecute #SHOOT through real BoardShoot`; source `918dc3251b33c863ed200b62a5a72d82b5ef5f66`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **18**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **814**; explicitly excluded adapter/presentation entries: **76**.
+- Unclassified source inventory entries: **813**; explicitly excluded adapter/presentation entries: **76**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,7 +84,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 62 | 5 | 156 |
+| Pascal routines | 223 | 63 | 5 | 155 |
 | Element callback routines | 58 | 58 | 0 | 0 |
 | Pascal branch sites | 991 | 395 | 47 | 549 |
 | OOP words and aliases | 122 | 110 | 12 | 0 |
@@ -94,7 +94,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **814**; explicitly excluded: **76**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **813**; explicitly excluded: **76**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - E2-05 finite OOP token/error inventory: 122 token rows include 42 normalized element names, 12 explicit empty-name element exclusions, 7 colors, and 3 special #BIND selectors. All 9 OopError call sites are enumerated; 0 still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is S+D+DP+P; direct differential passed (1/1 SELF cases, 3/3 fields). This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).
 - E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): 122/122 token rows have both D and DP; 122/122 have S source mapping; 7/122 have P production-only regression evidence; 6/6 alias groups have both D and DP; 9/9 parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.
 - E2-05 OOP executable Pascal branch inventory: **178/178** source branch rows have direct-Pascal plus production-comparison evidence; 0 executable rows still lack D+DP mapping; 7 comment/string rows are excluded. A mapped row records exercised route evidence, not exhaustive truth-table coverage for every compound predicate.
@@ -524,7 +524,6 @@ Total unclassified source inventory entries: **814**; explicitly excluded: **76*
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-01 E2-05: mapped 68 frozen OOP subroutine and interpreter branch rows from prior direct Pascal/production evidence; 145/178 executable OOP branch rows now have D+DP route evidence and 33 remain without it. Pinned OOPANY and BINDPROBE direct outputs. No Pascal sessions, differential invocations, integrated fixtures, acceptance closures, or clean-suite credit. E2-05 remains open. Published exact-tree mirror 9846ed52cc1d5cd4b5c04efc7461b4c2dadc311b on kerryhigh/zzt-port main; fetched all eight changed blobs through the GitHub integration.
 - 2026-12-01 E2-05: mapped six additional OOP color-search and interpreter entry branches from existing direct Pascal/production evidence. The branch-map note now covers 74 frozen rows; cumulative OOP branch D+DP route evidence is 151/178, with 27 pending. No probes, differential invocations, fixtures, acceptance closures, or clean-suite credit. Published exact-tree mirror 8234528b39bef4d44128f210b612cffd38dcbf02 on kerryhigh/zzt-port main; GitHub connector confirmed five changed blobs.
 - 2026-12-01 E2-05: mapped five more OopExecute routes from existing OOPCHAR and OOPFLOW direct Pascal/production outputs. The shared branch-map note now has 79 rows; cumulative D+DP route evidence is 156/178 OOP branches, with 22 pending. No new probe, comparison, fixture, acceptance closure, or clean-suite credit. Published exact-tree mirror 1f19859cfe0275afaffb0644ed67b7e50c9b1f7f on kerryhigh/zzt-port main; all five changed blobs fetched and SHA-verified through the GitHub integration.
 - 2026-12-01 E2-05 OopPlaceTile: one fresh direct Turbo Pascal probe and one production differential passed, matching 261/261 cases and 2,088/2,088 fields. Mapped four frozen OOP branch rows; executable branch D+DP routes are now 160/178, with 18 pending. Runtime suite exited 0. No top-level acceptance case, E2-10 fixture, clean-suite, or blocker closure credit; E2-05 remains open.
@@ -532,6 +531,7 @@ Total unclassified source inventory entries: **814**; explicitly excluded: **76*
 - 2026-12-01 E2-05 OopExecute script entry: one fresh direct Turbo Pascal probe and one production differential matched 5/5 cases and 55/55 fields. Mapped nine frozen branch rows; executable OOP D+DP route evidence is now 170/178, with 8 pending. Runtime suite exited 0. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit; E2-05 remains open.
 - 2026-12-01 E2-05 OOP text-window dispatch: a fresh direct Turbo Pascal probe and production differential matched 7/7 cases and 756/756 fields; mapped eight frozen OOP branch rows. Runtime suite exited 0; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. Published in the ordered eight-checkpoint sync to kerryhigh/zzt-port main as 92219294314af96b8f6f28d03afc28d4da76eef3; remote tree and changed blob SHAs match local, and the pinned evidence was fetched through GitHub. E2-05 remains open.
 - 2026-12-01 E2-05 AC005: closed the finite OOP source-route gate after the updated audit passed: 122/122 token rows, 6/6 alias groups, 9/9 OopError paths, and 178/178 executable branch sites with D+DP; seven comment/string records are excluded. Reused direct Pascal/production evidence, including the OOPWIN probe; no new Pascal sessions, differential invocations, fixtures, or release-blocker closure. AC002/AC003 remain partial and E2-05 remains open. Evidence: tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md.
+- 2026-12-01: direct compiled-Pascal OopExecute #SHOOT through real BoardShoot matched 4/4 Empty/Water/Solid/Breakable cases and 248/248 state fields; runtime suite passed. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure added.
 
 ## Latest E2-04 focused follow-ups
 
@@ -640,5 +640,6 @@ Total unclassified source inventory entries: **814**; explicitly excluded: **76*
 - 2026-12-01 E2-05 `[OopExecute object-header, directional-entry, cursor, and empty-command branches]`: D+DP+S; 1/1 sessions passed; direct differential invocations 1/1 passed; 5/5 cases and 55/55 fields matched; runtime suite exit 0; source `234c8c36c8224cbe9b48bc632077c1cd20206274`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang Android NDK 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md).
 - 2026-12-01 E2-05 `[OopExecute CR line accumulation, text-window/message dispatch, titles, and hyperlink continuation]`: D+DP+S; 1/1 sessions passed; direct differential invocations 1/1 passed; 7/7 cases and 756/756 fields matched; runtime suite exit 0; source `c3217e6a299e291a5ce1623dc1878c7f8304abeb`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang Android NDK 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md).
 - 2026-12-01 E2-05 `[OopExecute #PUT blocked-target push and placement]`: D+DP+S; 1/1 sessions passed; direct differential invocations 1/1 passed; 2/2 cases and 142/142 fields matched; runtime suite exit 0; source `dd936f85e08d8d512021a5a1a86da22b570e5e92`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang Not used; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md).
+- 2026-12-01 E2-05 `[OopExecute #SHOOT through real BoardShoot]`: D+DP+S; 1/1 sessions passed; direct differential invocations 1/1 passed; 4/4 cases and 248/248 fields matched; runtime suite exit 0; source `918dc3251b33c863ed200b62a5a72d82b5ef5f66`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang NDK 27.2.12479018; Clang 18.0.3 for the production WASM harness; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

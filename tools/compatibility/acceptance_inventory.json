@@ -1935,7 +1935,10 @@
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_push",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move",
-        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
       ],
       "test_fixture": [
         "tools/pascal-compat/OOPPARSE.PAS",
@@ -1944,7 +1947,9 @@
         "tools/pascal-compat/OOPERR.PAS",
         "tools/pascal-compat/OOPTHRW.PAS",
         "tools/pascal-compat/OOPPUSH.PAS",
-        "tools/pascal-compat/compare-oop-put-push.js"
+        "tools/pascal-compat/compare-oop-put-push.js",
+        "tools/pascal-compat/OOPBUL.PAS",
+        "tools/pascal-compat/compare-oop-shoot-projectile.js"
       ],
       "oracle_output": {
         "OopReadWord_inputs": 775,
@@ -1955,9 +1960,11 @@
         "unclassified_executable_OOP_branch_rows": 0,
         "row_outputs": "tools/compatibility/acceptance_inventory.json source_inventory",
         "direct_put_push_cases": 2,
-        "direct_put_push_fields_matched": 142
+        "direct_put_push_fields_matched": 142,
+        "direct_shoot_projectile_cases": 4,
+        "direct_shoot_projectile_fields_matched": 248
       },
-      "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding.",
+      "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding. Supplemental direct `#SHOOT` state evidence now runs four compiled-Pascal cases through real production BoardShoot: Empty, Water, Solid, and Breakable, with 248/248 cursor, tile, stat, sound-queue, and draw-count fields matched. The complete command matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1969,7 +1976,8 @@
         "tools/pascal-compat/README.md",
         "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md",
         "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
-        "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md"
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md"
       ]
     },
     {
@@ -1982,13 +1990,20 @@
       "evidence_class": "S+D+DP",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
-        "tools/runtime-compat/oop_label.c::run_oop_random_walk_capture_checks"
+        "tools/runtime-compat/oop_label.c::run_oop_random_walk_capture_checks",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
       ],
       "test_fixture": [
         "tools/pascal-compat/OOPRND.PAS (additional direct slash-direction parser branches)",
         "tools/pascal-compat/compare-oop-random-walk.js",
         "tools/pascal-compat/OOPPUSH.PAS",
-        "tools/pascal-compat/compare-oop-put-push.js"
+        "tools/pascal-compat/compare-oop-put-push.js",
+        "tools/pascal-compat/OOPBUL.PAS",
+        "tools/pascal-compat/compare-oop-shoot-projectile.js"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/OOPRND.OUT",
@@ -1997,9 +2012,11 @@
         "cases_matched": 6,
         "numeric_fields_matched": 66,
         "direct_put_push_cases": 2,
-        "direct_put_push_fields_matched": 142
+        "direct_put_push_fields_matched": 142,
+        "direct_shoot_projectile_cases": 4,
+        "direct_shoot_projectile_fields_matched": 248
       },
-      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain; direct coverage was added only for previously missing routes. All 178 executable OOP branch sites now have D+DP route mappings, but broader parser interactions and state matrices remain under AC002. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding.",
+      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain; direct coverage was added only for previously missing routes. All 178 executable OOP branch sites now have D+DP route mappings, but broader parser interactions and state matrices remain under AC002. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding. Supplemental direct `#SHOOT` state evidence now runs four compiled-Pascal cases through real production BoardShoot: Empty, Water, Solid, and Breakable, with 248/248 cursor, tile, stat, sound-queue, and draw-count fields matched. The complete command matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2008,7 +2025,8 @@
         "tools/pascal-compat/README.md",
         "tools/compatibility/evidence/2026-11-28-e2-07-oop-random-directions.md",
         "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
-        "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md"
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md"
       ]
     },
     {
@@ -8930,12 +8948,28 @@
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:35",
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:517"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPBUL.PAS",
+          "tools/pascal-compat/compare-oop-shoot-projectile.js"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.out",
+          "size_bytes": 645,
+          "sha256": "47B23EF0ACBAA3448115435E62A0D84531C7C73DA9EE2C6F54F99D81E616E6E2",
+          "cases_matched": 4,
+          "fields_matched": 248,
+          "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial source-routine mapping: direct compiled-Pascal OopExecute #SHOOT execution and real production BoardShoot matched 4/4 target cases and 248/248 captured fields. Other OopExecute commands and interactions remain outside this focused capture. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPFINDLABEL",
@@ -35189,11 +35223,17 @@
         "evidence_class": "S+D+DP",
         "test_fixture": [
           "tools/pascal-compat/OOPSHOOT.PAS",
-          "tools/pascal-compat/compare-oop-shoot.js"
+          "tools/pascal-compat/compare-oop-shoot.js",
+          "tools/pascal-compat/OOPBUL.PAS",
+          "tools/pascal-compat/compare-oop-shoot-projectile.js"
         ],
-        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPSHOOT cases 1-2; BoardShoot outcome is harness controlled); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "verification_result": "Direct compiled-Pascal and production state comparison now covers four actual OopExecute #SHOOT outcomes through BoardShoot (Empty, Water, Solid, Breakable), matching 248/248 cursor, tile, stat, sound-queue, and draw-count fields. #SHOOT stops before the following #CYCLE in all four cases. The earlier sound-only cross-reference remains separate. The full command state matrix remains under E2-05 AC002/AC003. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
         ],
         "oracle_output": [
           {
@@ -35203,6 +35243,14 @@
             "retained_in_repository": true,
             "case_subset": "cases 1-2; successful and blocked shot; branch route: OOPSHOOT cases 1-2; BoardShoot outcome is harness controlled",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.out",
+            "size_bytes": 645,
+            "sha256": "47B23EF0ACBAA3448115435E62A0D84531C7C73DA9EE2C6F54F99D81E616E6E2",
+            "retained_in_repository": true,
+            "case_subset": "four OopExecute #SHOOT targets: Empty, Water with FLOW direction, Solid, and Breakable",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md"
           }
         ],
         "production_capture": [
@@ -35211,10 +35259,23 @@
             "size_bytes": 62716,
             "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
             "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/board_shoot.wasm",
+            "size_bytes": 36765,
+            "sha256": "9EB4A6F86708F0FB9F125B1622FB574AEBC183FBF6F88C9C44A4BAC34708112C",
+            "retained_in_repository": false,
+            "production_routines": [
+              "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+              "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+              "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+              "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+              "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+            ]
           }
         ],
         "comparison_result": {
-          "result": "passed_reused_existing_differentials",
+          "result": "passed_existing_and_fresh_direct_Pascal_production_differentials",
           "direct_pascal": true,
           "direct_differential": true,
           "source_mapping": true,
@@ -35229,8 +35290,20 @@
               "scope": "OOP #SHOOT state and sound queue; harness deterministically controls BoardShoot success.",
               "fields_matched": 24,
               "fields_total": 24
+            },
+            {
+              "group": "shoot projectile board state",
+              "result": "passed_direct_compiled_Pascal_and_production_state_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 4,
+              "cases_total": 4,
+              "fields_matched": 248,
+              "fields_total": 248,
+              "scope": "Actual OopExecute/BoardShoot outcomes for Empty, Water, Solid, and Breakable; includes parser state, tiles, stats, sound queue state, and draw count."
             }
-          ]
+          ],
+          "route_limit": "The new #SHOOT capture executes real BoardShoot for Empty, Water, Solid, and Breakable outcomes and compares all 248 captured fields; broader command matrices and interactions remain under AC002/AC003."
         },
         "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
@@ -35247,11 +35320,17 @@
         "evidence_class": "S+D+DP",
         "test_fixture": [
           "tools/pascal-compat/OOPSHOOT.PAS",
-          "tools/pascal-compat/compare-oop-shoot.js"
+          "tools/pascal-compat/compare-oop-shoot.js",
+          "tools/pascal-compat/OOPBUL.PAS",
+          "tools/pascal-compat/compare-oop-shoot-projectile.js"
         ],
-        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: #SHOOT success/failure result; production harness controls BoardShoot. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. Route-level cross-reference only; no probe was rerun.",
+        "verification_result": "Direct compiled-Pascal and production state comparison now covers four actual OopExecute #SHOOT outcomes through BoardShoot (Empty, Water, Solid, Breakable), matching 248/248 cursor, tile, stat, sound-queue, and draw-count fields. #SHOOT stops before the following #CYCLE in all four cases. The earlier sound-only cross-reference remains separate. The full command state matrix remains under E2-05 AC002/AC003. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
         ],
         "oracle_output": [
           {
@@ -35261,6 +35340,14 @@
             "retained_in_repository": true,
             "case_subset": "cases 1-2; successful and blocked #SHOOT",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.out",
+            "size_bytes": 645,
+            "sha256": "47B23EF0ACBAA3448115435E62A0D84531C7C73DA9EE2C6F54F99D81E616E6E2",
+            "retained_in_repository": true,
+            "case_subset": "four OopExecute #SHOOT targets: Empty, Water with FLOW direction, Solid, and Breakable",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md"
           }
         ],
         "production_capture": [
@@ -35269,14 +35356,27 @@
             "size_bytes": 62716,
             "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
             "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/board_shoot.wasm",
+            "size_bytes": 36765,
+            "sha256": "9EB4A6F86708F0FB9F125B1622FB574AEBC183FBF6F88C9C44A4BAC34708112C",
+            "retained_in_repository": false,
+            "production_routines": [
+              "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+              "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+              "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+              "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+              "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+            ]
           }
         ],
         "comparison_result": {
-          "result": "passed_reused_existing_differentials",
+          "result": "passed_existing_and_fresh_direct_Pascal_production_differentials",
           "direct_pascal": true,
           "direct_differential": true,
           "source_mapping": true,
-          "route_limit": "#SHOOT success/failure result; production harness controls BoardShoot.",
+          "route_limit": "The new #SHOOT capture executes real BoardShoot for Empty, Water, Solid, and Breakable outcomes and compares all 248 captured fields; broader command matrices and interactions remain under AC002/AC003.",
           "evidence_groups": [
             {
               "group": "shoot",
@@ -35288,6 +35388,17 @@
               "scope": "The Pascal OopExecute route is compared, but the production harness controls BoardShoot success/failure; this is not independent BoardShoot evidence.",
               "fields_matched": 24,
               "fields_total": 24
+            },
+            {
+              "group": "shoot projectile board state",
+              "result": "passed_direct_compiled_Pascal_and_production_state_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 4,
+              "cases_total": 4,
+              "fields_matched": 248,
+              "fields_total": 248,
+              "scope": "Actual OopExecute/BoardShoot outcomes for Empty, Water, Solid, and Breakable; includes parser state, tiles, stats, sound queue state, and draw count."
             }
           ]
         },

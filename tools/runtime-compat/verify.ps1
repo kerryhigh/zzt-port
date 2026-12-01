@@ -370,7 +370,7 @@ $boardShootArgs = @(
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
-	'-Wl,--no-entry', '-Wl,--export=run_board_shoot_checks', '-Wl,--export=run_oop_throwstar_checks', '-Wl,--export=oop_throwstar_output_ptr', '-Wl,--export=oop_throwstar_debug_ptr', '-Wl,--export-memory', '-Wl,--gc-sections', '-Wl,--allow-undefined',
+	'-Wl,--no-entry', '-Wl,--export=run_board_shoot_checks', '-Wl,--export=run_oop_throwstar_checks', '-Wl,--export=oop_throwstar_output_ptr', '-Wl,--export=oop_throwstar_debug_ptr', '-Wl,--export=run_oop_shoot_board_checks', '-Wl,--export=oop_shoot_board_output_ptr', '-Wl,--export-memory', '-Wl,--gc-sections', '-Wl,--allow-undefined',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     $boardShootSource, '-o', $boardShootWasm
 )

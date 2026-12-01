@@ -19007,6 +19007,86 @@
         ],
         "tested_local_source_commit": "dd936f85e08d8d512021a5a1a86da22b570e5e92",
         "tested_local_source_tree": "907eb2495dc2dcf4b3bd192bfe2476cd0fa47a63"
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-shoot-projectile",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute #SHOOT through real BoardShoot",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "tools/pascal-compat/OOPBUL.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 4,
+        "cases_total": 4,
+        "fields_matched": 248,
+        "fields_total": 248,
+        "mapped_branch_rows": [
+          "E2-05-BR-OOP-0645",
+          "E2-05-BR-OOP-0647"
+        ],
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (invoked by focused Pascal verifier)",
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.out",
+          "bytes": 645,
+          "sha256": "47B23EF0ACBAA3448115435E62A0D84531C7C73DA9EE2C6F54F99D81E616E6E2",
+          "direct_compiled_pascal": true,
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/board_shoot.wasm",
+          "bytes": 36765,
+          "sha256": "9EB4A6F86708F0FB9F125B1622FB574AEBC183FBF6F88C9C44A4BAC34708112C",
+          "retained_in_repository": false
+        },
+        "source_revision": "918dc3251b33c863ed200b62a5a72d82b5ef5f66",
+        "source_tree_sha": "8b8133efc99334e43a158931fc6c074984a12a0a",
+        "oracle_source_revision": "918dc3251b33c863ed200b62a5a72d82b5ef5f66",
+        "oracle_source_tree_sha": "8b8133efc99334e43a158931fc6c074984a12a0a",
+        "reference_source_hash": "OOP.PAS D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50; GAME.PAS 38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "source_hashes": {
+          "OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "OOPBUL.PAS": "E235E480D555A7C555C9A8F061CF2490E530FD4AD9CD2BDCC864B87B2714C688",
+          "compare-oop-shoot-projectile.js": "BD205254D7EDB2FC6D421A7DF557491F6B76F1CD268FD7B246373A26BC7646B8",
+          "pascal-compat/verify.ps1": "D385DC6BB1A772FC6B7078F6CF1F9030886562F90CF3AC90348C9030EA34CAC1",
+          "zoo_oop.c": "5E07C22A48227AD17C743112667BF3767B5CF8CAF04C06FF382836EB64E507B1",
+          "zoo_game.c": "17757078359757B6DE4335DA04758D66BD36760E5F4F52E1D82DF33CC91275A6",
+          "zoo_sound.c": "95F8AD506C91CC0CCD115949F05C6BDE6AB9EFC2840EFAD5E85D141C710CD3D3",
+          "board_shoot.c": "B93DD33C1E314BF8CE7B84A56357989F259D699EB4FD67A6E1A2A5D70D9BBDD4",
+          "runtime-compat/run.js": "DCBF93ED5B6D5B9C68868931AD078FEA0E300B27144327A9E560B57CD12A4AB9",
+          "runtime-compat/verify.ps1": "ED2F6978C912A892921B13DE72271F2E8EA69350174829726B6A7AD8A7435A95",
+          "oracle_output": "47B23EF0ACBAA3448115435E62A0D84531C7C73DA9EE2C6F54F99D81E616E6E2",
+          "production_capture": "9EB4A6F86708F0FB9F125B1622FB574AEBC183FBF6F88C9C44A4BAC34708112C",
+          "TPC.EXE": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "DOSBox-X": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "android_ndk": "NDK 27.2.12479018; Clang 18.0.3 for the production WASM harness",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        },
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md",
+        "limitation": "Four #SHOOT target cases only; broader direction, parser/state matrices, and compound command interactions remain under AC002/AC003.",
+        "preliminary_attempts": [],
+        "tested_local_source_commit": "918dc3251b33c863ed200b62a5a72d82b5ef5f66",
+        "tested_local_source_tree": "8b8133efc99334e43a158931fc6c074984a12a0a"
       }
     ],
     "clean_verification_runs": [
@@ -19185,7 +19265,8 @@
       "2026-12-01 E2-05 OopFindLabel targeted RESTART: a fresh direct Turbo Pascal probe and real production zoo_oop_send capture matched 2/2 cases and 12/12 fields for unlocked and locked target outcomes. Mapped frozen branch E2-05-BR-OOP-0289; executable branch routes with D+DP are now 161/178, with 17 pending. Runtime suite exited 0. No new acceptance case, integrated fixture, clean-suite, or blocker closure; E2-05 remains open.",
       "2026-12-01 E2-05 OopExecute script entry: one fresh direct Turbo Pascal probe and one production differential matched 5/5 cases and 55/55 fields. Mapped nine frozen branch rows; executable OOP D+DP route evidence is now 170/178, with 8 pending. Runtime suite exited 0. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit; E2-05 remains open.",
       "2026-12-01 E2-05 OOP text-window dispatch: a fresh direct Turbo Pascal probe and production differential matched 7/7 cases and 756/756 fields; mapped eight frozen OOP branch rows. Runtime suite exited 0; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. Published in the ordered eight-checkpoint sync to kerryhigh/zzt-port main as 92219294314af96b8f6f28d03afc28d4da76eef3; remote tree and changed blob SHAs match local, and the pinned evidence was fetched through GitHub. E2-05 remains open.",
-      "2026-12-01 E2-05 AC005: closed the finite OOP source-route gate after the updated audit passed: 122/122 token rows, 6/6 alias groups, 9/9 OopError paths, and 178/178 executable branch sites with D+DP; seven comment/string records are excluded. Reused direct Pascal/production evidence, including the OOPWIN probe; no new Pascal sessions, differential invocations, fixtures, or release-blocker closure. AC002/AC003 remain partial and E2-05 remains open. Evidence: tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md."
+      "2026-12-01 E2-05 AC005: closed the finite OOP source-route gate after the updated audit passed: 122/122 token rows, 6/6 alias groups, 9/9 OopError paths, and 178/178 executable branch sites with D+DP; seven comment/string records are excluded. Reused direct Pascal/production evidence, including the OOPWIN probe; no new Pascal sessions, differential invocations, fixtures, or release-blocker closure. AC002/AC003 remain partial and E2-05 remains open. Evidence: tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md.",
+      "2026-12-01: direct compiled-Pascal OopExecute #SHOOT through real BoardShoot matched 4/4 Empty/Water/Solid/Breakable cases and 248/248 state fields; runtime suite passed. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure added."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

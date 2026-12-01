@@ -590,6 +590,23 @@ function pascalSoundParse(input) {
   const oopThrowstarResult = boardShootInstance.exports.run_oop_throwstar_checks();
   if (oopThrowstarResult !== 0) throw new Error(`OOP #THROWSTAR production check returned ${oopThrowstarResult}`);
   console.log('OOP #THROWSTAR: production dispatcher calls real BoardShoot for empty, water, and blocked targets');
+  const oopShootBoardResult = boardShootInstance.exports.run_oop_shoot_board_checks();
+  if (oopShootBoardResult !== 0) throw new Error(`OOP #SHOOT board capture returned ${oopShootBoardResult}`);
+  const oopShootBoardPointer = boardShootInstance.exports.oop_shoot_board_output_ptr();
+  const oopShootBoardRows = new Int16Array(boardShootInstance.exports.memory.buffer, oopShootBoardPointer, 4 * 62);
+  for (const row of [0, 1]) {
+    const base = row * 62;
+    if (oopShootBoardRows[base + 3] !== 3 || oopShootBoardRows[base + 4] !== 2
+        || oopShootBoardRows[base + 42] !== 4 || oopShootBoardRows[base + 38] !== 2) {
+      throw new Error(`OOP #SHOOT projectile success check failed for case ${row + 1}: ${Array.from(oopShootBoardRows.slice(base, base + 62)).join(' ')}`);
+    }
+  }
+  if (oopShootBoardRows[2 * 62 + 4] !== 1 || oopShootBoardRows[2 * 62 + 42] !== 0
+      || oopShootBoardRows[2 * 62 + 38] !== -1
+      || oopShootBoardRows[3 * 62 + 4] !== 1 || oopShootBoardRows[3 * 62 + 42] !== 4) {
+    throw new Error('OOP #SHOOT blocked/damaging target checks failed.');
+  }
+  console.log('OOP #SHOOT: real BoardShoot preserves Empty/Water projectile creation, Solid rejection, Breakable damage, stop flow, and queue state');
 
   const oopMovementModule = await WebAssembly.compile(fs.readFileSync(process.argv[19]));
   let oopMovementInstance;

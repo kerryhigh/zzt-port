@@ -48,6 +48,10 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 
 #include "../../third_party/libzoo/src/libzoo/zoo_game.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_oop.c"
+/* Compile the real queue implementation under an internal name so this harness can record calls. */
+#define zoo_sound_queue zoo_sound_queue_actual
+#include "../../third_party/libzoo/src/libzoo/zoo_sound.c"
+#undef zoo_sound_queue
 
 int strncmp(const char *left, const char *right, size_t count) {
 	size_t i;
@@ -71,14 +75,15 @@ int strcmp(const char *left, const char *right) {
 void zoo_sound_queue(zoo_sound_state *sound, int16_t priority,
 	const uint8_t *data, int16_t len) {
 	int16_t i;
-	(void) sound;
 	sound_count++;
-	if (priority < last_sound_priority) return;
-	last_sound_priority = priority;
-	last_sound_length = len;
-	for (i = 0; i < len && i < (int16_t) sizeof(last_sound); i++) {
-		last_sound[i] = data[i];
+	if (priority >= last_sound_priority) {
+		last_sound_priority = priority;
+		last_sound_length = len;
+		for (i = 0; i < (int16_t) sizeof(last_sound); i++) {
+			last_sound[i] = i < len ? data[i] : 0;
+		}
 	}
+	zoo_sound_queue_actual(sound, priority, data, len);
 }
 
 void *memcpy(void *dest, const void *src, size_t count) {
@@ -103,6 +108,8 @@ static void reset_test_state(void) {
 	state.d_video = &video;
 	state.func_draw_sidebar = test_sidebar;
 	state.tick_duration = 4;
+	state.sound.current_priority = -1;
+	state.sound.enabled = true;
 	state.board.stat_count = 1;
 	state.board.stats[0].x = 30;
 	state.board.stats[0].y = 12;
@@ -275,6 +282,109 @@ int32_t run_oop_throwstar_checks(void) {
 			star_out[10] = star->data_pos;
 			star_out[11] = star->data_len;
 		}
+	}
+
+	return 0;
+}
+
+#define OOP_SHOOT_CASE_COUNT 4
+#define OOP_SHOOT_FIELD_COUNT 62
+static int16_t oop_shoot_outputs[OOP_SHOOT_CASE_COUNT * OOP_SHOOT_FIELD_COUNT];
+
+int32_t oop_shoot_board_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_shoot_outputs;
+}
+
+int32_t run_oop_shoot_board_checks(void) {
+	static char shoot_east[] = "#SHOOT EAST\r#CYCLE 7\r#END\r";
+	static char shoot_flow[] = "#SHOOT FLOW\r#CYCLE 7\r#END\r";
+	static const uint8_t targets[OOP_SHOOT_CASE_COUNT] = {
+		ZOO_E_EMPTY, ZOO_E_WATER, ZOO_E_SOLID, ZOO_E_BREAKABLE
+	};
+	static const uint8_t target_colors[OOP_SHOOT_CASE_COUNT] = {
+		0x2A, 0x17, 0x0F, 0x2E
+	};
+	int16_t case_id;
+
+	for (case_id = 0; case_id < OOP_SHOOT_CASE_COUNT; case_id++) {
+		int16_t position = 0;
+		int16_t *out = &oop_shoot_outputs[case_id * OOP_SHOOT_FIELD_COUNT];
+		int16_t stat_id, i;
+		reset_test_state();
+		state.board.stats[0] = zoo_stat_template_default;
+		state.board.stats[1] = zoo_stat_template_default;
+		state.board.stats[2] = zoo_stat_template_default;
+		state.board.stats[0].x = 30;
+		state.board.stats[0].y = 12;
+		state.board.stats[1].x = 10;
+		state.board.stats[1].y = 10;
+		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_y = 0;
+		state.board.stats[1].cycle = 3;
+		state.board.stats[1].under.element = ZOO_E_EMPTY;
+		state.board.stats[1].under.color = 0;
+		state.board.tiles[10][10].element = ZOO_E_OBJECT;
+		state.board.tiles[10][10].color = 0x0F;
+		state.board.tiles[11][10].element = targets[case_id];
+		state.board.tiles[11][10].color = target_colors[case_id];
+		state.current_stat_tick = 1;
+		state.sound.block_queueing = false;
+		state.sound.enabled = true;
+		state.sound.current_priority = -1;
+		state.sound.is_playing = false;
+		state.sound.buffer_pos = 0;
+		state.sound.buffer_len = 0;
+		state.sound.duration_counter = 0;
+		state.board.stats[1].data = case_id == 1 ? shoot_flow : shoot_east;
+		state.board.stats[1].data_len = case_id == 1
+			? (int16_t) (sizeof(shoot_flow) - 1)
+			: (int16_t) (sizeof(shoot_east) - 1);
+		state.board.stats[1].data_pos = 0;
+		zoo_oop_execute(&state, 1, &position, "SHOOT projectile probe");
+
+		*out++ = case_id + 1;
+		*out++ = position;
+		*out++ = state.board.stats[1].data_pos;
+		*out++ = state.board.stats[1].cycle;
+		*out++ = state.board.stat_count;
+		*out++ = state.current_stat_tick;
+		*out++ = state.board.tiles[10][10].element;
+		*out++ = state.board.tiles[10][10].color;
+		*out++ = state.board.tiles[11][10].element;
+		*out++ = state.board.tiles[11][10].color;
+		for (stat_id = 1; stat_id <= 2; stat_id++) {
+			if (stat_id <= state.board.stat_count) {
+				zoo_stat *stat = &state.board.stats[stat_id];
+				*out++ = stat->x;
+				*out++ = stat->y;
+				*out++ = stat->step_x;
+				*out++ = stat->step_y;
+				*out++ = stat->cycle;
+				*out++ = stat->p1;
+				*out++ = stat->p2;
+				*out++ = stat->p3;
+				*out++ = stat->follower;
+				*out++ = stat->leader;
+				*out++ = stat->under.element;
+				*out++ = stat->under.color;
+				*out++ = stat->data_pos;
+				*out++ = stat->data_len;
+			} else {
+				for (i = 0; i < 14; i++) *out++ = -999;
+			}
+		}
+		*out++ = state.sound.current_priority;
+		*out++ = state.sound.is_playing ? 1 : 0;
+		*out++ = state.sound.buffer_pos + 1;
+		*out++ = state.sound.duration_counter;
+		*out++ = state.sound.buffer_len;
+		*out++ = state.sound.block_queueing ? 1 : 0;
+		*out++ = state.sound.enabled ? 1 : 0;
+		for (i = 0; i < 16; i++) {
+			*out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
+		}
+		*out++ = write_count;
+		if (out != &oop_shoot_outputs[(case_id + 1) * OOP_SHOOT_FIELD_COUNT]) return 1;
 	}
 
 	return 0;

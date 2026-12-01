@@ -8,6 +8,7 @@ param(
     [switch]$OopThrowstarOnly,
     [switch]$OopPlaceTileOnly,
     [switch]$OopPutPushOnly,
+    [switch]$OopShootBoardOnly,
     [switch]$OopRestartLabelOnly,
     [switch]$OopScriptEntryOnly,
     [switch]$OopTextWindowDispatchOnly,
@@ -83,7 +84,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } else { 'pascal-compat-verification' }
+$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } else { 'pascal-compat-verification' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -560,6 +561,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIV.PAS') -Destination (Join
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPCHAR.PAS') -Destination (Join-Path $stageRoot 'OOPCHAR.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPPUT.PAS') -Destination (Join-Path $stageRoot 'OOPPUT.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPPUSH.PAS') -Destination (Join-Path $stageRoot 'OOPPUSH.PAS')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPBUL.PAS') -Destination (Join-Path $stageRoot 'OOPBUL.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPPLC.PAS') -Destination (Join-Path $stageRoot 'OOPPLC.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPRSTR.PAS') -Destination (Join-Path $stageRoot 'OOPRSTR.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPENT.PAS') -Destination (Join-Path $stageRoot 'OOPENT.PAS')
@@ -741,6 +743,50 @@ if ($OopThrowstarOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused OOP #THROWSTAR direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($OopShootBoardOnly) {
+	Write-Host 'Compiling the reconstructed Pascal engine and direct OOP #SHOOT projectile-state probe.'
+	Invoke-DosboxSession 'OOPBUL-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	Invoke-DosboxSession 'OOPBUL-COMPILE-RUN' @(
+		'TPC.EXE /B /EBIN /UBIN OOPBUL.PAS > OOPBUL.LOG',
+		'BIN\OOPBUL.EXE'
+	) '5000'
+	foreach ($logName in @('ENGINE.LOG', 'OOPBUL.LOG')) {
+		$logPath = Join-Path $stageRoot $logName
+		if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+			throw "Turbo Pascal OOP #SHOOT projectile probe did not write $logName."
+		}
+		if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+			throw "Turbo Pascal reported a compile error. See $logPath."
+		}
+	}
+	$oopBulletOutput = Join-Path $stageRoot 'OOPBUL.OUT'
+	if (-not (Test-Path -LiteralPath $oopBulletOutput -PathType Leaf)) {
+		throw "Direct Turbo Pascal OOP #SHOOT probe did not write OOPBUL.OUT. See $stageRoot\OOPBUL-COMPILE-RUN.LOG."
+	}
+	$oopBulletRows = [IO.File]::ReadAllLines($oopBulletOutput)
+	if ($oopBulletRows.Count -ne 4) {
+		throw "Direct Pascal OOP #SHOOT probe wrote $($oopBulletRows.Count) cases; expected 4."
+	}
+	for ($row = 0; $row -lt $oopBulletRows.Count; $row++) {
+		if ($oopBulletRows[$row] -notmatch ('^\s*{0}(?:\s+-?\d+){{61}}$' -f ($row + 1))) {
+			throw "Malformed direct Pascal OOP #SHOOT row $($row + 1): $($oopBulletRows[$row])"
+		}
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-oop-shoot-projectile.js' `
+			$oopBulletOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\board_shoot.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP #SHOOT projectile comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused OOP #SHOOT projectile-state direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -3140,6 +3186,25 @@ for ($caseId = 1; $caseId -le 2; $caseId++) {
 }
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'OOPPUSH.OUT'), $oopPutPushRows, [Text.Encoding]::ASCII)
 
+Write-Host 'Compiling and running direct Turbo Pascal OOP #SHOOT projectile-state cases: OOPBULPRB'
+Invoke-DosboxSession 'OOPBULPRB' @(
+    'TPC.EXE /B /EBIN /UBIN OOPBUL.PAS > OOPBUL.LOG',
+    'BIN\OOPBUL.EXE'
+) '5000'
+$oopBulletOutput = Join-Path $stageRoot 'OOPBUL.OUT'
+if (-not (Test-Path -LiteralPath $oopBulletOutput -PathType Leaf)) {
+    throw 'Direct Turbo Pascal OOP #SHOOT projectile-state probe did not create OOPBUL.OUT.'
+}
+$oopBulletRows = [IO.File]::ReadAllLines($oopBulletOutput)
+if ($oopBulletRows.Count -ne 4) {
+    throw "Direct Turbo Pascal OOP #SHOOT projectile probe wrote $($oopBulletRows.Count) cases; expected 4."
+}
+for ($row = 0; $row -lt $oopBulletRows.Count; $row++) {
+    if ($oopBulletRows[$row] -notmatch ('^\s*{0}(?:\s+-?\d+){{61}}$' -f ($row + 1))) {
+        throw "Malformed direct Pascal OOP #SHOOT row $($row + 1): $($oopBulletRows[$row])"
+    }
+}
+
 Write-Host 'Compiling and running direct Turbo Pascal OopPlaceTile color and same-element cases: OOPPLCPRB'
 Invoke-DosboxSession 'OOPPLCPRB' @(
     'TPC.EXE /B /EBIN /UBIN OOPPLC.PAS > OOPPLC.LOG',
@@ -4817,6 +4882,10 @@ try {
         (Join-Path $stageRoot 'OOPPUSH.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP #PUT push comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-oop-shoot-projectile.js' `
+        $oopBulletOutput `
+        (Join-Path $repoRoot 'build\runtime-compatibility\board_shoot.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP #SHOOT projectile comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-oop-place-tile.js' `
         $oopPlaceTileOutput `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
