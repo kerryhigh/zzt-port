@@ -6992,7 +6992,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "46517796c9042df1bb1d343ab9e026a8ecf6739b",
+    "published_revision": "e7219ad06cd6cf3a0a478d6355c46f10ce78cc02",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -16904,7 +16904,7 @@
       "2026-11-30 E2-04: mapped frozen ElementStarDraw color branch 0673 using the existing direct-Pascal DRAWPRB output and one current production differential; 166/166 matrix rows and 512/512 production values match, with the Star partition at 9/9 rows and 18/18 character/color values. Source-derived routes preserve the 255-to-0 byte wrap. No new acceptance case, clean-suite, integrated fixture, or blocker-closure credit.",
       "2026-11-30 E2-04: mapped frozen ElementDoorTouch key-presence branch 1103 from the existing two-session direct Pascal output and rechecked current production. Seventeen routes match; message fields 1054/1054, sound fields 272/272, full callback fields 391/391. AC002 moved pending to partial for this one handler; other required touch contexts remain open. No new acceptance case, integrated fixture, clean-suite, or blocker closure.",
       "2026-11-30 E2-04: compiled the missing ElementBoardEdgeTouch zero-neighbor route; seven direct Pascal routes match 70/70 callback fields and 70/70 actual-transition fields. The NeighborBoards[0]=0 false route preserves board/player/delta/time and issues no transition; predicate-to-branch mapping is source-derived. The focused runner and full runtime compatibility suite exited 0. No acceptance ID, E2-10 fixture, clean-suite, or blocker-closure credit. Published as GitHub mirror 46517796c9042df1bb1d343ab9e026a8ecf6739b (tree d6b1cb8eff171dc08796c373e58c36c91bbb6abb).",
-      "2026-11-30 E2-04: mapped ElementMonitorTick branch 1499 to 20 true and 8 false key/flag routes using the existing 28-case compiled-Pascal/production matrix. The sticky preexisting exit case is correctly labeled false even though its final flag stays true. Route membership is S-derived; no new Pascal or differential invocation, acceptance ID, fixture, clean-suite, or blocker closure is counted."
+      "2026-11-30 E2-04: mapped ElementMonitorTick branch 1499 to 20 true and 8 false key/flag routes using the existing 28-case compiled-Pascal/production matrix. The sticky preexisting exit case is correctly labeled false even though its final flag stays true. Route membership is S-derived; no new Pascal or differential invocation, acceptance ID, fixture, clean-suite, or blocker closure is counted. Published as GitHub mirror e7219ad06cd6cf3a0a478d6355c46f10ce78cc02 (tree 3565b1beced12ecac30aeb41b5415364d085f6b5)."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -18381,7 +18381,10 @@
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
       "release_blockers_closed": 0,
-      "limitation": "Source branch route mapping only; predicate bits are not emitted. Existing D/DP outputs are reused and no new comparison is counted."
+      "limitation": "Source branch route mapping only; predicate bits are not emitted. Existing D/DP outputs are reused and no new comparison is counted.",
+      "published_revision": "e7219ad06cd6cf3a0a478d6355c46f10ce78cc02",
+      "published_tree_sha": "3565b1beced12ecac30aeb41b5415364d085f6b5",
+      "remote_parent": "22b9cbe7f95cef9587af98236e784e9ae9771d09"
     }
   }
 }
