@@ -2102,7 +2102,7 @@
       "id": "E2-06-AC002",
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
-      "requirement": "Include allocation request sizes 0, 1, 26\u201370, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
+      "requirement": "Include allocation request sizes 0, 1, 26–70, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:185",
       "status": "pending",
       "evidence_class": null,
@@ -2170,7 +2170,7 @@
       "id": "E2-07-AC001",
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
-      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0\u2013255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
+      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0–255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:206",
       "status": "complete",
       "evidence_class": "D+DP",
@@ -3025,7 +3025,7 @@
       "id": "E2-08-AC002",
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
-      "requirement": "Cover the 80\u00d725 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
+      "requirement": "Cover the 80×25 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:218",
       "status": "partial",
       "evidence_class": "D+DP",
@@ -4355,7 +4355,7 @@
       "id": "E2-10-AC004",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "Compare world and board fields, all 60\u00d725 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
+      "requirement": "Compare world and board fields, all 60×25 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:228",
       "status": "complete",
       "evidence_class": "DP",
@@ -4405,7 +4405,7 @@
       "id": "E2-10-AC005",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as \u201cvisual only\u201d when engine state/events differ.",
+      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as “visual only” when engine state/events differ.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:229",
       "status": "complete",
       "evidence_class": "I",
@@ -12125,7 +12125,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_tick"
         ],
@@ -12163,7 +12163,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_touch"
         ],
@@ -30952,9 +30952,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:600",
         "source_text": "if OopWord = 'THEN' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPTHEN.PAS",
+          "tools/pascal-compat/compare-oop-then.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPTHEN cases 1-2); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then.out",
+            "size_bytes": 34,
+            "sha256": "71f83826d3ad03391a4a385796c09c98d1e9edc6cef6599fd5e0c933b8d25273",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-2; true and false literal #IF ... THEN; branch route: OOPTHEN cases 1-2",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 63327,
+            "sha256": "2b38827bce91a246c10ee9333acd9e0a7d16cb0312f840093403bcb29285b86d",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "then",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 2,
+              "cases_total": 2,
+              "scope": "Both literal-THEN separator outcomes.",
+              "fields_matched": 14,
+              "fields_total": 14
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0602",
@@ -30994,9 +31038,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:606",
         "source_text": "if OopWord = 'GO' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW cases 8-9); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+            "size_bytes": 306,
+            "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW cases 8-9",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flow",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 11,
+              "cases_total": 11,
+              "scope": "Snapshots include IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY.",
+              "fields_matched": 121,
+              "fields_total": 121
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0609",
@@ -31036,9 +31124,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:619",
         "source_text": "end else if OopWord = 'TRY' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW cases 10-11); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+            "size_bytes": 306,
+            "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW cases 10-11",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flow",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 11,
+              "cases_total": 11,
+              "scope": "Snapshots include IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY.",
+              "fields_matched": 121,
+              "fields_total": 121
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0622",
@@ -31078,9 +31210,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:631",
         "source_text": "end else if OopWord = 'WALK' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPDIR cases 1-28; OOPRND cases 1-6); route-level coverage only. See tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+            "size_bytes": 1040,
+            "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4",
+            "retained_in_repository": true,
+            "case_subset": "28 #WALK cases; all 19 direction words; branch route: OOPDIR cases 1-28; OOPRND cases 1-6",
+            "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_directions.wasm",
+            "size_bytes": 73563,
+            "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "directions",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 28,
+              "cases_total": 28,
+              "scope": "All direction words and captured nested modifiers execute through #WALK.",
+              "fields_matched": 420,
+              "fields_total": 420
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0635",
@@ -31092,9 +31268,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:635",
         "source_text": "end else if OopWord = 'SET' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLAGS.PAS",
+          "tools/pascal-compat/compare-oop-flags.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLAGS SET routes); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out",
+            "size_bytes": 1724,
+            "sha256": "7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683",
+            "retained_in_repository": true,
+            "case_subset": "22 rows; SET, CLEAR and END routes; branch route: OOPFLAGS SET routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flags",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 22,
+              "cases_total": 22,
+              "scope": "Duplicate clear, insertion, case-insensitive duplicate, full-table overwrite, and END routes.",
+              "fields_matched": 427,
+              "fields_total": 427
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0638",
@@ -31106,9 +31326,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:638",
         "source_text": "end else if OopWord = 'CLEAR' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLAGS.PAS",
+          "tools/pascal-compat/compare-oop-flags.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLAGS CLEAR routes); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out",
+            "size_bytes": 1724,
+            "sha256": "7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683",
+            "retained_in_repository": true,
+            "case_subset": "22 rows; SET, CLEAR and END routes; branch route: OOPFLAGS CLEAR routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flags",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 22,
+              "cases_total": 22,
+              "scope": "Duplicate clear, insertion, case-insensitive duplicate, full-table overwrite, and END routes.",
+              "fields_matched": 427,
+              "fields_total": 427
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0641",
@@ -31121,9 +31385,51 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:641",
         "source_text": "end else if OopWord = 'IF' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS",
+          "tools/pascal-compat/compare-oop-if.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPIFPRB cases 1-55); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-if.out",
+            "size_bytes": 321,
+            "sha256": "d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-55; #IF outcomes; branch route: OOPIFPRB cases 1-55",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "if",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 55,
+              "cases_total": 55,
+              "scope": "All 55 captured #IF outcomes matched."
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0643",
@@ -31149,9 +31455,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:645",
         "source_text": "end else if OopWord = 'SHOOT' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPSHOOT.PAS",
+          "tools/pascal-compat/compare-oop-shoot.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPSHOOT cases 1-2; BoardShoot outcome is harness controlled); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot.out",
+            "size_bytes": 55,
+            "sha256": "f9ef60dc9b53e82c8abaaf8308db23a9b46f308791250808d1e1101ff91e4ea7",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-2; successful and blocked shot; branch route: OOPSHOOT cases 1-2; BoardShoot outcome is harness controlled",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "shoot",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 2,
+              "cases_total": 2,
+              "scope": "OOP #SHOOT state and sound queue; harness deterministically controls BoardShoot success.",
+              "fields_matched": 24,
+              "fields_total": 24
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0647",
@@ -31177,9 +31527,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:650",
         "source_text": "end else if OopWord = 'THROWSTAR' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPTHRW.PAS",
+          "tools/pascal-compat/compare-oop-throwstar.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPTHRW cases 1-3); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar.out",
+            "size_bytes": 162,
+            "sha256": "d752e0b71f621a4e5c84656641b09f3cbeb1726cb76d3f37dff9b4a993162157",
+            "retained_in_repository": true,
+            "case_subset": "three Empty/Water/Solid target cases; branch route: OOPTHRW cases 1-3",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/board_shoot.wasm",
+            "size_bytes": 32272,
+            "sha256": "29b3dada27b5769f9a4fafefd32f387000272aa137f39c789f09dea67c7c6633",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "throwstar",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 3,
+              "cases_total": 3,
+              "scope": "Actual production BoardShoot and stat-add path; deterministic Star draw callback supplied by harness.",
+              "fields_matched": 63,
+              "fields_total": 63
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0652",
@@ -31205,9 +31599,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:655",
         "source_text": "end else if (OopWord = 'GIVE') or (OopWord = 'TAKE') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPGIV cases 1-24); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: OOPGIV cases 1-24",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0656",
@@ -31219,9 +31657,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:656",
         "source_text": "if OopWord = 'TAKE' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (GIVE and TAKE routes across all six counters); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: GIVE and TAKE routes across all six counters",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0662",
@@ -31233,9 +31715,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:662",
         "source_text": "if OopWord = 'HEALTH' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (HEALTH: OOPGIV cases 1-4); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: HEALTH: OOPGIV cases 1-4",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0664",
@@ -31247,9 +31773,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:664",
         "source_text": "else if OopWord = 'AMMO' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (AMMO: OOPGIV cases 5-8); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: AMMO: OOPGIV cases 5-8",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0666",
@@ -31261,9 +31831,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:666",
         "source_text": "else if OopWord = 'GEMS' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (GEMS: OOPGIV cases 9-12); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: GEMS: OOPGIV cases 9-12",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0668",
@@ -31275,9 +31889,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:668",
         "source_text": "else if OopWord = 'TORCHES' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (TORCHES: OOPGIV cases 13-16); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: TORCHES: OOPGIV cases 13-16",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0670",
@@ -31289,9 +31947,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:670",
         "source_text": "else if OopWord = 'SCORE' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (SCORE: OOPGIV cases 17-20); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: SCORE: OOPGIV cases 17-20",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0672",
@@ -31303,9 +32005,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:672",
         "source_text": "else if OopWord = 'TIME' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (TIME: OOPGIV cases 21-24); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: TIME: OOPGIV cases 21-24",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0677",
@@ -31317,9 +32063,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:677",
         "source_text": "if counterPtr <> nil then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (Valid names only; unknown-counter nil route is not covered); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: Valid names only; unknown-counter nil route is not covered",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0679",
@@ -31331,9 +32121,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:679",
         "source_text": "if OopValue > 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OopValue=1 only; nonpositive route is not covered); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: OopValue=1 only; nonpositive route is not covered",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0680",
@@ -31345,9 +32179,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:680",
         "source_text": "if counterSubtract then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (Both TAKE subtraction and GIVE addition); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: Both TAKE subtraction and GIVE addition",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0683",
@@ -31359,9 +32237,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:683",
         "source_text": "if (counterPtr^ + OopValue) >= 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (Both nonnegative and negative-result routes); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: Both nonnegative and negative-result routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "counter",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Both GIVE and TAKE; six counters; positive values; subtraction choices and both nonnegative-result outcomes.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0692",
@@ -31373,9 +32295,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:692",
         "source_text": "end else if OopWord = 'END' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLAGS.PAS",
+          "tools/pascal-compat/compare-oop-flags.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLAGS END route; also appears as terminator in other fixtures); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out",
+            "size_bytes": 1724,
+            "sha256": "7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683",
+            "retained_in_repository": true,
+            "case_subset": "22 rows; SET, CLEAR and END routes; branch route: OOPFLAGS END route; also appears as terminator in other fixtures",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flags",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 22,
+              "cases_total": 22,
+              "scope": "Duplicate clear, insertion, case-insensitive duplicate, full-table overwrite, and END routes.",
+              "fields_matched": 427,
+              "fields_total": 427
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0695",
@@ -31387,9 +32353,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:695",
         "source_text": "end else if OopWord = 'ENDGAME' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW case 4); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+            "size_bytes": 306,
+            "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW case 4",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flow",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 11,
+              "cases_total": 11,
+              "scope": "Snapshots include IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY.",
+              "fields_matched": 121,
+              "fields_total": 121
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0697",
@@ -31401,9 +32411,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:697",
         "source_text": "end else if OopWord = 'IDLE' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW cases 1-2); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+            "size_bytes": 306,
+            "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW cases 1-2",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flow",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 11,
+              "cases_total": 11,
+              "scope": "Snapshots include IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY.",
+              "fields_matched": 121,
+              "fields_total": 121
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0699",
@@ -31415,9 +32469,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:699",
         "source_text": "end else if OopWord = 'RESTART' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW case 7); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+            "size_bytes": 306,
+            "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW case 7",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flow",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 11,
+              "cases_total": 11,
+              "scope": "Snapshots include IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY.",
+              "fields_matched": 121,
+              "fields_total": 121
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0702",
@@ -31429,9 +32527,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:702",
         "source_text": "end else if OopWord = 'ZAP' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPZR.PAS",
+          "tools/pascal-compat/compare-oop-zap-restore.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (Checkpoint after #ZAP); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore.out",
+            "size_bytes": 344,
+            "sha256": "a67952c03c9d92eb580ad0773b905a7d5c7836ad146887e25844318064a92ff2",
+            "retained_in_repository": true,
+            "case_subset": "two checkpoints after ZAP and RESTORE; branch route: Checkpoint after #ZAP",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 66655,
+            "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "zap_restore",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 2,
+              "cases_total": 2,
+              "scope": "Both checkpoints and every object-code byte; one ZAP marker then all RESTORE markers.",
+              "fields_matched": 116,
+              "fields_total": 116
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0706",
@@ -31457,9 +32599,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:712",
         "source_text": "end else if OopWord = 'RESTORE' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPZR.PAS",
+          "tools/pascal-compat/compare-oop-zap-restore.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (Checkpoint after #RESTORE); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore.out",
+            "size_bytes": 344,
+            "sha256": "a67952c03c9d92eb580ad0773b905a7d5c7836ad146887e25844318064a92ff2",
+            "retained_in_repository": true,
+            "case_subset": "two checkpoints after ZAP and RESTORE; branch route: Checkpoint after #RESTORE",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 66655,
+            "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "zap_restore",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 2,
+              "cases_total": 2,
+              "scope": "Both checkpoints and every object-code byte; one ZAP marker then all RESTORE markers.",
+              "fields_matched": 116,
+              "fields_total": 116
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0716",
@@ -31499,9 +32685,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:725",
         "source_text": "end else if OopWord = 'LOCK' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW case 5); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+            "size_bytes": 306,
+            "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW case 5",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flow",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 11,
+              "cases_total": 11,
+              "scope": "Snapshots include IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY.",
+              "fields_matched": 121,
+              "fields_total": 121
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0727",
@@ -31513,9 +32743,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:727",
         "source_text": "end else if OopWord = 'UNLOCK' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLOW.PAS",
+          "tools/pascal-compat/compare-oop-flow.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW case 6); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out",
+            "size_bytes": 306,
+            "sha256": "320d7894b4320291ecab70c241e8b0c24b0614c619b903a60f2b2b003b199750",
+            "retained_in_repository": true,
+            "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW case 6",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "flow",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 11,
+              "cases_total": 11,
+              "scope": "Snapshots include IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY.",
+              "fields_matched": 121,
+              "fields_total": 121
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0729",
@@ -31527,9 +32801,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:729",
         "source_text": "end else if OopWord = 'SEND' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPSEND.PAS",
+          "tools/pascal-compat/compare-oop-send.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPSEND cases 1-5); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-send.out",
+            "size_bytes": 43,
+            "sha256": "a92090817a92e6741bc6af28dcfa9b21d18b5bdc8d692ae6d8b11c530f4f9b3b",
+            "retained_in_repository": true,
+            "case_subset": "five send outcomes; branch route: OOPSEND cases 1-5",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "send",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Five captured SEND selector/outcome rows.",
+              "fields_matched": 13,
+              "fields_total": 13
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0731",
@@ -31555,9 +32873,80 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:733",
         "source_text": "end else if OopWord = 'BECOME' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPBD.PAS",
+          "tools/pascal-compat/compare-oop-become-die.js",
+          "tools/pascal-compat/OOPERR.PAS",
+          "tools/pascal-compat/compare-oop-errors.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (Successful OOPBD #BECOME; malformed BECOME from OOPERR); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die-and-stat-removal.md; tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die.out",
+            "size_bytes": 39,
+            "sha256": "5adf8d5549b6272269a9e27893ee9806850ca1cd37b5117ddb4f1448c144350e",
+            "retained_in_repository": true,
+            "case_subset": "successful BECOME SOLID and DIE cases; branch route: Successful OOPBD #BECOME; malformed BECOME from OOPERR",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die-and-stat-removal.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+            "size_bytes": 616,
+            "sha256": "e763dc3696d8a313320c1c1b3b2bdd89d2958498a862b1803a1edcd1f9e87ebd",
+            "retained_in_repository": true,
+            "case_subset": "nine named OopError routes; PUT zero/invalid tile, BECOME invalid tile, and CHANGE invalid source/destination; branch route: Successful OOPBD #BECOME; malformed BECOME from OOPERR",
+            "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 66350,
+            "sha256": "ebbc35e52f6aaae69dd2521fabd8d03d0677524f256906560b26ee44374b5abd",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_errors.wasm",
+            "size_bytes": 71911,
+            "sha256": "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "become_die",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 2,
+              "cases_total": 2,
+              "scope": "Successful replacements after actual stat removal; malformed BECOME is separately covered by OOPERR.",
+              "fields_matched": 14,
+              "fields_total": 14
+            },
+            {
+              "group": "errors",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 9,
+              "cases_total": 9,
+              "scope": "Nine error routes and stable fields; malformed CHANGE board mutations depending on Pascal local residue are excluded.",
+              "fields_matched": 144,
+              "fields_total": 144
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0734",
@@ -31583,9 +32972,80 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:741",
         "source_text": "end else if OopWord = 'PUT' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPUT.PAS",
+          "tools/pascal-compat/compare-oop-put.js",
+          "tools/pascal-compat/OOPERR.PAS",
+          "tools/pascal-compat/compare-oop-errors.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPPUT cases 1-8 plus OOPERR error routes); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md; tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-put.out",
+            "size_bytes": 214,
+            "sha256": "02c313a22a4f394d2c0ff9dd14a2d5972f8dccbe6a92b7378fcb140a06f263cd",
+            "retained_in_repository": true,
+            "case_subset": "eight cardinal board-edge cases; branch route: OOPPUT cases 1-8 plus OOPERR error routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+            "size_bytes": 616,
+            "sha256": "e763dc3696d8a313320c1c1b3b2bdd89d2958498a862b1803a1edcd1f9e87ebd",
+            "retained_in_repository": true,
+            "case_subset": "nine named OopError routes; PUT zero/invalid tile, BECOME invalid tile, and CHANGE invalid source/destination; branch route: OOPPUT cases 1-8 plus OOPERR error routes",
+            "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_errors.wasm",
+            "size_bytes": 71911,
+            "sha256": "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "put",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 8,
+              "cases_total": 8,
+              "scope": "Target cells on accepted and rejected cardinal board boundaries.",
+              "fields_matched": 80,
+              "fields_total": 80
+            },
+            {
+              "group": "errors",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 9,
+              "cases_total": 9,
+              "scope": "Nine error routes and stable fields; malformed CHANGE board mutations depending on Pascal local residue are excluded.",
+              "fields_matched": 144,
+              "fields_total": 144
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0743",
@@ -31597,9 +33057,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:743",
         "source_text": "if (deltaX = 0) and (deltaY = 0) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS",
+          "tools/pascal-compat/compare-oop-errors.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPERR zero-direction #PUT case); route-level coverage only. See tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+            "size_bytes": 616,
+            "sha256": "e763dc3696d8a313320c1c1b3b2bdd89d2958498a862b1803a1edcd1f9e87ebd",
+            "retained_in_repository": true,
+            "case_subset": "nine named OopError routes; PUT zero/invalid tile, BECOME invalid tile, and CHANGE invalid source/destination; branch route: OOPERR zero-direction #PUT case",
+            "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_errors.wasm",
+            "size_bytes": 71911,
+            "sha256": "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "errors",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 9,
+              "cases_total": 9,
+              "scope": "Nine error routes and stable fields; malformed CHANGE board mutations depending on Pascal local residue are excluded.",
+              "fields_matched": 144,
+              "fields_total": 144
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0745",
@@ -31611,9 +33115,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:745",
         "source_text": "else if not OopParseTile(statId, position, argTile) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS",
+          "tools/pascal-compat/compare-oop-errors.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPERR invalid-tile #PUT case); route-level coverage only. See tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+            "size_bytes": 616,
+            "sha256": "e763dc3696d8a313320c1c1b3b2bdd89d2958498a862b1803a1edcd1f9e87ebd",
+            "retained_in_repository": true,
+            "case_subset": "nine named OopError routes; PUT zero/invalid tile, BECOME invalid tile, and CHANGE invalid source/destination; branch route: OOPERR invalid-tile #PUT case",
+            "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_errors.wasm",
+            "size_bytes": 71911,
+            "sha256": "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "errors",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 9,
+              "cases_total": 9,
+              "scope": "Nine error routes and stable fields; malformed CHANGE board mutations depending on Pascal local residue are excluded.",
+              "fields_matched": 144,
+              "fields_total": 144
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0747",
@@ -31625,9 +33173,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:747",
         "source_text": "else if ((X + deltaX) > 0)",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPUT.PAS",
+          "tools/pascal-compat/compare-oop-put.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPPUT cases 1-8; accepted and rejected edge coordinates); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-put.out",
+            "size_bytes": 214,
+            "sha256": "02c313a22a4f394d2c0ff9dd14a2d5972f8dccbe6a92b7378fcb140a06f263cd",
+            "retained_in_repository": true,
+            "case_subset": "eight cardinal board-edge cases; branch route: OOPPUT cases 1-8; accepted and rejected edge coordinates",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "put",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 8,
+              "cases_total": 8,
+              "scope": "Target cells on accepted and rejected cardinal board boundaries.",
+              "fields_matched": 80,
+              "fields_total": 80
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0752",
@@ -31653,9 +33245,80 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:757",
         "source_text": "end else if OopWord = 'CHANGE' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHG.PAS",
+          "tools/pascal-compat/compare-oop-change.js",
+          "tools/pascal-compat/OOPERR.PAS",
+          "tools/pascal-compat/compare-oop-errors.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPCHG full-board case plus OOPERR malformed-tile routes); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md; tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-change.out",
+            "size_bytes": 20570,
+            "sha256": "d3e013994e1794d49dadc2fde17f0544e8fb7adf628050938a034d0b3d249bd5",
+            "retained_in_repository": true,
+            "case_subset": "valid EMPTY to SOLID full-board map and END; branch route: OOPCHG full-board case plus OOPERR malformed-tile routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+            "size_bytes": 616,
+            "sha256": "e763dc3696d8a313320c1c1b3b2bdd89d2958498a862b1803a1edcd1f9e87ebd",
+            "retained_in_repository": true,
+            "case_subset": "nine named OopError routes; PUT zero/invalid tile, BECOME invalid tile, and CHANGE invalid source/destination; branch route: OOPCHG full-board case plus OOPERR malformed-tile routes",
+            "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_errors.wasm",
+            "size_bytes": 71911,
+            "sha256": "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "change",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 1,
+              "cases_total": 1,
+              "scope": "1,586 board cells and both element/color fields; includes default color and scan termination.",
+              "fields_matched": 3172,
+              "fields_total": 3172
+            },
+            {
+              "group": "errors",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 9,
+              "cases_total": 9,
+              "scope": "Nine error routes and stable fields; malformed CHANGE board mutations depending on Pascal local residue are excluded.",
+              "fields_matched": 144,
+              "fields_total": 144
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0758",
@@ -31667,9 +33330,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:758",
         "source_text": "if not OopParseTile(statId, position, argTile) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS",
+          "tools/pascal-compat/compare-oop-errors.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPERR invalid source-tile #CHANGE; undefined-residue mutation excluded); route-level coverage only. See tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+            "size_bytes": 616,
+            "sha256": "e763dc3696d8a313320c1c1b3b2bdd89d2958498a862b1803a1edcd1f9e87ebd",
+            "retained_in_repository": true,
+            "case_subset": "nine named OopError routes; PUT zero/invalid tile, BECOME invalid tile, and CHANGE invalid source/destination; branch route: OOPERR invalid source-tile #CHANGE; undefined-residue mutation excluded",
+            "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_errors.wasm",
+            "size_bytes": 71911,
+            "sha256": "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "errors",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 9,
+              "cases_total": 9,
+              "scope": "Nine error routes and stable fields; malformed CHANGE board mutations depending on Pascal local residue are excluded.",
+              "fields_matched": 144,
+              "fields_total": 144
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0760",
@@ -31681,9 +33388,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:760",
         "source_text": "if not OopParseTile(statId, position, argTile2) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS",
+          "tools/pascal-compat/compare-oop-errors.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPERR invalid destination-tile #CHANGE; undefined-residue mutation excluded); route-level coverage only. See tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+            "size_bytes": 616,
+            "sha256": "e763dc3696d8a313320c1c1b3b2bdd89d2958498a862b1803a1edcd1f9e87ebd",
+            "retained_in_repository": true,
+            "case_subset": "nine named OopError routes; PUT zero/invalid tile, BECOME invalid tile, and CHANGE invalid source/destination; branch route: OOPERR invalid destination-tile #CHANGE; undefined-residue mutation excluded",
+            "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_errors.wasm",
+            "size_bytes": 71911,
+            "sha256": "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "errors",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 9,
+              "cases_total": 9,
+              "scope": "Nine error routes and stable fields; malformed CHANGE board mutations depending on Pascal local residue are excluded.",
+              "fields_matched": 144,
+              "fields_total": 144
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0765",
@@ -31695,9 +33446,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:765",
         "source_text": "if (argTile2.Color = 0)",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHG.PAS",
+          "tools/pascal-compat/compare-oop-change.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPCHG EMPTY to SOLID default-color route); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-change.out",
+            "size_bytes": 20570,
+            "sha256": "d3e013994e1794d49dadc2fde17f0544e8fb7adf628050938a034d0b3d249bd5",
+            "retained_in_repository": true,
+            "case_subset": "valid EMPTY to SOLID full-board map and END; branch route: OOPCHG EMPTY to SOLID default-color route",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "change",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 1,
+              "cases_total": 1,
+              "scope": "1,586 board cells and both element/color fields; includes default color and scan termination.",
+              "fields_matched": 3172,
+              "fields_total": 3172
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0770",
@@ -31709,9 +33504,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:770",
         "source_text": "while FindTileOnBoard(ix, iy, argTile) do",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHG.PAS",
+          "tools/pascal-compat/compare-oop-change.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPCHG full-board FindTileOnBoard scan to termination); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-change.out",
+            "size_bytes": 20570,
+            "sha256": "d3e013994e1794d49dadc2fde17f0544e8fb7adf628050938a034d0b3d249bd5",
+            "retained_in_repository": true,
+            "case_subset": "valid EMPTY to SOLID full-board map and END; branch route: OOPCHG full-board FindTileOnBoard scan to termination",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "change",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 1,
+              "cases_total": 1,
+              "scope": "1,586 board cells and both element/color fields; includes default color and scan termination.",
+              "fields_matched": 3172,
+              "fields_total": 3172
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0772",
@@ -31723,9 +33562,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:772",
         "source_text": "end else if OopWord = 'PLAY' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLAY.PAS",
+          "tools/pascal-compat/compare-oop-play.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPPLAY cases 1-5); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-play.out",
+            "size_bytes": 169,
+            "sha256": "e4fc8e0821e4c20566a088349eac2022b0083d9fddf955c1284c711aa8c22f79",
+            "retained_in_repository": true,
+            "case_subset": "five sound-queue cases, including empty and nonempty text; branch route: OOPPLAY cases 1-5",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "play",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Stable sound state and queue fields; PIT playback cursor/duration is environment dependent.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0774",
@@ -31737,9 +33620,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:774",
         "source_text": "if Length(textLine) <> 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLAY.PAS",
+          "tools/pascal-compat/compare-oop-play.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPPLAY empty and nonempty text routes); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-play.out",
+            "size_bytes": 169,
+            "sha256": "e4fc8e0821e4c20566a088349eac2022b0083d9fddf955c1284c711aa8c22f79",
+            "retained_in_repository": true,
+            "case_subset": "five sound-queue cases, including empty and nonempty text; branch route: OOPPLAY empty and nonempty text routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "play",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Stable sound state and queue fields; PIT playback cursor/duration is environment dependent.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0777",
@@ -31751,9 +33678,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:777",
         "source_text": "end else if OopWord = 'CYCLE' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (#CYCLE dispatch in all 24 OOPGIV scripts); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "each of 24 scripts continues into positive #CYCLE 5; branch route: #CYCLE dispatch in all 24 OOPGIV scripts",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "cycle",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Positive #CYCLE route only; no zero/negative value route.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0779",
@@ -31765,9 +33736,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:779",
         "source_text": "if OopValue > 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPGIV.PAS",
+          "tools/pascal-compat/compare-oop-counter.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (Positive value route only; false outcome is untested); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+            "size_bytes": 231,
+            "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+            "retained_in_repository": true,
+            "case_subset": "each of 24 scripts continues into positive #CYCLE 5; branch route: Positive value route only; false outcome is untested",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "cycle",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 24,
+              "cases_total": 24,
+              "scope": "Positive #CYCLE route only; no zero/negative value route.",
+              "fields_matched": 72,
+              "fields_total": 72
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0781",
@@ -31779,9 +33794,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:781",
         "source_text": "end else if OopWord = 'CHAR' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPCHAR cases 1-8); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+            "size_bytes": 94,
+            "sha256": "aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e",
+            "retained_in_repository": true,
+            "case_subset": "values -32768,-1,0,1,127,255,256,32767; branch route: OOPCHAR cases 1-8",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "char",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 8,
+              "cases_total": 8,
+              "scope": "Valid and invalid character values.",
+              "fields_matched": 32,
+              "fields_total": 32
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0783",
@@ -31793,9 +33852,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:783",
         "source_text": "if (OopValue > 0) and (OopValue <= 255) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (Valid and invalid values in OOPCHAR cases 1-8); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+            "size_bytes": 94,
+            "sha256": "aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e",
+            "retained_in_repository": true,
+            "case_subset": "values -32768,-1,0,1,127,255,256,32767; branch route: Valid and invalid values in OOPCHAR cases 1-8",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "char",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 8,
+              "cases_total": 8,
+              "scope": "Valid and invalid character values.",
+              "fields_matched": 32,
+              "fields_total": 32
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0787",
@@ -31807,9 +33910,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:787",
         "source_text": "end else if OopWord = 'DIE' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPBD.PAS",
+          "tools/pascal-compat/compare-oop-become-die.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPBD successful #DIE replacement); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die-and-stat-removal.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die.out",
+            "size_bytes": 39,
+            "sha256": "5adf8d5549b6272269a9e27893ee9806850ca1cd37b5117ddb4f1448c144350e",
+            "retained_in_repository": true,
+            "case_subset": "successful BECOME SOLID and DIE cases; branch route: OOPBD successful #DIE replacement",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die-and-stat-removal.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 66350,
+            "sha256": "ebbc35e52f6aaae69dd2521fabd8d03d0677524f256906560b26ee44374b5abd",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "become_die",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 2,
+              "cases_total": 2,
+              "scope": "Successful replacements after actual stat removal; malformed BECOME is separately covered by OOPERR.",
+              "fields_matched": 14,
+              "fields_total": 14
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0791",
@@ -31821,9 +33968,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:791",
         "source_text": "end else if OopWord = 'BIND' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BINDSEL.PAS",
+          "tools/pascal-compat/compare-oop-bind.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (BINDSEL cases 1-5); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-bindsel.out",
+            "size_bytes": 61,
+            "sha256": "ab8298aebc840856a2e71783af301f262b8f8a88cdfc08ce059d3b5d95ba7b02",
+            "retained_in_repository": true,
+            "case_subset": "five matching and missing selector cases; branch route: BINDSEL cases 1-5",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "bind",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Successful and unsuccessful OopIterateStat routes; pointer identity is not compared.",
+              "fields_matched": 25,
+              "fields_total": 25
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0794",
@@ -31835,9 +34026,53 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:794",
         "source_text": "if OopIterateStat(statId, bindStatId, OopWord) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/BINDSEL.PAS",
+          "tools/pascal-compat/compare-oop-bind.js"
+        ],
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OopIterateStat match and no-match routes); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-bindsel.out",
+            "size_bytes": 61,
+            "sha256": "ab8298aebc840856a2e71783af301f262b8f8a88cdfc08ce059d3b5d95ba7b02",
+            "retained_in_repository": true,
+            "case_subset": "five matching and missing selector cases; branch route: OopIterateStat match and no-match routes",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 62716,
+            "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "evidence_groups": [
+            {
+              "group": "bind",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 5,
+              "cases_total": 5,
+              "scope": "Successful and unsuccessful OopIterateStat routes; pointer identity is not compared.",
+              "fields_matched": 25,
+              "fields_total": 25
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0802",
