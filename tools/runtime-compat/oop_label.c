@@ -2,10 +2,12 @@
 #include <stdint.h>
 #include <zoo.h>
 #include "../../third_party/libzoo/src/libzoo/zoo_random.h"
+#include "../../third_party/libzoo/src/libzoo/zoo_internal.h"
 
 int strncmp(const char *left, const char *right, size_t count);
 
 #include "zoo_stat_move_production.inc"
+#include "zoo_stat_mutation_production.inc"
 #include "../../third_party/libzoo/src/libzoo/zoo_game_io.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_oop.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_sound.c"
@@ -58,6 +60,7 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 static zoo_state test_state;
 static uint8_t oop_if_outputs[55];
 static int16_t oop_then_outputs[2 * 7];
+static int16_t oop_become_die_outputs[2 * 7];
 static uint8_t oop_any_outputs[(ZOO_MAX_ELEMENT + 1) * 2];
 static uint8_t oop_bind_selector_outputs[5 * 5];
 static uint8_t oop_bind_self_outputs[2 * 3];
@@ -539,6 +542,55 @@ int32_t run_oop_if_condition_checks(void) {
 
 uint32_t oop_then_output_ptr(void) {
 	return (uint32_t) (uintptr_t) oop_then_outputs;
+}
+
+static void run_oop_become_die_case(int case_id, char *source) {
+	int16_t position = 0;
+	int16_t *out = &oop_become_die_outputs[case_id * 7];
+	memset(&test_state, 0, sizeof(test_state));
+	test_state.board.stat_count = 1;
+	test_state.board.stats[0].x = ZOO_BOARD_WIDTH / 2;
+	test_state.board.stats[0].y = ZOO_BOARD_HEIGHT / 2;
+	test_state.board.tiles[ZOO_BOARD_WIDTH / 2][ZOO_BOARD_HEIGHT / 2].element = ZOO_E_PLAYER;
+	test_state.board.tiles[ZOO_BOARD_WIDTH / 2][ZOO_BOARD_HEIGHT / 2].color = 0x1F;
+	test_state.board.stats[1].x = 10;
+	test_state.board.stats[1].y = 10;
+	test_state.board.stats[1].cycle = 3;
+	test_state.board.stats[1].p1 = 77;
+	test_state.board.stats[1].p2 = 2;
+	test_state.board.stats[1].data = source;
+	test_state.board.stats[1].data_len = (int16_t) strlen(source);
+	test_state.board.tiles[10][10].element = ZOO_E_OBJECT;
+	test_state.board.tiles[10][10].color = 0x2A;
+	zoo_sound_state_init(&test_state.sound);
+	zoo_oop_execute(&test_state, 1, &position, "BECOME/DIE probe");
+	*out++ = case_id + 1;
+	*out++ = test_state.board.tiles[10][10].element;
+	*out++ = test_state.board.tiles[10][10].color;
+	*out++ = test_state.board.stat_count;
+	*out++ = position;
+	*out++ = test_state.board.stats[0].x;
+	*out++ = test_state.board.stats[0].y;
+}
+
+int32_t run_oop_become_die_checks(void) {
+	static char become_source[] = "#BECOME SOLID\r";
+	static char die_source[] = "#DIE\r";
+	run_oop_become_die_case(0, become_source);
+	run_oop_become_die_case(1, die_source);
+	if (oop_become_die_outputs[0] != 1 || oop_become_die_outputs[1] != ZOO_E_SOLID
+		|| oop_become_die_outputs[2] != 0x0F || oop_become_die_outputs[3] != 0
+		|| oop_become_die_outputs[4] != 14 || oop_become_die_outputs[5] != ZOO_BOARD_WIDTH / 2
+		|| oop_become_die_outputs[6] != ZOO_BOARD_HEIGHT / 2) return 1;
+	if (oop_become_die_outputs[7] != 2 || oop_become_die_outputs[8] != ZOO_E_EMPTY
+		|| oop_become_die_outputs[9] != 0x70 || oop_become_die_outputs[10] != 0
+		|| oop_become_die_outputs[11] != 5 || oop_become_die_outputs[12] != ZOO_BOARD_WIDTH / 2
+		|| oop_become_die_outputs[13] != ZOO_BOARD_HEIGHT / 2) return 2;
+	return 0;
+}
+
+uint32_t oop_become_die_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_become_die_outputs;
 }
 
 int32_t run_oop_then_separator_checks(void) {
@@ -1247,7 +1299,7 @@ int32_t run_oop_object_command_checks(void) {
 	position = 0;
 	zoo_oop_execute(&test_state, 1, &position, "Test");
 	if (test_state.board.tiles[10][10].element != ZOO_E_SOLID) return 1;
-	if (test_state.board.tiles[10][10].color != 0x2A) return 2;
+	if (test_state.board.tiles[10][10].color != 0x0F) return 2;
 
 	memset(&test_state, 0, sizeof(test_state));
 	test_state.board.stat_count = 1;

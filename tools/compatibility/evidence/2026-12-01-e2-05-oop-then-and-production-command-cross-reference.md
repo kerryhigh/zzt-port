@@ -1,5 +1,16 @@
 # E2-05 literal `#THEN` and production-only OOP command checks
 
+> **Superseded OOP harness note (2026-12-01):** The production-only `#BECOME`
+> color-retention claim below was a false positive because this OOP-only WASM
+> harness left `zoo_board_damage_stat` and `zoo_stat_remove` as zero-return
+> imports. A direct compiled-Pascal differential then exposed the missing
+> production path. The harness now compiles those source-extracted routines;
+> successful `#BECOME` and `#DIE` match Pascal after actual stat removal. The
+> corrected output, scope, and source hashes are recorded in the
+> [BECOME/DIE differential](2026-12-01-e2-05-oop-become-die-and-stat-removal.md).
+> The prior rows and results below document what was tested at that checkpoint,
+> not current P-only status.
+
 ## Scope and result
 
 The literal `#IF ... THEN` separator now has a direct compiled-Pascal probe

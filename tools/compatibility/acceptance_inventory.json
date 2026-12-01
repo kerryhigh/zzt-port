@@ -36625,13 +36625,17 @@
         "test_fixture": [
           "tools/pascal-compat/OOPERR.PAS#become-tile (invalid-tile D/DP route)",
           "tools/runtime-compat/oop_label.c::run_oop_object_command_checks (successful route)",
-          "tools/runtime-compat/run.js::run_oop_object_command_checks"
+          "tools/runtime-compat/run.js::run_oop_object_command_checks",
+          "tools/pascal-compat/OOPBD.PAS#successful BECOME and DIE",
+          "tools/runtime-compat/oop_label.c::run_oop_become_die_checks",
+          "tools/runtime-compat/extract_stat_mutation.py#zoo_board_damage_stat,zoo_stat_remove",
+          "tools/pascal-compat/compare-oop-become-die.js"
         ],
-        "verification_result": "Invalid-tile dispatch/error route remains D+DP (9/9 error cases, 144/144 stable fields); the production-only success regression replaces the object with Solid and retains color 0x2A. Successful #BECOME still needs direct Pascal/production differential evidence.",
+        "verification_result": "Invalid-tile dispatch remains D+DP (9/9 error cases, 144/144 stable fields). The successful #BECOME SOLID route now also directly matches Pascal and production: 2/2 BECOME/DIE cases, 14/14 fields, including actual production stat removal. The earlier P-only color-retention check was invalid because its harness stubbed zoo_board_damage_stat and zoo_stat_remove; it is superseded by the direct result.",
         "case_ids": [
           "become-tile"
         ],
-        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (#BECOME dispatch); zoo_oop_parse_tile; zoo_oop_error",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (BECOME/DIE dispatch and zoo_oop_place_tile); third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat,zoo_stat_remove",
         "oracle_output": {
           "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
           "bytes": 625,
@@ -36658,20 +36662,72 @@
           "direct_differential": true,
           "current_comparison_invocation": "node tools/pascal-compat/compare-oop-errors.js tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out build/runtime-compatibility/oop_errors.wasm"
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die-and-stat-removal.md; tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
         "source_hashes": {
           "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
           "OOPERR.PAS": "ba334d1d019e9d79f20141a62354a3a4d0b23671058384ba04823e67d0056b4b",
           "compare-oop-errors.js": "a853fedb440a6517b91e9807c6d37122ea271956b673700cff6ce05454654989"
         },
         "production_regression_result": {
-          "result": "passed_production_only_assertion",
+          "result": "passed_with_actual_stat_removal",
+          "checks": [
+            "tile becomes Solid",
+            "empty under-tile fallback produces color 0x0F",
+            "object stat is removed (stat_count 0)"
+          ],
+          "runtime_suite_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die-and-stat-removal.md"
+        },
+        "success_route_oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die.out",
+          "bytes": 39,
+          "sha256": "5adf8d5549b6272269a9e27893ee9806850ca1cd37b5117ddb4f1448c144350e",
+          "direct_compiled_pascal": true,
+          "retained_in_repository": true
+        },
+        "success_route_production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 66350,
+          "sha256": "ebbc35e52f6aaae69dd2521fabd8d03d0677524f256906560b26ee44374b5abd",
+          "retained_in_repository": false
+        },
+        "success_route_comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "fields_matched": 14,
+          "fields_total": 14,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "case_summary": [
+            "#BECOME SOLID -> Solid, 0x0F, stat count 0, cursor 14",
+            "#DIE -> Empty, 0x70, stat count 0, cursor 5"
+          ]
+        },
+        "success_route_source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPBD.PAS": "bb618827043a6645c3a2a6c0472fc4429cb408bdfcae07ad056f22c67271d25e",
+          "compare-oop-become-die.js": "f676df82430d8d14cc518b79f1305ce12d1bafb9171f0138615a7c79f7788637",
+          "oop_label.c": "b975ac84d4a77bedf2b3487f3188a2b3f98c910a64a2b2a0afe458f1e92cc5dd",
+          "run.js": "eec0e0ac42e8a0e8cbb32fc0498dac892a45d625ebee6ebde3ba175d8537123b",
+          "extract_stat_mutation.py": "90484da19081f55212eca6e43eb0dbf142ebe5980b96b0728b0753ee612e8c1e",
+          "runtime-compat/verify.ps1": "5f7d08b2c98bb04a72ebb86c8e2f7bc9ebdcddc640b793ac27f874f2898c694e",
+          "zoo_game.c": "17757078359757b6de4335da04758d66bd36760e5f4f52e1d82df33cc91275a6",
+          "zoo_stat_mutation_production.inc": "1ba397df855a1ea6e971e72a7a77c604bdb196de30ac040cced42c325a316602",
+          "oop_label.wasm": "ebbc35e52f6aaae69dd2521fabd8d03d0677524f256906560b26ee44374b5abd"
+        },
+        "additional_case_ids": [
+          "become-success"
+        ],
+        "historical_production_regression_result": {
+          "result": "invalidated_harness_stubbed_stat_removal",
           "checks": [
             "object tile changed to Solid",
             "tile color 0x2A retained"
           ],
           "runtime_suite_exit_code": 0,
-          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md",
+          "reason": "The OOP-only WASM harness resolved zoo_board_damage_stat and zoo_stat_remove to zero-return imports; the old color 0x2A assertion did not exercise the actual replacement path."
         }
       },
       {
@@ -37184,23 +37240,107 @@
             "source_text": "end else if OopWord = 'DIE' then begin"
           }
         ],
-        "evidence_class": "S+P",
+        "evidence_class": "S+D+DP+P",
         "test_fixture": [
           "tools/runtime-compat/oop_label.c::run_oop_object_command_checks",
-          "tools/runtime-compat/run.js::production OOP runtime suite"
+          "tools/runtime-compat/run.js::production OOP runtime suite",
+          "tools/pascal-compat/OOPBD.PAS#successful BECOME and DIE",
+          "tools/runtime-compat/oop_label.c::run_oop_become_die_checks",
+          "tools/runtime-compat/extract_stat_mutation.py#zoo_board_damage_stat,zoo_stat_remove",
+          "tools/pascal-compat/compare-oop-become-die.js"
         ],
-        "verification_result": "Production-only runtime regression passed; direct compiled-Pascal and direct differential evidence remain pending.",
-        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute TOK_INS_DIE",
+        "verification_result": "Direct compiled Pascal and current production match successful #DIE after actual stat removal: tile Empty, color 0x70, stat_count 0, cursor 5, and player position unchanged; 2/2 combined BECOME/DIE cases and 14/14 state fields matched.",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (BECOME/DIE dispatch and zoo_oop_place_tile); third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat,zoo_stat_remove",
         "production_regression_result": {
-          "result": "passed_production_only_assertion",
+          "result": "passed_production_assertion_with_direct_differential",
           "checks": [
-            "object tile changed to Empty",
-            "tile color set to 0x70"
+            "tile becomes Empty",
+            "Empty element color is 0x70",
+            "object stat is removed (stat_count 0)"
           ],
           "runtime_suite_exit_code": 0,
-          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+          "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die-and-stat-removal.md"
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md"
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die-and-stat-removal.md; tools/compatibility/evidence/2026-12-01-e2-05-oop-then-and-production-command-cross-reference.md",
+        "success_route_oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die.out",
+          "bytes": 39,
+          "sha256": "5adf8d5549b6272269a9e27893ee9806850ca1cd37b5117ddb4f1448c144350e",
+          "direct_compiled_pascal": true,
+          "retained_in_repository": true
+        },
+        "success_route_production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 66350,
+          "sha256": "ebbc35e52f6aaae69dd2521fabd8d03d0677524f256906560b26ee44374b5abd",
+          "retained_in_repository": false
+        },
+        "success_route_comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "fields_matched": 14,
+          "fields_total": 14,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "case_summary": [
+            "#BECOME SOLID -> Solid, 0x0F, stat count 0, cursor 14",
+            "#DIE -> Empty, 0x70, stat count 0, cursor 5"
+          ]
+        },
+        "success_route_source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPBD.PAS": "bb618827043a6645c3a2a6c0472fc4429cb408bdfcae07ad056f22c67271d25e",
+          "compare-oop-become-die.js": "f676df82430d8d14cc518b79f1305ce12d1bafb9171f0138615a7c79f7788637",
+          "oop_label.c": "b975ac84d4a77bedf2b3487f3188a2b3f98c910a64a2b2a0afe458f1e92cc5dd",
+          "run.js": "eec0e0ac42e8a0e8cbb32fc0498dac892a45d625ebee6ebde3ba175d8537123b",
+          "extract_stat_mutation.py": "90484da19081f55212eca6e43eb0dbf142ebe5980b96b0728b0753ee612e8c1e",
+          "runtime-compat/verify.ps1": "5f7d08b2c98bb04a72ebb86c8e2f7bc9ebdcddc640b793ac27f874f2898c694e",
+          "zoo_game.c": "17757078359757b6de4335da04758d66bd36760e5f4f52e1d82df33cc91275a6",
+          "zoo_stat_mutation_production.inc": "1ba397df855a1ea6e971e72a7a77c604bdb196de30ac040cced42c325a316602",
+          "oop_label.wasm": "ebbc35e52f6aaae69dd2521fabd8d03d0677524f256906560b26ee44374b5abd"
+        },
+        "case_ids": [
+          "die-success"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die.out",
+          "bytes": 35,
+          "sha256": "8431500ec5a6d14cf4e1091adf07805b96f428b7e137486d732d32536927a3e5",
+          "direct_compiled_pascal": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 66350,
+          "sha256": "ebbc35e52f6aaae69dd2521fabd8d03d0677524f256906560b26ee44374b5abd",
+          "retained_in_repository": false
+        },
+        "comparison_result": {
+          "result": "passed",
+          "matched_cases": 2,
+          "configured_cases": 2,
+          "fields_matched": 14,
+          "fields_total": 14,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "case_summary": [
+            "#BECOME SOLID -> Solid, 0x0F, stat count 0",
+            "#DIE -> Empty, 0x70, stat count 0"
+          ]
+        },
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPBD.PAS": "bb618827043a6645c3a2a6c0472fc4429cb408bdfcae07ad056f22c67271d25e",
+          "compare-oop-become-die.js": "f676df82430d8d14cc518b79f1305ce12d1bafb9171f0138615a7c79f7788637",
+          "oop_label.c": "b975ac84d4a77bedf2b3487f3188a2b3f98c910a64a2b2a0afe458f1e92cc5dd",
+          "run.js": "eec0e0ac42e8a0e8cbb32fc0498dac892a45d625ebee6ebde3ba175d8537123b",
+          "extract_stat_mutation.py": "90484da19081f55212eca6e43eb0dbf142ebe5980b96b0728b0753ee612e8c1e",
+          "runtime-compat/verify.ps1": "5f7d08b2c98bb04a72ebb86c8e2f7bc9ebdcddc640b793ac27f874f2898c694e",
+          "zoo_game.c": "17757078359757b6de4335da04758d66bd36760e5f4f52e1d82df33cc91275a6",
+          "zoo_stat_mutation_production.inc": "1ba397df855a1ea6e971e72a7a77c604bdb196de30ac040cced42c325a316602",
+          "oop_label.wasm": "ebbc35e52f6aaae69dd2521fabd8d03d0677524f256906560b26ee44374b5abd"
+        }
       },
       {
         "id": "E2-05-OOP-WORD-E",

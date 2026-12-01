@@ -249,6 +249,10 @@ function pascalSoundParse(input) {
   if (oopThenResult !== 0) throw new Error(`OOP IF THEN separator check returned ${oopThenResult}`);
   console.log('ZZT-OOP IF THEN: a true condition executes the following command and a false condition skips the line remainder');
 
+  const oopBecomeDieResult = oopInstance.exports.run_oop_become_die_checks();
+  if (oopBecomeDieResult !== 0) throw new Error(`OOP BECOME/DIE command check returned ${oopBecomeDieResult}`);
+  console.log('ZZT-OOP BECOME/DIE: Pascal-derived tile, color, stat removal, cursor, and player-position assertions passed');
+
   const oopCounterResult = oopInstance.exports.run_oop_counter_overflow_checks();
   if (oopCounterResult !== 0) throw new Error(`OOP counter-overflow check returned ${oopCounterResult}`);
   console.log('ZZT-OOP GIVE/TAKE: signed 16-bit boundaries for all six counters and same-line flow match Pascal');

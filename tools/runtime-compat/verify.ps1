@@ -48,6 +48,7 @@ $transporterMoveFunction = Join-Path $buildDir 'transporter_move_production.inc'
 $transporterTouchFunction = Join-Path $buildDir 'transporter_touch_production.inc'
 $oopTokenC = Join-Path $buildDir 'libzoo\zoo_oop_token.c'
 $statMoveFunction = Join-Path $buildDir 'zoo_stat_move_production.inc'
+$statMutationFunction = Join-Path $buildDir 'zoo_stat_mutation_production.inc'
 $source = Join-Path $PSScriptRoot 'tick_exit.c'
 $windowSource = Join-Path $PSScriptRoot 'window_label.c'
 $windowAppendSource = Join-Path $PSScriptRoot 'window_append.c'
@@ -210,6 +211,9 @@ if ($LASTEXITCODE -ne 0) { throw "OOP token generation failed with exit code $LA
 & $python.Source (Join-Path $PSScriptRoot 'extract_stat_move.py') `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $statMoveFunction
 if ($LASTEXITCODE -ne 0) { throw "Production stat-move extraction failed with exit code $LASTEXITCODE." }
+& $python.Source (Join-Path $PSScriptRoot 'extract_stat_mutation.py') `
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $statMutationFunction
+if ($LASTEXITCODE -ne 0) { throw "Production stat-mutation extraction failed with exit code $LASTEXITCODE." }
 $oopArgs = @(
     '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
     '-ffunction-sections', '-fdata-sections',
@@ -221,6 +225,7 @@ $oopArgs = @(
     '-Wl,--export=run_oop_window_title_checks', '-Wl,--export=run_oop_try_command_checks',
 	'-Wl,--export=run_oop_if_condition_checks', '-Wl,--export=oop_if_output_ptr',
 	'-Wl,--export=run_oop_then_separator_checks', '-Wl,--export=oop_then_output_ptr',
+	'-Wl,--export=run_oop_become_die_checks', '-Wl,--export=oop_become_die_output_ptr',
 	'-Wl,--export=run_oop_any_element_check', '-Wl,--export=oop_any_name_ptr',
 	'-Wl,--export=oop_any_output_ptr',
 	'-Wl,--export=run_oop_counter_overflow_checks',
