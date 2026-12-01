@@ -21914,9 +21914,47 @@
         "routine": "ElementTransporterMove",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:605",
         "source_text": "if (deltaX = StepX) and (deltaY = StepY) then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md"
+        ],
+        "verification_result": "Source-derived branch map only: true: transport-open, transport-reverse-chain, transport-blocked; false: transport-wrong-way. The existing D/DP comparison matches four final routes and 56/56 printed fields; the probe does not emit this predicate value. See the branch map for uncovered paths and limits.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move"
+        ],
+        "oracle_output": {
+          "referenced_differential": "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "pascal_artifact": {
+            "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+            "bytes": 297,
+            "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+          },
+          "production_artifact": {
+            "path": "build/runtime-compatibility/transporter.wasm",
+            "bytes": 6375,
+            "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+          },
+          "related_direct_differential": {
+            "evidence_class": "D+DP",
+            "cases_matched": 4,
+            "cases_total": 4,
+            "direct_fields_matched": 56,
+            "direct_fields_total": 56
+          },
+          "branch_predicates_emitted_by_pascal_probe": false,
+          "branch_routes_are_source_derived": true,
+          "current_production_extraction_matches_retained_capture": true,
+          "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+          "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+          "source_derived_route_outcomes": "true: transport-open, transport-reverse-chain, transport-blocked; false: transport-wrong-way"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0611",
@@ -21928,9 +21966,47 @@
         "routine": "ElementTransporterMove",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:611",
         "source_text": "repeat",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md"
+        ],
+        "verification_result": "Source-derived branch map only: repeat body entered for the three aligned routes; not reached for wrong-way; open/reverse end on a walkable tile and blocked scans to board edge. The existing D/DP comparison matches four final routes and 56/56 printed fields; the probe does not emit this predicate value. See the branch map for uncovered paths and limits.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move"
+        ],
+        "oracle_output": {
+          "referenced_differential": "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "pascal_artifact": {
+            "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+            "bytes": 297,
+            "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+          },
+          "production_artifact": {
+            "path": "build/runtime-compatibility/transporter.wasm",
+            "bytes": 6375,
+            "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+          },
+          "related_direct_differential": {
+            "evidence_class": "D+DP",
+            "cases_matched": 4,
+            "cases_total": 4,
+            "direct_fields_matched": 56,
+            "direct_fields_total": 56
+          },
+          "branch_predicates_emitted_by_pascal_probe": false,
+          "branch_routes_are_source_derived": true,
+          "current_production_extraction_matches_retained_capture": true,
+          "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+          "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+          "source_derived_route_outcomes": "repeat body entered for the three aligned routes; not reached for wrong-way; open/reverse end on a walkable tile and blocked scans to board edge"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0615",
@@ -21942,9 +22018,47 @@
         "routine": "ElementTransporterMove",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:615",
         "source_text": "if Element = E_BOARD_EDGE then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md"
+        ],
+        "verification_result": "Source-derived branch map only: false: transport-open and transport-reverse-chain; true: transport-blocked at the board edge; wrong-way does not reach the loop. The existing D/DP comparison matches four final routes and 56/56 printed fields; the probe does not emit this predicate value. See the branch map for uncovered paths and limits.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move"
+        ],
+        "oracle_output": {
+          "referenced_differential": "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "pascal_artifact": {
+            "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+            "bytes": 297,
+            "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+          },
+          "production_artifact": {
+            "path": "build/runtime-compatibility/transporter.wasm",
+            "bytes": 6375,
+            "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+          },
+          "related_direct_differential": {
+            "evidence_class": "D+DP",
+            "cases_matched": 4,
+            "cases_total": 4,
+            "direct_fields_matched": 56,
+            "direct_fields_total": 56
+          },
+          "branch_predicates_emitted_by_pascal_probe": false,
+          "branch_routes_are_source_derived": true,
+          "current_production_extraction_matches_retained_capture": true,
+          "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+          "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+          "source_derived_route_outcomes": "false: transport-open and transport-reverse-chain; true: transport-blocked at the board edge; wrong-way does not reach the loop"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0617",
@@ -21956,9 +22070,47 @@
         "routine": "ElementTransporterMove",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:617",
         "source_text": "else if isValidDest then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md"
+        ],
+        "verification_result": "Source-derived branch map only: true: open/reverse and the initial blocked solid; false: subsequent blocked candidates after isValidDest remains false; wrong-way does not reach loop. The existing D/DP comparison matches four final routes and 56/56 printed fields; the probe does not emit this predicate value. See the branch map for uncovered paths and limits.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move"
+        ],
+        "oracle_output": {
+          "referenced_differential": "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "pascal_artifact": {
+            "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+            "bytes": 297,
+            "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+          },
+          "production_artifact": {
+            "path": "build/runtime-compatibility/transporter.wasm",
+            "bytes": 6375,
+            "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+          },
+          "related_direct_differential": {
+            "evidence_class": "D+DP",
+            "cases_matched": 4,
+            "cases_total": 4,
+            "direct_fields_matched": 56,
+            "direct_fields_total": 56
+          },
+          "branch_predicates_emitted_by_pascal_probe": false,
+          "branch_routes_are_source_derived": true,
+          "current_production_extraction_matches_retained_capture": true,
+          "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+          "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+          "source_derived_route_outcomes": "true: open/reverse and the initial blocked solid; false: subsequent blocked candidates after isValidDest remains false; wrong-way does not reach loop"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0620",
@@ -21970,9 +22122,47 @@
         "routine": "ElementTransporterMove",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:620",
         "source_text": "if not ElementDefs[Element].Walkable then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md"
+        ],
+        "verification_result": "Source-derived branch map only: false: open landing; true: reverse transporter and blocked solid; wrong-way does not reach loop. The existing D/DP comparison matches four final routes and 56/56 printed fields; the probe does not emit this predicate value. See the branch map for uncovered paths and limits.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move"
+        ],
+        "oracle_output": {
+          "referenced_differential": "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "pascal_artifact": {
+            "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+            "bytes": 297,
+            "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+          },
+          "production_artifact": {
+            "path": "build/runtime-compatibility/transporter.wasm",
+            "bytes": 6375,
+            "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+          },
+          "related_direct_differential": {
+            "evidence_class": "D+DP",
+            "cases_matched": 4,
+            "cases_total": 4,
+            "direct_fields_matched": 56,
+            "direct_fields_total": 56
+          },
+          "branch_predicates_emitted_by_pascal_probe": false,
+          "branch_routes_are_source_derived": true,
+          "current_production_extraction_matches_retained_capture": true,
+          "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+          "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+          "source_derived_route_outcomes": "false: open landing; true: reverse transporter and blocked solid; wrong-way does not reach loop"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0623",
@@ -21984,9 +22174,47 @@
         "routine": "ElementTransporterMove",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:623",
         "source_text": "if ElementDefs[Element].Walkable then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md"
+        ],
+        "verification_result": "Source-derived branch map only: true: open landing and reverse-chain empty landing; false: reverse transporter and blocked solid; wrong-way does not reach loop. The existing D/DP comparison matches four final routes and 56/56 printed fields; the probe does not emit this predicate value. See the branch map for uncovered paths and limits.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move"
+        ],
+        "oracle_output": {
+          "referenced_differential": "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "pascal_artifact": {
+            "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+            "bytes": 297,
+            "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+          },
+          "production_artifact": {
+            "path": "build/runtime-compatibility/transporter.wasm",
+            "bytes": 6375,
+            "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+          },
+          "related_direct_differential": {
+            "evidence_class": "D+DP",
+            "cases_matched": 4,
+            "cases_total": 4,
+            "direct_fields_matched": 56,
+            "direct_fields_total": 56
+          },
+          "branch_predicates_emitted_by_pascal_probe": false,
+          "branch_routes_are_source_derived": true,
+          "current_production_extraction_matches_retained_capture": true,
+          "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+          "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+          "source_derived_route_outcomes": "true: open landing and reverse-chain empty landing; false: reverse transporter and blocked solid; wrong-way does not reach loop"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0631",
@@ -21998,9 +22226,47 @@
         "routine": "ElementTransporterMove",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:631",
         "source_text": "if Element = E_TRANSPORTER then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md"
+        ],
+        "verification_result": "Source-derived branch map only: true: reverse-chain transporter; false: open and blocked routes; wrong-way does not reach loop. The existing D/DP comparison matches four final routes and 56/56 printed fields; the probe does not emit this predicate value. See the branch map for uncovered paths and limits.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move"
+        ],
+        "oracle_output": {
+          "referenced_differential": "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "pascal_artifact": {
+            "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+            "bytes": 297,
+            "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+          },
+          "production_artifact": {
+            "path": "build/runtime-compatibility/transporter.wasm",
+            "bytes": 6375,
+            "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+          },
+          "related_direct_differential": {
+            "evidence_class": "D+DP",
+            "cases_matched": 4,
+            "cases_total": 4,
+            "direct_fields_matched": 56,
+            "direct_fields_total": 56
+          },
+          "branch_predicates_emitted_by_pascal_probe": false,
+          "branch_routes_are_source_derived": true,
+          "current_production_extraction_matches_retained_capture": true,
+          "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+          "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+          "source_derived_route_outcomes": "true: reverse-chain transporter; false: open and blocked routes; wrong-way does not reach loop"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0633",
@@ -22012,9 +22278,47 @@
         "routine": "ElementTransporterMove",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:633",
         "source_text": "if (Board.Stats[iStat].StepX = -deltaX) and (Board.Stats[iStat].StepY = -deltaY) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md"
+        ],
+        "verification_result": "Source-derived branch map only: true: reverse-facing transporter in reverse-chain route; false direction outcome is not covered; other routes do not reach this predicate. The existing D/DP comparison matches four final routes and 56/56 printed fields; the probe does not emit this predicate value. See the branch map for uncovered paths and limits.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move"
+        ],
+        "oracle_output": {
+          "referenced_differential": "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "pascal_artifact": {
+            "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+            "bytes": 297,
+            "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+          },
+          "production_artifact": {
+            "path": "build/runtime-compatibility/transporter.wasm",
+            "bytes": 6375,
+            "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+          },
+          "related_direct_differential": {
+            "evidence_class": "D+DP",
+            "cases_matched": 4,
+            "cases_total": 4,
+            "direct_fields_matched": 56,
+            "direct_fields_total": 56
+          },
+          "branch_predicates_emitted_by_pascal_probe": false,
+          "branch_routes_are_source_derived": true,
+          "current_production_extraction_matches_retained_capture": true,
+          "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+          "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+          "source_derived_route_outcomes": "true: reverse-facing transporter in reverse-chain route; false direction outcome is not covered; other routes do not reach this predicate"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0638",
@@ -22026,9 +22330,47 @@
         "routine": "ElementTransporterMove",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:638",
         "source_text": "if newX <> -1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/TRANSPRT.PAS::ElementDefs[E_TRANSPORTER].TouchProc",
+          "tools/pascal-compat/compare-transporter-touch.js",
+          "tools/runtime-compat/transporter.c::run_transporter_compat_checks",
+          "tools/runtime-compat/extract_transporter.py",
+          "tools/pascal-compat/verify.ps1::TransporterTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md"
+        ],
+        "verification_result": "Source-derived branch map only: true: open and reverse-chain routes; false: blocked route; wrong-way does not reach post-loop test. The existing D/DP comparison matches four final routes and 56/56 printed fields; the probe does not emit this predicate value. See the branch map for uncovered paths and limits.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move"
+        ],
+        "oracle_output": {
+          "referenced_differential": "tools/compatibility/evidence/2026-11-29-e2-04-transporter-touch-direct-differential.md",
+          "pascal_artifact": {
+            "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+            "bytes": 297,
+            "sha256": "6837b7192d473c39662c53017dd5f86e2e0cc3786a05d9e5ba8caef0bea79f84"
+          },
+          "production_artifact": {
+            "path": "build/runtime-compatibility/transporter.wasm",
+            "bytes": 6375,
+            "sha256": "8afe9b13fc319ea6352e1a74c76eb66cd1e3b3ea538ace3e21752c504e3b9490"
+          },
+          "related_direct_differential": {
+            "evidence_class": "D+DP",
+            "cases_matched": 4,
+            "cases_total": 4,
+            "direct_fields_matched": 56,
+            "direct_fields_total": 56
+          },
+          "branch_predicates_emitted_by_pascal_probe": false,
+          "branch_routes_are_source_derived": true,
+          "current_production_extraction_matches_retained_capture": true,
+          "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+          "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+          "source_derived_route_outcomes": "true: open and reverse-chain routes; false: blocked route; wrong-way does not reach post-loop test"
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0662",

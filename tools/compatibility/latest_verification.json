@@ -16681,7 +16681,8 @@
       "2026-11-30 E2-01: mapped all 11 frozen SOUNDS.PAS routines to shared logical sound code or explicit DOS/audio adapter exclusions, reusing existing D/DP probes. The source inventory re-audit still matches all 326/326 declaration sites and has 171 routine rows requiring mapping/exclusion. Selected SoundClearQueue stale-field routes are now compared; broader parser/producer routes remain open. No probes were rerun, no acceptance IDs changed, and no blocker closed.",
       "2026-11-30 E2-08: direct Turbo Pascal and production SoundClearQueue comparison passed 4/4 controlled states and 32/32 fields; the adjacent SoundQueue matrix passed 12/12 cases, 634/634 fields, and 538 active bytes. The runtime compatibility suite exited 0. E2-08-AC003 remains partial; no integrated fixture, clean-suite credit, acceptance-ID change, or blocker closure.",
       "2026-11-30 E2-08: direct compiled-Pascal/production SoundParse comparison passed 27/27 grammar and boundary cases, 27/27 output lengths, and 382/382 parsed bytes (409/409 total fields). Runtime compatibility suite exited 0; no clean-suite or integrated-fixture credit, acceptance change, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md",
-      "2026-11-30 E2-01 Pascal branch inventory: lexical masking found 954 executable branch lines; 37 of 991 frozen branch rows were comment/string false positives (29 comments, 8 strings). All 954 executable locations are represented once; zero missing, duplicate, stale, or unclassified rows. Kept all 54 mandatory acceptance IDs. Source-only accounting, no gameplay test, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md."
+      "2026-11-30 E2-01 Pascal branch inventory: lexical masking found 954 executable branch lines; 37 of 991 frozen branch rows were comment/string false positives (29 comments, 8 strings). All 954 executable locations are represented once; zero missing, duplicate, stale, or unclassified rows. Kept all 54 mandatory acceptance IDs. Source-only accounting, no gameplay test, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md.",
+      "2026-11-30 E2-04 Transporter: reused the existing direct Pascal/production four-route result (4/4 routes, 56/56 fields) to source-map all nine frozen ElementTransporterMove branch rows. Eight rows cite the associated D/DP route result plus S predicate mapping; the repeat-loop row is S only. Current extracted production functions match the retained capture includes by SHA-256. No probe rerun, new acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Line 633 false direction, loop iteration capture, broader board-state effects, and integrated routes remain open. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -16834,6 +16835,64 @@
       "python_version": "3.13.7",
       "evidence": "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md",
       "unverified_exclusions": 0
+    },
+    "transporter_branch_cross_reference": {
+      "date": "2026-11-30",
+      "result": "passed_source_mapping_only_reusing_existing_differential",
+      "branch_site_ids": [
+        "E2-04-BR-ELEMENTS-0605",
+        "E2-04-BR-ELEMENTS-0611",
+        "E2-04-BR-ELEMENTS-0615",
+        "E2-04-BR-ELEMENTS-0617",
+        "E2-04-BR-ELEMENTS-0620",
+        "E2-04-BR-ELEMENTS-0623",
+        "E2-04-BR-ELEMENTS-0631",
+        "E2-04-BR-ELEMENTS-0633",
+        "E2-04-BR-ELEMENTS-0638"
+      ],
+      "branch_site_count": 9,
+      "branch_site_evidence_class_counts": {
+        "D+DP+S": 8,
+        "S": 1
+      },
+      "source_derived_route_outcomes": {
+        "E2-04-BR-ELEMENTS-0605": "true: transport-open, transport-reverse-chain, transport-blocked; false: transport-wrong-way",
+        "E2-04-BR-ELEMENTS-0611": "repeat body entered for the three aligned routes; not reached for wrong-way; open/reverse end on a walkable tile and blocked scans to board edge",
+        "E2-04-BR-ELEMENTS-0615": "false: transport-open and transport-reverse-chain; true: transport-blocked at the board edge; wrong-way does not reach the loop",
+        "E2-04-BR-ELEMENTS-0617": "true: open/reverse and the initial blocked solid; false: subsequent blocked candidates after isValidDest remains false; wrong-way does not reach loop",
+        "E2-04-BR-ELEMENTS-0620": "false: open landing; true: reverse transporter and blocked solid; wrong-way does not reach loop",
+        "E2-04-BR-ELEMENTS-0623": "true: open landing and reverse-chain empty landing; false: reverse transporter and blocked solid; wrong-way does not reach loop",
+        "E2-04-BR-ELEMENTS-0631": "true: reverse-chain transporter; false: open and blocked routes; wrong-way does not reach loop",
+        "E2-04-BR-ELEMENTS-0633": "true: reverse-facing transporter in reverse-chain route; false direction outcome is not covered; other routes do not reach this predicate",
+        "E2-04-BR-ELEMENTS-0638": "true: open and reverse-chain routes; false: blocked route; wrong-way does not reach post-loop test"
+      },
+      "direct_pascal_sessions_reused": 1,
+      "direct_production_comparisons_reused": 1,
+      "related_direct_cases_matched": 4,
+      "related_direct_fields_matched": 56,
+      "new_pascal_sessions": 0,
+      "new_production_comparisons": 0,
+      "predicate_values_in_pascal_output": false,
+      "current_production_extraction_matches_retained_capture": true,
+      "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+      "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+      "production_source_full_file_sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747",
+      "pascal_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+      "acceptance_ids_added_or_removed": 0,
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": 0,
+      "blocker_closed": false,
+      "known_branch_gap": "E2-04-BR-ELEMENTS-0633 reverse-direction false outcome; loop iterations and internal predicate booleans are not directly captured",
+      "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md",
+      "production_source_match_checks": {
+        "extraction_command": "python tools/runtime-compat/extract_transporter.py third_party/libzoo/src/libzoo/zoo_elements.c build/current_transporter_move.inc build/current_transporter_touch.inc",
+        "move_compare_command": "git diff --no-index -- build/current_transporter_move.inc build/runtime-compatibility/transporter_move_production.inc",
+        "touch_compare_command": "git diff --no-index -- build/current_transporter_touch.inc build/runtime-compatibility/transporter_touch_production.inc",
+        "move_compare_exit_code": 0,
+        "touch_compare_exit_code": 0,
+        "move_source_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+        "touch_source_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0"
+      }
     }
   }
 }

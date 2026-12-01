@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **24**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1090**; explicitly excluded adapter/presentation entries: **64**.
+- Unclassified source inventory entries: **1081**; explicitly excluded adapter/presentation entries: **64**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -86,14 +86,14 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 56 | 5 | 162 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 189 | 47 | 755 |
+| Pascal branch sites | 991 | 198 | 47 | 746 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1090**; explicitly excluded: **64**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1081**; explicitly excluded: **64**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - Pascal branch lexical audit: **954** executable branch lines; **37** frozen non-code branch records excluded (comments: 29; string literals: 8); unclassified: **0**; excluded without a comment/string token: **0**; missing executable records: **0**; duplicate locations: **0**. This is source inventory accounting, not gameplay coverage.
 
 ## Per-cycle integrated replay
@@ -519,7 +519,6 @@ Total unclassified source inventory entries: **1090**; explicitly excluded: **64
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-30 E2-04: reran DrawPlayerSurroundings against the current production capture, reusing clean-run Pascal outputs. Seven cases match 77/77 RNG fields and 1,736 ordered cell writes / 6,958 event fields. Source mapping records loop extents, in/out-of-radius cells, and selected phase-1 routes; player DamageStat side effects are not captured, and phase/bounds/OOP branches remain open. No Pascal session, runtime-suite rerun, integrated fixture, acceptance completion, clean-suite credit, or blocker closure.
 - 2026-11-30 E2-04 BearTick: reused the existing direct compiled-Pascal output and matched six cases / 86 captured integers against the current production callback. Mapped the five frozen branch rows to true, false, and not-reached routes using controlled inputs and Pascal source order; branch predicates are not directly instrumented. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md
 - 2026-11-30 E2-04 SharkTick: reused the existing direct compiled-Pascal output and matched four routes / 124 captured integers against the current production callback. Mapped all three frozen branch rows to true, false, and not-reached routes using controlled inputs, RNG traces, and Pascal source order. No new Pascal session, runtime-suite rerun, clean-suite credit, integrated fixture, acceptance completion, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md
 - 2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. At the time of that audit, 181 routines required shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md
@@ -527,6 +526,7 @@ Total unclassified source inventory entries: **1090**; explicitly excluded: **64
 - 2026-11-30 E2-08: direct Turbo Pascal and production SoundClearQueue comparison passed 4/4 controlled states and 32/32 fields; the adjacent SoundQueue matrix passed 12/12 cases, 634/634 fields, and 538 active bytes. The runtime compatibility suite exited 0. E2-08-AC003 remains partial; no integrated fixture, clean-suite credit, acceptance-ID change, or blocker closure.
 - 2026-11-30 E2-08: direct compiled-Pascal/production SoundParse comparison passed 27/27 grammar and boundary cases, 27/27 output lengths, and 382/382 parsed bytes (409/409 total fields). Runtime compatibility suite exited 0; no clean-suite or integrated-fixture credit, acceptance change, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md
 - 2026-11-30 E2-01 Pascal branch inventory: lexical masking found 954 executable branch lines; 37 of 991 frozen branch rows were comment/string false positives (29 comments, 8 strings). All 954 executable locations are represented once; zero missing, duplicate, stale, or unclassified rows. Kept all 54 mandatory acceptance IDs. Source-only accounting, no gameplay test, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md.
+- 2026-11-30 E2-04 Transporter: reused the existing direct Pascal/production four-route result (4/4 routes, 56/56 fields) to source-map all nine frozen ElementTransporterMove branch rows. Eight rows cite the associated D/DP route result plus S predicate mapping; the repeat-loop row is S only. Current extracted production functions match the retained capture includes by SHA-256. No probe rerun, new acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Line 633 false direction, loop iteration capture, broader board-state effects, and integrated routes remain open. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md.
 
 ## Supplemental focused direct runs
 
