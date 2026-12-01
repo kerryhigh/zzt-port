@@ -1947,10 +1947,10 @@
         "OopReadLineToEnd_inputs": 1538,
         "token_rows_with_D_DP": 122,
         "error_paths_with_D_DP": 9,
-        "unclassified_executable_OOP_branch_rows": 177,
+        "unclassified_executable_OOP_branch_rows": 162,
         "row_outputs": "tools/compatibility/acceptance_inventory.json source_inventory"
       },
-      "verification_result": "Partial. Existing direct Pascal and production probes cover the listed parser input counts and selected command/state paths. The full per-command cursor/state matrix and combined parser/lock/recursion/termination cases remain incomplete; 177 executable OOP source branch rows are still unclassified.",
+      "verification_result": "Partial. Existing direct Pascal and production probes cover the listed parser input counts and selected command/state paths. The full per-command cursor/state matrix and combined parser/lock/recursion/termination cases remain incomplete; 162 executable OOP source branch rows remain unclassified after mapping the 15 direction-parser branches.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1987,7 +1987,7 @@
         "cases_matched": 6,
         "numeric_fields_matched": 66
       },
-      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain available. Direct command/alias dispatch now covers all 122 frozen token rows with S+D+DP, including the formerly missing #THROWSTAR row. Existing tests were retained; missing rows were added without copying passing probes. The full OOP branch and interaction matrix remains open under AC002; 177 executable OOP branch rows remain unclassified.",
+      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain available. Direct command/alias dispatch now covers all 122 frozen token rows with S+D+DP, including the formerly missing #THROWSTAR row. Existing tests were retained; missing rows were added without copying passing probes. The full OOP branch and interaction matrix remains open under AC002; 162 executable OOP branch rows remain unclassified after mapping the 15 direction-parser branches.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2060,11 +2060,11 @@
         "token_rows_with_D_DP": "122/122",
         "alias_groups_with_D_DP": "6/6",
         "OopError_paths_with_D_DP": "9/9",
-        "OOP_branch_rows_with_D_DP": "1/185",
-        "executable_branch_rows_unclassified": 177,
+        "OOP_branch_rows_with_D_DP": "16/185",
+        "executable_branch_rows_unclassified": 162,
         "non_executable_text_rows_excluded": 7
       },
-      "verification_result": "Partial. All frozen token, alias, and OopError rows have direct Pascal and production-comparison evidence, but the OOP branch audit shows only 1/185 branch rows with D+DP and 177 executable rows unclassified; seven comment/string records are excluded. The 100% source-defined error/edge pass gate is not yet met.",
+      "verification_result": "Partial. All frozen token, alias, and OopError rows have direct Pascal and production-comparison evidence, but the OOP branch audit shows only 16/185 branch rows with D+DP and 162 executable rows unclassified; seven comment/string records are excluded. The 100% source-defined error/edge pass gate is not yet met.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -28896,9 +28896,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:119",
         "source_text": "if (OopWord = 'N') or (OopWord = 'NORTH') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0122",
@@ -28910,9 +28929,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:122",
         "source_text": "end else if (OopWord = 'S') or (OopWord = 'SOUTH') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0125",
@@ -28924,9 +28962,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:125",
         "source_text": "end else if (OopWord = 'E') or (OopWord = 'EAST') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0128",
@@ -28938,9 +28995,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:128",
         "source_text": "end else if (OopWord = 'W') or (OopWord = 'WEST') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0131",
@@ -28952,9 +29028,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:131",
         "source_text": "end else if (OopWord = 'I') or (OopWord = 'IDLE') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0134",
@@ -28966,9 +29061,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:134",
         "source_text": "end else if (OopWord = 'SEEK') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0136",
@@ -28980,9 +29094,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:136",
         "source_text": "end else if (OopWord = 'FLOW') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0139",
@@ -28994,9 +29127,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:139",
         "source_text": "end else if (OopWord = 'RND') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0141",
@@ -29008,9 +29160,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:141",
         "source_text": "end else if (OopWord = 'RNDNS') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0144",
@@ -29022,9 +29193,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:144",
         "source_text": "end else if (OopWord = 'RNDNE') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0146",
@@ -29036,9 +29226,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:146",
         "source_text": "if dx = 0 then dy := -1 else dy := 0;",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0147",
@@ -29050,9 +29259,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:147",
         "source_text": "end else if (OopWord = 'CW') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0151",
@@ -29064,9 +29292,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:151",
         "source_text": "end else if (OopWord = 'CCW') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0155",
@@ -29078,9 +29325,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:155",
         "source_text": "end else if (OopWord = 'RNDP') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0158",
@@ -29119,9 +29385,28 @@
         "routine": "OopParseDirection",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:162",
         "source_text": "end else if (OopWord = 'OPP') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS (28 #WALK cases; all 19 direction words)",
+          "tools/pascal-compat/compare-oop-directions.js"
+        ],
+        "verification_result": "Mapped by the direct Pascal/production OOP direction matrix: all 19 direction words, including aliases and nested turn/random modifiers, ran through OopExecute; 28/28 cases and 420/420 stable fields matched. This frozen source branch is represented by the direct token cases; the remaining OOP branch inventory is still open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "size_bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_directions.wasm",
+          "size_bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "retained_in_repository": false
+        },
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.md"
       },
       {
         "id": "E2-05-BR-OOP-0178",

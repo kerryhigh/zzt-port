@@ -322,6 +322,31 @@ def audit(inventory: dict) -> list[str]:
                 if evidence_path and not (ROOT / evidence_path).is_file():
                     errors.append(f"{group_name} {item_id} references missing evidence: {evidence_path}")
 
+    # Keep direct claims on the frozen OOP branch inventory evidence-backed.
+    # Unclassified branch rows are permitted while E2-05 is open; a row marked
+    # D+DP must have a fixture, output record, and checked-in evidence.
+    for record in source.get("pascal_branch_sites", []):
+        if "OOP.PAS:" not in record.get("source_location", ""):
+            continue
+        evidence_classes = set((record.get("evidence_class") or "").split("+"))
+        if not {"D", "DP"}.issubset(evidence_classes):
+            continue
+        item_id = record.get("id", "<missing id>")
+        for field in ("test_fixture", "oracle_output", "evidence"):
+            if not record.get(field):
+                errors.append(f"OOP branch {item_id} claims D+DP without {field} mapping")
+        evidence_value = record.get("evidence")
+        evidence_paths = (
+            evidence_value
+            if isinstance(evidence_value, list)
+            else [part.strip() for part in evidence_value.split(";")]
+            if isinstance(evidence_value, str)
+            else []
+        )
+        for evidence_path in evidence_paths:
+            if evidence_path and not (ROOT / evidence_path).is_file():
+                errors.append(f"OOP branch {item_id} references missing evidence: {evidence_path}")
+
     duplicate_ids = (
         len(actual_words) != len(word_rows)
         or len(actual_errors) != len(error_rows)
