@@ -7177,7 +7177,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "ec21a9aae9f8136bbea33fd753597c725a50c0bf",
+    "published_revision": "a1fabdfb4c6bbb9411644a1abf47d0779e19db82",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -20414,6 +20414,135 @@
         "published_local_source_tree": "f22c520f502d12380192aa416a5172b3f083c709",
         "publication_verified_through_github_integration": true,
         "publication_method": "GitHub integration created and SHA-verified 11 blobs; created a tree matching the local commit tree; created a child of the fetched main head; moved main with force=false and the expected prior head; fetched main and the progress/evidence files to verify readback."
+      },
+      {
+        "id": "2026-12-01-e2-06-bind-zero-no-free",
+        "date": "2026-12-01",
+        "blocker": "E2-06",
+        "routine": "AddStat zero-length allocation without a reusable stat-data block, followed by one-byte AddStat",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC002",
+          "E2-06-AC004"
+        ],
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_probe": "Existing BINDTAIL.PAS extended with N0; original GAME.PAS::AddStat and OOP.PAS::OopExecute were not modified.",
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "allocation_scenarios_each_trace": 49,
+        "request_sizes_each_trace": 48,
+        "no_reusable_stat_block_scenarios_each_trace": 1,
+        "cases_matched": 98,
+        "cases_total": 98,
+        "fields_matched": 294,
+        "fields_total": 294,
+        "fields_per_trace": 147,
+        "fields_per_scenario": 3,
+        "captured_fields_per_scenario": [
+          "zero-size AddStat non-nil pointer",
+          "zero-size alias equals following one-byte allocation",
+          "following allocation data length, pointer presence, and copied-byte mask"
+        ],
+        "zero_size_no_free_result": {
+          "scenario": "N0",
+          "pascal_fields": [
+            1,
+            1,
+            7
+          ],
+          "production_fields": [
+            1,
+            1,
+            7
+          ],
+          "follow_up_mask_bits": {
+            "1": "DataLen equals one",
+            "2": "Data pointer is non-nil",
+            "4": "first copied byte equals Q"
+          },
+          "numeric_host_pointer_values_compared": false
+        },
+        "focused_runner_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindTailOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "focused_runner_exit_code": 0,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by -BindTailOnly",
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.out",
+          "size_bytes": 10,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "sha256": "DBE53CAC245121C7BFF90FDA61DA24468C0CCA0F0AC3420117D94942348A4F56",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "retained": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 231653,
+          "sha256": "9935CDB9DEBB4AA91412A086C5D58EC812AD4C5F7C99B3539F533DC6DCE27324",
+          "fresh_production_instances_per_comparison": 1,
+          "retained": false
+        },
+        "source_revision": "30dfecd938d2588441e2f4e23600cc221a0cb0f2",
+        "source_tree_sha": "c3673224a9e8c377fdedfa517e565a9c7ea8060e",
+        "published_revision": "a1fabdfb4c6bbb9411644a1abf47d0779e19db82",
+        "published_tree_sha": "868e27aa7735f5b185c82933fdc3f6904188382a",
+        "remote_parent": "23e3ca366ec2e27e6b3c246db38f6cfb1d6034c3",
+        "published_local_source_commit": "f53f22e7b9d25b68deaec27b9331a26d7daf1da2",
+        "published_local_source_tree": "868e27aa7735f5b185c82933fdc3f6904188382a",
+        "publication_verified_through_github_integration": true,
+        "publication_method": "Connected GitHub integration only: eight uploaded blobs matched local Git blob SHAs; remote tree matched the local tree; main advanced with force=false and the expected prior head; branch, tree entries, and base64 raw-capture readback were verified.",
+        "tested_worktree_note": "The direct Pascal/runtime differential ran against local source commit 30dfecd938d2588441e2f4e23600cc221a0cb0f2. Follow-up commit f53f22e7b9d25b68deaec27b9331a26d7daf1da2 preserves the original CRLF bytes in the retained oracle capture; probe and production test code are unchanged.",
+        "oracle_source_revision": "Untouched reconstructed Pascal sources pinned by tools/compatibility/reference_source_hashes.sha256.",
+        "source_hashes": {
+          "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538",
+          ".gitattributes": "1B871A81636A9C46470DD157CCEF1D005C9BA01AEBBB8B40A3AA2AC98ABCD874",
+          "ENGINE_2.0_CHECKLIST.md": "1A16A18566C86B920C199F7D9C8F25F74C220F809831FBF2EF5C26E28B8CD76E",
+          "tools/pascal-compat/BINDTAIL.PAS": "E92091AEEC712B0F036039641E86F80B30596F7EC9E0C23D949265E4CC857520",
+          "tools/pascal-compat/compare-oop-bind-tail.js": "E47B36226F151C17E65D89FC4EBDAA7827A6B17742B84A18404C1282CB4E9BB4",
+          "tools/pascal-compat/verify.ps1": "4FE107EBCE6439F48E7C9B01754035040DE31C9814C27AEC097AC531BC947196",
+          "tools/runtime-compat/oop_movement.c": "86BE7D6AE4ED34F0FE5C4B3995AB4CEE80611C17632E05F51ADCA1EEFEEEB274",
+          "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.md": "25D816D03A74923D271D28DF0264DEDAB101B8C7F671AAD112E8AD4AE7C7BC4F",
+          "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.out": "DBE53CAC245121C7BFF90FDA61DA24468C0CCA0F0AC3420117D94942348A4F56"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "acceptance_case_updates": [
+          {
+            "id": "E2-06-AC002",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          },
+          {
+            "id": "E2-06-AC004",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          }
+        ],
+        "acceptance_case_ids_changed": [],
+        "acceptance_case_closures": [],
+        "new_unique_acceptance_cases": 0,
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": [],
+        "clean_suite_credit": false,
+        "unexplained_comparable_mismatches": 0,
+        "harness_only_attempt_failures": 2,
+        "harness_only_attempt_failure_note": "Two pre-final invocations exposed N0 output-shape and comparator ordering mistakes; both were corrected in the test harness. The final focused runner exited 0 and direct outputs matched production.",
+        "remaining_limitation": "Only the tested no-reusable-stat-data startup history is verified for size zero. Other allocator/free histories, script/text-window boundaries, alias-byte exposure, repeated binds, removals, and board cleanup/change remain open.",
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.md"
       }
     ],
     "clean_verification_runs": [
@@ -20607,7 +20736,8 @@
       "2026-12-01 E2-06: the existing two-source BINDORDR FIFO-reuse fixture now compares seven stats, nine alias predicates, two replacement tiles, and 189 script-byte slots. Two fresh Turbo Pascal sessions were byte-identical; both direct traces matched production, 301/301 fields each (602/602 total), and the full runtime compatibility suite exited 0. AC003/AC004 stay partial; no integrated fixture, clean-suite, or blocker closure.",
       "2026-12-01 E2-06-AC002/AC004: BINDTAIL request sizes 26-64 passed in two byte-identical fresh Turbo Pascal sessions and two production comparisons (78/78 matrix cases, 234/234 reuse/delta fields); runtime suite passed. AC002 is partial, AC004 remains partial; no integrated fixture, clean-suite credit, or blocker closure.",
       "2026-12-01 E2-06-AC002/AC004: extended the repeated BINDTAIL D/DP matrix through request size 70. Two fresh Pascal sessions matched byte-for-byte and two production comparisons passed (45/45 sizes, 270/270 reuse/delta fields); runtime suite passed. AC002 and AC004 remain partial; sizes 0, 1, 255 and other allocation histories remain open.",
-      "2026-12-01 E2-06-AC002/AC003/AC004: repeated direct Pascal #BIND/AddStat traces cover 0, 1, 26-70, and 255 in one controlled free-block history. The initial zero-size alias mismatch is resolved; the final two fresh Pascal sessions are byte-identical and two production comparisons match 288/288 relationships. Runtime suite exits 0. Source commit 7a25868404ab11152bd446d5686a74b821a85cab is public on zzt-port main at ec21a9aae9f8136bbea33fd753597c725a50c0bf; E2-06 remains partial, with no clean-suite, integrated-fixture, or blocker-closure credit."
+      "2026-12-01 E2-06-AC002/AC003/AC004: repeated direct Pascal #BIND/AddStat traces cover 0, 1, 26-70, and 255 in one controlled free-block history. The initial zero-size alias mismatch is resolved; the final two fresh Pascal sessions are byte-identical and two production comparisons match 288/288 relationships. Runtime suite exits 0. Source commit 7a25868404ab11152bd446d5686a74b821a85cab is public on zzt-port main at ec21a9aae9f8136bbea33fd753597c725a50c0bf; E2-06 remains partial, with no clean-suite, integrated-fixture, or blocker-closure credit.",
+      "2026-12-01 E2-06-AC002/AC004: added a separate no-reusable-stat-block zero-size AddStat trace. Two fresh TP 5.5 sessions emitted identical N0 1 1 7 records; two production comparisons matched the 49 allocation scenarios, 294/294 fields total, and the focused runtime compatibility suite passed. AC002/AC004 remain partial; no clean-suite, integrated-fixture, or blocker-closure credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -22170,8 +22300,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "f22c520f502d12380192aa416a5172b3f083c709",
-    "remote_parent": "e1bd464e70101d6650ca94597f8ace5786616e35",
+    "published_tree_sha": "868e27aa7735f5b185c82933fdc3f6904188382a",
+    "remote_parent": "23e3ca366ec2e27e6b3c246db38f6cfb1d6034c3",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -22325,8 +22455,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "7a25868404ab11152bd446d5686a74b821a85cab",
-    "publication_method": "Authorized GitHub integration only; exact local tree verified on main and readback confirmed for COMPATIBILITY_PROGRESS.md and the new E2-06 Pascal evidence.",
+    "published_local_source_commit": "f53f22e7b9d25b68deaec27b9331a26d7daf1da2",
+    "publication_method": "Connected @GitHub integration published local commit f53f22e7b9d25b68deaec27b9331a26d7daf1da2 as remote commit a1fabdfb4c6bbb9411644a1abf47d0779e19db82; exact tree 868e27aa7735f5b185c82933fdc3f6904188382a and all eight changed blob SHAs verified by remote readback.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -23459,7 +23589,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "f22c520f502d12380192aa416a5172b3f083c709",
+    "published_local_source_tree": "868e27aa7735f5b185c82933fdc3f6904188382a",
     "publication_verified_through_github_integration": true
   }
 }
