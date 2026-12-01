@@ -70,6 +70,7 @@ static int16_t oop_counter_outputs[24 * 3];
 static int16_t oop_char_outputs[8 * 4];
 static int16_t oop_put_outputs[8 * 10];
 static int16_t oop_place_tile_outputs[261 * 8];
+static int16_t oop_restart_label_outputs[2 * 6];
 static uint8_t oop_change_outputs[(ZOO_BOARD_WIDTH + 1) * (ZOO_BOARD_HEIGHT + 1) * 2];
 static uint8_t oop_flag_capture_outputs[2 * ZOO_MAX_FLAG * (ZOO_LEN_FLAG + 1) + 7 * sizeof(int16_t)];
 static uint8_t oop_send_capture_outputs[23];
@@ -380,6 +381,34 @@ int run_oop_label_checks(void) {
             "ABCDEFGHIJKLMNOPQRST:UVWXYZABCDEFGHIJKLMN", &target_stat, &data_pos, "\r:")) return 5;
 
     return 0;
+}
+
+uint32_t oop_restart_label_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_restart_label_outputs;
+}
+
+int32_t run_oop_restart_label_capture_checks(void) {
+	static char sender_data[] = "@SENDER\r#END\r";
+	static char target_data[] = "@VILLAIN\r#END\r";
+	int output_index = 0;
+	int case_id;
+	for (case_id = 1; case_id <= 2; case_id++) {
+		bool sent;
+		setup_target(target_data, sizeof(target_data) - 1);
+		test_state.board.stats[1].data = sender_data;
+		test_state.board.stats[1].data_len = (int16_t) (sizeof(sender_data) - 1);
+		test_state.board.stats[1].data_pos = 0;
+		test_state.board.stats[2].data_pos = 17;
+		test_state.board.stats[2].p2 = (int16_t) (case_id == 2);
+		sent = zoo_oop_send(&test_state, 1, "VILLAIN:RESTART", false);
+		oop_restart_label_outputs[output_index++] = (int16_t) case_id;
+		oop_restart_label_outputs[output_index++] = sent ? 1 : 0;
+		oop_restart_label_outputs[output_index++] = test_state.board.stats[1].data_pos;
+		oop_restart_label_outputs[output_index++] = test_state.board.stats[2].data_pos;
+		oop_restart_label_outputs[output_index++] = test_state.board.stats[2].p2;
+		oop_restart_label_outputs[output_index++] = test_state.board.stats[2].data_len;
+	}
+	return output_index == (int) (sizeof(oop_restart_label_outputs) / sizeof(oop_restart_label_outputs[0])) ? 0 : 1;
 }
 
 int run_oop_flag_checks(void) {

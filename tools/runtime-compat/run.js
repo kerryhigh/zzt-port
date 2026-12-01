@@ -349,6 +349,16 @@ function pascalSoundParse(input) {
 
   const oopSendCaptureResult = oopInstance.exports.run_oop_send_capture_checks();
   if (oopSendCaptureResult !== 0) throw new Error(`OOP SEND capture returned ${oopSendCaptureResult}`);
+  const oopRestartLabelResult = oopInstance.exports.run_oop_restart_label_capture_checks();
+  if (oopRestartLabelResult !== 0) throw new Error(`OOP RESTART-label capture returned ${oopRestartLabelResult}`);
+  const oopRestartLabelPointer = oopInstance.exports.oop_restart_label_output_ptr();
+  const oopRestartLabelActual = Array.from(new Int16Array(
+    oopInstance.exports.memory.buffer, oopRestartLabelPointer, 12));
+  const oopRestartLabelExpected = [1, 0, 0, 0, 0, 14, 2, 0, 0, 17, 1, 14];
+  if (oopRestartLabelActual.some((value, index) => value !== oopRestartLabelExpected[index])) {
+    throw new Error(`OOP RESTART-label capture differs: ${oopRestartLabelActual.join(' ')}`);
+  }
+  console.log('ZZT-OOP targeted RESTART: unlocked target restarts at byte zero; locked target retains position 17');
   console.log('ZZT-OOP SEND: self/event lock rules, duplicate-target iteration, parsed self-dispatch, and cross-object recipient execution match');
 
   const oopFlagCaptureResult = oopInstance.exports.run_oop_flag_state_capture_checks();
