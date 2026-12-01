@@ -46,6 +46,15 @@ param(
 $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 
+$pythonCommand = Get-Command python -ErrorAction SilentlyContinue
+if (-not $pythonCommand) {
+    throw 'Python is required to audit the frozen OOP source inventory before Pascal compatibility verification.'
+}
+& $pythonCommand.Source (Join-Path $repoRoot 'tools\compatibility\audit_oop_dispatch_inventory.py')
+if ($LASTEXITCODE -ne 0) {
+    throw "Frozen OOP source inventory audit failed with exit code $LASTEXITCODE."
+}
+
 if (-not [IO.Path]::IsPathRooted($PascalToolchain)) {
     $PascalToolchain = Join-Path $repoRoot $PascalToolchain
 }

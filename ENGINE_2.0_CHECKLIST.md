@@ -219,7 +219,7 @@ Scope note: `GamePrintRegisterMessage` is called by `ZZT.PAS` after `SoundUninst
 
 ### E2-05 — ZZT-OOP parse, dispatch, and execution — [~]
 
-- [ ] Enumerate every command token, alias, conditional operator, direction/tile token, and parser error path from `OOP.PAS`; tests must fail if source dispatch inventory changes without new oracle rows.
+- [x] E2-05-AC001: enumerate every command token, alias, conditional operator, direction/tile token, and parser error path from `OOP.PAS`. The frozen inventory audit checks source IDs/facts and rejects any row missing S+D+DP, a fixture, an oracle-output mapping, or a checked-in evidence record; `tools/pascal-compat/verify.ps1` runs the audit before Pascal probes. Current coverage: 122/122 token rows, 6/6 alias groups, and 9/9 parser-error paths. See the [OOP inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).
 - [ ] Directly compare each command/alias's consumed bytes/cursor, `DataPos`, stats, tiles, flags, counters, messages, RNG/sounds, and control-flow result. Include empty/long line, CR/LF/NUL/high-byte, case, numeric boundaries/overflow, malformed values, same-line trailing text, missing/duplicate labels, lock states, and bounded termination/recursion cases actually defined by the Pascal program.
 - [ ] Retain existing direct parser counts and edge tests; add missing command branches, not redundant copies of passing probes.
 - [ ] Run scripts with multiple interacting objects and real cycles in E2-10.

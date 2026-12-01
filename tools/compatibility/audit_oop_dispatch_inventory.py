@@ -290,6 +290,38 @@ def audit(inventory: dict) -> list[str]:
         if actual and not _source_facts_match(actual, expected):
             errors.append(f"Source facts differ for {item_id}")
 
+    # AC001 requires a new source token/error/alias to gain an oracle row, not
+    # merely a new inventory ID. Keep this check tied to the frozen source
+    # groups so additions cannot silently enter with source-only evidence.
+    for group_name, records in (
+        ("OOP token", word_rows),
+        ("OOP alias", source.get("oop_alias_groups", [])),
+        ("OOP parser error", error_rows),
+    ):
+        for record in records:
+            item_id = record.get("id", "<missing id>")
+            evidence_classes = set((record.get("evidence_class") or "").split("+"))
+            missing_classes = {"S", "D", "DP"} - evidence_classes
+            if missing_classes:
+                errors.append(
+                    f"{group_name} {item_id} lacks required evidence classes: "
+                    f"{', '.join(sorted(missing_classes))}"
+                )
+            for field in ("test_fixture", "oracle_output", "evidence"):
+                if not record.get(field):
+                    errors.append(f"{group_name} {item_id} lacks {field} mapping")
+            evidence_value = record.get("evidence")
+            evidence_paths = (
+                evidence_value
+                if isinstance(evidence_value, list)
+                else [part.strip() for part in evidence_value.split(";")]
+                if isinstance(evidence_value, str)
+                else []
+            )
+            for evidence_path in evidence_paths:
+                if evidence_path and not (ROOT / evidence_path).is_file():
+                    errors.append(f"{group_name} {item_id} references missing evidence: {evidence_path}")
+
     duplicate_ids = (
         len(actual_words) != len(word_rows)
         or len(actual_errors) != len(error_rows)

@@ -1880,15 +1880,44 @@
       "kind": "acceptance_requirement",
       "requirement": "Enumerate every command token, alias, conditional operator, direction/tile token, and parser error path from `OOP.PAS`; tests must fail if source dispatch inventory changes without new oracle rows.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:176",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "complete",
+      "evidence_class": "S+D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_iterate_stat",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+      ],
+      "test_fixture": [
+        "tools/compatibility/audit_oop_dispatch_inventory.py (now invoked by tools/pascal-compat/verify.ps1)",
+        "tools/compatibility/oop_source_inventory.py",
+        "row-specific direct-Pascal and production comparison fixtures listed in source_inventory"
+      ],
+      "oracle_output": {
+        "token_rows": 122,
+        "token_rows_with_direct_Pascal_and_production_comparison": 122,
+        "literal_alias_groups": 6,
+        "alias_groups_with_direct_Pascal_and_production_comparison": 6,
+        "OopError_call_sites": 9,
+        "error_paths_with_direct_Pascal_and_production_comparison": 9,
+        "per_row_output_paths_and_hashes": "tools/compatibility/acceptance_inventory.json::source_inventory"
+      },
+      "verification_result": "Complete 2026-12-01. The source audit and evidence-map guard pass with 122/122 OOP token rows, 6/6 alias groups, and 9/9 OopError paths carrying S+D+DP plus fixture, oracle-output, and evidence references. The Pascal runner invokes this audit before any Pascal suite run, so a missing or stale source row or a row without direct oracle mappings fails the runner. All 54 top-level acceptance IDs remain unchanged; this closes AC001 only, not E2-05.",
       "required_evidence_classes": [
         "D",
         "S"
+      ],
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS (source locations recorded per token, alias, and OopError row)",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::ElementDefs",
+        "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::ColorNames"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md",
+        "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
       ]
     },
     {
@@ -1995,7 +2024,7 @@
       "id": "E2-06-AC002",
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
-      "requirement": "Include allocation request sizes 0, 1, 26\u201370, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
+      "requirement": "Include allocation request sizes 0, 1, 26–70, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:185",
       "status": "pending",
       "evidence_class": null,
@@ -2063,7 +2092,7 @@
       "id": "E2-07-AC001",
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
-      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0\u2013255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
+      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0–255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:206",
       "status": "complete",
       "evidence_class": "D+DP",
@@ -2918,7 +2947,7 @@
       "id": "E2-08-AC002",
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
-      "requirement": "Cover the 80\u00d725 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
+      "requirement": "Cover the 80×25 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:218",
       "status": "partial",
       "evidence_class": "D+DP",
@@ -4248,7 +4277,7 @@
       "id": "E2-10-AC004",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "Compare world and board fields, all 60\u00d725 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
+      "requirement": "Compare world and board fields, all 60×25 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:228",
       "status": "complete",
       "evidence_class": "DP",
@@ -4298,7 +4327,7 @@
       "id": "E2-10-AC005",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as \u201cvisual only\u201d when engine state/events differ.",
+      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as “visual only” when engine state/events differ.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:229",
       "status": "complete",
       "evidence_class": "I",
@@ -12018,7 +12047,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_tick"
         ],
@@ -12056,7 +12085,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_touch"
         ],
@@ -46502,7 +46531,8 @@
         "evidence_class": "D+DP+S",
         "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
         "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+        "comparator": "tools/pascal-compat/compare-oop-errors.js",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
       },
       {
         "id": "E2-05-OOP-ERROR-OBJECT-KIND",
@@ -46525,7 +46555,8 @@
         "evidence_class": "D+DP+S",
         "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
         "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+        "comparator": "tools/pascal-compat/compare-oop-errors.js",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
       },
       {
         "id": "E2-05-OOP-ERROR-DIRECTION-ARGUMENT",
@@ -46548,7 +46579,8 @@
         "evidence_class": "D+DP+S",
         "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
         "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+        "comparator": "tools/pascal-compat/compare-oop-errors.js",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
       },
       {
         "id": "E2-05-OOP-ERROR-BECOME-TILE",
@@ -46571,7 +46603,8 @@
         "evidence_class": "D+DP+S",
         "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
         "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+        "comparator": "tools/pascal-compat/compare-oop-errors.js",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
       },
       {
         "id": "E2-05-OOP-ERROR-PUT-ZERO-DIRECTION",
@@ -46593,7 +46626,8 @@
         "evidence_class": "D+DP+S",
         "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
         "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+        "comparator": "tools/pascal-compat/compare-oop-errors.js",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
       },
       {
         "id": "E2-05-OOP-ERROR-PUT-TILE",
@@ -46616,7 +46650,8 @@
         "evidence_class": "D+DP+S",
         "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
         "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+        "comparator": "tools/pascal-compat/compare-oop-errors.js",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
       },
       {
         "id": "E2-05-OOP-ERROR-CHANGE-SOURCE-TILE",
@@ -46639,7 +46674,8 @@
         "evidence_class": "D+DP+S",
         "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
         "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+        "comparator": "tools/pascal-compat/compare-oop-errors.js",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
       },
       {
         "id": "E2-05-OOP-ERROR-CHANGE-DESTINATION-TILE",
@@ -46662,7 +46698,8 @@
         "evidence_class": "D+DP+S",
         "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
         "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+        "comparator": "tools/pascal-compat/compare-oop-errors.js",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
       },
       {
         "id": "E2-05-OOP-ERROR-UNKNOWN-COMMAND",
@@ -46684,7 +46721,8 @@
         "evidence_class": "D+DP+S",
         "verification_result": "direct Turbo Pascal 5.5 capture and production differential passed; 9/9 cases and 144/144 stable fields match, including exact message bytes and error sound queue bytes; PIT playback position and uninitialized #CHANGE tile mutations are excluded by the nondeterminism contract",
         "production_capture": "tools/runtime-compat/oop_errors.c::run_oop_error_checks",
-        "comparator": "tools/pascal-compat/compare-oop-errors.js"
+        "comparator": "tools/pascal-compat/compare-oop-errors.js",
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md"
       }
     ]
   },
