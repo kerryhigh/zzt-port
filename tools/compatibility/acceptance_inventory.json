@@ -3269,7 +3269,8 @@
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
-        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse_n"
       ],
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS",
@@ -3313,10 +3314,11 @@
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
         "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue",
         "tools/pascal-compat/SNDPRB.PAS::128-note short-string boundary",
-        "tools/pascal-compat/OOPPLAY.PAS::128-note #PLAY through SoundQueue"
+        "tools/pascal-compat/OOPPLAY.PAS::128-note #PLAY through SoundQueue",
+        "tools/pascal-compat/SNDPRB.PAS::embedded-NUL input continuation"
       ],
       "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919. Focused build/pascal-compat-sound-play/OOPPLAY.OUT; 169 bytes, SHA-256 E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79. Focused build/pascal-compat-sound-shoot/OOPSHOT.OUT; 55 bytes, SHA-256 F9EF60DC9B53E82C8ABAAF8308DB23A9B46F308791250808D1E1101FF91E4EA7. Focused direct ElementBombTouch activation: BOMB.OUT, 542 bytes, SHA-256 8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A. Focused direct ElementTorchTouch output TORCH.OUT: 129 bytes, SHA-256 C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF; first-use/repeat rows match 35/35 fields. Focused direct ElementEnergizerTouch output ENERGY.OUT: 1,002 bytes, SHA-256 31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888; first and repeat rows match 320/320 state, active-message, and logical sound fields, including both 112-byte SoundBuffer captures. Focused direct TERRAIN.OUT: 259 bytes, SHA-256 FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C; six terrain-touch rows compared. Focused direct BULLETPR.OUT: 800 bytes, SHA-256 488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7; six bullet movement/water/direct-ricochet/side-ricochet/blocked rows. Supplemental BombTick D/DP result: six cases, 138/138 fields, both alternating parity cues, warning melody, detonation, and -1 byte wrap; see the linked 2026-11-29 evidence. Follow-up: the shared E2-04-AC003 Energizer broadcast/first/repeat comparison matches 3/3 routes, 484/484 state/message/sound fields, and 336/336 logical sound bytes; evidence: tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md. This is cross-listed evidence, not an additional aggregate run.",
-      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementEnergizerTouch comparison matches 130/130 state and sound fields, including the complete 112-byte priority-9 queue and ALL:ENERGIZE script-position side effect; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production terrain-touch comparison matches 6/6 Invisible/Forest/Fake/Water cases and 70/70 fields, covering the Invisible, Forest, and Water sound queues plus Fake's no-sound branches; AC003 remains partial with no E2-10 fixture credit. Supplemental direct compiled-Pascal/production ElementBulletTick D/DP comparison matches 6/6 paths and 132/132 state/sound fields, including all three priority-1 ricochet cues; AC003 remains partial and no E2-10 credit is added. Supplemental direct compiled-Pascal/production Energizer first/repeat pickup comparison matches 2/2 routes and 320/320 state, message, and logical sound fields, including both 112-byte priority-9 queues; this does not add integrated fixture credit and E2-08-AC003 remains partial. Supplemental compiled-Pascal/production BombTick comparison matches 6/6 cases and 138/138 fields, including odd [245,1] and even [248,1] countdown cues, the complete six-note warning melody, detonation/removal, and negative-byte wrap. E2-08-AC003 remains partial; no integrated fixture or clean-suite credit is claimed. Follow-up direct Pascal/production Energizer broadcast coverage compares two unlocked recipients, a locked match, and a nonmatching stat; this shared run is referenced under E2-04 and is not added twice to aggregate counts. A supplemental direct compiled-Pascal/production SoundParse matrix matched 27/27 fixed grammar and boundary cases, all 27 output lengths, and 382/382 parsed bytes (409/409 fields), including the safe 254-byte output boundary. The separate 5,004-input JS-model regression is still production-only evidence. No clean-suite or integrated-fixture credit is added; AC003 remains partial. Supplemental real-BoardShoot #SHOOT coverage compares the original and production OopExecute/BoardShoot path on Empty, Water, Solid, and Breakable targets: 4/4 cases and 248/248 fields match, including sound queue state and bytes. It complements the earlier sound-only comparison whose production BoardShoot result was controlled. This adds no clean-suite or integrated-fixture credit; E2-08-AC003 remains partial. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md. Supplemental direct compiled-Pascal SoundParse coverage found and resolved a 128-note result boundary mismatch: Turbo Pascal returns 255 bytes (127 complete [48,1] pairs plus tone byte 48), while the previous production parser returned 254. The corrected parser matches 28/28 cases, all 637 output bytes, and 28 result lengths. The actual OopExecute #PLAY-to-SoundQueue path now also matches 6/6 cases and 337/337 state/queue fields at this boundary. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure was added; AC003 remains partial. See tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md.",
+      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementEnergizerTouch comparison matches 130/130 state and sound fields, including the complete 112-byte priority-9 queue and ALL:ENERGIZE script-position side effect; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production terrain-touch comparison matches 6/6 Invisible/Forest/Fake/Water cases and 70/70 fields, covering the Invisible, Forest, and Water sound queues plus Fake's no-sound branches; AC003 remains partial with no E2-10 fixture credit. Supplemental direct compiled-Pascal/production ElementBulletTick D/DP comparison matches 6/6 paths and 132/132 state/sound fields, including all three priority-1 ricochet cues; AC003 remains partial and no E2-10 credit is added. Supplemental direct compiled-Pascal/production Energizer first/repeat pickup comparison matches 2/2 routes and 320/320 state, message, and logical sound fields, including both 112-byte priority-9 queues; this does not add integrated fixture credit and E2-08-AC003 remains partial. Supplemental compiled-Pascal/production BombTick comparison matches 6/6 cases and 138/138 fields, including odd [245,1] and even [248,1] countdown cues, the complete six-note warning melody, detonation/removal, and negative-byte wrap. E2-08-AC003 remains partial; no integrated fixture or clean-suite credit is claimed. Follow-up direct Pascal/production Energizer broadcast coverage compares two unlocked recipients, a locked match, and a nonmatching stat; this shared run is referenced under E2-04 and is not added twice to aggregate counts. A supplemental direct compiled-Pascal/production SoundParse matrix matched 27/27 fixed grammar and boundary cases, all 27 output lengths, and 382/382 parsed bytes (409/409 fields), including the safe 254-byte output boundary. The separate 5,004-input JS-model regression is still production-only evidence. No clean-suite or integrated-fixture credit is added; AC003 remains partial. Supplemental real-BoardShoot #SHOOT coverage compares the original and production OopExecute/BoardShoot path on Empty, Water, Solid, and Breakable targets: 4/4 cases and 248/248 fields match, including sound queue state and bytes. It complements the earlier sound-only comparison whose production BoardShoot result was controlled. This adds no clean-suite or integrated-fixture credit; E2-08-AC003 remains partial. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md. Supplemental direct compiled-Pascal SoundParse coverage found and resolved a 128-note result boundary mismatch: Turbo Pascal returns 255 bytes (127 complete [48,1] pairs plus tone byte 48), while the previous production parser returned 254. The corrected parser matches 28/28 cases, all 637 output bytes, and 28 result lengths. The actual OopExecute #PLAY-to-SoundQueue path now also matches 6/6 cases and 337/337 state/queue fields at this boundary. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure was added; AC003 remains partial. See tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md. Supplemental direct Pascal SoundParse now confirms embedded NUL bytes are skipped while later bytes continue to parse: 31/31 cases, 424 input bytes, 31 lengths, and 649 output bytes match the length-aware production parser. The OOP #PLAY reader still stops at NUL, matching its source. No acceptance closure or integrated/clean-suite credit. See tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md. Supplemental direct Pascal SoundParse now confirms embedded NUL bytes are skipped while later bytes continue to parse: 31/31 cases, 424 input bytes, 31 lengths, and 649 output bytes match the length-aware production parser. The OOP #PLAY reader still stops at NUL, matching its source. No acceptance closure or integrated/clean-suite credit. See tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md.",
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md",
       "sound_queue_matrix_differential": {
         "date": "2026-11-29",
@@ -3960,7 +3962,8 @@
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md",
         "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md",
-        "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md"
+        "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md",
+        "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
       ],
       "supplemental_bomb_tick_differential": {
         "date": "2026-11-29",
@@ -4154,6 +4157,94 @@
         "integrated_fixture_credit": false,
         "acceptance_status_changed": false,
         "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md"
+      },
+      "sound_parse_embedded_nul_differential": {
+        "date": "2026-12-01",
+        "result": "passed",
+        "evidence_class": "D+DP+P+S",
+        "direct_pascal_probe": "tools/pascal-compat/SNDPRB.PAS",
+        "direct_comparator": "tools/pascal-compat/compare-sound-parse.js",
+        "production_parser": "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse_n",
+        "cases_matched": 31,
+        "cases_total": 31,
+        "fields_matched": 680,
+        "fields_total": 680,
+        "input_bytes_matched": 424,
+        "output_lengths_matched": 31,
+        "output_bytes_matched": 649,
+        "compared_fields": 680,
+        "embedded_nul_cases": [
+          {
+            "input_bytes": [
+              67,
+              0,
+              68,
+              35
+            ],
+            "output_bytes": [
+              48,
+              1,
+              51,
+              1
+            ]
+          },
+          {
+            "input_bytes": [
+              0,
+              67
+            ],
+            "output_bytes": [
+              48,
+              1
+            ]
+          },
+          {
+            "input_bytes": [
+              67,
+              0,
+              68,
+              0,
+              69
+            ],
+            "output_bytes": [
+              48,
+              1,
+              50,
+              1,
+              52,
+              1
+            ]
+          }
+        ],
+        "production_runtime_exit_code": 0,
+        "deterministic_parser_inputs_matched": 5007,
+        "output_path": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.out",
+        "output_bytes": 3164,
+        "output_sha256": "AAB899D20843392A92F3800C4E55689D20D173D853C11A599A59595197EDFD7D",
+        "source_hashes": {
+          "reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+          "SNDPRB.PAS": "E66A7B00739925F66A581618DA748BAA1017F660839E1D07D0FF40C80D4880F3",
+          "compare-sound-parse.js": "B52FD8BFFC1538467810755B4BB4C3A3CE086E410E6F338C01041FFE9FC3202F",
+          "zoo.h": "AEE52A4243BE28733AE54177AEBDFBBF5F793116EA7D411CD18A05AEADBF8BB0",
+          "zoo_sound.c": "3F5839A2D70E31A0C3684100F396A19168086B97EE9DA97C9FAF16E1312FB5BA",
+          "runtime_sound_parse.c": "77DE9576A754EB288ADFB3B9FDE5A1A9F95724210878F65BA20E3A9C2B8F7B3F",
+          "runtime_run.js": "1F051D410B1924445D10629E3E7F866AA2F00CBD98F1973E959E45295CA6D512"
+        },
+        "production_wasm": {
+          "path": "build/runtime-compatibility/sound_parse.wasm",
+          "bytes": 2521,
+          "sha256": "CBFAE9B1A517CA4980196139AC94E56CF5D2DB6EFB13609C41FDD171F576F51F",
+          "retained": false
+        },
+        "source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
+        "source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
+        "oracle_source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
+        "oracle_source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
+        "acceptance_status_changed": false,
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "release_blocker_closures": 0,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
       }
     },
     {
@@ -10100,7 +10191,8 @@
           "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS:223"
         ],
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse"
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse_n"
         ],
         "test_fixture": [
           "tools/pascal-compat/OOPPLAY.PAS",
@@ -10108,11 +10200,12 @@
           "tools/runtime-compat/sound_parse.c",
           "tools/pascal-compat/SNDPRB.PAS::128-note boundary",
           "tools/pascal-compat/compare-sound-parse.js",
-          "tools/pascal-compat/OOPPLAY.PAS::128-note #PLAY queue path"
+          "tools/pascal-compat/OOPPLAY.PAS::128-note #PLAY queue path",
+          "tools/pascal-compat/SNDPRB.PAS::embedded-NUL input continuation"
         ],
-        "oracle_output": "Five direct OopExecute #PLAY cases match 72/72 state and active-queue fields for ordinary notes, empty tune, sequential append, active queue trimming, and blocked queueing. Four additional parser checks in sound_parse.c are production-only.; supplemental direct SoundParse: 28/28 cases, 28/28 output lengths, 637/637 bytes, including the 128-note 255-byte short-string result; retained output tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out SHA-256 09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367; actual OopExecute #PLAY-to-SoundQueue path: 6/6 cases and 337/337 state/queue fields, including a 255-byte queue; retained output tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out SHA-256 FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93; supplemental direct SoundParse: 28/28 cases, 28/28 output lengths, 637/637 bytes, including the 128-note 255-byte short-string result; retained output tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out SHA-256 09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367; actual OopExecute #PLAY-to-SoundQueue path: 6/6 cases and 337/337 state/queue fields, including a 255-byte queue; retained output tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out SHA-256 FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93; supplemental direct SoundParse: 28/28 cases, 28/28 output lengths, 637/637 bytes, including the 128-note 255-byte short-string result; retained output tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out SHA-256 09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367; actual OopExecute #PLAY-to-SoundQueue path: 6/6 cases and 337/337 state/queue fields, including a 255-byte queue; retained output tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out SHA-256 FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93",
-        "evidence_class": "D+DP+S",
-        "verification_result": "Partial D/DP/S: compiled-Pascal parser comparison now covers 28 grammar and boundary cases, including Turbo Pascal's 255-byte result for 128 notes; production matches every output length and byte. Direct OopExecute #PLAY-to-SoundQueue comparison matches 6/6 cases and 337/337 fields at the same boundary. The separate 5,004-input JS-model test remains P-only. Arbitrary bytes after embedded NUL and gameplay-wide producer ordering remain outstanding. See tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md.",
+        "oracle_output": "Five direct OopExecute #PLAY cases match 72/72 state and active-queue fields for ordinary notes, empty tune, sequential append, active queue trimming, and blocked queueing. Four additional parser checks in sound_parse.c are production-only.; direct SoundParse: 28/28 cases, 637/637 output bytes at the 128-note boundary; tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out SHA-256 09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367; embedded-NUL SoundParse: 31/31 cases, 424 input bytes, 31 result lengths, and 649/649 output bytes; retained output tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.out SHA-256 AAB899D20843392A92F3800C4E55689D20D173D853C11A599A59595197EDFD7D; actual OopExecute #PLAY-to-SoundQueue path: 6/6 cases and 337/337 state/queue fields; retained output tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out SHA-256 FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93; direct SoundParse: 28/28 cases, 637/637 output bytes at the 128-note boundary; tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out SHA-256 09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367; embedded-NUL SoundParse: 31/31 cases, 424 input bytes, 31 result lengths, and 649/649 output bytes; retained output tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.out SHA-256 AAB899D20843392A92F3800C4E55689D20D173D853C11A599A59595197EDFD7D; actual OopExecute #PLAY-to-SoundQueue path: 6/6 cases and 337/337 state/queue fields; retained output tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out SHA-256 FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93; direct SoundParse: 28/28 cases, 637/637 output bytes at the 128-note boundary; tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out SHA-256 09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367; embedded-NUL SoundParse: 31/31 cases, 424 input bytes, 31 result lengths, and 649/649 output bytes; retained output tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.out SHA-256 AAB899D20843392A92F3800C4E55689D20D173D853C11A599A59595197EDFD7D; actual OopExecute #PLAY-to-SoundQueue path: 6/6 cases and 337/337 state/queue fields; retained output tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out SHA-256 FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93; direct SoundParse: 28/28 cases, 637/637 output bytes at the 128-note boundary; tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out SHA-256 09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367; embedded-NUL SoundParse: 31/31 cases, 424 input bytes, 31 result lengths, and 649/649 output bytes; retained output tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.out SHA-256 AAB899D20843392A92F3800C4E55689D20D173D853C11A599A59595197EDFD7D; actual OopExecute #PLAY-to-SoundQueue path: 6/6 cases and 337/337 state/queue fields; retained output tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out SHA-256 FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93; direct SoundParse: 28/28 cases, 637/637 output bytes at the 128-note boundary; tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.out SHA-256 09B9946E6141553F70267565CA7C2C97C35AAD99096E095DBC4A1A22AB10E367; embedded-NUL SoundParse: 31/31 cases, 424 input bytes, 31 result lengths, and 649/649 output bytes; retained output tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.out SHA-256 AAB899D20843392A92F3800C4E55689D20D173D853C11A599A59595197EDFD7D; actual OopExecute #PLAY-to-SoundQueue path: 6/6 cases and 337/337 state/queue fields; retained output tools/compatibility/evidence/2026-12-01-e2-08-oop-play-128-note-boundary.out SHA-256 FBB65A658DF4F505014AECAE2A1E0B9D48A50ED71AA2A679D1FD4345134E6C93",
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Partial D/DP/P/S: direct compiled-Pascal SoundParse coverage now matches 31 grammar and boundary cases, 424 input bytes, 31 output lengths, and 649 output bytes, including embedded NUL continuation and the 255-byte 128-note result. Production uses the explicit length-aware parser for direct string bytes; the actual OOP #PLAY line reader still stops at NUL. The separate 5,007-input JS-model suite passes. Direct OopExecute #PLAY-to-SoundQueue comparison matches 6/6 cases and 337/337 fields at the 128-note boundary. Gameplay-wide producer ordering remains outstanding. See tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md.",
         "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {

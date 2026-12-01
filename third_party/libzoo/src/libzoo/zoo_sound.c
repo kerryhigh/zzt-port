@@ -152,7 +152,7 @@ static int16_t zoo_sound_duration_dot(int16_t duration) {
 	return (int16_t)(product / 2);
 }
 
-int16_t zoo_sound_parse(const char *input, uint8_t *output, int16_t out_max) {
+int16_t zoo_sound_parse_n(const char *input, int16_t input_len, uint8_t *output, int16_t out_max) {
 	int16_t note_octave = 3;
 	int16_t note_duration = 1;
 	int16_t note_tone;
@@ -160,13 +160,18 @@ int16_t zoo_sound_parse(const char *input, uint8_t *output, int16_t out_max) {
 	int16_t outpos = 0;
 	int16_t output_limit = out_max;
 
+	// Turbo Pascal strings carry their length independently of their bytes, so
+	// embedded NUL bytes are ignored as input characters rather than terminators.
+	if (input_len < 0) input_len = 0;
+	if (input_len > 255) input_len = 255;
+
 	// Turbo Pascal's string result is capped at 255 data bytes. In the 128-note
 	// overflow case it retains the last tone byte but truncates its duration.
 	// Model that observable result without writing beyond the caller's buffer.
 	if (output_limit > 255) output_limit = 255;
 	if (output_limit < 0) output_limit = 0;
 
-	for (inpos = 0; inpos < strlen(input); inpos++) {
+	for (inpos = 0; inpos < input_len; inpos++) {
 		if (outpos >= output_limit) break;
 
 		note_tone = -1;
@@ -191,9 +196,11 @@ int16_t zoo_sound_parse(const char *input, uint8_t *output, int16_t out_max) {
 			case 'G': {
 				note_tone = letter_to_tone[(input[inpos] - 'A') & 0x07];
 
-				switch (input[inpos + 1]) {
-					case '!': note_tone -= 1; inpos++; break;
-					case '#': note_tone += 1; inpos++; break;
+				if (inpos + 1 < input_len) {
+					switch (input[inpos + 1]) {
+						case '!': note_tone -= 1; inpos++; break;
+						case '#': note_tone += 1; inpos++; break;
+					}
 				}
 
 				output[outpos++] = (uint8_t)(note_octave * 0x10 + note_tone);
@@ -221,6 +228,12 @@ int16_t zoo_sound_parse(const char *input, uint8_t *output, int16_t out_max) {
 	}
 
 	return outpos;
+}
+
+int16_t zoo_sound_parse(const char *input, uint8_t *output, int16_t out_max) {
+	size_t input_len = strlen(input);
+	if (input_len > 255) input_len = 255;
+	return zoo_sound_parse_n(input, (int16_t)input_len, output, out_max);
 }
 
 void zoo_sound_state_init(zoo_sound_state *state) {

@@ -1,7 +1,7 @@
 program SoundParseProbe;
 uses Sounds;
 const
-	CaseCount = 28;
+	CaseCount = 31;
 var
 	caseValues: array[1 .. CaseCount] of string[255];
 	inputText, parsed: string;
@@ -40,6 +40,13 @@ begin
 	caseValues[28] := '';
 	for i := 1 to 128 do
 		caseValues[28] := caseValues[28] + 'C';
+	caseValues[29] := 'C0D#';
+	caseValues[29][2] := #0;
+	caseValues[30] := ' C';
+	caseValues[30][1] := #0;
+	caseValues[31] := 'C0D0E';
+	caseValues[31][2] := #0;
+	caseValues[31][4] := #0;
 
 	{ Restore the original DOS timer vector after unit initialization. The
 	  parser probe does not install or compare hardware output. }

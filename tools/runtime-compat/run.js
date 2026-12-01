@@ -145,7 +145,7 @@ function pascalSoundParse(input) {
     randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
     return randomState;
   };
-  const cases = ['C!', 'B#', 'Q..........C', 'W....................C'];
+  const cases = ['C!', 'B#', 'Q..........C', 'W....................C', '\0C', 'C\0D#', 'C\0D\0E'];
   for (let test = 0; test < 5000; test++) {
     const length = nextRandom() % 81;
     let input = '';

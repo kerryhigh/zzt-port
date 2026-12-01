@@ -2275,8 +2275,8 @@
       "highscore": "passed; shared LibZoo table code compared against 16 direct Pascal outputs (one save, eight load/reset, seven add); 256 source-derived model rows; five Android CP437 adapter assertions",
       "runtime": "Focused production runtime compatibility suite passed on 2026-12-01 during targeted OopFindLabel RESTART D/DP verification; tools/runtime-compat/verify.ps1 exited 0 on source revision 25956ffa005152d464d66220fb0920ece069b4be. This is not a full clean Pascal suite or E2-10 fixture rerun.",
       "android_compat": "Passed after shared-source revision 29522c73662c1e8b029fff23ba29d5fc01297769; powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1 exited 0; all 256 CP437 bytes, colors, blink phases, monochrome mapping, and DOS keyboard mapping passed.",
-      "android_build": "Passed on source commit 05d15023eed608a0c4598fcb65456294ce821203; gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug; exit 0; 38 actionable tasks (7 executed, 31 up-to-date); CMake built arm64-v8a and x86_64. No device test. Non-fatal sandbox metrics-settings permission and Android SDK XML-version warnings did not prevent the build.",
-      "windows_ctest": "Passed on source commit 05d15023eed608a0c4598fcb65456294ce821203; powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1; exit 0; Release x64 targets built; CTest 3/3 passed: Win32 engine I/O/80x25, sharp-bilinear integer/fractional scaling, and Pascal drum timing."
+      "android_build": "Passed with source base commit e990f5dbbdda092584d96b362eb881067a2beb65 (tree ac82fbdc84755132825ed6e4cb610f3514997491; current zoo.h/zoo_sound.c hashes are pinned in the E2-08 SoundParse record); GRADLE_USER_HOME=build/gradle-home gradlew.bat assembleDebug; exit 0; Gradle 8.11.1; NDK 27.2.12479018. No device test. Non-fatal sandbox metrics-settings permission and Android SDK XML-version warnings did not prevent the build.",
+      "windows_ctest": "Passed with source base commit e990f5dbbdda092584d96b362eb881067a2beb65 (tree ac82fbdc84755132825ed6e4cb610f3514997491; current zoo.h/zoo_sound.c hashes are pinned in the E2-08 SoundParse record); powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1; exit 0; Release x64; CMake 3.31.6-msvc6; MSBuild 17.14.19; CTest 3/3 passed."
     },
     "known_unexplained_mismatches": [],
     "known_discrepancies": [
@@ -9445,16 +9445,25 @@
         "configuration": "Release x64",
         "ctest_passed": 3,
         "ctest_total": 3,
-        "source_revision": "eafe64c619953a6fafd4fd39b5bfd5ff694158f8"
+        "cmake": "CMake 3.31.6-msvc6",
+        "compiler": "Visual Studio 17 2022 / MSBuild 17.14.19",
+        "windows_sdk": "10.0.26100.0",
+        "source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
+        "source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
+        "source_tree_note": "Engine/header working-tree changes were present and are pinned by source hashes in the E2-08 SoundParse record.",
+        "device_tested": false
       },
       "android": {
-        "command": ".\\gradlew.bat assembleDebug --offline (GRADLE_USER_HOME=build/gradle-home)",
+        "command": ".\\gradlew.bat assembleDebug (GRADLE_USER_HOME=build/gradle-home)",
         "exit_code": 0,
         "gradle": "8.11.1",
         "ndk": "27.2.12479018",
-        "source_revision": "eafe64c619953a6fafd4fd39b5bfd5ff694158f8",
+        "source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
+        "source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
+        "source_tree_note": "Engine/header working-tree changes were present and are pinned by source hashes in the E2-08 SoundParse record.",
         "device_tested": false,
-        "non_fatal_warning": "The external Android metrics settings file was not writable in the sandbox."
+        "non_fatal_warning": "Android metrics settings were not writable in the sandbox; SDK XML version-4 warning. Build succeeded.",
+        "initial_default_gradle_home_attempt": "Failed before build because D:\\AndroidDevelopment wrapper lock file access was denied; rerun with workspace-local Gradle home succeeded."
       }
     },
     "e2_04_touch_callback_revalidation": {
@@ -19253,6 +19262,77 @@
           "retained": false
         },
         "remaining_limitation": "This is a single long-tune boundary route; gameplay-wide sound producer ordering and timer behavior remain open."
+      },
+      {
+        "id": "2026-12-01-e2-08-sound-parse-embedded-nul",
+        "date": "2026-12-01",
+        "blocker": "E2-08",
+        "routine": "SOUNDS.PAS::SoundParse embedded-NUL continuation",
+        "result": "passed_direct_compiled_pascal_differential",
+        "evidence_class": "D+DP+P+S",
+        "related_acceptance_cases": [
+          "E2-08-AC003"
+        ],
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "tools/pascal-compat/SNDPRB.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 31,
+        "cases_total": 31,
+        "input_bytes_matched": 424,
+        "output_lengths_matched": 31,
+        "output_bytes_matched": 649,
+        "compared_fields": 680,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by -SoundParseOnly",
+        "runtime_suite_exit_code": 0,
+        "production_runtime_deterministic_parser_inputs_matched": 5007,
+        "production_runtime_assertion": "length-aware parser continues after embedded NUL, preserves 128-note 255-byte result, and retains output capacity sentinel",
+        "direct_pascal_intervention": "SNDPRB.PAS calls SoundUninstall after unit initialization to restore the DOS timer vector; parser/gameplay source semantics are untouched.",
+        "source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
+        "source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
+        "oracle_source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
+        "oracle_source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
+        "source_hashes": {
+          "reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+          "SNDPRB.PAS": "E66A7B00739925F66A581618DA748BAA1017F660839E1D07D0FF40C80D4880F3",
+          "compare-sound-parse.js": "B52FD8BFFC1538467810755B4BB4C3A3CE086E410E6F338C01041FFE9FC3202F",
+          "zoo.h": "AEE52A4243BE28733AE54177AEBDFBBF5F793116EA7D411CD18A05AEADBF8BB0",
+          "zoo_sound.c": "3F5839A2D70E31A0C3684100F396A19168086B97EE9DA97C9FAF16E1312FB5BA",
+          "runtime_sound_parse.c": "77DE9576A754EB288ADFB3B9FDE5A1A9F95724210878F65BA20E3A9C2B8F7B3F",
+          "runtime_run.js": "1F051D410B1924445D10629E3E7F866AA2F00CBD98F1973E959E45295CA6D512"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7",
+          "android_ndk": "27.2.12479018; Clang 18.0.3"
+        },
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.out",
+          "bytes": 3164,
+          "sha256": "AAB899D20843392A92F3800C4E55689D20D173D853C11A599A59595197EDFD7D",
+          "retained": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/sound_parse.wasm",
+          "bytes": 2521,
+          "sha256": "CBFAE9B1A517CA4980196139AC94E56CF5D2DB6EFB13609C41FDD171F576F51F",
+          "retained": false
+        },
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md",
+        "fields_matched": 680,
+        "fields_total": 680
       }
     ],
     "clean_verification_runs": [
@@ -19433,7 +19513,13 @@
       "2026-12-01 E2-05 OOP text-window dispatch: a fresh direct Turbo Pascal probe and production differential matched 7/7 cases and 756/756 fields; mapped eight frozen OOP branch rows. Runtime suite exited 0; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. Published in the ordered eight-checkpoint sync to kerryhigh/zzt-port main as 92219294314af96b8f6f28d03afc28d4da76eef3; remote tree and changed blob SHAs match local, and the pinned evidence was fetched through GitHub. E2-05 remains open.",
       "2026-12-01 E2-05 AC005: closed the finite OOP source-route gate after the updated audit passed: 122/122 token rows, 6/6 alias groups, 9/9 OopError paths, and 178/178 executable branch sites with D+DP; seven comment/string records are excluded. Reused direct Pascal/production evidence, including the OOPWIN probe; no new Pascal sessions, differential invocations, fixtures, or release-blocker closure. AC002/AC003 remain partial and E2-05 remains open. Evidence: tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md.",
       "2026-12-01: direct compiled-Pascal OopExecute #SHOOT through real BoardShoot matched 4/4 Empty/Water/Solid/Breakable cases and 248/248 state fields; runtime suite passed. No acceptance IDs, integrated fixtures, clean-suite credit, or blocker closure added.",
-      "2026-12-01 E2-08: direct Pascal exposed and resolved the 128-note SoundParse 254/255-byte mismatch; parser matrix now passes 28/28 cases and 637/637 output bytes. Actual OopExecute #PLAY-to-SoundQueue matrix passes 6/6 cases and 337/337 fields. Both focused runtime suites exit 0. No acceptance IDs, clean-suite/integrated-fixture credit, or blocker closure added."
+      "2026-12-01 E2-08: direct Pascal exposed and resolved the 128-note SoundParse 254/255-byte mismatch; parser matrix now passes 28/28 cases and 637/637 output bytes. Actual OopExecute #PLAY-to-SoundQueue matrix passes 6/6 cases and 337/337 fields. Both focused runtime suites exit 0. No acceptance IDs, clean-suite/integrated-fixture credit, or blocker closure added.",
+      "2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.",
+      "2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.",
+      "2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.",
+      "2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.",
+      "2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.",
+      "2026-12-01: shared LibZoo source/header built for Windows Release x64 (CTest 3/3) and Android assembleDebug (exit 0) after the SoundParse changes; no physical device/emulator smoke was performed."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -19525,7 +19611,7 @@
       "new_runtime_suite_runs": 0,
       "acceptance_ids_added": [],
       "blocker_closed": false,
-      "limitation": "This records routine-to-shared-engine mapping and explicit hardware-adapter scope using existing evidence plus the focused SoundClearQueue differential. The 128-note 255-byte SoundParse boundary now has direct D/DP evidence; arbitrary bytes after embedded NUL and gameplay-wide sound event ordering remain open. Device output is not compared.",
+      "limitation": "This records routine-to-shared-engine mapping and explicit hardware-adapter scope using existing evidence plus the focused SoundClearQueue differential. The 128-note 255-byte SoundParse boundary now has direct D/DP evidence; gameplay-wide sound event ordering remains open; direct parser NUL continuation is verified. Device output is not compared.",
       "source_inventory_reaudit": {
         "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
         "exit_code": 0,
@@ -22213,6 +22299,77 @@
       "integrated_fixture_credit": false,
       "acceptance_status_changed": false,
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md"
+    },
+    "e2_08_sound_parse_embedded_nul_differential": {
+      "id": "2026-12-01-e2-08-sound-parse-embedded-nul",
+      "date": "2026-12-01",
+      "blocker": "E2-08",
+      "routine": "SOUNDS.PAS::SoundParse embedded-NUL continuation",
+      "result": "passed_direct_compiled_pascal_differential",
+      "evidence_class": "D+DP+P+S",
+      "related_acceptance_cases": [
+        "E2-08-AC003"
+      ],
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_probes_added": 1,
+      "direct_pascal_probe": "tools/pascal-compat/SNDPRB.PAS",
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
+      "cases_matched": 31,
+      "cases_total": 31,
+      "fields_matched": 680,
+      "fields_total": 680,
+      "input_bytes_matched": 424,
+      "output_lengths_matched": 31,
+      "output_bytes_matched": 649,
+      "compared_fields": 680,
+      "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by -SoundParseOnly",
+      "runtime_suite_exit_code": 0,
+      "production_runtime_deterministic_parser_inputs_matched": 5007,
+      "production_runtime_assertion": "length-aware parser continues after embedded NUL, preserves 128-note 255-byte result, and retains output capacity sentinel",
+      "direct_pascal_intervention": "SNDPRB.PAS calls SoundUninstall after unit initialization to restore the DOS timer vector; parser/gameplay source semantics are untouched.",
+      "source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
+      "source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
+      "oracle_source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
+      "oracle_source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
+      "source_hashes": {
+        "reference_SOUNDS.PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+        "SNDPRB.PAS": "E66A7B00739925F66A581618DA748BAA1017F660839E1D07D0FF40C80D4880F3",
+        "compare-sound-parse.js": "B52FD8BFFC1538467810755B4BB4C3A3CE086E410E6F338C01041FFE9FC3202F",
+        "zoo.h": "AEE52A4243BE28733AE54177AEBDFBBF5F793116EA7D411CD18A05AEADBF8BB0",
+        "zoo_sound.c": "3F5839A2D70E31A0C3684100F396A19168086B97EE9DA97C9FAF16E1312FB5BA",
+        "runtime_sound_parse.c": "77DE9576A754EB288ADFB3B9FDE5A1A9F95724210878F65BA20E3A9C2B8F7B3F",
+        "runtime_run.js": "1F051D410B1924445D10629E3E7F866AA2F00CBD98F1973E959E45295CA6D512"
+      },
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3",
+        "node": "v22.19.0",
+        "python": "Python 3.13.7",
+        "android_ndk": "27.2.12479018; Clang 18.0.3"
+      },
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.out",
+        "bytes": 3164,
+        "sha256": "AAB899D20843392A92F3800C4E55689D20D173D853C11A599A59595197EDFD7D",
+        "retained": true
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/sound_parse.wasm",
+        "bytes": 2521,
+        "sha256": "CBFAE9B1A517CA4980196139AC94E56CF5D2DB6EFB13609C41FDD171F576F51F",
+        "retained": false
+      },
+      "acceptance_case_closures": 0,
+      "new_unique_acceptance_cases": 0,
+      "acceptance_case_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "clean_suite_credit": false,
+      "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     }
   }
 }

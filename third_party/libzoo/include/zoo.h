@@ -189,6 +189,7 @@ void zoo_sound_queue(zoo_sound_state *state, int16_t priority, const uint8_t *da
 void zoo_sound_clear_queue(zoo_sound_state *state);
 void zoo_sound_tick(zoo_sound_state *state);
 int16_t zoo_sound_parse(const char *input, uint8_t *output, int16_t out_max);
+int16_t zoo_sound_parse_n(const char *input, int16_t input_len, uint8_t *output, int16_t out_max);
 void zoo_sound_state_init(zoo_sound_state *state);
 
 // zoo_io.c

@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const lines = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-const caseCount = 28;
+const caseCount = 31;
 if (lines.length !== caseCount) {
   throw new Error(`Turbo Pascal SoundParse output should contain ${caseCount} rows; got ${lines.length}`);
 }
@@ -54,7 +54,7 @@ if (lines.length !== caseCount) {
     matchedInputBytes += inputLength;
   }
 
-  console.log(`Direct Turbo Pascal versus production SoundParse: ${caseCount}/${caseCount} grammar and boundary cases match; ${matchedInputBytes} input bytes staged and ${matchedOutputBytes}/${matchedOutputBytes} parsed bytes match.`);
+  console.log(`Direct Turbo Pascal versus production SoundParse: ${caseCount}/${caseCount} grammar and boundary cases match; ${matchedInputBytes} input bytes staged and ${matchedOutputBytes}/${matchedOutputBytes} parsed bytes match, including embedded NUL bytes.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
