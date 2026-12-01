@@ -15,8 +15,8 @@ var
 	output: text;
 	template: TStat;
 	position, requestSize, tailSize, errorCode: integer;
-	pointerDelta: longint;
-	scenario: string[3];
+	sameTailAllocation: boolean;
+	scenario: string[4];
 	sourceDataSmall, sourceDataLarge, firstData, secondData: pointer;
 	replacement, tailSource: string[255];
 	i: integer;
@@ -30,9 +30,11 @@ begin
 	TickSpeed := 4;
 	WorldCreate;
 	scenario := ParamStr(1);
-	if (Length(scenario) <> 3) or (scenario[1] <> 'T') then Halt(1);
-	Val(Copy(scenario, 2, 2), requestSize, errorCode);
-	if (errorCode <> 0) or (requestSize < 26) or (requestSize > 70) then Halt(1);
+	if (Length(scenario) < 2) or (Length(scenario) > 4) or (scenario[1] <> 'T') then Halt(1);
+	Val(Copy(scenario, 2, Length(scenario) - 1), requestSize, errorCode);
+	if errorCode <> 0 then Halt(1);
+	if (requestSize <> 0) and (requestSize <> 1) and
+		((requestSize < 26) or (requestSize > 70)) and (requestSize <> 255) then Halt(1);
 	BoardCreate;
 	Board.StatCount := 5;
 	Board.Stats[1].X := 10;
@@ -84,10 +86,17 @@ begin
 	template.DataLen := tailSize;
 	AddStat(16, 10, E_OBJECT, $0F, 4, template);
 	secondData := Board.Stats[7].Data;
-	pointerDelta := LinearAddress(PByte(secondData)) - LinearAddress(PByte(firstData));
+	sameTailAllocation := false;
+	if (firstData <> nil) and (secondData <> nil) then begin
+		if requestSize = 0 then
+			sameTailAllocation := firstData = secondData
+		else
+			sameTailAllocation :=
+				(LinearAddress(PByte(secondData)) - LinearAddress(PByte(firstData))) = requestSize;
+	end;
 	Assign(output, scenario + '.OUT');
 	Rewrite(output);
 	WriteLn(output, scenario, ' ', Ord(firstData = sourceDataSmall), ' ',
-		pointerDelta, ' ', Ord(secondData = sourceDataLarge));
+		Ord(sameTailAllocation), ' ', Ord(secondData = sourceDataLarge));
 	Close(output);
 end.

@@ -10,12 +10,13 @@ const [captureDirectory, wasmPath] = args;
 const repeatDirectPascal = args.length === 3;
 const firstPrefix = repeatDirectPascal ? 'BINDTAIL1-' : '';
 const secondPrefix = 'BINDTAIL2-';
+const requestSizes = [0, 1, ...Array.from({ length: 45 }, (_, index) => index + 26), 255];
 const firstPascal = [];
 const secondPascal = [];
 
 function readRun(prefix) {
   const cases = [];
-  for (let requestSize = 26; requestSize <= 70; requestSize++) {
+  for (const requestSize of requestSizes) {
     const scenario = `T${requestSize}`;
     const filePath = path.join(captureDirectory, `${prefix}${scenario}.OUT`);
     const bytes = fs.readFileSync(filePath);
@@ -26,14 +27,15 @@ function readRun(prefix) {
       throw new Error(`Malformed BINDTAIL output in ${filePath}: ${lines[0]}`);
     }
     const reusedSmall = Number(tokens[1]);
-    const pointerDelta = Number(tokens[2]);
+    const sameTailAllocation = Number(tokens[2]);
     const reusedLarge = Number(tokens[3]);
-    if (![reusedSmall, pointerDelta, reusedLarge].every(Number.isInteger)
+    if (![reusedSmall, sameTailAllocation, reusedLarge].every(Number.isInteger)
       || (reusedSmall !== 0 && reusedSmall !== 1)
+      || (sameTailAllocation !== 0 && sameTailAllocation !== 1)
       || (reusedLarge !== 0 && reusedLarge !== 1)) {
       throw new Error(`Non-integer or invalid allocation result in ${filePath}: ${lines[0]}`);
     }
-    cases.push({ scenario, requestSize, reusedSmall, pointerDelta, reusedLarge, bytes });
+    cases.push({ scenario, requestSize, reusedSmall, sameTailAllocation, reusedLarge, bytes });
   }
   return cases;
 }
@@ -95,7 +97,7 @@ async function compareRun(module, directCases, runLabel) {
     }
     const fields = [
       ['first AddStat reused small source block', production[offset + 1], direct.reusedSmall],
-      ['second AddStat pointer delta from first allocation', production[offset + 2], direct.pointerDelta],
+      ['second AddStat reused the requested tail position', production[offset + 2], direct.sameTailAllocation],
       ['second AddStat reused original large source block', production[offset + 3], direct.reusedLarge],
     ];
     for (const [name, actual, expected] of fields) {

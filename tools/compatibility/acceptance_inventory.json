@@ -2120,16 +2120,37 @@
       "kind": "acceptance_requirement",
       "requirement": "Compare `AddStat`, `RemoveStat`, `MoveStat`, board preparation, board cleanup, and all `#BIND` selectors under controlled source-faithful startup allocation and free histories.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:184",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add,zoo_stat_remove,zoo_stat_move,zoo_board_prepare_tile_for_placement",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/BINDSEL.PAS",
+        "tools/pascal-compat/BINDSIZE.PAS",
+        "tools/pascal-compat/BINDREUS.PAS",
+        "tools/pascal-compat/BINDORDR.PAS",
+        "tools/pascal-compat/BINDTAIL.PAS",
+        "tools/pascal-compat/compare-oop-bind-tail.js",
+        "tools/pascal-compat/verify.ps1 -BindTailOnly",
+        "tools/runtime-compat/oop_movement.c",
+        "tools/pascal-compat/compare-oop-bind.js",
+        "tools/pascal-compat/compare-oop-bind-reuse.js",
+        "tools/pascal-compat/compare-oop-bind-order.js",
+        "tools/pascal-compat/compare-oop-bind-tail.js",
+        "tools/runtime-compat/verify.ps1"
+      ],
       "oracle_output": null,
-      "verification_result": "pending",
+      "verification_result": "Partial D/DP coverage now reaches AddStat through the #BIND alias/reuse, FIFO-order, and 48-size tail/edge matrices, plus all #BIND selector cases. RemoveStat, MoveStat, board preparation/cleanup, and source/recipient removal are not covered as a complete controlled allocation-history matrix; AC001 remains partial.",
       "required_evidence_classes": [
         "D",
         "S",
         "DP"
+      ],
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat,RemoveStat,MoveStat,BoardPrepareTileForPlacement",
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND"
       ]
     },
     {
@@ -2153,7 +2174,10 @@
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.md",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out",
-        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.md"
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.md",
+        "tools/runtime-compat/oop_movement.c",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.md",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
@@ -2165,7 +2189,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the BINDTAIL allocation history now covers every request size 26-70 inclusive in two fresh Turbo Pascal sessions with byte-identical rows. Each full matrix was compared with a separate production run: 45/45 sizes and 135/135 small-block-reuse, signed pointer-delta, and large-block-reuse fields per run (270/270 total). The added 65-70 tail-split outcomes all report 0, -85, 0. Sizes 0, 1, and 255; other free histories; alias-byte observations; repeated binds; source/recipient removal; and board cleanup remain unverified.",
+      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size case, other free and allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and board cleanup/change remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2181,6 +2205,16 @@
           "line_count": 45,
           "raw_record_separator": "0D 0A",
           "sha256": "02EA563ACEEC1C89E91DDD9D55698F2AF5DA6B7D7F198B96A09C73C896BA48E4",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out",
+          "size_bytes": 527,
+          "line_count": 48,
+          "raw_record_separator": "0D 0A",
+          "sha256": "C010858F1A352CA86FDD6A551A30B444167B5FEED2B8605C21DBDDB0C8F4D3B0",
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
@@ -2212,7 +2246,13 @@
         "tools/pascal-compat/compare-oop-bind-order.js",
         "tools/pascal-compat/verify.ps1 -BindOrderOnly",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out",
-        "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.md"
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.md",
+        "tools/pascal-compat/BINDTAIL.PAS",
+        "tools/pascal-compat/compare-oop-bind-tail.js",
+        "tools/pascal-compat/verify.ps1 -BindTailOnly",
+        "tools/runtime-compat/oop_movement.c",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.md",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -2224,7 +2264,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the existing single-source alias/AddStat trace matches 172/172 fields per run (344/344 total), and the two-source FIFO reuse-order trace matches 301/301 fields in each of two fresh direct Pascal/production comparisons (602/602 total). The latter compares seven stats, nine logical alias predicates, two replacement tiles, and 27 script-byte slots for each stat. Other required allocation sizes, free histories, selector paths, and stat operations remain unverified.",
+      "verification_result": "Partial D/DP: the existing single-source alias/AddStat trace matches 172/172 fields per run (344/344 total), and the two-source FIFO reuse-order trace matches 301/301 fields in each of two fresh direct Pascal/production comparisons (602/602 total). The latter compares seven stats, nine logical alias predicates, two replacement tiles, and 27 script-byte slots for each stat. Other required allocation sizes, free histories, selector paths, and stat operations remain unverified. Supplemental edge-size evidence adds only the zero/one/255-byte allocation relationship predicates; it does not compare the full stat field set or alias bytes for those three cases.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2240,6 +2280,16 @@
           "line_count": 5,
           "raw_record_separator": "0D 0A",
           "sha256": "99BA09A6BBC3D2E746926499DE6FB91DD177F2F9624DD8B3C55C74B5356FC27A",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out",
+          "size_bytes": 527,
+          "line_count": 48,
+          "raw_record_separator": "0D 0A",
+          "sha256": "C010858F1A352CA86FDD6A551A30B444167B5FEED2B8605C21DBDDB0C8F4D3B0",
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
@@ -2279,7 +2329,10 @@
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.md",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out",
-        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.md"
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.md",
+        "tools/runtime-compat/oop_movement.c",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.md",
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -2291,7 +2344,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the single-source alias trace and two-source FIFO reuse-order trace remain repeated in two fresh direct Pascal sessions. The BINDTAIL matrix was rerun twice through size 70 with byte-identical outputs; each 45-size matrix matched production in a separate fresh execution (135/135 fields per matrix; 270/270 total). This does not repeat all required allocation histories or establish allocator invariance for unmeasured histories.",
+      "verification_result": "Partial D/DP: existing alias and FIFO-reuse traces remain repeated in two fresh direct Pascal sessions. The BINDTAIL sizes 0, 1, and 26-70, 255 matrix was also repeated twice; the two direct captures are byte-identical and each fresh production run matches 48/48 sizes (288/288 relationship fields across both comparisons). This covers repeatability for one controlled allocation history only; other required histories and allocator invariance remain unverified.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2327,6 +2380,16 @@
           "line_count": 45,
           "raw_record_separator": "0D 0A",
           "sha256": "02EA563ACEEC1C89E91DDD9D55698F2AF5DA6B7D7F198B96A09C73C896BA48E4",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out",
+          "size_bytes": 527,
+          "line_count": 48,
+          "raw_record_separator": "0D 0A",
+          "sha256": "C010858F1A352CA86FDD6A551A30B444167B5FEED2B8605C21DBDDB0C8F4D3B0",
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"

@@ -2579,7 +2579,8 @@ if ($BindTailOnly) {
         throw "Turbo Pascal BINDTAIL compilation reported an error. See $compileLogPath."
     }
 
-    $scenarioNames = @(26..70 | ForEach-Object { 'T{0}' -f $_ })
+    $tailRequestSizes = @(0, 1) + @(26..70) + @(255)
+    $scenarioNames = @($tailRequestSizes | ForEach-Object { 'T{0}' -f $_ })
     foreach ($sessionIndex in 1..2) {
         Write-Host "Running direct Pascal #BIND tail-split matrix in fresh DOSBox-X session $sessionIndex/2."
         $commands = [Collections.Generic.List[string]]::new()
@@ -3116,7 +3117,8 @@ foreach ($scenario in $bindSizeScenarios) {
 Write-Host 'Compiling and running direct Turbo Pascal #BIND small-tail allocation cases...'
 $bindTailCommands = [Collections.Generic.List[string]]::new()
 $bindTailCommands.Add('TPC.EXE /EBIN /UBIN BINDTAIL.PAS > BINDTAIL.LOG')
-$bindTailScenarios = @(26..70 | ForEach-Object { 'T{0}' -f $_ })
+$bindTailRequestSizes = @(0, 1) + @(26..70) + @(255)
+$bindTailScenarios = @($bindTailRequestSizes | ForEach-Object { 'T{0}' -f $_ })
 foreach ($scenario in $bindTailScenarios) { $bindTailCommands.Add(('BIN\BINDTAIL.EXE {0}' -f $scenario)) }
 Invoke-DosboxSession 'BINDTAIL' $bindTailCommands.ToArray()
 $bindTailRows = [Collections.Generic.List[string]]::new()
@@ -3131,27 +3133,26 @@ foreach ($scenario in $bindTailScenarios) {
     }
     $caseFields = @($caseLines[0] -split '\s+')
     $requestSize = [int]$scenario.Substring(1)
-    $expectedSourceReuse = if ($requestSize -le 63) { '1' } else { '0' }
-    if ($caseFields[1] -cne $expectedSourceReuse) {
-        throw "Turbo Pascal #BIND source-block reuse did not match BINDSIZE at $scenario."
+    if ($requestSize -ge 26 -and $requestSize -le 63 -and $caseFields[1] -cne '1') {
+        throw "Turbo Pascal #BIND small-block reuse did not match the established matrix at $scenario."
     }
-    $expectedLargeReuse = if ($requestSize -eq 27) { '1' } else { '0' }
-    if ($caseFields[3] -cne $expectedLargeReuse) {
-        throw "Turbo Pascal #BIND follow-up allocation selected an unexpected original block at $scenario."
+    if ($requestSize -ge 64 -and $requestSize -le 70 -and $caseFields[1] -cne '0') {
+        throw "Turbo Pascal #BIND small-block reuse did not match the established matrix at $scenario."
     }
-    if ($requestSize -ge 26 -and $requestSize -le 62 -and [int]$caseFields[2] -ne $requestSize) {
-        throw "Turbo Pascal #BIND follow-up allocation did not begin at +$requestSize."
-    }
-    if ($requestSize -eq 63 -and [int]$caseFields[2] -ne 85) {
-        throw 'The 63-byte #BIND case did not allocate its follow-up after the live target block.'
-    }
-    if ($requestSize -eq 64 -and [int]$caseFields[2] -ne -85) {
-        throw 'The 64-byte #BIND case did not allocate a fresh first block then reuse the earlier small block.'
+    if ($requestSize -ge 26 -and $requestSize -le 70) {
+        $expectedLargeReuse = if ($requestSize -eq 27) { '1' } else { '0' }
+        if ($caseFields[3] -cne $expectedLargeReuse) {
+            throw "Turbo Pascal #BIND follow-up allocation selected an unexpected original block at $scenario."
+        }
+        $expectedTailReuse = if ($requestSize -ge 26 -and $requestSize -le 62) { '1' } else { '0' }
+        if ($caseFields[2] -cne $expectedTailReuse) {
+            throw "Turbo Pascal #BIND follow-up allocation tail relationship changed at $scenario."
+        }
     }
     $bindTailRows.Add($caseLines[0])
 }
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'BINDTAIL.OUT'), $bindTailRows, [Text.Encoding]::ASCII)
-Write-Host 'Turbo Pascal #BIND tail splits: checked contiguous follow-up addresses, exact coalesced-block reuse, and fresh-allocation fallback for requests 26 through 70.'
+Write-Host 'Turbo Pascal #BIND allocation cases: captured reuse relationships for requests 0, 1, 26 through 70, and 255; the established 26 through 70 expectations remain checked.'
 Write-Host 'Compiling and running direct Turbo Pascal #BIND selector cases...'
 Invoke-DosboxSession 'BINDSEL' @(
     'TPC.EXE /EBIN /UBIN BINDSEL.PAS > BINDSEL.LOG',

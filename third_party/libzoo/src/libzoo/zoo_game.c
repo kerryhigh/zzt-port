@@ -110,7 +110,23 @@ char *zoo_board_data_heap_alloc(zoo_board *board, uint32_t size, uint32_t *offse
 	int oldest_index = -1;
 	uint32_t oldest_order = UINT32_MAX;
 
-	if (size == 0 || board == NULL || offset == NULL) return NULL;
+	if (board == NULL || offset == NULL) return NULL;
+	if (size == 0) {
+		for (i = 0; i < board->data_heap_segment_count; i++) {
+			zoo_data_heap_segment *segment = &board->data_heap_segments[i];
+			if (segment->is_free && segment->reuse_order < oldest_order) {
+				oldest_order = segment->reuse_order;
+				oldest_index = i;
+			}
+		}
+		if (oldest_index >= 0) {
+			*offset = board->data_heap_segments[oldest_index].offset;
+			return board->data_heap + *offset;
+		}
+		if (!zoo_board_data_heap_reserve(board, 1)) return NULL;
+		*offset = board->data_heap_used;
+		return board->data_heap + *offset;
+	}
 	for (i = 0; i < board->data_heap_segment_count; i++) {
 		zoo_data_heap_segment *segment = &board->data_heap_segments[i];
 		if (segment->is_free && segment->size >= size
@@ -533,32 +549,41 @@ void zoo_stat_add(zoo_state *state, int16_t tx, int16_t ty, uint8_t element, int
 		if (stat_template->data != NULL) {
 			char *source_copy = NULL;
 			uint32_t offset = 0;
-			if (stat->data_len > 0) {
-				source_copy = (char *) malloc((size_t) stat->data_len);
+			if (stat->data_len == 0) {
+				stat->data = zoo_board_data_heap_alloc(&state->board, 0, &offset);
+				if (stat->data != NULL) {
+					stat->data_in_heap = true;
+					stat->data_heap_offset = offset;
+				} else {
+					stat->data = malloc(0);
+				}
+			} else {
+				source_copy = stat->data_len > 0
+					? (char *) malloc((size_t) stat->data_len) : NULL;
 				if (source_copy != NULL) {
 					memcpy(source_copy, stat_template->data, (size_t) stat->data_len);
 				}
-			}
 
-			stat->data = stat->data_len > 0
-				? zoo_board_data_heap_alloc(&state->board, (uint32_t) stat->data_len, &offset)
-				: NULL;
-			if (stat->data != NULL && source_copy != NULL) {
-				stat->data_in_heap = true;
-				stat->data_heap_offset = offset;
-				memcpy(stat->data, source_copy, (size_t) stat->data_len);
-				zoo_board_data_heap_mark_allocated(&state->board, offset,
-					(uint32_t) stat->data_len);
-			} else {
-				if (stat->data != NULL) {
-					zoo_board_data_heap_release(&state->board, stat->data, 0);
-				}
-				stat->data = malloc((size_t) stat->data_len);
+				stat->data = stat->data_len > 0
+					? zoo_board_data_heap_alloc(&state->board, (uint32_t) stat->data_len, &offset)
+					: NULL;
 				if (stat->data != NULL && source_copy != NULL) {
+					stat->data_in_heap = true;
+					stat->data_heap_offset = offset;
 					memcpy(stat->data, source_copy, (size_t) stat->data_len);
+					zoo_board_data_heap_mark_allocated(&state->board, offset,
+						(uint32_t) stat->data_len);
+				} else {
+					if (stat->data != NULL) {
+						zoo_board_data_heap_release(&state->board, stat->data, 0);
+					}
+					stat->data = malloc((size_t) stat->data_len);
+					if (stat->data != NULL && source_copy != NULL) {
+						memcpy(stat->data, source_copy, (size_t) stat->data_len);
+					}
 				}
+				free(source_copy);
 			}
-			free(source_copy);
 		}
 
 		if (zoo_element_defs[state->board.tiles[tx][ty].element].placeable_on_top) {

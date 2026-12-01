@@ -20293,6 +20293,120 @@
         "published_local_source_tree": "7336bd5b8a6648525111e9cb114cf89a7dd451ee",
         "publication_verified_through_github_integration": true,
         "publication_method": "Published through connected @GitHub integration using hash-verified blobs, exact local tree, a commit parented on current main, and a non-force expected-head update; fetched main and confirmed the branch commit/tree."
+      },
+      {
+        "id": "2026-12-01-e2-06-bind-tail-edge-sizes",
+        "date": "2026-12-01",
+        "blocker": "E2-06",
+        "routine": "OopExecute #BIND followed by AddStat request sizes 0, 1, 26-70, and 255",
+        "result": "passed_direct_compiled_pascal_differential_after_resolving_zero_size_alias_mismatch",
+        "evidence_class": "D+DP",
+        "related_acceptance_cases": [
+          "E2-06-AC001",
+          "E2-06-AC002",
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_probe": "Existing BINDTAIL.PAS; original GAME.PAS::AddStat and OOP.PAS::OopExecute unchanged",
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "request_sizes_each_trace": 48,
+        "request_sizes": [
+          0,
+          1,
+          "26-70",
+          255
+        ],
+        "cases_matched": 96,
+        "cases_total": 96,
+        "fields_matched": 288,
+        "fields_total": 288,
+        "fields_per_trace": 144,
+        "captured_fields_per_request": 3,
+        "edge_rows": {
+          "T0": [
+            1,
+            1,
+            0
+          ],
+          "T1": [
+            1,
+            1,
+            0
+          ],
+          "T255": [
+            0,
+            0,
+            0
+          ]
+        },
+        "resolved_first_attempt_mismatch": {
+          "request_size": 0,
+          "pascal_first_small_block_reuse": 1,
+          "initial_production_first_small_block_reuse": 0,
+          "resolution": "The shared heap returns the oldest free-block address for a zero-length request without consuming it, and AddStat retains that alias."
+        },
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by tools/pascal-compat/verify.ps1 -BindTailOnly",
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "focused_runner_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindTailOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "focused_runner_exit_code": 0,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out",
+          "bytes": 527,
+          "sha256": "C010858F1A352CA86FDD6A551A30B444167B5FEED2B8605C21DBDDB0C8F4D3B0",
+          "line_count": 48,
+          "line_endings": "DOS CRLF",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "retained": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 231281,
+          "sha256": "64270EC815EF5D7E72EEC921096517FF8319D59BC8A8653F817BFBBE476DF7B7",
+          "retained": false
+        },
+        "source_revision": "6c4892fded099d35540cd86fc94c3882b9583205",
+        "source_tree_sha": "7ed3ef97197439f2ac577f86e1e402a85c40bf56",
+        "tested_worktree_note": "Tested on the listed baseline plus exact worktree file hashes recorded below; reconstructed gameplay sources remained unchanged.",
+        "oracle_source_revision": "Untouched reconstructed Pascal source pinned by tools/compatibility/reference_source_hashes.sha256.",
+        "source_hashes": {
+          "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538",
+          "tools/pascal-compat/BINDTAIL.PAS": "5CC88071A6C4BD1D87D82773C90C7632269ADF9CDB0D00B9BB429390821C1903",
+          "tools/pascal-compat/compare-oop-bind-tail.js": "05AD1D8C39D8CD2736B832D5319B87B1DC02AD85CFD08FEF42986BDF2D267C32",
+          "tools/pascal-compat/verify.ps1": "12ADC490905F1F38C40472B68E03AEEB92E07F6DC47C264F91DA59E630D1693C",
+          "tools/runtime-compat/oop_movement.c": "984A5739B6CB8B345FFA08D9ABE0B8C9FBCB8F889DB1F1D3685949AD78A6DA31",
+          "tools/runtime-compat/verify.ps1": "DD8A8ECD33309AE7CE98581EF07CA89DD82249F05031A57593156DE293D8ECD1",
+          "third_party/libzoo/src/libzoo/zoo_game.c": "3118A9AA340976722C85C462BF3315BFE18446F937E15E9B71E6E0E42BBF78DE"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "DOSBox-X file version 2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "acceptance_case_updates": {
+          "E2-06-AC001": "partial",
+          "E2-06-AC002": "partial",
+          "E2-06-AC003": "partial",
+          "E2-06-AC004": "partial"
+        },
+        "acceptance_case_ids_changed": [],
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "unexplained_comparable_mismatches": 0,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.md",
+        "remaining_limitation": "Only one controlled free-block history. The zero-size no-free-block case, script/text-window boundaries, other allocation histories, alias bytes/full stat state, repeated binds, removals, and board cleanup/change remain open."
       }
     ],
     "clean_verification_runs": [
@@ -20485,7 +20599,8 @@
       "2026-12-02 E2-06 evidence correction: byte inspection confirms the 513-byte direct Pascal capture uses five DOS CRLF separators (0D 0A), not CRCRLF. The oracle hash and 344/344 D/DP comparison are unchanged.",
       "2026-12-01 E2-06: the existing two-source BINDORDR FIFO-reuse fixture now compares seven stats, nine alias predicates, two replacement tiles, and 189 script-byte slots. Two fresh Turbo Pascal sessions were byte-identical; both direct traces matched production, 301/301 fields each (602/602 total), and the full runtime compatibility suite exited 0. AC003/AC004 stay partial; no integrated fixture, clean-suite, or blocker closure.",
       "2026-12-01 E2-06-AC002/AC004: BINDTAIL request sizes 26-64 passed in two byte-identical fresh Turbo Pascal sessions and two production comparisons (78/78 matrix cases, 234/234 reuse/delta fields); runtime suite passed. AC002 is partial, AC004 remains partial; no integrated fixture, clean-suite credit, or blocker closure.",
-      "2026-12-01 E2-06-AC002/AC004: extended the repeated BINDTAIL D/DP matrix through request size 70. Two fresh Pascal sessions matched byte-for-byte and two production comparisons passed (45/45 sizes, 270/270 reuse/delta fields); runtime suite passed. AC002 and AC004 remain partial; sizes 0, 1, 255 and other allocation histories remain open."
+      "2026-12-01 E2-06-AC002/AC004: extended the repeated BINDTAIL D/DP matrix through request size 70. Two fresh Pascal sessions matched byte-for-byte and two production comparisons passed (45/45 sizes, 270/270 reuse/delta fields); runtime suite passed. AC002 and AC004 remain partial; sizes 0, 1, 255 and other allocation histories remain open.",
+      "2026-12-01 E2-06-AC002/AC003/AC004: repeated direct Pascal #BIND/AddStat traces cover 0, 1, 26-70, and 255 in one controlled free-block history. The first comparison exposed zero-size alias reuse mismatch; production now matches after modeling the observed unconsumed alias. The Pascal outputs are byte-identical and two production comparisons pass 288/288 relationship fields; runtime suite exits 0. E2-06 remains partial; no clean-suite, integrated-fixture, acceptance-closure, or blocker-closure credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
