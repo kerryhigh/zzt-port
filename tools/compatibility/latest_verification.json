@@ -19086,7 +19086,12 @@
         "limitation": "Four #SHOOT target cases only; broader direction, parser/state matrices, and compound command interactions remain under AC002/AC003.",
         "preliminary_attempts": [],
         "tested_local_source_commit": "918dc3251b33c863ed200b62a5a72d82b5ef5f66",
-        "tested_local_source_tree": "8b8133efc99334e43a158931fc6c074984a12a0a"
+        "tested_local_source_tree": "8b8133efc99334e43a158931fc6c074984a12a0a",
+        "related_acceptance_cases": [
+          "E2-08-AC003",
+          "E2-05-AC002",
+          "E2-05-AC003"
+        ]
       }
     ],
     "clean_verification_runs": [
@@ -21957,6 +21962,33 @@
       "audit_code_local_commit": "c82a55a3ca2e339bd7c0eab8c14291ad7ff72f2a",
       "audit_code_local_tree": "a61a135ffad852c48ec4003f2bfa6cad9c355ee8",
       "audit_code_published_commit": "1292ed8a4546d54e4486fb826a5cd47e2b5c3348"
+    },
+    "e2_08_oop_shoot_real_board_state_differential": {
+      "date": "2026-12-01",
+      "acceptance_case": "E2-08-AC003",
+      "result": "passed_supplemental_direct_real_board_shoot_differential",
+      "evidence_class": "D+DP",
+      "source_probe": "tools/pascal-compat/OOPBUL.PAS",
+      "production_capture": "tools/runtime-compat/board_shoot.c::run_oop_shoot_board_checks",
+      "comparator": "tools/pascal-compat/compare-oop-shoot-projectile.js",
+      "cases": [
+        "Empty",
+        "Water via FLOW",
+        "Solid",
+        "Breakable"
+      ],
+      "cases_matched": 4,
+      "cases_total": 4,
+      "fields_matched": 248,
+      "fields_total": 248,
+      "sound_state_and_bytes_compared": true,
+      "runtime_suite_exit_code": 0,
+      "focused_pascal_session_outside_clean_suite": true,
+      "integrated_fixture_credit": false,
+      "clean_suite_credit": false,
+      "acceptance_status_changed": false,
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md",
+      "scope_note": "Supplemental to the earlier sound-only #SHOOT comparison, whose production BoardShoot result was controlled. The new differential compares actual production projectile, damage, and sound-queue outcomes. E2-08-AC003 remains partial because other producers and ordering/timer behavior remain outstanding."
     }
   }
 }

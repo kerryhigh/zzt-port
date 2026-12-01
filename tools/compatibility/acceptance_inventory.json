@@ -3265,7 +3265,11 @@
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_water_touch",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bullet_tick",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bomb_tick",
-        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse"
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_parse",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
       ],
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS",
@@ -3302,10 +3306,15 @@
         "tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md",
         "tools/pascal-compat/SNDPRB.PAS::SoundParse",
         "tools/pascal-compat/compare-sound-parse.js",
-        "tools/runtime-compat/sound_parse.c::run_sound_parse_from_input"
+        "tools/runtime-compat/sound_parse.c::run_sound_parse_from_input",
+        "tools/pascal-compat/OOPBUL.PAS::OopExecute #SHOOT with actual BoardShoot",
+        "tools/pascal-compat/compare-oop-shoot-projectile.js",
+        "tools/runtime-compat/board_shoot.c::run_oop_shoot_board_checks",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot",
+        "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
       ],
       "oracle_output": "build/pascal-compat-verification/INTEGSND.OUT; 2 captured SoundQueue events with request and post-call queue bytes; SHA-256 238fc22ca3707890778e1303541f118a99110fdd9f1ba84f1d3ee7fedb07b0be. Focused build/pascal-compat-sound-queue/SNDQUE.OUT; 2,302 bytes, SHA-256 ECBDF640C1D49E16771EF6844AA50917CFB08743DBCC51143E3F7698136FB919. Focused build/pascal-compat-sound-play/OOPPLAY.OUT; 169 bytes, SHA-256 E4FC8E0821E4C20566A088349EAC2022B0083D9FDDF955C1284C711AA8C22F79. Focused build/pascal-compat-sound-shoot/OOPSHOT.OUT; 55 bytes, SHA-256 F9EF60DC9B53E82C8ABAAF8308DB23A9B46F308791250808D1E1101FF91E4EA7. Focused direct ElementBombTouch activation: BOMB.OUT, 542 bytes, SHA-256 8396E1B20F655688951AF1E9695F685586551B8902EBB819197DAEA735CECC3A. Focused direct ElementTorchTouch output TORCH.OUT: 129 bytes, SHA-256 C6BE21C959C90ED9DEC9F3549BB1286BC99E43E4DA2C21CA85B2472BEA0018EF; first-use/repeat rows match 35/35 fields. Focused direct ElementEnergizerTouch output ENERGY.OUT: 1,002 bytes, SHA-256 31E3A4F8AB4D3620D97853031C93A1149FDCDF251EC58AD655ED02A1FE113888; first and repeat rows match 320/320 state, active-message, and logical sound fields, including both 112-byte SoundBuffer captures. Focused direct TERRAIN.OUT: 259 bytes, SHA-256 FD522F673818A4FEAE056A1996C03DD01FD70B7026EF36D1DDFB2F1C24E5972C; six terrain-touch rows compared. Focused direct BULLETPR.OUT: 800 bytes, SHA-256 488C049A2E7958581A4926A993CAD84E7C53054624CF1CBA27DF6FCD262EA4A7; six bullet movement/water/direct-ricochet/side-ricochet/blocked rows. Supplemental BombTick D/DP result: six cases, 138/138 fields, both alternating parity cues, warning melody, detonation, and -1 byte wrap; see the linked 2026-11-29 evidence. Follow-up: the shared E2-04-AC003 Energizer broadcast/first/repeat comparison matches 3/3 routes, 484/484 state/message/sound fields, and 336/336 logical sound bytes; evidence: tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md. This is cross-listed evidence, not an additional aggregate run.",
-      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementEnergizerTouch comparison matches 130/130 state and sound fields, including the complete 112-byte priority-9 queue and ALL:ENERGIZE script-position side effect; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production terrain-touch comparison matches 6/6 Invisible/Forest/Fake/Water cases and 70/70 fields, covering the Invisible, Forest, and Water sound queues plus Fake's no-sound branches; AC003 remains partial with no E2-10 fixture credit. Supplemental direct compiled-Pascal/production ElementBulletTick D/DP comparison matches 6/6 paths and 132/132 state/sound fields, including all three priority-1 ricochet cues; AC003 remains partial and no E2-10 credit is added. Supplemental direct compiled-Pascal/production Energizer first/repeat pickup comparison matches 2/2 routes and 320/320 state, message, and logical sound fields, including both 112-byte priority-9 queues; this does not add integrated fixture credit and E2-08-AC003 remains partial. Supplemental compiled-Pascal/production BombTick comparison matches 6/6 cases and 138/138 fields, including odd [245,1] and even [248,1] countdown cues, the complete six-note warning melody, detonation/removal, and negative-byte wrap. E2-08-AC003 remains partial; no integrated fixture or clean-suite credit is claimed. Follow-up direct Pascal/production Energizer broadcast coverage compares two unlocked recipients, a locked match, and a nonmatching stat; this shared run is referenced under E2-04 and is not added twice to aggregate counts. A supplemental direct compiled-Pascal/production SoundParse matrix matched 27/27 fixed grammar and boundary cases, all 27 output lengths, and 382/382 parsed bytes (409/409 fields), including the safe 254-byte output boundary. The separate 5,004-input JS-model regression is still production-only evidence. No clean-suite or integrated-fixture credit is added; AC003 remains partial.",
+      "verification_result": "Partial D+DP: the focused compiled-Pascal/LibZoo SoundQueue matrix matches 12/12 queue-state cases, 634/634 state and active-buffer fields, and 538/538 active bytes. A direct original OopExecute #PLAY producer comparison matches 5/5 paths and 72/72 fields (50 state fields plus 22 active queue bytes), covering a normal tune, empty tune, sequential append, active-queue trim, and blocked queueing. The existing INTEGPRB direct gameplay path additionally matches two priority-2 boulder-push calls (20 fields), but disables the sound timer. Frequency dispatch and timer boundaries have separate direct probes; all remaining gameplay producers/order, duration progression, and stop boundaries remain open. No E2-10 fixture credit is added; AC003 remains partial. A supplemental direct original OopExecute #SHOOT producer comparison matches successful and blocked outcomes in 2/2 cases and 24/24 state/active-queue fields (20 state fields plus 4 success-cue bytes); AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementBombTouch activation matches 1/1 case and 22/22 state/sound fields, including the priority-4 ten-byte melody; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementTorchTouch first-use and repeat comparison matches 2/2 cases and 35/35 state/sound fields, including signed counter wrap and the priority-3 queue; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production ElementEnergizerTouch comparison matches 130/130 state and sound fields, including the complete 112-byte priority-9 queue and ALL:ENERGIZE script-position side effect; AC003 remains partial and no E2-10 fixture credit is added. Supplemental direct Pascal/production terrain-touch comparison matches 6/6 Invisible/Forest/Fake/Water cases and 70/70 fields, covering the Invisible, Forest, and Water sound queues plus Fake's no-sound branches; AC003 remains partial with no E2-10 fixture credit. Supplemental direct compiled-Pascal/production ElementBulletTick D/DP comparison matches 6/6 paths and 132/132 state/sound fields, including all three priority-1 ricochet cues; AC003 remains partial and no E2-10 credit is added. Supplemental direct compiled-Pascal/production Energizer first/repeat pickup comparison matches 2/2 routes and 320/320 state, message, and logical sound fields, including both 112-byte priority-9 queues; this does not add integrated fixture credit and E2-08-AC003 remains partial. Supplemental compiled-Pascal/production BombTick comparison matches 6/6 cases and 138/138 fields, including odd [245,1] and even [248,1] countdown cues, the complete six-note warning melody, detonation/removal, and negative-byte wrap. E2-08-AC003 remains partial; no integrated fixture or clean-suite credit is claimed. Follow-up direct Pascal/production Energizer broadcast coverage compares two unlocked recipients, a locked match, and a nonmatching stat; this shared run is referenced under E2-04 and is not added twice to aggregate counts. A supplemental direct compiled-Pascal/production SoundParse matrix matched 27/27 fixed grammar and boundary cases, all 27 output lengths, and 382/382 parsed bytes (409/409 fields), including the safe 254-byte output boundary. The separate 5,004-input JS-model regression is still production-only evidence. No clean-suite or integrated-fixture credit is added; AC003 remains partial. Supplemental real-BoardShoot #SHOOT coverage compares the original and production OopExecute/BoardShoot path on Empty, Water, Solid, and Breakable targets: 4/4 cases and 248/248 fields match, including sound queue state and bytes. It complements the earlier sound-only comparison whose production BoardShoot result was controlled. This adds no clean-suite or integrated-fixture credit; E2-08-AC003 remains partial. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md.",
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-08-sound-queue-matrix.md",
       "sound_queue_matrix_differential": {
         "date": "2026-11-29",
@@ -3947,7 +3956,8 @@
       "supplemental_evidence": [
         "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
-        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-energizer-broadcast.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md"
       ],
       "supplemental_bomb_tick_differential": {
         "date": "2026-11-29",
@@ -4052,6 +4062,33 @@
           0
         ],
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BombTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'"
+      },
+      "oop_shoot_real_board_state_differential": {
+        "date": "2026-12-01",
+        "acceptance_case": "E2-08-AC003",
+        "result": "passed_supplemental_direct_real_board_shoot_differential",
+        "evidence_class": "D+DP",
+        "source_probe": "tools/pascal-compat/OOPBUL.PAS",
+        "production_capture": "tools/runtime-compat/board_shoot.c::run_oop_shoot_board_checks",
+        "comparator": "tools/pascal-compat/compare-oop-shoot-projectile.js",
+        "cases": [
+          "Empty",
+          "Water via FLOW",
+          "Solid",
+          "Breakable"
+        ],
+        "cases_matched": 4,
+        "cases_total": 4,
+        "fields_matched": 248,
+        "fields_total": 248,
+        "sound_state_and_bytes_compared": true,
+        "runtime_suite_exit_code": 0,
+        "focused_pascal_session_outside_clean_suite": true,
+        "integrated_fixture_credit": false,
+        "clean_suite_credit": false,
+        "acceptance_status_changed": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md",
+        "scope_note": "Supplemental to the earlier sound-only #SHOOT comparison, whose production BoardShoot result was controlled. The new differential compares actual production projectile, damage, and sound-queue outcomes. E2-08-AC003 remains partial because other producers and ordering/timer behavior remain outstanding."
       }
     },
     {
