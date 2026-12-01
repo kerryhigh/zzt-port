@@ -1511,6 +1511,10 @@ if ($DamagingTouchOnly) {
 			$damageOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementDamagingTouch comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-player-damage-sound.js' `
+			$damageOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GAME.PAS DamageStat sound comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}

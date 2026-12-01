@@ -22,6 +22,10 @@ static int16_t creature_random_max[4];
 static int16_t creature_random_value[4];
 static int16_t slime_touch_output[19];
 static int16_t damaging_touch_output[20];
+#define PLAYER_DAMAGE_SOUND_CASE_COUNT 6
+#define PLAYER_DAMAGE_SOUND_BYTES 26
+#define PLAYER_DAMAGE_SOUND_OUTPUT_STRIDE (10 + PLAYER_DAMAGE_SOUND_BYTES + 2 + 5)
+static int16_t player_damage_sound_outputs[PLAYER_DAMAGE_SOUND_CASE_COUNT * PLAYER_DAMAGE_SOUND_OUTPUT_STRIDE];
 static int16_t passage_touch_output[47];
 static bool force_elapsed_for_tick_check;
 static bool integrated_fixed_clock_enabled;
@@ -5297,6 +5301,136 @@ int32_t run_damaging_touch_capture_checks(void) {
 
 uint32_t damaging_touch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) damaging_touch_output;
+}
+
+static int capture_player_damage_sound_case(int case_index, int16_t health, bool reenter) {
+	int output_index = case_index * PLAYER_DAMAGE_SOUND_OUTPUT_STRIDE;
+	int message_length;
+	int i;
+	int16_t delta_x = 2;
+	int16_t delta_y = -1;
+
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	video.func_write = test_video_write;
+	state.d_video = &video;
+	zoo_world_create(&state);
+	state.board.stats[0].x = 30;
+	state.board.stats[0].y = 12;
+	state.board.tiles[30][12].element = ZOO_E_PLAYER;
+	state.board.tiles[30][12].color = 0x1F;
+	state.world.info.health = health;
+	state.board.info.reenter_when_zapped = reenter;
+	state.board.info.start_player_x = 30;
+	state.board.info.start_player_y = 12;
+	state.tick_duration = 4;
+	state.game_state = GS_PLAY;
+	state.sound.enabled = false;
+	state.sound.is_playing = false;
+	state.sound.block_queueing = false;
+	state.sound.current_priority = -1;
+	state.sound.buffer_len = 0;
+	state.func_draw_sidebar = test_sidebar_update;
+
+	zoo_board_damage_stat(&state, 0);
+	message_length = state.board.info.io_message_valid
+		? state.board.info.io_message_length : 0;
+	if (message_length < 0 || message_length > 5
+		|| state.sound.buffer_len < 0 || state.sound.buffer_len > PLAYER_DAMAGE_SOUND_BYTES) return 1;
+	player_damage_sound_outputs[output_index++] = state.world.info.health;
+	player_damage_sound_outputs[output_index++] = state.board.tiles[30][12].element;
+	player_damage_sound_outputs[output_index++] = state.board.tiles[30][12].color;
+	player_damage_sound_outputs[output_index++] = state.board.tiles[11][10].element;
+	player_damage_sound_outputs[output_index++] = state.board.tiles[11][10].color;
+	player_damage_sound_outputs[output_index++] = (int16_t) message_length;
+	player_damage_sound_outputs[output_index++] = state.board.stat_count;
+	player_damage_sound_outputs[output_index++] = state.board.stat_count > 0
+		? state.board.stats[1].p2 : -1;
+	player_damage_sound_outputs[output_index++] = state.sound.current_priority;
+	player_damage_sound_outputs[output_index++] = (int16_t) state.sound.buffer_len;
+	for (i = 0; i < PLAYER_DAMAGE_SOUND_BYTES; i++) {
+		player_damage_sound_outputs[output_index++] = i < state.sound.buffer_len
+			? state.sound.buffer[i] : 0;
+	}
+	player_damage_sound_outputs[output_index++] = delta_x;
+	player_damage_sound_outputs[output_index++] = delta_y;
+	for (i = 0; i < 5; i++) {
+		player_damage_sound_outputs[output_index++] = i < message_length
+			? (uint8_t) state.board.info.io_message_data[i] : 0;
+	}
+	return output_index == (case_index + 1) * PLAYER_DAMAGE_SOUND_OUTPUT_STRIDE ? 0 : 2;
+}
+
+static int capture_nonplayer_damage_sound_case(int case_index, uint8_t element) {
+	int output_index = case_index * PLAYER_DAMAGE_SOUND_OUTPUT_STRIDE;
+	int i;
+	const int message_length = 0;
+	const int16_t delta_x = 2;
+	const int16_t delta_y = -1;
+
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	video.func_write = test_video_write;
+	state.d_video = &video;
+	zoo_world_create(&state);
+	state.board.stats[0].x = 30;
+	state.board.stats[0].y = 12;
+	state.board.tiles[30][12].element = ZOO_E_PLAYER;
+	state.board.tiles[30][12].color = 0x1F;
+	state.board.stat_count = 1;
+	state.board.stats[1] = zoo_stat_template_default;
+	state.board.stats[1].x = 11;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].under.element = ZOO_E_EMPTY;
+	state.board.stats[1].under.color = 0x70;
+	state.board.tiles[11][10].element = element;
+	state.board.tiles[11][10].color = zoo_element_defs[element].color;
+	state.sound.enabled = false;
+	state.sound.is_playing = false;
+	state.sound.block_queueing = false;
+	state.sound.current_priority = -1;
+	state.sound.buffer_len = 0;
+
+	zoo_board_damage_stat(&state, 1);
+	if (state.sound.buffer_len < 0 || state.sound.buffer_len > PLAYER_DAMAGE_SOUND_BYTES) return 1;
+	player_damage_sound_outputs[output_index++] = state.world.info.health;
+	player_damage_sound_outputs[output_index++] = state.board.tiles[30][12].element;
+	player_damage_sound_outputs[output_index++] = state.board.tiles[30][12].color;
+	player_damage_sound_outputs[output_index++] = state.board.tiles[11][10].element;
+	player_damage_sound_outputs[output_index++] = state.board.tiles[11][10].color;
+	player_damage_sound_outputs[output_index++] = message_length;
+	player_damage_sound_outputs[output_index++] = state.board.stat_count;
+	player_damage_sound_outputs[output_index++] = -1;
+	player_damage_sound_outputs[output_index++] = state.sound.current_priority;
+	player_damage_sound_outputs[output_index++] = (int16_t) state.sound.buffer_len;
+	for (i = 0; i < PLAYER_DAMAGE_SOUND_BYTES; i++) {
+		player_damage_sound_outputs[output_index++] = i < state.sound.buffer_len
+			? state.sound.buffer[i] : 0;
+	}
+	player_damage_sound_outputs[output_index++] = delta_x;
+	player_damage_sound_outputs[output_index++] = delta_y;
+	for (i = 0; i < 5; i++) player_damage_sound_outputs[output_index++] = 0;
+	return output_index == (case_index + 1) * PLAYER_DAMAGE_SOUND_OUTPUT_STRIDE ? 0 : 2;
+}
+
+int32_t run_player_damage_sound_capture_checks(void) {
+	int result = capture_player_damage_sound_case(0, 15, false);
+	if (result != 0) return result;
+	result = capture_player_damage_sound_case(1, 5, false);
+	if (result != 0) return result + 10;
+	result = capture_player_damage_sound_case(2, 15, true);
+	if (result != 0) return result + 20;
+	result = capture_nonplayer_damage_sound_case(3, ZOO_E_BULLET);
+	if (result != 0) return result + 30;
+	result = capture_nonplayer_damage_sound_case(4, ZOO_E_OBJECT);
+	if (result != 0) return result + 40;
+	result = capture_nonplayer_damage_sound_case(5, ZOO_E_SLIME);
+	if (result != 0) return result + 50;
+	return 0;
+}
+
+uint32_t player_damage_sound_output_ptr(void) {
+	return (uint32_t) (uintptr_t) player_damage_sound_outputs;
 }
 
 static int check_passage_touch(void) {

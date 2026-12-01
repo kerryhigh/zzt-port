@@ -65,6 +65,50 @@ begin
 	PrintState('damage-lethal');
 
 	ResetScene;
+	World.Info.Health := 15;
+	Board.Info.ReenterWhenZapped := true;
+	Board.Info.StartPlayerX := 30;
+	Board.Info.StartPlayerY := 12;
+	DamageStat(0);
+	PrintState('damage-reenter');
+
+	ResetScene;
+	Board.StatCount := 1;
+	Board.Stats[1] := StatTemplateDefault;
+	Board.Stats[1].X := 11;
+	Board.Stats[1].Y := 10;
+	Board.Stats[1].Under.Element := E_EMPTY;
+	Board.Stats[1].Under.Color := $70;
+	Board.Tiles[11][10].Element := E_BULLET;
+	Board.Tiles[11][10].Color := ElementDefs[E_BULLET].Color;
+	DamageStat(1);
+	PrintState('damage-stat-bullet');
+
+	ResetScene;
+	Board.StatCount := 1;
+	Board.Stats[1] := StatTemplateDefault;
+	Board.Stats[1].X := 11;
+	Board.Stats[1].Y := 10;
+	Board.Stats[1].Under.Element := E_EMPTY;
+	Board.Stats[1].Under.Color := $70;
+	Board.Tiles[11][10].Element := E_OBJECT;
+	Board.Tiles[11][10].Color := $2A;
+	DamageStat(1);
+	PrintState('damage-stat-object');
+
+	ResetScene;
+	Board.StatCount := 1;
+	Board.Stats[1] := StatTemplateDefault;
+	Board.Stats[1].X := 11;
+	Board.Stats[1].Y := 10;
+	Board.Stats[1].Under.Element := E_EMPTY;
+	Board.Stats[1].Under.Color := $70;
+	Board.Tiles[11][10].Element := E_SLIME;
+	Board.Tiles[11][10].Color := ElementDefs[E_SLIME].Color;
+	DamageStat(1);
+	PrintState('damage-stat-other');
+
+	ResetScene;
 	Board.StatCount := 1;
 	Board.Stats[1].X := 11;
 	Board.Stats[1].Y := 10;

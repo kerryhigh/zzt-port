@@ -8334,6 +8334,27 @@
         },
         "acceptance_status_changed": false,
         "integrated_fixture_credit": false
+      },
+      "damage_stat_sound_probe": {
+        "date": "2026-12-01",
+        "acceptance_case": "E2-08-AC003",
+        "status": "production_capture_passed_direct_pascal_pending",
+        "evidence_class": "P pending D+DP",
+        "production_capture_harness": "tools/runtime-compat/oop_movement.c::run_player_damage_sound_capture_checks",
+        "direct_pascal_probe": "tools/pascal-compat/DAMAGE.PAS::GAME.PAS::DamageStat",
+        "comparator": "tools/pascal-compat/compare-player-damage-sound.js",
+        "production_capture_cases_ready": 6,
+        "production_capture_exit_code": 0,
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "runtime_suite_exit_code": 0,
+        "direct_pascal_sessions": 0,
+        "direct_differential_cases_passed": 0,
+        "direct_differential_cases_total": "not run",
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "pending_dependency": "DOSBox-X executable path is required to compile and run the direct Turbo Pascal probe; requested from the user.",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DamagingTouchOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable <pending DOSBox-X path>"
       }
     },
     "e2_08_sound_queue_matrix_differential": {

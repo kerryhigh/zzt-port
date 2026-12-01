@@ -409,6 +409,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_terrain_touch_capture_checks', '-Wl,--export=terrain_touch_output_ptr',
 	'-Wl,--export=run_slime_touch_capture_checks', '-Wl,--export=slime_touch_output_ptr',
 	'-Wl,--export=run_damaging_touch_capture_checks', '-Wl,--export=damaging_touch_output_ptr',
+	'-Wl,--export=run_player_damage_sound_capture_checks', '-Wl,--export=player_damage_sound_output_ptr',
 	'-Wl,--export=run_passage_touch_capture_checks', '-Wl,--export=passage_touch_output_ptr',
 	'-Wl,--export=run_conveyor_tick_capture_checks', '-Wl,--export=conveyor_tick_output_ptr',
 	'-Wl,--export=run_star_tick_capture_checks', '-Wl,--export=star_tick_output_ptr',

@@ -451,6 +451,11 @@ Total unclassified source inventory entries: **813**; explicitly excluded: **76*
 - Toolchain: Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X executable FileVersion/ProductVersion 2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6; Node v22.19.0; Python 3.13.7; Android NDK clang 18.0.3; SHA-256 DCDDC0336730B1053998E305CC41B93614C62209ACB96B4875D44FC3A2B2D522. Command: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BearTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'`.
 - Evidence: [`tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md`](tools/compatibility/evidence/2026-11-29-e2-04-bear-attack-branches.md).
 
+### Current E2-08-AC003 DamageStat probe
+
+- Production capture status 0; 6 source routes prepared (player nonlethal/lethal/re-entry and non-player Bullet/Object/default). Runtime suite exit 0. Direct Pascal sessions: 0; D/DP comparisons passed: 0/not run. Status: production_capture_passed_direct_pascal_pending; this production capture is not counted as D/DP evidence, acceptance completion, clean-suite credit, or E2-10 fixture credit.
+- Pending dependency: DOSBox-X executable path is required to compile and run the direct Turbo Pascal probe; requested from the user.. Runner command: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DamagingTouchOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable <pending DOSBox-X path>`.
+
 ### Supplemental E2-08-AC003 SoundQueue matrix
 
 - Focused direct Pascal/production differential (2026-11-29): 12/12 queue-state cases; 634/634 fields; 538/538 active buffer bytes. Result: passed (D+DP); direct Pascal sessions 1, runtime exit 0, differential exit 0; AC003 remains partial and no E2-10 credit is claimed.

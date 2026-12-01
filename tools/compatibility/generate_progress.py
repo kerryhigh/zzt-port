@@ -624,6 +624,15 @@ def main() -> None:
             f"- Evidence: [`{bear_tick.get('evidence', 'tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md')}`]({bear_tick.get('evidence', 'tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md')}).",
         ])
 
+    damage_sound = development_attempt.get("damage_stat_sound_probe", {})
+    if damage_sound:
+        lines.extend([
+            "",
+            "### Current E2-08-AC003 DamageStat probe",
+            "",
+            f"- Production capture status {damage_sound.get('production_capture_exit_code', 'not recorded')}; {damage_sound.get('production_capture_cases_ready', 'not recorded')} source routes prepared (player nonlethal/lethal/re-entry and non-player Bullet/Object/default). Runtime suite exit {damage_sound.get('runtime_suite_exit_code', 'not recorded')}. Direct Pascal sessions: {damage_sound.get('direct_pascal_sessions', 0)}; D/DP comparisons passed: {damage_sound.get('direct_differential_cases_passed', 0)}/{damage_sound.get('direct_differential_cases_total', 'not run')}. Status: {damage_sound.get('status', 'not recorded')}; this production capture is not counted as D/DP evidence, acceptance completion, clean-suite credit, or E2-10 fixture credit.",
+            f"- Pending dependency: {damage_sound.get('pending_dependency', 'none recorded')}. Runner command: `{damage_sound.get('command', 'not recorded')}`.",
+        ])
     sound_queue = runner.get("e2_08_sound_queue_matrix_differential", {})
     if sound_queue:
         lines.extend([
