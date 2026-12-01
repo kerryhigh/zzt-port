@@ -5,7 +5,7 @@
   ],
   "verification": {
     "date": "2026-12-01",
-    "root_revision": "eab2425660d78aa5df4352cfa6f3299d995e9a6b",
+    "root_revision": "87f4e0fd321018fc5b9747a3f00cef3a22707953",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
     "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X verification passed on local source commit c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct Pascal sessions (64 standard, 103 standalone/fixture), 81/81 pinned direct outputs, 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). High-score byte/truncation matrix, serializer boundaries, runtime probes, and the expected divergence negative control passed. Zero unexplained comparable mismatches; full runner exit code 0.",
@@ -5722,7 +5722,7 @@
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
     "local_source_revision": "8f1534dcd58943040c4c858da8ce5a5229391f93",
-    "verified_tree_sha": "4d872fcbef71999744ee15b4b3f88260133456e8",
+    "verified_tree_sha": "8231293e3d68f7a235711f260bf4b27a878847a3",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -7063,7 +7063,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "37aea240138a862e88afac2216a1689d7c2934d1",
+    "published_revision": "8a1cc0261c3175465d66c089103abde101010d24",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -18776,7 +18776,7 @@
       "2026-12-01 E2-05 status: AC001 and AC004 complete; AC002, AC003, and AC005 partial. The audit covers 122/122 token rows, 6/6 aliases, and 9/9 error paths with D/DP; the OOP branch inventory still has 177 executable rows unclassified. Reused E2-10-F04: six cycles, 12 checkpoints, 41,904/41,904 fields. Focused #THROWSTAR rerun: 3/3 cases, 63/63 fields; runtime suite exit 0. E2-05 remains open.",
       "2026-12-01 E2-05: fresh direct Pascal/production direction rerun passed 28/28 cases and 420/420 fields; mapped 15 OopParseDirection source branch rows. OOP branch inventory is 16/185 D+DP with 162 executable rows still unclassified. Runtime suite exit 0; no new acceptance ID, integrated fixture, or blocker closure.",
       "2026-12-01 E2-05 OOP parser: two focused direct-Pascal runs passed 2/2 and three comparison invocations passed 3/3 for the 2,837-case parser corpus; the pinned-output guard passed on the final run and the production runtime suite exited 0. Mapped 12 existing parser branch rows, reusing direct THEN and direction/error probes for two adjacent sites. OOP branch rows with D+DP are 28/185 (28/178 executable; 150 executable rows still lack D+DP). No acceptance IDs, integrated fixture, clean-suite credit, or blocker closure. Published tree 37aea240138a862e88afac2216a1689d7c2934d1 to kerryhigh/zzt-port; GitHub integration fetch confirmed the report and pinned oracle output blobs.",
-      "2026-12-01 E2-05: mapped 49 frozen OOP command-dispatch and internal branch rows to already-passing direct Pascal/production evidence. 77/178 executable OOP branch rows now have D+DP route evidence; 101 remain without it. This metadata-only cross-reference added zero probe sessions, differential invocations, integrated fixtures, acceptance cases, or blocker closures. E2-05 remains open."
+      "2026-12-01 E2-05: mapped 49 frozen OOP command-dispatch and internal branch rows to already-passing direct Pascal/production evidence. 77/178 executable OOP branch rows now have D+DP route evidence; 101 remain without it. This metadata-only cross-reference added zero probe sessions, differential invocations, integrated fixtures, acceptance cases, or blocker closures. E2-05 remains open. Published as GitHub mirror 8a1cc0261c3175465d66c089103abde101010d24 in kerryhigh/zzt-port; fetch verified all five changed blobs and the exact local tree."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -20339,8 +20339,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "4d679167a41f5ad02b4d99f59ee5430d56a8792e",
-    "remote_parent": "c55a69f03defb822f9b0650eaf8c83d528783468",
+    "published_tree_sha": "8231293e3d68f7a235711f260bf4b27a878847a3",
+    "remote_parent": "d8413d55c2253f4e8308a44bc6ad39fd73ec7009",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -20494,8 +20494,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "570ab717be2fdcd1832dd7492b36670e1513375e",
-    "publication_method": "Published through the connected @GitHub integration using create_blob/create_tree/create_commit and an expected-SHA fast-forward update_ref. The remote tree exactly matches local tree 4d679167a41f5ad02b4d99f59ee5430d56a8792e for local source commit 570ab717be2fdcd1832dd7492b36670e1513375e; remote mirror commit 37aea240138a862e88afac2216a1689d7c2934d1 is a child of c55a69f03defb822f9b0650eaf8c83d528783468. GitHub integration fetch verified COMPATIBILITY_PROGRESS.md blob b6363581f533c112ecc8b86f49a035496d013157 and the pinned parser output blob 1af9c1063decbfb426978f70cb037a6fbb12bf8b at the published revision.",
+    "published_local_source_commit": "87f4e0fd321018fc5b9747a3f00cef3a22707953",
+    "publication_method": "Published through the connected @GitHub integration using create_blob/create_tree/create_commit and an expected-SHA fast-forward update_ref. Local checkpoint 87f4e0fd321018fc5b9747a3f00cef3a22707953 (parent eab2425660d78aa5df4352cfa6f3299d995e9a6b) has exact tree 8231293e3d68f7a235711f260bf4b27a878847a3; GitHub mirror 8a1cc0261c3175465d66c089103abde101010d24 is a child of d8413d55c2253f4e8308a44bc6ad39fd73ec7009 with the same tree. GitHub fetch verified all five changed blob SHAs.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -20983,7 +20983,20 @@
         "Unknown counter (nil pointer), nonpositive GIVE/TAKE value, and nonpositive #CYCLE routes remain untested.",
         "Malformed #CHANGE tile mutations that depend on uninitialized Pascal locals are not compared.",
         "No Pascal, production differential, runtime suite, integrated replay, or clean suite was rerun in this cross-reference."
-      ]
+      ],
+      "published_revision": "8a1cc0261c3175465d66c089103abde101010d24",
+      "published_tree": "8231293e3d68f7a235711f260bf4b27a878847a3",
+      "published_parent": "d8413d55c2253f4e8308a44bc6ad39fd73ec7009",
+      "published_local_source_commit": "87f4e0fd321018fc5b9747a3f00cef3a22707953",
+      "published_commit_verified_through_github_integration": true,
+      "remote_blob_shas": {
+        "COMPATIBILITY_PROGRESS.md": "9c5e97304ab4e9082e473eebd8a88f7932142722",
+        "tools/compatibility/acceptance_inventory.json": "bed2ac045a9022cecc1ea75d717442310d1c3db4",
+        "tools/compatibility/latest_verification.json": "fb836ff7602d2e2665f3a7223c29a3478c638086",
+        "tools/compatibility/apply_oop_dispatch_branch_map.py": "54262486f4d5e6b801078dc39c3627077e0b0d16",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md": "27fb982dfe6bff49099f751d1392c99851bf9571"
+      },
+      "publication_method": "Published through the connected @GitHub integration using create_blob/create_tree/create_commit and an expected-SHA fast-forward update_ref. Local checkpoint 87f4e0fd321018fc5b9747a3f00cef3a22707953 (parent eab2425660d78aa5df4352cfa6f3299d995e9a6b) has exact tree 8231293e3d68f7a235711f260bf4b27a878847a3; GitHub mirror 8a1cc0261c3175465d66c089103abde101010d24 is a child of d8413d55c2253f4e8308a44bc6ad39fd73ec7009 with the same tree. GitHub fetch verified all five changed blob SHAs."
     },
     "e2_05_oop_branch_inventory_current": {
       "total_rows": 185,
