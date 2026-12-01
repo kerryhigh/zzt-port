@@ -7177,7 +7177,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "0196074d122184ad7237dff327757316709c0a94",
+    "published_revision": "4ecda422cee13b91e5a22127b4734c89693422aa",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -20549,6 +20549,12 @@
         "date": "2026-12-02",
         "routine": "RemoveStat shared-script alias retention, last-owner release, and AddStat reuse",
         "source_revision": "899519cef915511c687bff652646a9e03fcd7e8e"
+      },
+      {
+        "id": "2026-12-02-e2-06-stat-move",
+        "date": "2026-12-02",
+        "routine": "MoveStat object movement across empty and nonempty destinations",
+        "source_revision": "96ce4f59f2b7ffb73c067bdc6c16b03ada8ed151"
       }
     ],
     "clean_verification_runs": [
@@ -20744,7 +20750,8 @@
       "2026-12-01 E2-06-AC002/AC004: extended the repeated BINDTAIL D/DP matrix through request size 70. Two fresh Pascal sessions matched byte-for-byte and two production comparisons passed (45/45 sizes, 270/270 reuse/delta fields); runtime suite passed. AC002 and AC004 remain partial; sizes 0, 1, 255 and other allocation histories remain open.",
       "2026-12-01 E2-06-AC002/AC003/AC004: repeated direct Pascal #BIND/AddStat traces cover 0, 1, 26-70, and 255 in one controlled free-block history. The initial zero-size alias mismatch is resolved; the final two fresh Pascal sessions are byte-identical and two production comparisons match 288/288 relationships. Runtime suite exits 0. Source commit 7a25868404ab11152bd446d5686a74b821a85cab is public on zzt-port main at ec21a9aae9f8136bbea33fd753597c725a50c0bf; E2-06 remains partial, with no clean-suite, integrated-fixture, or blocker-closure credit.",
       "2026-12-01 E2-06-AC002/AC004: added a separate no-reusable-stat-block zero-size AddStat trace. Two fresh TP 5.5 sessions emitted identical N0 1 1 7 records; two production comparisons matched the 49 allocation scenarios, 294/294 fields total, and the focused runtime compatibility suite passed. AC002/AC004 remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
-      "2026-12-02 E2-06-AC001/AC002/AC003/AC004: compiled-Pascal RemoveStat retained a shared 27-byte script block after the first owner was removed, released it after the final owner, and AddStat reused it. Two Pascal sessions were byte-identical; one D/DP comparison matched 95/95 fields and runtime compatibility passed. Source commit 899519c is published on zzt-port main as 0196074 with the exact tree; E2-06 remains partial, with no clean-suite or E2-10 fixture credit."
+      "2026-12-02 E2-06-AC001/AC002/AC003/AC004: compiled-Pascal RemoveStat retained a shared 27-byte script block after the first owner was removed, released it after the final owner, and AddStat reused it. Two Pascal sessions were byte-identical; one D/DP comparison matched 95/95 fields and runtime compatibility passed. Source commit 899519c is published on zzt-port main as 0196074 with the exact tree; E2-06 remains partial, with no clean-suite or E2-10 fixture credit.",
+      "2026-12-02 E2-06-AC001: compiled-Pascal MoveStat crossed an empty tile and two nonempty water tiles. Two fresh Pascal sessions were identical; the production differential matched 69/69 fields over three moves and the runtime suite passed. Object-stat paths only; player torch redraw and other routes remain open. Source commit 96ce4f5 is published on zzt-port main as 4ecda42 with the exact tree; E2-06 remains partial."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -22462,7 +22469,7 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "899519cef915511c687bff652646a9e03fcd7e8e",
+    "published_local_source_commit": "96ce4f59f2b7ffb73c067bdc6c16b03ada8ed151",
     "publication_method": "Connected @GitHub integration published local commit f53f22e7b9d25b68deaec27b9331a26d7daf1da2 as remote commit a1fabdfb4c6bbb9411644a1abf47d0779e19db82; exact tree 868e27aa7735f5b185c82933fdc3f6904188382a and all eight changed blob SHAs verified by remote readback.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
@@ -23596,7 +23603,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "56a8c4c293856d1573696805e7bf0973a499e0b5",
+    "published_local_source_tree": "3e9696b0b63be1336cc291931528b3a1c44f2e6f",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -23666,6 +23673,75 @@
       "blocker_closed": false,
       "remaining_limitation": "One controlled four-stat history with two owners of one 27-byte script block. Other stat IDs/alias counts, MoveStat, board preparation and cleanup, alternate free histories, text-window allocations, and broader binds remain open.",
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-remove-alias.md"
+    },
+    "stat_move_differential": {
+      "id": "2026-12-02-e2-06-stat-move",
+      "date": "2026-12-02",
+      "blocker": "E2-06",
+      "routine": "MoveStat object movement across empty and nonempty destinations",
+      "evidence_class": "D+DP",
+      "result": "passed_direct_compiled_pascal_production_differential",
+      "related_acceptance_cases": [
+        "E2-06-AC001"
+      ],
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_probes_added": 1,
+      "direct_pascal_probe": "STATMOVE.PAS calls original GAME.PAS MoveStat; original Pascal gameplay source was not modified.",
+      "repeat_capture_identical": true,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
+      "cases_matched": 3,
+      "cases_total": 3,
+      "fields_matched": 69,
+      "fields_total": 69,
+      "fields_per_comparison": 69,
+      "snapshots": [
+        "object moved onto empty tile",
+        "object moved onto first nonempty water tile",
+        "object moved onto second nonempty water tile"
+      ],
+      "captured_fields": [
+        "stat coordinates/step/cycle/follower/leader",
+        "under-tile element and color",
+        "DataPos/DataLen/data presence and script byte",
+        "element/color of source and three destination cells",
+        "BoardDrawTile callback count after each move"
+      ],
+      "runtime_compatibility_exit_code": 0,
+      "unexplained_mismatches_in_case": 0,
+      "toolchain": {
+        "pascal": "Turbo Pascal 5.5 TPC.EXE",
+        "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0",
+        "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+      "local_source_commit": "96ce4f59f2b7ffb73c067bdc6c16b03ada8ed151",
+      "local_source_tree": "3e9696b0b63be1336cc291931528b3a1c44f2e6f",
+      "published_revision": "4ecda422cee13b91e5a22127b4734c89693422aa",
+      "published_source_tree": "3e9696b0b63be1336cc291931528b3a1c44f2e6f",
+      "publication_method": "Connected GitHub integration published the exact local tree on zzt-port main; commit readback and all six changed-file reads passed.",
+      "pascal_capture": {
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move.out",
+        "bytes": 183,
+        "sha256": "5990CED1FFEC42BD6AE26D90D3BA64D317C38F1C988B4F4E8EB789F417FCFF19",
+        "line_endings": "DOS CRLF"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 236447,
+        "sha256": "9CEFC3582B295B0C6E745ADBECCD4CFDFCF0C8BA10A6E0A92BD756BB4CBDA1D7",
+        "retained": false
+      },
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "blocker_closed": false,
+      "remaining_limitation": "One object stat moved through one empty destination and two nonempty water destinations. Player stat movement, darkness/torch redraw regions, boundary behavior, and other callers remain open.",
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move.md"
     }
   }
 }
