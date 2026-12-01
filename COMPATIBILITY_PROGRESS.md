@@ -17,7 +17,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | E2-02 | partial | 0/5 | 5 | 0 | 0.0% |
 | E2-03 | partial | 2/4 | 1 | 1 | 50.0% |
 | E2-04 | partial | 0/5 | 3 | 2 | 0.0% |
-| E2-05 | partial | 2/5 | 0 | 3 | 40.0% |
+| E2-05 | partial | 2/5 | 3 | 0 | 40.0% |
 | E2-06 | open | 0/5 | 0 | 5 | 0.0% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
 | E2-08 | partial | 2/5 | 2 | 1 | 40.0% |
@@ -29,10 +29,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **18**; partial: **15**; pending: **21**; failing: **0**.
+- Passing/complete: **18**; partial: **18**; pending: **18**; failing: **0**.
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **20**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-05-AC002, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Acceptance cases without an evidence classification: **18**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **991**; explicitly excluded adapter/presentation entries: **76**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
@@ -530,7 +530,7 @@ Total unclassified source inventory entries: **991**; explicitly excluded: **76*
 - E2-05 OOP #BECOME/#DIE: a fresh Turbo Pascal 5.5 probe and production differential matched 2/2 cases and 14/14 fields after compiling the actual source-extracted zoo_board_damage_stat and zoo_stat_remove routines. The earlier #BECOME color-retention P assertion was invalid because the harness stubbed stat removal; corrected regression now expects Solid/0x0F/stat_count 0. OOP inventory is 119/122 D+DP, 122/122 S, and 7/122 P; RESTORE, THROWSTAR, and ZAP remain pending. Full runtime suite exit 0. No acceptance IDs, E2-10 fixture, clean-suite, or blocker closure.
 - E2-05 OOP #ZAP/#RESTORE: direct Turbo Pascal and production matched 2/2 checkpoints and 116/116 fields, including the one-marker-per-#ZAP quirk and #RESTORE scan. Runtime suite exit 0; inventory is 121/122 OOP rows with D+DP and only THROWSTAR pending. No acceptance closure, integrated fixture, or clean-suite credit. Published exact-tree mirror 4286868a634d2b67b11d234f1cec7e5013962051 on kerryhigh/zzt-port main.
 - E2-05 #THROWSTAR: a fresh direct Turbo Pascal and production differential through the real OOP dispatcher and BoardShoot matched 3/3 empty/water/solid cases and 63/63 fields; runtime suite exit 0. All 122/122 frozen OOP token rows now have S and D/DP evidence; E2-05 remains open for broader parser/interaction and integrated replay requirements. No acceptance closure, E2-10 fixture credit, or clean-suite credit.
-- 2026-12-01 E2-05 checkpoint: AC001 complete after the source/evidence-map audit was added to the Pascal runner (122/122 token rows, 6/6 alias groups, 9/9 parser errors with D/DP mappings). Reused E2-10-F04 to complete AC004 (six cycles, 12 checkpoints, 41,904/41,904 fields). Focused #THROWSTAR rerun: 3/3 cases, 63/63 fields; runtime suite exit 0. Local source ebcfa2f9526ff58afed831da8b7223ed20ba7666, tree 3ab9f3d1833b442ddc9a0ce726e5583a54b79192; published as 98c4a1945cae86995b6a514bf618d017ba12ba2d on kerryhigh/zzt-port. No new acceptance IDs or E2-10 fixtures; E2-05 remains open.
+- 2026-12-01 E2-05 status: AC001 and AC004 complete; AC002, AC003, and AC005 partial. The audit covers 122/122 token rows, 6/6 aliases, and 9/9 error paths with D/DP; the OOP branch inventory still has 177 executable rows unclassified. Reused E2-10-F04: six cycles, 12 checkpoints, 41,904/41,904 fields. Focused #THROWSTAR rerun: 3/3 cases, 63/63 fields; runtime suite exit 0. E2-05 remains open.
 
 ## Latest E2-04 focused follow-ups
 

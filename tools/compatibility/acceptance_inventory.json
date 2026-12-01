@@ -1926,15 +1926,42 @@
       "kind": "acceptance_requirement",
       "requirement": "Directly compare each command/alias's consumed bytes/cursor, `DataPos`, stats, tiles, flags, counters, messages, RNG/sounds, and control-flow result. Include empty/long line, CR/LF/NUL/high-byte, case, numeric boundaries/overflow, malformed values, same-line trailing text, missing/duplicate labels, lock states, and bounded termination/recursion cases actually defined by the Pascal program.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:177",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_word",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_value",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_line_to_end",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/OOPPARSE.PAS",
+        "tools/pascal-compat/compare-oop-parser.js",
+        "tools/pascal-compat/OOPRND.PAS",
+        "tools/pascal-compat/OOPERR.PAS",
+        "tools/pascal-compat/OOPTHRW.PAS"
+      ],
+      "oracle_output": {
+        "OopReadWord_inputs": 775,
+        "OopReadValue_inputs": 524,
+        "OopReadLineToEnd_inputs": 1538,
+        "token_rows_with_D_DP": 122,
+        "error_paths_with_D_DP": 9,
+        "unclassified_executable_OOP_branch_rows": 177,
+        "row_outputs": "tools/compatibility/acceptance_inventory.json source_inventory"
+      },
+      "verification_result": "Partial. Existing direct Pascal and production probes cover the listed parser input counts and selected command/state paths. The full per-command cursor/state matrix and combined parser/lock/recursion/termination cases remain incomplete; 177 executable OOP source branch rows are still unclassified.",
       "required_evidence_classes": [
         "D",
         "DP"
+      ],
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS (per-routine locations in source_inventory)"
+      ],
+      "evidence": [
+        "tools/pascal-compat/README.md",
+        "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
       ]
     },
     {
@@ -1943,8 +1970,8 @@
       "kind": "acceptance_requirement",
       "requirement": "Retain existing direct parser counts and edge tests; add missing command branches, not redundant copies of passing probes.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:178",
-      "status": "pending",
-      "evidence_class": "D+DP",
+      "status": "partial",
+      "evidence_class": "S+D+DP",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
         "tools/runtime-compat/oop_label.c::run_oop_random_walk_capture_checks"
@@ -1960,12 +1987,16 @@
         "cases_matched": 6,
         "numeric_fields_matched": 66
       },
-      "verification_result": "Partial parser progress, 2026-11-28: OopExecute directly matched RNDNS/RNDNE and both RNDP NORTH Random(2) branches across six cases / 66 fields. The remaining frozen OOP parser command, alias, cursor/error, and interaction inventory is still pending; this probe does not close AC003.",
+      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain available. Direct command/alias dispatch now covers all 122 frozen token rows with S+D+DP, including the formerly missing #THROWSTAR row. Existing tests were retained; missing rows were added without copying passing probes. The full OOP branch and interaction matrix remains open under AC002; 177 executable OOP branch rows remain unclassified.",
       "required_evidence_classes": [
         "D",
         "DP"
       ],
-      "evidence": "tools/compatibility/evidence/2026-11-28-e2-07-oop-random-directions.md"
+      "evidence": [
+        "tools/pascal-compat/README.md",
+        "tools/compatibility/evidence/2026-11-28-e2-07-oop-random-directions.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
+      ]
     },
     {
       "id": "E2-05-AC004",
@@ -2013,16 +2044,40 @@
       "kind": "acceptance_requirement",
       "requirement": "100% of the source command/alias dispatch inventory has direct Pascal coverage and a production comparison; all source-defined error/edge paths are represented; no unclassified command remains.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:180",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "partial",
+      "evidence_class": "S+D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+      ],
+      "test_fixture": [
+        "tools/compatibility/audit_oop_dispatch_inventory.py",
+        "tools/compatibility/audit_pascal_branch_inventory.py",
+        "tools/pascal-compat/verify.ps1",
+        "row-specific OOP test fixtures listed in source_inventory"
+      ],
+      "oracle_output": {
+        "token_rows_with_D_DP": "122/122",
+        "alias_groups_with_D_DP": "6/6",
+        "OopError_paths_with_D_DP": "9/9",
+        "OOP_branch_rows_with_D_DP": "1/185",
+        "executable_branch_rows_unclassified": 177,
+        "non_executable_text_rows_excluded": 7
+      },
+      "verification_result": "Partial. All frozen token, alias, and OopError rows have direct Pascal and production-comparison evidence, but the OOP branch audit shows only 1/185 branch rows with D+DP and 177 executable rows unclassified; seven comment/string records are excluded. The 100% source-defined error/edge pass gate is not yet met.",
       "required_evidence_classes": [
         "D",
         "S",
         "DP"
+      ],
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS (branch rows recorded individually in source_inventory)"
+      ],
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md",
+        "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md",
+        "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
       ]
     },
     {

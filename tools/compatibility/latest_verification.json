@@ -18706,7 +18706,7 @@
       "E2-05 OOP #BECOME/#DIE: a fresh Turbo Pascal 5.5 probe and production differential matched 2/2 cases and 14/14 fields after compiling the actual source-extracted zoo_board_damage_stat and zoo_stat_remove routines. The earlier #BECOME color-retention P assertion was invalid because the harness stubbed stat removal; corrected regression now expects Solid/0x0F/stat_count 0. OOP inventory is 119/122 D+DP, 122/122 S, and 7/122 P; RESTORE, THROWSTAR, and ZAP remain pending. Full runtime suite exit 0. No acceptance IDs, E2-10 fixture, clean-suite, or blocker closure.",
       "E2-05 OOP #ZAP/#RESTORE: direct Turbo Pascal and production matched 2/2 checkpoints and 116/116 fields, including the one-marker-per-#ZAP quirk and #RESTORE scan. Runtime suite exit 0; inventory is 121/122 OOP rows with D+DP and only THROWSTAR pending. No acceptance closure, integrated fixture, or clean-suite credit. Published exact-tree mirror 4286868a634d2b67b11d234f1cec7e5013962051 on kerryhigh/zzt-port main.",
       "E2-05 #THROWSTAR: a fresh direct Turbo Pascal and production differential through the real OOP dispatcher and BoardShoot matched 3/3 empty/water/solid cases and 63/63 fields; runtime suite exit 0. All 122/122 frozen OOP token rows now have S and D/DP evidence; E2-05 remains open for broader parser/interaction and integrated replay requirements. No acceptance closure, E2-10 fixture credit, or clean-suite credit.",
-      "2026-12-01 E2-05 checkpoint: AC001 complete after the source/evidence-map audit was added to the Pascal runner (122/122 token rows, 6/6 alias groups, 9/9 parser errors with D/DP mappings). Reused E2-10-F04 to complete AC004 (six cycles, 12 checkpoints, 41,904/41,904 fields). Focused #THROWSTAR rerun: 3/3 cases, 63/63 fields; runtime suite exit 0. Local source ebcfa2f9526ff58afed831da8b7223ed20ba7666, tree 3ab9f3d1833b442ddc9a0ce726e5583a54b79192; published as 98c4a1945cae86995b6a514bf618d017ba12ba2d on kerryhigh/zzt-port. No new acceptance IDs or E2-10 fixtures; E2-05 remains open."
+      "2026-12-01 E2-05 status: AC001 and AC004 complete; AC002, AC003, and AC005 partial. The audit covers 122/122 token rows, 6/6 aliases, and 9/9 error paths with D/DP; the OOP branch inventory still has 177 executable rows unclassified. Reused E2-10-F04: six cycles, 12 checkpoints, 41,904/41,904 fields. Focused #THROWSTAR rerun: 3/3 cases, 63/63 fields; runtime suite exit 0. E2-05 remains open."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -20590,7 +20590,25 @@
         "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md",
         "tools/compatibility/evidence/2026-11-25-e2-10-object-stat-order.md",
         "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
-      ]
+      ],
+      "acceptance_case_status": {
+        "complete": [
+          "E2-05-AC001",
+          "E2-05-AC004"
+        ],
+        "partial": [
+          "E2-05-AC002",
+          "E2-05-AC003",
+          "E2-05-AC005"
+        ],
+        "pending": []
+      },
+      "oop_branch_inventory": {
+        "total_rows": 185,
+        "rows_with_D_DP": 1,
+        "executable_rows_unclassified": 177,
+        "non_executable_comment_or_string_rows": 7
+      }
     }
   }
 }
