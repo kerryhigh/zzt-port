@@ -6,7 +6,7 @@ begin
 end;
 {$F-}
 
-procedure SetupBranchCase(targetElement: byte; targetColor: byte);
+procedure SetupBranchCase(targetElement: byte; targetColor: byte; nextElement: byte);
 begin
 	Board.StatCount := 1;
 	Board.Stats[0].X := 13;
@@ -40,6 +40,13 @@ begin
 	Board.Tiles[10][10].Color := ElementDefs[E_STAR].Color;
 	Board.Tiles[11][10].Element := targetElement;
 	Board.Tiles[11][10].Color := targetColor;
+	Board.Tiles[12][10].Element := nextElement;
+	Board.Tiles[12][10].Color := ElementDefs[nextElement].Color;
+	if targetElement = E_PLAYER then begin
+		Board.Stats[0].X := 11;
+		Board.Tiles[13][10].Element := E_EMPTY;
+		Board.Tiles[13][10].Color := ElementDefs[E_EMPTY].Color;
+	end;
 	World.Info.Health := 100;
 	World.Info.Score := 0;
 	World.Info.EnergizerTicks := 0;
@@ -72,7 +79,8 @@ begin
 			Write(output, Ord(SoundBuffer[i]), ' ')
 		else
 			Write(output, '0 ');
-	WriteLn(output, World.Info.Health, ' ', World.Info.Score, ' ', RandSeed);
+	WriteLn(output, World.Info.Health, ' ', World.Info.Score, ' ', RandSeed, ' ',
+		Board.Tiles[12][10].Element, ' ', Board.Tiles[12][10].Color);
 end;
 
 var
@@ -85,14 +93,23 @@ begin
 	BoardCreate;
 	Assign(output, 'STARBPRB.OUT');
 	Rewrite(output);
-	SetupBranchCase(E_EMPTY, 0);
+	SetupBranchCase(E_EMPTY, 0, E_EMPTY);
 	ElementDefs[E_STAR].TickProc(1);
 	WriteBranchResult(5, 'branch-empty', output);
-	SetupBranchCase(E_BREAKABLE, ElementDefs[E_BREAKABLE].Color);
+	SetupBranchCase(E_BREAKABLE, ElementDefs[E_BREAKABLE].Color, E_EMPTY);
 	ElementDefs[E_STAR].TickProc(1);
 	WriteBranchResult(6, 'branch-breakable', output);
-	SetupBranchCase(E_SOLID, ElementDefs[E_SOLID].Color);
+	SetupBranchCase(E_SOLID, ElementDefs[E_SOLID].Color, E_EMPTY);
 	ElementDefs[E_STAR].TickProc(1);
 	WriteBranchResult(7, 'branch-wall', output);
+	SetupBranchCase(E_PLAYER, ElementDefs[E_PLAYER].Color, E_EMPTY);
+	ElementDefs[E_STAR].TickProc(1);
+	WriteBranchResult(8, 'branch-player', output);
+	SetupBranchCase(E_BOULDER, ElementDefs[E_BOULDER].Color, E_EMPTY);
+	ElementDefs[E_STAR].TickProc(1);
+	WriteBranchResult(9, 'branch-push-open', output);
+	SetupBranchCase(E_BOULDER, ElementDefs[E_BOULDER].Color, E_SOLID);
+	ElementDefs[E_STAR].TickProc(1);
+	WriteBranchResult(10, 'branch-push-blocked', output);
 	Close(output);
 end.

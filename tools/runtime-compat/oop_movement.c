@@ -56,8 +56,8 @@ static int conveyor_tick_write_capture_enabled;
 static int conveyor_tick_write_count;
 static int conveyor_tick_write_overflow;
 static int16_t conveyor_tick_write_events[CONVEYOR_TICK_WRITE_CAPACITY * CONVEYOR_TICK_WRITE_FIELD_COUNT];
-#define STAR_TICK_BRANCH_CASE_COUNT 3
-#define STAR_TICK_BRANCH_OUTPUT_STRIDE 27
+#define STAR_TICK_BRANCH_CASE_COUNT 6
+#define STAR_TICK_BRANCH_OUTPUT_STRIDE 29
 static int16_t star_tick_outputs[4 * 13];
 static int32_t star_tick_branch_outputs[STAR_TICK_BRANCH_CASE_COUNT * STAR_TICK_BRANCH_OUTPUT_STRIDE];
 static int16_t tiger_tick_outputs[2 * 23];
@@ -4332,10 +4332,14 @@ static void capture_star_tick_branch_state(int16_t case_id) {
 	for (i = 0; i < 8; i++) *out++ = i < state.sound.buffer_len ? state.sound.buffer[i] : 0;
 	*out++ = state.world.info.health;
 	*out++ = state.world.info.score;
+	*out++ = state.board.tiles[12][10].element;
+	*out++ = state.board.tiles[12][10].color;
 }
 
-static void setup_star_tick_branch_case(uint8_t target_element) {
+static void setup_star_tick_branch_case(uint8_t target_element, uint8_t next_element) {
 	reset_movement_state("");
+	state.board.tiles[0][0].element = ZOO_E_BOARD_EDGE;
+	state.board.tiles[0][0].color = 0;
 	state.func_random = test_creature_random;
 	creature_random_count = 0;
 	memset(creature_random_max, 0, sizeof(creature_random_max));
@@ -4367,6 +4371,13 @@ static void setup_star_tick_branch_case(uint8_t target_element) {
 	state.board.tiles[11][10].element = target_element;
 	state.board.tiles[11][10].color = target_element == ZOO_E_EMPTY
 		? 0 : zoo_element_defs[target_element].color;
+	state.board.tiles[12][10].element = next_element;
+	state.board.tiles[12][10].color = zoo_element_defs[next_element].color;
+	if (target_element == ZOO_E_PLAYER) {
+		state.board.stats[0].x = 11;
+		state.board.tiles[13][10].element = ZOO_E_EMPTY;
+		state.board.tiles[13][10].color = zoo_element_defs[ZOO_E_EMPTY].color;
+	}
 	state.world.info.health = 100;
 	state.world.info.score = 0;
 	state.world.info.energizer_ticks = 0;
@@ -4383,12 +4394,17 @@ static void setup_star_tick_branch_case(uint8_t target_element) {
 
 int32_t run_star_tick_branch_capture_checks(void) {
 	static const uint8_t targets[STAR_TICK_BRANCH_CASE_COUNT] = {
-		ZOO_E_EMPTY, ZOO_E_BREAKABLE, ZOO_E_SOLID
+		ZOO_E_EMPTY, ZOO_E_BREAKABLE, ZOO_E_SOLID,
+		ZOO_E_PLAYER, ZOO_E_BOULDER, ZOO_E_BOULDER
+	};
+	static const uint8_t next_targets[STAR_TICK_BRANCH_CASE_COUNT] = {
+		ZOO_E_EMPTY, ZOO_E_EMPTY, ZOO_E_EMPTY,
+		ZOO_E_EMPTY, ZOO_E_EMPTY, ZOO_E_SOLID
 	};
 	int16_t i;
 	for (i = 0; i < STAR_TICK_BRANCH_CASE_COUNT; i++) {
 		int16_t case_id = i + 5;
-		setup_star_tick_branch_case(targets[i]);
+		setup_star_tick_branch_case(targets[i], next_targets[i]);
 		zoo_element_defs[ZOO_E_STAR].tick_func(&state, 1);
 		if (creature_random_count != 1) return 100 + case_id;
 		if (creature_random_max[0] != 2) return 110 + case_id;
@@ -4397,6 +4413,11 @@ int32_t run_star_tick_branch_capture_checks(void) {
 		if (case_id == 6 && (state.board.stat_count != 0 || state.board.tiles[11][10].element != ZOO_E_EMPTY)) return 131;
 		if (case_id == 7 && (state.board.stat_count != 1 || state.board.stats[1].x != 10
 			|| state.board.tiles[11][10].element != ZOO_E_SOLID)) return 132;
+		if (case_id == 9 && (state.board.stat_count != 1 || state.board.stats[1].x != 11
+			|| state.board.tiles[12][10].element != ZOO_E_BOULDER)) return 133;
+		if (case_id == 10 && (state.board.stat_count != 1 || state.board.stats[1].x != 10
+			|| state.board.tiles[11][10].element != ZOO_E_BOULDER
+			|| state.board.tiles[12][10].element != ZOO_E_SOLID)) return 134;
 		capture_star_tick_branch_state(case_id);
 	}
 	return 0;

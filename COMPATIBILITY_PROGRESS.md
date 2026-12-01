@@ -16,7 +16,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | E2-01 | partial | 1/5 | 1 | 3 | 20.0% |
 | E2-02 | partial | 0/5 | 5 | 0 | 0.0% |
 | E2-03 | partial | 2/4 | 1 | 1 | 50.0% |
-| E2-04 | partial | 0/5 | 1 | 4 | 0.0% |
+| E2-04 | partial | 0/5 | 2 | 3 | 0.0% |
 | E2-05 | open | 0/5 | 0 | 5 | 0.0% |
 | E2-06 | open | 0/5 | 0 | 5 | 0.0% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
@@ -29,10 +29,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **16**; partial: **13**; pending: **25**; failing: **0**.
+- Passing/complete: **16**; partial: **14**; pending: **24**; failing: **0**.
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **24**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC001, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Acceptance cases without an evidence classification: **23**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **1075**; explicitly excluded adapter/presentation entries: **64**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
@@ -413,7 +413,7 @@ Total unclassified source inventory entries: **1075**; explicitly excluded: **64
 
 ### Current development attempt
 
-- Focused `ElementStarTick` D/DP comparison: 7/7 routes and 133/133 fields matched.
+- Focused `ElementStarTick` D/DP comparison: 10/10 routes and 226/226 fields matched.
 - Five frozen branch rows have D/DP output plus S route mappings (5/5); internal predicate and push-call values are not emitted. No top-level acceptance IDs changed.
 - Direct Pascal sessions 2/2 passed; runtime suite exit 0; focused differential exit 0. No clean-suite, integrated-fixture, or blocker-closure credit.
 - Toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Android Clang 18.0.3 (runtime harness build); Node v22.19.0; Python 3.13.7.
@@ -519,7 +519,6 @@ Total unclassified source inventory entries: **1075**; explicitly excluded: **64
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-30 E2-01 source audit: 326/326 procedure/function declaration sites across the eleven frozen Pascal units match the 223 routine inventory records; no missing or stale locations. This verifies enumeration only. At the time of that audit, 181 routines required shared implementation mapping or explicit adapter exclusion, so AC001 is partial and E2-01 remains open. No Pascal/runtime test, acceptance ID, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md
 - 2026-11-30 E2-01: mapped all 11 frozen SOUNDS.PAS routines to shared logical sound code or explicit DOS/audio adapter exclusions, reusing existing D/DP probes. The source inventory re-audit still matches all 326/326 declaration sites and has 171 routine rows requiring mapping/exclusion. Selected SoundClearQueue stale-field routes are now compared; broader parser/producer routes remain open. No probes were rerun, no acceptance IDs changed, and no blocker closed.
 - 2026-11-30 E2-08: direct Turbo Pascal and production SoundClearQueue comparison passed 4/4 controlled states and 32/32 fields; the adjacent SoundQueue matrix passed 12/12 cases, 634/634 fields, and 538 active bytes. The runtime compatibility suite exited 0. E2-08-AC003 remains partial; no integrated fixture, clean-suite credit, acceptance-ID change, or blocker closure.
 - 2026-11-30 E2-08: direct compiled-Pascal/production SoundParse comparison passed 27/27 grammar and boundary cases, 27/27 output lengths, and 382/382 parsed bytes (409/409 total fields). Runtime compatibility suite exited 0; no clean-suite or integrated-fixture credit, acceptance change, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md
@@ -527,6 +526,7 @@ Total unclassified source inventory entries: **1075**; explicitly excluded: **64
 - 2026-11-30 E2-04 Transporter: reused the existing direct Pascal/production four-route result (4/4 routes, 56/56 fields) to source-map all nine frozen ElementTransporterMove branch rows. Eight rows cite the associated D/DP route result plus S predicate mapping; the repeat-loop row is S only. Current extracted production functions match the retained capture includes by SHA-256. No probe rerun, new acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Line 633 false direction, loop iteration capture, broader board-state effects, and integrated routes remain open. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md.
 - 2026-11-30 E2-04 Transporter: added a same-direction exit-chain route to the existing direct Pascal/production probe. Five routes and 62/62 printed player/delta/sound fields match; this supplies the source-derived false outcome for E2-04-BR-ELEMENTS-0633 alongside the reverse-facing true route. The shared runtime-compatibility suite exited 0. Branch predicates and Pascal push calls remain source-derived; no acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-same-direction.md.
 - 2026-11-30 E2-04 Star tick: the four existing tick snapshots plus three direct Turbo Pascal branch routes match production in 7/7 cases and 133/133 fields. All five frozen ElementStarTick branch rows at ELEMENTS.PAS:681-692 now have source-derived route mappings; the fixtures do not emit internal predicate values or push-call counts. Runtime suite exit 0. No acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md.
+- 2026-11-30 E2-04: expanded the frozen ElementStarTick matrix with Player-hit, successful Boulder push, and blocked Boulder push routes. Direct Pascal/production comparison passes 10/10 cases and 226/226 fields; five branch-site rows carry updated D/DP/source mappings. The initial Player-hit mismatch came from the controlled harness omitting BoardCreate's (0,0) BoardEdge and disappeared after setup alignment. No acceptance ID or blocker was closed; no clean-suite or E2-10 fixture credit.
 
 ## Supplemental focused direct runs
 
@@ -587,6 +587,6 @@ Total unclassified source inventory entries: **1075**; explicitly excluded: **64
 - 2026-11-30 E2-08 `[SoundClearQueue]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 4/4 cases and 32/32 fields matched; runtime suite exit 0; source `e5d2fe7301828a360e467e20ffd88b6c759db5f5`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Android Clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-08-sound-clear-queue.md).
 - 2026-11-30 E2-08 `[SoundParse]`: D+DP; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 27/27 cases and 409/409 fields matched; runtime suite exit 0; source `e5d2fe7301828a360e467e20ffd88b6c759db5f5`; published [`310192a37ea76316cc5f548c5cb4bc398b4f862d`](https://github.com/kerryhigh/zzt-port/commit/310192a37ea76316cc5f548c5cb4bc398b4f862d); toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Android Clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md).
 - 2026-11-30 E2-04 `[ElementTransporterTouch / ElementTransporterMove]`: D+DP+S; direct compiled-Pascal sessions 1/1 passed; direct differential invocations 1/1 passed; 5/5 cases and 62/62 fields matched; runtime suite exit 0; source `e5d2fe7301828a360e467e20ffd88b6c759db5f5`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Android Clang 18.0.3; Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-transporter-same-direction.md).
-- 2026-11-30 E2-04 `[ElementStarTick]`: D+DP+S; direct compiled-Pascal sessions 2/2 passed; direct differential invocations 1/1 passed; 7/7 cases and 133/133 fields matched; runtime suite exit 0; source `e5d2fe7301828a360e467e20ffd88b6c759db5f5`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Android Clang 18.0.3 (runtime harness build); Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md).
+- 2026-11-30 E2-04 `[ElementStarTick]`: D+DP+S; direct compiled-Pascal sessions 2/2 passed; direct differential invocations 1/1 passed; 10/10 cases and 226/226 fields matched; runtime suite exit 0; source `e5d2fe7301828a360e467e20ffd88b6c759db5f5`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6; NDK/Clang 27.2.12479018; Android Clang 18.0.3 (runtime harness build); Node v22.19.0; Python 3.13.7; no integrated fixture or blocker closure. [evidence](tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

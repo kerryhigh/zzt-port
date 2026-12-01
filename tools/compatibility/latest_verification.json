@@ -16596,17 +16596,17 @@
         "direct_pascal_sessions_passed": 2,
         "direct_differential_comparisons": 1,
         "differential_comparisons_passed": 1,
-        "cases_matched": 7,
-        "cases_total": 7,
-        "fields_matched": 133,
-        "fields_total": 133,
+        "cases_matched": 10,
+        "cases_total": 10,
+        "fields_matched": 226,
+        "fields_total": 226,
         "runtime_suite_exit_code": 0,
         "runtime_suite_rerun_for_this_record": true,
         "differential_exit_code": 0,
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StarTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
         "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC SRC\\ZZT.PAS (rebuild engine units); TPC.EXE /B /EBIN /UBIN STARPRB.PAS; BIN\\STARPRB.EXE; TPC.EXE /B /EBIN /UBIN STARBPRB.PAS in a separate DOSBox-X process; BIN\\STARBPRB.EXE in a fresh DOSBox-X process.",
-        "tested_root_revision": "1631ff473ad44bb3ff2f2e52fb3dc754ac5a306c plus uncommitted Star branch probe/harness/verifier changes",
-        "root_tree_before_work": "b2c2e22cade35f996d75698587f99e92720ec745",
+        "tested_root_revision": "71c0c9391cc5cf39c8faaa5fda720b4c1700a0f6 plus uncommitted Star Player/push probe and harness changes",
+        "root_tree_before_work": "9436ec003cc0dc2189f3574f18ec59c33e9ade43",
         "source_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
         "source_tree_sha": "74fb72d110d5b2450de5c6546e7f3b98cd35d1c4",
         "production_source_sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747",
@@ -16619,23 +16619,20 @@
           },
           {
             "path": "build/pascal-compat-star-tick/STARBPRB.OUT",
-            "bytes": 250,
-            "sha256": "2f456fa801883e717fd37b71fe806bbb5024f7521f23697597830e474d3c6bcc"
+            "bytes": 544,
+            "sha256": "bd3c0c32a2a755b19b532cb5f82f4a5007b297cb29752e8b6117266d61907cb7"
           }
         ],
         "production_wasm": {
           "path": "build/runtime-compatibility/oop_movement.wasm",
-          "bytes": 222551,
-          "sha256": "70f180c21c8fc97646967922b16d4a1e98cb5dcff1c06b3ced059ee45b79439e"
+          "bytes": 222907,
+          "sha256": "e674c34b37f77e858088062369cf241e29d21945f32a50090cdc92913dd9137e"
         },
         "harness_hashes": {
-          "STARPRB.PAS": "b2163f65788cbca78155c720aff1b1c8422762b99d23d85cfbcac08674104d99",
-          "STARBPRB.PAS": "d900c49b9ada38bc33b08363bdc1d89f83e408c18adb7a77ee7783711e04a66f",
-          "STARBPRB.EXPECTED": "065cc517c5f40fd780e8afbc0a386e71f8005006615507759e932ec29e93a993",
-          "compare-star-tick.js": "9fba051cc27b7688e398b3ea425d78664b087bbac6fe9475136b3092edf75919",
-          "verify.ps1": "9160bd6f8a3f9b1f9d74c368ffc9899579dfa19176970d6100f329b1c149877e",
-          "oop_movement.c": "80d4670db8a9122171e4d7ab02a0633585983b88f0f901e7ecc31cd44555f091",
-          "run.js": "9e04a001c13fa16c95d9c1f53e93b61194622b7142ff452a251113ba48f4a570"
+          "STARBPRB.PAS": "03f84b7b69afea2365f86c84e84ed0672467108817d1562246182e34afffc385",
+          "STARBPRB.EXPECTED": "df158942040eb6e9f4f9d8a9e35d6d2f5b8a7d9ac1ca6359c41cbf57dc9a3b8b",
+          "compare-star-tick.js": "94aa9ad9a3aee3a85733a84a7c046cf8b9dbfcc25356292cdfe7e4b82f7d0196",
+          "oop_movement.c": "2a4cf02bbc9e12fe40f94bb5a18e091907b5430f3c59e617836e56628b17fdfc"
         },
         "toolchain": {
           "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
@@ -16655,17 +16652,23 @@
               "tick3",
               "branch-empty",
               "branch-breakable",
-              "branch-wall"
+              "branch-wall",
+              "branch-player",
+              "branch-push-open",
+              "branch-push-blocked"
             ],
             "not_reached_case_names": [],
-            "source_derived_outcome": "P2 is decremented before the test: tick4 reaches it at zero; tick1-tick3 and all new routes reach it above zero."
+            "source_derived_outcome": "P2 is decremented before the test: tick4 reaches zero; tick1-tick3 and all six destination routes remain above zero."
           },
           "E2-04-BR-ELEMENTS-0683": {
             "true_case_names": [
               "tick2",
               "branch-empty",
               "branch-breakable",
-              "branch-wall"
+              "branch-wall",
+              "branch-player",
+              "branch-push-open",
+              "branch-push-blocked"
             ],
             "false_case_names": [
               "tick1",
@@ -16674,28 +16677,33 @@
             "not_reached_case_names": [
               "tick4"
             ],
-            "source_derived_outcome": "Even post-decrement P2 is true for tick2 and all new routes; tick1/tick3 are odd. tick4 exits through the expiry branch first."
+            "source_derived_outcome": "Even post-decrement P2 is true for tick2 and all six destination routes; tick1/tick3 are odd. tick4 exits through expiry first."
           },
           "E2-04-BR-ELEMENTS-0686": {
             "true_case_names": [
-              "branch-breakable"
+              "branch-breakable",
+              "branch-player"
             ],
             "false_case_names": [
               "tick2",
               "branch-empty",
-              "branch-wall"
+              "branch-wall",
+              "branch-push-open",
+              "branch-push-blocked"
             ],
             "not_reached_case_names": [
               "tick1",
               "tick3",
               "tick4"
             ],
-            "source_derived_outcome": "The controlled Breakable destination takes the Player-or-Breakable branch; Empty, Solid, and Water do not. Only even-P2 movement routes reach this expression."
+            "source_derived_outcome": "Player-or-Breakable is true for the Player-hit and Breakable routes; Water, Empty, Solid, and Boulder take the other path."
           },
           "E2-04-BR-ELEMENTS-0689": {
             "true_case_names": [
               "tick2",
-              "branch-wall"
+              "branch-wall",
+              "branch-push-open",
+              "branch-push-blocked"
             ],
             "false_case_names": [
               "branch-empty"
@@ -16704,25 +16712,29 @@
               "tick1",
               "tick3",
               "tick4",
-              "branch-breakable"
+              "branch-breakable",
+              "branch-player"
             ],
-            "source_derived_outcome": "Solid and Water are non-walkable in the reconstructed element table; Empty is walkable. Breakable is handled by the preceding attack branch."
+            "source_derived_outcome": "Water, Solid, and both Boulder destinations are non-walkable; Empty is walkable. Player/Breakable destinations bypass this test."
           },
           "E2-04-BR-ELEMENTS-0692": {
             "true_case_names": [
               "tick2",
-              "branch-empty"
+              "branch-empty",
+              "branch-push-open"
             ],
             "false_case_names": [
-              "branch-wall"
+              "branch-wall",
+              "branch-push-blocked"
             ],
             "not_reached_case_names": [
               "tick1",
               "tick3",
               "tick4",
-              "branch-breakable"
+              "branch-breakable",
+              "branch-player"
             ],
-            "source_derived_outcome": "Empty is walkable and Water is explicitly accepted; Solid is neither. Breakable is handled by the preceding attack branch."
+            "source_derived_outcome": "Water and Empty are accepted; a successful Boulder push exposes Empty and moves the Star; Solid and a blocked Boulder are rejected."
           }
         },
         "predicate_values_emitted": false,
@@ -16731,10 +16743,14 @@
         "clean_suite_credit": false,
         "release_blockers_closed": 0,
         "known_unexplained_mismatches": 0,
-        "new_probe_routes": 3,
+        "new_probe_routes": [
+          "branch-player",
+          "branch-push-open",
+          "branch-push-blocked"
+        ],
         "new_acceptance_cases": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md",
-        "coverage_limitation": "Focused callback routes only. The internal Pascal predicates, ElementPushablePush call count, broader interactions, full integrated gameplay, clean staging suite, and authentic shipped ZZT.EXE comparison remain open."
+        "coverage_limitation": "ElementStarTick callback routes only. The 10 cases cover four cadence/expiry cases and six destinations, but do not complete the 54-element callback inventory, integrated gameplay, clean-staging run, or E2-04 acceptance."
       }
     ],
     "clean_verification_runs": [
@@ -16883,7 +16899,8 @@
       "2026-11-30 E2-01 Pascal branch inventory: lexical masking found 954 executable branch lines; 37 of 991 frozen branch rows were comment/string false positives (29 comments, 8 strings). All 954 executable locations are represented once; zero missing, duplicate, stale, or unclassified rows. Kept all 54 mandatory acceptance IDs. Source-only accounting, no gameplay test, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md.",
       "2026-11-30 E2-04 Transporter: reused the existing direct Pascal/production four-route result (4/4 routes, 56/56 fields) to source-map all nine frozen ElementTransporterMove branch rows. Eight rows cite the associated D/DP route result plus S predicate mapping; the repeat-loop row is S only. Current extracted production functions match the retained capture includes by SHA-256. No probe rerun, new acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Line 633 false direction, loop iteration capture, broader board-state effects, and integrated routes remain open. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md.",
       "2026-11-30 E2-04 Transporter: added a same-direction exit-chain route to the existing direct Pascal/production probe. Five routes and 62/62 printed player/delta/sound fields match; this supplies the source-derived false outcome for E2-04-BR-ELEMENTS-0633 alongside the reverse-facing true route. The shared runtime-compatibility suite exited 0. Branch predicates and Pascal push calls remain source-derived; no acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-same-direction.md.",
-      "2026-11-30 E2-04 Star tick: the four existing tick snapshots plus three direct Turbo Pascal branch routes match production in 7/7 cases and 133/133 fields. All five frozen ElementStarTick branch rows at ELEMENTS.PAS:681-692 now have source-derived route mappings; the fixtures do not emit internal predicate values or push-call counts. Runtime suite exit 0. No acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md."
+      "2026-11-30 E2-04 Star tick: the four existing tick snapshots plus three direct Turbo Pascal branch routes match production in 7/7 cases and 133/133 fields. All five frozen ElementStarTick branch rows at ELEMENTS.PAS:681-692 now have source-derived route mappings; the fixtures do not emit internal predicate values or push-call counts. Runtime suite exit 0. No acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md.",
+      "2026-11-30 E2-04: expanded the frozen ElementStarTick matrix with Player-hit, successful Boulder push, and blocked Boulder push routes. Direct Pascal/production comparison passes 10/10 cases and 226/226 fields; five branch-site rows carry updated D/DP/source mappings. The initial Player-hit mismatch came from the controlled harness omitting BoardCreate's (0,0) BoardEdge and disappeared after setup alignment. No acceptance ID or blocker was closed; no clean-suite or E2-10 fixture credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -17142,17 +17159,23 @@
             "tick3",
             "branch-empty",
             "branch-breakable",
-            "branch-wall"
+            "branch-wall",
+            "branch-player",
+            "branch-push-open",
+            "branch-push-blocked"
           ],
           "not_reached_case_names": [],
-          "source_derived_outcome": "P2 is decremented before the test: tick4 reaches it at zero; tick1-tick3 and all new routes reach it above zero."
+          "source_derived_outcome": "P2 is decremented before the test: tick4 reaches zero; tick1-tick3 and all six destination routes remain above zero."
         },
         "E2-04-BR-ELEMENTS-0683": {
           "true_case_names": [
             "tick2",
             "branch-empty",
             "branch-breakable",
-            "branch-wall"
+            "branch-wall",
+            "branch-player",
+            "branch-push-open",
+            "branch-push-blocked"
           ],
           "false_case_names": [
             "tick1",
@@ -17161,28 +17184,33 @@
           "not_reached_case_names": [
             "tick4"
           ],
-          "source_derived_outcome": "Even post-decrement P2 is true for tick2 and all new routes; tick1/tick3 are odd. tick4 exits through the expiry branch first."
+          "source_derived_outcome": "Even post-decrement P2 is true for tick2 and all six destination routes; tick1/tick3 are odd. tick4 exits through expiry first."
         },
         "E2-04-BR-ELEMENTS-0686": {
           "true_case_names": [
-            "branch-breakable"
+            "branch-breakable",
+            "branch-player"
           ],
           "false_case_names": [
             "tick2",
             "branch-empty",
-            "branch-wall"
+            "branch-wall",
+            "branch-push-open",
+            "branch-push-blocked"
           ],
           "not_reached_case_names": [
             "tick1",
             "tick3",
             "tick4"
           ],
-          "source_derived_outcome": "The controlled Breakable destination takes the Player-or-Breakable branch; Empty, Solid, and Water do not. Only even-P2 movement routes reach this expression."
+          "source_derived_outcome": "Player-or-Breakable is true for the Player-hit and Breakable routes; Water, Empty, Solid, and Boulder take the other path."
         },
         "E2-04-BR-ELEMENTS-0689": {
           "true_case_names": [
             "tick2",
-            "branch-wall"
+            "branch-wall",
+            "branch-push-open",
+            "branch-push-blocked"
           ],
           "false_case_names": [
             "branch-empty"
@@ -17191,43 +17219,47 @@
             "tick1",
             "tick3",
             "tick4",
-            "branch-breakable"
+            "branch-breakable",
+            "branch-player"
           ],
-          "source_derived_outcome": "Solid and Water are non-walkable in the reconstructed element table; Empty is walkable. Breakable is handled by the preceding attack branch."
+          "source_derived_outcome": "Water, Solid, and both Boulder destinations are non-walkable; Empty is walkable. Player/Breakable destinations bypass this test."
         },
         "E2-04-BR-ELEMENTS-0692": {
           "true_case_names": [
             "tick2",
-            "branch-empty"
+            "branch-empty",
+            "branch-push-open"
           ],
           "false_case_names": [
-            "branch-wall"
+            "branch-wall",
+            "branch-push-blocked"
           ],
           "not_reached_case_names": [
             "tick1",
             "tick3",
             "tick4",
-            "branch-breakable"
+            "branch-breakable",
+            "branch-player"
           ],
-          "source_derived_outcome": "Empty is walkable and Water is explicitly accepted; Solid is neither. Breakable is handled by the preceding attack branch."
+          "source_derived_outcome": "Water and Empty are accepted; a successful Boulder push exposes Empty and moves the Star; Solid and a blocked Boulder are rejected."
         }
       },
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_production_comparisons": 1,
       "direct_comparisons_passed": 1,
-      "cases_matched": 7,
-      "cases_total": 7,
-      "direct_fields_matched": 133,
-      "direct_fields_total": 133,
+      "cases_matched": 10,
+      "cases_total": 10,
+      "direct_fields_matched": 226,
+      "direct_fields_total": 226,
       "new_acceptance_ids": 0,
       "predicate_values_emitted": false,
       "runtime_suite_exit_code": 0,
       "differential_exit_code": 0,
       "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StarTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
       "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC SRC\\ZZT.PAS (rebuild engine units); TPC.EXE /B /EBIN /UBIN STARPRB.PAS; BIN\\STARPRB.EXE; TPC.EXE /B /EBIN /UBIN STARBPRB.PAS in a separate DOSBox-X process; BIN\\STARBPRB.EXE in a fresh DOSBox-X process.",
-      "tested_root_parent": "1631ff473ad44bb3ff2f2e52fb3dc754ac5a306c plus uncommitted Star branch probe/harness/verifier changes",
-      "root_tree_before_work": "b2c2e22cade35f996d75698587f99e92720ec745",
+      "tested_root_parent": "71c0c9391cc5cf39c8faaa5fda720b4c1700a0f6 plus uncommitted Star Player/push probe and harness changes",
+      "root_tree_before_work": "9436ec003cc0dc2189f3574f18ec59c33e9ade43",
       "libzoo_source_commit": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
       "libzoo_source_tree_sha": "74fb72d110d5b2450de5c6546e7f3b98cd35d1c4",
       "pascal_engine_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
@@ -17240,23 +17272,20 @@
         },
         {
           "path": "build/pascal-compat-star-tick/STARBPRB.OUT",
-          "bytes": 250,
-          "sha256": "2f456fa801883e717fd37b71fe806bbb5024f7521f23697597830e474d3c6bcc"
+          "bytes": 544,
+          "sha256": "bd3c0c32a2a755b19b532cb5f82f4a5007b297cb29752e8b6117266d61907cb7"
         }
       ],
       "production_wasm": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 222551,
-        "sha256": "70f180c21c8fc97646967922b16d4a1e98cb5dcff1c06b3ced059ee45b79439e"
+        "bytes": 222907,
+        "sha256": "e674c34b37f77e858088062369cf241e29d21945f32a50090cdc92913dd9137e"
       },
       "harness_hashes": {
-        "STARPRB.PAS": "b2163f65788cbca78155c720aff1b1c8422762b99d23d85cfbcac08674104d99",
-        "STARBPRB.PAS": "d900c49b9ada38bc33b08363bdc1d89f83e408c18adb7a77ee7783711e04a66f",
-        "STARBPRB.EXPECTED": "065cc517c5f40fd780e8afbc0a386e71f8005006615507759e932ec29e93a993",
-        "compare-star-tick.js": "9fba051cc27b7688e398b3ea425d78664b087bbac6fe9475136b3092edf75919",
-        "verify.ps1": "9160bd6f8a3f9b1f9d74c368ffc9899579dfa19176970d6100f329b1c149877e",
-        "oop_movement.c": "80d4670db8a9122171e4d7ab02a0633585983b88f0f901e7ecc31cd44555f091",
-        "run.js": "9e04a001c13fa16c95d9c1f53e93b61194622b7142ff452a251113ba48f4a570"
+        "STARBPRB.PAS": "03f84b7b69afea2365f86c84e84ed0672467108817d1562246182e34afffc385",
+        "STARBPRB.EXPECTED": "df158942040eb6e9f4f9d8a9e35d6d2f5b8a7d9ac1ca6359c41cbf57dc9a3b8b",
+        "compare-star-tick.js": "94aa9ad9a3aee3a85733a84a7c046cf8b9dbfcc25356292cdfe7e4b82f7d0196",
+        "oop_movement.c": "2a4cf02bbc9e12fe40f94bb5a18e091907b5430f3c59e617836e56628b17fdfc"
       },
       "toolchain": {
         "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
@@ -17268,9 +17297,13 @@
       "clean_suite_credit": false,
       "integrated_fixture_credit": 0,
       "blocker_closed": false,
-      "known_gap": "Focused callback routes only. The internal Pascal predicates, ElementPushablePush call count, broader interactions, full integrated gameplay, clean staging suite, and authentic shipped ZZT.EXE comparison remain open.",
+      "known_gap": "The probe maps outcomes from controlled state and source; it does not emit internal Pascal predicates or ElementPushablePush invocation count. No integrated or clean-suite credit.",
       "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md",
-      "new_probe_routes": 3,
+      "new_probe_routes": [
+        "branch-player",
+        "branch-push-open",
+        "branch-push-blocked"
+      ],
       "new_acceptance_cases": 0
     }
   }
