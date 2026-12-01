@@ -7063,7 +7063,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "9846ed52cc1d5cd4b5c04efc7461b4c2dadc311b",
+    "published_revision": "8234528b39bef4d44128f210b612cffd38dcbf02",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -18778,7 +18778,7 @@
       "2026-12-01 E2-05 OOP parser: two focused direct-Pascal runs passed 2/2 and three comparison invocations passed 3/3 for the 2,837-case parser corpus; the pinned-output guard passed on the final run and the production runtime suite exited 0. Mapped 12 existing parser branch rows, reusing direct THEN and direction/error probes for two adjacent sites. OOP branch rows with D+DP are 28/185 (28/178 executable; 150 executable rows still lack D+DP). No acceptance IDs, integrated fixture, clean-suite credit, or blocker closure. Published tree 37aea240138a862e88afac2216a1689d7c2934d1 to kerryhigh/zzt-port; GitHub integration fetch confirmed the report and pinned oracle output blobs.",
       "2026-12-01 E2-05: mapped 49 frozen OOP command-dispatch and internal branch rows to already-passing direct Pascal/production evidence. 77/178 executable OOP branch rows now have D+DP route evidence; 101 remain without it. This metadata-only cross-reference added zero probe sessions, differential invocations, integrated fixtures, acceptance cases, or blocker closures. E2-05 remains open. Published as GitHub mirror 8a1cc0261c3175465d66c089103abde101010d24 in kerryhigh/zzt-port; fetch verified all five changed blobs and the exact local tree.",
       "2026-12-01 E2-05: mapped 68 frozen OOP subroutine and interpreter branch rows from prior direct Pascal/production evidence; 145/178 executable OOP branch rows now have D+DP route evidence and 33 remain without it. Pinned OOPANY and BINDPROBE direct outputs. No Pascal sessions, differential invocations, integrated fixtures, acceptance closures, or clean-suite credit. E2-05 remains open. Published exact-tree mirror 9846ed52cc1d5cd4b5c04efc7461b4c2dadc311b on kerryhigh/zzt-port main; fetched all eight changed blobs through the GitHub integration.",
-      "2026-12-01 E2-05: mapped six additional OOP color-search and interpreter entry branches from existing direct Pascal/production evidence. The branch-map note now covers 74 frozen rows; cumulative OOP branch D+DP route evidence is 151/178, with 27 pending. No probes, differential invocations, fixtures, acceptance closures, or clean-suite credit."
+      "2026-12-01 E2-05: mapped six additional OOP color-search and interpreter entry branches from existing direct Pascal/production evidence. The branch-map note now covers 74 frozen rows; cumulative OOP branch D+DP route evidence is 151/178, with 27 pending. No probes, differential invocations, fixtures, acceptance closures, or clean-suite credit. Published exact-tree mirror 8234528b39bef4d44128f210b612cffd38dcbf02 on kerryhigh/zzt-port main; GitHub connector confirmed five changed blobs."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -20341,8 +20341,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "be35043be6228e73cc406af1ef4073e0902c5454",
-    "remote_parent": "f07dbb62872f35ff2b2fd6165c1306bf0eedab86",
+    "published_tree_sha": "9cce7e2500b0aa252cbdba3e9dac33bb2d594b7a",
+    "remote_parent": "12ecdf2db3f7ebcbb33ca4a3d950206380316fe1",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -20496,7 +20496,7 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "b09af85c7aeaa57c9c73623fae5fccf5719fd9ab",
+    "published_local_source_commit": "6651be71f7e09d1fd020ba6ec4693cac76314437",
     "publication_method": "GitHub integration create_blob/create_tree/create_commit plus expected-head non-force update_ref; remote fetch verified",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
@@ -21199,7 +21199,11 @@
       "blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md",
       "updater": "tools/compatibility/apply_oop_existing_subroutine_branch_map.py",
-      "recorded_against_local_revision": "2bbaad1"
+      "recorded_against_local_revision": "2bbaad1",
+      "published_remote_commit": "8234528b39bef4d44128f210b612cffd38dcbf02",
+      "published_tree_sha": "9cce7e2500b0aa252cbdba3e9dac33bb2d594b7a",
+      "remote_parent": "12ecdf2db3f7ebcbb33ca4a3d950206380316fe1",
+      "remote_blob_fetch_verified": true
     }
   }
 }
