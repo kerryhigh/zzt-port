@@ -8,6 +8,8 @@ The corrected inventory has 122 OOP token rows: 58 literal comparisons, 54 eleme
 
 The 19 direction words in this inventory now have direct compiled-Pascal and production evidence. A pinned 28-case `#WALK` matrix compares 420 stable fields across all cardinal and idle aliases, `FLOW`, `SEEK`, seeded random directions, and nested `CW`/`CCW`/`RNDP`/`OPP` operations. This updates existing word rows only; it adds no acceptance ID or integrated fixture. See [`2026-11-30-e2-05-oop-directions.md`](2026-11-30-e2-05-oop-directions.md).
 
+All six frozen literal alias groups are now mapped to direct evidence: the five cardinal/idle direction pairs from `OOPDIR.PAS` and the `GIVE`/`TAKE` command pair from the existing 24-case `OOPGIV.PAS` counter matrix. The latter reuses the clean-run Pascal output and passes a current 24-case production comparison; details and the pinned output are in [`2026-12-01-e2-05-oop-give-take-counter-cross-reference.md`](2026-12-01-e2-05-oop-give-take-counter-cross-reference.md).
+
 The untouched reconstructed source files are identified by `tools/compatibility/reference_source_hashes.sha256`. Relevant hashes are:
 
 | Pascal source | SHA-256 |

@@ -17066,11 +17066,11 @@
           "path": "build/runtime-compatibility/oop_errors.wasm",
           "bytes": 73563,
           "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
-          "build_source_revision": "ee2c245d58965056880b4353ae321221bdb934ee"
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
         },
-        "source_revision": "ee2c245d58965056880b4353ae321221bdb934ee",
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
         "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
-        "local_revision_reviewed": "ee2c245d58965056880b4353ae321221bdb934ee",
+        "local_revision_reviewed": "ee2c24537676f906924c4cc7e3ba49effebdec23",
         "local_tree_reviewed": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
         "integrated_fixture_credit": 0,
         "acceptance_case_closures": 0,
@@ -17095,7 +17095,83 @@
         "published_revision": "f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7",
         "published_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
         "remote_parent": "ef9028f14b453139cbd29eeff73ee07dbeed977c",
-        "publication_method": "Connected @GitHub integration: 11 changed blobs were created and the resulting tree matched the local committed tree exactly; main advanced by expected-SHA fast-forward. The published commit and evidence file were fetched successfully through the integration."
+        "publication_method": "Connected @GitHub integration: 11 changed blobs were created and the resulting tree matched the local committed tree exactly; main advanced by expected-SHA fast-forward. The published commit and evidence file were fetched successfully through the integration.",
+        "published_local_source_commit": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "remote_commit_message_reference_correction": "The remote mirror commit f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 message contains a mistyped abbreviated local commit reference (ee2c245d). Its tree matches the exact local source commit ee2c24537676f906924c4cc7e3ba49effebdec23; history is preserved and this record is authoritative."
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-give-take-counter-cross-reference",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #GIVE, #TAKE, and six counter tokens",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from_clean_run": "2026-11-29-c785d2a-clean-suite",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 24,
+        "cases_total": 24,
+        "fields_matched": 72,
+        "fields_total": 72,
+        "mapped_token_rows": 8,
+        "mapped_alias_groups": 1,
+        "mapped_tokens": [
+          "GIVE",
+          "TAKE",
+          "HEALTH",
+          "AMMO",
+          "GEMS",
+          "TORCHES",
+          "SCORE",
+          "TIME"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "command": "node tools/pascal-compat/compare-oop-counter.js build/pascal-compat-verification/OOPGIV.OUT build/runtime-compatibility/oop_label.wasm",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out",
+          "bytes": 231,
+          "sha256": "5e6bf9345cee8ccb7e2756a3b338cc4ea0006e922e0c6dc54e2e42f47ceb7e85",
+          "pinned_exact_bytes": true,
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "local_revision_reviewed": "f91005e9fe855c0e06e0bd6e18537099b41d91bf",
+        "local_tree_reviewed": "db76f5aaea1a94d0b6ba7c52ade72f9d9d145fd6",
+        "clean_suite_record": "2026-11-29-c785d2a-clean-suite",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md",
+        "limitation": "The reused matrix compares the case number, resulting selected counter, and object Cycle after same-line #CYCLE 5. It maps only the eight existing command/counter token rows and the GIVE/TAKE alias group; malformed or missing arguments, unknown counter names, other OopExecute fields, and complete command behavior remain open.",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPGIV.PAS": "e1a3ddc3ad58ae1937ace7477feec71e3f2c8a75e28453676019ff20e086e0b3",
+          "compare-oop-counter.js": "e508b01e9ea94e6a95bbe816cd9924293a67cffb0361837b68a5dfc8cbb18526"
+        },
+        "toolchain": {
+          "turbo_pascal": "5.5 direct output reused; not invoked for this recheck",
+          "dosbox_x": "2026.10.01 direct output reused; not invoked for this recheck",
+          "node": "v22.19.0",
+          "runtime_compatibility": "full suite exit 0 on 2026-11-30 direction differential build"
+        }
       }
     ],
     "clean_verification_runs": [
@@ -17253,7 +17329,9 @@
       "2026-11-30 E2-05: source-mapped six frozen #IF condition words (ALLIGNED, ANY, BLOCKED, CONTACT, ENERGIZED, NOT) to 61 word-case associations across 53 unique cases. Reused direct compiled-Pascal output from the 2026-11-29 clean suite and ran one current production differential; all 55 #IF outcomes matched. No new Pascal session, integrated fixture, acceptance closure, or blocker closure. Other OOP word rows remain pending. Evidence: tools/compatibility/evidence/2026-11-30-e2-05-oop-condition-word-cross-reference.md. Published as GitHub mirror 0b72cd25ddc65394dcbd1cc8c78cff7575f2e114 (tree 2c395d70d13b3b2118c8376043c88450c2e60b02).",
       "2026-11-30 E2-05: added and passed a direct Pascal/production #BIND SELF differential (1 SELF case, 3 fields; cross-object control 1 case, 3 fields); complete runtime compatibility verifier passed. Reused the compiled-Pascal output; no new Pascal session, acceptance closure, or blocker closure.",
       "2026-11-30 E2-05: compiled OOPERR.PAS and compared all nine OopError call paths against the real LibZoo OOP/message/sound routines; 9/9 cases and 144/144 stable fields match, including exact message and queued sound bytes. The runtime compatibility suite passed. PIT playback position and malformed #CHANGE uninitialized local tile mutations remain documented exclusions; no acceptance ID, E2-10 fixture, or blocker was closed. Published exact-tree mirror 1dae3a650d40ba651a4a84f60e2faed97283384d on kerryhigh/zzt-port main.",
-      "2026-11-30 E2-05: compiled and compared all 19 frozen #WALK direction words across 28 direct Pascal cases and 420 stable fields; the complete runtime compatibility suite passed. Published exact-tree mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 on kerryhigh/zzt-port main. No acceptance IDs, E2-10 fixtures, clean-suite credit, or blocker closures were added."
+      "2026-11-30 E2-05: compiled and compared all 19 frozen #WALK direction words across 28 direct Pascal cases and 420 stable fields; the complete runtime compatibility suite passed. Published exact-tree mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 on kerryhigh/zzt-port main. No acceptance IDs, E2-10 fixtures, clean-suite credit, or blocker closures were added.",
+      "2026-12-01 E2-05: reused the clean-run 24-case #GIVE/#TAKE Pascal counter matrix and matched 24/24 cases, 72/72 fields against current production. Mapped eight existing token rows and the GIVE/TAKE alias group; no new Pascal session, acceptance ID, integrated fixture, or blocker closure.",
+      "2026-12-01 provenance correction: mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 has an incorrect abbreviated local-source reference in its commit message; the exact local code commit is ee2c24537676f906924c4cc7e3ba49effebdec23 and its tree matches exactly. Remote history is preserved."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

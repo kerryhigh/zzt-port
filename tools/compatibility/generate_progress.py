@@ -226,6 +226,19 @@ def main() -> None:
     source = inv["source_inventory"]
     oop_token_rows = source.get("oop_words_aliases_and_parser_tokens", [])
     oop_parser_errors = source.get("oop_parser_error_paths", [])
+    oop_alias_groups = source.get("oop_alias_groups", [])
+    oop_token_direct_dp = sum(
+        1 for item in oop_token_rows
+        if {"D", "DP"}.issubset(set((item.get("evidence_class") or "").split("+")))
+    )
+    oop_token_source_mapped = sum(
+        1 for item in oop_token_rows
+        if "S" in (item.get("evidence_class") or "").split("+")
+    )
+    oop_alias_direct_dp = sum(
+        1 for item in oop_alias_groups
+        if {"D", "DP"}.issubset(set((item.get("evidence_class") or "").split("+")))
+    )
     oop_empty_elements = sum(
         1 for item in oop_token_rows
         if item.get("kind") == "oop_tile_element_token"
@@ -424,6 +437,7 @@ def main() -> None:
         "",
         f"Total unclassified source inventory entries: **{unclassified}**; explicitly excluded: **{explicitly_excluded}**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.",
         f"- E2-05 finite OOP token/error inventory: {len(oop_token_rows)} token rows include {oop_named_elements} normalized element names, {oop_empty_elements} explicit empty-name element exclusions, {oop_colors} colors, and {len(oop_selectors)} special #BIND selectors. All {len(oop_parser_errors)} OopError call sites are enumerated; {oop_error_dp_pending} still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is {oop_self_selector.get('evidence_class', 'unclassified')}; {oop_self_dp_summary}. This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).",
+        f"- E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): {oop_token_direct_dp}/{len(oop_token_rows)} token rows have both D and DP; {oop_token_source_mapped}/{len(oop_token_rows)} have S source mapping; {oop_alias_direct_dp}/{len(oop_alias_groups)} alias groups have both D and DP; {len(oop_parser_errors) - oop_error_dp_pending}/{len(oop_parser_errors)} parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.",
         f"- Pascal branch lexical audit: **{branch_audit.get('executable_branch_lines', inv.get('summary', {}).get('branch_sites_executable', 'not audited'))}** executable branch lines; **{branch_audit.get('non_executable_records_excluded', inv.get('summary', {}).get('branch_sites_non_executable_excluded', 'not audited'))}** frozen non-code branch records excluded (comments: {inv.get('summary', {}).get('branch_comment_text_exclusions', 'not categorized')}; string literals: {inv.get('summary', {}).get('branch_string_text_exclusions', 'not categorized')}); unclassified: **{branch_audit.get('unclassified_non_executable_records', 'not recorded')}**; excluded without a comment/string token: **{branch_audit.get('unverified_exclusions', 'not recorded')}**; missing executable records: **{branch_audit.get('missing_executable_records', 'not recorded')}**; duplicate locations: **{branch_audit.get('duplicate_locations', 'not recorded')}**. This is source inventory accounting, not gameplay coverage.",
         "",
         "## Per-cycle integrated replay",
