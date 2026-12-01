@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-12-01 — `OopExecute object-header, directional-entry, cursor, and empty-command branches`; source `234c8c36c8224cbe9b48bc632077c1cd20206274`  
+**Most recent focused verification:** 2026-12-01 — `OopExecute CR line accumulation, text-window/message dispatch, titles, and hyperlink continuation`; source `c3217e6a299e291a5ce1623dc1878c7f8304abeb`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **18**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **822**; explicitly excluded adapter/presentation entries: **76**.
+- Unclassified source inventory entries: **814**; explicitly excluded adapter/presentation entries: **76**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -86,7 +86,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 |---|---:|---:|---:|---:|
 | Pascal routines | 223 | 62 | 5 | 156 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 387 | 47 | 557 |
+| Pascal branch sites | 991 | 395 | 47 | 549 |
 | OOP words and aliases | 122 | 110 | 12 | 0 |
 | OOP parser error paths | 9 | 9 | 0 | 0 |
 | Serialized fields | 87 | 0 | 0 | 87 |
@@ -94,10 +94,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **822**; explicitly excluded: **76**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **814**; explicitly excluded: **76**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - E2-05 finite OOP token/error inventory: 122 token rows include 42 normalized element names, 12 explicit empty-name element exclusions, 7 colors, and 3 special #BIND selectors. All 9 OopError call sites are enumerated; 0 still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is S+D+DP+P; direct differential passed (1/1 SELF cases, 3/3 fields). This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).
 - E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): 122/122 token rows have both D and DP; 122/122 have S source mapping; 7/122 have P production-only regression evidence; 6/6 alias groups have both D and DP; 9/9 parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.
-- E2-05 OOP executable Pascal branch inventory: **170/178** source branch rows have direct-Pascal plus production-comparison evidence; 8 executable rows still lack D+DP mapping; 7 comment/string rows are excluded. A mapped row records exercised route evidence, not exhaustive truth-table coverage for every compound predicate.
+- E2-05 OOP executable Pascal branch inventory: **178/178** source branch rows have direct-Pascal plus production-comparison evidence; 0 executable rows still lack D+DP mapping; 7 comment/string rows are excluded. A mapped row records exercised route evidence, not exhaustive truth-table coverage for every compound predicate.
 - Pascal branch lexical audit: **954** executable branch lines; **37** frozen non-code branch records excluded (comments: 29; string literals: 8); unclassified: **0**; excluded without a comment/string token: **0**; missing executable records: **0**; duplicate locations: **0**. This is source inventory accounting, not gameplay coverage.
 
 ## Per-cycle integrated replay
@@ -638,5 +638,6 @@ Total unclassified source inventory entries: **822**; explicitly excluded: **76*
 - 2026-12-01 E2-05 `[OopPlaceTile / 256 inherited color bytes and placement guards]`: D+DP+S; 1/1 sessions passed; direct differential invocations 1/1 passed; 261/261 cases and 2088/2088 fields matched; runtime suite exit 0; source `b22b26eb75123eeb15237783cee5590a7dcf1226`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang not recorded; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile-differential.md).
 - 2026-12-01 E2-05 `[OopFindLabel targeted RESTART special case and recipient lock]`: D+DP+S; 1/1 sessions passed; direct differential invocations 1/1 passed; 2/2 cases and 12/12 fields matched; runtime suite exit 0; source `25956ffa005152d464d66220fb0920ece069b4be`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang Android NDK 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-restart-label-differential.md).
 - 2026-12-01 E2-05 `[OopExecute object-header, directional-entry, cursor, and empty-command branches]`: D+DP+S; 1/1 sessions passed; direct differential invocations 1/1 passed; 5/5 cases and 55/55 fields matched; runtime suite exit 0; source `234c8c36c8224cbe9b48bc632077c1cd20206274`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang Android NDK 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md).
+- 2026-12-01 E2-05 `[OopExecute CR line accumulation, text-window/message dispatch, titles, and hyperlink continuation]`: D+DP+S; 1/1 sessions passed; direct differential invocations 1/1 passed; 7/7 cases and 756/756 fields matched; runtime suite exit 0; source `c3217e6a299e291a5ce1623dc1878c7f8304abeb`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; DOSBox-X DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; NDK/Clang Android NDK 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

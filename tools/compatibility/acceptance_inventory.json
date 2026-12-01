@@ -38364,9 +38364,43 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:814",
         "source_text": "end else if OopChar = #13 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPWIN.PAS (seven OopExecute text-window cases)",
+          "tools/pascal-compat/compare-oop-text-window-dispatch.js"
+        ],
+        "verification_result": "Seven direct compiled-Pascal cases matched production across 756/756 captured fields. Cases cover the condition routes listed in the evidence record; compound-condition truth tables remain out of scope for this route mapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_window_dispatch_checks"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.out",
+          "size_bytes": 1622,
+          "sha256": "f60a7fbb78898d48a77f78eff3e000a0d20562aa0cad9224e39d0fb7937f979e",
+          "retained_in_repository": true,
+          "tested_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb",
+          "tested_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 71713,
+          "sha256": "f381311a6957fd8b310afd50e13a4e2f2d2e542b5bb39b327bcbd58b06e813b0",
+          "retained_in_repository": false,
+          "build_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 756,
+          "fields_total": 756,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
       },
       {
         "id": "E2-05-BR-OOP-0815",
@@ -38378,9 +38412,43 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:815",
         "source_text": "if textWindow.LineCount > 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPWIN.PAS (seven OopExecute text-window cases)",
+          "tools/pascal-compat/compare-oop-text-window-dispatch.js"
+        ],
+        "verification_result": "Seven direct compiled-Pascal cases matched production across 756/756 captured fields. Cases cover the condition routes listed in the evidence record; compound-condition truth tables remain out of scope for this route mapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_window_dispatch_checks"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.out",
+          "size_bytes": 1622,
+          "sha256": "f60a7fbb78898d48a77f78eff3e000a0d20562aa0cad9224e39d0fb7937f979e",
+          "retained_in_repository": true,
+          "tested_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb",
+          "tested_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 71713,
+          "sha256": "f381311a6957fd8b310afd50e13a4e2f2d2e542b5bb39b327bcbd58b06e813b0",
+          "retained_in_repository": false,
+          "build_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 756,
+          "fields_total": 756,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
       },
       {
         "id": "E2-05-BR-OOP-0817",
@@ -38569,9 +38637,43 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:831",
         "source_text": "if textWindow.LineCount > 1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPWIN.PAS (seven OopExecute text-window cases)",
+          "tools/pascal-compat/compare-oop-text-window-dispatch.js"
+        ],
+        "verification_result": "Seven direct compiled-Pascal cases matched production across 756/756 captured fields. Cases cover the condition routes listed in the evidence record; compound-condition truth tables remain out of scope for this route mapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_window_dispatch_checks"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.out",
+          "size_bytes": 1622,
+          "sha256": "f60a7fbb78898d48a77f78eff3e000a0d20562aa0cad9224e39d0fb7937f979e",
+          "retained_in_repository": true,
+          "tested_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb",
+          "tested_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 71713,
+          "sha256": "f381311a6957fd8b310afd50e13a4e2f2d2e542b5bb39b327bcbd58b06e813b0",
+          "retained_in_repository": false,
+          "build_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 756,
+          "fields_total": 756,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
       },
       {
         "id": "E2-05-BR-OOP-0834",
@@ -38583,9 +38685,43 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:834",
         "source_text": "if OopChar = '@' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPWIN.PAS (seven OopExecute text-window cases)",
+          "tools/pascal-compat/compare-oop-text-window-dispatch.js"
+        ],
+        "verification_result": "Seven direct compiled-Pascal cases matched production across 756/756 captured fields. Cases cover the condition routes listed in the evidence record; compound-condition truth tables remain out of scope for this route mapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_window_dispatch_checks"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.out",
+          "size_bytes": 1622,
+          "sha256": "f60a7fbb78898d48a77f78eff3e000a0d20562aa0cad9224e39d0fb7937f979e",
+          "retained_in_repository": true,
+          "tested_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb",
+          "tested_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 71713,
+          "sha256": "f381311a6957fd8b310afd50e13a4e2f2d2e542b5bb39b327bcbd58b06e813b0",
+          "retained_in_repository": false,
+          "build_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 756,
+          "fields_total": 756,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
       },
       {
         "id": "E2-05-BR-OOP-0838",
@@ -38597,9 +38733,43 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:838",
         "source_text": "if Length(name) = 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPWIN.PAS (seven OopExecute text-window cases)",
+          "tools/pascal-compat/compare-oop-text-window-dispatch.js"
+        ],
+        "verification_result": "Seven direct compiled-Pascal cases matched production across 756/756 captured fields. Cases cover the condition routes listed in the evidence record; compound-condition truth tables remain out of scope for this route mapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_window_dispatch_checks"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.out",
+          "size_bytes": 1622,
+          "sha256": "f60a7fbb78898d48a77f78eff3e000a0d20562aa0cad9224e39d0fb7937f979e",
+          "retained_in_repository": true,
+          "tested_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb",
+          "tested_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 71713,
+          "sha256": "f381311a6957fd8b310afd50e13a4e2f2d2e542b5bb39b327bcbd58b06e813b0",
+          "retained_in_repository": false,
+          "build_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 756,
+          "fields_total": 756,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
       },
       {
         "id": "E2-05-BR-OOP-0847",
@@ -38611,9 +38781,43 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:847",
         "source_text": "if Length(textWindow.Hyperlink) <> 0 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPWIN.PAS (seven OopExecute text-window cases)",
+          "tools/pascal-compat/compare-oop-text-window-dispatch.js"
+        ],
+        "verification_result": "Seven direct compiled-Pascal cases matched production across 756/756 captured fields. Cases cover the condition routes listed in the evidence record; compound-condition truth tables remain out of scope for this route mapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_window_dispatch_checks"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.out",
+          "size_bytes": 1622,
+          "sha256": "f60a7fbb78898d48a77f78eff3e000a0d20562aa0cad9224e39d0fb7937f979e",
+          "retained_in_repository": true,
+          "tested_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb",
+          "tested_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 71713,
+          "sha256": "f381311a6957fd8b310afd50e13a4e2f2d2e542b5bb39b327bcbd58b06e813b0",
+          "retained_in_repository": false,
+          "build_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 756,
+          "fields_total": 756,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
       },
       {
         "id": "E2-05-BR-OOP-0848",
@@ -38625,9 +38829,43 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:848",
         "source_text": "if OopSend(statId, textWindow.Hyperlink, false) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPWIN.PAS (seven OopExecute text-window cases)",
+          "tools/pascal-compat/compare-oop-text-window-dispatch.js"
+        ],
+        "verification_result": "Seven direct compiled-Pascal cases matched production across 756/756 captured fields. Cases cover the condition routes listed in the evidence record; compound-condition truth tables remain out of scope for this route mapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_window_dispatch_checks"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.out",
+          "size_bytes": 1622,
+          "sha256": "f60a7fbb78898d48a77f78eff3e000a0d20562aa0cad9224e39d0fb7937f979e",
+          "retained_in_repository": true,
+          "tested_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb",
+          "tested_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 71713,
+          "sha256": "f381311a6957fd8b310afd50e13a4e2f2d2e542b5bb39b327bcbd58b06e813b0",
+          "retained_in_repository": false,
+          "build_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 756,
+          "fields_total": 756,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
       },
       {
         "id": "E2-05-BR-OOP-0850",
@@ -38639,9 +38877,43 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:850",
         "source_text": "end else if textWindow.LineCount = 1 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPWIN.PAS (seven OopExecute text-window cases)",
+          "tools/pascal-compat/compare-oop-text-window-dispatch.js"
+        ],
+        "verification_result": "Seven direct compiled-Pascal cases matched production across 756/756 captured fields. Cases cover the condition routes listed in the evidence record; compound-condition truth tables remain out of scope for this route mapping.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_window_dispatch_checks"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.out",
+          "size_bytes": 1622,
+          "sha256": "f60a7fbb78898d48a77f78eff3e000a0d20562aa0cad9224e39d0fb7937f979e",
+          "retained_in_repository": true,
+          "tested_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb",
+          "tested_source_tree": "50034a1c175076be9c2bb1d4505fbabd49823b61"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "size_bytes": 71713,
+          "sha256": "f381311a6957fd8b310afd50e13a4e2f2d2e542b5bb39b327bcbd58b06e813b0",
+          "retained_in_repository": false,
+          "build_source_revision": "c3217e6a299e291a5ce1623dc1878c7f8304abeb"
+        },
+        "comparison_result": {
+          "result": "passed",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 756,
+          "fields_total": 756,
+          "direct_pascal": true,
+          "direct_differential": true,
+          "focused_runner_exit_code": 0,
+          "runtime_suite_exit_code": 0
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
       },
       {
         "id": "E2-05-BR-OOP-0855",
