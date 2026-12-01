@@ -50,6 +50,7 @@ param(
     [switch]$TextWindowCloseOnly,
     [switch]$BindReuseOnly,
     [switch]$BindOrderOnly,
+    [switch]$BindTailOnly,
     [switch]$BoardEdgeOnly
 )
 
@@ -99,6 +100,7 @@ $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } else { 'pascal-compat-verification' }
 if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
+if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -2557,6 +2559,65 @@ if ($BindOrderOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal, repeat-session, runtime, and D/DP #BIND FIFO-reuse comparison passed.'
+    return
+}
+
+if ($BindTailOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDTAIL.PAS') -Destination (Join-Path $stageRoot 'BINDTAIL.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine units for the focused #BIND tail-split matrix.'
+    Invoke-DosboxSession 'BINDTAIL-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    $engineLogText = [IO.File]::ReadAllText($engineLogPath)
+    if ($engineLogText -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+
+    Invoke-DosboxSession 'BINDTAIL-COMPILE' @('TPC.EXE /EBIN /UBIN BINDTAIL.PAS > BINDTAIL.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BINDTAIL.LOG'
+    $compileLogText = [IO.File]::ReadAllText($compileLogPath)
+    if ($compileLogText -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BINDTAIL compilation reported an error. See $compileLogPath."
+    }
+
+    $scenarioNames = @(26..64 | ForEach-Object { 'T{0}' -f $_ })
+    foreach ($sessionIndex in 1..2) {
+        Write-Host "Running direct Pascal #BIND tail-split matrix in fresh DOSBox-X session $sessionIndex/2."
+        $commands = [Collections.Generic.List[string]]::new()
+        foreach ($scenarioName in $scenarioNames) {
+            $commands.Add(('BIN\BINDTAIL.EXE {0}' -f $scenarioName))
+        }
+        Invoke-DosboxSession "BINDTAIL-DP-$sessionIndex" $commands.ToArray()
+        foreach ($scenarioName in $scenarioNames) {
+            $capturePath = Join-Path $stageRoot ($scenarioName + '.OUT')
+            if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+                throw "Direct Pascal BINDTAIL session $sessionIndex did not write $scenarioName.OUT."
+            }
+            Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot ("BINDTAIL{0}-{1}.OUT" -f $sessionIndex, $scenarioName)) -Force
+        }
+    }
+
+    foreach ($scenarioName in $scenarioNames) {
+        $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot ("BINDTAIL1-{0}.OUT" -f $scenarioName)))
+        $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot ("BINDTAIL2-{0}.OUT" -f $scenarioName)))
+        if ($firstRun.Length -ne $secondRun.Length -or
+            [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+            throw "Fresh direct Pascal BINDTAIL outputs differ for $scenarioName."
+        }
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-bind-tail.js' `
+            $stageRoot `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm') `
+            'repeat'
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production #BIND tail-split comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal, repeat-session, runtime, and D/DP #BIND tail-split matrix passed.'
     return
 }
 
@@ -5140,6 +5201,10 @@ try {
         (Join-Path $stageRoot 'BINDORDR.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP BIND FIFO reuse-order comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-oop-bind-tail.js' `
+        $stageRoot `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP BIND tail-split comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-slime-tick.js' `
         (Join-Path $stageRoot 'SLIMEPRB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')

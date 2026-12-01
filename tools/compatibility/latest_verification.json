@@ -20081,6 +20081,101 @@
         "clean_suite_credit": false,
         "evidence": "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.md",
         "remaining_limitation": "One controlled two-source FIFO reuse history is verified. The broader E2-06 allocation-size/free-history matrix, all selectors, repeated binds, stat removal, board cleanup, malformed script lengths, and other stat operations remain open."
+      },
+      {
+        "id": "2026-12-01-e2-06-bind-tail-matrix",
+        "date": "2026-12-01",
+        "blocker": "E2-06",
+        "routine": "OopExecute #BIND followed by AddStat allocation-size tail-split matrix",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC002",
+          "E2-06-AC004"
+        ],
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_probe": "Existing BINDTAIL.PAS request-size matrix; original GAME.PAS::AddStat and OOP.PAS::OopExecute routines remain untouched.",
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "cases_matched": 78,
+        "cases_total": 78,
+        "fields_matched": 234,
+        "fields_total": 234,
+        "fields_per_trace": 117,
+        "captured_fields_per_request": [
+          "small_source_block_reuse",
+          "signed_pointer_delta",
+          "large_source_block_reuse"
+        ],
+        "captured_behavior": "Request sizes 26-64 inclusive; size 27 reuses the large source block for the second allocation, size 63 yields +85 bytes, and size 64 yields -85 bytes.",
+        "focused_runner_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindTailOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "focused_runner_exit_code": 0,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by -BindTailOnly",
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
+          "size_bytes": 469,
+          "line_count": 39,
+          "raw_record_separator": "0D 0A",
+          "sha256": "48693F790B8B3E690F78258E4EEA65FAF14EAA0EA52C4CC5EEC0A29C6F74943F",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 230496,
+          "sha256": "E9769D8FF7A5A49F116B25863C6817A3835AE6AF28B8A98EC479EB40EFAB1C9A",
+          "fresh_production_instances_per_matrix": 1,
+          "retained": false
+        },
+        "direct_pascal_intervention": "The probe controls only deterministic scene setup and request-size inputs, invokes the original compiled AddStat and OopExecute paths, and captures reuse predicates and the relative allocation distance. Reconstructed Pascal gameplay source was not modified. The comparator uses a separate fresh production instance per matrix, calls zoo_oop_execute and zoo_stat_add, and compares semantic reuse/delta values without numeric host-pointer equality.",
+        "production_pointer_delta": "Computed by defined pointer subtraction between addresses in the same modeled heap array; no host-address identity is compared.",
+        "source_revision": "67ba3b961693b7cafec17ed5867edde7712db2e1",
+        "source_tree_sha": "0c9388c5f5e3b4e0a599e8943f89da71440b3f78",
+        "tested_worktree_note": "The focused verification used the listed harness/runner/comparator changes on top of the baseline. Gameplay implementation and reconstructed Pascal gameplay source were unchanged.",
+        "oracle_source_revision": "Untouched reconstructed Pascal sources pinned by tools/compatibility/reference_source_hashes.sha256; manifest SHA-256 E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538.",
+        "source_hashes": {
+          "tools/pascal-compat/BINDTAIL.PAS": "B4D2AD46A6580EFBB4FAE620B1B45FDA47D8B86BE568A4AD562C9666D03B1F36",
+          "tools/pascal-compat/compare-oop-bind-tail.js": "8199B07C3E65973884ED8E4226F7D68BC620B5BB853A0F810B4D5D7520B2C272",
+          "tools/pascal-compat/verify.ps1": "FCDE234FC2B83412FF5D636AEE5EE87F6BE0398DECC898B44468C49479677987",
+          "tools/runtime-compat/oop_movement.c": "C03F5E72D6C40D6EDF32F2254DF7E431AEDCAA80619C7C536F0547CAAF1BBCA3",
+          "tools/runtime-compat/verify.ps1": "DD8A8ECD33309AE7CE98581EF07CA89DD82249F05031A57593156DE293D8ECD1"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "acceptance_case_updates": [
+          {
+            "id": "E2-06-AC002",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          },
+          {
+            "id": "E2-06-AC004",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          }
+        ],
+        "acceptance_case_ids_changed": [
+          "E2-06-AC002"
+        ],
+        "acceptance_case_closures": [],
+        "new_unique_acceptance_cases": 0,
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": [],
+        "clean_suite_credit": false,
+        "unexplained_comparable_mismatches": 0,
+        "remaining_limitation": "This matrix covers request sizes 26-64 and only three allocator outcomes. Sizes 0, 1, 65-70, and 255, additional free histories, alias bytes, repeated binds, removals, and board cleanup remain mandatory. No integrated replay or clean suite credit."
       }
     ],
     "clean_verification_runs": [
@@ -20271,7 +20366,8 @@
       "2026-12-02 E2-08-AC003: extended the existing direct Scroll-touch probe to compare its full logical SoundParse queue; 2/2 routes, 522/522 queue fields, 40/40 active bytes, and repeated Pascal output matched. AC003 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
       "2026-12-02 E2-06: two fresh compiled-Pascal #BIND alias/AddStat traces were byte-identical and matched production in 344/344 fields; runtime suite passed. AC003/AC004 are partial only; no integrated fixture, clean-suite credit, or blocker closure.",
       "2026-12-02 E2-06 evidence correction: byte inspection confirms the 513-byte direct Pascal capture uses five DOS CRLF separators (0D 0A), not CRCRLF. The oracle hash and 344/344 D/DP comparison are unchanged.",
-      "2026-12-01 E2-06: the existing two-source BINDORDR FIFO-reuse fixture now compares seven stats, nine alias predicates, two replacement tiles, and 189 script-byte slots. Two fresh Turbo Pascal sessions were byte-identical; both direct traces matched production, 301/301 fields each (602/602 total), and the full runtime compatibility suite exited 0. AC003/AC004 stay partial; no integrated fixture, clean-suite, or blocker closure."
+      "2026-12-01 E2-06: the existing two-source BINDORDR FIFO-reuse fixture now compares seven stats, nine alias predicates, two replacement tiles, and 189 script-byte slots. Two fresh Turbo Pascal sessions were byte-identical; both direct traces matched production, 301/301 fields each (602/602 total), and the full runtime compatibility suite exited 0. AC003/AC004 stay partial; no integrated fixture, clean-suite, or blocker closure.",
+      "2026-12-01 E2-06-AC002/AC004: BINDTAIL request sizes 26-64 passed in two byte-identical fresh Turbo Pascal sessions and two production comparisons (78/78 matrix cases, 234/234 reuse/delta fields); runtime suite passed. AC002 is partial, AC004 remains partial; no integrated fixture, clean-suite credit, or blocker closure."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

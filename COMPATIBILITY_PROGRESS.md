@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-12-01 — `OopExecute #BIND with two-source FIFO AddStat reuse order`; source `7f328624081561993886ddb6dba312eca0e09f8f`  
+**Most recent focused verification:** 2026-12-01 — `OopExecute #BIND followed by AddStat allocation-size tail-split matrix`; source `67ba3b961693b7cafec17ed5867edde7712db2e1`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -18,7 +18,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | E2-03 | partial | 2/4 | 1 | 1 | 50.0% |
 | E2-04 | partial | 0/5 | 3 | 2 | 0.0% |
 | E2-05 | partial | 3/5 | 2 | 0 | 60.0% |
-| E2-06 | partial | 0/5 | 2 | 3 | 0.0% |
+| E2-06 | partial | 0/5 | 3 | 2 | 0.0% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
 | E2-08 | partial | 2/5 | 2 | 1 | 40.0% |
 | E2-09 | partial | 1/5 | 3 | 1 | 20.0% |
@@ -29,10 +29,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **19**; partial: **19**; pending: **16**; failing: **0**.
+- Passing/complete: **19**; partial: **20**; pending: **15**; failing: **0**.
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **16**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Acceptance cases without an evidence classification: **15**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC001, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **813**; explicitly excluded adapter/presentation entries: **76**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
@@ -531,12 +531,12 @@ Total unclassified source inventory entries: **813**; explicitly excluded: **76*
 
 - 2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.
 - 2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.
-- 2026-12-01 E2-08: direct compiled Pascal and the length-aware production parser match 31/31 SoundParse cases, including embedded NUL continuation (424 input bytes, 649 output bytes). The production runtime suite passes 5,007 deterministic parser inputs; the real #PLAY route remains 6/6 and 337/337 fields. No acceptance IDs, integrated/clean-suite credit, or blocker closure added.
 - 2026-12-01: shared LibZoo source/header built for Windows Release x64 (CTest 3/3) and Android assembleDebug (exit 0) after the SoundParse changes; no physical device/emulator smoke was performed.
 - 2026-12-02 E2-08-AC003: extended the existing direct Scroll-touch probe to compare its full logical SoundParse queue; 2/2 routes, 522/522 queue fields, 40/40 active bytes, and repeated Pascal output matched. AC003 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.
 - 2026-12-02 E2-06: two fresh compiled-Pascal #BIND alias/AddStat traces were byte-identical and matched production in 344/344 fields; runtime suite passed. AC003/AC004 are partial only; no integrated fixture, clean-suite credit, or blocker closure.
 - 2026-12-02 E2-06 evidence correction: byte inspection confirms the 513-byte direct Pascal capture uses five DOS CRLF separators (0D 0A), not CRCRLF. The oracle hash and 344/344 D/DP comparison are unchanged.
 - 2026-12-01 E2-06: the existing two-source BINDORDR FIFO-reuse fixture now compares seven stats, nine alias predicates, two replacement tiles, and 189 script-byte slots. Two fresh Turbo Pascal sessions were byte-identical; both direct traces matched production, 301/301 fields each (602/602 total), and the full runtime compatibility suite exited 0. AC003/AC004 stay partial; no integrated fixture, clean-suite, or blocker closure.
+- 2026-12-01 E2-06-AC002/AC004: BINDTAIL request sizes 26-64 passed in two byte-identical fresh Turbo Pascal sessions and two production comparisons (78/78 matrix cases, 234/234 reuse/delta fields); runtime suite passed. AC002 is partial, AC004 remains partial; no integrated fixture, clean-suite credit, or blocker closure.
 
 ## Latest E2-04 focused follow-ups
 
@@ -656,5 +656,6 @@ Total unclassified source inventory entries: **813**; explicitly excluded: **76*
 - 2026-12-02 E2-08 `[ElementScrollTouch default and @Scroll logical sound queue]`: D+DP; 3/3 sessions passed; direct differential invocations 1/1 passed; 2/2 cases and 522/522 fields matched; runtime suite exit 0; source `24b5e9ce068a9feff709741cafb91921a40aeb64`; toolchain: TP 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](not recorded).
 - 2026-12-02 E2-06 `[OopExecute #BIND alias followed by AddStat free-block reuse]`: D+DP; 2/2 sessions passed; direct differential invocations 2/2 passed; 2/2 cases and 344/344 fields matched; runtime suite exit 0; source `d8c2a3cc5c97ed7a2ecd1dc48de4942d1f778eab`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X not recorded; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.md).
 - 2026-12-01 E2-06 `[OopExecute #BIND with two-source FIFO AddStat reuse order]`: D+DP; 2/2 sessions passed; direct differential invocations 2/2 passed; 2/2 cases and 602/602 fields matched; runtime suite exit 0; source `7f328624081561993886ddb6dba312eca0e09f8f`; toolchain: TP 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-06-bind-order.md).
+- 2026-12-01 E2-06 `[OopExecute #BIND followed by AddStat allocation-size tail-split matrix]`: D+DP; 2/2 sessions passed; direct differential invocations 2/2 passed; 78/78 cases and 234/234 fields matched; runtime suite exit 0; source `67ba3b961693b7cafec17ed5867edde7712db2e1`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](not recorded).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

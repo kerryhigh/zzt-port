@@ -171,6 +171,11 @@ static int16_t oop_bind_alias_reuse_outputs[OOP_BIND_ALIAS_REUSE_STRIDE];
 #define OOP_BIND_ORDER_DATA_BYTES 27
 #define OOP_BIND_ORDER_STRIDE (1 + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_STAT_FIELDS) + OOP_BIND_ORDER_ALIAS_FIELDS + OOP_BIND_ORDER_TILE_FIELDS + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_DATA_BYTES))
 static int16_t oop_bind_order_outputs[OOP_BIND_ORDER_STRIDE];
+#define OOP_BIND_TAIL_FIRST_SIZE 26
+#define OOP_BIND_TAIL_LAST_SIZE 64
+#define OOP_BIND_TAIL_CASE_COUNT (OOP_BIND_TAIL_LAST_SIZE - OOP_BIND_TAIL_FIRST_SIZE + 1)
+#define OOP_BIND_TAIL_FIELDS 4
+static int32_t oop_bind_tail_outputs[OOP_BIND_TAIL_CASE_COUNT * OOP_BIND_TAIL_FIELDS];
 #define SCROLL_WINDOW_CELL_CAPACITY 8192
 #define SCROLL_WINDOW_CELL_STRIDE (2 + (SCROLL_WINDOW_CELL_CAPACITY * 4))
 static int16_t scroll_window_cell_outputs[2 * SCROLL_WINDOW_CELL_STRIDE];
@@ -6747,7 +6752,7 @@ static int32_t check_oop_bind_tail_case(uint32_t request_size) {
 	state.board.stats[1].data_len = (int16_t) (sizeof(small_source) - 1);
 	state.board.stats[1].data_in_heap = true;
 	state.board.stats[1].data_heap_offset = small_offset;
-	state.board.stats[2].x = 12;
+	state.board.stats[2].x = 11;
 	state.board.stats[2].y = 10;
 	state.board.stats[2].data = zoo_board_data_heap_alloc(&state.board,
 		(uint32_t) (sizeof(large_source) - 1), &large_offset);
@@ -6756,7 +6761,7 @@ static int32_t check_oop_bind_tail_case(uint32_t request_size) {
 	state.board.stats[2].data_len = (int16_t) (sizeof(large_source) - 1);
 	state.board.stats[2].data_in_heap = true;
 	state.board.stats[2].data_heap_offset = large_offset;
-	state.board.stats[3].x = 11;
+	state.board.stats[3].x = 12;
 	state.board.stats[3].y = 10;
 	state.board.stats[3].data = zoo_board_data_heap_alloc(&state.board,
 		(uint32_t) (sizeof(target_source) - 1), &target_offset);
@@ -6807,6 +6812,13 @@ static int32_t check_oop_bind_tail_case(uint32_t request_size) {
 		!= expected_tail_reuse) return 6;
 	if ((second_data == state.board.data_heap + large_offset)
 		!= expected_large_block_reuse) return 7;
+	{
+		uint32_t output_index = (request_size - OOP_BIND_TAIL_FIRST_SIZE) * OOP_BIND_TAIL_FIELDS;
+		oop_bind_tail_outputs[output_index] = (int32_t) request_size;
+		oop_bind_tail_outputs[output_index + 1] = first_data == state.board.data_heap + small_offset;
+		oop_bind_tail_outputs[output_index + 2] = (int32_t) (second_data - first_data);
+		oop_bind_tail_outputs[output_index + 3] = second_data == state.board.data_heap + large_offset;
+	}
 	return 0;
 }
 
@@ -7065,7 +7077,8 @@ int32_t run_oop_bind_reuse_addstat_checks(void) {
 		if ((uint8_t) state.board.stats[4].data[0] != expected_small_byte) return 32;
 		if ((uint8_t) state.board.stats[5].data[0] != expected_large_byte) return 33;
 	}
-	for (uint32_t request_size = 26; request_size <= 64; request_size++) {
+	memset(oop_bind_tail_outputs, 0, sizeof(oop_bind_tail_outputs));
+	for (uint32_t request_size = OOP_BIND_TAIL_FIRST_SIZE; request_size <= OOP_BIND_TAIL_LAST_SIZE; request_size++) {
 		int32_t result = check_oop_bind_tail_case(request_size);
 		if (result != 0) return 1000 + (int32_t) request_size * 10 + result;
 	}
@@ -7078,6 +7091,10 @@ int32_t oop_bind_alias_reuse_output_ptr(void) {
 
 int32_t oop_bind_order_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_bind_order_outputs;
+}
+
+int32_t oop_bind_tail_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_tail_outputs;
 }
 
 int32_t run_oop_bind_alias_reuse_capture_checks(void) {

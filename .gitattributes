@@ -42,3 +42,4 @@ tools/compatibility/evidence/2026-12-01-e2-08-key-touch-sound.out -text whitespa
 tools/compatibility/evidence/2026-12-02-e2-08-scroll-touch-sound.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out -text whitespace=cr-at-eol
