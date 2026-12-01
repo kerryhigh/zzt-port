@@ -11,6 +11,14 @@
 > The prior rows and results below document what was tested at that checkpoint,
 > not current P-only status.
 
+> **Follow-up correction (2026-12-01):** A direct two-checkpoint
+> `#ZAP`/`#RESTORE` differential now confirms that one `#ZAP FOO` call changes
+> only the first matching marker in the current object, while `#RESTORE FOO`
+> restores all matching apostrophe lines. The prior production-only test saw
+> only its final state and overstated the number of labels changed by `#ZAP`.
+> Use the [direct ZAP/RESTORE evidence](2026-12-01-e2-05-oop-zap-restore-differential.md)
+> for current behavior and counts.
+
 ## Scope and result
 
 The literal `#IF ... THEN` separator now has a direct compiled-Pascal probe
