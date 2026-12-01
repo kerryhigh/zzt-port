@@ -1950,7 +1950,7 @@
         "unclassified_executable_OOP_branch_rows": 162,
         "row_outputs": "tools/compatibility/acceptance_inventory.json source_inventory"
       },
-      "verification_result": "Partial. Existing direct Pascal and production probes cover the listed parser input counts and selected command/state paths. The full per-command cursor/state matrix and combined parser/lock/recursion/termination cases remain incomplete; 162 executable OOP source branch rows remain unclassified after mapping the 15 direction-parser branches.",
+      "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1987,7 +1987,7 @@
         "cases_matched": 6,
         "numeric_fields_matched": 66
       },
-      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain available. Direct command/alias dispatch now covers all 122 frozen token rows with S+D+DP, including the formerly missing #THROWSTAR row. Existing tests were retained; missing rows were added without copying passing probes. The full OOP branch and interaction matrix remains open under AC002; 162 executable OOP branch rows remain unclassified after mapping the 15 direction-parser branches.",
+      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain; direct coverage was added only for previously missing routes. All 178 executable OOP branch sites now have D+DP route mappings, but broader parser interactions and state matrices remain under AC002.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2043,8 +2043,8 @@
       "blocker": "E2-05",
       "kind": "acceptance_requirement",
       "requirement": "100% of the source command/alias dispatch inventory has direct Pascal coverage and a production comparison; all source-defined error/edge paths are represented; no unclassified command remains.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:180",
-      "status": "partial",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:236",
+      "status": "complete",
       "evidence_class": "S+D+DP",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
@@ -2060,11 +2060,12 @@
         "token_rows_with_D_DP": "122/122",
         "alias_groups_with_D_DP": "6/6",
         "OopError_paths_with_D_DP": "9/9",
-        "OOP_branch_rows_with_D_DP": "16/185",
-        "executable_branch_rows_unclassified": 162,
-        "non_executable_text_rows_excluded": 7
+        "OOP_branch_rows_with_D_DP": "178/185",
+        "executable_branch_rows_unclassified": 0,
+        "non_executable_text_rows_excluded": 7,
+        "executable_branch_rows_with_D_DP": 178
       },
-      "verification_result": "Partial. All frozen token, alias, and OopError rows have direct Pascal and production-comparison evidence, but the OOP branch audit shows only 16/185 branch rows with D+DP and 162 executable rows unclassified; seven comment/string records are excluded. The 100% source-defined error/edge pass gate is not yet met.",
+      "verification_result": "Complete 2026-12-01. The audited source inventory has 122/122 token rows, 6/6 alias groups, 9/9 OopError paths, and all 178 executable OOP branch sites with direct Pascal and production-comparison route evidence; seven comment/string records are explicitly excluded. The updated Pascal-runner audit fails if executable branch coverage or its fixture/oracle/evidence mappings regress. Existing D+DP evidence is reused, including the final eight text-window routes. AC002/AC003 still own full state matrices and compound command interactions; E2-05 remains open.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -2077,7 +2078,8 @@
         "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md",
         "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md",
         "tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md",
-        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md"
       ]
     },
     {

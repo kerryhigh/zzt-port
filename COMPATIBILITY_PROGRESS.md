@@ -17,7 +17,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | E2-02 | partial | 0/5 | 5 | 0 | 0.0% |
 | E2-03 | partial | 2/4 | 1 | 1 | 50.0% |
 | E2-04 | partial | 0/5 | 3 | 2 | 0.0% |
-| E2-05 | partial | 2/5 | 3 | 0 | 40.0% |
+| E2-05 | partial | 3/5 | 2 | 0 | 60.0% |
 | E2-06 | open | 0/5 | 0 | 5 | 0.0% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
 | E2-08 | partial | 2/5 | 2 | 1 | 40.0% |
@@ -29,7 +29,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **18**; partial: **18**; pending: **18**; failing: **0**.
+- Passing/complete: **19**; partial: **17**; pending: **18**; failing: **0**.
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **18**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
@@ -412,7 +412,7 @@ Total unclassified source inventory entries: **814**; explicitly excluded: **76*
 - Latest integrated Pascal differential `E2-10-F10`: exit 0; 24015 snapshot fields, 0 logical sound events, 29 ordered playfield cell writes, 610/610 generated-save stable bytes, and 858/858 loaded-file round-trip stable bytes matched.
 - Toolchain: Borland Turbo Pascal 5.5 (TPC.EXE and TURBO.TPL; excluded from repository); DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; external tool, not redistributed.
 - Platform build toolchains: Windows: Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, x64; CTest 3/3 passed on current shared-engine source; Android: Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64.
-- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `87f4e0fd321018fc5b9747a3f00cef3a22707953`; published GitHub mirror: [`92219294314af96b8f6f28d03afc28d4da76eef3`](https://github.com/kerryhigh/zzt-port/commit/92219294314af96b8f6f28d03afc28d4da76eef3).
+- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `87f4e0fd321018fc5b9747a3f00cef3a22707953`; published GitHub mirror: [`1292ed8a4546d54e4486fb826a5cd47e2b5c3348`](https://github.com/kerryhigh/zzt-port/commit/1292ed8a4546d54e4486fb826a5cd47e2b5c3348).
 - Last completed full Pascal suite exit code: 0; command recorded: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0`.
 - Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).
 
@@ -524,7 +524,6 @@ Total unclassified source inventory entries: **814**; explicitly excluded: **76*
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-01 E2-05: mapped 49 frozen OOP command-dispatch and internal branch rows to already-passing direct Pascal/production evidence. 77/178 executable OOP branch rows now have D+DP route evidence; 101 remain without it. This metadata-only cross-reference added zero probe sessions, differential invocations, integrated fixtures, acceptance cases, or blocker closures. E2-05 remains open. Published as GitHub mirror 8a1cc0261c3175465d66c089103abde101010d24 in kerryhigh/zzt-port; fetch verified all five changed blobs and the exact local tree.
 - 2026-12-01 E2-05: mapped 68 frozen OOP subroutine and interpreter branch rows from prior direct Pascal/production evidence; 145/178 executable OOP branch rows now have D+DP route evidence and 33 remain without it. Pinned OOPANY and BINDPROBE direct outputs. No Pascal sessions, differential invocations, integrated fixtures, acceptance closures, or clean-suite credit. E2-05 remains open. Published exact-tree mirror 9846ed52cc1d5cd4b5c04efc7461b4c2dadc311b on kerryhigh/zzt-port main; fetched all eight changed blobs through the GitHub integration.
 - 2026-12-01 E2-05: mapped six additional OOP color-search and interpreter entry branches from existing direct Pascal/production evidence. The branch-map note now covers 74 frozen rows; cumulative OOP branch D+DP route evidence is 151/178, with 27 pending. No probes, differential invocations, fixtures, acceptance closures, or clean-suite credit. Published exact-tree mirror 8234528b39bef4d44128f210b612cffd38dcbf02 on kerryhigh/zzt-port main; GitHub connector confirmed five changed blobs.
 - 2026-12-01 E2-05: mapped five more OopExecute routes from existing OOPCHAR and OOPFLOW direct Pascal/production outputs. The shared branch-map note now has 79 rows; cumulative D+DP route evidence is 156/178 OOP branches, with 22 pending. No new probe, comparison, fixture, acceptance closure, or clean-suite credit. Published exact-tree mirror 1f19859cfe0275afaffb0644ed67b7e50c9b1f7f on kerryhigh/zzt-port main; all five changed blobs fetched and SHA-verified through the GitHub integration.
@@ -532,6 +531,7 @@ Total unclassified source inventory entries: **814**; explicitly excluded: **76*
 - 2026-12-01 E2-05 OopFindLabel targeted RESTART: a fresh direct Turbo Pascal probe and real production zoo_oop_send capture matched 2/2 cases and 12/12 fields for unlocked and locked target outcomes. Mapped frozen branch E2-05-BR-OOP-0289; executable branch routes with D+DP are now 161/178, with 17 pending. Runtime suite exited 0. No new acceptance case, integrated fixture, clean-suite, or blocker closure; E2-05 remains open.
 - 2026-12-01 E2-05 OopExecute script entry: one fresh direct Turbo Pascal probe and one production differential matched 5/5 cases and 55/55 fields. Mapped nine frozen branch rows; executable OOP D+DP route evidence is now 170/178, with 8 pending. Runtime suite exited 0. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit; E2-05 remains open.
 - 2026-12-01 E2-05 OOP text-window dispatch: a fresh direct Turbo Pascal probe and production differential matched 7/7 cases and 756/756 fields; mapped eight frozen OOP branch rows. Runtime suite exited 0; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. Published in the ordered eight-checkpoint sync to kerryhigh/zzt-port main as 92219294314af96b8f6f28d03afc28d4da76eef3; remote tree and changed blob SHAs match local, and the pinned evidence was fetched through GitHub. E2-05 remains open.
+- 2026-12-01 E2-05 AC005: closed the finite OOP source-route gate after the updated audit passed: 122/122 token rows, 6/6 alias groups, 9/9 OopError paths, and 178/178 executable branch sites with D+DP; seven comment/string records are excluded. Reused direct Pascal/production evidence, including the OOPWIN probe; no new Pascal sessions, differential invocations, fixtures, or release-blocker closure. AC002/AC003 remain partial and E2-05 remains open. Evidence: tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md.
 
 ## Latest E2-04 focused follow-ups
 

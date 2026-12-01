@@ -9,8 +9,10 @@ direct-Pascal/production comparison added four `OopPlaceTile` color branches;
 that run and its intervention are recorded in the [dedicated evidence note](2026-12-01-e2-05-oop-place-tile-differential.md). A subsequent `OopSend`
 differential maps the targeted `RESTART` message route at `OOP.PAS:289` and
 its setup in the [focused evidence note](2026-12-01-e2-05-oop-restart-label-differential.md). A new direct OopExecute probe contributes nine script-entry routes in the [focused script-entry evidence note](2026-12-01-e2-05-oop-script-entry-differential.md).
-No acceptance case, integrated replay fixture, or blocker closure was added.
-The inventory revision and its branch IDs are unchanged.
+The subsequent [text-window dispatch probe](2026-12-01-e2-05-oop-text-window-dispatch.md)
+maps the final eight executable routes at `OOP.PAS:814-851`. The frozen
+inventory revision and all acceptance IDs remain unchanged; AC005 now passes,
+while AC002, AC003, and the E2-05 blocker remain open.
 
 The source map uses the untouched reconstructed `OOP.PAS` at SHA-256
 `d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50` and the
@@ -91,8 +93,10 @@ target retries, dynamic tile placement, blocked `#PUT`, implicit label sends,
 and the controlled `#SHOOT` harness.
 
 The production-capture hashes for the original 79 mapped rows come from earlier
-recorded builds. The OopPlaceTile, targeted RESTART, and script-entry
+recorded builds. The OopPlaceTile, targeted RESTART, script-entry, and text-window
 production captures were built and compared in later focused runs. No reference
-gameplay semantics or oracle outputs were changed. No clean full verification
-suite or E2-10 replay was run for this branch-map extension. E2-05 remains open;
-8 OOP branch rows still lack direct-differential route evidence.
+gameplay semantics or oracle outputs were changed. The inventory audit now
+confirms D+DP route evidence on all 178 executable OOP branch rows; its seven
+comment/string exclusions are explicit. This route map does not prove every
+compound-predicate outcome or command interaction, which remain AC002/AC003 work.
+No clean full verification suite or new E2-10 replay was run for this extension.

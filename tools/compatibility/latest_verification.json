@@ -7063,7 +7063,7 @@
         "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
       ]
     },
-    "published_revision": "92219294314af96b8f6f28d03afc28d4da76eef3",
+    "published_revision": "1292ed8a4546d54e4486fb826a5cd47e2b5c3348",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -19096,7 +19096,8 @@
       "2026-12-01 E2-05 OopPlaceTile: one fresh direct Turbo Pascal probe and one production differential passed, matching 261/261 cases and 2,088/2,088 fields. Mapped four frozen OOP branch rows; executable branch D+DP routes are now 160/178, with 18 pending. Runtime suite exited 0. No top-level acceptance case, E2-10 fixture, clean-suite, or blocker closure credit; E2-05 remains open.",
       "2026-12-01 E2-05 OopFindLabel targeted RESTART: a fresh direct Turbo Pascal probe and real production zoo_oop_send capture matched 2/2 cases and 12/12 fields for unlocked and locked target outcomes. Mapped frozen branch E2-05-BR-OOP-0289; executable branch routes with D+DP are now 161/178, with 17 pending. Runtime suite exited 0. No new acceptance case, integrated fixture, clean-suite, or blocker closure; E2-05 remains open.",
       "2026-12-01 E2-05 OopExecute script entry: one fresh direct Turbo Pascal probe and one production differential matched 5/5 cases and 55/55 fields. Mapped nine frozen branch rows; executable OOP D+DP route evidence is now 170/178, with 8 pending. Runtime suite exited 0. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit; E2-05 remains open.",
-      "2026-12-01 E2-05 OOP text-window dispatch: a fresh direct Turbo Pascal probe and production differential matched 7/7 cases and 756/756 fields; mapped eight frozen OOP branch rows. Runtime suite exited 0; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. Published in the ordered eight-checkpoint sync to kerryhigh/zzt-port main as 92219294314af96b8f6f28d03afc28d4da76eef3; remote tree and changed blob SHAs match local, and the pinned evidence was fetched through GitHub. E2-05 remains open."
+      "2026-12-01 E2-05 OOP text-window dispatch: a fresh direct Turbo Pascal probe and production differential matched 7/7 cases and 756/756 fields; mapped eight frozen OOP branch rows. Runtime suite exited 0; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit. Published in the ordered eight-checkpoint sync to kerryhigh/zzt-port main as 92219294314af96b8f6f28d03afc28d4da76eef3; remote tree and changed blob SHAs match local, and the pinned evidence was fetched through GitHub. E2-05 remains open.",
+      "2026-12-01 E2-05 AC005: closed the finite OOP source-route gate after the updated audit passed: 122/122 token rows, 6/6 alias groups, 9/9 OopError paths, and 178/178 executable branch sites with D+DP; seven comment/string records are excluded. Reused direct Pascal/production evidence, including the OOPWIN probe; no new Pascal sessions, differential invocations, fixtures, or release-blocker closure. AC002/AC003 remain partial and E2-05 remains open. Evidence: tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -20659,8 +20660,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "4b05588c9df82c2649e4c95f04b3d08ab9a6b39a",
-    "remote_parent": "15a79d88932479ed567cea7f0e497684f267d4ac",
+    "published_tree_sha": "a61a135ffad852c48ec4003f2bfa6cad9c355ee8",
+    "remote_parent": "75ab5e77b8cc7bd65adb45cd848c57fe9e794955",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -20814,8 +20815,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "cb63e2a503c480c168ca12e11fcd09ce197a9503",
-    "publication_method": "Mirrored the ordered local commit chain through the connected @GitHub integration using create_blob/create_tree/create_commit and expected-head non-force updates; every remote tree matched its exact local Git tree, every changed blob creation returned the matching local SHA, and the final evidence file and progress report were fetched from main.",
+    "published_local_source_commit": "c82a55a3ca2e339bd7c0eab8c14291ad7ff72f2a",
+    "publication_method": "Published exact-tree local checkpoint through the connected @GitHub integration with create_blob/create_tree/create_commit and expected-head non-force update_ref; remote tree matched the local tree and the remote commit was fetched.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -20951,17 +20952,18 @@
       "integrated_fixture_fields_matched": 41904,
       "acceptance_cases_closed": [
         "E2-05-AC001",
-        "E2-05-AC004"
+        "E2-05-AC004",
+        "E2-05-AC005"
       ],
-      "acceptance_case_closures": 2,
+      "acceptance_case_closures": 3,
       "new_acceptance_cases": 0,
       "integrated_fixture_credit_added": 0,
       "release_blockers_closed": 0,
-      "root_source_revision": "ebcfa2f9526ff58afed831da8b7223ed20ba7666",
-      "root_source_tree": "3ab9f3d1833b442ddc9a0ce726e5583a54b79192",
-      "published_revision": "98c4a1945cae86995b6a514bf618d017ba12ba2d",
-      "published_tree": "3ab9f3d1833b442ddc9a0ce726e5583a54b79192",
-      "published_parent": "3ae2672878a7f7e321148eb87e6d1a3ed0220222",
+      "root_source_revision": "c82a55a3ca2e339bd7c0eab8c14291ad7ff72f2a",
+      "root_source_tree": "a61a135ffad852c48ec4003f2bfa6cad9c355ee8",
+      "published_revision": "1292ed8a4546d54e4486fb826a5cd47e2b5c3348",
+      "published_tree": "a61a135ffad852c48ec4003f2bfa6cad9c355ee8",
+      "published_parent": "75ab5e77b8cc7bd65adb45cd848c57fe9e794955",
       "audit_script_sha256": "602e2ac4c525ee2c1cc696574f77e3ca91b357ed3b21e3e367ca342332192e80",
       "pascal_runner_sha256": "4da6662291cdba4f946b8e3200a87b0214d0b4dbb550c8d7bcc87c0e3b091312",
       "direct_pascal_output": {
@@ -20979,25 +20981,36 @@
         "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md",
         "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md",
         "tools/compatibility/evidence/2026-11-25-e2-10-object-stat-order.md",
-        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md"
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
       ],
       "acceptance_case_status": {
         "complete": [
           "E2-05-AC001",
-          "E2-05-AC004"
+          "E2-05-AC004",
+          "E2-05-AC005"
         ],
         "partial": [
           "E2-05-AC002",
-          "E2-05-AC003",
-          "E2-05-AC005"
+          "E2-05-AC003"
         ],
         "pending": []
       },
       "oop_branch_inventory": {
         "total_rows": 185,
-        "rows_with_D_DP": 16,
-        "executable_rows_unclassified": 162,
+        "rows_with_D_DP": 178,
+        "executable_rows_unclassified": 0,
         "non_executable_comment_or_string_rows": 7
+      },
+      "branch_coverage_audit": {
+        "command": "python tools/compatibility/audit_oop_dispatch_inventory.py",
+        "exit_code": 0,
+        "executable_branch_rows": 178,
+        "executable_branch_rows_with_D_DP": 178,
+        "non_executable_rows_excluded": 7,
+        "audit_script_sha256": "c9b1422031e0a6e2c1103d929e6885f70c874c86e58df167c466e72c4b84bdb8",
+        "source_revision": "c82a55a3ca2e339bd7c0eab8c14291ad7ff72f2a",
+        "source_tree_sha": "a61a135ffad852c48ec4003f2bfa6cad9c355ee8"
       }
     },
     "e2_05_oop_direction_branch_map": {
@@ -21741,6 +21754,40 @@
       "source_tree_sha": "10738741aad49811101e0b9bd712a81522efb16a",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md",
       "updater": "tools/compatibility/apply_oop_existing_subroutine_branch_map.py"
+    },
+    "e2_05_oop_branch_coverage_gate": {
+      "id": "2026-12-01-e2-05-oop-branch-coverage-gate",
+      "date": "2026-12-01",
+      "result": "passed",
+      "blocker": "E2-05",
+      "acceptance_case_closed": "E2-05-AC005",
+      "acceptance_case_closures": 1,
+      "new_acceptance_cases": 0,
+      "release_blockers_closed": 0,
+      "audit_command": "python tools/compatibility/audit_oop_dispatch_inventory.py",
+      "audit_exit_code": 0,
+      "branch_counts": {
+        "OOP_branch_records": 185,
+        "executable_rows": 178,
+        "executable_rows_with_D_DP": 178,
+        "unclassified_executable_rows": 0,
+        "explicit_comment_string_exclusions": 7
+      },
+      "source_dispatch_counts": {
+        "tokens_with_D_DP": "122/122",
+        "alias_groups_with_D_DP": "6/6",
+        "OopError_paths_with_D_DP": "9/9"
+      },
+      "direct_pascal_sessions_added": 0,
+      "direct_differential_comparisons_added": 0,
+      "integrated_fixture_credit_added": 0,
+      "evidence": [
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md",
+        "tools/compatibility/evidence/2026-12-01-e2-05-oop-text-window-dispatch.md"
+      ],
+      "audit_code_local_commit": "c82a55a3ca2e339bd7c0eab8c14291ad7ff72f2a",
+      "audit_code_local_tree": "a61a135ffad852c48ec4003f2bfa6cad9c355ee8",
+      "audit_code_published_commit": "1292ed8a4546d54e4486fb826a5cd47e2b5c3348"
     }
   }
 }
