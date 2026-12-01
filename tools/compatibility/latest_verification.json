@@ -6905,7 +6905,8 @@
     },
     "sound_timer_differential": {
       "acceptance_cases": [
-        "E2-07-AC004"
+        "E2-07-AC004",
+        "E2-08-AC003"
       ],
       "evidence_class": "D+DP",
       "result": "passed",
@@ -6915,15 +6916,22 @@
       ],
       "probe": "tools/pascal-compat/SOUNDTIK.PAS",
       "production_comparator": "tools/pascal-compat/compare-sound-tick.js",
-      "production_capture": "tools/runtime-compat/sound_tick.c::sound_tick_state_output_ptr",
-      "cases_configured": 8,
-      "cases_matched": 8,
-      "state_fields_compared": 24,
+      "production_capture": {
+        "path": "build/runtime-compatibility/sound_tick.wasm",
+        "bytes": 10890,
+        "sha256": "BF310ADD3962152F42F5216AF818FE7DB81280205184DDF141C3CE7B87FC6ADE",
+        "retained": false
+      },
+      "cases_configured": 10,
+      "cases_matched": 10,
+      "state_fields_compared": 50,
       "state_field_differences": 0,
       "compared_fields": [
         "SoundBufferPos (Pascal 1-based; production normalized from zero-based)",
         "SoundDurationCounter",
-        "SoundIsPlaying"
+        "SoundIsPlaying",
+        "SoundBuffer length",
+        "SoundBuffer final byte"
       ],
       "timer_ticks_are_control_inputs": [
         1,
@@ -6933,9 +6941,11 @@
         2,
         1,
         256,
-        257
+        257,
+        127,
+        128
       ],
-      "timer_tick_note": "Pascal TimerTicks records the controlled SoundProbeTick invocations; the platform-independent sound state comparison does not equate these to a DOS PIT count.",
+      "timer_tick_note": "Pascal TimerTicks records controlled SoundProbeTick invocations; production receives the same number of zoo_sound_tick calls. PIT counts and hardware sound output are not compared.",
       "checkpoints": [
         {
           "id": "single",
@@ -6943,11 +6953,15 @@
           "pascal": [
             1,
             0,
+            0,
+            1,
             0
           ],
           "production_zero_based": [
             0,
             0,
+            0,
+            1,
             0
           ]
         },
@@ -6957,12 +6971,16 @@
           "pascal": [
             3,
             1,
-            1
+            1,
+            3,
+            64
           ],
           "production_zero_based": [
             2,
             1,
-            1
+            1,
+            3,
+            64
           ]
         },
         {
@@ -6971,12 +6989,16 @@
           "pascal": [
             3,
             0,
-            0
+            0,
+            3,
+            64
           ],
           "production_zero_based": [
             2,
             0,
-            0
+            0,
+            3,
+            64
           ]
         },
         {
@@ -6985,11 +7007,15 @@
           "pascal": [
             3,
             1,
+            1,
+            2,
             1
           ],
           "production_zero_based": [
             2,
             1,
+            1,
+            2,
             1
           ]
         },
@@ -6999,12 +7025,16 @@
           "pascal": [
             3,
             0,
-            0
+            0,
+            2,
+            1
           ],
           "production_zero_based": [
             2,
             0,
-            0
+            0,
+            2,
+            1
           ]
         },
         {
@@ -7013,11 +7043,15 @@
           "pascal": [
             3,
             0,
+            1,
+            4,
             1
           ],
           "production_zero_based": [
             2,
             0,
+            1,
+            4,
             1
           ]
         },
@@ -7027,11 +7061,15 @@
           "pascal": [
             3,
             1,
+            1,
+            4,
             1
           ],
           "production_zero_based": [
             2,
             1,
+            1,
+            4,
             1
           ]
         },
@@ -7041,29 +7079,105 @@
           "pascal": [
             5,
             1,
+            1,
+            4,
             1
           ],
           "production_zero_based": [
             4,
             1,
+            1,
+            4,
             1
+          ]
+        },
+        {
+          "id": "parse-255-before-tail",
+          "timer_ticks": 127,
+          "pascal": [
+            255,
+            1,
+            1,
+            255,
+            48
+          ],
+          "production_zero_based": [
+            254,
+            1,
+            1,
+            255,
+            48
+          ]
+        },
+        {
+          "id": "parse-255-lone-tail",
+          "timer_ticks": 128,
+          "pascal": [
+            255,
+            0,
+            0,
+            255,
+            48
+          ],
+          "production_zero_based": [
+            254,
+            0,
+            0,
+            255,
+            48
           ]
         }
       ],
       "oracle_output": {
-        "path": "build/pascal-compat-verification/SOUNDTIK.OUT",
-        "size_bytes": 155,
-        "sha256": "7472646541EC6092E763781513B00991BB7956E18F3A2F1053DD12D1BAA2E10C",
-        "retained_in_repository": false
+        "path": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.out",
+        "bytes": 261,
+        "sha256": "9E9049C01FB45D71EB17C8DB2CB67BEF8EF44BDBF9F2DA0C8548C15DB3147285",
+        "retained_in_repository": true,
+        "staged_generated_bytes": 271,
+        "staged_generated_sha256": "6A08A2B52F5E8217B16F93F01D5FD0466FFA5DA5DF261ADC6C625A042EFB9D67"
       },
       "oracle_interventions": [
-        "A staged verifier copy removes only the interrupt directive from SoundTimerHandler and adds SoundProbeTick as a deterministic wrapper that calls the original handler body.",
-        "The compiled Pascal SOUNDTIK.PAS fixture supplies fixed sound patterns and calls the wrapper a fixed number of times; no reference gameplay code is modified.",
-        "Production calls the shared zoo_sound_tick routine and captures buffer position, duration counter, and playing state after corresponding logical steps.",
-        "The comparator normalizes only the different Pascal and LibZoo buffer-cursor origin; TimerTicks is documented as a control count and is not claimed as a production state match."
-      ]
+        "In a disposable staged copy, remove only the interrupt directive from SoundTimerHandler, expose SoundProbeTick as a wrapper around the original handler body, and remove the unit initializer's SetIntVec call so the test does not replace DOSBox's timer vector.",
+        "SOUNDTIK.PAS supplies fixed input and calls; original SoundParse, SoundQueue, and SoundTimerHandler operations are otherwise unchanged.",
+        "Production calls zoo_sound_parse_n, zoo_sound_queue, and zoo_sound_tick with matching fixed input and logical-call counts.",
+        "The comparator normalizes only Pascal's one-based versus production's zero-based buffer cursor."
+      ],
+      "date": "2026-12-01",
+      "direct_pascal_sessions": 1,
+      "direct_differential_comparisons": 1,
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (also invoked by -SoundTickOnly)",
+      "runtime_suite_exit_code": 0,
+      "source_revision": "0c6b80b1c60797c44833442f9bebdfe38349cfda",
+      "source_tree_sha": "ab7489777ddd1e70d28ae79d858da14b8c95bcdf",
+      "oracle_source_revision": "0c6b80b1c60797c44833442f9bebdfe38349cfda",
+      "oracle_source_tree_sha": "ab7489777ddd1e70d28ae79d858da14b8c95bcdf",
+      "source_hashes": {
+        "reference_SOUNDS_PAS": "9A24453F13EA86CF832719F204BEF135B41A0FD6FED4C1D80657551516406378",
+        "SOUNDTIK_PAS": "CBFF09F9D21AC932B42C67579433962E1B60869D45F4D83BE1D1C26E6B42158E",
+        "compare_sound_tick_js": "43CDA5FE9570BDDDC1C1B86C19D95AB207B146024506FDB219FAA4C90ED74713",
+        "zoo_h": "AEE52A4243BE28733AE54177AEBDFBBF5F793116EA7D411CD18A05AEADBF8BB0",
+        "zoo_sound_c": "3F5839A2D70E31A0C3684100F396A19168086B97EE9DA97C9FAF16E1312FB5BA",
+        "sound_tick_c": "2457ECDD65AF77A3AC9C34C532CC51700412614326A7D4E79EE583F83E3E9BCA",
+        "verifier_ps1": "C02B10A6034E2870A684172F36C5AECDB1A508688399DFA242C64CBA3E97ACF4",
+        "runtime_run_js": "B7E2B38E2FADE6CDBA36B5DF49C14647BBD0B2F2CFEBBB0952DCFF9105C45EF0"
+      },
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "DOSBox-X file version 2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "Python 3.13.7",
+        "android_ndk": "27.2.12479018; Clang 18.0.3"
+      },
+      "acceptance_status_changed": false,
+      "acceptance_case_closures": 0,
+      "new_unique_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
+      "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "1292ed8a4546d54e4486fb826a5cd47e2b5c3348",
+    "published_revision": "489e25106e98e566a83cf1e1dc6f12b55a6826a2",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -19333,6 +19447,63 @@
         "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md",
         "fields_matched": 680,
         "fields_total": 680
+      },
+      {
+        "id": "2026-12-01-e2-08-sound-parse-timer-boundary",
+        "date": "2026-12-01",
+        "blocker": "E2-08",
+        "routine": "SoundParse -> SoundQueue -> SoundTimerHandler 255-byte lone-tail boundary",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "evidence_class": "D+DP",
+        "related_acceptance_cases": [
+          "E2-08-AC003",
+          "E2-07-AC004"
+        ],
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "tools/pascal-compat/SOUNDTIK.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 10,
+        "cases_total": 10,
+        "fields_matched": 50,
+        "fields_total": 50,
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by -SoundTickOnly",
+        "runtime_suite_exit_code": 0,
+        "direct_pascal_intervention": "A disposable staged SOUNDS.PAS copy removes the interrupt directive, adds SoundProbeTick around the untouched handler body, and removes SetIntVec from unit initialization; no parser, queue, timer, or gameplay operation is replaced.",
+        "source_revision": "0c6b80b1c60797c44833442f9bebdfe38349cfda",
+        "source_tree_sha": "ab7489777ddd1e70d28ae79d858da14b8c95bcdf",
+        "oracle_source_revision": "0c6b80b1c60797c44833442f9bebdfe38349cfda",
+        "oracle_source_tree_sha": "ab7489777ddd1e70d28ae79d858da14b8c95bcdf",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.out",
+          "bytes": 261,
+          "sha256": "9E9049C01FB45D71EB17C8DB2CB67BEF8EF44BDBF9F2DA0C8548C15DB3147285",
+          "retained": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/sound_tick.wasm",
+          "bytes": 10890,
+          "sha256": "BF310ADD3962152F42F5216AF818FE7DB81280205184DDF141C3CE7B87FC6ADE",
+          "retained": false
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "DOSBox-X 2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018 / Clang 18.0.3",
+          "dosbox_x_file_version": "2022.09.0"
+        },
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
+        "published_revision": "489e25106e98e566a83cf1e1dc6f12b55a6826a2"
       }
     ],
     "clean_verification_runs": [
