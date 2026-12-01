@@ -17546,6 +17546,578 @@
         "remote_parent": "88bc3b5d556c4f28e7bcedaa7b4711b0c04a6da3",
         "published_local_source_commit": "dd1deca2aaf9f6f61d07f7d12082000fb7164671",
         "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. The remote tree exactly matched local tree e3a3bbd4fe5ce2f0201f474c7873ce565938c6ff; main, the progress report, evidence note, and pinned binary were fetched successfully."
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-become-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / invalid #BECOME tile dispatch via OopError matrix",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from": "2026-11-30-e2-05-oop-error-path-differential",
+        "direct_pascal_probe": "tools/pascal-compat/OOPERR.PAS#become-tile",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 9,
+        "cases_total": 9,
+        "fields_matched": 144,
+        "fields_total": 144,
+        "mapped_token_rows": [
+          "BECOME"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out",
+          "bytes": 625,
+          "sha256": "e7b1ffa47ef82518b1376f35483d2615d50df0d1fad5233acb94c816565a20cb",
+          "source_revision": "70f4cd3c9bea7a111bce56b99e29bc1c33385f11",
+          "source_tree_sha": "432183fedbc317fb85a1cd08e6818dde27370e3b",
+          "clean_run": "2026-11-30-e2-05-oop-error-path-differential",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_errors.wasm",
+          "bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "70f4cd3c9bea7a111bce56b99e29bc1c33385f11",
+        "oracle_source_tree_sha": "432183fedbc317fb85a1cd08e6818dde27370e3b",
+        "local_revision_reviewed": "665ce3e5ecae8f4b651389de0deda71141dc33f6",
+        "local_tree_reviewed": "0790593514d4c8fb5e8b92329d1698b88a95df5a",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPERR.PAS": "ba334d1d019e9d79f20141a62354a3a4d0b23671058384ba04823e67d0056b4b",
+          "compare-oop-errors.js": "a853fedb440a6517b91e9807c6d37122ea271956b673700cff6ce05454654989"
+        },
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        },
+        "limitation": "The full nine-error matrix passed; the BECOME word route is only the invalid-tile case. Successful replacement remains open."
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-bind-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #BIND selector dispatch",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from": "2026-11-29-c785d2a-clean-suite",
+        "direct_pascal_probe": "tools/pascal-compat/BINDSEL.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 25,
+        "fields_total": 25,
+        "mapped_token_rows": [
+          "BIND"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-bindsel.out",
+          "bytes": 61,
+          "sha256": "ab8298aebc840856a2e71783af301f262b8f8a88cdfc08ce059d3b5d95ba7b02",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+        "oracle_source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+        "local_revision_reviewed": "665ce3e5ecae8f4b651389de0deda71141dc33f6",
+        "local_tree_reviewed": "0790593514d4c8fb5e8b92329d1698b88a95df5a",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "BINDSEL.PAS": "b65a252ff724b7ecee3294a1ffb681929277e9e90928eb437465cd46fb0f6ed3",
+          "compare-oop-bind.js": "47d3e34735d6fec08c7f69c4eb5a8440afddba61d998dad978c230ab2d5dccdf"
+        },
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        },
+        "case_ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-if-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #IF command dispatch",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from": "2026-11-29-c785d2a-clean-suite",
+        "direct_pascal_probe": "tools/pascal-compat/OOPIFPRB.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 55,
+        "cases_total": 55,
+        "fields_matched": 55,
+        "fields_total": 55,
+        "mapped_token_rows": [
+          "IF"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-if.out",
+          "bytes": 321,
+          "sha256": "d752ee7b54ed2191d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+        "oracle_source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+        "local_revision_reviewed": "665ce3e5ecae8f4b651389de0deda71141dc33f6",
+        "local_tree_reviewed": "0790593514d4c8fb5e8b92329d1698b88a95df5a",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPIFPRB.PAS": "e50f2bf4665c28acf91cb49516bf149f745a2de8f9dcd5b2c0597303a1ba060d",
+          "compare-oop-if.js": "d41f837069b59a30163beae3b45066b8433475e4f30396dc8a29c4f7777eab54"
+        },
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        },
+        "limitation": "The probe's same-line command path does not include a literal THEN separator."
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-play-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #PLAY sound queue dispatch",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from": "2026-11-29-e2-08-oop-play-sound-differential",
+        "direct_pascal_probe": "tools/pascal-compat/OOPPLAY.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 72,
+        "fields_total": 72,
+        "mapped_token_rows": [
+          "PLAY"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-play.out",
+          "bytes": 169,
+          "sha256": "e4fc8e0821e4c20566a088349eac2022b0083d9fddf955c1284c711aa8c22f79",
+          "source_revision": "5a6db5192119397a4c860c99204de53a672ce109",
+          "source_tree_sha": "58da8607345381dea314f0bc175d30f79c5f227a",
+          "clean_run": "2026-11-29-e2-08-oop-play-sound-differential",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "5a6db5192119397a4c860c99204de53a672ce109",
+        "oracle_source_tree_sha": "58da8607345381dea314f0bc175d30f79c5f227a",
+        "local_revision_reviewed": "665ce3e5ecae8f4b651389de0deda71141dc33f6",
+        "local_tree_reviewed": "0790593514d4c8fb5e8b92329d1698b88a95df5a",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPPLAY.PAS": "41a20d85ac1a85ad7479a00ece3fb2d7b9b79216d014659664dd4d7f15c756f3",
+          "compare-oop-play.js": "dd30a36e6d679a000a368ac2ffc156f02d44d0c854a33bf14c53a6549be99e77"
+        },
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        },
+        "limitation": "Sound timer progression and physical device output remain out of scope for this comparison."
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-put-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #PUT tile placement dispatch",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from": "2026-11-29-c785d2a-clean-suite",
+        "direct_pascal_probe": "tools/pascal-compat/OOPPUT.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 8,
+        "cases_total": 8,
+        "fields_matched": 80,
+        "fields_total": 80,
+        "mapped_token_rows": [
+          "PUT"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-put.out",
+          "bytes": 214,
+          "sha256": "02c313a22a4f394d2c0ff9dd14a2d5972f8dccbe6a92b7378fcb140a06f263cd",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+        "oracle_source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+        "local_revision_reviewed": "665ce3e5ecae8f4b651389de0deda71141dc33f6",
+        "local_tree_reviewed": "0790593514d4c8fb5e8b92329d1698b88a95df5a",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPPUT.PAS": "fefd7bc90d2d8da63e0b6fa870b0491b297fbcee005233c32aa844dc38a59c28",
+          "compare-oop-put.js": "74f009680fa967b0015d9fc0c57b1e392b42fcd07d926ed2418f1e0a032bd09e"
+        },
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        }
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-send-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #SEND label/event dispatch",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from": "2026-11-29-c785d2a-clean-suite",
+        "direct_pascal_probe": "tools/pascal-compat/OOPSEND.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 13,
+        "fields_total": 13,
+        "mapped_token_rows": [
+          "SEND"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-send.out",
+          "bytes": 43,
+          "sha256": "a92090817a92e6741bc6af28dcfa9b21d18b5bdc8d692ae6d8b11c530f4f9b3b",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+        "oracle_source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+        "local_revision_reviewed": "665ce3e5ecae8f4b651389de0deda71141dc33f6",
+        "local_tree_reviewed": "0790593514d4c8fb5e8b92329d1698b88a95df5a",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPSEND.PAS": "95ce492e5863e1f01c79b1f38361e3e921de417b21b3d377b9d822d8d7addd4b",
+          "compare-oop-send.js": "0f6dafce10f769b24d9c1acd18271429a1bb7de632533ce8478e69c55b0ef603"
+        },
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        }
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-shoot-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #SHOOT sound branch dispatch",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from": "2026-11-29-e2-08-oop-shoot-sound-differential",
+        "direct_pascal_probe": "tools/pascal-compat/OOPSHOOT.PAS",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 24,
+        "fields_total": 24,
+        "mapped_token_rows": [
+          "SHOOT"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot.out",
+          "bytes": 55,
+          "sha256": "f9ef60dc9b53e82c8abaaf8308db23a9b46f308791250808d1e1101ff91e4ea7",
+          "source_revision": "7cf16e1a13cdd84badf1d57a5fecc5b7e7bca269",
+          "source_tree_sha": "0c01a84c6a110c177f01fe2f18f4a749bd085709",
+          "clean_run": "2026-11-29-e2-08-oop-shoot-sound-differential",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "7cf16e1a13cdd84badf1d57a5fecc5b7e7bca269",
+        "oracle_source_tree_sha": "0c01a84c6a110c177f01fe2f18f4a749bd085709",
+        "local_revision_reviewed": "665ce3e5ecae8f4b651389de0deda71141dc33f6",
+        "local_tree_reviewed": "0790593514d4c8fb5e8b92329d1698b88a95df5a",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPSHOOT.PAS": "334844b2fa1b4efbd5a85503ca102f80a2588b1b50b18062d5873022c18093f4",
+          "compare-oop-shoot.js": "83ef1456a342bc36614b1ffe3b38fd195ef88d54fdecbf592a183a1971efaf04"
+        },
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        },
+        "limitation": "The production harness controls BoardShoot success/failure to isolate sound; production BoardShoot is not differentially verified."
+      },
+      {
+        "id": "2026-12-01-e2-05-oop-walk-command-recheck",
+        "date": "2026-12-01",
+        "blocker": "E2-05",
+        "routine": "OopExecute / #WALK direction and seeded random branches",
+        "evidence_class": "D+DP+S",
+        "result": "passed",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_output_reused_from": "2026-11-29-c785d2a-clean-suite",
+        "direct_pascal_probe": "tools/pascal-compat/OOPDIR.PAS and OOPRND.PAS",
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "cases_matched": 34,
+        "cases_total": 34,
+        "fields_matched": 486,
+        "fields_total": 486,
+        "mapped_token_rows": [
+          "WALK"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": false,
+        "runtime_suite_reused_from": "2026-11-30-e2-05-oop-direction-alias-differential",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out",
+          "bytes": 1040,
+          "sha256": "f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4",
+          "clean_run": "2026-11-30-e2-05-oop-direction-alias-differential",
+          "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+          "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_errors.wasm",
+          "bytes": 73563,
+          "sha256": "e21b91336f80cad11af321f94e5ac81a807a018de49b13a58deddc14da4e6575",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "oracle_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23",
+        "oracle_source_tree_sha": "2d99996a6a60b2398eb153e4cfd860c5c7962ee8",
+        "local_revision_reviewed": "665ce3e5ecae8f4b651389de0deda71141dc33f6",
+        "local_tree_reviewed": "0790593514d4c8fb5e8b92329d1698b88a95df5a",
+        "integrated_fixture_credit": 0,
+        "acceptance_case_closures": 0,
+        "new_unique_acceptance_cases": 0,
+        "acceptance_case_ids_changed": [],
+        "release_blockers_closed": 0,
+        "clean_suite_credit": false,
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md",
+        "source_hashes": {
+          "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+          "OOPDIR.PAS": "ec3c2858481fcd25477e648ae4563b350154de167bc0068e6e089aab092f36e9",
+          "compare-oop-directions.js": "fa83ccc83a48e8a131a13653be7a5fd7bfc52b7750f736765e5e55a66eac3147",
+          "OOPRND.PAS": "7cf15afb1e8ea796d29bd5eaa939e7b61cfb14b0dd096a71251952e2a5b1c028",
+          "compare-oop-random-walk.js": "276e31bba7687d4bfd11922d31d6c9a0196cb2f6b40a2f36f6476a2d1bbe36f6"
+        },
+        "toolchain": {
+          "turbo_pascal": "not invoked; direct output reused",
+          "dosbox_x_file_version": "not invoked; direct output reused",
+          "node": "v22.19.0",
+          "python": "Python 3.13.7"
+        },
+        "case_breakdown": {
+          "OOPDIR": {
+            "matched": 28,
+            "total": 28,
+            "fields_matched": 420,
+            "fields_total": 420
+          },
+          "OOPRND": {
+            "matched": 6,
+            "total": 6,
+            "fields_matched": 66,
+            "fields_total": 66
+          }
+        },
+        "additional_oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-random-walk.out",
+          "bytes": 173,
+          "sha256": "5e53a9179a593566fb882ef4c6764a1d92997f5e2992c3749cce290322170de7",
+          "clean_run": "2026-11-29-c785d2a-clean-suite",
+          "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "pinned_exact_bytes": true,
+          "retained_in_repository": true
+        },
+        "additional_production_capture": {
+          "path": "build/runtime-compatibility/oop_label.wasm",
+          "bytes": 62716,
+          "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+          "build_source_revision": "ee2c24537676f906924c4cc7e3ba49effebdec23"
+        },
+        "limitation": "The two probe matrices cover direction dispatch and seeded random walk; they do not exhaust every integrated #WALK/OOP interaction."
       }
     ],
     "clean_verification_runs": [
@@ -17707,7 +18279,8 @@
       "2026-12-01 E2-05: reused the clean-run 24-case #GIVE/#TAKE Pascal counter matrix and matched 24/24 cases, 72/72 fields against current production. Mapped eight existing token rows and the GIVE/TAKE alias group; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror a165d40fa9f6598076c92bd8d92627e856cad9ed on kerryhigh/zzt-port main.",
       "2026-12-01 provenance correction: mirror f8fe0bf0743da5c45e19f4a29579f9ae81d61fe7 has an incorrect abbreviated local-source reference in its commit message; the exact local code commit is ee2c24537676f906924c4cc7e3ba49effebdec23 and its tree matches exactly. Remote history is preserved.",
       "2026-12-01 E2-05: reused the clean-run 22-row OOPFLAGS Pascal capture; current production matched both ten-slot flag maps, seven lookups, and 427 compared values. Mapped existing SET/CLEAR/END token rows; no new Pascal session, acceptance ID, integrated fixture, or blocker closure. Published exact-tree mirror e6335e01326013b3a0c442a24128d1d1bf009170 on kerryhigh/zzt-port main.",
-      "E2-05 OOP command cross-reference: reused clean-run OOPCHAR/OOPFLOW/OOPCHG direct Pascal outputs; current production comparisons passed 8/8 #CHAR cases (32 fields), 11/11 flow snapshots (121 fields), and the 61x26 #CHANGE map (1,586 cells / 3,172 element-color fields; 1,497 changed cells). Eight previously unclassified token rows now have S+D+DP; IDLE command routing is also recorded. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure. Published exact-tree mirror 6004738e23c8455b3568c5e5e7302b5acd853121 on kerryhigh/zzt-port main."
+      "E2-05 OOP command cross-reference: reused clean-run OOPCHAR/OOPFLOW/OOPCHG direct Pascal outputs; current production comparisons passed 8/8 #CHAR cases (32 fields), 11/11 flow snapshots (121 fields), and the 61x26 #CHANGE map (1,586 cells / 3,172 element-color fields; 1,497 changed cells). Eight previously unclassified token rows now have S+D+DP; IDLE command routing is also recorded. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure. Published exact-tree mirror 6004738e23c8455b3568c5e5e7302b5acd853121 on kerryhigh/zzt-port main.",
+      "E2-05 OOP command cross-reference: reused OOPERR/BINDSEL/OOPIF/OOPPLAY/OOPPUT/OOPSEND/OOPSHOT/OOPDIR/OOPRND outputs; nine current-production differential invocations passed across eight rechecked command rows plus the second WALK matrix. CYCLE maps from the prior #GIVE/#TAKE run. Inventory is 117/122 token rows with D+DP and S mapping; remaining unclassified words are DIE, RESTORE, THEN, THROWSTAR, and ZAP. Successful #BECOME remains open. No new Pascal session, E2-10 fixture, acceptance closure, or blocker closure."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -19363,6 +19936,62 @@
         "oop_error_paths_with_D_and_DP": 9,
         "oop_error_paths_total": 9
       }
+    },
+    "e2_05_oop_existing_command_cross_reference": {
+      "date": "2026-12-01",
+      "result": "passed",
+      "records": [
+        "2026-12-01-e2-05-oop-become-command-recheck",
+        "2026-12-01-e2-05-oop-bind-command-recheck",
+        "2026-12-01-e2-05-oop-if-command-recheck",
+        "2026-12-01-e2-05-oop-play-command-recheck",
+        "2026-12-01-e2-05-oop-put-command-recheck",
+        "2026-12-01-e2-05-oop-send-command-recheck",
+        "2026-12-01-e2-05-oop-shoot-command-recheck",
+        "2026-12-01-e2-05-oop-walk-command-recheck"
+      ],
+      "direct_pascal_sessions_added": 0,
+      "direct_differential_comparisons_added": 9,
+      "direct_differential_comparisons_passed": 9,
+      "newly_mapped_token_rows": [
+        "BECOME",
+        "BIND",
+        "CYCLE",
+        "IF",
+        "PLAY",
+        "PUT",
+        "SEND",
+        "SHOOT",
+        "WALK"
+      ],
+      "current_rechecked_token_rows": [
+        "BECOME",
+        "BIND",
+        "IF",
+        "PLAY",
+        "PUT",
+        "SEND",
+        "SHOOT",
+        "WALK"
+      ],
+      "walk_probe_comparison_breakdown": {
+        "OOPDIR": "28/28 cases, 420/420 fields",
+        "OOPRND": "6/6 cases, 66/66 fields"
+      },
+      "mapped_oop_token_rows": 117,
+      "total_oop_token_rows": 122,
+      "unclassified_oop_words": [
+        "DIE",
+        "RESTORE",
+        "THEN",
+        "THROWSTAR",
+        "ZAP"
+      ],
+      "successful_become_route_still_open": true,
+      "acceptance_case_closures": 0,
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md"
     }
   }
 }

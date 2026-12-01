@@ -813,7 +813,10 @@ def main() -> None:
                     f"{item.get('direct_pascal_sessions_passed', 'not recorded')}/{pascal_sessions} sessions passed"
                 )
             else:
-                reused = item.get("direct_pascal_output_reused_from_clean_run")
+                reused = (
+                    item.get("direct_pascal_output_reused_from_clean_run")
+                    or item.get("direct_pascal_output_reused_from")
+                )
                 pascal_summary = (
                     f"no new session; direct output reused from {reused}"
                     if reused
