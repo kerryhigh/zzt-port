@@ -5,7 +5,7 @@ if (!pascalPath || !wasmPath) {
   throw new Error('Usage: compare-transporter-touch.js TRANSPRT.OUT transporter.wasm');
 }
 
-const caseNames = ['transport-open', 'transport-reverse-chain', 'transport-wrong-way', 'transport-blocked'];
+const caseNames = ['transport-open', 'transport-reverse-chain', 'transport-wrong-way', 'transport-blocked', 'transport-same-way-chain'];
 const lines = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 if (lines.length !== caseNames.length) {
   throw new Error(`Turbo Pascal Transporter output should contain ${caseNames.length} rows; got ${lines.length}`);
@@ -65,8 +65,9 @@ const expected = lines.map((line, index) => {
     const moved = actual.playerX !== 10 || actual.playerY !== 10;
     const expectedMoveCount = moved ? 1 : 0;
     // ElementTransporterMove tries the first non-walkable exit tile before it
-    // recognizes a reverse-facing transporter or rejects a solid exit.
-    const expectedPushCount = caseIndex === 1 || caseIndex === 3 ? 1 : 0;
+    // recognizes a reverse-facing transporter, rejects a same-way chain, or
+    // rejects a solid exit. The Pascal probe does not print this call count.
+    const expectedPushCount = caseIndex === 1 || caseIndex === 3 || caseIndex === 4 ? 1 : 0;
     const expectedSoundCount = actual.priority >= 0 ? 1 : 0;
     const routeFields = [
       [productionCase, caseIndex, 'case index'],

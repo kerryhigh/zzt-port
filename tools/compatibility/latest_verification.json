@@ -16536,6 +16536,54 @@
         "known_unexplained_mismatches": 0,
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md",
         "coverage_limitation": "27 fixed SoundParse cases cover grammar branches and the safe 254-byte output boundary. 128-note short-string overflow, arbitrary bytes after embedded NUL, physical device output, gameplay-wide producer ordering, and full E2-10 replay credit remain outside this differential."
+      },
+      {
+        "id": "2026-11-30-e2-04-transporter-same-direction",
+        "date": "2026-11-30",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC001 (partial evidence only)",
+        "routine": "ElementTransporterTouch / ElementTransporterMove",
+        "evidence_class": "D+DP+S",
+        "result": "passed_focused_direct_pascal_production_comparison_and_source_branch_map",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 62,
+        "fields_total": 62,
+        "behavior_fields_matched": 62,
+        "behavior_fields_total": 62,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "differential_exit_code": 0,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TransporterTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC TRANSPRT.PAS > TRANSPRT.LOG; BIN\\TRANSPRT.EXE",
+        "tested_root_revision": "f634f13003a65a83d21a793bd5a5b57d3f27afe7 plus uncommitted transporter probe, harness, and comparator changes",
+        "source_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
+        "production_source_sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747",
+        "direct_pascal_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "output_sha256": "84db4ade619ea5272c3cf114bbf9ffd7a95420801dfec07c36e46e9ac872cb6e",
+        "output_bytes": 357,
+        "production_wasm_sha256": "950e227c0af9ed7ab73a99601473f54a8cb6d83495406fdca03572ae1ba7503b",
+        "production_wasm_bytes": 6430,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2022.09.0",
+          "android_ndk": "27.2.12479018; Android Clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "harness_sha256": {
+          "tools/pascal-compat/TRANSPRT.PAS": "3883606cd31a2153913cbeabbd0eaf51d620c5000aa1487bf979217d2e32de32",
+          "tools/pascal-compat/compare-transporter-touch.js": "0992757d4ad4c61c400038000c23dab03ed9a2eff730b652ffabbcb23e4ea581",
+          "tools/runtime-compat/transporter.c": "6fb07bb987e5782485d25b4b98597ed6c6bb93d4db89ce607d5c1c956967da39"
+        },
+        "limitations": "Predicates and Pascal push calls are not printed; branch labels/source effects are S. No complete board-state or integrated replay capture. No clean-suite credit.",
+        "additional_probe_routes": 1,
+        "new_acceptance_cases": 0,
+        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-transporter-same-direction.md"
       }
     ],
     "clean_verification_runs": [
@@ -16682,7 +16730,8 @@
       "2026-11-30 E2-08: direct Turbo Pascal and production SoundClearQueue comparison passed 4/4 controlled states and 32/32 fields; the adjacent SoundQueue matrix passed 12/12 cases, 634/634 fields, and 538 active bytes. The runtime compatibility suite exited 0. E2-08-AC003 remains partial; no integrated fixture, clean-suite credit, acceptance-ID change, or blocker closure.",
       "2026-11-30 E2-08: direct compiled-Pascal/production SoundParse comparison passed 27/27 grammar and boundary cases, 27/27 output lengths, and 382/382 parsed bytes (409/409 total fields). Runtime compatibility suite exited 0; no clean-suite or integrated-fixture credit, acceptance change, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md",
       "2026-11-30 E2-01 Pascal branch inventory: lexical masking found 954 executable branch lines; 37 of 991 frozen branch rows were comment/string false positives (29 comments, 8 strings). All 954 executable locations are represented once; zero missing, duplicate, stale, or unclassified rows. Kept all 54 mandatory acceptance IDs. Source-only accounting, no gameplay test, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md.",
-      "2026-11-30 E2-04 Transporter: reused the existing direct Pascal/production four-route result (4/4 routes, 56/56 fields) to source-map all nine frozen ElementTransporterMove branch rows. Eight rows cite the associated D/DP route result plus S predicate mapping; the repeat-loop row is S only. Current extracted production functions match the retained capture includes by SHA-256. No probe rerun, new acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Line 633 false direction, loop iteration capture, broader board-state effects, and integrated routes remain open. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md."
+      "2026-11-30 E2-04 Transporter: reused the existing direct Pascal/production four-route result (4/4 routes, 56/56 fields) to source-map all nine frozen ElementTransporterMove branch rows. Eight rows cite the associated D/DP route result plus S predicate mapping; the repeat-loop row is S only. Current extracted production functions match the retained capture includes by SHA-256. No probe rerun, new acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Line 633 false direction, loop iteration capture, broader board-state effects, and integrated routes remain open. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md.",
+      "2026-11-30 E2-04 Transporter: added a same-direction exit-chain route to the existing direct Pascal/production probe. Five routes and 62/62 printed player/delta/sound fields match; this supplies the source-derived false outcome for E2-04-BR-ELEMENTS-0633 alongside the reverse-facing true route. The shared runtime-compatibility suite exited 0. Branch predicates and Pascal push calls remain source-derived; no acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-same-direction.md."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -16838,7 +16887,7 @@
     },
     "transporter_branch_cross_reference": {
       "date": "2026-11-30",
-      "result": "passed_source_mapping_only_reusing_existing_differential",
+      "result": "passed_focused_direct_pascal_production_comparison_and_source_branch_map",
       "branch_site_ids": [
         "E2-04-BR-ELEMENTS-0605",
         "E2-04-BR-ELEMENTS-0611",
@@ -16856,43 +16905,65 @@
         "S": 1
       },
       "source_derived_route_outcomes": {
-        "E2-04-BR-ELEMENTS-0605": "true: transport-open, transport-reverse-chain, transport-blocked; false: transport-wrong-way",
-        "E2-04-BR-ELEMENTS-0611": "repeat body entered for the three aligned routes; not reached for wrong-way; open/reverse end on a walkable tile and blocked scans to board edge",
-        "E2-04-BR-ELEMENTS-0615": "false: transport-open and transport-reverse-chain; true: transport-blocked at the board edge; wrong-way does not reach the loop",
-        "E2-04-BR-ELEMENTS-0617": "true: open/reverse and the initial blocked solid; false: subsequent blocked candidates after isValidDest remains false; wrong-way does not reach loop",
-        "E2-04-BR-ELEMENTS-0620": "false: open landing; true: reverse transporter and blocked solid; wrong-way does not reach loop",
-        "E2-04-BR-ELEMENTS-0623": "true: open landing and reverse-chain empty landing; false: reverse transporter and blocked solid; wrong-way does not reach loop",
-        "E2-04-BR-ELEMENTS-0631": "true: reverse-chain transporter; false: open and blocked routes; wrong-way does not reach loop",
-        "E2-04-BR-ELEMENTS-0633": "true: reverse-facing transporter in reverse-chain route; false direction outcome is not covered; other routes do not reach this predicate",
-        "E2-04-BR-ELEMENTS-0638": "true: open and reverse-chain routes; false: blocked route; wrong-way does not reach post-loop test"
+        "E2-04-BR-ELEMENTS-0605": "true: open, reverse-chain, blocked, same-way-chain; false: wrong-way",
+        "E2-04-BR-ELEMENTS-0611": "repeat body entered for the four aligned routes; wrong-way does not reach it; open/reverse terminate at a landing, blocked/same-way scan to board edge",
+        "E2-04-BR-ELEMENTS-0615": "false: open and reverse-chain; true: blocked and same-way-chain at board edge; wrong-way does not reach loop",
+        "E2-04-BR-ELEMENTS-0617": "true: first candidate in open/reverse/blocked/same-way; false: subsequent blocked/same-way candidates after isValidDest stays false",
+        "E2-04-BR-ELEMENTS-0620": "false: open landing; true: reverse transporter, blocked solid, and same-way transporter",
+        "E2-04-BR-ELEMENTS-0623": "true: open landing and reverse-chain empty landing; false: reverse, blocked, and same-way transporter candidates",
+        "E2-04-BR-ELEMENTS-0631": "true: reverse-chain and same-way-chain transporters; false: open and blocked routes",
+        "E2-04-BR-ELEMENTS-0633": "true: reverse-facing exit; false: same-direction exit; wrong-way/open/blocked do not reach this predicate",
+        "E2-04-BR-ELEMENTS-0638": "true: open and reverse-chain; false: blocked and same-way-chain; wrong-way does not reach post-loop test"
       },
-      "direct_pascal_sessions_reused": 1,
-      "direct_production_comparisons_reused": 1,
-      "related_direct_cases_matched": 4,
-      "related_direct_fields_matched": 56,
-      "new_pascal_sessions": 0,
-      "new_production_comparisons": 0,
-      "predicate_values_in_pascal_output": false,
-      "current_production_extraction_matches_retained_capture": true,
-      "current_move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
-      "current_touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
-      "production_source_full_file_sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747",
-      "pascal_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
-      "acceptance_ids_added_or_removed": 0,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_production_comparisons": 1,
+      "direct_comparisons_passed": 1,
+      "cases_matched": 5,
+      "cases_total": 5,
+      "direct_fields_matched": 62,
+      "direct_fields_total": 62,
+      "new_acceptance_ids": 0,
+      "predicate_values_emitted": false,
+      "runtime_suite_exit_code": 0,
+      "differential_exit_code": 0,
+      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TransporterTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+      "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC TRANSPRT.PAS > TRANSPRT.LOG; BIN\\TRANSPRT.EXE",
+      "tested_root_parent": "f634f13003a65a83d21a793bd5a5b57d3f27afe7 plus uncommitted transporter probe, harness, and comparator changes",
+      "libzoo_source_commit": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
+      "pascal_engine_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+      "production_source_sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747",
+      "move_function_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
+      "touch_function_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0",
+      "pascal_output": {
+        "path": "build/pascal-compat-transporter-touch/TRANSPRT.OUT",
+        "bytes": 357,
+        "sha256": "84db4ade619ea5272c3cf114bbf9ffd7a95420801dfec07c36e46e9ac872cb6e"
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/transporter.wasm",
+        "bytes": 6430,
+        "sha256": "950e227c0af9ed7ab73a99601473f54a8cb6d83495406fdca03572ae1ba7503b"
+      },
+      "harness_hashes": {
+        "TRANSPRT.PAS": "3883606cd31a2153913cbeabbd0eaf51d620c5000aa1487bf979217d2e32de32",
+        "compare-transporter-touch.js": "0992757d4ad4c61c400038000c23dab03ed9a2eff730b652ffabbcb23e4ea581",
+        "transporter.c": "6fb07bb987e5782485d25b4b98597ed6c6bb93d4db89ce607d5c1c956967da39"
+      },
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "android_ndk": "27.2.12479018; Android Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
       "clean_suite_credit": false,
       "integrated_fixture_credit": 0,
       "blocker_closed": false,
-      "known_branch_gap": "E2-04-BR-ELEMENTS-0633 reverse-direction false outcome; loop iterations and internal predicate booleans are not directly captured",
-      "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md",
-      "production_source_match_checks": {
-        "extraction_command": "python tools/runtime-compat/extract_transporter.py third_party/libzoo/src/libzoo/zoo_elements.c build/current_transporter_move.inc build/current_transporter_touch.inc",
-        "move_compare_command": "git diff --no-index -- build/current_transporter_move.inc build/runtime-compatibility/transporter_move_production.inc",
-        "touch_compare_command": "git diff --no-index -- build/current_transporter_touch.inc build/runtime-compatibility/transporter_touch_production.inc",
-        "move_compare_exit_code": 0,
-        "touch_compare_exit_code": 0,
-        "move_source_sha256": "1b6af44e5248c403906889cc13ef4897f7f7253c3ac0ce589f9a6baa4c3bc73d",
-        "touch_source_sha256": "c6d23a645424a1dd8b99eede03e0441373c3d01fd714063a3934f667b64087f0"
-      }
+      "known_gap": "Repeat-loop iteration counts, internal predicates, Pascal push calls, complete tile/stat effects, other orientations, and integrated behavior remain unverified.",
+      "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-transporter-same-direction.md",
+      "new_probe_routes": 1,
+      "new_acceptance_cases": 0
     }
   }
 }

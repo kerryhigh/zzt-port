@@ -9,7 +9,7 @@ static int16_t moved_from_x, moved_from_y, moved_to_x, moved_to_y;
 static int16_t queued_priority;
 static int16_t queued_length;
 static uint8_t queued_sound[32];
-enum { TRANSPORTER_CASE_COUNT = 4, TRANSPORTER_SOUND_CAPACITY = 32, TRANSPORTER_OUTPUT_STRIDE = 46 };
+enum { TRANSPORTER_CASE_COUNT = 5, TRANSPORTER_SOUND_CAPACITY = 32, TRANSPORTER_OUTPUT_STRIDE = 46 };
 static int16_t transporter_outputs[TRANSPORTER_CASE_COUNT * TRANSPORTER_OUTPUT_STRIDE];
 
 static void clear_test_state(void) {
@@ -80,16 +80,16 @@ static void set_transporter(int16_t stat_id, int16_t x, int16_t y, int16_t dx, i
 	state.board.tiles[x][y].element = ZOO_E_TRANSPORTER;
 }
 
-static int check_touch(int16_t case_index, int16_t first_dx, bool reverse_exit, bool block_exit) {
+static int check_touch(int16_t case_index, int16_t first_dx, bool reverse_exit, bool block_exit, bool same_way_exit) {
 	clear_test_state();
-	state.board.stat_count = reverse_exit ? 2 : 1;
+	state.board.stat_count = (reverse_exit || same_way_exit) ? 2 : 1;
 	state.board.stats[0].x = 10;
 	state.board.stats[0].y = 10;
 	set_transporter(1, 11, 10, 1, 0);
 	state.board.tiles[12][10].element = block_exit ? ZOO_E_SOLID : ZOO_E_EMPTY;
 	state.board.tiles[61][10].element = ZOO_E_BOARD_EDGE;
-	if (reverse_exit) {
-		set_transporter(2, 12, 10, -1, 0);
+	if (reverse_exit || same_way_exit) {
+		set_transporter(2, 12, 10, reverse_exit ? -1 : 1, 0);
 		state.board.tiles[13][10].element = ZOO_E_EMPTY;
 	}
 	int16_t dx = first_dx;
@@ -112,7 +112,7 @@ static int check_touch(int16_t case_index, int16_t first_dx, bool reverse_exit, 
 	*out++ = queued_length;
 	for (int16_t i = 0; i < TRANSPORTER_SOUND_CAPACITY; i++) *out++ = queued_sound[i];
 	if (dx != 0 || dy != 0) return 1;
-	if (first_dx != 1 || block_exit) {
+	if (first_dx != 1 || block_exit || same_way_exit) {
 		if (move_count != 0 || sound_count != 0 || queued_priority != -1 || queued_length != 0) return 2;
 	} else {
 		static const uint8_t expected_sound[] = {
@@ -132,10 +132,11 @@ static int check_touch(int16_t case_index, int16_t first_dx, bool reverse_exit, 
 int run_transporter_compat_checks(void) {
 	for (size_t i = 0; i < sizeof(transporter_outputs) / sizeof(transporter_outputs[0]); i++)
 		transporter_outputs[i] = 0;
-	if (check_touch(0, 1, false, false) != 0) return 1;
-	if (check_touch(1, 1, true, false) != 0) return 2;
-	if (check_touch(2, -1, false, false) != 0) return 3;
-	if (check_touch(3, 1, false, true) != 0) return 4;
+	if (check_touch(0, 1, false, false, false) != 0) return 1;
+	if (check_touch(1, 1, true, false, false) != 0) return 2;
+	if (check_touch(2, -1, false, false, false) != 0) return 3;
+	if (check_touch(3, 1, false, true, false) != 0) return 4;
+	if (check_touch(4, 1, false, false, true) != 0) return 5;
 	return 0;
 }
 

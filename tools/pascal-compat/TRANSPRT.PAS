@@ -9,7 +9,7 @@ var
 	output: text;
 	deltaX, deltaY: integer;
 
-procedure SetupTransporters(reverseExit, blockExit: boolean);
+procedure SetupTransporters(reverseExit, blockExit, sameWayExit: boolean);
 begin
 	BoardCreate;
 	Board.Stats[0].X := 10;
@@ -34,6 +34,17 @@ begin
 		Board.Stats[2].X := 12;
 		Board.Stats[2].Y := 10;
 		Board.Stats[2].StepX := -1;
+		Board.Stats[2].StepY := 0;
+		Board.Stats[2].Under.Element := E_EMPTY;
+		Board.Stats[2].Under.Color := 0;
+		Board.Tiles[12][10].Element := E_TRANSPORTER;
+		Board.Tiles[12][10].Color := $2A;
+	end else if sameWayExit then begin
+		Board.StatCount := 2;
+		Board.Stats[2] := StatTemplateDefault;
+		Board.Stats[2].X := 12;
+		Board.Stats[2].Y := 10;
+		Board.Stats[2].StepX := 1;
 		Board.Stats[2].StepY := 0;
 		Board.Stats[2].Under.Element := E_EMPTY;
 		Board.Stats[2].Under.Color := 0;
@@ -75,22 +86,26 @@ begin
 	SoundEnabled := false;
 	SoundBlockQueueing := false;
 
-	SetupTransporters(false, false);
+	SetupTransporters(false, false, false);
 	ElementDefs[E_TRANSPORTER].TouchProc(11, 10, 0, deltaX, deltaY);
 	PrintState('transport-open');
 
-	SetupTransporters(true, false);
+	SetupTransporters(true, false, false);
 	ElementDefs[E_TRANSPORTER].TouchProc(11, 10, 0, deltaX, deltaY);
 	PrintState('transport-reverse-chain');
 
-	SetupTransporters(false, false);
+	SetupTransporters(false, false, false);
 	deltaX := -1;
 	ElementDefs[E_TRANSPORTER].TouchProc(11, 10, 0, deltaX, deltaY);
 	PrintState('transport-wrong-way');
 
-	SetupTransporters(false, true);
+	SetupTransporters(false, true, false);
 	ElementDefs[E_TRANSPORTER].TouchProc(11, 10, 0, deltaX, deltaY);
 	PrintState('transport-blocked');
+
+	SetupTransporters(false, false, true);
+	ElementDefs[E_TRANSPORTER].TouchProc(11, 10, 0, deltaX, deltaY);
+	PrintState('transport-same-way-chain');
 
 	Close(output);
 	WorldUnload;
