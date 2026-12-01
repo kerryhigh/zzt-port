@@ -7981,12 +7981,48 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:669"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-conveyor-draw-cycle-matrix.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-star-draw-color-wrap-branch.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+          "bytes": 3494,
+          "sha256": "f0fdba2171cd680daee04e4c60a89f9a384be45e39a3cf2e62886a55a1f17848",
+          "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix",
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 222907,
+            "sha256": "e674c34b37f77e858088062369cf241e29d21945f32a50090cdc92913dd9137e"
+          },
+          "cases_matched": 9,
+          "cases_total": 9,
+          "production_fields_matched": 18,
+          "production_fields_total": 18,
+          "case_names": [
+            "star-15 phases 0-3",
+            "star-14 phases 0-3",
+            "star-255 phase 0"
+          ],
+          "full_comparator_matrix": {
+            "rows_matched": 166,
+            "rows_total": 166,
+            "production_values_matched": 512,
+            "production_values_total": 512
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-draw-color-wrap-branch.md"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Partial: current direct-Pascal/production comparison rechecks the selected nine Star phase/color rows and 18 character/color values. Other draw callers, interactions, and integrated behavior remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTSTARTICK",
@@ -22505,9 +22541,33 @@
         "routine": "ElementStarDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:673",
         "source_text": "if Board.Tiles[x][y].Color > 15 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-conveyor-draw-cycle-matrix.md",
+          "tools/compatibility/evidence/2026-11-30-e2-04-star-draw-color-wrap-branch.md"
+        ],
+        "verification_result": "Partial branch map: direct Pascal outputs and production values match; source-derived true routes are star-15 phase 0 and star-14 phase 1. False routes are star-15 phases 1-3, star-14 phases 0/2/3, and star-255 phase 0; none are not reached. The probe does not emit an explicit predicate value.",
+        "source_derived_route_outcomes": {
+          "true_case_names": [
+            "star-15 phase 0",
+            "star-14 phase 1"
+          ],
+          "false_case_names": [
+            "star-15 phase 1",
+            "star-15 phase 2",
+            "star-15 phase 3",
+            "star-14 phase 0",
+            "star-14 phase 2",
+            "star-14 phase 3",
+            "star-255 phase 0"
+          ],
+          "not_reached_case_names": [],
+          "source_derived_outcome": "CaptureStar reuses one tile over four phases. Color increments as a byte before testing >15: star-15 phase 0 reaches 16 then resets to 9, later phases continue from 9; star-14 phase 0 becomes 15 and phase 1 reaches 16 then resets; star-255 phase 0 wraps to 0 before the comparison."
+        },
+        "last_evidence_date": "2026-11-30"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0681",

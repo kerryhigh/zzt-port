@@ -16900,7 +16900,8 @@
       "2026-11-30 E2-04 Transporter: reused the existing direct Pascal/production four-route result (4/4 routes, 56/56 fields) to source-map all nine frozen ElementTransporterMove branch rows. Eight rows cite the associated D/DP route result plus S predicate mapping; the repeat-loop row is S only. Current extracted production functions match the retained capture includes by SHA-256. No probe rerun, new acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Line 633 false direction, loop iteration capture, broader board-state effects, and integrated routes remain open. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-branch-map.md.",
       "2026-11-30 E2-04 Transporter: added a same-direction exit-chain route to the existing direct Pascal/production probe. Five routes and 62/62 printed player/delta/sound fields match; this supplies the source-derived false outcome for E2-04-BR-ELEMENTS-0633 alongside the reverse-facing true route. The shared runtime-compatibility suite exited 0. Branch predicates and Pascal push calls remain source-derived; no acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-same-direction.md.",
       "2026-11-30 E2-04 Star tick: the four existing tick snapshots plus three direct Turbo Pascal branch routes match production in 7/7 cases and 133/133 fields. All five frozen ElementStarTick branch rows at ELEMENTS.PAS:681-692 now have source-derived route mappings; the fixtures do not emit internal predicate values or push-call counts. Runtime suite exit 0. No acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md.",
-      "2026-11-30 E2-04: expanded the frozen ElementStarTick matrix with Player-hit, successful Boulder push, and blocked Boulder push routes. Direct Pascal/production comparison passes 10/10 cases and 226/226 fields; five branch-site rows carry updated D/DP/source mappings. The initial Player-hit mismatch came from the controlled harness omitting BoardCreate's (0,0) BoardEdge and disappeared after setup alignment. No acceptance ID or blocker was closed; no clean-suite or E2-10 fixture credit."
+      "2026-11-30 E2-04: expanded the frozen ElementStarTick matrix with Player-hit, successful Boulder push, and blocked Boulder push routes. Direct Pascal/production comparison passes 10/10 cases and 226/226 fields; five branch-site rows carry updated D/DP/source mappings. The initial Player-hit mismatch came from the controlled harness omitting BoardCreate's (0,0) BoardEdge and disappeared after setup alignment. No acceptance ID or blocker was closed; no clean-suite or E2-10 fixture credit.",
+      "2026-11-30 E2-04: mapped frozen ElementStarDraw color branch 0673 using the existing direct-Pascal DRAWPRB output and one current production differential; 166/166 matrix rows and 512/512 production values match, with the Star partition at 9/9 rows and 18/18 character/color values. Source-derived routes preserve the 255-to-0 byte wrap. No new acceptance case, clean-suite, integrated fixture, or blocker-closure credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -17305,6 +17306,99 @@
         "branch-push-blocked"
       ],
       "new_acceptance_cases": 0
+    },
+    "star_draw_branch_cross_reference": {
+      "date": "2026-11-30",
+      "result": "passed_reused_direct_pascal_output_current_production_comparison_and_source_branch_map",
+      "branch_site_ids": [
+        "E2-04-BR-ELEMENTS-0673"
+      ],
+      "branch_site_count": 1,
+      "branch_site_evidence_class_counts": {
+        "D+DP+S": 1
+      },
+      "source_derived_route_outcomes": {
+        "E2-04-BR-ELEMENTS-0673": {
+          "true_case_names": [
+            "star-15 phase 0",
+            "star-14 phase 1"
+          ],
+          "false_case_names": [
+            "star-15 phase 1",
+            "star-15 phase 2",
+            "star-15 phase 3",
+            "star-14 phase 0",
+            "star-14 phase 2",
+            "star-14 phase 3",
+            "star-255 phase 0"
+          ],
+          "not_reached_case_names": [],
+          "source_derived_outcome": "CaptureStar reuses one tile over four phases. Color increments as a byte before testing >15: star-15 phase 0 reaches 16 then resets to 9, later phases continue from 9; star-14 phase 0 becomes 15 and phase 1 reaches 16 then resets; star-255 phase 0 wraps to 0 before the comparison."
+        }
+      },
+      "direct_pascal_sessions": 0,
+      "direct_pascal_sessions_passed": 0,
+      "direct_pascal_output_reused": true,
+      "direct_differential_comparisons": 1,
+      "differential_exit_code": 0,
+      "matrix_rows_matched": 166,
+      "matrix_rows_total": 166,
+      "matrix_fields_matched": 512,
+      "matrix_fields_total": 512,
+      "star_cases_matched": 9,
+      "star_cases_total": 9,
+      "star_fields_matched": 18,
+      "star_fields_total": 18,
+      "new_unique_acceptance_cases": 0,
+      "acceptance_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "oracle_output": {
+        "direct_pascal_file": "build/pascal-compat-element-draw/DRAWPRB.OUT",
+        "bytes": 3494,
+        "sha256": "f0fdba2171cd680daee04e4c60a89f9a384be45e39a3cf2e62886a55a1f17848",
+        "produced_in_focused_run": "2026-11-29-e2-04-conveyor-draw-cycle-matrix",
+        "source_revision": "df8731f7bbcca11b65b0cc6c03b9e0add794f75c",
+        "pascal_probe_sha256": "47347da1148d67875b9df71222abd232ab96c249e3d43c1eda97dddb09f6ae1b",
+        "pascal_engine_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 222907,
+        "sha256": "e674c34b37f77e858088062369cf241e29d21945f32a50090cdc92913dd9137e",
+        "production_source_sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747",
+        "recheck_source_revision": "0b9642f6d11e23519e4caf7b822e608dd6ce21c7",
+        "recheck_source_tree_sha": "3a305a5ff59ac20f6c92357dbf064bc79ee8a75a"
+      },
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909 (prior output run)",
+        "dosbox_x": "DOSBox-X 2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6 (prior output run)",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "focused_command": "node tools/pascal-compat/compare-element-draw.js build/pascal-compat-element-draw/DRAWPRB.OUT build/runtime-compatibility/oop_movement.wasm",
+      "source_inventory_rows_updated": [
+        "E2-04-ROUTINE-ELEMENTS-ELEMENTSTARDRAW",
+        "E2-04-CALLBACK-ELEMENTSTARDRAW",
+        "E2-04-BR-ELEMENTS-0673"
+      ],
+      "runtime_suite_rerun": false,
+      "coverage_limitation": "The D output is reused, and this is one new DP invocation over the existing 166-row/512-value draw matrix. The branch outcome mapping is source-derived because the Pascal probe does not emit predicate values. This adds no unique acceptance case, integrated replay, clean-suite credit, or blocker closure; broader call contexts and integrated Star behavior remain open.",
+      "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-star-draw-color-wrap-branch.md",
+      "true_case_names": [
+        "star-15 phase 0",
+        "star-14 phase 1"
+      ],
+      "false_case_names": [
+        "star-15 phase 1",
+        "star-15 phase 2",
+        "star-15 phase 3",
+        "star-14 phase 0",
+        "star-14 phase 2",
+        "star-14 phase 3",
+        "star-255 phase 0"
+      ],
+      "not_reached_case_names": []
     }
   }
 }

@@ -120,6 +120,13 @@ def main() -> None:
     differential = runner.get("direct_differential_comparisons", {})
     focused_runs = runner.get("focused_differentials", [])
     latest_focused_run = focused_runs[-1] if focused_runs else {}
+    star_draw_run = runner.get("star_draw_branch_cross_reference", {})
+    if star_draw_run and star_draw_run.get("date", "") >= latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": star_draw_run.get("date"),
+            "routine": "ElementStarDraw color-wrap branch (current production matrix recheck)",
+            "source_revision": star_draw_run.get("production_capture", {}).get("recheck_source_revision"),
+        }
     clean_runs = runner.get("clean_verification_runs", [])
     latest_clean_run = clean_runs[-1] if clean_runs else {}
     player_draw = runner.get("player_tick_draw_differential", {})
@@ -638,6 +645,17 @@ def main() -> None:
             lines.append("- Earlier unstructured progress history remains in `latest_verification.json`; no structured recent entries are recorded.")
         else:
             lines.append("- Compatibility reporting and the frozen source/checklist inventory are being established; Engine 2.0 remains open.")
+    star_draw_branch = runner.get("star_draw_branch_cross_reference", {})
+    if star_draw_branch:
+        lines.extend([
+            "",
+            "## Latest E2-04 focused follow-up",
+            "",
+            f"- `ElementStarDraw` branch `{star_draw_branch.get('branch_site_ids', ['unclassified'])[0]}`: source route map recorded for true `{', '.join(star_draw_branch.get('true_case_names', []))}`, false `{', '.join(star_draw_branch.get('false_case_names', []))}`, and not-reached `{', '.join(star_draw_branch.get('not_reached_case_names', [])) or 'none'}`.",
+            f"- Current draw matrix comparison: {star_draw_branch.get('matrix_rows_matched', 'not recorded')}/{star_draw_branch.get('matrix_rows_total', 'not recorded')} rows and {star_draw_branch.get('matrix_fields_matched', 'not recorded')}/{star_draw_branch.get('matrix_fields_total', 'not recorded')} production values; Star partition {star_draw_branch.get('star_cases_matched', 'not recorded')}/{star_draw_branch.get('star_cases_total', 'not recorded')} rows and {star_draw_branch.get('star_fields_matched', 'not recorded')}/{star_draw_branch.get('star_fields_total', 'not recorded')} character/color values.",
+            f"- One DP comparator invocation passed; direct Pascal output is reused ({star_draw_branch.get('direct_pascal_sessions', 'not recorded')} new Pascal sessions). No unique acceptance cases, clean-suite, integrated-fixture, or blocker-closure credit.",
+            f"- Evidence: [`{star_draw_branch.get('evidence', 'evidence path not recorded')}`]({star_draw_branch.get('evidence', 'evidence path not recorded')}).",
+        ])
     focused_differentials = runner.get("focused_differentials", [])
     if focused_differentials:
         lines.extend(["", "## Supplemental focused direct runs", ""])

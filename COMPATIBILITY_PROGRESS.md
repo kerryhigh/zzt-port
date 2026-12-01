@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-11-30 — `ElementStarTick`; source `e5d2fe7301828a360e467e20ffd88b6c759db5f5`  
+**Most recent focused verification:** 2026-11-30 — `ElementStarDraw color-wrap branch (current production matrix recheck)`; source `0b9642f6d11e23519e4caf7b822e608dd6ce21c7`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze` (2026-11-24)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -33,7 +33,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **23**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC002, E2-04-AC004, E2-04-AC005, E2-05-AC001, E2-05-AC002, E2-05-AC004, E2-05-AC005, E2-06-AC001, E2-06-AC002, E2-06-AC003, E2-06-AC004, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **1075**; explicitly excluded adapter/presentation entries: **64**.
+- Unclassified source inventory entries: **1073**; explicitly excluded adapter/presentation entries: **64**.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -84,16 +84,16 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 57 | 5 | 161 |
+| Pascal routines | 223 | 58 | 5 | 160 |
 | Element callback routines | 58 | 58 | 0 | 0 |
-| Pascal branch sites | 991 | 203 | 47 | 741 |
+| Pascal branch sites | 991 | 204 | 47 | 740 |
 | OOP words and aliases | 58 | 0 | 0 | 58 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **1075**; explicitly excluded: **64**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **1073**; explicitly excluded: **64**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - Pascal branch lexical audit: **954** executable branch lines; **37** frozen non-code branch records excluded (comments: 29; string literals: 8); unclassified: **0**; excluded without a comment/string token: **0**; missing executable records: **0**; duplicate locations: **0**. This is source inventory accounting, not gameplay coverage.
 
 ## Per-cycle integrated replay
@@ -519,7 +519,6 @@ Total unclassified source inventory entries: **1075**; explicitly excluded: **64
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-11-30 E2-01: mapped all 11 frozen SOUNDS.PAS routines to shared logical sound code or explicit DOS/audio adapter exclusions, reusing existing D/DP probes. The source inventory re-audit still matches all 326/326 declaration sites and has 171 routine rows requiring mapping/exclusion. Selected SoundClearQueue stale-field routes are now compared; broader parser/producer routes remain open. No probes were rerun, no acceptance IDs changed, and no blocker closed.
 - 2026-11-30 E2-08: direct Turbo Pascal and production SoundClearQueue comparison passed 4/4 controlled states and 32/32 fields; the adjacent SoundQueue matrix passed 12/12 cases, 634/634 fields, and 538 active bytes. The runtime compatibility suite exited 0. E2-08-AC003 remains partial; no integrated fixture, clean-suite credit, acceptance-ID change, or blocker closure.
 - 2026-11-30 E2-08: direct compiled-Pascal/production SoundParse comparison passed 27/27 grammar and boundary cases, 27/27 output lengths, and 382/382 parsed bytes (409/409 total fields). Runtime compatibility suite exited 0; no clean-suite or integrated-fixture credit, acceptance change, or blocker closure. Evidence: tools/compatibility/evidence/2026-11-30-e2-08-sound-parse.md
 - 2026-11-30 E2-01 Pascal branch inventory: lexical masking found 954 executable branch lines; 37 of 991 frozen branch rows were comment/string false positives (29 comments, 8 strings). All 954 executable locations are represented once; zero missing, duplicate, stale, or unclassified rows. Kept all 54 mandatory acceptance IDs. Source-only accounting, no gameplay test, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-01-pascal-branch-source-audit.md.
@@ -527,6 +526,14 @@ Total unclassified source inventory entries: **1075**; explicitly excluded: **64
 - 2026-11-30 E2-04 Transporter: added a same-direction exit-chain route to the existing direct Pascal/production probe. Five routes and 62/62 printed player/delta/sound fields match; this supplies the source-derived false outcome for E2-04-BR-ELEMENTS-0633 alongside the reverse-facing true route. The shared runtime-compatibility suite exited 0. Branch predicates and Pascal push calls remain source-derived; no acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-transporter-same-direction.md.
 - 2026-11-30 E2-04 Star tick: the four existing tick snapshots plus three direct Turbo Pascal branch routes match production in 7/7 cases and 133/133 fields. All five frozen ElementStarTick branch rows at ELEMENTS.PAS:681-692 now have source-derived route mappings; the fixtures do not emit internal predicate values or push-call counts. Runtime suite exit 0. No acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit. Evidence: tools/compatibility/evidence/2026-11-30-e2-04-star-tick-branch-matrix.md.
 - 2026-11-30 E2-04: expanded the frozen ElementStarTick matrix with Player-hit, successful Boulder push, and blocked Boulder push routes. Direct Pascal/production comparison passes 10/10 cases and 226/226 fields; five branch-site rows carry updated D/DP/source mappings. The initial Player-hit mismatch came from the controlled harness omitting BoardCreate's (0,0) BoardEdge and disappeared after setup alignment. No acceptance ID or blocker was closed; no clean-suite or E2-10 fixture credit.
+- 2026-11-30 E2-04: mapped frozen ElementStarDraw color branch 0673 using the existing direct-Pascal DRAWPRB output and one current production differential; 166/166 matrix rows and 512/512 production values match, with the Star partition at 9/9 rows and 18/18 character/color values. Source-derived routes preserve the 255-to-0 byte wrap. No new acceptance case, clean-suite, integrated fixture, or blocker-closure credit.
+
+## Latest E2-04 focused follow-up
+
+- `ElementStarDraw` branch `E2-04-BR-ELEMENTS-0673`: source route map recorded for true `star-15 phase 0, star-14 phase 1`, false `star-15 phase 1, star-15 phase 2, star-15 phase 3, star-14 phase 0, star-14 phase 2, star-14 phase 3, star-255 phase 0`, and not-reached `none`.
+- Current draw matrix comparison: 166/166 rows and 512/512 production values; Star partition 9/9 rows and 18/18 character/color values.
+- One DP comparator invocation passed; direct Pascal output is reused (0 new Pascal sessions). No unique acceptance cases, clean-suite, integrated-fixture, or blocker-closure credit.
+- Evidence: [`tools/compatibility/evidence/2026-11-30-e2-04-star-draw-color-wrap-branch.md`](tools/compatibility/evidence/2026-11-30-e2-04-star-draw-color-wrap-branch.md).
 
 ## Supplemental focused direct runs
 
