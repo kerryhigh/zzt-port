@@ -27,6 +27,7 @@ CAPTURES = {
     "errors_71911": ("build/runtime-compatibility/oop_errors.wasm", 71911, "95c0c870d58116f436b60e6e2c3e5bbd829bd7b63a3499caa1661943dadf3119"),
     "board_shoot_32272": ("build/runtime-compatibility/board_shoot.wasm", 32272, "29b3dada27b5769f9a4fafefd32f387000272aa137f39c789f09dea67c7c6633"),
     "oop_place_tile_capture": ("build/runtime-compatibility/oop_label.wasm", 68270, "3e976c0b6379044f48f22a4333ef4a0c84439123e52575b986e5b3817cc9e9ec"),
+    "oop_restart_label_capture": ("build/runtime-compatibility/oop_label.wasm", 68960, "77c55cf0ef152220f669b33613e730245c842d84c3cdda5bd22afe37d110d456"),
 }
 
 GROUPS = {
@@ -93,6 +94,14 @@ GROUPS = {
         "subset": "cases 1-261; all prior attribute bytes plus special-color, same-element, and protected-player routes",
         "captures": ["oop_place_tile_capture"], "cases": (261, 261), "fields": (2088, 2088),
         "scope": "Calls the original private OopPlaceTile through a documented staged forwarding wrapper. Covers both results of each color fallback and white-on-choice predicate, same/different element, and player protection. Dynamic-element stat allocation remains untested.",
+    },
+    "restart_label": {
+        "probe": "OOPRSTR.PAS", "comparator": "compare-oop-restart-label.js",
+        "output": "2026-12-01-e2-05-oop-restart-label.out",
+        "note": "2026-12-01-e2-05-oop-restart-label-differential.md",
+        "subset": "two direct positive targeted sends; unlocked and locked target outcomes for the RESTART message",
+        "captures": ["oop_restart_label_capture"], "cases": (2, 2), "fields": (12, 12),
+        "scope": "Direct OopSend invokes OopFindLabel with VILLAIN:RESTART while the target has no RESTART label. The true special-case route sets DataPos=0; the locked recipient is found but OopSend leaves its original DataPos=17. No label-line scan or unrelated target-name truncation behavior is implied.",
     },
     "send": {
         "probe": "OOPSEND.PAS", "comparator": "compare-oop-send.js",
@@ -198,6 +207,7 @@ ROUTES = {
     273: (["send"], "Unqualified positive self-send takes the no-target selector route."),
     275: (["send"], "OOPSEND positive self-send accepts the current stat as a target."),
     288: (["send"], "OOPSEND finds a matching target label."),
+    289: (["restart_label"], "Targeted OopSend recognizes the exact RESTART object message, returns byte position zero without a label scan, and applies the existing target-lock guard; locked and unlocked recipients are compared."),
     294: (["send"], "Targeted duplicate-label send takes the found-label non-retry route; absent-label retry is not established."),
     308: (["flags", "if"], "Flag lookups include existing and missing names."),
     309: (["flags"], "Existing flag lookup records its slot index."),
@@ -278,6 +288,7 @@ def output(group: dict) -> dict:
         "2026-12-01-e2-05-oop-any.out": "23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c",
         "2026-12-01-e2-05-oop-bind-self.out": "c269d83df1cb8d74dd7fe763925d53221fc71990667999c8be7c34b4de158ef1",
         "2026-12-01-e2-05-oop-place-tile.out": "14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7",
+        "2026-12-01-e2-05-oop-restart-label.out": "90d21743c356872493ff39e28957af77e0af7af01024ebcbce98031baF657f99".lower(),
     }.get(group["output"])
     if expected and sha != expected:
         raise SystemExit(f"Oracle output hash changed for {path}: {sha}")
@@ -299,8 +310,8 @@ def main() -> None:
         for row in rows
         if row["source_location"].startswith(f"{OOP_SOURCE}:")
     }
-    if len(ROUTES) != 83:
-        raise SystemExit(f"Expected 83 frozen branch routes, got {len(ROUTES)}")
+    if len(ROUTES) != 84:
+        raise SystemExit(f"Expected 84 frozen branch routes, got {len(ROUTES)}")
 
     already_mapped = 0
     newly_mapped = 0

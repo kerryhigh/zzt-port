@@ -30952,9 +30952,54 @@
         "routine": "OopFindLabel",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:289",
         "source_text": "if objectMessage = 'RESTART' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "S+D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/OOPRSTR.PAS",
+          "tools/pascal-compat/compare-oop-restart-label.js"
+        ],
+        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Targeted OopSend recognizes the exact RESTART object message, returns byte position zero without a label scan, and applies the existing target-lock guard; locked and unlocked recipients are compared. See tools/compatibility/evidence/2026-12-01-e2-05-oop-restart-label-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_find_label"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-restart-label.out",
+            "size_bytes": 29,
+            "sha256": "90d21743c356872493ff39e28957af77e0af7af01024ebcbce98031baf657f99",
+            "retained_in_repository": true,
+            "case_subset": "two direct positive targeted sends; unlocked and locked target outcomes for the RESTART message",
+            "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-restart-label-differential.md"
+          }
+        ],
+        "production_capture": [
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 68960,
+            "sha256": "77c55cf0ef152220f669b33613e730245c842d84c3cdda5bd22afe37d110d456",
+            "retained_in_repository": false
+          }
+        ],
+        "comparison_result": {
+          "result": "passed_reused_existing_differentials",
+          "direct_pascal": true,
+          "direct_differential": true,
+          "source_mapping": true,
+          "route_limit": "Targeted OopSend recognizes the exact RESTART object message, returns byte position zero without a label scan, and applies the existing target-lock guard; locked and unlocked recipients are compared.",
+          "evidence_groups": [
+            {
+              "group": "restart_label",
+              "result": "passed_existing_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 2,
+              "cases_total": 2,
+              "scope": "Direct OopSend invokes OopFindLabel with VILLAIN:RESTART while the target has no RESTART label. The true special-case route sets DataPos=0; the locked recipient is found but OopSend leaves its original DataPos=17. No label-line scan or unrelated target-name truncation behavior is implied.",
+              "fields_matched": 12,
+              "fields_total": 12
+            }
+          ]
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
       },
       {
         "id": "E2-05-BR-OOP-0293",

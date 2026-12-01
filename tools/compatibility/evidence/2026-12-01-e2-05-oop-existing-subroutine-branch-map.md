@@ -2,11 +2,13 @@
 
 ## Scope and result
 
-This cross-reference now contains **83 `S+D+DP` route records** for already-
+This cross-reference now contains **84 `S+D+DP` route records** for already-
 frozen `E2-05-BR-OOP-*` branch rows. Its initial 79 rows reused retained direct
 compiled-Pascal outputs and prior production differentials. A later focused
 direct-Pascal/production comparison added four `OopPlaceTile` color branches;
-that run and its intervention are recorded in the [dedicated evidence note](2026-12-01-e2-05-oop-place-tile-differential.md).
+that run and its intervention are recorded in the [dedicated evidence note](2026-12-01-e2-05-oop-place-tile-differential.md). A subsequent `OopSend`
+differential maps the targeted `RESTART` message route at `OOP.PAS:289` and
+its setup in the [focused evidence note](2026-12-01-e2-05-oop-restart-label-differential.md).
 No acceptance case, integrated replay fixture, or blocker closure was added.
 The inventory revision and its branch IDs are unchanged.
 
@@ -25,6 +27,7 @@ route result, and limitation. The updater is
 | `OopFindString`: 189, 192, 194, 202 | `OOPZR.PAS`, two `#ZAP`/`#RESTORE` checkpoints | Script scan and label-byte comparisons; the tested label is followed by CR, so the word-continuation condition is only mapped on its non-continuation route. |
 | `OopIterateStat`: 225, 226, 228, 229, 230, 237, 238, 243, 244, 247, 249, 254 | `BINDSEL.PAS` plus `BINDPROBE.PAS` | `ALL`, `OTHERS`, `SELF`, named and missing selectors, non-nil script data, and matching/missing stat names. Host pointer identity is not asserted. |
 | `OopFindLabel`: 273, 275, 288, 294 | `OOPSEND.PAS` | Unqualified self target, found target labels, and targeted duplicate-label handling. An absent target label's retry path is not established. |
+| `OopFindLabel`: 289 | `OOPRSTR.PAS` | Exact targeted `RESTART` message resets an unlocked found target's cursor to zero; a locked target remains at its prior cursor. Only the special-case true route is mapped. |
 | `WorldGetFlagPosition`: 308, 309; `WorldSetFlag`: 318, 320; `WorldClearFlag`: 330 | `OOPFLAGS.PAS` and `OOPIFPRB.PAS` | Existing/missing flag lookups, `#SET` duplicate and insertion behavior, free-slot/full-table behavior, and duplicate `#CLEAR` termination. |
 | `OopStringToWord`: 340, 341, 344; `OopParseTile`: 359, 360, 368, 369 | `OOPANYPRB.PAS`, `OOPIFPRB.PAS` | Named tile and color tokens, mixed-case normalization, named-element matches and misses. The 12 empty-name IDs remain explicit skips. Invalid tile behavior is separately represented by `OOPERR.PAS`. |
 | `GetColorForTileMatch`: 379, 381 | `OOPIFPRB.PAS` | Ordinary-color `#IF ANY` searches and colored Door matches cover the fixed ElementDefs color and `WHITE_ON_CHOICE` routes. |
@@ -61,6 +64,13 @@ The direct OopPlaceTile extension pins `2026-12-01-e2-05-oop-place-tile.out`
 Turbo Pascal capture was freshly compiled with the staged forwarding-wrapper
 hook; the production runtime suite and direct differential both exited 0.
 
+The targeted RESTART extension pins `2026-12-01-e2-05-oop-restart-label.out`
+(29 bytes, SHA-256
+`90d21743c356872493ff39e28957af77e0af7af01024ebcbce98031baf657f99`). It
+calls the public Pascal `OopSend` without modifying the oracle source; the
+production capture uses `zoo_oop_send`. Both locked and unlocked target state
+rows matched.
+
 ## Interpretation and remaining work
 
 `D+DP+S` means a direct compiled-Pascal output already exists, its existing
@@ -75,5 +85,5 @@ The production-capture hashes for the original 79 mapped rows come from earlier
 recorded builds. The OopPlaceTile production capture was built and compared in
 the later focused run. No reference gameplay semantics or oracle outputs were
 changed. No clean full verification suite or E2-10 replay was run for this
-branch-map extension. E2-05 remains open; 18 OOP branch rows still lack direct-
+branch-map extension. E2-05 remains open; 17 OOP branch rows still lack direct-
 differential route evidence.
