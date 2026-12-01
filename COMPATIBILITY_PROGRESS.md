@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-12-01 — `SoundParse -> SoundQueue -> SoundTimerHandler 255-byte lone-tail boundary`; source `0c6b80b1c60797c44833442f9bebdfe38349cfda`  
+**Most recent focused verification:** 2026-12-01 — `GAME.PAS::DamageStat player and non-player sound routes`; source `7f5619bad4bccd9b056e2472a02dfe026ccadbe7`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -453,8 +453,8 @@ Total unclassified source inventory entries: **813**; explicitly excluded: **76*
 
 ### Current E2-08-AC003 DamageStat probe
 
-- Production capture status 0; 6 source routes prepared (player nonlethal/lethal/re-entry and non-player Bullet/Object/default). Runtime suite exit 0. Direct Pascal sessions: 0; D/DP comparisons passed: 0/not run. Status: production_capture_passed_direct_pascal_pending; this production capture is not counted as D/DP evidence, acceptance completion, clean-suite credit, or E2-10 fixture credit.
-- Pending dependency: DOSBox-X executable path is required to compile and run the direct Turbo Pascal probe; requested from the user.. Runner command: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DamagingTouchOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable <pending DOSBox-X path>`.
+- Production capture status 0; 6 source routes prepared (player nonlethal/lethal/re-entry and non-player Bullet/Object/default). Runtime suite exit 0. Direct Pascal sessions: 1; D/DP comparisons passed: 6/6. Status: direct_compiled_pascal_and_production_comparisons_passed; this production capture is not counted as D/DP evidence, acceptance completion, clean-suite credit, or E2-10 fixture credit.
+- Toolchain available: DOSBox-X 2026.10.01. Runner command: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DamagingTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'`.
 
 ### Supplemental E2-08-AC003 SoundQueue matrix
 
@@ -650,5 +650,6 @@ Total unclassified source inventory entries: **813**; explicitly excluded: **76*
 - 2026-12-01 E2-08 `[OopExecute #PLAY through real SoundParse and SoundQueue]`: D+DP+P; 1/1 sessions passed; direct differential invocations 1/1 passed; 6/6 cases and 337/337 fields matched; runtime suite exit 0; source `6e2cdaa8bf96862946e76a6c608df3366a9354cc`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X not recorded; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-255-byte-overflow.md).
 - 2026-12-01 E2-08 `[SOUNDS.PAS::SoundParse embedded-NUL continuation]`: D+DP+P+S; 1/1 sessions passed; direct differential invocations 1/1 passed; 31/31 cases and 680/680 fields matched; runtime suite exit 0; source `e990f5dbbdda092584d96b362eb881067a2beb65`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X not recorded; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md).
 - 2026-12-01 E2-08 `[SoundParse -> SoundQueue -> SoundTimerHandler 255-byte lone-tail boundary]`: D+DP; 1/1 sessions passed; direct differential invocations 1/1 passed; 10/10 cases and 50/50 fields matched; runtime suite exit 0; source `0c6b80b1c60797c44833442f9bebdfe38349cfda`; published [`489e25106e98e566a83cf1e1dc6f12b55a6826a2`](https://github.com/kerryhigh/zzt-port/commit/489e25106e98e566a83cf1e1dc6f12b55a6826a2); toolchain: TP Borland Turbo Pascal 5.5; SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018 / Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md).
+- 2026-12-01 E2-08 `[GAME.PAS::DamageStat player and non-player sound routes]`: D+DP+P; 1/1 sessions passed; direct differential invocations 2/2 passed; 6/6 cases and 139/139 fields matched; runtime suite exit 0; source `7f5619bad4bccd9b056e2472a02dfe026ccadbe7`; toolchain: TP Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; DOSBox-X 2026.10.01; NDK/Clang 27.2.12479018; Clang 18.0.3; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-01-e2-08-damage-stat-sound.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.

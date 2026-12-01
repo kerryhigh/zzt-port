@@ -626,12 +626,24 @@ def main() -> None:
 
     damage_sound = development_attempt.get("damage_stat_sound_probe", {})
     if damage_sound:
+        pending_damage_dependency = damage_sound.get("pending_dependency")
+        if pending_damage_dependency:
+            damage_dependency_line = (
+                f"- Pending dependency: {pending_damage_dependency}. Runner command: "
+                f"`{damage_sound.get('command', 'not recorded')}`."
+            )
+        else:
+            damage_dependency_line = (
+                f"- Toolchain available: DOSBox-X "
+                f"{damage_sound.get('toolchain', {}).get('dosbox_x_file_version', 'version not recorded')}. "
+                f"Runner command: `{damage_sound.get('command', 'not recorded')}`."
+            )
         lines.extend([
             "",
             "### Current E2-08-AC003 DamageStat probe",
             "",
             f"- Production capture status {damage_sound.get('production_capture_exit_code', 'not recorded')}; {damage_sound.get('production_capture_cases_ready', 'not recorded')} source routes prepared (player nonlethal/lethal/re-entry and non-player Bullet/Object/default). Runtime suite exit {damage_sound.get('runtime_suite_exit_code', 'not recorded')}. Direct Pascal sessions: {damage_sound.get('direct_pascal_sessions', 0)}; D/DP comparisons passed: {damage_sound.get('direct_differential_cases_passed', 0)}/{damage_sound.get('direct_differential_cases_total', 'not run')}. Status: {damage_sound.get('status', 'not recorded')}; this production capture is not counted as D/DP evidence, acceptance completion, clean-suite credit, or E2-10 fixture credit.",
-            f"- Pending dependency: {damage_sound.get('pending_dependency', 'none recorded')}. Runner command: `{damage_sound.get('command', 'not recorded')}`.",
+            damage_dependency_line,
         ])
     sound_queue = runner.get("e2_08_sound_queue_matrix_differential", {})
     if sound_queue:
