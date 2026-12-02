@@ -80,6 +80,12 @@ def main() -> None:
         and item.get("comparison", {}).get("bytes_matched")
         == item.get("comparison", {}).get("bytes_total")
     )
+    serialization_boundary_matrices = [
+        item
+        for item in serialization_manifest.get("verified_boundary_subcases", [])
+        if isinstance(item.get("comparison"), dict)
+        and item.get("comparison", {}).get("cases_total") is not None
+    ]
     by_blocker: defaultdict[str, list[dict]] = defaultdict(list)
     acceptance_status_by_id = {
         item["id"]: item["status"] for item in inv["acceptance_cases"]
@@ -466,6 +472,10 @@ def main() -> None:
             f"  - `{item.get('format', 'unknown')}`: {item.get('comparison', {}).get('bytes_matched', 'not recorded')}/{item.get('comparison', {}).get('bytes_total', 'not recorded')} bytes; SHA-256 `{item.get('sha256', 'not recorded')}`; {'pass' if item.get('comparison', {}).get('exit_code') == 0 and item.get('comparison', {}).get('bytes_matched') == item.get('comparison', {}).get('bytes_total') else 'pending/fail'} ({item.get('evidence_class', 'unclassified')})."
             for item in serialization_formats
         ] if serialization_formats else ["  - No source-produced serialization samples are recorded in a manifest."]),
+        *([
+            f"- Supplemental serialization matrix `{item.get('matrix', item.get('probe', 'unnamed'))}`: **{item.get('comparison', {}).get('cases_matched', 'not recorded')}/{item.get('comparison', {}).get('cases_total', 'not recorded')}** direct cases; {item.get('comparison', {}).get('state_fields_matched', 'not recorded')}/{item.get('comparison', {}).get('state_fields_total', 'not recorded')} state fields; {item.get('comparison', {}).get('serialized_board_bytes_matched', 'not recorded')}/{item.get('comparison', {}).get('serialized_board_bytes_total', 'not recorded')} serialized bytes; {item.get('comparison', {}).get('unexplained_differences', 'not recorded')} unexplained differences ({item.get('evidence_class', 'unclassified')}). Pascal captures repeated {'identically' if item.get('pascal_capture', {}).get('identical_across_fresh_sessions') else 'not yet verified'} across {item.get('pascal_capture', {}).get('fresh_dosbox_x_sessions', 'not recorded')} fresh DOSBox-X sessions. This supplemental result adds no acceptance-case or blocker-closure credit. See [evidence]({item.get('evidence', 'not recorded')})."
+            for item in serialization_boundary_matrices
+        ] if serialization_boundary_matrices else []),
         f"- Source-derived expectation cases: **{evidence.get('source_derived_expectations', 'not enumerated')}**; these are separate from compiled-Pascal probes.",
         f"- Production-only regression cases: **{evidence.get('production_only_regressions', 'not enumerated')}**; these remain separate from direct Pascal probes and differentials.",
         f"- Integrated replay fixtures: **{len(completed_integrated_fixtures)}/{required_fixture_count}** complete from [`integrated_replay_fixture_manifest.json`](tools/compatibility/integrated_replay_fixture_manifest.json). Prototype comparisons: {integrated.get('prototype_field_comparisons', 'not recorded')} fields across {integrated.get('prototype_checkpoint_count', 'not recorded')} checkpoints; per-cycle checkpoints: {'present' if integrated.get('per_cycle_checkpoints') else 'not implemented'}.",
@@ -881,9 +891,12 @@ def main() -> None:
         lines.extend(["", "## Supplemental focused direct runs", ""])
         for item in focused_differentials:
             toolchain = item.get("toolchain", {})
-            runtime_suite_summary = f"exit {item.get('runtime_suite_exit_code', 'not recorded')}"
-            if item.get("runtime_suite_rerun_for_this_record") is False:
-                runtime_suite_summary += " (reused from prior same-build run; not rerun)"
+            if item.get("runtime_suite_exit_code") is None:
+                runtime_suite_summary = "not run for this focused matrix"
+            else:
+                runtime_suite_summary = f"exit {item.get('runtime_suite_exit_code')}"
+                if item.get("runtime_suite_rerun_for_this_record") is False:
+                    runtime_suite_summary += " (not rerun)"
             published_revision = item.get("published_revision")
             published_suffix = (
                 f"; published [`{published_revision}`](https://github.com/kerryhigh/zzt-port/commit/{published_revision})"
@@ -919,7 +932,7 @@ def main() -> None:
             lines.append(
                 f"- {item.get('date', 'date not recorded')} {item.get('blocker', 'blocker not recorded')} `[{item.get('routine', 'routine not recorded')}]`: "
                 f"{item.get('evidence_class', 'unclassified')}; {pascal_summary}; "
-                f"direct differential invocations {item.get('direct_differential_comparisons', 'not recorded')}/"
+                f"direct differential invocations {item.get('differential_comparisons_passed', 'not recorded')}/"
                 f"{item.get('direct_differential_comparisons', 'not recorded')} passed; "
                 f"{item.get('cases_matched', 'not recorded')}/{item.get('cases_total', 'not recorded')} cases and "
                 f"{field_summary}; "

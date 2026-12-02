@@ -8,6 +8,7 @@ end;
 {$F-}
 var
 	output: text;
+	boardCapture: file;
 	outputName: string;
 begin
 	VideoWriteText := QuietWrite;
@@ -43,4 +44,13 @@ begin
 		Board.Info.NeighborBoards[0], ' ', Board.Info.NeighborBoards[1], ' ',
 		Board.Info.NeighborBoards[2], ' ', Board.Info.NeighborBoards[3]);
 	Close(output);
+	{ Capture the original BoardClose bytes after the observed transfer state.
+	  This is output capture only; the editor transfer routine above is unchanged. }
+	BoardClose;
+	Assign(boardCapture, ParamStr(1) + '.DAT');
+	Rewrite(boardCapture, 1);
+	BlockWrite(boardCapture, World.BoardLen[World.Info.CurrentBoard], SizeOf(word));
+	BlockWrite(boardCapture, World.BoardData[World.Info.CurrentBoard]^,
+		World.BoardLen[World.Info.CurrentBoard]);
+	Close(boardCapture);
 end.

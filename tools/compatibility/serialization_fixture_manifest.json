@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "acceptance_case": "E2-02-AC001",
-  "last_verified": "2026-11-28",
-  "runner": "tools/pascal-compat/verify.ps1",
+  "last_verified": "2026-12-02",
+  "runner": "tools/pascal-compat/verify-brd-truncation.ps1 (supplemental every-byte .BRD prefix matrix)",
   "status": "partial",
   "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Outputs are generated in the ignored Pascal staging directory; this manifest records their reproducible source, hashes, and comparison paths. The full serialized-field and boundary fixture matrix is incomplete.",
   "formats": [
@@ -54,6 +54,22 @@
         "bytes_total": 289,
         "exit_code": 0,
         "note": "The length word is validated; production import/export compares the complete record payload."
+      },
+      "strict_prefix_truncation_differential": {
+        "fixture_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+        "prefix_lengths_inclusive": [
+          2,
+          290
+        ],
+        "cases_matched": 289,
+        "cases_total": 289,
+        "serialized_board_bytes_matched": 92191,
+        "serialized_board_bytes_total": 92191,
+        "unexplained_differences": 0,
+        "fresh_dosbox_x_sessions": 2,
+        "identical_direct_pascal_capture_hash_across_sessions": true,
+        "evidence_class": "D+DP",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-every-byte-truncation.md"
       }
     },
     {
@@ -85,7 +101,10 @@
     "tools/pascal-compat/NEGBRD.PAS",
     "tools/pascal-compat/HILOADPRB.PAS",
     "tools/serializer-compat/",
-    "tools/highscore-compat/"
+    "tools/highscore-compat/",
+    "tools/pascal-compat/verify-brd-truncation.ps1",
+    "tools/pascal-compat/compare-editor-brd-truncation.js",
+    "tools/pascal-compat/BRDXFER.PAS"
   ],
   "boundary_matrix_complete": false,
   "verified_boundary_subcases": [
@@ -229,10 +248,66 @@
       },
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md",
       "scope_note": "Included in the clean runner as one direct Pascal session and one configured direct comparison. Confirms only defined in-record/world fields for this route; no portable expected out-of-record memory image, no full truncation matrix, no new E2-10 fixture, and no acceptance closure."
+    },
+    {
+      "probe": "tools/pascal-compat/verify-brd-truncation.ps1",
+      "matrix": ".BRD source-produced BoardClose record strict-prefix sweep",
+      "format": ".BRD",
+      "acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004"
+      ],
+      "evidence_class": "D+DP",
+      "fixture": {
+        "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+        "generated_file": "build/pascal-compat-brd-truncation-*/BOARDENC.BRD (not committed)",
+        "size_bytes": 291,
+        "declared_body_bytes": 289,
+        "sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+        "strict_prefix_lengths_inclusive": [
+          2,
+          290
+        ],
+        "prefix_cases": 289
+      },
+      "pascal_capture": {
+        "operation": "EditorLoop -> EditorTransferBoard -> BoardCreate on short payload -> BoardClose capture",
+        "fresh_dosbox_x_sessions": 2,
+        "aggregate_sha256": "f0ea432ffc975cf609645e07ca29b8354a903d4848e647e033024bc90686d3f0",
+        "identical_across_fresh_sessions": true
+      },
+      "comparison": {
+        "production_operation": "zoo_editor_brd_transfer -> ZOO_EDITOR_BRD_TRANSFER_RESET_AFTER_SHORT_PAYLOAD -> zoo_editor_brd_serialize",
+        "cases_matched": 289,
+        "cases_total": 289,
+        "state_fields_matched": 2312,
+        "state_fields_total": 2312,
+        "serialized_board_bytes_matched": 92191,
+        "serialized_board_bytes_total": 92191,
+        "unexplained_differences": 0,
+        "production_capture_sha256": "c4e5ca3221d692a08a9c53adca4e5ca26db9301b0f0f64e802ae93c22060bb28",
+        "exit_code": 0
+      },
+      "toolchain": {
+        "compiler": "Turbo Pascal 5.5",
+        "compiler_file_sha256": {
+          "TURBO.TPL": "98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949",
+          "TPC.EXE": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909"
+        },
+        "dosbox_x_file_version": "2022.09.0",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "production_wasm_sha256": "8af88317e4a0d99f31efa4511b9bde6c3441af3363f786be79fd01cf0d7ccaa2",
+        "reference_source_hash_manifest": "tools/compatibility/reference_source_hashes.sha256",
+        "reference_source_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538",
+        "reference_source_files_verified": 11,
+        "engine_source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-every-byte-truncation.md",
+      "scope_note": "Every strict prefix of this one source-produced .BRD record is paired D/DP evidence. This does not complete the .ZZT/.SAV matrix, other .BRD malformed classes, AC003/AC004, or E2-02."
     }
   ],
   "remaining": [
     "Check in a versioned generated fixture set for every required serialized field and value boundary across the four formats.",
-    "Complete the remaining truncation-at-every-boundary and malformed/error-class comparisons for .ZZT, .SAV, and .BRD, plus any .HI cases beyond the completed 0..1,589 prefix sweep where the corresponding DOS operation supports them."
+    "Complete the remaining full-world .ZZT and .SAV truncation-at-every-byte and malformed/error-class comparisons; cover the remaining applicable .BRD/.HI malformed and trailing-data classes beyond the verified .BRD strict-prefix sweep and .HI incomplete-prefix sweep."
   ]
 }

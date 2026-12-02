@@ -22259,6 +22259,66 @@
         "publication_method": "The test harness and capture were mirrored as the exact local tree through the connected GitHub integration; this evidence record is published in the following documentation checkpoint.",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
         "remaining_limitation": "Only a controlled one-byte inactive slot 151 at declared tile fringe is compared, with one unaliased release/reuse route and one active alias retention route. Other sizes, alias counts, free orders, board cleanup, and other E2-06 requirements remain open."
+      },
+      {
+        "id": "2026-12-02-e2-02-brd-every-byte-truncation",
+        "date": "2026-12-02",
+        "blocker": "E2-02",
+        "routine": "Direct EditorTransferBoard every-byte short-prefix matrix (289 prefixes)",
+        "evidence_class": "D+DP",
+        "result": "passed; all tested Pascal and production state/serialized bytes matched",
+        "related_acceptance_cases": [
+          "E2-02-AC003",
+          "E2-02-AC004"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "cases_matched": 289,
+        "cases_total": 289,
+        "fields_matched": 2312,
+        "fields_total": 2312,
+        "serialized_board_bytes_matched": 92191,
+        "serialized_board_bytes_total": 92191,
+        "runtime_suite_exit_code": null,
+        "runtime_suite_rerun_for_this_record": false,
+        "unexplained_mismatches_in_case": 0,
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "source_fixture_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+        "direct_pascal_capture_sha256": "f0ea432ffc975cf609645e07ca29b8354a903d4848e647e033024bc90686d3f0",
+        "production_capture_sha256": "c4e5ca3221d692a08a9c53adca4e5ca26db9301b0f0f64e802ae93c22060bb28",
+        "source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+        "local_source_commit": "697d2b5de2df879a7ff021e90d94cf3098ab0294",
+        "oracle_source_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538",
+        "direct_pascal_interventions": [
+          "Existing editor import choice and filename prompt values supplied at their boundaries.",
+          "Only DisplayIOError modal acknowledgement input substituted; original file reads, IOResult checks, BoardCreate, and EditorTransferBoard branches unchanged.",
+          "BoardClose serialized output captured after recording pre-capture state."
+        ],
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE sha256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; TURBO.TPL sha256 98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+          "production_wasm_sha256": "8af88317e4a0d99f31efa4511b9bde6c3441af3363f786be79fd01cf0d7ccaa2",
+          "android_ndk": "not used",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "commands": [
+          "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-brd-truncation.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe"
+        ],
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-brd-truncation.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-every-byte-truncation.md",
+        "publication_verified_through_github_integration": false,
+        "publication_method": "authorized connected GitHub integration after local checkpoint commit",
+        "remaining_limitation": "This sweeps every strict prefix of one source-produced .BRD fixture only. The .ZZT/.SAV every-byte truncation/error matrices and remaining .BRD/.HI malformed/trailing-data cases remain open."
       }
     ],
     "clean_verification_runs": [
