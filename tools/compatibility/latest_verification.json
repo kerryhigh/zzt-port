@@ -22316,9 +22316,13 @@
         ],
         "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-brd-truncation.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-every-byte-truncation.md",
-        "publication_verified_through_github_integration": false,
-        "publication_method": "authorized connected GitHub integration after local checkpoint commit",
-        "remaining_limitation": "This sweeps every strict prefix of one source-produced .BRD fixture only. The .ZZT/.SAV every-byte truncation/error matrices and remaining .BRD/.HI malformed/trailing-data cases remain open."
+        "publication_verified_through_github_integration": true,
+        "publication_method": "Mirrored the exact local tree through the connected GitHub integration; verified the commit on main and fetched the evidence file.",
+        "remaining_limitation": "This sweeps every strict prefix of one source-produced .BRD fixture only. The .ZZT/.SAV every-byte truncation/error matrices and remaining .BRD/.HI malformed/trailing-data cases remain open.",
+        "published_revision": "752f84c1622c714212d25c80cc73841821376c7c",
+        "published_tree_sha": "b93ef7ee6b00ffb60385cfce9c2cefd5907addbc",
+        "published_local_commit": "ba8827e368c2d25187b517b9ce79da24f51e0f98",
+        "remote_parent": "b8ea1c1d586471b837ec17ed30671e59840dc201"
       }
     ],
     "clean_verification_runs": [
