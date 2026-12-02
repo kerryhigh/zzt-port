@@ -20386,6 +20386,124 @@
         "blocker_closed": false,
         "remaining_limitation": "One controlled free order and two allocation sizes only. Other free-list/allocator histories, aliases, repeated binds, text-window boundaries, board cleanup variants, and the remaining E2-06 matrix are open.",
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.md"
+      },
+      {
+        "id": "2026-12-02-e2-06-bind-repeat",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "repeated #BIND target change with a live alias and later AddStat overwrite",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC001",
+          "E2-06-AC002",
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "BINDRPT.PAS sets up a 19-byte source script, a 12-byte guard, 37-byte TARGET1 and 23-byte TARGET2 scripts, and a second live stat alias of TARGET1. The original OopExecute performs both #BINDs in one call; original AddStat then requests another 37-byte script. Only deterministic setup, an alias fixture, quiet VideoWriteText, and raw state capture are added.",
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 269,
+        "fields_total": 269,
+        "fields_per_comparison": 269,
+        "captured_fields": [
+          "post-bind stat count, source position, four cycles, five data lengths, six data-identity predicates, and five visible first script bytes",
+          "all six final stat records: coordinates, cycle, data position/length, follower/leader, under element/color",
+          "element and color for all six involved tiles",
+          "eleven logical pointer-equality predicates covering the source, two targets, alias, and replacement",
+          "all 169 bytes visible through the six final script data views"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches_in_case": 0,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0 (executable file metadata)",
+          "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018",
+          "clang": "18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindRepeatOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'; exit 0",
+        "source_revision": "d77fc0b583b0742513280c8e163d510d6a91d2d4",
+        "source_tree_sha": "f9e2e8b0077d0e5b55c1cd39bd3013dd5f4ee602",
+        "local_source_commit": "d77fc0b583b0742513280c8e163d510d6a91d2d4",
+        "local_source_tree": "f9e2e8b0077d0e5b55c1cd39bd3013dd5f4ee602",
+        "published_revision": "fea867fc42fb4b7fa651d588b751c0bfa70117f8",
+        "published_source_tree": "f9e2e8b0077d0e5b55c1cd39bd3013dd5f4ee602",
+        "publication_method": "Connected @GitHub integration published the code checkpoint to kerryhigh/zzt-port main using an expected-SHA fast-forward. GitHub readback confirmed exact local tree f9e2e8b0077d0e5b55c1cd39bd3013dd5f4ee602.",
+        "oracle_source_revision": "Untouched reconstructed Pascal sources pinned by tools/compatibility/reference_source_hashes.sha256; manifest SHA-256 E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538.",
+        "source_hashes": {
+          "tools/pascal-compat/BINDRPT.PAS": "74561DB6080782918D0CDEEEF701BC8194FAA61E58CAF3C2A08D79E39AC5C4C0",
+          "tools/pascal-compat/compare-stat-bind-repeat.js": "10EC483374183C5A18B2449A38BBDD088D7A3693568DE70E1B48109EF1343AA6",
+          "tools/pascal-compat/verify.ps1": "9DD9AC6959AC2D59A2C707AB33D86AF6326AA406B648E523C04E5134754935DC",
+          "tools/runtime-compat/oop_movement.c": "3BAD64DED9ECF424CA60634B8A1736CC6DC0625D76741CEB2164F467EFA52323",
+          "tools/runtime-compat/verify.ps1": "EEBBC1B10CAB344BC863BDFC2A1FE7F3E056A6105D026C2655CB80602316BEE6",
+          "third_party/libzoo/src/libzoo/zoo_game.c": "AB08ABAC82F901011F352D147631355A94197C357613DCAD74E0F23F134251C0",
+          "third_party/libzoo/src/libzoo/zoo_oop.c": "5E07C22A48227AD17C743112667BF3767B5CF8CAF04C06FF382836EB64E507B1",
+          "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538"
+        },
+        "direct_pascal_intervention": "The program allocates IoTmpBuf, installs only a quiet VideoWriteText callback, and sets up controlled board tiles and script records. It calls original WorldCreate, BoardCreate, AddStat, and OopExecute; the fifth stat is a deliberate shallow alias of TARGET1 data. The original compiled Pascal gameplay source was not modified.",
+        "production_intervention": "The runtime fixture mirrors the Pascal setup and calls shared zoo_oop_execute and zoo_stat_add. A deterministic bounded host allocator is supplied by the WASM harness. The capture compares only semantic same-instance pointer-equality predicates and bytes visible through each stat; numeric host pointer values are excluded.",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.out",
+          "size_bytes": 768,
+          "line_count": 2,
+          "raw_record_separator": "0D 0A",
+          "sha256": "3A1BC361E35077A3BA33ED76419918E64DC35274472E0C6BF1F5C2BD49E7C5A2",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 249963,
+          "sha256": "E781EC8FEB22CAB1DB740635DFC75249EE9B790003F0032AAC6E4AC3C2BF3986",
+          "retained": false
+        },
+        "acceptance_case_updates": [
+          {
+            "id": "E2-06-AC001",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          },
+          {
+            "id": "E2-06-AC002",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          },
+          {
+            "id": "E2-06-AC003",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          },
+          {
+            "id": "E2-06-AC004",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          }
+        ],
+        "acceptance_case_ids_changed": [],
+        "acceptance_case_closures": [],
+        "new_unique_acceptance_cases": 0,
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "blocker_closed": false,
+        "remaining_limitation": "One controlled 19/12/37/23-byte script allocation history and one repeated two-target binding path only. Other allocator/free histories, selector variants, alias counts, text-window allocation boundaries, and board cleanup remain in the frozen E2-06 inventory.",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.md"
       }
     ],
     "clean_verification_runs": [
@@ -20585,7 +20703,8 @@
       "2026-12-02 E2-06-AC001: compiled-Pascal MoveStat crossed an empty tile and two nonempty water tiles. Two fresh Pascal sessions were identical; the production differential matched 69/69 fields over three moves and the runtime suite passed. Object-stat paths only; player torch redraw and other routes remain open. Source commit 96ce4f5 is published on zzt-port main as 4ecda42 with the exact tree; E2-06 remains partial.",
       "2026-12-01 E2-06-AC001: direct Pascal BoardPrepareTileForPlacement exposed and fixed a missing redraw on player-tile refusal; the shared engine now matches 44/44 fields across four branches. Runtime suite passed; Android arm64-v8a assembleDebug passed; Windows Release x64 build and CTest passed 3/3. The source checkpoint is public on zzt-port as cf3072e with its exact tree. AC001/E2-06 remain partial; no clean-suite or E2-10 fixture credit.",
       "2026-12-02 E2-06 BoardChange: found and fixed WorldSave leaving production on the last resaved board instead of the Pascal-selected board. The direct two-board Pascal/production replay passes 2,740/2,740 fields and 2,654 normalized save bytes; TP Data pointer bytes are handled under the existing nondeterminism rule. Shared engine rebuilt: Android arm64-v8a/x86_64 assembleDebug passed, Windows Release x64 build passed, CTest 3/3. E2-06 remains partial; no E2-10 or clean-suite credit.",
-      "2026-12-02 E2-06 fragmented script allocation: two fresh Pascal runs and the shared-engine differential confirm first-fit reuse across separated 24- and 48-byte blocks; 51/51 fields match and the runtime compatibility suite passes. No acceptance case or blocker was closed."
+      "2026-12-02 E2-06 fragmented script allocation: two fresh Pascal runs and the shared-engine differential confirm first-fit reuse across separated 24- and 48-byte blocks; 51/51 fields match and the runtime compatibility suite passes. No acceptance case or blocker was closed.",
+      "2026-12-02 E2-06 repeated #BIND lifetime: two compiled-Pascal captures were byte-identical; production matched 269/269 fields and the shared runtime suite passed. Local d77fc0b is published on zzt-port main as fea867f with the exact tree. No acceptance case or blocker closed; no clean-suite or E2-10 fixture credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
