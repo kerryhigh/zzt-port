@@ -2195,10 +2195,12 @@
         "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.out",
         "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.md",
         "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md",
-        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md"
       ],
       "oracle_output": null,
-      "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: the existing BoardPrepare probe was expanded with a zero-length script alias cleanup through the actual caller; the surviving script byte and replacement allocation matched production after two repeatable Pascal sessions (67/67 fields; runtime exit 0). Other E2-06 allocation/free histories and editor/cleanup paths remain open. Supplemental D/DP also verifies RemoveStat on allocated inactive slot 2 with StatCount=1: the legacy guard diverges; the physical-array guard matches the direct Pascal trace. AC001 remains partial. Supplemental D/DP upper-bound coverage also exercises RemoveStat(151) on declared tile fringe (61,26): two repeatable Pascal sessions and production matched 935/935 fields across eleven scenes with 172 ordered writes; AC001 remains partial.",
+      "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: the existing BoardPrepare probe was expanded with a zero-length script alias cleanup through the actual caller; the surviving script byte and replacement allocation matched production after two repeatable Pascal sessions (67/67 fields; runtime exit 0). Other E2-06 allocation/free histories and editor/cleanup paths remain open. Supplemental D/DP also verifies RemoveStat on allocated inactive slot 2 with StatCount=1: the legacy guard diverges; the physical-array guard matches the direct Pascal trace. AC001 remains partial. Supplemental D/DP upper-bound coverage also exercises RemoveStat(151) on declared tile fringe (61,26): two repeatable Pascal sessions and production matched 935/935 fields across eleven scenes with 172 ordered writes; AC001 remains partial. Supplemental D/DP: inactive zero-length slot removal and upper-bound coverage are also recorded. Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0. This verifies one controlled one-byte free/reuse history only; the case remains partial.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -2974,6 +2976,55 @@
             "integrated_fixture_credit": false,
             "blocker_closed": false
           }
+        },
+        {
+          "id": "2026-12-02-e2-06-stat-inactive-release-reuse",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::RemoveStat,AddStat",
+            "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::TBoard.Stats,TBoard.Tiles"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove,zoo_stat_add,zoo_board_data_heap_alloc,zoo_board_data_heap_release,zoo_board_data_heap_mark_allocated"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/STATMOVE.PAS",
+            "tools/pascal-compat/compare-stat-move.js",
+            "tools/pascal-compat/verify.ps1 -StatMoveOnly",
+            "tools/runtime-compat/oop_movement.c",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+            "bytes": 2620,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "acceptance_case_status": "partial",
+          "verification_result": "Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0.",
+          "production_verification": {
+            "scenarios_matched": 12,
+            "scenarios_total": 12,
+            "fields_matched": 962,
+            "fields_total": 962,
+            "ordered_cell_write_events_matched": 174,
+            "ordered_cell_write_events_total": 174,
+            "direct_pascal_sessions": 2,
+            "direct_pascal_sessions_identical": true,
+            "direct_differential_comparisons": 1,
+            "differential_exit_code": 0,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          }
         }
       ],
       "supplemental_oracle_outputs": [
@@ -3046,6 +3097,16 @@
           "sha256": "e2ba623f60136ed9e00f0179bf61a9607253188ac2833c0f2895886fcea81040",
           "repeat_sessions": 2,
           "repeat_output_identical": true
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+          "bytes": 2620,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
         }
       ]
     },
@@ -3094,7 +3155,9 @@
         "tools/pascal-compat/compare-bind-world-unload-multi.js",
         "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
-        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments."
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments.",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
@@ -3106,7 +3169,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size history is now directly verified: two fresh Pascal sessions capture N0 1 1 7, the production comparisons match those three fields in both sessions, and the full 49-scenario matrix matches 294/294 fields. Other free/allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and additional board cleanup/change histories remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. One three-line append/reverse-free/AddStat alias lifetime now matches 98/98 fields after correcting production first-fit selection; alternate append/free patterns, allocator histories, alias patterns, and board cleanup/change remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
+      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size history is now directly verified: two fresh Pascal sessions capture N0 1 1 7, the production comparisons match those three fields in both sessions, and the full 49-scenario matrix matches 294/294 fields. Other free/allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and additional board cleanup/change histories remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. One three-line append/reverse-free/AddStat alias lifetime now matches 98/98 fields after correcting production first-fit selection; alternate append/free patterns, allocator histories, alias patterns, and board cleanup/change remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: inactive zero-length slot removal and upper-bound coverage are also recorded. Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0. This verifies one controlled one-byte free/reuse history only; the case remains partial.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -3182,6 +3245,16 @@
           "rows": [
             "N0 1 1 7"
           ]
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+          "bytes": 2620,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
         }
       ],
       "supplemental_evidence": [
@@ -3774,6 +3847,55 @@
           },
           "verification_result": "The direct Pascal/production probe first exposed a zero-length RemoveStat free mismatch (3/43 fields); production was corrected to match GAME.PAS FreeMem scoping. Two fresh Pascal captures were byte-identical, both removal orders match 43/43 fields, and the runtime suite passes. Existing positive-length removal and allocator-tail regressions pass 78/78 and 294/294 fields respectively. All associated acceptance cases remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-stat-inactive-release-reuse",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::RemoveStat,AddStat",
+            "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::TBoard.Stats,TBoard.Tiles"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove,zoo_stat_add,zoo_board_data_heap_alloc,zoo_board_data_heap_release,zoo_board_data_heap_mark_allocated"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/STATMOVE.PAS",
+            "tools/pascal-compat/compare-stat-move.js",
+            "tools/pascal-compat/verify.ps1 -StatMoveOnly",
+            "tools/runtime-compat/oop_movement.c",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+            "bytes": 2620,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "acceptance_case_status": "partial",
+          "verification_result": "Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0.",
+          "production_verification": {
+            "scenarios_matched": 12,
+            "scenarios_total": 12,
+            "fields_matched": 962,
+            "fields_total": 962,
+            "ordered_cell_write_events_matched": 174,
+            "ordered_cell_write_events_total": 174,
+            "direct_pascal_sessions": 2,
+            "direct_pascal_sessions_identical": true,
+            "direct_differential_comparisons": 1,
+            "differential_exit_code": 0,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          }
         }
       ]
     },
@@ -3829,7 +3951,9 @@
         "tools/pascal-compat/compare-bind-world-unload-multi.js",
         "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
-        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments."
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments.",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -3841,7 +3965,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the existing single-source alias/AddStat trace matches 172/172 fields per run (344/344 total), and the two-source FIFO reuse-order trace matches 301/301 fields in each of two fresh direct Pascal/production comparisons (602/602 total). The latter compares seven stats, nine logical alias predicates, two replacement tiles, and 27 script-byte slots for each stat. Other required allocation sizes, free histories, selector paths, and stat operations remain unverified. Supplemental edge-size evidence adds only the zero/one/255-byte allocation relationship predicates; it does not compare the full stat field set or alias bytes for those three cases. The repeated-bind lifetime trace captures logical alias relationships and all bytes visible through six final script views (269/269 fields matched). The 50/51-byte TextWindow boundary also matches 14/14 fields, including the retained alias short-string length and selected bytes; it is one fixed-size request and one allocation history only. Other allocator histories and alias patterns remain unverified. One three-line TextWindow reverse-free/AddStat script-alias lifetime now matches 98/98 D/DP fields after the address-order allocator correction; other allocator histories and alias patterns remain unverified. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
+      "verification_result": "Partial D/DP: the existing single-source alias/AddStat trace matches 172/172 fields per run (344/344 total), and the two-source FIFO reuse-order trace matches 301/301 fields in each of two fresh direct Pascal/production comparisons (602/602 total). The latter compares seven stats, nine logical alias predicates, two replacement tiles, and 27 script-byte slots for each stat. Other required allocation sizes, free histories, selector paths, and stat operations remain unverified. Supplemental edge-size evidence adds only the zero/one/255-byte allocation relationship predicates; it does not compare the full stat field set or alias bytes for those three cases. The repeated-bind lifetime trace captures logical alias relationships and all bytes visible through six final script views (269/269 fields matched). The 50/51-byte TextWindow boundary also matches 14/14 fields, including the retained alias short-string length and selected bytes; it is one fixed-size request and one allocation history only. Other allocator histories and alias patterns remain unverified. One three-line TextWindow reverse-free/AddStat script-alias lifetime now matches 98/98 D/DP fields after the address-order allocator correction; other allocator histories and alias patterns remain unverified. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: inactive zero-length slot removal and upper-bound coverage are also recorded. Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0. This verifies one controlled one-byte free/reuse history only; the case remains partial.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -3904,6 +4028,16 @@
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+          "bytes": 2620,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
         }
       ],
       "supplemental_evidence": [
@@ -4446,6 +4580,55 @@
           },
           "verification_result": "The direct Pascal/production probe first exposed a zero-length RemoveStat free mismatch (3/43 fields); production was corrected to match GAME.PAS FreeMem scoping. Two fresh Pascal captures were byte-identical, both removal orders match 43/43 fields, and the runtime suite passes. Existing positive-length removal and allocator-tail regressions pass 78/78 and 294/294 fields respectively. All associated acceptance cases remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-stat-inactive-release-reuse",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::RemoveStat,AddStat",
+            "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::TBoard.Stats,TBoard.Tiles"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove,zoo_stat_add,zoo_board_data_heap_alloc,zoo_board_data_heap_release,zoo_board_data_heap_mark_allocated"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/STATMOVE.PAS",
+            "tools/pascal-compat/compare-stat-move.js",
+            "tools/pascal-compat/verify.ps1 -StatMoveOnly",
+            "tools/runtime-compat/oop_movement.c",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+            "bytes": 2620,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "acceptance_case_status": "partial",
+          "verification_result": "Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0.",
+          "production_verification": {
+            "scenarios_matched": 12,
+            "scenarios_total": 12,
+            "fields_matched": 962,
+            "fields_total": 962,
+            "ordered_cell_write_events_matched": 174,
+            "ordered_cell_write_events_total": 174,
+            "direct_pascal_sessions": 2,
+            "direct_pascal_sessions_identical": true,
+            "direct_differential_comparisons": 1,
+            "differential_exit_code": 0,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          }
         }
       ]
     },
@@ -4506,7 +4689,9 @@
         "tools/pascal-compat/compare-bind-world-unload-multi.js",
         "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
-        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments."
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments.",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -4518,7 +4703,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: existing alias and FIFO-reuse traces remain repeated in two fresh direct Pascal sessions. The BINDTAIL sizes 0, 1, and 26-70, 255 matrix was also repeated twice; the two direct captures are byte-identical and each fresh production run matches 48/48 sizes (288/288 relationship fields across both comparisons). This covers repeatability for one controlled allocation history only; other required histories and allocator invariance remain unverified. Repeatability also covers the controlled two-target repeated-bind trace and the 50/51-byte TextWindow boundary in two byte-identical Pascal sessions; the latter compares 14/14 fields. Other required histories and allocator behavior envelopes remain unverified. The three-line TextWindow reverse-free/AddStat alias probe also produced identical direct captures in two fresh Pascal sessions and matched 98/98 fields after the production fix; broader allocator histories remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. The no-free N0 scenario also repeats in two fresh Pascal sessions and two separate production comparisons; the entire 49-scenario matrix matches 294/294 fields, while other allocation histories remain open.",
+      "verification_result": "Partial D/DP: existing alias and FIFO-reuse traces remain repeated in two fresh direct Pascal sessions. The BINDTAIL sizes 0, 1, and 26-70, 255 matrix was also repeated twice; the two direct captures are byte-identical and each fresh production run matches 48/48 sizes (288/288 relationship fields across both comparisons). This covers repeatability for one controlled allocation history only; other required histories and allocator invariance remain unverified. Repeatability also covers the controlled two-target repeated-bind trace and the 50/51-byte TextWindow boundary in two byte-identical Pascal sessions; the latter compares 14/14 fields. Other required histories and allocator behavior envelopes remain unverified. The three-line TextWindow reverse-free/AddStat alias probe also produced identical direct captures in two fresh Pascal sessions and matched 98/98 fields after the production fix; broader allocator histories remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. The no-free N0 scenario also repeats in two fresh Pascal sessions and two separate production comparisons; the entire 49-scenario matrix matches 294/294 fields, while other allocation histories remain open. Supplemental D/DP: inactive zero-length slot removal and upper-bound coverage are also recorded. Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0. This verifies one controlled one-byte free/reuse history only; the case remains partial.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -4614,6 +4799,16 @@
           "rows": [
             "N0 1 1 7"
           ]
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+          "bytes": 2620,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
         }
       ],
       "supplemental_evidence": [
@@ -5206,6 +5401,55 @@
           },
           "verification_result": "The direct Pascal/production probe first exposed a zero-length RemoveStat free mismatch (3/43 fields); production was corrected to match GAME.PAS FreeMem scoping. Two fresh Pascal captures were byte-identical, both removal orders match 43/43 fields, and the runtime suite passes. Existing positive-length removal and allocator-tail regressions pass 78/78 and 294/294 fields respectively. All associated acceptance cases remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-stat-inactive-release-reuse",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::RemoveStat,AddStat",
+            "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::TBoard.Stats,TBoard.Tiles"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove,zoo_stat_add,zoo_board_data_heap_alloc,zoo_board_data_heap_release,zoo_board_data_heap_mark_allocated"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/STATMOVE.PAS",
+            "tools/pascal-compat/compare-stat-move.js",
+            "tools/pascal-compat/verify.ps1 -StatMoveOnly",
+            "tools/runtime-compat/oop_movement.c",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+            "bytes": 2620,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "acceptance_case_status": "partial",
+          "verification_result": "Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0.",
+          "production_verification": {
+            "scenarios_matched": 12,
+            "scenarios_total": 12,
+            "fields_matched": 962,
+            "fields_total": 962,
+            "ordered_cell_write_events_matched": 174,
+            "ordered_cell_write_events_total": 174,
+            "direct_pascal_sessions": 2,
+            "direct_pascal_sessions_identical": true,
+            "direct_differential_comparisons": 1,
+            "differential_exit_code": 0,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          }
         }
       ]
     },

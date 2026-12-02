@@ -7238,7 +7238,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "ac4b7afd10d94eef8b18351c5a8ef7fa467d4b6f",
+    "published_revision": "3c4c231dca0876cec8758ce3eca943eaa8b57b99",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -7870,14 +7870,17 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "id": "2026-12-02-e2-06-stat-remove-upper-bound",
+      "id": "2026-12-02-e2-06-stat-inactive-release-reuse",
       "date": "2026-12-02",
       "blocker": "E2-06",
-      "routine": "RemoveStat maximum declared stat slot and tile fringe",
+      "routine": "RemoveStat on an inactive non-empty stat followed by AddStat block reuse",
       "evidence_class": "D+DP",
       "result": "passed_repeat_direct_compiled_pascal_production_differential",
       "related_acceptance_cases": [
-        "E2-06-AC001"
+        "E2-06-AC001",
+        "E2-06-AC002",
+        "E2-06-AC003",
+        "E2-06-AC004"
       ],
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
@@ -7887,16 +7890,16 @@
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
       "differential_exit_code": 0,
-      "cases_matched": 11,
-      "cases_total": 11,
-      "checkpoints_matched": 11,
-      "checkpoints_total": 11,
-      "fields_matched": 935,
-      "fields_total": 935,
-      "ordered_cell_write_events_matched": 172,
-      "ordered_cell_write_events_total": 172,
-      "ordered_cell_write_fields_matched": 688,
-      "ordered_cell_write_fields_total": 688,
+      "cases_matched": 12,
+      "cases_total": 12,
+      "checkpoints_matched": 12,
+      "checkpoints_total": 12,
+      "fields_matched": 962,
+      "fields_total": 962,
+      "ordered_cell_write_events_matched": 174,
+      "ordered_cell_write_events_total": 174,
+      "ordered_cell_write_fields_matched": 696,
+      "ordered_cell_write_fields_total": 696,
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
       "unexplained_mismatches_in_case": 0,
@@ -7904,42 +7907,46 @@
       "integrated_fixture_credit": false,
       "blocker_closed": false,
       "oracle_output": {
-        "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.out",
-        "bytes": 2551,
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+        "bytes": 2620,
         "line_count": 1,
         "raw_record_separator": "0D 0A",
         "line_endings": "DOS CRLF",
-        "sha256": "e2ba623f60136ed9e00f0179bf61a9607253188ac2833c0f2895886fcea81040",
+        "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
         "repeat_sessions": 2,
         "repeat_output_identical": true
       },
       "production_capture": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 271135,
-        "sha256": "fa5776f01535c0202e85246c0ed58e6426cb26bd8c2b6e4bc59659cd750f600f",
+        "bytes": 272541,
+        "sha256": "25fb586d142e8c1ca11b99a048ae648ceb1773c52ab5ac436be3e1c050423d8b",
         "fresh_production_instances_per_comparison": 1,
         "retained": false
       },
       "production_resolution": [
-        "No engine implementation change in this test extension; it exercises the previously corrected physical Stats[0..151] bound at slot 151 and the declared tile fringe [61][26]."
+        "No engine implementation correction was needed for this route. Current zoo_stat_remove and the shared logical data heap matched the source behavior: release the inactive slot data, then let the next AddStat reuse the freed one-byte block."
       ],
       "source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38",
       "source_tree_sha": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
       "local_source_commit": "e64e948c5240385e017c378c7ce326b90ff8ae38",
       "local_source_tree": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
       "local_parent_commit": "069db20121a31361593df95303874f273dca895b",
-      "published_revision": "ac4b7afd10d94eef8b18351c5a8ef7fa467d4b6f",
-      "published_tree_sha": "f34b280547a8a5b1405babae58fd2b7ccb0fbb11",
-      "published_local_source_commit": "3deb20b995fd6d83aeb097ed336ab5a46448de97",
-      "published_local_source_tree": "f34b280547a8a5b1405babae58fd2b7ccb0fbb11",
-      "remote_parent": "2d62d4d33b60425337567e07547992a3e9a705bf",
+      "harness_local_commit": "33496509b0b0bdfe77f448fc692379e7cc68f810",
+      "harness_local_tree": "b6b2bc57aff5c25c51a7eaa39196ff46b155fdfd",
+      "harness_local_parent": "83d818a5b84c64f6caea5389626abb080ab4aa4c",
+      "published_revision": "3c4c231dca0876cec8758ce3eca943eaa8b57b99",
+      "published_tree_sha": "b6b2bc57aff5c25c51a7eaa39196ff46b155fdfd",
+      "published_local_source_commit": "33496509b0b0bdfe77f448fc692379e7cc68f810",
+      "published_local_source_tree": "b6b2bc57aff5c25c51a7eaa39196ff46b155fdfd",
+      "remote_parent": "528c5ecb50fd0ae770b0501b4380bdfc7b8a1a6d",
       "oracle_source_revision": "Reconstructed Pascal sources pinned by tools/compatibility/reference_source_hashes.sha256",
       "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
       "direct_pascal_interventions": [
-        "Turbo Pascal 5.5 startup and New(IoTmpBuf) in a fresh DOSBox-X process.",
-        "WorldCreate/BoardCreate controlled setup; StatCount=1; explicit initialization of slot 151 and declared tile [61][26].",
-        "VideoWriteText callback and text-file output capture; no original Pascal gameplay routine was modified.",
-        "The existing MoveStat cases and RemoveStat(2) case were retained unchanged; only the upper-bound RemoveStat(151) case was added."
+        "Turbo Pascal 5.5 and DOSBox-X launched two fresh STATMOVE sessions; New(IoTmpBuf) is the existing startup allocation.",
+        "WorldCreate/BoardCreate controlled setup; explicit StatCount=1 and physical stat slot 151 initialization.",
+        "GetMem allocates one byte for the inactive slot; the original RemoveStat performs FreeMem; the original AddStat immediately requests one byte from a separate static replacement source.",
+        "VideoWriteText and text output capture only; no gameplay routine in the reference Pascal source was modified.",
+        "The probe compares pointer equality/reuse as a relation and never emits or requires numeric host pointer values."
       ],
       "toolchain": {
         "turbo_pascal": "5.5 (TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909)",
@@ -7950,15 +7957,12 @@
       "commands": [
         "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'"
       ],
-      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md",
-      "direct_pascal_probe": "Extended the existing STATMOVE.PAS fixture to call original GAME.PAS::RemoveStat(151) on a controlled inactive physical slot and declared fringe tile; original gameplay source remained untouched.",
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md",
+      "direct_pascal_probe": "Expanded existing STATMOVE.PAS with an inactive non-empty slot at ID 151 followed by original AddStat; the reference gameplay source remained untouched.",
       "publication_verified_through_github_integration": true,
-      "publication_method": "The extended STATMOVE harness was published as the exact local tree through the connected GitHub integration; the evidence bundle is published with this report checkpoint.",
+      "publication_method": "The test harness and exact local tree were mirrored and fast-forwarded on zzt-port through the connected GitHub integration; the supporting evidence record is published in the following documentation checkpoint.",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
-      "remaining_limitation": "Only two controlled zero-length inactive-slot cases (IDs 2 and 151) are covered; all other RemoveStat allocation histories and the rest of E2-06 remain open.",
-      "harness_local_commit": "3deb20b995fd6d83aeb097ed336ab5a46448de97",
-      "harness_local_tree": "f34b280547a8a5b1405babae58fd2b7ccb0fbb11",
-      "harness_local_parent": "c4220a5375e29738d74b7cc406735abfbf26d346"
+      "remaining_limitation": "One controlled inactive slot (151), one-byte allocation, one free, and immediate one-byte AddStat reuse are verified under repeatable startup allocation. Other RemoveStat sizes, free orders, aliases, board cleanup, and remaining E2-06 histories remain open."
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -22065,6 +22069,101 @@
         "harness_local_commit": "3deb20b995fd6d83aeb097ed336ab5a46448de97",
         "harness_local_tree": "f34b280547a8a5b1405babae58fd2b7ccb0fbb11",
         "harness_local_parent": "c4220a5375e29738d74b7cc406735abfbf26d346"
+      },
+      {
+        "id": "2026-12-02-e2-06-stat-inactive-release-reuse",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "RemoveStat on an inactive non-empty stat followed by AddStat block reuse",
+        "evidence_class": "D+DP",
+        "result": "passed_repeat_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC001",
+          "E2-06-AC002",
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 12,
+        "cases_total": 12,
+        "checkpoints_matched": 12,
+        "checkpoints_total": 12,
+        "fields_matched": 962,
+        "fields_total": 962,
+        "ordered_cell_write_events_matched": 174,
+        "ordered_cell_write_events_total": 174,
+        "ordered_cell_write_fields_matched": 696,
+        "ordered_cell_write_fields_total": 696,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches_in_case": 0,
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out",
+          "bytes": 2620,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "1beef30ee6a475c550700e8ff8bbcf6509ffd897238bb1c9fcba9ce1f6b4adb9",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 272541,
+          "sha256": "25fb586d142e8c1ca11b99a048ae648ceb1773c52ab5ac436be3e1c050423d8b",
+          "fresh_production_instances_per_comparison": 1,
+          "retained": false
+        },
+        "production_resolution": [
+          "No engine implementation correction was needed for this route. Current zoo_stat_remove and the shared logical data heap matched the source behavior: release the inactive slot data, then let the next AddStat reuse the freed one-byte block."
+        ],
+        "source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+        "source_tree_sha": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+        "local_source_commit": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+        "local_source_tree": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+        "local_parent_commit": "069db20121a31361593df95303874f273dca895b",
+        "harness_local_commit": "33496509b0b0bdfe77f448fc692379e7cc68f810",
+        "harness_local_tree": "b6b2bc57aff5c25c51a7eaa39196ff46b155fdfd",
+        "harness_local_parent": "83d818a5b84c64f6caea5389626abb080ab4aa4c",
+        "published_revision": "3c4c231dca0876cec8758ce3eca943eaa8b57b99",
+        "published_tree_sha": "b6b2bc57aff5c25c51a7eaa39196ff46b155fdfd",
+        "published_local_source_commit": "33496509b0b0bdfe77f448fc692379e7cc68f810",
+        "published_local_source_tree": "b6b2bc57aff5c25c51a7eaa39196ff46b155fdfd",
+        "remote_parent": "528c5ecb50fd0ae770b0501b4380bdfc7b8a1a6d",
+        "oracle_source_revision": "Reconstructed Pascal sources pinned by tools/compatibility/reference_source_hashes.sha256",
+        "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "direct_pascal_interventions": [
+          "Turbo Pascal 5.5 and DOSBox-X launched two fresh STATMOVE sessions; New(IoTmpBuf) is the existing startup allocation.",
+          "WorldCreate/BoardCreate controlled setup; explicit StatCount=1 and physical stat slot 151 initialization.",
+          "GetMem allocates one byte for the inactive slot; the original RemoveStat performs FreeMem; the original AddStat immediately requests one byte from a separate static replacement source.",
+          "VideoWriteText and text output capture only; no gameplay routine in the reference Pascal source was modified.",
+          "The probe compares pointer equality/reuse as a relation and never emits or requires numeric host pointer values."
+        ],
+        "toolchain": {
+          "turbo_pascal": "5.5 (TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909)",
+          "dosbox_x_file_version": "2022.09.0 (SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6)",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "commands": [
+          "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md",
+        "direct_pascal_probe": "Expanded existing STATMOVE.PAS with an inactive non-empty slot at ID 151 followed by original AddStat; the reference gameplay source remained untouched.",
+        "publication_verified_through_github_integration": true,
+        "publication_method": "The test harness and exact local tree were mirrored and fast-forwarded on zzt-port through the connected GitHub integration; the supporting evidence record is published in the following documentation checkpoint.",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+        "remaining_limitation": "One controlled inactive slot (151), one-byte allocation, one free, and immediate one-byte AddStat reuse are verified under repeatable startup allocation. Other RemoveStat sizes, free orders, aliases, board cleanup, and remaining E2-06 histories remain open."
       }
     ],
     "clean_verification_runs": [
