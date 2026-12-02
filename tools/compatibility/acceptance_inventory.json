@@ -2199,6 +2199,48 @@
           },
           "verification_result": "Two source/recipient deletion orders ran the original OopExecute and RemoveStat routines. The surviving script remained aliased and executable; all 22 script bytes, stat/tick/link fields, and restored tile fields matched production. Two fresh Pascal outputs were byte-identical; production matched 78/78 fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-fit",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat,RemoveStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add,zoo_stat_remove",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_data_heap_alloc,zoo_board_data_heap_release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINFIT.PAS",
+            "tools/pascal-compat/compare-stat-bind-fit.js",
+            "tools/pascal-compat/verify.ps1 -BindFitOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_fit_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out",
+            "bytes": 138,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "A3BD5EBE834F87CCF1BEE0217FFAFE848D9BB4AA0F7A27785EDA059D2A2EC3D9",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 51,
+            "fields_total": 51,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two nonadjacent script blocks were freed around live guards. The 40-byte request skipped the 24-byte block and reused the 48-byte block; the following 20-byte request reused the remaining 24-byte block. Two fresh Pascal captures were byte-identical; production matched 51/51 stat, tile, logical allocation-identity, and visible script-byte fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.md"
         }
       ]
     },
@@ -2316,6 +2358,48 @@
           },
           "verification_result": "Two source/recipient deletion orders ran the original OopExecute and RemoveStat routines. The surviving script remained aliased and executable; all 22 script bytes, stat/tick/link fields, and restored tile fields matched production. Two fresh Pascal outputs were byte-identical; production matched 78/78 fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-fit",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat,RemoveStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add,zoo_stat_remove",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_data_heap_alloc,zoo_board_data_heap_release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINFIT.PAS",
+            "tools/pascal-compat/compare-stat-bind-fit.js",
+            "tools/pascal-compat/verify.ps1 -BindFitOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_fit_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out",
+            "bytes": 138,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "A3BD5EBE834F87CCF1BEE0217FFAFE848D9BB4AA0F7A27785EDA059D2A2EC3D9",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 51,
+            "fields_total": 51,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two nonadjacent script blocks were freed around live guards. The 40-byte request skipped the 24-byte block and reused the 48-byte block; the following 20-byte request reused the remaining 24-byte block. Two fresh Pascal captures were byte-identical; production matched 51/51 stat, tile, logical allocation-identity, and visible script-byte fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.md"
         }
       ]
     },
@@ -2440,6 +2524,48 @@
           },
           "verification_result": "Two source/recipient deletion orders ran the original OopExecute and RemoveStat routines. The surviving script remained aliased and executable; all 22 script bytes, stat/tick/link fields, and restored tile fields matched production. Two fresh Pascal outputs were byte-identical; production matched 78/78 fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-fit",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat,RemoveStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add,zoo_stat_remove",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_data_heap_alloc,zoo_board_data_heap_release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINFIT.PAS",
+            "tools/pascal-compat/compare-stat-bind-fit.js",
+            "tools/pascal-compat/verify.ps1 -BindFitOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_fit_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out",
+            "bytes": 138,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "A3BD5EBE834F87CCF1BEE0217FFAFE848D9BB4AA0F7A27785EDA059D2A2EC3D9",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 51,
+            "fields_total": 51,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two nonadjacent script blocks were freed around live guards. The 40-byte request skipped the 24-byte block and reused the 48-byte block; the following 20-byte request reused the remaining 24-byte block. Two fresh Pascal captures were byte-identical; production matched 51/51 stat, tile, logical allocation-identity, and visible script-byte fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.md"
         }
       ]
     },
@@ -2589,6 +2715,48 @@
           },
           "verification_result": "Two source/recipient deletion orders ran the original OopExecute and RemoveStat routines. The surviving script remained aliased and executable; all 22 script bytes, stat/tick/link fields, and restored tile fields matched production. Two fresh Pascal outputs were byte-identical; production matched 78/78 fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-fit",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat,RemoveStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add,zoo_stat_remove",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_data_heap_alloc,zoo_board_data_heap_release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINFIT.PAS",
+            "tools/pascal-compat/compare-stat-bind-fit.js",
+            "tools/pascal-compat/verify.ps1 -BindFitOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_fit_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out",
+            "bytes": 138,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "A3BD5EBE834F87CCF1BEE0217FFAFE848D9BB4AA0F7A27785EDA059D2A2EC3D9",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 51,
+            "fields_total": 51,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two nonadjacent script blocks were freed around live guards. The 40-byte request skipped the 24-byte block and reused the 48-byte block; the following 20-byte request reused the remaining 24-byte block. Two fresh Pascal captures were byte-identical; production matched 51/51 stat, tile, logical allocation-identity, and visible script-byte fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.md"
         }
       ]
     },
