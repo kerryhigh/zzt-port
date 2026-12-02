@@ -1,6 +1,6 @@
 # E2-02 consecutive `.SAV` body-prefix shards
 
-**Result:** passed for prefixes 512–1967 in seven consecutive shards; the complete body-prefix matrix remains open  
+**Result:** passed for prefixes 512–2479 in eight consecutive shards; the complete body-prefix matrix remains open  
 **Evidence class:** D+DP  
 **Acceptance change:** none; no E2-02 acceptance case is closed
 
@@ -30,7 +30,9 @@ The sixth adjacent shard covered **1200–1455** at source revision `d346b797632
 
 The seventh adjacent shard covered **1456–1967** at source revision `9eaccd94d4ed62730f4bd03c423f720fc5c3163c`. All **512/512** prefixes matched across **1,733,120/1,733,120** comparable state fields and **876,288** source-prefix bytes. The two Pascal captures were byte-identical (SHA-256 `adf554541d5380eb323d4240b8f68224f6cfdccc8916a89065de13641dc5a721`), with zero unexplained differences, across **65** DOSBox-X sessions.
 
-Across the seven adjacent shards, **1,456/1,456** prefixes (512–1967) matched, covering **4,928,560/4,928,560** comparable state fields and **1,804,712** prefix bytes over **189** DOSBox-X sessions. Each shard's individual toolchain hashes, staged source hash manifest, and capture digest are recorded in the manifest.
+The eighth adjacent shard covered **1968–2479** at source revision `34bf8ca94d4579b9318c8fe3b3a28ec3c5ffb727`. All **512/512** prefixes matched across **1,733,120/1,733,120** comparable state fields and **1,138,432** source-prefix bytes. Its fresh-session Pascal captures were byte-identical (SHA-256 `fb35e3f195efab4cdd6a6a8b562b7267eb71ea1d5d601dc51ecde49a5732dcfb`), with zero unexplained differences, across **65** DOSBox-X sessions.
+
+Across the eight adjacent shards, **1,968/1,968** prefixes (512–2479) matched, covering **6,661,680/6,661,680** comparable state fields and **2,943,144** prefix bytes over **254** DOSBox-X sessions. Each shard's individual toolchain hashes, staged source hash manifest, and capture digest are recorded in the manifest.
 
 The 512–1023 shard used Turbo Pascal 5.5 (`TPC.EXE` SHA-256 `3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909`; `TURBO.TPL` SHA-256 `98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949`), DOSBox-X 2022.09.0 (SHA-256 `b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6`), and the committed production WebAssembly harness (SHA-256 `4bd2164a38d1277d8de24efe9b0ba276a73dd1c6dcbc5c31d9ed538351e1f383a`). Its 65 DOSBox-X sessions include source compile/generation and two fresh Pascal capture passes over 32 batches each. The two smaller consecutive shards used the same toolchain hashes recorded above.
 
@@ -40,6 +42,8 @@ The verifier patches only the staged `GAME.PAS` DisplayIOError modal acknowledge
 
 The first marker-only attempt captured all 16 rows in its Pascal-A pass but never reached the end marker because DOS command flow returned from a nested batch invocation without `CALL`; it produced no Pascal-B capture or production comparison. The runner now invokes each batch with `CALL`, waits for the end marker, and checks the completed row count after the batch. The passing result above was rerun with that correction and the source hashes recorded in the manifest.
 
+A later attempt of the **1968–2479** shard at local revision `5e13cf26a63f0d06ede22f7336ec265166507ced` stopped partway through the B capture pass because DOSBox-X exited between the process-state check and `Stop-Process`. It produced no complete shard summary or production differential and is not counted. The cleanup race was fixed in `34bf8ca94d4579b9318c8fe3b3a28ec3c5ffb727`, and the full shard was rerun successfully from the beginning.
+
 ## Remaining work
 
-The source fixture contains **25,953** strict prefixes from byte length 512 through 26,464. These shards verify 1,456 of them; **24,497** remain. The checked-in verifier can generate a full sweep or additional non-overlapping shards. Full-world `.ZZT` truncation, the remaining malformed/trailing-data classes, and the four-format serialized-field fixture matrix also remain open. This result adds no clean-suite, integrated-replay, acceptance-case, or blocker-closure credit.
+The source fixture contains **25,953** strict prefixes from byte length 512 through 26,464. These shards verify 1,968 of them; **23,985** remain. The checked-in verifier can generate a full sweep or additional non-overlapping shards. Full-world `.ZZT` truncation, the remaining malformed/trailing-data classes, and the four-format serialized-field fixture matrix also remain open. This result adds no clean-suite, integrated-replay, acceptance-case, or blocker-closure credit.
