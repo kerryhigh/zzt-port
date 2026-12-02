@@ -7239,7 +7239,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "7de45613a4427aefd8270d1203206045e4c77843",
+    "published_revision": "c1b02bb2fa5478528003af2941607fd09bf080be",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -22562,6 +22562,35 @@
         "publication_method": "Created the matching tree and commit through the connected GitHub integration, fast-forwarded main with the expected previous head, then verified the latest commit and fetched the updated engine source file.",
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-trailing-save-reopen.md",
         "remaining_limitation": "This closes only one valid .BRD trailing-data behavior and its one-board .ZZT save/reopen subcase. The .ZZT/.SAV/.BRD/.HI malformed and round-trip matrix remains open; no full-header, clean-suite, E2-10, acceptance closure, or blocker closure credit."
+      },
+      {
+        "id": "e2-02-sav-body-boundaries",
+        "date": "2026-12-02",
+        "blocker": "E2-02",
+        "routine": ".SAV body-record boundary WorldLoad differential",
+        "evidence_class": "D+DP",
+        "acceptance_case_status": "partial",
+        "related_acceptance_cases": [
+          "E2-02-AC003",
+          "E2-02-AC004",
+          "E2-02-AC005"
+        ],
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probe": "tools/pascal-compat/SAVBODY.PAS",
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 8,
+        "differential_comparisons_passed": 8,
+        "cases_matched": 8,
+        "cases_total": 8,
+        "fields_matched": 27080,
+        "fields_total": 27080,
+        "source_revision": "e23966fb5180b7149a4486fa43aeff937812632a",
+        "toolchain": {
+          "turbo_pascal": "Turbo Pascal 5.5",
+          "dosbox_x_file_version": "2022.09.0"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-body-boundaries.md"
       }
     ],
     "clean_verification_runs": [
@@ -22778,7 +22807,9 @@
       "2026-12-02 E2-06: expanded the zero-length Data alias probe through three actual BoardChange calls between two boards. Two fresh Pascal captures were identical; production matched 35/35 fields across seven checkpoints; serializer and runtime suites passed. The alias survived board 1 -> 0 -> 1 -> 0. E2-06-AC001 remains partial, with no new acceptance case, clean-suite, E2-10 fixture, or blocker closure. Local probe commit cf99d26 is published as 99546f7 in kerryhigh/zzt-port.",
       "2026-12-02 E2-06: extended the existing MoveStat direct-Pascal differential to allocated inactive stat indices 2 and 151 with StatCount=1 and the declared tile-array fringe. Two fresh DOSBox-X captures were byte-identical; production matched 881/881 fields across nine MoveStat scenes and all 170 ordered draw writes. D/DP exposed and fixed the StatCount-based stat rejection, visible-playfield-only drawing bound, and signed coordinate versus Pascal byte wrapping. Runtime suite passed; Windows Release x64 build/CTest passed 3/3; Android debug and test APK builds passed. AC001 remains partial; no E2-10, clean-suite, or blocker-closure credit.",
       "2026-12-02 E2-06: extended STATMOVE.PAS to call original RemoveStat on allocated inactive Stats[2] with StatCount=1. The legacy guard reproduced the first divergence at field 885 (Pascal count 0, production 1); the corrected physical-array guard matched 909/909 fields across ten scenes and 171 ordered cell writes. Two Pascal captures were byte-identical and the runtime suite passed. Windows Release x64/CTest passed 3/3 and Android debug/test APK builds passed. AC001 and E2-06 remain partial; no E2-10 or clean-suite credit.",
-      "2026-12-02 E2-02: direct compiled-Pascal/production comparisons passed for all 289 .BRD strict prefixes, one valid record with DE AD 00 FF trailing bytes, and one .ZZT save/reopen route. All 2,312 prefix fields, 92,191 BoardClose bytes, trailing-data state/raw bytes, and saved first-board record bytes match across two fresh DOSBox-X sessions. Fixed production retaining the prior 321-byte BoardData buffer instead of Pascal's imported 289-byte record. Serializer suite passed. Local fix d243cbf is published as 7de4561 in kerryhigh/zzt-port. Supplemental only; E2-02 and both acceptance cases remain partial."
+      "2026-12-02 E2-02: direct compiled-Pascal/production comparisons passed for all 289 .BRD strict prefixes, one valid record with DE AD 00 FF trailing bytes, and one .ZZT save/reopen route. All 2,312 prefix fields, 92,191 BoardClose bytes, trailing-data state/raw bytes, and saved first-board record bytes match across two fresh DOSBox-X sessions. Fixed production retaining the prior 321-byte BoardData buffer instead of Pascal's imported 289-byte record. Serializer suite passed. Local fix d243cbf is published as 7de4561 in kerryhigh/zzt-port. Supplemental only; E2-02 and both acceptance cases remain partial.",
+      "2026-12-02 E2-02: compiled-Pascal/production comparisons passed eight selected .SAV body-prefix boundaries in two byte-identical DOSBox-X captures. All 27,080 comparable world/board/stat/key/tile fields matched across 33,465 prefix bytes. Full .SAV body truncation and malformed classes remain pending; no acceptance closure, clean-suite, or E2-10 credit. Local probe commit e23966f is published as c1b02bb in kerryhigh/zzt-port.",
+      "2026-12-02 E2-02: compiled-Pascal/production comparisons passed eight selected .SAV body-prefix boundaries in two byte-identical DOSBox-X captures. All 27,080 comparable world/board/stat/key/tile fields matched across 33,465 prefix bytes. Full .SAV body truncation and malformed classes remain pending; no acceptance closure, clean-suite, or E2-10 credit. Local probe commit e23966f is published as c1b02bb in kerryhigh/zzt-port."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -26453,6 +26484,76 @@
       "blocker_closure_credit": false,
       "published_revision": "391d0abb1256e0dfbdb10820c63cf173cf60c9b9",
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-header-prefix.md"
+    },
+    "sav_body_boundary_differential": {
+      "date": "2026-12-02",
+      "source_revision": "e23966fb5180b7149a4486fa43aeff937812632a",
+      "acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004",
+        "E2-02-AC005"
+      ],
+      "evidence_class": "D+DP",
+      "result": "passed",
+      "prefix_cases_matched": 8,
+      "prefix_cases_total": 8,
+      "prefix_bytes_verified": 33465,
+      "comparable_state_fields_matched": 27080,
+      "comparable_state_fields_total": 27080,
+      "comparable_state_fields_per_case": 3385,
+      "excluded_fields_per_case": 1,
+      "excluded_field": "World.BoardLen[0] private internal board-buffer length (source and production may retain different in-memory buffer lengths at an absent record boundary)",
+      "production_result_class": "zoo_world_load returned success (0) for all eight; compiled Pascal WorldLoad returned true",
+      "unexplained_mismatches": 0,
+      "direct_pascal_capture_sessions": 2,
+      "pascal_cases_per_session": 8,
+      "pascal_captures_identical": true,
+      "pascal_capture_sha256": "aea32069cfc36fea35777ff8797dda675d319b9426c123414d6f61a14b057bf9",
+      "source_save_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+      "source_save_bytes": 26465,
+      "cut_lengths": [
+        512,
+        513,
+        514,
+        515,
+        1648,
+        1649,
+        1650,
+        26464
+      ],
+      "fixture_case_hashes": [
+        "dc0631ea64988dd82f1ead21e3afc86ded7c12bdc025b8c651d8a1166f43f9b1",
+        "9ceb2ec6833bb0bef13ecb94ecfb552187de5cdb1e7968b19fb58e932ccf13ec",
+        "6dae4eaeea876def358fbad9d765f581882cc208eff7b2c3b3427ace7ad9b07d",
+        "4206fbc2de174137e56481f36cf8711a0941f390fe610d9c17b7d8c0f4d38845",
+        "e5a1e2b6d2ccd4f55a781bde45f62a3b322ce3475088905a8edf80de61a8d268",
+        "a7dc93976b7da971020d6e7e807160586d24867c9e49c2ee11cf4d56d4917c37",
+        "9d3eb8da1346521450b93ccbc2f984b86ca6115dda64487937babaf191366c57",
+        "b3a3d8c6639bf03d5b8b42136ae1b8d21b1605c7b97aff2d20cec3f5edf7cd42"
+      ],
+      "staging_interventions": [
+        "Staged GAME.PAS changes only the DisplayIOError modal acknowledgement; WorldLoad, WorldUnload, BlockRead, and BoardOpen are compiled from untouched reference source.",
+        "SAVBODY.PAS seeds eight Board.Stats[0] fields left uninitialized by BoardCreate to zero, matching the controlled production allocation.",
+        "The host stops DOSBox-X after all eight output rows are captured because the autoexec completion marker is not reached; both fresh source captures are complete and byte-identical."
+      ],
+      "toolchain": {
+        "turbo_pascal": "Turbo Pascal Version 5.5  Copyright (c) 1983,89 Borland International",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "turbo_tpl_sha256": "98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "production_wasm_sha256": "4bd2164a38d1277d8de24efe9b0ba276a73dd1c6dcb5c31d9ed538351e1f383a",
+        "reference_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538",
+        "game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596"
+      },
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-sav-body-boundaries.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe -WasmPath build/serializer-compatibility/world_roundtrip.wasm",
+      "runner_exit_code": 0,
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "acceptance_case_closure_credit": false,
+      "blocker_closure_credit": false,
+      "published_revision": "c1b02bb2fa5478528003af2941607fd09bf080be",
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-body-boundaries.md"
     }
   }
 }

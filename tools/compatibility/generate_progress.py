@@ -68,6 +68,22 @@ def main() -> None:
 
     def boundary_matrix_summary(item: dict) -> str:
         comparison = item.get("comparison", {})
+        if item.get("format") == ".SAV" and comparison.get("matrix_scope") == "selected_body_record_boundaries":
+            capture = item.get("pascal_capture", {})
+            cut_lengths = ", ".join(map(str, comparison.get("cut_lengths", []))) or "not recorded"
+            return (
+                f"- Supplemental serialization matrix `{item.get('matrix', item.get('probe', 'unnamed'))}`: "
+                f"**{comparison.get('cases_matched', 'not recorded')}/{comparison.get('cases_total', 'not recorded')}** "
+                f"selected `.SAV` body-prefix lengths ({cut_lengths}); "
+                f"{comparison.get('prefix_bytes_verified', 'not recorded')} prefix bytes and "
+                f"{comparison.get('state_fields_matched', 'not recorded')}/{comparison.get('state_fields_total', 'not recorded')} "
+                f"comparable state fields matched, excluding {comparison.get('excluded_fields_per_case', 'not recorded')} "
+                f"private internal field per case; {comparison.get('unexplained_differences', 'not recorded')} unexplained differences. "
+                f"Pascal captures repeated {'identically' if capture.get('identical_across_fresh_sessions') else 'not yet verified'} "
+                f"across {capture.get('fresh_dosbox_x_sessions', 'not recorded')} fresh DOSBox-X sessions. "
+                f"This is selected boundary coverage only; the complete `.SAV` body-prefix matrix remains pending and no acceptance case or blocker is closed. "
+                f"See [evidence]({item.get('evidence', 'not recorded')})."
+            )
         if item.get("format") == ".SAV" and "prefix_bytes_verified" in comparison:
             capture = item.get("pascal_capture", {})
             published_revision = item.get("published_revision")
@@ -219,6 +235,13 @@ def main() -> None:
             "date": sav_header_prefix_run.get("date"),
             "routine": ".SAV fixed-header strict-prefix WorldLoad differential",
             "source_revision": sav_header_prefix_run.get("source_revision"),
+        }
+    sav_body_boundary_run = runner.get("sav_body_boundary_differential", {})
+    if sav_body_boundary_run and sav_body_boundary_run.get("date", "") >= latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": sav_body_boundary_run.get("date"),
+            "routine": ".SAV body-boundary WorldLoad direct-Pascal differential",
+            "source_revision": sav_body_boundary_run.get("source_revision"),
         }
     clean_runs = runner.get("clean_verification_runs", [])
     latest_clean_run = clean_runs[-1] if clean_runs else {}

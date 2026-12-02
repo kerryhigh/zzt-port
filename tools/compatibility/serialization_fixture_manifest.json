@@ -4,7 +4,7 @@
   "last_verified": "2026-12-02",
   "runner": "tools/pascal-compat/verify-brd-truncation.ps1 (supplemental every-byte .BRD prefix matrix)",
   "status": "partial",
-  "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Outputs are generated in the ignored Pascal staging directory; this manifest records their reproducible source, hashes, and comparison paths. The full serialized-field and boundary fixture matrix is incomplete. Supplemental .BRD truncation/trailing-data/save-reopen and .SAV fixed-header strict-prefix D/DP subcases are recorded below; they do not complete the four-format boundary matrix.",
+  "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Outputs are generated in the ignored Pascal staging directory; this manifest records their reproducible source, hashes, and comparison paths. The full serialized-field and boundary fixture matrix is incomplete. Supplemental .BRD truncation/trailing-data/save-reopen, .SAV fixed-header, and selected .SAV body-boundary D/DP subcases are recorded below; they do not complete the four-format boundary matrix.",
   "formats": [
     {
       "format": ".ZZT",
@@ -478,10 +478,98 @@
       "published_revision": "391d0abb1256e0dfbdb10820c63cf173cf60c9b9",
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-header-prefix.md",
       "scope_note": "Supplemental fixed-header coverage only. No acceptance case, blocker, or E2-10 fixture is closed; full-world .ZZT/.SAV truncation and other malformed-format cases remain required."
+    },
+    {
+      "probe": "tools/pascal-compat/SAVBODY.PAS / tools/pascal-compat/verify-sav-body-boundaries.ps1",
+      "matrix": ".SAV selected complete-header and body-record boundaries, including final one-byte-short file",
+      "format": ".SAV",
+      "acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004",
+        "E2-02-AC005"
+      ],
+      "evidence_class": "D+DP",
+      "date": "2026-12-02",
+      "source_revision": "e23966fb5180b7149a4486fa43aeff937812632a",
+      "fixture": {
+        "source_world": "third_party/reconstruction-of-zzt/RES/DEMO.ZZT",
+        "source_operation": "WorldCreate -> WorldLoad(DEMO.ZZT) -> set IsSave -> WorldSave(HDSAVE.SAV)",
+        "staging_file": "build/pascal-sav-body-boundaries-20261202-090448-307/HDSAVE.SAV",
+        "size_bytes": 26465,
+        "sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+        "prefix_lengths": [
+          512,
+          513,
+          514,
+          515,
+          1648,
+          1649,
+          1650,
+          26464
+        ],
+        "prefix_bytes_verified": 33465
+      },
+      "pascal_capture": {
+        "operation": "WorldCreate -> seed controlled pre-load state -> WorldLoad(Pxxxxx.SAV) -> capture return, world, board, stat, key, and tile fields",
+        "fresh_dosbox_x_sessions": 2,
+        "direct_pascal_sessions": 2,
+        "identical_across_fresh_sessions": true,
+        "capture_sha256": "aea32069cfc36fea35777ff8797dda675d319b9426c123414d6f61a14b057bf9",
+        "completion_note": "Both captures contained all eight rows and were byte-identical. DOSBox-X did not reach the autoexec marker; the host stopped each session after capture completion.",
+        "staging_interventions": [
+          "Staged GAME.PAS changes only the DisplayIOError modal acknowledgement; WorldLoad, WorldUnload, BlockRead, and BoardOpen are compiled from untouched reference source.",
+          "SAVBODY.PAS seeds eight Board.Stats[0] fields left uninitialized by BoardCreate to zero, matching the controlled production allocation.",
+          "The host stops DOSBox-X after all eight output rows are captured because the autoexec completion marker is not reached; both fresh source captures are complete and byte-identical."
+        ]
+      },
+      "comparison": {
+        "matrix_scope": "selected_body_record_boundaries",
+        "production_operation": "equivalent seeded state -> run_world_load_sav_header_prefix -> zoo_world_load",
+        "cases_matched": 8,
+        "cases_total": 8,
+        "cut_lengths": [
+          512,
+          513,
+          514,
+          515,
+          1648,
+          1649,
+          1650,
+          26464
+        ],
+        "prefix_bytes_verified": 33465,
+        "state_fields_matched": 27080,
+        "state_fields_total": 27080,
+        "state_fields_per_case": 3385,
+        "excluded_fields_per_case": 1,
+        "excluded_fields": [
+          "World.BoardLen[0] private internal board-buffer length (source and production may retain different in-memory buffer lengths at an absent record boundary)"
+        ],
+        "production_error_class": "zoo_world_load returned success (0) for every cut; compiled Pascal WorldLoad returned true",
+        "unexplained_differences": 0,
+        "exit_code": 0
+      },
+      "toolchain": {
+        "turbo_pascal": "Turbo Pascal Version 5.5  Copyright (c) 1983,89 Borland International",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "turbo_tpl_sha256": "98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "production_wasm_sha256": "4bd2164a38d1277d8de24efe9b0ba276a73dd1c6dcb5c31d9ed538351e1f383a",
+        "reference_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538",
+        "game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596"
+      },
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-sav-body-boundaries.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe -WasmPath build/serializer-compatibility/world_roundtrip.wasm",
+      "runner_exit_code": 0,
+      "acceptance_inventory_changes": 0,
+      "blocker_closure": false,
+      "published_revision": "c1b02bb2fa5478528003af2941607fd09bf080be",
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-body-boundaries.md",
+      "scope_note": "Supplemental selected boundary coverage only. The full .SAV body-prefix matrix, remaining malformed-format classes, and other AC003/AC004/AC005 requirements remain open. No clean-suite, integrated fixture, or acceptance-case closure credit."
     }
   ],
   "remaining": [
     "Check in a versioned generated fixture set for every required serialized field and value boundary across the four formats.",
-    "Complete full-world .ZZT truncation and the remaining .SAV body truncation/malformed error-class comparisons; cover the remaining applicable .BRD/.HI malformed and trailing-data classes beyond the verified .BRD strict-prefix sweep, .HI incomplete-prefix sweep, and .SAV fixed-header strict-prefix sweep."
+    "Complete full-world .ZZT truncation and the remaining .SAV body prefixes and malformed error-class comparisons beyond the verified fixed-header sweep and eight selected body-boundary cuts; cover the remaining applicable .BRD/.HI malformed and trailing-data classes beyond the verified .BRD strict-prefix sweep, .HI incomplete-prefix sweep, and .SAV fixed-header strict-prefix sweep."
   ]
 }
