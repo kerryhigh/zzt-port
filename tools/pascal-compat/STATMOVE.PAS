@@ -103,6 +103,64 @@ procedure RunPlayerMove(var output: text; snapshotId: integer;
 		MoveCellCaptureEnabled := false;
 		WritePlayerMoveSnapshot(output, snapshotId, oldX, oldY, newX, newY);
 	end;
+
+procedure RunInactiveStatMove(var output: text; snapshotId, statId: integer;
+	oldX, oldY, newX, newY: integer);
+	var
+		index: integer;
+	begin
+		WorldCreate;
+		BoardCreate;
+		Board.StatCount := 1;
+		FillChar(Board.Stats[statId], SizeOf(TStat), 0);
+		with Board.Stats[statId] do begin
+			X := oldX;
+			Y := oldY;
+			StepX := -2;
+			StepY := 3;
+			Cycle := 7;
+			Follower := -1;
+			Leader := 1;
+			Under.Element := E_EMPTY;
+			Under.Color := $70;
+			Data := @scriptData;
+			DataPos := 1;
+			DataLen := 1;
+		end;
+		Board.Tiles[oldX][oldY].Element := E_OBJECT;
+		Board.Tiles[oldX][oldY].Color := $2B;
+		Board.Tiles[newX][newY].Element := E_EMPTY;
+		Board.Tiles[newX][newY].Color := $34;
+		MoveDrawCount := 0;
+		MoveCellWriteCount := 0;
+		MoveCellWriteOverflow := false;
+		MoveCellCaptureEnabled := true;
+		MoveStat(statId, newX, newY);
+		MoveCellCaptureEnabled := false;
+		if MoveCellWriteOverflow then Halt(9);
+		with Board.Stats[statId] do begin
+			Write(output, ' ', snapshotId, ' ', statId, ' ', Board.StatCount,
+				' ', oldX, ' ', oldY, ' ', newX, ' ', newY,
+				' ', X, ' ', Y, ' ', StepX, ' ', StepY, ' ', Cycle,
+				' ', Follower, ' ', Leader, ' ', Under.Element, ' ', Under.Color,
+				' ', DataPos, ' ', DataLen, ' ', Ord(Data <> nil));
+			if Data <> nil then begin
+				dataPtr := Data;
+				Move(dataPtr^, dataChar, 1);
+				Write(output, ' ', Ord(dataChar));
+			end else
+				Write(output, ' -1');
+		end;
+		Write(output, ' ', Board.Tiles[oldX][oldY].Element,
+			' ', Board.Tiles[oldX][oldY].Color,
+			' ', Board.Tiles[newX][newY].Element,
+			' ', Board.Tiles[newX][newY].Color,
+			' ', MoveDrawCount, ' ', MoveCellWriteCount);
+		for index := 1 to MoveCellWriteCount do
+			if index <= MoveWriteCapacity then
+				Write(output, ' ', MoveCellWrites[index].X, ' ', MoveCellWrites[index].Y,
+					' ', MoveCellWrites[index].Color, ' ', MoveCellWrites[index].Character);
+	end;
 begin
 	New(IoTmpBuf);
 	MoveCellCaptureEnabled := false;
@@ -148,6 +206,10 @@ begin
 	RunPlayerMove(output, 1, 30, 13, 31, 13, true, 200);
 	RunPlayerMove(output, 2, 1, 1, 60, 25, true, 200);
 	RunPlayerMove(output, 3, 30, 13, 31, 13, false, 0);
+	Write(output, ' -606 3');
+	RunInactiveStatMove(output, 1, 2, 10, 10, 11, 10);
+	RunInactiveStatMove(output, 2, 2, 10, 10, 0, 10);
+	RunInactiveStatMove(output, 3, 151, 60, 25, 61, 26);
 	if MoveCellWriteOverflow then Halt(8);
 	WriteLn(output);
 	Close(output);

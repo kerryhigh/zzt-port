@@ -386,14 +386,21 @@ void zoo_world_create(zoo_state *state) {
 GBA_FAST_CODE
 void zoo_board_draw_tile(zoo_state *state, int16_t x, int16_t y) {
 	uint8_t ch;
+	uint8_t video_x, video_y;
 	zoo_tile *tile;
 
 	if (state->d_video->func_write == NULL) {
 		return;
 	}
 
-	// FIX: bounds check
-	if (x >= 1 && y >= 1 && x <= ZOO_BOARD_WIDTH && y <= ZOO_BOARD_HEIGHT) {
+	// Pascal's tile array includes its outer 0/width+1 and 0/height+1
+	// coordinates. They are not playfield cells, but BoardDrawTile still reads
+	// and writes them when a routine is called with those valid array indices.
+	if (x >= 0 && y >= 0 && x <= ZOO_BOARD_WIDTH + 1 && y <= ZOO_BOARD_HEIGHT + 1) {
+		// VideoWriteText takes byte coordinates in Pascal; preserve the wrap at
+		// zero instead of passing a signed -1 to platform callbacks.
+		video_x = (uint8_t) (x - 1);
+		video_y = (uint8_t) (y - 1);
 		tile = &state->board.tiles[x][y];
 
 		// darkness handling
@@ -405,25 +412,25 @@ void zoo_board_draw_tile(zoo_state *state, int16_t x, int16_t y) {
 				|| (zoo_dist_sq2(state->board.stats[0].x - x, state->board.stats[0].y - y) >= ZOO_TORCH_DSQ)
 			) && !state->force_darkness_off
 		) {
-			state->d_video->func_write(state->d_video, x - 1, y - 1, 0x07, '\xB0');
+			state->d_video->func_write(state->d_video, video_x, video_y, 0x07, '\xB0');
 			return;
 		}
 
 		if (tile->element == ZOO_E_EMPTY) {
-			state->d_video->func_write(state->d_video, x - 1, y - 1, 0x0F, ' ');
+			state->d_video->func_write(state->d_video, video_x, video_y, 0x0F, ' ');
 		} else if (zoo_element_defs[tile->element].has_draw_func) {
 			zoo_element_defs[tile->element].draw_func(state, x, y, &ch);
-			state->d_video->func_write(state->d_video, x - 1, y - 1, tile->color, ch);
+			state->d_video->func_write(state->d_video, video_x, video_y, tile->color, ch);
 		} else if (tile->element < ZOO_E_TEXT_MIN) {
-			state->d_video->func_write(state->d_video, x - 1, y - 1, tile->color, zoo_element_defs[tile->element].character);
+			state->d_video->func_write(state->d_video, video_x, video_y, tile->color, zoo_element_defs[tile->element].character);
 		} else {
 			// text drawing
 			if (tile->element == ZOO_E_TEXT_WHITE) {
-				state->d_video->func_write(state->d_video, x - 1, y - 1, 0x0F, tile->color);
+				state->d_video->func_write(state->d_video, video_x, video_y, 0x0F, tile->color);
 			} else {
 				uint8_t text_color = (uint8_t) (((tile->element - ZOO_E_TEXT_MIN + 1) << 4)
 					| (state->d_video->monochrome ? 0 : 0x0F));
-				state->d_video->func_write(state->d_video, x - 1, y - 1,
+				state->d_video->func_write(state->d_video, video_x, video_y,
 					text_color, tile->color);
 			}
 		}
@@ -716,8 +723,10 @@ void zoo_stat_move(zoo_state *state, int16_t stat_id, int16_t new_x, int16_t new
 	int16_t old_x, old_y;
 	int16_t ix, iy;
 
-	// FIX: bounds check
-	if (stat_id < 0 || stat_id > state->board.stat_count) return;
+	// Pascal indexes the allocated Stats array directly; StatCount is not a
+	// validity bound for this routine. Keep only the physical array bounds so
+	// stale/inactive but allocated stat slots retain their original behavior.
+	if (stat_id < 0 || stat_id > ZOO_MAX_STAT + 1) return;
 
 	stat = &(state->board.stats[stat_id]);
 

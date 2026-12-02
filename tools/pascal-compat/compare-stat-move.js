@@ -55,6 +55,33 @@ for (let scenario = 1; scenario <= 3; scenario++) {
   }
   cursor += 17 + eventCount * 4;
 }
+if (firstPascal[cursor++] !== -606) {
+  throw new Error('Missing inactive StatMove compatibility marker');
+}
+const inactiveCaseCount = firstPascal[cursor++];
+if (inactiveCaseCount !== 3) throw new Error('Expected three inactive StatMove cases');
+names.push('inactive StatMove marker', 'inactive StatMove case count');
+const inactiveFields = [
+  'case id', 'stat id', 'stat count', 'old x', 'old y', 'new x', 'new y',
+  'stat x', 'stat y', 'step x', 'step y', 'cycle', 'follower', 'leader',
+  'under element', 'under color', 'data position', 'data length', 'data present',
+  'script byte', 'old tile element', 'old tile color', 'new tile element',
+  'new tile color', 'draw callback count', 'ordered cell-write count',
+];
+for (let scenario = 1; scenario <= inactiveCaseCount; scenario++) {
+  for (const field of inactiveFields) names.push('inactive StatMove ' + scenario + ' ' + field);
+  const eventCount = firstPascal[cursor + 25];
+  if (!Number.isInteger(eventCount) || eventCount < 0 || cursor + 26 + eventCount * 4 > firstPascal.length) {
+    throw new Error('Malformed inactive StatMove draw list for case ' + scenario);
+  }
+  for (let event = 0; event < eventCount; event++) {
+    names.push('inactive StatMove ' + scenario + ' draw ' + (event + 1) + ' x');
+    names.push('inactive StatMove ' + scenario + ' draw ' + (event + 1) + ' y');
+    names.push('inactive StatMove ' + scenario + ' draw ' + (event + 1) + ' color');
+    names.push('inactive StatMove ' + scenario + ' draw ' + (event + 1) + ' character');
+  }
+  cursor += 26 + eventCount * 4;
+}
 if (cursor !== firstPascal.length) {
   throw new Error('Unexpected trailing MoveStat capture fields: parsed ' + cursor + ' of ' + firstPascal.length);
 }
@@ -103,9 +130,16 @@ if (outputCount !== firstPascal.length) {
 const production = new Int16Array(instance.exports.memory.buffer, ptr, outputCount);
 for (let index = 0; index < firstPascal.length; index++) {
   if (firstPascal[index] !== production[index]) {
+    const first = Math.max(0, index - 3);
+    const last = Math.min(firstPascal.length, index + 5);
+    const context = [];
+    for (let field = first; field < last; field++) {
+      context.push({ field, name: names[field], pascal: firstPascal[field], production: production[field] });
+    }
     throw new Error('Direct Pascal/production mismatch at field ' + index + ' (' + names[index]
-      + '): Pascal=' + firstPascal[index] + ' production=' + production[index]);
+      + '): Pascal=' + firstPascal[index] + ' production=' + production[index]
+      + '; context=' + JSON.stringify(context));
   }
 }
-console.log('Direct Pascal/production MoveStat comparison matched ' + outputCount + ' fields, including three player-movement paths.');
-console.log('Coverage: object movement across empty/nonempty tiles; adjacent dark-board torch redraw; clipped non-adjacent torch redraw; ordinary player movement; ordered draw coordinates, colors, and glyphs.');
+console.log('Direct Pascal/production MoveStat comparison matched ' + outputCount + ' fields, including three player-movement paths and three inactive-stat array-slot paths.');
+console.log('Coverage: object movement across empty/nonempty tiles; adjacent dark-board torch redraw; clipped non-adjacent torch redraw; ordinary player movement; allocated but inactive stat slots; the legal outer tile-array fringe; ordered draw coordinates, colors, and glyphs.');

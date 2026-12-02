@@ -7940,6 +7940,80 @@ static int append_stat_move_player_case(int16_t **out, int16_t case_id,
 	return 0;
 }
 
+static int append_stat_move_inactive_case(int16_t **out, int16_t case_id,
+	int16_t stat_id, int16_t old_x, int16_t old_y,
+	int16_t new_x, int16_t new_y) {
+	static char script[] = "X";
+	zoo_stat *stat;
+	int16_t *cursor = *out;
+	int index;
+	reset_movement_state(script);
+	zoo_board_create(&state);
+	state.board.stat_count = 1;
+	stat = &state.board.stats[stat_id];
+	memset(stat, 0, sizeof(*stat));
+	stat->x = old_x;
+	stat->y = old_y;
+	stat->step_x = -2;
+	stat->step_y = 3;
+	stat->cycle = 7;
+	stat->follower = -1;
+	stat->leader = 1;
+	stat->under.element = ZOO_E_EMPTY;
+	stat->under.color = 0x70;
+	stat->data = script;
+	stat->data_pos = 1;
+	stat->data_len = 1;
+	state.board.tiles[old_x][old_y].element = ZOO_E_OBJECT;
+	state.board.tiles[old_x][old_y].color = 0x2B;
+	state.board.tiles[new_x][new_y].element = ZOO_E_EMPTY;
+	state.board.tiles[new_x][new_y].color = 0x34;
+	video_write_count = 0;
+	stat_move_cell_event_count = 0;
+	stat_move_cell_event_overflow = 0;
+	stat_move_cell_capture_enabled = 1;
+	zoo_stat_move(&state, stat_id, new_x, new_y);
+	stat_move_cell_capture_enabled = 0;
+	if (stat_move_cell_event_overflow) return 1;
+	if (cursor + 26 + stat_move_cell_event_count * 4
+		> oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_CAPACITY) return 2;
+	*cursor++ = case_id;
+	*cursor++ = stat_id;
+	*cursor++ = state.board.stat_count;
+	*cursor++ = old_x;
+	*cursor++ = old_y;
+	*cursor++ = new_x;
+	*cursor++ = new_y;
+	*cursor++ = stat->x;
+	*cursor++ = stat->y;
+	*cursor++ = stat->step_x;
+	*cursor++ = stat->step_y;
+	*cursor++ = stat->cycle;
+	*cursor++ = stat->follower;
+	*cursor++ = stat->leader;
+	*cursor++ = stat->under.element;
+	*cursor++ = stat->under.color;
+	*cursor++ = stat->data_pos;
+	*cursor++ = stat->data_len;
+	*cursor++ = stat->data != NULL ? 1 : 0;
+	*cursor++ = stat->data != NULL ? (uint8_t) stat->data[0] : -1;
+	*cursor++ = state.board.tiles[old_x][old_y].element;
+	*cursor++ = state.board.tiles[old_x][old_y].color;
+	*cursor++ = state.board.tiles[new_x][new_y].element;
+	*cursor++ = state.board.tiles[new_x][new_y].color;
+	*cursor++ = (int16_t) video_write_count;
+	*cursor++ = (int16_t) stat_move_cell_event_count;
+	for (index = 0; index < stat_move_cell_event_count; index++) {
+		int offset = index * 4;
+		*cursor++ = stat_move_cell_events[offset];
+		*cursor++ = stat_move_cell_events[offset + 1];
+		*cursor++ = stat_move_cell_events[offset + 2];
+		*cursor++ = stat_move_cell_events[offset + 3];
+	}
+	*out = cursor;
+	return 0;
+}
+
 int32_t run_oop_stat_move_capture_checks(void) {
 	static char script[] = "X";
 	int16_t *out = oop_stat_move_outputs;
@@ -7980,6 +8054,11 @@ int32_t run_oop_stat_move_capture_checks(void) {
 	if (append_stat_move_player_case(&out, 1, 30, 13, 31, 13, true, 200) != 0) return 2;
 	if (append_stat_move_player_case(&out, 2, 1, 1, 60, 25, true, 200) != 0) return 3;
 	if (append_stat_move_player_case(&out, 3, 30, 13, 31, 13, false, 0) != 0) return 4;
+	*out++ = -606;
+	*out++ = 3;
+	if (append_stat_move_inactive_case(&out, 1, 2, 10, 10, 11, 10) != 0) return 6;
+	if (append_stat_move_inactive_case(&out, 2, 2, 10, 10, 0, 10) != 0) return 7;
+	if (append_stat_move_inactive_case(&out, 3, ZOO_MAX_STAT + 1, 60, 25, 61, 26) != 0) return 8;
 	if (out > oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_CAPACITY) return 5;
 	oop_stat_move_output_count_value = (int) (out - oop_stat_move_outputs);
 	return 0;
