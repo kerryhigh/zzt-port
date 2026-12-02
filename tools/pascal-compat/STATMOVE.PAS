@@ -2,15 +2,38 @@ program StatMoveProbe;
 uses Crt, Video, GameVars, Game;
 const
 	scriptData: char = 'X';
+	MoveWriteCapacity = 1000;
+type
+	TMoveWrite = record
+		X, Y, Color, Character: integer;
+	end;
 var
 	output: text;
 	x, moveDrawCount: integer;
 	dataPtr: pointer;
 	dataChar: char;
+	MoveCellCaptureEnabled: boolean;
+	MoveCellWriteCount: integer;
+	MoveCellWriteOverflow: boolean;
+	MoveCellWrites: array[1..MoveWriteCapacity] of TMoveWrite;
 {$F+}
 procedure CaptureWrite(x, y, color: byte; text: TVideoLine);
 begin
 	MoveDrawCount := MoveDrawCount + 1;
+	if MoveCellCaptureEnabled then begin
+		MoveCellWriteCount := MoveCellWriteCount + 1;
+		if MoveCellWriteCount > MoveWriteCapacity then
+			MoveCellWriteOverflow := true
+		else begin
+			MoveCellWrites[MoveCellWriteCount].X := x;
+			MoveCellWrites[MoveCellWriteCount].Y := y;
+			MoveCellWrites[MoveCellWriteCount].Color := color;
+			if Length(text) > 0 then
+				MoveCellWrites[MoveCellWriteCount].Character := Ord(text[1])
+			else
+				MoveCellWrites[MoveCellWriteCount].Character := -1;
+		end;
+	end;
 end;
 {$F-}
 procedure WriteSnapshot(var output: text; snapshotId: integer);
@@ -27,8 +50,62 @@ begin
 		Write(output, ' ', Board.Tiles[x][10].Element, ' ', Board.Tiles[x][10].Color);
 	Write(output, ' ', moveDrawCount);
 end;
+
+procedure SetupPlayerMove(oldX, oldY, newX, newY: integer;
+	darkBoard: boolean; torchTicks: integer);
+	begin
+		WorldCreate;
+		BoardCreate;
+		Board.Tiles[Board.Stats[0].X][Board.Stats[0].Y].Element := E_EMPTY;
+		Board.Tiles[Board.Stats[0].X][Board.Stats[0].Y].Color := 0;
+		FillChar(Board.Stats[0], SizeOf(TStat), 0);
+		Board.StatCount := 0;
+		Board.Stats[0].X := oldX;
+		Board.Stats[0].Y := oldY;
+		Board.Stats[0].Under.Element := E_EMPTY;
+		Board.Stats[0].Under.Color := $07;
+		Board.Tiles[oldX][oldY].Element := E_PLAYER;
+		Board.Tiles[oldX][oldY].Color := $1F;
+		Board.Tiles[newX][newY].Element := E_EMPTY;
+		Board.Tiles[newX][newY].Color := $37;
+		Board.Info.IsDark := darkBoard;
+		World.Info.TorchTicks := torchTicks;
+		MoveDrawCount := 0;
+		MoveCellWriteCount := 0;
+		MoveCellWriteOverflow := false;
+	end;
+
+procedure WritePlayerMoveSnapshot(var output: text; snapshotId: integer;
+	oldX, oldY, newX, newY: integer);
+	var
+		index: integer;
+	begin
+		with Board.Stats[0] do begin
+			Write(output, ' ', snapshotId, ' ', oldX, ' ', oldY, ' ', newX, ' ', newY,
+				' ', X, ' ', Y, ' ', Under.Element, ' ', Under.Color,
+				' ', Board.Tiles[oldX][oldY].Element, ' ', Board.Tiles[oldX][oldY].Color,
+				' ', Board.Tiles[newX][newY].Element, ' ', Board.Tiles[newX][newY].Color,
+				' ', Ord(Board.Info.IsDark), ' ', World.Info.TorchTicks,
+				' ', moveDrawCount, ' ', MoveCellWriteCount);
+		end;
+		for index := 1 to MoveCellWriteCount do
+			if index <= MoveWriteCapacity then
+				Write(output, ' ', MoveCellWrites[index].X, ' ', MoveCellWrites[index].Y,
+					' ', MoveCellWrites[index].Color, ' ', MoveCellWrites[index].Character);
+	end;
+
+procedure RunPlayerMove(var output: text; snapshotId: integer;
+	oldX, oldY, newX, newY: integer; darkBoard: boolean; torchTicks: integer);
+	begin
+		SetupPlayerMove(oldX, oldY, newX, newY, darkBoard, torchTicks);
+		MoveCellCaptureEnabled := true;
+		MoveStat(0, newX, newY);
+		MoveCellCaptureEnabled := false;
+		WritePlayerMoveSnapshot(output, snapshotId, oldX, oldY, newX, newY);
+	end;
 begin
 	New(IoTmpBuf);
+	MoveCellCaptureEnabled := false;
 	VideoWriteText := CaptureWrite;
 	WorldCreate;
 	BoardCreate;
@@ -67,6 +144,11 @@ begin
 	WriteSnapshot(output, 2);
 	MoveStat(1, 13, 10);
 	WriteSnapshot(output, 3);
+	Write(output, ' 3');
+	RunPlayerMove(output, 1, 30, 13, 31, 13, true, 200);
+	RunPlayerMove(output, 2, 1, 1, 60, 25, true, 200);
+	RunPlayerMove(output, 3, 30, 13, 31, 13, false, 0);
+	if MoveCellWriteOverflow then Halt(8);
 	WriteLn(output);
 	Close(output);
 end.

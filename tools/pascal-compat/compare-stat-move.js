@@ -12,7 +12,9 @@ function readCapture(path) {
     if (!/^-?\d+$/.test(token)) throw new Error(path + ': nonnumeric capture token ' + JSON.stringify(token));
     return Number(token);
   });
-  if (values.length !== 69) throw new Error(path + ': expected 69 capture fields, got ' + values.length);
+  if (values.length < 70 || values[69] !== 3) {
+    throw new Error(path + ': expected the 69-field base plus three player-movement cases, got ' + values.length + ' fields');
+  }
   return values;
 }
 
@@ -30,6 +32,31 @@ for (let snapshot = 1; snapshot <= 3; snapshot++) {
     'data present', 'script byte');
   for (let x = 10; x <= 13; x++) names.push('tile ' + x + ' element', 'tile ' + x + ' color');
   names.push('draw callback count');
+}
+names.push('player-movement case count');
+const caseFields = [
+  'case id', 'old x', 'old y', 'new x', 'new y', 'stat x', 'stat y',
+  'under element', 'under color', 'old tile element', 'old tile color',
+  'new tile element', 'new tile color', 'dark board', 'torch ticks',
+  'draw callback count', 'ordered cell-write count',
+];
+let cursor = 70;
+for (let scenario = 1; scenario <= 3; scenario++) {
+  for (const field of caseFields) names.push('player scenario ' + scenario + ' ' + field);
+  const eventCount = firstPascal[cursor + 16];
+  if (!Number.isInteger(eventCount) || eventCount < 0 || cursor + 17 + eventCount * 4 > firstPascal.length) {
+    throw new Error('Malformed ordered cell-write list for player scenario ' + scenario);
+  }
+  for (let event = 0; event < eventCount; event++) {
+    names.push('player scenario ' + scenario + ' draw ' + (event + 1) + ' x');
+    names.push('player scenario ' + scenario + ' draw ' + (event + 1) + ' y');
+    names.push('player scenario ' + scenario + ' draw ' + (event + 1) + ' color');
+    names.push('player scenario ' + scenario + ' draw ' + (event + 1) + ' character');
+  }
+  cursor += 17 + eventCount * 4;
+}
+if (cursor !== firstPascal.length) {
+  throw new Error('Unexpected trailing MoveStat capture fields: parsed ' + cursor + ' of ' + firstPascal.length);
 }
 
 const module = new WebAssembly.Module(fs.readFileSync(wasmPath));
@@ -69,12 +96,16 @@ instance = new WebAssembly.Instance(module, { env });
 const result = instance.exports.run_oop_stat_move_capture_checks();
 if (result !== 0) throw new Error('Production MoveStat scenario returned ' + result);
 const ptr = instance.exports.oop_stat_move_output_ptr() >>> 0;
-const production = new Int16Array(instance.exports.memory.buffer, ptr, 69);
+const outputCount = instance.exports.oop_stat_move_output_count() >>> 0;
+if (outputCount !== firstPascal.length) {
+  throw new Error('MoveStat output length differs: Pascal=' + firstPascal.length + ' production=' + outputCount);
+}
+const production = new Int16Array(instance.exports.memory.buffer, ptr, outputCount);
 for (let index = 0; index < firstPascal.length; index++) {
   if (firstPascal[index] !== production[index]) {
     throw new Error('Direct Pascal/production mismatch at field ' + index + ' (' + names[index]
       + '): Pascal=' + firstPascal[index] + ' production=' + production[index]);
   }
 }
-console.log('Direct Pascal/production MoveStat comparison matched all 69 fields over three real MoveStat calls.');
-console.log('Coverage: empty-tile background handling, nonempty destination background preservation, under-tile restoration, stat/script fields, and draw callback count/order.');
+console.log('Direct Pascal/production MoveStat comparison matched ' + outputCount + ' fields, including three player-movement paths.');
+console.log('Coverage: object movement across empty/nonempty tiles; adjacent dark-board torch redraw; clipped non-adjacent torch redraw; ordinary player movement; ordered draw coordinates, colors, and glyphs.');

@@ -211,8 +211,15 @@ static int16_t oop_stat_remove_outputs[OOP_STAT_REMOVE_OUTPUT_FIELDS];
 #define OOP_BIND_REMOVE_FIELDS (17 + OOP_BIND_REMOVE_SCRIPT_BYTES)
 #define OOP_BIND_REMOVE_SCENARIO_COUNT 2
 static int16_t oop_bind_remove_outputs[OOP_BIND_REMOVE_SCENARIO_COUNT * OOP_BIND_REMOVE_FIELDS];
-#define OOP_STAT_MOVE_OUTPUT_FIELDS 69
-static int16_t oop_stat_move_outputs[OOP_STAT_MOVE_OUTPUT_FIELDS];
+#define OOP_STAT_MOVE_BASE_FIELDS 69
+#define OOP_STAT_MOVE_OUTPUT_CAPACITY 8192
+#define OOP_STAT_MOVE_CELL_EVENT_CAPACITY 1000
+static int16_t oop_stat_move_outputs[OOP_STAT_MOVE_OUTPUT_CAPACITY];
+static int oop_stat_move_output_count_value;
+static int stat_move_cell_capture_enabled;
+static int stat_move_cell_event_count;
+static int stat_move_cell_event_overflow;
+static int16_t stat_move_cell_events[OOP_STAT_MOVE_CELL_EVENT_CAPACITY * 4];
 #define OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY 4096
 static int16_t oop_stat_board_change_outputs[OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY];
 static int oop_stat_board_change_output_count_value;
@@ -438,6 +445,18 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (stat_move_cell_capture_enabled) {
+		if (stat_move_cell_event_count < OOP_STAT_MOVE_CELL_EVENT_CAPACITY) {
+			int offset = stat_move_cell_event_count * 4;
+			stat_move_cell_events[offset] = x;
+			stat_move_cell_events[offset + 1] = y;
+			stat_move_cell_events[offset + 2] = color;
+			stat_move_cell_events[offset + 3] = character;
+		} else {
+			stat_move_cell_event_overflow = 1;
+		}
+		stat_move_cell_event_count++;
+	}
 	if (conveyor_tick_write_capture_enabled) {
 		if (conveyor_tick_write_count < CONVEYOR_TICK_WRITE_CAPACITY) {
 			int offset = conveyor_tick_write_count * CONVEYOR_TICK_WRITE_FIELD_COUNT;
@@ -980,6 +999,9 @@ static void reset_movement_state(const char *script) {
 	memset(&state, 0, sizeof(state));
 	memset(&video, 0, sizeof(video));
 	video.func_write = test_video_write;
+	stat_move_cell_capture_enabled = 0;
+	stat_move_cell_event_count = 0;
+	stat_move_cell_event_overflow = 0;
 	state.d_video = &video;
 	state.board.stat_count = 1;
 	state.board.stats[1].x = 10;
@@ -7734,6 +7756,67 @@ static void capture_stat_move_snapshot(int16_t **out, int16_t snapshot_id) {
 	*(*out)++ = (int16_t) video_write_count;
 }
 
+static int append_stat_move_player_case(int16_t **out, int16_t case_id,
+	int16_t old_x, int16_t old_y, int16_t new_x, int16_t new_y,
+	bool is_dark, int16_t torch_ticks) {
+	static char script[] = "X";
+	int index;
+	int16_t *cursor = *out;
+	reset_movement_state(script);
+	zoo_board_create(&state);
+	state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].element = ZOO_E_EMPTY;
+	state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].color = 0;
+	state.board.stat_count = 0;
+	/* Pascal BoardCreate starts the player's draw phase at glyph 2. */
+	state.player_character = 2;
+	memset(&state.board.stats[0], 0, sizeof(zoo_stat));
+	state.board.stats[0].x = old_x;
+	state.board.stats[0].y = old_y;
+	state.board.stats[0].under.element = ZOO_E_EMPTY;
+	state.board.stats[0].under.color = 0x07;
+	state.board.tiles[old_x][old_y].element = ZOO_E_PLAYER;
+	state.board.tiles[old_x][old_y].color = 0x1F;
+	state.board.tiles[new_x][new_y].element = ZOO_E_EMPTY;
+	state.board.tiles[new_x][new_y].color = 0x37;
+	state.board.info.is_dark = is_dark;
+	state.world.info.torch_ticks = torch_ticks;
+	video_write_count = 0;
+	stat_move_cell_event_count = 0;
+	stat_move_cell_event_overflow = 0;
+	stat_move_cell_capture_enabled = 1;
+	zoo_stat_move(&state, 0, new_x, new_y);
+	stat_move_cell_capture_enabled = 0;
+	if (stat_move_cell_event_overflow) return 1;
+	if (cursor + 17 + stat_move_cell_event_count * 4
+		> oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_CAPACITY) return 2;
+	*cursor++ = case_id;
+	*cursor++ = old_x;
+	*cursor++ = old_y;
+	*cursor++ = new_x;
+	*cursor++ = new_y;
+	*cursor++ = state.board.stats[0].x;
+	*cursor++ = state.board.stats[0].y;
+	*cursor++ = state.board.stats[0].under.element;
+	*cursor++ = state.board.stats[0].under.color;
+	*cursor++ = state.board.tiles[old_x][old_y].element;
+	*cursor++ = state.board.tiles[old_x][old_y].color;
+	*cursor++ = state.board.tiles[new_x][new_y].element;
+	*cursor++ = state.board.tiles[new_x][new_y].color;
+	*cursor++ = state.board.info.is_dark ? 1 : 0;
+	*cursor++ = state.world.info.torch_ticks;
+	*cursor++ = (int16_t) video_write_count;
+	*cursor++ = (int16_t) stat_move_cell_event_count;
+	for (index = 0; index < stat_move_cell_event_count; index++) {
+		int offset = index * 4;
+		*cursor++ = stat_move_cell_events[offset];
+		*cursor++ = stat_move_cell_events[offset + 1];
+		*cursor++ = stat_move_cell_events[offset + 2];
+		*cursor++ = stat_move_cell_events[offset + 3];
+	}
+	*out = cursor;
+	return 0;
+}
+
 int32_t run_oop_stat_move_capture_checks(void) {
 	static char script[] = "X";
 	int16_t *out = oop_stat_move_outputs;
@@ -7769,12 +7852,22 @@ int32_t run_oop_stat_move_capture_checks(void) {
 	capture_stat_move_snapshot(&out, 2);
 	zoo_stat_move(&state, 1, 13, 10);
 	capture_stat_move_snapshot(&out, 3);
-	if (out != oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_FIELDS) return 1;
+	if (out != oop_stat_move_outputs + OOP_STAT_MOVE_BASE_FIELDS) return 1;
+	*out++ = 3;
+	if (append_stat_move_player_case(&out, 1, 30, 13, 31, 13, true, 200) != 0) return 2;
+	if (append_stat_move_player_case(&out, 2, 1, 1, 60, 25, true, 200) != 0) return 3;
+	if (append_stat_move_player_case(&out, 3, 30, 13, 31, 13, false, 0) != 0) return 4;
+	if (out > oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_CAPACITY) return 5;
+	oop_stat_move_output_count_value = (int) (out - oop_stat_move_outputs);
 	return 0;
 }
 
 int32_t oop_stat_move_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_stat_move_outputs;
+}
+
+int32_t oop_stat_move_output_count(void) {
+	return oop_stat_move_output_count_value;
 }
 
 static void setup_stat_board_change_board(int16_t board_id, int16_t player_x,
