@@ -22,6 +22,10 @@ The third consecutive 512 prefixes also matched through the original Pascal and 
 
 The fourth consecutive 512 prefixes matched through the same original Pascal and shared production paths: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **917,248** input-prefix bytes. The fresh captures were byte-identical (SHA-256 `54fe9e5a08249638222fae769000db87a3a9472a2bd51c4565376b947447d002`), with zero unexplained differences across **66** successful DOSBox-X sessions.
 
+## Shard 5: prefixes 2048-2559
+
+The fifth consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **1,179,392** input-prefix bytes. The captures were byte-identical (SHA-256 `11973aa0af00d391bea7b26edc632aaf4c59592e7a514dd8d03c80c7ec16e8b7`), with zero unexplained differences across **66** successful sessions.
+
 For malformed headers, this comparison establishes the same load success/refusal outcome and resulting defined state. The original Pascal API returns a Boolean, so it does not expose a matching numeric production error code.
 
 ## Oracle and environment controls
@@ -41,4 +45,4 @@ python tools\compatibility\generate_progress.py
 
 ## Remaining work
 
-The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first four shards verify **2,048/26,465**; **24,417** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
+The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first five shards verify **2,560/26,465**; **23,905** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
