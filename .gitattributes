@@ -60,3 +60,4 @@ tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.zzt -text
 tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.zzt -text
 tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.out -text whitespace=cr-at-eol

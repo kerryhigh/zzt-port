@@ -52,6 +52,7 @@ param(
     [switch]$BindOrderOnly,
     [switch]$BindTailOnly,
     [switch]$BindRemoveOnly,
+    [switch]$BindZeroRemoveOnly,
     [switch]$BindFitOnly,
     [switch]$BindRepeatOnly,
     [switch]$BindWindowOnly,
@@ -113,6 +114,7 @@ if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
 if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
 if ($BindRemoveOnly) { $stageName = 'pascal-compat-bind-remove' }
+if ($BindZeroRemoveOnly) { $stageName = 'pascal-compat-bind-zero-remove' }
 if ($BindFitOnly) { $stageName = 'pascal-compat-bind-fit' }
 if ($BindRepeatOnly) { $stageName = 'pascal-compat-bind-repeat' }
 if ($BindWindowOnly) { $stageName = 'pascal-compat-bind-window' }
@@ -2683,6 +2685,55 @@ if ($StatRemoveOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat and D/DP shared-script RemoveStat/allocator-reuse comparison passed.'
+    return
+}
+
+if ($BindZeroRemoveOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BIND0RM.PAS') -Destination (Join-Path $stageRoot 'BIND0RM.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for zero-length stat-data alias removal orders.'
+    Invoke-DosboxSession 'BIND0RM-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'BIND0RM-COMPILE' @('TPC.EXE /EBIN /UBIN BIND0RM.PAS > BIND0RM.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BIND0RM.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BIND0RM compilation reported an error. See $compileLogPath."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BIND0RM-DP-$sessionIndex" @('BIN\BIND0RM.EXE Z', 'BIN\BIND0RM.EXE P')
+        foreach ($scenario in @(@{ name = 'ZERO'; file = 'Z0RMZ.OUT' }, @{ name = 'POSITIVE'; file = 'Z0RMP.OUT' })) {
+            $capturePath = Join-Path $stageRoot $scenario.file
+            if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+                throw "Direct Pascal BIND0RM session $sessionIndex did not write $($scenario.file)."
+            }
+            Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot ("BIND0RM{0}-{1}.OUT" -f $sessionIndex, $scenario.name)) -Force
+        }
+    }
+    foreach ($scenarioName in @('ZERO', 'POSITIVE')) {
+        $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot ("BIND0RM1-{0}.OUT" -f $scenarioName)))
+        $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot ("BIND0RM2-{0}.OUT" -f $scenarioName)))
+        if ($firstRun.Length -ne $secondRun.Length -or
+            [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+            throw "Fresh direct Pascal BIND0RM $scenarioName sessions did not produce byte-identical output."
+        }
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-bind-zero-remove.js' `
+            (Join-Path $stageRoot 'BIND0RM1-ZERO.OUT') `
+            (Join-Path $stageRoot 'BIND0RM2-ZERO.OUT') `
+            (Join-Path $stageRoot 'BIND0RM1-POSITIVE.OUT') `
+            (Join-Path $stageRoot 'BIND0RM2-POSITIVE.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production zero-length alias removal comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat, runtime, and zero-length alias removal differential passed.'
     return
 }
 

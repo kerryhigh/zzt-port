@@ -613,11 +613,11 @@ void zoo_stat_remove(zoo_state *state, int16_t stat_id) {
 			if (i == stat_id) continue;
 			if (state->board.stats[i].data == stat->data) goto StatDataInUse;
 		}
-	}
-	if (stat->data_in_heap) {
-		zoo_board_data_heap_release(&state->board, stat->data, 0);
-	} else {
-		zoo_stat_free(stat);
+		if (stat->data_in_heap) {
+			zoo_board_data_heap_release(&state->board, stat->data, 0);
+		} else {
+			zoo_stat_free(stat);
+		}
 	}
 
 StatDataInUse:

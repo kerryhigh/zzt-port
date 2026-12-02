@@ -4588,7 +4588,8 @@
       "evidence": "tools/compatibility/evidence/2026-11-26-e2-03-empty-save-refusal.md"
     },
     "platform_build_checks": {
-      "source_revision": "6239f2031a4ec201a2f2f086171982045d4fd371",
+      "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+      "source_payload_sha256": "057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
       "android_compat": {
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1",
         "exit_code": 0,
@@ -4596,6 +4597,7 @@
         "source_revision": "05d15023eed608a0c4598fcb65456294ce821203"
       },
       "android_build": {
+        "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
         "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
         "exit_code": 0,
         "actionable_tasks": 38,
@@ -4605,26 +4607,36 @@
           "arm64-v8a",
           "x86_64"
         ],
+        "gradle": "8.11.1",
+        "ndk": "27.2.12479018",
         "device_tested": false,
-        "source_revision": "6239f2031a4ec201a2f2f086171982045d4fd371",
         "artifact": "app/build/outputs/apk/debug/app-debug.apk",
         "artifact_bytes": 816558,
-        "non_fatal_environment_warnings": [
+        "artifact_sha256": "69C6DD6237353AC2A9DB46561C3B67325AA6201C411D48C95D5BF8DA06C8F2EF",
+        "non_fatal_warnings": [
           "Android metrics settings file was not writable.",
-          "The installed SDK processing tools reported an SDK XML version mismatch."
+          "Installed SDK processing tools reported an SDK XML version mismatch.",
+          "Clang reported the existing unused old_board variable in zoo_game.c."
         ]
       },
       "windows_build": {
-        "source_revision": "6239f2031a4ec201a2f2f086171982045d4fd371",
+        "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
         "exit_code": 0,
         "configuration": "Release x64",
+        "compiler": "Visual Studio 2022 MSBuild 17.14.19",
         "ctest_passed": 3,
         "ctest_total": 3,
         "tests": [
           "win32_engine_io_and_80x25",
           "sharp_bilinear_integer_and_fractional",
           "win32_pcm_pascal_drum_timing"
+        ],
+        "artifact": "build/windows-stage1/Release/ZZT.exe",
+        "artifact_bytes": 140288,
+        "artifact_sha256": "F70C57F721AD885F963769AC1FBF1885203230A49E7F8E12F5E496E45A9CA812",
+        "non_fatal_warnings": [
+          "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
         ]
       }
     },
@@ -7812,101 +7824,150 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "id": "2026-12-02-e2-06-bind-zero-no-free-rerun",
+      "id": "2026-12-02-e2-06-bind-zero-remove",
       "date": "2026-12-02",
       "blocker": "E2-06",
-      "routine": "No-reusable-stat-block zero-length AddStat followed by one-byte AddStat; full BINDTAIL allocation matrix rerun",
+      "routine": "RemoveStat zero-length DataLen and aliased script storage in both deletion orders",
       "evidence_class": "D+DP",
-      "result": "passed_repeat_direct_compiled_pascal_production_differential",
+      "result": "passed_after_direct_pascal_production_mismatch_fix",
       "related_acceptance_cases": [
+        "E2-06-AC001",
         "E2-06-AC002",
+        "E2-06-AC003",
         "E2-06-AC004"
       ],
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
-      "direct_pascal_probes_added": 0,
+      "direct_pascal_probes_added": 1,
       "repeat_capture_identical": true,
-      "direct_differential_comparisons": 2,
-      "differential_comparisons_passed": 2,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
       "differential_exit_code": 0,
-      "allocation_scenarios_each_trace": 49,
-      "request_sizes_each_trace": 48,
-      "no_reusable_stat_block_scenarios_each_trace": 1,
-      "cases_matched": 98,
-      "cases_total": 98,
-      "fields_matched": 294,
-      "fields_total": 294,
-      "fields_per_trace": 147,
-      "fields_per_scenario": 3,
-      "zero_size_no_free_result": {
-        "scenario": "N0",
-        "pascal_fields": [
-          1,
-          1,
-          7
-        ],
-        "production_fields": [
-          1,
-          1,
-          7
-        ],
-        "numeric_host_pointer_values_compared": false
-      },
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 43,
+      "fields_total": 43,
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
       "unexplained_mismatches_in_case": 0,
-      "clean_suite_credit": false,
-      "integrated_fixture_credit": false,
-      "blocker_closed": false,
-      "oracle_output": {
-        "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.out",
-        "size_bytes": 10,
-        "line_count": 1,
-        "raw_record_separator": "0D 0A",
-        "sha256": "DBE53CAC245121C7BFF90FDA61DA24468C0CCA0F0AC3420117D94942348A4F56",
-        "repeat_sessions": 2,
-        "repeat_output_identical": true,
-        "line_endings": "DOS CRLF",
-        "rows": [
-          "N0 1 1 7"
+      "pre_fix_mismatch": {
+        "fields": 3,
+        "first_divergence": "After positive-length-first removal, next replacement alias: Pascal 0, production 1.",
+        "additional_fields": [
+          "surviving script byte",
+          "later replacement alias"
         ]
       },
-      "production_capture": {
-        "path": "build/runtime-compatibility/oop_movement.wasm",
-        "size_bytes": 265095,
-        "sha256": "b7d0f1588d244e2a6d73152a5eefaba9f077f5dea2744b2d9cde8e616ee59bad",
-        "fresh_production_instances_per_comparison": 1,
-        "retained": false
-      },
-      "source_revision": "333da9954d61080571dcbd1ee218eaa578b16a89",
-      "source_tree_sha": "07bb3be85553ab71bf38787caef6dbba8547998a",
-      "local_source_commit": "333da9954d61080571dcbd1ee218eaa578b16a89",
-      "local_source_tree": "07bb3be85553ab71bf38787caef6dbba8547998a",
-      "published_revision": "6cccb00c11c2f872a76db22722c0921a1e479b1b",
-      "published_tree_sha": "07bb3be85553ab71bf38787caef6dbba8547998a",
-      "published_local_source_commit": "333da9954d61080571dcbd1ee218eaa578b16a89",
-      "published_local_source_tree": "07bb3be85553ab71bf38787caef6dbba8547998a",
-      "oracle_source_revision": "Untouched reconstructed Pascal source manifest tools/compatibility/reference_source_hashes.sha256; GAME.PAS SHA-256 38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596.",
+      "production_resolution": "In the Pascal source, RemoveStat performs both alias scanning and FreeMem only when DataLen <> 0. zoo_stat_remove now preserves that scoping, so a zero-length stat does not release the aliased block.",
       "direct_pascal_interventions": [
-        "New(IoTmpBuf), WorldCreate, and BoardCreate in a fresh BINDTAIL process; no stat-data free block is created before N0.",
-        "The first AddStat uses DataLen=0; the next uses one byte Q. Quiet VideoWriteText suppresses DOS output.",
-        "Original GAME.PAS AddStat is unmodified; no numeric host pointer values are compared."
+        "New(IoTmpBuf), WorldCreate, and BoardCreate in each fresh Pascal process.",
+        "Explicit zero-length and one-byte stat templates create the observed alias; the probe checks equality but records no numeric host address.",
+        "The Z and P removal-order scenarios run in each fresh direct-Pascal session.",
+        "VideoWriteText := QuietWrite suppresses DOS display output; original GAME.PAS gameplay routines remain untouched."
       ],
       "toolchain": {
         "turbo_pascal": "Borland Turbo Pascal 5.5",
         "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
         "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
         "dosbox_x_file_version": "2022.09.0",
+        "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
         "node": "v22.19.0",
         "python": "3.13.7",
         "clang": "18.0.3"
       },
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindTailOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'; exit 0",
-      "evidence": "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.md",
-      "source_revision_note": "Repeat verification only; no engine or test fixture code changed. The retained oracle capture is the byte-identical earlier N0 output.",
-      "status": "focused no-free zero-size AddStat case and 49-scenario BINDTAIL matrix passed; E2-06-AC002 and AC004 remain partial",
-      "progress_summary": "2026-12-02 E2-06: reran the existing BINDTAIL matrix from two fresh Pascal sessions and two production instances. All 49 scenarios per trace and 294/294 relationship/follow-up fields matched. The no-reusable-block N0 case is 1 1 7 on both sides. Runtime compatibility suite passed. This confirms existing D/DP evidence; it adds no acceptance case, clean-suite, E2-10 fixture, or blocker-closure credit."
+      "oracle_source_revision": "Untouched reconstructed GAME.PAS; SHA-256 38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596; source manifest tools/compatibility/reference_source_hashes.sha256.",
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.out",
+        "bytes": 226,
+        "line_count": 4,
+        "raw_record_separator": "0D 0A",
+        "line_endings": "DOS CRLF",
+        "sha256": "BEB505EF86871B63DDD032BB4CA6D7336F6B08B1D8951E829DE9BEEEC17C32BF",
+        "repeat_sessions": 2,
+        "repeat_output_identical": true,
+        "rows": [
+          "ZERO",
+          "POSITIVE",
+          "ZERO",
+          "POSITIVE"
+        ]
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 267197,
+        "sha256": "EDCC5E90482B09245102117D45AF5EED96D783DB4BA56586AEB8FF680F05B3B5",
+        "retained": false
+      },
+      "tested_source_revision": "local worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe",
+      "tested_source_payload_sha256": "057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindZeroRemoveOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+      "regression_runs": [
+        {
+          "command": "-BindRemoveOnly",
+          "fields_matched": 78,
+          "fields_total": 78,
+          "exit_code": 0
+        },
+        {
+          "command": "-BindTailOnly",
+          "allocation_scenarios_per_trace": 49,
+          "fields_matched": 294,
+          "fields_total": 294,
+          "exit_code": 0
+        }
+      ],
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "blocker_closed": false,
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md",
+      "status": "both zero-length stat removal orders pass 43/43 fields after the fix; E2-06-AC001-AC004 remain partial",
+      "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+      "platform_builds": {
+        "android": {
+          "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+          "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
+          "exit_code": 0,
+          "actionable_tasks": 38,
+          "executed_tasks": 7,
+          "up_to_date_tasks": 31,
+          "native_abis": [
+            "arm64-v8a",
+            "x86_64"
+          ],
+          "gradle": "8.11.1",
+          "ndk": "27.2.12479018",
+          "device_tested": false,
+          "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+          "artifact_bytes": 816558,
+          "artifact_sha256": "69C6DD6237353AC2A9DB46561C3B67325AA6201C411D48C95D5BF8DA06C8F2EF",
+          "non_fatal_warnings": [
+            "Android metrics settings file was not writable.",
+            "Installed SDK processing tools reported an SDK XML version mismatch.",
+            "Clang reported the existing unused old_board variable in zoo_game.c."
+          ]
+        },
+        "windows": {
+          "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+          "exit_code": 0,
+          "configuration": "Release x64",
+          "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+          "ctest_passed": 3,
+          "ctest_total": 3,
+          "tests": [
+            "win32_engine_io_and_80x25",
+            "sharp_bilinear_integer_and_fractional",
+            "win32_pcm_pascal_drum_timing"
+          ],
+          "artifact": "build/windows-stage1/Release/ZZT.exe",
+          "artifact_bytes": 140288,
+          "artifact_sha256": "F70C57F721AD885F963769AC1FBF1885203230A49E7F8E12F5E496E45A9CA812",
+          "non_fatal_warnings": [
+            "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
+          ]
+        }
+      }
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -9125,26 +9186,34 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "6239f2031a4ec201a2f2f086171982045d4fd371",
+      "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
       "source_tree_sha": "467da1732745d148e929da2e7cfe6b189a9b46d2",
+      "source_payload_sha256": "057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
       "android": {
+        "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
         "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
         "exit_code": 0,
         "actionable_tasks": 38,
         "executed_tasks": 7,
         "up_to_date_tasks": 31,
+        "native_abis": [
+          "arm64-v8a",
+          "x86_64"
+        ],
         "gradle": "8.11.1",
         "ndk": "27.2.12479018",
+        "device_tested": false,
         "artifact": "app/build/outputs/apk/debug/app-debug.apk",
         "artifact_bytes": 816558,
-        "device_tested": false,
-        "non_fatal_environment_warnings": [
+        "artifact_sha256": "69C6DD6237353AC2A9DB46561C3B67325AA6201C411D48C95D5BF8DA06C8F2EF",
+        "non_fatal_warnings": [
           "Android metrics settings file was not writable.",
-          "The installed SDK processing tools reported an SDK XML version mismatch."
+          "Installed SDK processing tools reported an SDK XML version mismatch.",
+          "Clang reported the existing unused old_board variable in zoo_game.c."
         ]
       },
       "windows": {
-        "source_revision": "6239f2031a4ec201a2f2f086171982045d4fd371",
+        "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
         "exit_code": 0,
         "configuration": "Release x64",
@@ -9155,6 +9224,12 @@
           "win32_engine_io_and_80x25",
           "sharp_bilinear_integer_and_fractional",
           "win32_pcm_pascal_drum_timing"
+        ],
+        "artifact": "build/windows-stage1/Release/ZZT.exe",
+        "artifact_bytes": 140288,
+        "artifact_sha256": "F70C57F721AD885F963769AC1FBF1885203230A49E7F8E12F5E496E45A9CA812",
+        "non_fatal_warnings": [
+          "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
         ]
       }
     },
@@ -21303,6 +21378,152 @@
         "source_revision_note": "Repeat verification only; no engine or test fixture code changed. The retained oracle capture is the byte-identical earlier N0 output.",
         "status": "focused no-free zero-size AddStat case and 49-scenario BINDTAIL matrix passed; E2-06-AC002 and AC004 remain partial",
         "progress_summary": "2026-12-02 E2-06: reran the existing BINDTAIL matrix from two fresh Pascal sessions and two production instances. All 49 scenarios per trace and 294/294 relationship/follow-up fields matched. The no-reusable-block N0 case is 1 1 7 on both sides. Runtime compatibility suite passed. This confirms existing D/DP evidence; it adds no acceptance case, clean-suite, E2-10 fixture, or blocker-closure credit."
+      },
+      {
+        "id": "2026-12-02-e2-06-bind-zero-remove",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "RemoveStat zero-length DataLen and aliased script storage in both deletion orders",
+        "evidence_class": "D+DP",
+        "result": "passed_after_direct_pascal_production_mismatch_fix",
+        "related_acceptance_cases": [
+          "E2-06-AC001",
+          "E2-06-AC002",
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 43,
+        "fields_total": 43,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches_in_case": 0,
+        "pre_fix_mismatch": {
+          "fields": 3,
+          "first_divergence": "After positive-length-first removal, next replacement alias: Pascal 0, production 1.",
+          "additional_fields": [
+            "surviving script byte",
+            "later replacement alias"
+          ]
+        },
+        "production_resolution": "In the Pascal source, RemoveStat performs both alias scanning and FreeMem only when DataLen <> 0. zoo_stat_remove now preserves that scoping, so a zero-length stat does not release the aliased block.",
+        "direct_pascal_interventions": [
+          "New(IoTmpBuf), WorldCreate, and BoardCreate in each fresh Pascal process.",
+          "Explicit zero-length and one-byte stat templates create the observed alias; the probe checks equality but records no numeric host address.",
+          "The Z and P removal-order scenarios run in each fresh direct-Pascal session.",
+          "VideoWriteText := QuietWrite suppresses DOS display output; original GAME.PAS gameplay routines remain untouched."
+        ],
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "clang": "18.0.3"
+        },
+        "oracle_source_revision": "Untouched reconstructed GAME.PAS; SHA-256 38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596; source manifest tools/compatibility/reference_source_hashes.sha256.",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.out",
+          "bytes": 226,
+          "line_count": 4,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "BEB505EF86871B63DDD032BB4CA6D7336F6B08B1D8951E829DE9BEEEC17C32BF",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "rows": [
+            "ZERO",
+            "POSITIVE",
+            "ZERO",
+            "POSITIVE"
+          ]
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 267197,
+          "sha256": "EDCC5E90482B09245102117D45AF5EED96D783DB4BA56586AEB8FF680F05B3B5",
+          "retained": false
+        },
+        "tested_source_revision": "local worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe",
+        "tested_source_payload_sha256": "057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindZeroRemoveOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+        "regression_runs": [
+          {
+            "command": "-BindRemoveOnly",
+            "fields_matched": 78,
+            "fields_total": 78,
+            "exit_code": 0
+          },
+          {
+            "command": "-BindTailOnly",
+            "allocation_scenarios_per_trace": 49,
+            "fields_matched": 294,
+            "fields_total": 294,
+            "exit_code": 0
+          }
+        ],
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md",
+        "status": "both zero-length stat removal orders pass 43/43 fields after the fix; E2-06-AC001-AC004 remain partial",
+        "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+        "platform_builds": {
+          "android": {
+            "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+            "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
+            "exit_code": 0,
+            "actionable_tasks": 38,
+            "executed_tasks": 7,
+            "up_to_date_tasks": 31,
+            "native_abis": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "gradle": "8.11.1",
+            "ndk": "27.2.12479018",
+            "device_tested": false,
+            "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+            "artifact_bytes": 816558,
+            "artifact_sha256": "69C6DD6237353AC2A9DB46561C3B67325AA6201C411D48C95D5BF8DA06C8F2EF",
+            "non_fatal_warnings": [
+              "Android metrics settings file was not writable.",
+              "Installed SDK processing tools reported an SDK XML version mismatch.",
+              "Clang reported the existing unused old_board variable in zoo_game.c."
+            ]
+          },
+          "windows": {
+            "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+            "exit_code": 0,
+            "configuration": "Release x64",
+            "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+            "ctest_passed": 3,
+            "ctest_total": 3,
+            "tests": [
+              "win32_engine_io_and_80x25",
+              "sharp_bilinear_integer_and_fractional",
+              "win32_pcm_pascal_drum_timing"
+            ],
+            "artifact": "build/windows-stage1/Release/ZZT.exe",
+            "artifact_bytes": 140288,
+            "artifact_sha256": "F70C57F721AD885F963769AC1FBF1885203230A49E7F8E12F5E496E45A9CA812",
+            "non_fatal_warnings": [
+              "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
+            ]
+          }
+        }
       }
     ],
     "clean_verification_runs": [
@@ -21510,7 +21731,8 @@
       "2026-12-02 E2-06 WorldUnload/reload: the original and production #BIND dispatchers created the live alias, then the real WorldLoad path unloaded and reopened the Pascal-generated world. Two fresh Pascal sessions were identical; production matched 42/42 fields and the runtime suite passed. The four existing cases remain partial; no clean-suite or E2-10 fixture credit. Local 35dca8f is published on zzt-port main as f273faf with the exact tree.",
       "2026-12-02 E2-03/E2-06 multi-board WorldLoad: the focused Pascal differential exposed a caller-owned ReturnBoardId mismatch (Pascal 0, production 1); production now preserves the field and callers use the source-defined save/title routes. Two fresh Pascal captures match production on 69/69 fields; runtime and serializer suites pass; Android assembleDebug and Windows CTest 3/3 pass. Local 6239f20 was published to kerryhigh/zzt-port as dbb8092 with the exact tree. E2-03-AC001 and E2-06-AC001-AC004 remain partial; no clean-suite, E2-10, or blocker-closure credit. See [evidence](tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md).",
       "2026-12-02 E2-06: added supplemental inactive-board serialized #BIND alias/WorldUnload differential. Two direct Pascal captures and fixtures repeat byte-identically; production matches 42/42 fields, including caller-owned ReturnBoardId. Focused runtime suite passes; no acceptance cases closed, no clean-suite/E2-10 credit. The initial harness offset error was corrected before the successful differential.",
-      "2026-12-02 E2-06: reran the existing BINDTAIL matrix from two fresh Pascal sessions and two production instances. All 49 scenarios per trace and 294/294 relationship/follow-up fields matched. The no-reusable-block N0 case is 1 1 7 on both sides. Runtime compatibility suite passed. This confirms existing D/DP evidence; it adds no acceptance case, clean-suite, E2-10 fixture, or blocker-closure credit."
+      "2026-12-02 E2-06: reran the existing BINDTAIL matrix from two fresh Pascal sessions and two production instances. All 49 scenarios per trace and 294/294 relationship/follow-up fields matched. The no-reusable-block N0 case is 1 1 7 on both sides. Runtime compatibility suite passed. This confirms existing D/DP evidence; it adds no acceptance case, clean-suite, E2-10 fixture, or blocker-closure credit.",
+      "2026-12-02 E2-06: direct Pascal/production testing found and fixed zero-length RemoveStat releasing an aliased script block. Both removal orders now match 43/43 fields across two repeatable Pascal sessions; runtime, existing 78/78 stat-removal, and 49-scenario-per-trace allocator-tail regressions pass. AC001-AC004 remain partial; no clean-suite or E2-10 credit. Android assembleDebug and Windows Release x64 rebuilt successfully; Windows CTest passed 3/3, with no Android device test."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -24827,6 +25049,152 @@
       "blocker_closed": false,
       "remaining_limitation": "Three player MoveStat redraw paths and one object-stat movement route are verified. Other callers, out-of-board movement coordinates, remaining stat/alias/free histories, board preparation and cleanup remain in the frozen E2-06 inventory.",
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-player-redraw.md"
+    },
+    "bind_zero_length_remove_differential": {
+      "id": "2026-12-02-e2-06-bind-zero-remove",
+      "date": "2026-12-02",
+      "blocker": "E2-06",
+      "routine": "RemoveStat zero-length DataLen and aliased script storage in both deletion orders",
+      "evidence_class": "D+DP",
+      "result": "passed_after_direct_pascal_production_mismatch_fix",
+      "related_acceptance_cases": [
+        "E2-06-AC001",
+        "E2-06-AC002",
+        "E2-06-AC003",
+        "E2-06-AC004"
+      ],
+      "acceptance_case_status": "partial",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_probes_added": 1,
+      "repeat_capture_identical": true,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 43,
+      "fields_total": 43,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_rerun_for_this_record": true,
+      "unexplained_mismatches_in_case": 0,
+      "pre_fix_mismatch": {
+        "fields": 3,
+        "first_divergence": "After positive-length-first removal, next replacement alias: Pascal 0, production 1.",
+        "additional_fields": [
+          "surviving script byte",
+          "later replacement alias"
+        ]
+      },
+      "production_resolution": "In the Pascal source, RemoveStat performs both alias scanning and FreeMem only when DataLen <> 0. zoo_stat_remove now preserves that scoping, so a zero-length stat does not release the aliased block.",
+      "direct_pascal_interventions": [
+        "New(IoTmpBuf), WorldCreate, and BoardCreate in each fresh Pascal process.",
+        "Explicit zero-length and one-byte stat templates create the observed alias; the probe checks equality but records no numeric host address.",
+        "The Z and P removal-order scenarios run in each fresh direct-Pascal session.",
+        "VideoWriteText := QuietWrite suppresses DOS display output; original GAME.PAS gameplay routines remain untouched."
+      ],
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+        "dosbox_x_file_version": "2022.09.0",
+        "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "clang": "18.0.3"
+      },
+      "oracle_source_revision": "Untouched reconstructed GAME.PAS; SHA-256 38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596; source manifest tools/compatibility/reference_source_hashes.sha256.",
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.out",
+        "bytes": 226,
+        "line_count": 4,
+        "raw_record_separator": "0D 0A",
+        "line_endings": "DOS CRLF",
+        "sha256": "BEB505EF86871B63DDD032BB4CA6D7336F6B08B1D8951E829DE9BEEEC17C32BF",
+        "repeat_sessions": 2,
+        "repeat_output_identical": true,
+        "rows": [
+          "ZERO",
+          "POSITIVE",
+          "ZERO",
+          "POSITIVE"
+        ]
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 267197,
+        "sha256": "EDCC5E90482B09245102117D45AF5EED96D783DB4BA56586AEB8FF680F05B3B5",
+        "retained": false
+      },
+      "tested_source_revision": "local worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe",
+      "tested_source_payload_sha256": "057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindZeroRemoveOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+      "regression_runs": [
+        {
+          "command": "-BindRemoveOnly",
+          "fields_matched": 78,
+          "fields_total": 78,
+          "exit_code": 0
+        },
+        {
+          "command": "-BindTailOnly",
+          "allocation_scenarios_per_trace": 49,
+          "fields_matched": 294,
+          "fields_total": 294,
+          "exit_code": 0
+        }
+      ],
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "blocker_closed": false,
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md",
+      "status": "both zero-length stat removal orders pass 43/43 fields after the fix; E2-06-AC001-AC004 remain partial",
+      "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+      "platform_builds": {
+        "android": {
+          "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+          "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
+          "exit_code": 0,
+          "actionable_tasks": 38,
+          "executed_tasks": 7,
+          "up_to_date_tasks": 31,
+          "native_abis": [
+            "arm64-v8a",
+            "x86_64"
+          ],
+          "gradle": "8.11.1",
+          "ndk": "27.2.12479018",
+          "device_tested": false,
+          "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+          "artifact_bytes": 816558,
+          "artifact_sha256": "69C6DD6237353AC2A9DB46561C3B67325AA6201C411D48C95D5BF8DA06C8F2EF",
+          "non_fatal_warnings": [
+            "Android metrics settings file was not writable.",
+            "Installed SDK processing tools reported an SDK XML version mismatch.",
+            "Clang reported the existing unused old_board variable in zoo_game.c."
+          ]
+        },
+        "windows": {
+          "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+          "exit_code": 0,
+          "configuration": "Release x64",
+          "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+          "ctest_passed": 3,
+          "ctest_total": 3,
+          "tests": [
+            "win32_engine_io_and_80x25",
+            "sharp_bilinear_integer_and_fractional",
+            "win32_pcm_pascal_drum_timing"
+          ],
+          "artifact": "build/windows-stage1/Release/ZZT.exe",
+          "artifact_bytes": 140288,
+          "artifact_sha256": "F70C57F721AD885F963769AC1FBF1885203230A49E7F8E12F5E496E45A9CA812",
+          "non_fatal_warnings": [
+            "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
+          ]
+        }
+      }
     }
   }
 }

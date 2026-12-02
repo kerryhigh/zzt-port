@@ -215,6 +215,8 @@ static int16_t oop_stat_remove_outputs[OOP_STAT_REMOVE_OUTPUT_FIELDS];
 #define OOP_BIND_REMOVE_FIELDS (17 + OOP_BIND_REMOVE_SCRIPT_BYTES)
 #define OOP_BIND_REMOVE_SCENARIO_COUNT 2
 static int16_t oop_bind_remove_outputs[OOP_BIND_REMOVE_SCENARIO_COUNT * OOP_BIND_REMOVE_FIELDS];
+#define OOP_BIND_ZERO_REMOVE_OUTPUT_FIELDS 43
+static int16_t oop_bind_zero_remove_outputs[OOP_BIND_ZERO_REMOVE_OUTPUT_FIELDS];
 #define OOP_STAT_MOVE_BASE_FIELDS 69
 #define OOP_STAT_MOVE_OUTPUT_CAPACITY 8192
 #define OOP_STAT_MOVE_CELL_EVENT_CAPACITY 1000
@@ -7744,6 +7746,113 @@ int32_t run_oop_bind_remove_checks(void) {
 
 int32_t oop_bind_remove_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_bind_remove_outputs;
+}
+
+static int setup_bind_zero_remove_state(char **zero_data, char **positive_data) {
+	static char zero_source[] = "X";
+	static char positive_source[] = "Q";
+	zoo_stat template_stat;
+
+	if (state.board.data_heap != NULL) zoo_board_data_heap_reset(&state.board);
+	reset_movement_state("");
+	state.board.stat_count = 0;
+	state.board.tiles[10][10].element = ZOO_E_EMPTY;
+	state.board.tiles[10][10].color = 0x07;
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0x07;
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = zero_source;
+	template_stat.data_len = 0;
+	zoo_stat_add(&state, 10, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	*zero_data = state.board.stats[1].data;
+	template_stat.data = positive_source;
+	template_stat.data_len = 1;
+	zoo_stat_add(&state, 11, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	*positive_data = state.board.stats[2].data;
+	state.current_stat_tick = 2;
+	return state.board.stat_count == 2 && *zero_data != NULL && *positive_data != NULL ? 0 : 1;
+}
+
+int32_t run_oop_bind_zero_remove_checks(void) {
+	static char replacement_r[] = "R";
+	static char replacement_s[] = "S";
+	zoo_stat template_stat;
+	char *zero_data;
+	char *positive_data;
+	char *replacement_r_data;
+	int16_t *out = oop_bind_zero_remove_outputs;
+
+	memset(oop_bind_zero_remove_outputs, 0, sizeof(oop_bind_zero_remove_outputs));
+	if (setup_bind_zero_remove_state(&zero_data, &positive_data) != 0) return 1;
+	*out++ = 1;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = state.board.stats[2].data_len;
+	*out++ = zero_data != NULL;
+	*out++ = zero_data == positive_data;
+	*out++ = (uint8_t) positive_data[0];
+	zoo_stat_remove(&state, 1);
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = state.board.stats[1].data == zero_data;
+	*out++ = (uint8_t) state.board.stats[1].data[0];
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = replacement_r;
+	template_stat.data_len = 1;
+	zoo_stat_add(&state, 12, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stats[2].data == NULL) return 2;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].data == zero_data;
+	*out++ = state.board.stats[2].data == zero_data;
+	*out++ = (uint8_t) state.board.stats[1].data[0];
+	*out++ = (uint8_t) state.board.stats[2].data[0];
+
+	if (setup_bind_zero_remove_state(&zero_data, &positive_data) != 0) return 3;
+	*out++ = 2;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = state.board.stats[2].data_len;
+	*out++ = zero_data != NULL;
+	*out++ = zero_data == positive_data;
+	*out++ = (uint8_t) positive_data[0];
+	zoo_stat_remove(&state, 2);
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = state.board.stats[1].data == zero_data;
+	*out++ = (uint8_t) state.board.stats[1].data[0];
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = replacement_r;
+	template_stat.data_len = 1;
+	zoo_stat_add(&state, 12, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stats[2].data == NULL) return 4;
+	replacement_r_data = state.board.stats[2].data;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].data == zero_data;
+	*out++ = replacement_r_data == zero_data;
+	*out++ = (uint8_t) state.board.stats[1].data[0];
+	*out++ = (uint8_t) replacement_r_data[0];
+	zoo_stat_remove(&state, 1);
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = (uint8_t) state.board.stats[1].data[0];
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = replacement_s;
+	template_stat.data_len = 1;
+	zoo_stat_add(&state, 13, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stats[2].data == NULL) return 5;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].data == replacement_r_data;
+	*out++ = state.board.stats[2].data == zero_data;
+	*out++ = (uint8_t) state.board.stats[1].data[0];
+	*out++ = (uint8_t) state.board.stats[2].data[0];
+	return out == oop_bind_zero_remove_outputs + OOP_BIND_ZERO_REMOVE_OUTPUT_FIELDS ? 0 : 6;
+}
+
+int32_t oop_bind_zero_remove_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_zero_remove_outputs;
 }
 
 static void capture_stat_move_snapshot(int16_t **out, int16_t snapshot_id) {
