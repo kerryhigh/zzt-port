@@ -1,0 +1,194 @@
+param(
+    [string]$PascalToolchain = 'build\pascal-compat-run\Z',
+    [string]$DosboxExecutable = 'C:\DOSBox-X\dosbox-x.exe',
+    [string]$WasmPath = 'build\serializer-compatibility\world_roundtrip.wasm'
+)
+
+$ErrorActionPreference = 'Stop'
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+if (-not [IO.Path]::IsPathRooted($PascalToolchain)) { $PascalToolchain = Join-Path $repoRoot $PascalToolchain }
+if (-not [IO.Path]::IsPathRooted($WasmPath)) { $WasmPath = Join-Path $repoRoot $WasmPath }
+$PascalToolchain = (Resolve-Path -LiteralPath $PascalToolchain).Path
+$DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
+$WasmPath = (Resolve-Path -LiteralPath $WasmPath).Path
+foreach ($requiredFile in @('TPC.EXE', 'TURBO.TPL')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $PascalToolchain $requiredFile) -PathType Leaf)) {
+        throw "Turbo Pascal toolchain file is missing: $(Join-Path $PascalToolchain $requiredFile)"
+    }
+}
+
+$buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
+$stageName = 'pascal-sav-body-boundaries-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
+$stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
+$buildPrefix = $buildRoot.TrimEnd('\') + '\'
+if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+    throw "Refusing to stage Pascal verification outside build/: $stageRoot"
+}
+$stageSource = Join-Path $stageRoot 'SRC'
+$stageBin = Join-Path $stageRoot 'BIN'
+New-Item -ItemType Directory -Force -Path $stageSource, $stageBin | Out-Null
+Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE') -Destination $stageRoot
+Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL') -Destination $stageRoot
+Copy-Item -Path (Join-Path $repoRoot 'third_party\reconstruction-of-zzt\SRC\*') -Destination $stageSource -Recurse -Force
+Copy-Item -LiteralPath (Join-Path $repoRoot 'third_party\reconstruction-of-zzt\RES\DEMO.ZZT') -Destination $stageRoot
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SAVHDR.PAS') -Destination $stageRoot
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SAVBODY.PAS') -Destination $stageRoot
+
+$sourceHashManifest = Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $repoRoot 'tools\compatibility\reference_source_hashes.sha256')
+$gameSourceHash = Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $repoRoot 'third_party\reconstruction-of-zzt\SRC\GAME.PAS')
+$stagedGamePath = Join-Path $stageSource 'GAME.PAS'
+$stagedGame = [IO.File]::ReadAllText($stagedGamePath)
+$acknowledgement = 'TextWindowSelect(textWindow, false, false);'
+$ackCount = [regex]::Matches($stagedGame, [regex]::Escape($acknowledgement)).Count
+if ($ackCount -lt 1) { throw 'Could not locate the DisplayIOError acknowledgement in staged GAME.PAS.' }
+$stagedGame = $stagedGame.Replace($acknowledgement, 'TextWindowRejected := true; InputKeyPressed := #0;')
+[IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
+
+function New-DosboxConfig([string]$Name, [string[]]$Commands, [string]$DoneMarker, [string]$Cycles = 'max') {
+    $lines = [Collections.Generic.List[string]]::new()
+    $lines.Add('[sdl]')
+    $lines.Add('output=surface')
+    $lines.Add('[dosbox]')
+    $lines.Add('machine=svga_s3')
+    $lines.Add('memsize=16')
+    $lines.Add('[cpu]')
+    $lines.Add('core=normal')
+    $lines.Add(('cycles=' + $Cycles))
+    $lines.Add('[autoexec]')
+    $lines.Add(('mount c ' + [char]34 + $stageRoot + [char]34))
+    $lines.Add('C:')
+    $lines.Add('CD \')
+    foreach ($command in $Commands) { $lines.Add($command) }
+    $lines.Add(('ECHO COMPLETED>' + $DoneMarker))
+    $lines.Add('exit')
+    $configPath = Join-Path $stageRoot ($Name + '.conf')
+    [IO.File]::WriteAllLines($configPath, $lines, [Text.Encoding]::ASCII)
+    return (Resolve-Path -LiteralPath $configPath).Path
+}
+
+function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$DoneMarker, [string]$CaptureName = '', [int]$ExpectedRows = 0, [int]$TimeoutMs = 300000) {
+    $markerPath = Join-Path $stageRoot $DoneMarker
+    Remove-Item -LiteralPath $markerPath -Force -ErrorAction SilentlyContinue
+    $configPath = New-DosboxConfig $Name $Commands $DoneMarker
+    $process = Start-Process -FilePath $DosboxExecutable -ArgumentList @('-conf', ('"{0}"' -f $configPath)) `
+        -WindowStyle Hidden -PassThru `
+        -RedirectStandardOutput (Join-Path $stageRoot ($Name + '.stdout.log')) `
+        -RedirectStandardError (Join-Path $stageRoot ($Name + '.stderr.log'))
+    $deadline = [DateTime]::UtcNow.AddMilliseconds($TimeoutMs)
+    $markerObserved = $false
+    $captureComplete = $false
+    $capturePath = if ($CaptureName) { Join-Path $stageRoot $CaptureName } else { $null }
+    while ([DateTime]::UtcNow -lt $deadline) {
+        if (Test-Path -LiteralPath $markerPath -PathType Leaf) { $markerObserved = $true; break }
+        if ($capturePath -and (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            try {
+                if ([IO.File]::ReadAllLines($capturePath).Length -ge $ExpectedRows) { $captureComplete = $true; break }
+            } catch [IO.IOException] {
+                # The Pascal probe may briefly hold its append-only capture file open.
+            }
+        }
+        if ($process.HasExited) { break }
+        Start-Sleep -Milliseconds 100
+    }
+    if (-not $markerObserved -and -not $captureComplete) {
+        if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
+        throw "DOSBox-X did not complete $Name (marker $DoneMarker; capture rows $ExpectedRows). Staged inputs and logs are in $stageRoot."
+    }
+    $stoppedAfterCompletion = $false
+    if (-not $process.HasExited) {
+        Start-Sleep -Milliseconds 250
+        if (-not $process.HasExited) {
+            Stop-Process -Id $process.Id -Force
+            $stoppedAfterCompletion = $true
+        }
+    }
+    $exitCode = $null
+    if ($process.HasExited) { try { $exitCode = $process.ExitCode } catch { $exitCode = $null } }
+    return [pscustomobject]@{ name = $Name; marker = $DoneMarker; markerObserved = $markerObserved; captureComplete = $captureComplete; captureRows = $ExpectedRows; stoppedAfterCaptureOrMarker = $stoppedAfterCompletion; processExitCode = $exitCode }
+}
+
+$cuts = @(512, 513, 514, 515, 1648, 1649, 1650, 26464)
+$compileCommands = @(
+    'TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG',
+    'IF ERRORLEVEL 1 EXIT',
+    'TPC.EXE /B /EBIN /ISRC /USRC SAVHDR.PAS > SAVHDRC.LOG',
+    'IF ERRORLEVEL 1 EXIT',
+    'TPC.EXE /B /EBIN /ISRC /USRC SAVBODY.PAS > SAVBODYC.LOG',
+    'IF ERRORLEVEL 1 EXIT',
+    'BIN\SAVHDR.EXE G',
+    'IF ERRORLEVEL 1 EXIT'
+)
+$sessionResults = [Collections.Generic.List[object]]::new()
+$sessionResults.Add((Invoke-DosboxSession 'COMPILE-GENERATE' $compileCommands 'CGEN.DON'))
+
+foreach ($logName in @('ENGINE.LOG', 'SAVHDRC.LOG', 'SAVBODYC.LOG')) {
+    $logPath = Join-Path $stageRoot $logName
+    if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) { throw "Turbo Pascal did not create $logName. Stage: $stageRoot" }
+    $log = [IO.File]::ReadAllText($logPath)
+    if ($log -match 'Error [0-9]+|Fatal:') { throw "Turbo Pascal compile error in $logName`:`n$log`nStage: $stageRoot" }
+}
+$turboPascalBanner = (([IO.File]::ReadAllText((Join-Path $stageRoot 'ENGINE.LOG')) -split "`r?`n")[0]).Trim()
+$fullSavePath = Join-Path $stageRoot 'HDSAVE.SAV'
+if (-not (Test-Path -LiteralPath $fullSavePath -PathType Leaf)) { throw 'Turbo Pascal did not generate HDSAVE.SAV.' }
+$fullSave = [IO.File]::ReadAllBytes($fullSavePath)
+if ($fullSave.Length -lt 26465) { throw "Source-produced .SAV fixture has only $($fullSave.Length) bytes." }
+
+for ($id = 0; $id -lt $cuts.Count; $id++) {
+    $prefix = [byte[]]::new($cuts[$id])
+    [Array]::Copy($fullSave, 0, $prefix, 0, $prefix.Length)
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot ('P' + $id.ToString('D5') + '.SAV')), $prefix)
+}
+[IO.File]::WriteAllText((Join-Path $stageRoot 'CAPA.OUT'), '', [Text.Encoding]::ASCII)
+[IO.File]::WriteAllText((Join-Path $stageRoot 'CAPB.OUT'), '', [Text.Encoding]::ASCII)
+
+function New-ProbeBatch([string]$Channel) {
+    $batchPath = Join-Path $stageRoot ('RUN' + $Channel + '.BAT')
+    $commands = [Collections.Generic.List[string]]::new()
+    $commands.Add('@ECHO OFF')
+    for ($id = 0; $id -lt $cuts.Count; $id++) {
+        $base = 'P' + $id.ToString('D5')
+        $commands.Add("BIN\SAVBODY.EXE $base $Channel")
+        $commands.Add('IF ERRORLEVEL 1 GOTO FAILED')
+    }
+    $commands.Add('GOTO DONE')
+    $commands.Add(':FAILED')
+    $commands.Add("ECHO probe failed>>FAIL$Channel.OUT")
+    $commands.Add(':DONE')
+    [IO.File]::WriteAllLines($batchPath, $commands, [Text.Encoding]::ASCII)
+}
+New-ProbeBatch 'A'
+New-ProbeBatch 'B'
+$sessionResults.Add((Invoke-DosboxSession 'PROBES-A' @('RUNA.BAT') 'PROBA.DON' 'CAPA.OUT' $cuts.Count))
+$sessionResults.Add((Invoke-DosboxSession 'PROBES-B' @('RUNB.BAT') 'PROBB.DON' 'CAPB.OUT' $cuts.Count))
+foreach ($channel in @('A', 'B')) {
+    $capturePath = Join-Path $stageRoot ("CAP$channel.OUT")
+    if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) { throw "Pascal capture $channel is missing. Stage: $stageRoot" }
+    if ((Get-Item -LiteralPath $capturePath).Length -eq 0) { throw "Pascal capture $channel is empty. Stage: $stageRoot" }
+    if (Test-Path -LiteralPath (Join-Path $stageRoot "FAIL$channel.OUT")) { throw "Pascal batch $channel stopped early. Stage: $stageRoot" }
+}
+
+$node = Get-Command node -ErrorAction Stop
+$summaryPath = Join-Path $stageRoot 'sav-body-boundaries-summary.json'
+& $node.Source (Join-Path $PSScriptRoot 'compare-sav-body-boundaries.js') `
+    (Join-Path $stageRoot 'CAPA.OUT') (Join-Path $stageRoot 'CAPB.OUT') $WasmPath $stageRoot $fullSavePath $summaryPath
+if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production .SAV boundary comparison failed with exit code $LASTEXITCODE. Stage: $stageRoot" }
+
+$git = Get-Command git -ErrorAction SilentlyContinue
+$revision = if ($git) { (& $git.Source -C $repoRoot rev-parse HEAD).Trim() } else { 'unknown' }
+$summary = Get-Content -LiteralPath $summaryPath -Raw | ConvertFrom-Json
+$summary | Add-Member -NotePropertyName sourceRevision -NotePropertyValue $revision -Force
+$summary | Add-Member -NotePropertyName sourceHashManifestSha256 -NotePropertyValue $sourceHashManifest.Hash -Force
+$summary | Add-Member -NotePropertyName gamePasSha256 -NotePropertyValue $gameSourceHash.Hash -Force
+$summary | Add-Member -NotePropertyName turboPascal -NotePropertyValue $turboPascalBanner -Force
+$summary | Add-Member -NotePropertyName turboPascalCompilerSha256 -NotePropertyValue (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE')).Hash -Force
+$summary | Add-Member -NotePropertyName turboPascalRuntimeSha256 -NotePropertyValue (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL')).Hash -Force
+$summary | Add-Member -NotePropertyName dosboxExecutable -NotePropertyValue $DosboxExecutable -Force
+$summary | Add-Member -NotePropertyName dosboxSha256 -NotePropertyValue (Get-FileHash -Algorithm SHA256 -LiteralPath $DosboxExecutable).Hash -Force
+$summary | Add-Member -NotePropertyName wasmHarnessSha256 -NotePropertyValue (Get-FileHash -Algorithm SHA256 -LiteralPath $WasmPath).Hash -Force
+$summary | Add-Member -NotePropertyName stagingDirectory -NotePropertyValue $stageRoot -Force
+$summary | Add-Member -NotePropertyName dosboxSessions -NotePropertyValue @($sessionResults) -Force
+$summary | Add-Member -NotePropertyName oracleIntervention -NotePropertyValue 'The staged GAME.PAS changes only the DisplayIOError modal acknowledgement. SAVBODY.PAS seeds the eight Board.Stats[0] fields left uninitialized by BoardCreate to zero, matching production allocation. WorldLoad, WorldUnload, BlockRead and BoardOpen semantics are compiled from the untouched source.' -Force
+$summary | Add-Member -NotePropertyName acceptanceInventoryChanges -NotePropertyValue 0 -Force
+$summary | Add-Member -NotePropertyName blockerClosure -NotePropertyValue $false -Force
+[IO.File]::WriteAllText($summaryPath, ($summary | ConvertTo-Json -Depth 8), [Text.UTF8Encoding]::new($false))
+Write-Output "Evidence summary: $summaryPath"
