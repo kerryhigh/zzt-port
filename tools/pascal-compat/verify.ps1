@@ -56,6 +56,7 @@ param(
     [switch]$BindRepeatOnly,
     [switch]$BindWindowOnly,
     [switch]$BindWindowLifetimeOnly,
+    [switch]$BindWorldUnloadOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
     [switch]$StatBoardChangeOnly,
@@ -115,6 +116,7 @@ if ($BindFitOnly) { $stageName = 'pascal-compat-bind-fit' }
 if ($BindRepeatOnly) { $stageName = 'pascal-compat-bind-repeat' }
 if ($BindWindowOnly) { $stageName = 'pascal-compat-bind-window' }
 if ($BindWindowLifetimeOnly) { $stageName = 'pascal-compat-bind-window-lifetime' }
+if ($BindWorldUnloadOnly) { $stageName = 'pascal-compat-bind-world-unload' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
@@ -2874,6 +2876,55 @@ if ($BindWindowLifetimeOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat, runtime, and D/DP reverse-free/AddStat lifetime comparison passed.'
+    return
+}
+
+if ($BindWorldUnloadOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BUNLD.PAS') -Destination (Join-Path $stageRoot 'BUNLD.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for shared-script WorldUnload and valid world reload.'
+    Invoke-DosboxSession 'BUNLD-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'BUNLD-COMPILE' @('TPC.EXE /EBIN /UBIN BUNLD.PAS > BUNLD.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BUNLD.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BUNLD compilation reported an error. See $compileLogPath."
+    }
+
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BUNLD-DP-$sessionIndex" @('BIN\BUNLD.EXE')
+        $capturePath = Join-Path $stageRoot 'BUNLD.OUT'
+        $worldPath = Join-Path $stageRoot 'UNLD.ZZT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf) -or
+            -not (Test-Path -LiteralPath $worldPath -PathType Leaf)) {
+            throw "Direct Pascal BUNLD session $sessionIndex did not write both capture and world fixture."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "BUNLD$sessionIndex.OUT") -Force
+        Copy-Item -LiteralPath $worldPath -Destination (Join-Path $stageRoot "UNLD$sessionIndex.ZZT") -Force
+    }
+    $worldOne = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'UNLD1.ZZT'))
+    $worldTwo = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'UNLD2.ZZT'))
+    if ($worldOne.Length -ne $worldTwo.Length -or
+        [Convert]::ToBase64String($worldOne) -cne [Convert]::ToBase64String($worldTwo)) {
+        throw 'Fresh Pascal BUNLD sessions did not produce byte-identical UNLD.ZZT fixtures.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-bind-world-unload.js' `
+            (Join-Path $stageRoot 'BUNLD1.OUT') `
+            (Join-Path $stageRoot 'BUNLD2.OUT') `
+            (Join-Path $stageRoot 'UNLD1.ZZT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production WorldUnload and reload comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat, runtime, and shared-script WorldUnload/reload differential passed.'
     return
 }
 
