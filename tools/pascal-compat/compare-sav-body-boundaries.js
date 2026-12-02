@@ -11,13 +11,15 @@ const fullSavePath = process.argv[6];
 const summaryPath = process.argv[7];
 const cutsPath = process.argv[8];
 const matrixScope = process.argv[9] || 'all_board_record_boundaries_and_selected_payload_interiors';
+const fileExtension = (process.argv[10] || '.SAV').toUpperCase();
+if (!['.SAV', '.ZZT'].includes(fileExtension)) throw new Error(`Unsupported world prefix format ${fileExtension}.`);
 if (![pascalAPath, pascalBPath, wasmPath, fixtureDir, fullSavePath, summaryPath, cutsPath].every(Boolean)) {
-  throw new Error('Usage: compare-sav-body-boundaries.js <CAPA.OUT> <CAPB.OUT> <world_roundtrip.wasm> <fixture-dir> <HDSAVE.SAV> <summary.json> <cuts.json>');
+  throw new Error('Usage: compare-sav-body-boundaries.js <CAPA.OUT> <CAPB.OUT> <world_roundtrip.wasm> <fixture-dir> <source-fixture> <summary.json> <cuts.json> [matrix-scope] [.SAV|.ZZT]');
 }
 
 const cuts = JSON.parse(fs.readFileSync(cutsPath, 'utf8'));
-if (!Array.isArray(cuts) || cuts.length === 0 || cuts.some((cut, index) => !Number.isInteger(cut) || cut < 512 || (index > 0 && cut <= cuts[index - 1]))) {
-  throw new Error('The .SAV boundary cut list must contain increasing integer prefixes of at least 512 bytes.');
+if (!Array.isArray(cuts) || cuts.length === 0 || cuts.some((cut, index) => !Number.isInteger(cut) || cut < 0 || (index > 0 && cut <= cuts[index - 1]))) {
+  throw new Error(`${fileExtension} boundary cuts must be increasing non-negative integer prefixes.`);
 }
 const expectedFields = 3386;
 const fixedNames = [
@@ -96,10 +98,10 @@ async function readStateRow(capture, label, rowIndex) {
       throw new Error(`Fresh-session Pascal mismatch at prefix ${cuts[row]}, field ${repeatedField} (${describeField(repeatedField)}): A=${stateA[repeatedField]}, B=${stateB[repeatedField]}.`);
     }
 
-    const name = `P${String(row).padStart(5, '0')}.SAV`;
+    const name = `P${String(row).padStart(5, '0')}${fileExtension}`;
     const prefix = fs.readFileSync(path.join(fixtureDir, name));
     if (prefix.length !== cuts[row] || !prefix.equals(fullSave.subarray(0, cuts[row]))) {
-      throw new Error(`${name} is not the exact ${cuts[row]}-byte source-generated .SAV prefix.`);
+      throw new Error(`${name} is not the exact ${cuts[row]}-byte source-generated ${fileExtension} prefix.`);
     }
     const fixtureHash = sha256(prefix);
     new Uint8Array(memory.buffer, input_ptr(), prefix.length).set(prefix);
@@ -110,19 +112,22 @@ async function readStateRow(capture, label, rowIndex) {
       throw new Error(`Production prefix ${cuts[row]} emitted ${byteLength / 4} integers; expected ${expectedFields + 1}.`);
     }
     const actual = Array.from(new Int32Array(memory.buffer, output_ptr(), byteLength / 4));
-    if (actual[0] !== 0) throw new Error(`Production WorldLoad returned ${actual[0]} for ${cuts[row]}-byte prefix; source accepted it.`);
-    if (stateA[0] !== 1) throw new Error(`Compiled Pascal WorldLoad rejected ${cuts[row]}-byte prefix.`);
+    const sourceAccepted = stateA[0] === 1;
+    const productionAccepted = actual[0] === 0;
+    if (sourceAccepted !== productionAccepted) {
+      throw new Error(`First Pascal/production divergence: ${fileExtension} prefix ${cuts[row]} bytes; WorldLoad accepted=${sourceAccepted} vs production result=${actual[0]}.`);
+    }
     const field = stateA.findIndex((value, index) => index !== 2 && value !== actual[index + 1]);
     if (field >= 0) {
       const nearby = [];
       for (let near = Math.max(0, field - 2); near <= Math.min(expectedFields - 1, field + 2); near++) {
         nearby.push({ field: describeField(near), pascal: stateA[near], production: actual[near + 1] });
       }
-      throw new Error(`First Pascal/production divergence: .SAV prefix ${cuts[row]} bytes; field ${field} (${describeField(field)}); Pascal=${stateA[field]}, production=${actual[field + 1]}; nearby=${JSON.stringify(nearby)}.`);
+      throw new Error(`First Pascal/production divergence: ${fileExtension} prefix ${cuts[row]} bytes; field ${field} (${describeField(field)}); Pascal=${stateA[field]}, production=${actual[field + 1]}; nearby=${JSON.stringify(nearby)}.`);
     }
     comparedFields += expectedFields - 1;
     comparedBytes += prefix.length;
-    caseResults.push({ prefixBytes: cuts[row], sourceLoaded: true, productionResult: 0, comparableFieldsMatched: expectedFields - 1, fixtureSha256: fixtureHash });
+    caseResults.push({ prefixBytes: cuts[row], sourceLoaded: sourceAccepted, productionResult: actual[0], comparableFieldsMatched: expectedFields - 1, fixtureSha256: fixtureHash });
   }
   const [tailA, tailB] = await Promise.all([captureA.iterator.next(), captureB.iterator.next()]);
   if (!tailA.done || !tailB.done) throw new Error(`Pascal capture contains more than ${cuts.length} rows.`);
@@ -130,12 +135,14 @@ async function readStateRow(capture, label, rowIndex) {
   captureB.lines.close();
 
   const summary = {
-    scenario: 'supplemental E2-02 .SAV body-prefix WorldLoad differential',
+    scenario: `supplemental E2-02 ${fileExtension} WorldLoad prefix differential`,
+    format: fileExtension,
     matrixScope,
     acceptanceCases: ['E2-02-AC003', 'E2-02-AC004', 'E2-02-AC005'],
     evidenceClass: 'D+DP',
-    sourceGeneratedSaveSha256: sha256(fullSave),
-    sourceGeneratedSaveBytes: fullSave.length,
+    sourceFixtureSha256: sha256(fullSave),
+    sourceFixtureBytes: fullSave.length,
+    ...(fileExtension === '.SAV' ? { sourceGeneratedSaveSha256: sha256(fullSave), sourceGeneratedSaveBytes: fullSave.length } : {}),
     prefixRange: {
       firstBytes: cuts[0],
       lastBytes: cuts[cuts.length - 1],
@@ -154,10 +161,10 @@ async function readStateRow(capture, label, rowIndex) {
     caseResults,
   };
   fs.writeFileSync(summaryPath, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
-  const cutDescription = matrixScope === 'consecutive_body_prefix_shard' || matrixScope === 'every_body_prefix_512_through_last_strict_prefix'
-    ? `consecutive body-prefix cuts ${cuts[0]}..${cuts[cuts.length - 1]}`
+  const cutDescription = matrixScope.includes('prefix')
+    ? `consecutive file-prefix cuts ${cuts[0]}..${cuts[cuts.length - 1]}`
     : 'board-record boundary/interior cuts';
-  console.log(`.SAV direct Pascal differential: ${caseResults.length}/${caseResults.length} ${cutDescription} matched in two fresh DOSBox-X captures; ${comparedFields.toLocaleString('en-US')}/${(cuts.length * (expectedFields - 1)).toLocaleString('en-US')} comparable world/board/stat/tile fields matched; ${comparedBytes.toLocaleString('en-US')} prefix bytes verified; private internal board-buffer length excluded; zero unexplained differences.`);
+  console.log(`${fileExtension} direct Pascal differential: ${caseResults.length}/${caseResults.length} ${cutDescription} matched in two fresh DOSBox-X captures; ${comparedFields.toLocaleString('en-US')}/${(cuts.length * (expectedFields - 1)).toLocaleString('en-US')} comparable world/board/stat/tile fields matched; ${comparedBytes.toLocaleString('en-US')} prefix bytes verified; private internal board-buffer length excluded; zero unexplained differences.`);
 })().catch(error => {
   console.error(error.stack || error);
   process.exitCode = 1;

@@ -2,15 +2,19 @@ param(
     [string]$PascalToolchain = 'build\pascal-compat-run\Z',
     [string]$DosboxExecutable = 'C:\DOSBox-X\dosbox-x.exe',
     [string]$WasmPath = 'build\serializer-compatibility\world_roundtrip.wasm',
+    [ValidateSet('SAV', 'ZZT')]
+    [string]$Format = 'SAV',
     [switch]$EveryBodyPrefix,
-    [int]$FirstPrefix = 0,
-    [int]$LastPrefix = 0
+    [switch]$EveryFilePrefix,
+    [int]$FirstPrefix = -1,
+    [int]$LastPrefix = -1
 )
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 if (-not [IO.Path]::IsPathRooted($PascalToolchain)) { $PascalToolchain = Join-Path $repoRoot $PascalToolchain }
 if (-not [IO.Path]::IsPathRooted($WasmPath)) { $WasmPath = Join-Path $repoRoot $WasmPath }
+$fileExtension = '.' + $Format
 $PascalToolchain = (Resolve-Path -LiteralPath $PascalToolchain).Path
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 $WasmPath = (Resolve-Path -LiteralPath $WasmPath).Path
@@ -21,7 +25,7 @@ foreach ($requiredFile in @('TPC.EXE', 'TURBO.TPL')) {
 }
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = 'pascal-sav-body-boundaries-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + [Guid]::NewGuid().ToString('N')
+$stageName = 'pascal-' + $Format.ToLowerInvariant() + '-body-boundaries-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + [Guid]::NewGuid().ToString('N')
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -147,10 +151,15 @@ foreach ($logName in @('ENGINE.LOG', 'SAVHDRC.LOG', 'SAVBODYC.LOG')) {
     if ($log -match 'Error [0-9]+|Fatal:') { throw "Turbo Pascal compile error in $logName`:`n$log`nStage: $stageRoot" }
 }
 $turboPascalBanner = (([IO.File]::ReadAllText((Join-Path $stageRoot 'ENGINE.LOG')) -split "`r?`n")[0]).Trim()
-$fullSavePath = Join-Path $stageRoot 'HDSAVE.SAV'
-if (-not (Test-Path -LiteralPath $fullSavePath -PathType Leaf)) { throw 'Turbo Pascal did not generate HDSAVE.SAV.' }
+if ($Format -eq 'ZZT') {
+    $sessionResults.Add((Invoke-DosboxSession 'GENERATE-ZZT' @('BIN\SAVBODY.EXE G .ZZT', 'IF ERRORLEVEL 1 EXIT') 'ZGEN.DON'))
+}
+$fullFileName = if ($Format -eq 'SAV') { 'HDSAVE.SAV' } else { 'HDWORLD.ZZT' }
+$fullSavePath = Join-Path $stageRoot $fullFileName
+if (-not (Test-Path -LiteralPath $fullSavePath -PathType Leaf)) { throw "Turbo Pascal did not generate $fullFileName." }
 $fullSave = [IO.File]::ReadAllBytes($fullSavePath)
-if ($fullSave.Length -lt 26465) { throw "Source-produced .SAV fixture has only $($fullSave.Length) bytes." }
+$minimumFixtureBytes = if ($Format -eq 'SAV') { 26465 } else { 25928 }
+if ($fullSave.Length -lt $minimumFixtureBytes) { throw "Source-produced $fileExtension fixture has only $($fullSave.Length) bytes." }
 
 $cutsSet = [Collections.Generic.SortedSet[int]]::new()
 $recordOffset = 512
@@ -159,9 +168,9 @@ while ($recordOffset + 2 -le $fullSave.Length) {
     $recordLength = [int][BitConverter]::ToUInt16($fullSave, $recordOffset)
     $payloadStart = $recordOffset + 2
     $recordEnd = $payloadStart + $recordLength
-    if ($recordEnd -gt $fullSave.Length) { throw "Source-produced board record $recordCount extends past the .SAV fixture." }
+    if ($recordEnd -gt $fullSave.Length) { throw "Source-produced board record $recordCount extends past the $fileExtension fixture." }
 
-    if (-not $EveryBodyPrefix) {
+    if (-not $EveryBodyPrefix -and -not $EveryFilePrefix) {
         foreach ($cut in @($recordOffset, ($recordOffset + 1), $payloadStart)) {
             if ($cut -lt $fullSave.Length) { $null = $cutsSet.Add([int]$cut) }
         }
@@ -178,26 +187,33 @@ while ($recordOffset + 2 -le $fullSave.Length) {
 }
 if ($recordOffset -ne $fullSave.Length) { throw "Source-produced .SAV has an incomplete trailing board record at byte $recordOffset." }
 if ($recordCount -ne ([int][BitConverter]::ToInt16($fullSave, 2) + 1)) {
-    throw "Parsed $recordCount board records, but the source .SAV header declares $([int][BitConverter]::ToInt16($fullSave, 2) + 1)."
+    throw "Parsed $recordCount board records, but the source $fileExtension header declares $([int][BitConverter]::ToInt16($fullSave, 2) + 1)."
 }
 $matrixScope = 'all_board_record_boundaries_and_selected_payload_interiors'
-if ($EveryBodyPrefix) {
-    if (($FirstPrefix -gt 0) -xor ($LastPrefix -gt 0)) { throw 'Specify both FirstPrefix and LastPrefix for a prefix shard, or omit both for the complete body-prefix matrix.' }
-    $firstCut = if ($FirstPrefix -gt 0) { $FirstPrefix } else { 512 }
-    $lastCut = if ($LastPrefix -gt 0) { $LastPrefix } else { $fullSave.Length - 1 }
-    if ($firstCut -lt 512 -or $lastCut -ge $fullSave.Length -or $lastCut -lt $firstCut) {
-        throw "Invalid .SAV body-prefix range $firstCut..$lastCut for a $($fullSave.Length)-byte source file."
+if ($EveryBodyPrefix -and $EveryFilePrefix) { throw 'Choose only one of EveryBodyPrefix and EveryFilePrefix.' }
+if (($FirstPrefix -lt 0) -xor ($LastPrefix -lt 0)) { throw 'Specify both FirstPrefix and LastPrefix for a prefix shard, or omit both for the complete selected prefix matrix.' }
+$hasExplicitRange = $FirstPrefix -ge 0 -and $LastPrefix -ge 0
+if ($EveryBodyPrefix -or $EveryFilePrefix) {
+    if ($hasExplicitRange) { $firstCut = $FirstPrefix; $lastCut = $LastPrefix }
+    elseif ($EveryFilePrefix) { $firstCut = 0; $lastCut = $fullSave.Length - 1 }
+    else { $firstCut = 512; $lastCut = $fullSave.Length - 1 }
+    $minimumCut = if ($EveryFilePrefix) { 0 } else { 512 }
+    if ($firstCut -lt $minimumCut -or $lastCut -ge $fullSave.Length -or $lastCut -lt $firstCut) {
+        throw "Invalid $fileExtension prefix range $firstCut..$lastCut for a $($fullSave.Length)-byte source file."
     }
     $cutsSet.Clear()
     for ($cut = $firstCut; $cut -le $lastCut; $cut++) { $null = $cutsSet.Add([int]$cut) }
-    if ($firstCut -eq 512 -and $lastCut -eq ($fullSave.Length - 1)) {
+    if ($EveryFilePrefix -and $firstCut -eq 0 -and $lastCut -eq ($fullSave.Length - 1)) {
+        $matrixScope = 'every_file_prefix_0_through_last_strict_prefix'
+    } elseif ($EveryBodyPrefix -and $firstCut -eq 512 -and $lastCut -eq ($fullSave.Length - 1)) {
         $matrixScope = 'every_body_prefix_512_through_last_strict_prefix'
     } else {
-        $matrixScope = 'consecutive_body_prefix_shard'
+        $matrixScope = 'consecutive_file_prefix_shard'
     }
 } else {
-    if ($FirstPrefix -ne 0 -or $LastPrefix -ne 0) { throw 'FirstPrefix and LastPrefix require EveryBodyPrefix.' }
-    foreach ($cut in @(512, 513, 514, 515, 1648, 1649, 1650, ($fullSave.Length - 1))) {
+    if ($hasExplicitRange) { throw 'FirstPrefix and LastPrefix require EveryBodyPrefix or EveryFilePrefix.' }
+    $sampleCuts = if ($Format -eq 'SAV') { @(512, 513, 514, 515, 1648, 1649, 1650, ($fullSave.Length - 1)) } else { @(0, 1, 511, 512, 513, 514, 515, 1648, 1649, 1650, ($fullSave.Length - 1)) }
+    foreach ($cut in $sampleCuts) {
         if ($cut -lt $fullSave.Length) { $null = $cutsSet.Add([int]$cut) }
     }
 }
@@ -208,7 +224,7 @@ $cutsPath = Join-Path $stageRoot 'SAVCUTS.JSON'
 for ($id = 0; $id -lt $cuts.Count; $id++) {
     $prefix = [byte[]]::new($cuts[$id])
     [Array]::Copy($fullSave, 0, $prefix, 0, $prefix.Length)
-    [IO.File]::WriteAllBytes((Join-Path $stageRoot ('P' + $id.ToString('D5') + '.SAV')), $prefix)
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot ('P' + $id.ToString('D5') + $fileExtension)), $prefix)
 }
 [IO.File]::WriteAllText((Join-Path $stageRoot 'CAPA.OUT'), '', [Text.Encoding]::ASCII)
 [IO.File]::WriteAllText((Join-Path $stageRoot 'CAPB.OUT'), '', [Text.Encoding]::ASCII)
@@ -222,7 +238,7 @@ function New-ProbeBatch([string]$Channel, [int]$ChunkIndex, [int]$FirstId, [int]
     $commands.Add('@ECHO OFF')
     for ($id = $FirstId; $id -le $LastId; $id++) {
         $base = 'P' + $id.ToString('D5')
-        $commands.Add("BIN\SAVBODY.EXE $base $Channel")
+        $commands.Add("BIN\SAVBODY.EXE $base $Channel $fileExtension")
         $commands.Add('IF ERRORLEVEL 1 GOTO FAILED')
     }
     $commands.Add('GOTO DONE')
@@ -290,10 +306,10 @@ foreach ($channel in @('A', 'B')) {
 }
 
 $node = Get-Command node -ErrorAction Stop
-$summaryPath = Join-Path $stageRoot 'sav-body-boundaries-summary.json'
+$summaryPath = Join-Path $stageRoot ($Format.ToLowerInvariant() + '-body-boundaries-summary.json')
 & $node.Source (Join-Path $PSScriptRoot 'compare-sav-body-boundaries.js') `
-    (Join-Path $stageRoot 'CAPA.OUT') (Join-Path $stageRoot 'CAPB.OUT') $WasmPath $stageRoot $fullSavePath $summaryPath $cutsPath $matrixScope
-if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production .SAV boundary comparison failed with exit code $LASTEXITCODE. Stage: $stageRoot" }
+    (Join-Path $stageRoot 'CAPA.OUT') (Join-Path $stageRoot 'CAPB.OUT') $WasmPath $stageRoot $fullSavePath $summaryPath $cutsPath $matrixScope $fileExtension
+if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production $fileExtension boundary comparison failed with exit code $LASTEXITCODE. Stage: $stageRoot" }
 
 $git = Get-Command git -ErrorAction SilentlyContinue
 $revision = if ($git) { (& $git.Source -C $repoRoot rev-parse HEAD).Trim() } else { 'unknown' }

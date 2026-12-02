@@ -11,6 +11,8 @@ var
 	loaded: boolean;
 	fileBase, captureName: string[8];
 	caseId, code, ix, iy: integer;
+	fileExtension: string[4];
+	outputBase: string[8];
 begin
 	VideoWriteText := QuietWrite;
 	TickSpeed := 4;
@@ -18,14 +20,22 @@ begin
 	RandSeed := 0;
 
 	if (ParamCount > 0) and (ParamStr(1) = 'G') then begin
+		fileExtension := '.SAV';
+		if ParamCount > 1 then fileExtension := ParamStr(2);
+		if (fileExtension <> '.SAV') and (fileExtension <> '.ZZT') then Halt(6);
 		WorldCreate;
 		if not WorldLoad('DEMO', '.ZZT', false) then Halt(1);
-		World.Info.IsSave := true;
-		WorldSave('HDSAVE', '.SAV');
+		outputBase := 'HDSAVE';
+		if fileExtension = '.ZZT' then outputBase := 'HDWORLD'
+		else World.Info.IsSave := true;
+		WorldSave(outputBase, fileExtension);
 		Halt(0);
 	end;
 
 	if ParamCount < 2 then Halt(2);
+	fileExtension := '.SAV';
+	if ParamCount > 2 then fileExtension := ParamStr(3);
+	if (fileExtension <> '.SAV') and (fileExtension <> '.ZZT') then Halt(6);
 	fileBase := ParamStr(1);
 	if (Length(fileBase) <> 6) or (fileBase[1] <> 'P') then Halt(3);
 	Val(Copy(fileBase, 2, 5), caseId, code);
@@ -64,7 +74,7 @@ begin
 	World.Info.Keys[7] := true;
 	World.Info.Name := 'PRELOAD';
 	InputKeyPressed := #0;
-	loaded := WorldLoad(fileBase, '.SAV', false);
+	loaded := WorldLoad(fileBase, fileExtension, false);
 
 	Assign(output, captureName);
 	Append(output);
