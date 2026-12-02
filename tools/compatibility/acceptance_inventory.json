@@ -2139,7 +2139,11 @@
         "tools/pascal-compat/compare-oop-bind-reuse.js",
         "tools/pascal-compat/compare-oop-bind-order.js",
         "tools/pascal-compat/compare-oop-bind-tail.js",
-        "tools/runtime-compat/verify.ps1"
+        "tools/runtime-compat/verify.ps1",
+        "tools/pascal-compat/BINDREM.PAS",
+        "tools/pascal-compat/compare-stat-bind-remove.js",
+        "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks"
       ],
       "oracle_output": null,
       "verification_result": "Partial D/DP coverage now reaches AddStat through the #BIND alias/reuse, FIFO-order, and 48-size tail/edge matrices, plus all #BIND selector cases. RemoveStat, MoveStat, board preparation/cleanup, and source/recipient removal are not covered as a complete controlled allocation-history matrix; AC001 remains partial.",
@@ -2151,6 +2155,51 @@
       "source_location": [
         "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat,RemoveStat,MoveStat,BoardPrepareTileForPlacement",
         "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND"
+      ],
+      "supplemental_evidence": [
+        {
+          "id": "2026-12-02-e2-06-bind-remove",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::RemoveStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDREM.PAS",
+            "tools/pascal-compat/compare-stat-bind-remove.js",
+            "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out",
+            "bytes": 236,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "400457D6165C507F4512402F5CA1E11361AAB7CFF2ECCB33B650AD61B6D7F679",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 78,
+            "fields_total": 78,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two source/recipient deletion orders ran the original OopExecute and RemoveStat routines. The surviving script remained aliased and executable; all 22 script bytes, stat/tick/link fields, and restored tile fields matched production. Two fresh Pascal outputs were byte-identical; production matched 78/78 fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.md"
+        }
       ]
     },
     {
@@ -2177,7 +2226,11 @@
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.md",
         "tools/runtime-compat/oop_movement.c",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.md",
-        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out"
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out",
+        "tools/pascal-compat/BINDREM.PAS",
+        "tools/pascal-compat/compare-stat-bind-remove.js",
+        "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
@@ -2219,6 +2272,51 @@
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
         }
+      ],
+      "supplemental_evidence": [
+        {
+          "id": "2026-12-02-e2-06-bind-remove",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::RemoveStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDREM.PAS",
+            "tools/pascal-compat/compare-stat-bind-remove.js",
+            "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out",
+            "bytes": 236,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "400457D6165C507F4512402F5CA1E11361AAB7CFF2ECCB33B650AD61B6D7F679",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 78,
+            "fields_total": 78,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two source/recipient deletion orders ran the original OopExecute and RemoveStat routines. The surviving script remained aliased and executable; all 22 script bytes, stat/tick/link fields, and restored tile fields matched production. Two fresh Pascal outputs were byte-identical; production matched 78/78 fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.md"
+        }
       ]
     },
     {
@@ -2252,7 +2350,11 @@
         "tools/pascal-compat/verify.ps1 -BindTailOnly",
         "tools/runtime-compat/oop_movement.c",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.md",
-        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out"
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out",
+        "tools/pascal-compat/BINDREM.PAS",
+        "tools/pascal-compat/compare-stat-bind-remove.js",
+        "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -2294,6 +2396,51 @@
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
         }
+      ],
+      "supplemental_evidence": [
+        {
+          "id": "2026-12-02-e2-06-bind-remove",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::RemoveStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDREM.PAS",
+            "tools/pascal-compat/compare-stat-bind-remove.js",
+            "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out",
+            "bytes": 236,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "400457D6165C507F4512402F5CA1E11361AAB7CFF2ECCB33B650AD61B6D7F679",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 78,
+            "fields_total": 78,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two source/recipient deletion orders ran the original OopExecute and RemoveStat routines. The surviving script remained aliased and executable; all 22 script bytes, stat/tick/link fields, and restored tile fields matched production. Two fresh Pascal outputs were byte-identical; production matched 78/78 fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.md"
+        }
       ]
     },
     {
@@ -2332,7 +2479,11 @@
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.md",
         "tools/runtime-compat/oop_movement.c",
         "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.md",
-        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out"
+        "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-edge-sizes.out",
+        "tools/pascal-compat/BINDREM.PAS",
+        "tools/pascal-compat/compare-stat-bind-remove.js",
+        "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -2393,6 +2544,51 @@
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
+        }
+      ],
+      "supplemental_evidence": [
+        {
+          "id": "2026-12-02-e2-06-bind-remove",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::RemoveStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDREM.PAS",
+            "tools/pascal-compat/compare-stat-bind-remove.js",
+            "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out",
+            "bytes": 236,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "400457D6165C507F4512402F5CA1E11361AAB7CFF2ECCB33B650AD61B6D7F679",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 78,
+            "fields_total": 78,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two source/recipient deletion orders ran the original OopExecute and RemoveStat routines. The surviving script remained aliased and executable; all 22 script bytes, stat/tick/link fields, and restored tile fields matched production. Two fresh Pascal outputs were byte-identical; production matched 78/78 fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.md"
         }
       ]
     },

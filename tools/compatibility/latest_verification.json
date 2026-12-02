@@ -20223,6 +20223,87 @@
         },
         "remaining_limitation": "One controlled two-board shared-script history only. Other allocator histories, text-window allocation boundaries, all #BIND selectors, other stat removal/movement paths, board unload, full editor flow, and the rest of E2-06 remain open.",
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-change.md"
+      },
+      {
+        "id": "2026-12-02-e2-06-bind-remove",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "#BIND source/recipient removal order and surviving script lifetime",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC001",
+          "E2-06-AC002",
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "BINDREM.PAS invokes original OopExecute #BIND and RemoveStat for source-first and recipient-first removal. Only deterministic scene setup, capture, and quiet VideoWriteText output are added; reconstructed Pascal gameplay source is unchanged.",
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 78,
+        "fields_total": 78,
+        "fields_per_comparison": 78,
+        "captured_fields": [
+          "remaining stat count",
+          "current stat tick",
+          "removed tile element/color",
+          "survivor coordinates and step",
+          "cycle and follower/leader links",
+          "under tile",
+          "DataPos/DataLen",
+          "logical alias to the original recipient script",
+          "all 22 recipient script bytes after removal"
+        ],
+        "snapshots": [
+          "delete the #BIND source first and replay the remaining recipient script",
+          "delete the recipient first and execute the surviving bound script before final-owner deletion"
+        ],
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches_in_case": 0,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2026.10.01",
+          "dosbox_executable_sha256": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindRemoveOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+        "source_revision": "55a76fa372638b4b5836e508e9134b95777f46e9",
+        "source_tree_sha": "f687e42cc24063f98fc0982a5dee69f28f5d506b",
+        "local_source_commit": "55a76fa372638b4b5836e508e9134b95777f46e9",
+        "local_source_tree": "f687e42cc24063f98fc0982a5dee69f28f5d506b",
+        "published_revision": "9d1eb30a35896ead3244d55cb960ec20556e5d0a",
+        "published_source_tree": "f687e42cc24063f98fc0982a5dee69f28f5d506b",
+        "publication_method": "Connected GitHub integration published the exact source tree on zzt-port main; all five changed-file blob IDs were confirmed by readback.",
+        "pascal_capture": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out",
+          "bytes": 236,
+          "sha256": "400457D6165C507F4512402F5CA1E11361AAB7CFF2ECCB33B650AD61B6D7F679",
+          "line_endings": "DOS CRLF",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 245428,
+          "sha256": "8E6C795D372CDDB5B47148FBFAD8E150401D8A71C5B50122238CA514BAE2969B",
+          "retained": false
+        },
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "remaining_limitation": "One controlled script and allocator layout per deletion order only. Other allocator/free-list histories, alias counts, repeated binds, text-window boundaries, and board-unload paths remain open.",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.md"
       }
     ],
     "clean_verification_runs": [
