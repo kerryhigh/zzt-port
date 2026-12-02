@@ -2143,10 +2143,13 @@
         "tools/pascal-compat/BINDREM.PAS",
         "tools/pascal-compat/compare-stat-bind-remove.js",
         "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
-        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks"
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks",
+        "tools/pascal-compat/STATMOVE.PAS",
+        "tools/pascal-compat/compare-stat-move.js",
+        "tools/pascal-compat/verify.ps1 -StatMoveOnly"
       ],
       "oracle_output": null,
-      "verification_result": "Partial D/DP coverage now reaches AddStat through the #BIND alias/reuse, FIFO-order, and 48-size tail/edge matrices, plus all #BIND selector cases. RemoveStat, MoveStat, board preparation/cleanup, and source/recipient removal are not covered as a complete controlled allocation-history matrix; AC001 remains partial. A supplemental two-target repeated #BIND lifetime trace also matches production for one controlled allocator history. The complete AddStat/RemoveStat/MoveStat/board preparation/cleanup history matrix remains incomplete.",
+      "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -2284,6 +2287,52 @@
           },
           "verification_result": "One controlled path changes the executing source from TARGET1 to TARGET2 during the same original OopExecute call. A live TARGET1 alias continues to expose the old block until a later 37-byte AddStat overwrites it. Two fresh Pascal captures were byte-identical; production matched 269/269 state, alias, tile, allocation-reuse, and script-byte fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-stat-move-player-redraw",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::MoveStat",
+            "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS::DrawPlayerSurroundings"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move,zoo_board_draw_tile",
+            "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/STATMOVE.PAS",
+            "tools/pascal-compat/compare-stat-move.js",
+            "tools/pascal-compat/verify.ps1 -StatMoveOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_stat_move_capture_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-player-redraw.out",
+            "bytes": 2148,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "FD906E2080C6A98A5812F35E31E194676C30FDEF0AC6653DEF84DE620F80BCDA",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF"
+          },
+          "production_verification": {
+            "cases_matched": 6,
+            "cases_total": 6,
+            "fields_matched": 777,
+            "fields_total": 777,
+            "ordered_cell_writes_matched": 164,
+            "ordered_cell_write_fields_matched": 656,
+            "direct_differential_comparisons": 1,
+            "runtime_compatibility_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two fresh Turbo Pascal sessions produced byte-identical captures. The production comparison matched all 777 fields, including the 164 ordered draw events. The production harness reproduces BoardCreate edge tiles and the Pascal player glyph phase. This supplemental evidence verifies three player redraw paths and does not close E2-06.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-player-redraw.md"
         }
       ]
     },

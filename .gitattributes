@@ -47,6 +47,7 @@ tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out -text whitespa
 tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-stat-remove-alias.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-stat-move.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-02-e2-06-stat-move-player-redraw.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-board-change.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out -text whitespace=cr-at-eol
