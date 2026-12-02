@@ -68,6 +68,26 @@ def main() -> None:
 
     def boundary_matrix_summary(item: dict) -> str:
         comparison = item.get("comparison", {})
+        if item.get("format") == ".SAV" and comparison.get("matrix_scope") == "all_board_record_boundaries_and_selected_payload_interiors":
+            capture = item.get("pascal_capture", {})
+            repeatability_note = capture.get("repeatability_note", "")
+            repeatability = f" {repeatability_note}" if repeatability_note else ""
+            return (
+                f"- Supplemental serialization matrix `{item.get('matrix', item.get('probe', 'unnamed'))}`: "
+                f"**{comparison.get('cases_matched', 'not recorded')}/{comparison.get('cases_total', 'not recorded')}** "
+                f"prefix cuts covering every board-record boundary and sampled payload interiors across "
+                f"{item.get('fixture', {}).get('board_record_count', 'not recorded')} source-generated board records; "
+                f"{comparison.get('prefix_bytes_verified', 'not recorded')} prefix bytes and "
+                f"{comparison.get('state_fields_matched', 'not recorded')}/{comparison.get('state_fields_total', 'not recorded')} "
+                f"comparable state fields matched, excluding {comparison.get('excluded_fields_per_case', 'not recorded')} "
+                f"private internal field per case; {comparison.get('unexplained_differences', 'not recorded')} unexplained differences. "
+                f"Two aggregate Pascal captures repeated {'identically' if capture.get('identical_across_fresh_sessions') else 'not yet verified'} "
+                f"across {capture.get('fresh_dosbox_x_sessions', 'not recorded')} fresh DOSBox-X sessions "
+                f"({capture.get('sessions_per_capture_pass', 'not recorded')} per capture pass, "
+                f"at most {capture.get('cases_per_session', 'not recorded')} cuts per session).{repeatability} "
+                f"Every-body-prefix and remaining malformed `.SAV` classes remain pending; this supplemental result "
+                f"adds no acceptance-case or blocker-closure credit. See [evidence]({item.get('evidence', 'not recorded')})."
+            )
         if item.get("format") == ".SAV" and comparison.get("matrix_scope") == "selected_body_record_boundaries":
             capture = item.get("pascal_capture", {})
             cut_lengths = ", ".join(map(str, comparison.get("cut_lengths", []))) or "not recorded"

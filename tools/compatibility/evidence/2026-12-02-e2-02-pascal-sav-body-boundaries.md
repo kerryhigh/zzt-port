@@ -1,28 +1,29 @@
-# E2-02 supplemental: selected `.SAV` body boundaries
+# E2-02 supplemental: `.SAV` record boundaries and sampled payload interiors
 
-**Result:** D+DP passed for eight selected prefixes. This is supplemental evidence for E2-02-AC003, AC004, and AC005. The frozen acceptance inventory is unchanged; E2-02 remains partial and open.
+**Result:** D+DP passed for all 96 derived prefix cuts across the 16 board records in a source-generated `.SAV`. The frozen acceptance inventory is unchanged. E2-02 remains partial and open.
 
-## Source fixture and operations
+## Source fixture and coverage
 
-- Turbo Pascal 5.5 compiled the reconstructed Pascal engine and generated `HDSAVE.SAV` by `WorldCreate -> WorldLoad(DEMO.ZZT) -> IsSave := true -> WorldSave(HDSAVE.SAV)`.
-- The source-generated save is 26,465 bytes with SHA-256 `956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37`.
-- Each Pascal case ran the original `WorldLoad` on an exact prefix of that save after the same controlled pre-load state. The production comparison used the shared `zoo_world_load` path with equivalent state.
-- Prefix lengths were 512, 513, 514, 515, 1648, 1649, 1650, and 26464 bytes. These cover the end of the fixed header, a partial and complete first board-length word, first payload bytes, both sides of the first board-record boundary, the next record-length word, and a final-byte truncation.
+- Turbo Pascal 5.5 compiled the reconstructed Pascal engine and generated `HDSAVE.SAV` through `WorldCreate -> WorldLoad(DEMO.ZZT) -> IsSave := true -> WorldSave(HDSAVE.SAV)`.
+- The 26,465-byte fixture has SHA-256 `956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37`. The test derived 96 prefixes at each record start, within the two-byte length word, at payload start, and at selected payload positions (first byte, middle, and last byte), retaining earlier selected header/record cuts and the final one-byte-short file.
+- The tested prefixes total **1,219,833 bytes**. Exact lengths and individual prefix SHA-256 values are in `tools/compatibility/serialization_fixture_manifest.json`.
 
-## Results
+## Direct Pascal and production results
 
-- Compiled Pascal `WorldLoad` accepted all eight inputs; production returned success for all eight.
-- **8/8** cases matched across two fresh DOSBox-X sessions. The captures were byte-identical between sessions (SHA-256 `aea32069cfc36fea35777ff8797dda675d319b9426c123414d6f61a14b057bf9`).
-- **27,080/27,080** comparable world, board, stat, key, and tile fields matched; **33,465** source-prefix bytes were verified; zero unexplained differences occurred in this selected matrix.
-- `World.BoardLen[0]` was excluded from the state comparison because it is private in-memory buffer-length state and can retain implementation-specific capacity at an absent record boundary. Serialized bytes and all remaining compared state fields were checked.
+- Compiled Pascal `WorldLoad` accepted all **96/96** prefixes. The production `run_world_load_sav_header_prefix -> zoo_world_load` comparison returned success for all 96.
+- **324,960/324,960** comparable world, board, stat, key, and tile fields matched. This excludes `World.BoardLen[0]`, private internal buffer-length state that can differ at an absent record boundary. There were zero unexplained differences.
+- Two aggregate Pascal capture files were byte-identical (SHA-256 `18db5bec229079b0f4a5f54a74664c010473e82bdda92e4230f9d791a7f8f77a`). Each aggregate capture used six fresh DOSBox-X sessions with no more than 16 cuts per session: **12 fresh sessions total**, all complete. The host terminated each process after the expected capture rows because the autoexec completion marker was not reached; the probe captures were complete and the runner exited 0.
 
-The probe captures state after each compiled Pascal `WorldLoad` call. DOSBox-X did not return to the autoexec completion marker after the two probe batches, so the host runner stopped each emulator only after all eight output rows had been written. Each capture completed, both repeated captures matched, and the runner exited 0. This shutdown handling does not alter the compiled Pascal loader.
+## Repeatability note
+
+Before splitting the oracle batch, two monolithic attempts produced incomplete captures at different points: 61/96 rows (next prefix 17,373 bytes) and 78/96 rows (next prefix 22,214 bytes). Neither reached the production comparison or produced a compatibility mismatch. The exact cause was not isolated. The committed runner now uses fresh 16-case DOSBox-X sessions; its two full aggregate captures completed and matched byte-for-byte. This is recorded as an earlier runner repeatability problem, not as evidence of a production behavior difference.
 
 ## Oracle interventions and reproduction
 
-- The staged copy of `GAME.PAS` changes only the `DisplayIOError` modal acknowledgement to its post-acknowledgement state. `WorldLoad`, `WorldUnload`, `BlockRead`, and `BoardOpen` are compiled from the untouched reference source.
-- `SAVBODY.PAS` seeds the eight `Board.Stats[0]` fields that `BoardCreate` leaves uninitialized to zero, matching the production harness's controlled initial allocation. It writes the captured state before exiting the standalone probe.
-- Run `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-sav-body-boundaries.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe -WasmPath build/serializer-compatibility/world_roundtrip.wasm`.
-- The runner returned exit code 0 on 2026-12-02. Turbo Pascal was Version 5.5; DOSBox-X was 2022.09.0. Compiler, runtime, emulator, source-hash-manifest, GAME.PAS, and WASM SHA-256 values are recorded in `tools/compatibility/serialization_fixture_manifest.json` and `tools/compatibility/latest_verification.json`.
+- Staged `GAME.PAS` changes only the `DisplayIOError` acknowledgement. `WorldLoad`, `WorldUnload`, `BlockRead`, and `BoardOpen` are compiled from the untouched reference source.
+- `SAVBODY.PAS` seeds the eight `Board.Stats[0]` fields left uninitialized by `BoardCreate` to zero, matching the controlled production allocation.
+- Reproduce with: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-sav-body-boundaries.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe -WasmPath build/serializer-compatibility/world_roundtrip.wasm`
+- Local source revision: `63571366b4ead6554e7eeda9497e791a76b7d799` (tree `1cf7241a3d62197c8efd6fcfcbe26d0be5903139`); verifier code is mirrored at [GitHub commit `6d3ff6492441e5d38464341b3da4b8673044c382`](https://github.com/kerryhigh/zzt-port/commit/6d3ff6492441e5d38464341b3da4b8673044c382). Tool versions: Turbo Pascal Version 5.5  Copyright (c) 1983,89 Borland International; DOSBox-X 2022.09.0; Node v22.19.0; PowerShell 7.6.9; Python 3.13.7.
+- Compiler, runtime, DOSBox-X, reference-source manifest, `GAME.PAS`, and production WASM SHA-256 values are recorded in the serialization fixture manifest and `latest_verification.json`.
 
-This result does not cover every `.SAV` body prefix, malformed length class, the full `.ZZT` truncation matrix, or remaining `.BRD`/`.HI` malformed classes. It adds no clean-suite or E2-10 credit and does not close any acceptance case.
+This matrix samples record boundaries and payload interiors; it does not test every possible `.SAV` body prefix or all malformed/error classes. The broader `.ZZT`, `.BRD`, and `.HI` requirements remain open. It adds no clean-suite or E2-10 credit and closes no acceptance case.
