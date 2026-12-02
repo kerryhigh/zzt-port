@@ -2489,8 +2489,26 @@
         }
       ],
       "supplemental_oracle_outputs": [
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out"
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+          "bytes": 186,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+          "bytes": 117,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        }
       ]
     },
     {
@@ -2594,8 +2612,26 @@
             "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
           ]
         },
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out"
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+          "bytes": 186,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+          "bytes": 117,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        }
       ],
       "supplemental_evidence": [
         {
@@ -3143,8 +3179,26 @@
             "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
           ]
         },
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out"
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+          "bytes": 186,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+          "bytes": 117,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        }
       ],
       "supplemental_evidence": [
         {
@@ -3717,8 +3771,26 @@
             "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
           ]
         },
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out"
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+          "bytes": 186,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+          "bytes": 117,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        }
       ],
       "supplemental_evidence": [
         {
