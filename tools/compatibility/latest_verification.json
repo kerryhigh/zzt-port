@@ -241,8 +241,8 @@
       "node": "v22.19.0",
       "python": "3.13.7",
       "msbuild": "17.14.19+164abd434; Visual Studio 2022 v143 x64",
-      "windows_build": "Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, x64; CTest 3/3 passed on current shared-engine source.",
-      "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a and x86_64."
+      "windows_build": "Visual Studio 2022 MSBuild 17.14.19, Release x64; zzt_core.lib, ZZT.exe, and test targets built; CTest 3/3 passed on the board-placement change",
+      "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a assembleDebug passed on the board-placement change"
     },
     "direct_pascal": {
       "sessions": 167,
@@ -5662,7 +5662,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "003e2cea06ddf686b337c5352a5052cd1f36fd1d",
+    "source_tree_sha": "04c062428b565b781c977f6adcfbefb64aa2675c",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5721,7 +5721,7 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "8f1534dcd58943040c4c858da8ce5a5229391f93",
+    "local_source_revision": "3f03af82309d65fe421418caefc1bf7ecad05a9b",
     "verified_tree_sha": "8231293e3d68f7a235711f260bf4b27a878847a3",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
@@ -7177,7 +7177,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "4ecda422cee13b91e5a22127b4734c89693422aa",
+    "published_revision": "cf3072e4fc2dce4a35dd82b2918f664dbbfa359f",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -9624,32 +9624,39 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "windows": {
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+      "source_revision": "3f03af82309d65fe421418caefc1bf7ecad05a9b",
+      "source_tree_sha": "04c062428b565b781c977f6adcfbefb64aa2675c",
+      "android": {
+        "command": "Gradle 8.11.1 bin/gradle.bat assembleDebug --offline with GRADLE_USER_HOME=build/gradle-home",
         "exit_code": 0,
-        "configuration": "Release x64",
-        "ctest_passed": 3,
-        "ctest_total": 3,
-        "cmake": "CMake 3.31.6-msvc6",
-        "compiler": "Visual Studio 17 2022 / MSBuild 17.14.19",
-        "windows_sdk": "10.0.26100.0",
-        "source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
-        "source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
-        "source_tree_note": "Engine/header working-tree changes were present and are pinned by source hashes in the E2-08 SoundParse record.",
+        "ndk": "27.2.12479018",
+        "native_abis_built": [
+          "arm64-v8a"
+        ],
+        "artifact": "app/build/outputs/apk/debug/app-debug.apk",
         "device_tested": false
       },
-      "android": {
-        "command": ".\\gradlew.bat assembleDebug (GRADLE_USER_HOME=build/gradle-home)",
-        "exit_code": 0,
-        "gradle": "8.11.1",
-        "ndk": "27.2.12479018",
-        "source_revision": "e990f5dbbdda092584d96b362eb881067a2beb65",
-        "source_tree_sha": "ac82fbdc84755132825ed6e4cb610f3514997491",
-        "source_tree_note": "Engine/header working-tree changes were present and are pinned by source hashes in the E2-08 SoundParse record.",
-        "device_tested": false,
-        "non_fatal_warning": "Android metrics settings were not writable in the sandbox; SDK XML version-4 warning. Build succeeded.",
-        "initial_default_gradle_home_attempt": "Failed before build because D:\\AndroidDevelopment wrapper lock file access was denied; rerun with workspace-local Gradle home succeeded."
-      }
+      "windows": {
+        "configuration": "Release x64",
+        "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+        "targets_built": [
+          "zzt_core",
+          "zzt_windows",
+          "zzt_renderer_test",
+          "zzt_sound_pcm_test",
+          "zzt_windows_smoke"
+        ],
+        "build_exit_code": 0,
+        "ctest_command": "ctest --test-dir build/windows-stage1 -C Release --output-on-failure",
+        "ctest_passed": 3,
+        "ctest_total": 3,
+        "tests": [
+          "win32_engine_io_and_80x25",
+          "sharp_bilinear_integer_and_fractional",
+          "win32_pcm_pascal_drum_timing"
+        ]
+      },
+      "device_tested": false
     },
     "e2_04_touch_callback_revalidation": {
       "date": "2026-11-29",
@@ -20555,6 +20562,119 @@
         "date": "2026-12-02",
         "routine": "MoveStat object movement across empty and nonempty destinations",
         "source_revision": "96ce4f59f2b7ffb73c067bdc6c16b03ada8ed151"
+      },
+      {
+        "id": "2026-12-01-e2-06-board-prepare",
+        "date": "2026-12-01",
+        "blocker": "E2-06",
+        "routine": "BoardPrepareTileForPlacement player refusal, stat removal, solid clear, and water preservation",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC001"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "STATPREP.PAS calls original GAME.PAS BoardPrepareTileForPlacement; only VideoWriteText output counting and deterministic scene setup were added, and the reconstructed Pascal gameplay source was unchanged.",
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 4,
+        "cases_total": 4,
+        "fields_matched": 44,
+        "fields_total": 44,
+        "fields_per_comparison": 44,
+        "snapshots": [
+          "player/stat-0 refusal with unconditional redraw",
+          "object stat removal with under-tile restore and follower/leader/current-tick update",
+          "non-stat solid clear with retained color byte",
+          "placeable-on-top water preservation"
+        ],
+        "captured_fields": [
+          "placement result",
+          "stat count",
+          "current stat tick",
+          "target tile element/color",
+          "draw callback count",
+          "surviving stat coordinates and follower/leader fields"
+        ],
+        "discrepancy_found_and_fixed": "Android editor_prepare_tile previously returned false on stat id 0 before drawing; original Pascal always calls BoardDrawTile after the result branch. The new shared zoo_board_prepare_tile_for_placement API preserves the unconditional draw.",
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches_in_case": 0,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2026.10.01",
+          "dosbox_executable_sha256": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "windows_msbuild": "Visual Studio 2022 MSBuild 17.14.19, Release x64",
+          "android_gradle": "Gradle 8.11.1 offline",
+          "android_ndk": "27.2.12479018"
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardPrepareOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'",
+        "source_revision": "3f03af82309d65fe421418caefc1bf7ecad05a9b",
+        "source_tree_sha": "04c062428b565b781c977f6adcfbefb64aa2675c",
+        "local_source_commit": "3f03af82309d65fe421418caefc1bf7ecad05a9b",
+        "local_source_tree": "04c062428b565b781c977f6adcfbefb64aa2675c",
+        "published_revision": "cf3072e4fc2dce4a35dd82b2918f664dbbfa359f",
+        "published_source_tree": "04c062428b565b781c977f6adcfbefb64aa2675c",
+        "publication_method": "Connected GitHub integration published the exact local tree on zzt-port main; remote commit readback and all 11 changed-file reads passed.",
+        "pascal_capture": {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.out",
+          "bytes": 119,
+          "sha256": "330CD7473B0E955695BB8BDB168BBD0D216CF33B4FA1350861C9043849272F82",
+          "line_endings": "DOS CRLF",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 238891,
+          "sha256": "2329BC770388E45C01AF3D17DB90C7A9A2C5B795AEA00745E4A9A44849B8B6CE",
+          "retained": false
+        },
+        "platform_builds": {
+          "android": {
+            "command": "Gradle 8.11.1 bin/gradle.bat assembleDebug --offline with GRADLE_USER_HOME=build/gradle-home",
+            "exit_code": 0,
+            "ndk": "27.2.12479018",
+            "native_abis_built": [
+              "arm64-v8a"
+            ],
+            "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+            "device_tested": false
+          },
+          "windows": {
+            "configuration": "Release x64",
+            "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+            "targets_built": [
+              "zzt_core",
+              "zzt_windows",
+              "zzt_renderer_test",
+              "zzt_sound_pcm_test",
+              "zzt_windows_smoke"
+            ],
+            "build_exit_code": 0,
+            "ctest_command": "ctest --test-dir build/windows-stage1 -C Release --output-on-failure",
+            "ctest_passed": 3,
+            "ctest_total": 3,
+            "tests": [
+              "win32_engine_io_and_80x25",
+              "sharp_bilinear_integer_and_fractional",
+              "win32_pcm_pascal_drum_timing"
+            ]
+          }
+        },
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "remaining_limitation": "Four controlled placement branches only. Other BoardPrepareTileForPlacement states/callers, full editor interaction, Board cleanup, additional stat and allocator histories, and other E2-06 requirements remain open.",
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.md"
       }
     ],
     "clean_verification_runs": [
@@ -20751,7 +20871,8 @@
       "2026-12-01 E2-06-AC002/AC003/AC004: repeated direct Pascal #BIND/AddStat traces cover 0, 1, 26-70, and 255 in one controlled free-block history. The initial zero-size alias mismatch is resolved; the final two fresh Pascal sessions are byte-identical and two production comparisons match 288/288 relationships. Runtime suite exits 0. Source commit 7a25868404ab11152bd446d5686a74b821a85cab is public on zzt-port main at ec21a9aae9f8136bbea33fd753597c725a50c0bf; E2-06 remains partial, with no clean-suite, integrated-fixture, or blocker-closure credit.",
       "2026-12-01 E2-06-AC002/AC004: added a separate no-reusable-stat-block zero-size AddStat trace. Two fresh TP 5.5 sessions emitted identical N0 1 1 7 records; two production comparisons matched the 49 allocation scenarios, 294/294 fields total, and the focused runtime compatibility suite passed. AC002/AC004 remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
       "2026-12-02 E2-06-AC001/AC002/AC003/AC004: compiled-Pascal RemoveStat retained a shared 27-byte script block after the first owner was removed, released it after the final owner, and AddStat reused it. Two Pascal sessions were byte-identical; one D/DP comparison matched 95/95 fields and runtime compatibility passed. Source commit 899519c is published on zzt-port main as 0196074 with the exact tree; E2-06 remains partial, with no clean-suite or E2-10 fixture credit.",
-      "2026-12-02 E2-06-AC001: compiled-Pascal MoveStat crossed an empty tile and two nonempty water tiles. Two fresh Pascal sessions were identical; the production differential matched 69/69 fields over three moves and the runtime suite passed. Object-stat paths only; player torch redraw and other routes remain open. Source commit 96ce4f5 is published on zzt-port main as 4ecda42 with the exact tree; E2-06 remains partial."
+      "2026-12-02 E2-06-AC001: compiled-Pascal MoveStat crossed an empty tile and two nonempty water tiles. Two fresh Pascal sessions were identical; the production differential matched 69/69 fields over three moves and the runtime suite passed. Object-stat paths only; player torch redraw and other routes remain open. Source commit 96ce4f5 is published on zzt-port main as 4ecda42 with the exact tree; E2-06 remains partial.",
+      "2026-12-01 E2-06-AC001: direct Pascal BoardPrepareTileForPlacement exposed and fixed a missing redraw on player-tile refusal; the shared engine now matches 44/44 fields across four branches. Runtime suite passed; Android arm64-v8a assembleDebug passed; Windows Release x64 build and CTest passed 3/3. The source checkpoint is public on zzt-port as cf3072e with its exact tree. AC001/E2-06 remain partial; no clean-suite or E2-10 fixture credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -22314,8 +22435,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "868e27aa7735f5b185c82933fdc3f6904188382a",
-    "remote_parent": "23e3ca366ec2e27e6b3c246db38f6cfb1d6034c3",
+    "published_tree_sha": "04c062428b565b781c977f6adcfbefb64aa2675c",
+    "remote_parent": "1b5e6f38b53123fb991b1551d25ea98e39c4686b",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -22469,8 +22590,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "96ce4f59f2b7ffb73c067bdc6c16b03ada8ed151",
-    "publication_method": "Connected @GitHub integration published local commit f53f22e7b9d25b68deaec27b9331a26d7daf1da2 as remote commit a1fabdfb4c6bbb9411644a1abf47d0779e19db82; exact tree 868e27aa7735f5b185c82933fdc3f6904188382a and all eight changed blob SHAs verified by remote readback.",
+    "published_local_source_commit": "3f03af82309d65fe421418caefc1bf7ecad05a9b",
+    "publication_method": "Connected GitHub integration published local commit 3f03af82309d65fe421418caefc1bf7ecad05a9b as remote commit cf3072e4fc2dce4a35dd82b2918f664dbbfa359f on zzt-port main; exact tree 04c062428b565b781c977f6adcfbefb64aa2675c and all 11 changed-file reads verified.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -23603,7 +23724,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "3e9696b0b63be1336cc291931528b3a1c44f2e6f",
+    "published_local_source_tree": "04c062428b565b781c977f6adcfbefb64aa2675c",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -23742,6 +23863,119 @@
       "blocker_closed": false,
       "remaining_limitation": "One object stat moved through one empty destination and two nonempty water destinations. Player stat movement, darkness/torch redraw regions, boundary behavior, and other callers remain open.",
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move.md"
+    },
+    "board_prepare_differential": {
+      "id": "2026-12-01-e2-06-board-prepare",
+      "date": "2026-12-01",
+      "blocker": "E2-06",
+      "routine": "BoardPrepareTileForPlacement player refusal, stat removal, solid clear, and water preservation",
+      "evidence_class": "D+DP",
+      "result": "passed_direct_compiled_pascal_production_differential",
+      "related_acceptance_cases": [
+        "E2-06-AC001"
+      ],
+      "acceptance_case_status": "partial",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_probes_added": 1,
+      "direct_pascal_probe": "STATPREP.PAS calls original GAME.PAS BoardPrepareTileForPlacement; only VideoWriteText output counting and deterministic scene setup were added, and the reconstructed Pascal gameplay source was unchanged.",
+      "repeat_capture_identical": true,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
+      "cases_matched": 4,
+      "cases_total": 4,
+      "fields_matched": 44,
+      "fields_total": 44,
+      "fields_per_comparison": 44,
+      "snapshots": [
+        "player/stat-0 refusal with unconditional redraw",
+        "object stat removal with under-tile restore and follower/leader/current-tick update",
+        "non-stat solid clear with retained color byte",
+        "placeable-on-top water preservation"
+      ],
+      "captured_fields": [
+        "placement result",
+        "stat count",
+        "current stat tick",
+        "target tile element/color",
+        "draw callback count",
+        "surviving stat coordinates and follower/leader fields"
+      ],
+      "discrepancy_found_and_fixed": "Android editor_prepare_tile previously returned false on stat id 0 before drawing; original Pascal always calls BoardDrawTile after the result branch. The new shared zoo_board_prepare_tile_for_placement API preserves the unconditional draw.",
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches_in_case": 0,
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+        "dosbox_x_file_version": "2026.10.01",
+        "dosbox_executable_sha256": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "windows_msbuild": "Visual Studio 2022 MSBuild 17.14.19, Release x64",
+        "android_gradle": "Gradle 8.11.1 offline",
+        "android_ndk": "27.2.12479018"
+      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardPrepareOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'",
+      "source_revision": "3f03af82309d65fe421418caefc1bf7ecad05a9b",
+      "source_tree_sha": "04c062428b565b781c977f6adcfbefb64aa2675c",
+      "local_source_commit": "3f03af82309d65fe421418caefc1bf7ecad05a9b",
+      "local_source_tree": "04c062428b565b781c977f6adcfbefb64aa2675c",
+      "published_revision": "cf3072e4fc2dce4a35dd82b2918f664dbbfa359f",
+      "published_source_tree": "04c062428b565b781c977f6adcfbefb64aa2675c",
+      "publication_method": "Connected GitHub integration published the exact local tree on zzt-port main; remote commit readback and all 11 changed-file reads passed.",
+      "pascal_capture": {
+        "path": "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.out",
+        "bytes": 119,
+        "sha256": "330CD7473B0E955695BB8BDB168BBD0D216CF33B4FA1350861C9043849272F82",
+        "line_endings": "DOS CRLF",
+        "repeat_sessions": 2,
+        "repeat_output_identical": true
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 238891,
+        "sha256": "2329BC770388E45C01AF3D17DB90C7A9A2C5B795AEA00745E4A9A44849B8B6CE",
+        "retained": false
+      },
+      "platform_builds": {
+        "android": {
+          "command": "Gradle 8.11.1 bin/gradle.bat assembleDebug --offline with GRADLE_USER_HOME=build/gradle-home",
+          "exit_code": 0,
+          "ndk": "27.2.12479018",
+          "native_abis_built": [
+            "arm64-v8a"
+          ],
+          "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+          "device_tested": false
+        },
+        "windows": {
+          "configuration": "Release x64",
+          "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+          "targets_built": [
+            "zzt_core",
+            "zzt_windows",
+            "zzt_renderer_test",
+            "zzt_sound_pcm_test",
+            "zzt_windows_smoke"
+          ],
+          "build_exit_code": 0,
+          "ctest_command": "ctest --test-dir build/windows-stage1 -C Release --output-on-failure",
+          "ctest_passed": 3,
+          "ctest_total": 3,
+          "tests": [
+            "win32_engine_io_and_80x25",
+            "sharp_bilinear_integer_and_fractional",
+            "win32_pcm_pascal_drum_timing"
+          ]
+        }
+      },
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "blocker_closed": false,
+      "remaining_limitation": "Four controlled placement branches only. Other BoardPrepareTileForPlacement states/callers, full editor interaction, Board cleanup, additional stat and allocator histories, and other E2-06 requirements remain open.",
+      "evidence": "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.md"
     }
   }
 }
