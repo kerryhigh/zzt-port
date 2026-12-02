@@ -86,7 +86,7 @@ if (firstPascal[cursor++] !== -707) {
   throw new Error('Missing inactive RemoveStat compatibility marker');
 }
 const inactiveRemoveCount = firstPascal[cursor++];
-if (inactiveRemoveCount !== 1) throw new Error('Expected one inactive RemoveStat case');
+if (inactiveRemoveCount !== 2) throw new Error('Expected two inactive RemoveStat cases');
 names.push('inactive RemoveStat marker', 'inactive RemoveStat case count');
 const inactiveRemoveFields = [
   'case id', 'stat id', 'stat count', 'current stat tick',
@@ -175,4 +175,4 @@ if (outputCount !== firstPascal.length) {
     + ' production=' + (production[index] ?? '<end>'));
 }
 console.log('Direct Pascal/production stat comparison matched ' + outputCount + ' fields, including MoveStat redraw and inactive-slot paths plus inactive-slot RemoveStat.');
-console.log('Coverage: object movement across empty/nonempty tiles; player movement with darkness/torch redraw; allocated inactive stat slots; legal outer tile-array fringe; inactive-slot removal, stat links, tick index, tile restoration, and ordered draw writes.');
+console.log('Coverage: object movement across empty/nonempty tiles; player movement with darkness/torch redraw; allocated inactive stat slots; legal outer tile-array fringe; inactive-slot removal at IDs 2 and 151, including fringe tile (61,26), stat links, tick index, tile restoration, and ordered draw writes.');

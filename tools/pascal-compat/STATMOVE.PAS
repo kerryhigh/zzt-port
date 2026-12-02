@@ -162,7 +162,7 @@ procedure RunInactiveStatMove(var output: text; snapshotId, statId: integer;
 					' ', MoveCellWrites[index].Color, ' ', MoveCellWrites[index].Character);
 	end;
 
-procedure RunInactiveStatRemove(var output: text; caseId: integer);
+procedure RunInactiveStatRemove(var output: text; caseId, statId, tileX, tileY: integer);
 	var
 		index: integer;
 	begin
@@ -172,10 +172,10 @@ procedure RunInactiveStatRemove(var output: text; caseId: integer);
 		FillChar(Board.Stats[1], SizeOf(TStat), 0);
 		Board.Stats[1].Follower := 3;
 		Board.Stats[1].Leader := 2;
-		FillChar(Board.Stats[2], SizeOf(TStat), 0);
-		with Board.Stats[2] do begin
-			X := 10;
-			Y := 10;
+		FillChar(Board.Stats[statId], SizeOf(TStat), 0);
+		with Board.Stats[statId] do begin
+			X := tileX;
+			Y := tileY;
 			StepX := -2;
 			StepY := 3;
 			Cycle := 7;
@@ -187,24 +187,24 @@ procedure RunInactiveStatRemove(var output: text; caseId: integer);
 			DataLen := 0;
 			Data := nil;
 		end;
-		Board.Tiles[10][10].Element := E_OBJECT;
-		Board.Tiles[10][10].Color := $2B;
+		Board.Tiles[tileX][tileY].Element := E_OBJECT;
+		Board.Tiles[tileX][tileY].Color := $2B;
 		CurrentStatTicked := 4;
 		MoveDrawCount := 0;
 		MoveCellWriteCount := 0;
 		MoveCellWriteOverflow := false;
 		MoveCellCaptureEnabled := true;
-		RemoveStat(2);
+		RemoveStat(statId);
 		MoveCellCaptureEnabled := false;
 		if MoveCellWriteOverflow then Halt(10);
-		with Board.Stats[2] do
-			Write(output, ' ', caseId, ' ', 2, ' ', Board.StatCount,
+		with Board.Stats[statId] do
+			Write(output, ' ', caseId, ' ', statId, ' ', Board.StatCount,
 				' ', CurrentStatTicked, ' ', Board.Stats[1].Follower,
 				' ', Board.Stats[1].Leader, ' ', X, ' ', Y,
 				' ', StepX, ' ', StepY, ' ', Cycle,
 				' ', Follower, ' ', Leader, ' ', Under.Element, ' ', Under.Color,
 				' ', DataPos, ' ', DataLen, ' ', Ord(Data <> nil),
-				' ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color,
+				' ', Board.Tiles[tileX][tileY].Element, ' ', Board.Tiles[tileX][tileY].Color,
 				' ', MoveDrawCount, ' ', MoveCellWriteCount);
 		for index := 1 to MoveCellWriteCount do
 			if index <= MoveWriteCapacity then
@@ -260,8 +260,9 @@ begin
 	RunInactiveStatMove(output, 1, 2, 10, 10, 11, 10);
 	RunInactiveStatMove(output, 2, 2, 10, 10, 0, 10);
 	RunInactiveStatMove(output, 3, 151, 60, 25, 61, 26);
-	Write(output, ' -707 1');
-	RunInactiveStatRemove(output, 1);
+	Write(output, ' -707 2');
+	RunInactiveStatRemove(output, 1, 2, 10, 10);
+	RunInactiveStatRemove(output, 2, 151, 61, 26);
 	if MoveCellWriteOverflow then Halt(8);
 	WriteLn(output);
 	Close(output);
