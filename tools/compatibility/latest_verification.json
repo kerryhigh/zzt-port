@@ -5,7 +5,7 @@
   ],
   "verification": {
     "date": "2026-12-02",
-    "root_revision": "303c30c78ac7a6ac6f13162bd9c93c6f3b49774e",
+    "root_revision": "df49eee55a0a2af17267df39b5898081221de63d",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
     "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X verification passed on local source commit c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct Pascal sessions (64 standard, 103 standalone/fixture), 81/81 pinned direct outputs, 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). High-score byte/truncation matrix, serializer boundaries, runtime probes, and the expected divergence negative control passed. Zero unexplained comparable mismatches; full runner exit code 0.",
@@ -2271,12 +2271,12 @@
       "latest_clean_run_id": "2026-11-29-c785d2a-clean-suite"
     },
     "other_suites": {
-      "serializer": "Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open.",
+      "serializer": "Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open. Focused 2026-12-02 rerun of tools/serializer-compat/verify.ps1 also exited 0 after the zero-length BoardClose/BoardOpen alias change.",
       "highscore": "passed; shared LibZoo table code compared against 16 direct Pascal outputs (one save, eight load/reset, seven add); 256 source-derived model rows; five Android CP437 adapter assertions",
-      "runtime": "Focused production runtime compatibility suite passed on 2026-12-01 during targeted OopFindLabel RESTART D/DP verification; tools/runtime-compat/verify.ps1 exited 0 on source revision 25956ffa005152d464d66220fb0920ece069b4be. This is not a full clean Pascal suite or E2-10 fixture rerun.",
+      "runtime": "Focused production runtime compatibility suite passed on 2026-12-01 during targeted OopFindLabel RESTART D/DP verification; tools/runtime-compat/verify.ps1 exited 0 on source revision 25956ffa005152d464d66220fb0920ece069b4be. This is not a full clean Pascal suite or E2-10 fixture rerun. Focused tools/runtime-compat/verify.ps1 also exited 0 on local source commit df49eee55a0a2af17267df39b5898081221de63d after the zero-length Data alias fix.",
       "android_compat": "Passed after shared-source revision 29522c73662c1e8b029fff23ba29d5fc01297769; powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1 exited 0; all 256 CP437 bytes, colors, blink phases, monochrome mapping, and DOS keyboard mapping passed.",
-      "android_build": "Passed with source base commit e990f5dbbdda092584d96b362eb881067a2beb65 (tree ac82fbdc84755132825ed6e4cb610f3514997491; current zoo.h/zoo_sound.c hashes are pinned in the E2-08 SoundParse record); GRADLE_USER_HOME=build/gradle-home gradlew.bat assembleDebug; exit 0; Gradle 8.11.1; NDK 27.2.12479018. No device test. Non-fatal sandbox metrics-settings permission and Android SDK XML-version warnings did not prevent the build.",
-      "windows_ctest": "Passed with source base commit e990f5dbbdda092584d96b362eb881067a2beb65 (tree ac82fbdc84755132825ed6e4cb610f3514997491; current zoo.h/zoo_sound.c hashes are pinned in the E2-08 SoundParse record); powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1; exit 0; Release x64; CMake 3.31.6-msvc6; MSBuild 17.14.19; CTest 3/3 passed."
+      "android_build": "Passed on local source commit df49eee55a0a2af17267df39b5898081221de63d; ./gradlew.bat :app:assembleDebug exited 0 (Gradle 8.11.1; NDK 27.2.12479018; arm64-v8a); artifact app/build/outputs/apk/debug/app-debug.apk, 820166 bytes, SHA-256 b70e77ce7860b60917b7bf7efee7f7a3237fd85b2175bfe44286a0a5994b08e8. The Android test APK also built with ./gradlew.bat :app:assembleDebugAndroidTest (exit 0), 67144 bytes, SHA-256 68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa. No device test. Non-fatal SDK XML and Android metrics-settings warnings.",
+      "windows_ctest": "Passed on local source commit df49eee55a0a2af17267df39b5898081221de63d; windows/build.ps1 -BuildDirectory build/windows-zero-alias-review completed Release x64 and CTest passed 3/3 (win32_engine_io_and_80x25, sharp_bilinear_integer_and_fractional, win32_pcm_pascal_drum_timing). Artifact build/windows-zero-alias-review/Release/ZZT.exe, 140800 bytes, SHA-256 e9a49837e0ae05346fde94c156eb04a8195165d1594787ffa109505cbbe90d84."
     },
     "known_unexplained_mismatches": [],
     "known_discrepancies": [
@@ -4645,7 +4645,46 @@
       },
       "local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
       "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
-      "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf"
+      "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+      "latest_focused_checkpoint": {
+        "source_revision": "df49eee55a0a2af17267df39b5898081221de63d",
+        "source_tree_sha": "5d0ccbabc4c38618f08f5aa696c347132504473c",
+        "android_debug": {
+          "command": "./gradlew.bat :app:assembleDebug",
+          "exit_code": 0,
+          "gradle": "8.11.1",
+          "ndk": "27.2.12479018",
+          "native_abis": [
+            "arm64-v8a"
+          ],
+          "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+          "artifact_bytes": 820166,
+          "artifact_sha256": "b70e77ce7860b60917b7bf7efee7f7a3237fd85b2175bfe44286a0a5994b08e8",
+          "device_tested": false
+        },
+        "android_test_apk": {
+          "command": "./gradlew.bat :app:assembleDebugAndroidTest",
+          "exit_code": 0,
+          "artifact": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+          "artifact_bytes": 67144,
+          "artifact_sha256": "68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa"
+        },
+        "windows_release_x64": {
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory build/windows-zero-alias-review",
+          "exit_code": 0,
+          "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+          "ctest_passed": 3,
+          "ctest_total": 3,
+          "tests": [
+            "win32_engine_io_and_80x25",
+            "sharp_bilinear_integer_and_fractional",
+            "win32_pcm_pascal_drum_timing"
+          ],
+          "artifact": "build/windows-zero-alias-review/Release/ZZT.exe",
+          "artifact_bytes": 140800,
+          "artifact_sha256": "e9a49837e0ae05346fde94c156eb04a8195165d1594787ffa109505cbbe90d84"
+        }
+      }
     },
     "title_refused_abort_return": {
       "acceptance_case": "E2-03-AC001",
@@ -7199,7 +7238,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "97905f216ce20b70d30065ace96c40b1b7b4ccb8",
+    "published_revision": "bb577a2d9c16ab3d6f2d911772c3f4959ea27037",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -21574,6 +21613,84 @@
         },
         "remaining_limitation": "This verifies five BoardPrepareTileForPlacement scene calls only. Other stat allocator/free histories, board cleanup, other placement callers, complete editor behavior, and the remaining E2-06 matrix stay open. No full clean suite, E2-10 fixture, platform build, or device test was run.",
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.md"
+      },
+      {
+        "id": "2026-12-02-e2-06-board-zero-close-alias",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "AddStat zero-length Data alias through BoardClose, BoardOpen, clone, and second reopen",
+        "evidence_class": "D+DP",
+        "result": "passed_repeat_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC001"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 21,
+        "fields_total": 21,
+        "serializer_suite_exit_code": 0,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches_in_case": 0,
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.out",
+          "size_bytes": 84,
+          "line_count": 5,
+          "raw_record_separator": "0D 0A",
+          "sha256": "9b4f95ce19283297ffbc374652209cc349dad5590daffc8c2949fb75c2ab2158",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF",
+          "rows": [
+            "created 1 0 1",
+            "closed 1 0 1",
+            "opened 1 0 1",
+            "clone 2 0 1 0 1 0",
+            "reopened 2 0 1 0 1 0"
+          ]
+        },
+        "production_capture": {
+          "path": "build/serializer-compatibility/world_roundtrip.wasm",
+          "size_bytes": 52452,
+          "sha256": "0638e0ff1066c863c21dbb84b4cbd7a2271ff1a867d3b6d732b4a7450b31cded",
+          "fresh_production_instances_per_comparison": 1,
+          "retained": false
+        },
+        "production_resolution": "Shared runtime-only per-board alias-group metadata preserves the original non-null zero-length Data pointer across heap reset and BoardOpen. It is not serialized.",
+        "source_revision": "df49eee55a0a2af17267df39b5898081221de63d",
+        "source_tree_sha": "5d0ccbabc4c38618f08f5aa696c347132504473c",
+        "local_source_commit": "df49eee55a0a2af17267df39b5898081221de63d",
+        "local_source_tree": "5d0ccbabc4c38618f08f5aa696c347132504473c",
+        "published_revision": "bb577a2d9c16ab3d6f2d911772c3f4959ea27037",
+        "published_tree_sha": "5d0ccbabc4c38618f08f5aa696c347132504473c",
+        "published_local_source_commit": "df49eee55a0a2af17267df39b5898081221de63d",
+        "published_local_source_tree": "5d0ccbabc4c38618f08f5aa696c347132504473c",
+        "oracle_source_revision": "Untouched reconstructed Pascal source manifest tools/compatibility/reference_source_hashes.sha256; GAME.PAS SHA-256 38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596; manifest SHA-256 e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538.",
+        "direct_pascal_interventions": [
+          "Fresh process allocates IoTmpBuf and calls WorldCreate.",
+          "Deterministic zero-length AddStat setup, quiet VideoWriteText callback, and capture-file output only.",
+          "No reconstructed Pascal gameplay routine was modified; numeric host pointers are not compared."
+        ],
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; TURBO.TPL SHA-256 98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949",
+          "dosbox_x_file_version": "2026.10.01",
+          "dosbox_x_executable_sha256": "b8d6a5d0fb7c6c3bb4ce18bb3e306eed77f0865b898e262322ac94c7d11971d3",
+          "android_ndk": "27.2.12479018 used for separate platform build checks",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.md"
       }
     ],
     "clean_verification_runs": [
@@ -21785,7 +21902,8 @@
       "2026-12-02 E2-06: direct Pascal/production testing found and fixed zero-length RemoveStat releasing an aliased script block. Both removal orders now match 43/43 fields across two repeatable Pascal sessions; runtime, existing 78/78 stat-removal, and 49-scenario-per-trace allocator-tail regressions pass. AC001-AC004 remain partial; no clean-suite or E2-10 credit. Android assembleDebug and Windows Release x64 rebuilt successfully; Windows CTest passed 3/3, with no Android device test. Local commit cef2718 is published as e5eaa18 on zzt-port with the exact tree.",
       "2026-12-02 E2-06: extended the existing BoardPrepareTileForPlacement probe with zero-length stat cleanup through the real caller and a replacement AddStat. Two direct Pascal captures repeated byte-identically; five scene calls matched production on 67/67 fields and the focused runtime suite exited 0. The initial production harness setup guard was corrected before the passing comparison; no compatibility mismatch was counted. E2-06-AC001 remains partial; no new acceptance ID, clean-suite, E2-10, or blocker-closure credit. Local commit 758597c was published as 97905f2 on kerryhigh/zzt-port with the exact tree; all six changed files read back through the GitHub integration.",
       "2026-12-02 E2-01: classified the 12 reconstructed VIDEO routines as explicit presentation-adapter exclusions with source reasons and linked evidence. Routine inventory audit passed: 326/326 declarations mapped to 223 records; all 12 exclusion records validated; 152 routine records still need mapping or scope decisions. S-only; no Pascal gameplay probe, production differential, E2-08 cell-write coverage, acceptance status change, or blocker closure.",
-      "2026-12-02 E2-01/E2-07: reconciled all 11 frozen INPUT/KEYS routine records with the existing source-scope map. Ten BIOS/device/configuration/wait routines are explicit S-only platform-input adapters; mixed InputUpdate is mapped to the shared queued-key implementation and its existing 256-length/512-transition D/DP matrix (3584/3584 fields). Routine inventory audit passed 326/326 declaration sites; 141 mappings/scope decisions remain. No new Pascal session, differential, acceptance ID, or blocker closure."
+      "2026-12-02 E2-01/E2-07: reconciled all 11 frozen INPUT/KEYS routine records with the existing source-scope map. Ten BIOS/device/configuration/wait routines are explicit S-only platform-input adapters; mixed InputUpdate is mapped to the shared queued-key implementation and its existing 256-length/512-transition D/DP matrix (3584/3584 fields). Routine inventory audit passed 326/326 declaration sites; 141 mappings/scope decisions remain. No new Pascal session, differential, acceptance ID, or blocker closure.",
+      "2026-12-02 E2-06: fixed and verified the original non-null zero-length stat Data alias across BoardClose, BoardOpen, AddStat cloning, and reopen. Two fresh compiled-Pascal captures repeated byte-identically; production matched 21/21 normalized fields; serializer and runtime suites passed. Android debug and Android test APK builds passed, and Windows Release x64 plus CTest passed 3/3 on the same code. E2-06-AC001 remains partial; no clean-suite, E2-10 fixture, or blocker-closure credit. Local df49eee is published as bb577a2 on the new kerryhigh/zzt-port repository with the exact tree."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -23348,7 +23466,7 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
+    "published_tree_sha": "5d0ccbabc4c38618f08f5aa696c347132504473c",
     "remote_parent": "e6a4e173c27a3f6b987d882eb36cc5ba2d898d24",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",

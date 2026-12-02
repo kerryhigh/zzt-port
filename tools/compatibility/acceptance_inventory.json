@@ -2182,7 +2182,14 @@
         "tools/pascal-compat/verify.ps1 -BoardPrepareOnly",
         "tools/runtime-compat/oop_movement.c::run_oop_board_prepare_capture_checks",
         "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.md",
-        "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out",
+        "tools/pascal-compat/ZCLSALI.PAS",
+        "tools/pascal-compat/compare-pascal-zero-close-alias.js",
+        "tools/pascal-compat/verify.ps1 -BoardZeroAliasOnly",
+        "tools/serializer-compat/world_roundtrip.c::run_zero_length_board_reopen_alias",
+        "tools/serializer-compat/verify.ps1",
+        "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.out"
       ],
       "oracle_output": null,
       "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: the existing BoardPrepare probe was expanded with a zero-length script alias cleanup through the actual caller; the surviving script byte and replacement allocation matched production after two repeatable Pascal sessions (67/67 fields; runtime exit 0). Other E2-06 allocation/free histories and editor/cleanup paths remain open.",
@@ -2653,6 +2660,80 @@
           },
           "verification_result": "The original BoardPrepareTileForPlacement removed a zero-length stat sharing Data with a positive-length stat; a subsequent AddStat retained the original Q byte and used separate storage for R. Two fresh Pascal captures repeated byte-identically. Five scene calls matched production on 67/67 fields; runtime suite exit 0. Initial production harness setup was corrected before this successful comparison and is not a compatibility discrepancy. AC001 remains partial; no clean-suite, E2-10, or blocker-closure credit.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-board-zero-close-alias",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat,BoardClose,BoardOpen"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/include/zoo.h::zoo_world.board_zero_data_group",
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close_internal,zoo_board_open,zoo_world_close,zoo_io_world_read",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_world_create"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/ZCLSALI.PAS",
+            "tools/pascal-compat/compare-pascal-zero-close-alias.js",
+            "tools/pascal-compat/verify.ps1 -BoardZeroAliasOnly",
+            "tools/serializer-compat/world_roundtrip.c::run_zero_length_board_reopen_alias",
+            "tools/serializer-compat/verify.ps1",
+            "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.md",
+            "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.out"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.out",
+            "bytes": 84,
+            "line_count": 5,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "9b4f95ce19283297ffbc374652209cc349dad5590daffc8c2949fb75c2ab2158",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "rows": [
+              "created 1 0 1",
+              "closed 1 0 1",
+              "opened 1 0 1",
+              "clone 2 0 1 0 1 0",
+              "reopened 2 0 1 0 1 0"
+            ]
+          },
+          "direct_pascal_interventions": [
+            "Each fresh process allocates IoTmpBuf and calls WorldCreate.",
+            "The probe creates one non-null zero-length stat template, invokes the original BoardClose and BoardOpen, clones the stat through original AddStat, then closes/reopens again.",
+            "VideoWriteText is replaced with a quiet callback and output is captured to a text file.",
+            "Only Data nullness and logical alias relationships are compared; numeric host pointers are not captured.",
+            "No reconstructed gameplay routine or behavior was modified."
+          ],
+          "production_capture": {
+            "path": "build/serializer-compatibility/world_roundtrip.wasm",
+            "bytes": 52452,
+            "sha256": "0638e0ff1066c863c21dbb84b4cbd7a2271ff1a867d3b6d732b4a7450b31cded",
+            "retained": false
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 21,
+            "fields_total": 21,
+            "direct_differential_comparisons": 1,
+            "serializer_suite_exit_code": 0,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "The original AddStat, BoardClose, and BoardOpen preserve a non-null zero-length Data pointer and its logical alias after cloning. Two fresh compiled-Pascal sessions were byte-identical; production matched 21/21 normalized fields. Serializer and focused runtime suites passed. AC001 remains partial; no clean-suite or E2-10 credit.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.md",
+          "local_source_commit": "df49eee55a0a2af17267df39b5898081221de63d",
+          "local_source_tree": "5d0ccbabc4c38618f08f5aa696c347132504473c",
+          "local_parent_commit": "7007114c517324735f888aa35bff4f698c6180b1",
+          "published_revision": "bb577a2d9c16ab3d6f2d911772c3f4959ea27037",
+          "published_tree_sha": "5d0ccbabc4c38618f08f5aa696c347132504473c",
+          "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+          "reference_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
         }
       ],
       "supplemental_oracle_outputs": [
@@ -2675,6 +2756,16 @@
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.out",
+          "bytes": 84,
+          "line_count": 5,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "9b4f95ce19283297ffbc374652209cc349dad5590daffc8c2949fb75c2ab2158",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
         }
       ]
     },
