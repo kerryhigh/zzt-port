@@ -111,6 +111,36 @@ for (let scenario = 1; scenario <= inactiveRemoveCount; scenario++) {
   }
   cursor += 22 + eventCount * 4;
 }
+if (firstPascal[cursor++] !== -808) {
+  throw new Error('Missing inactive RemoveStat/reuse compatibility marker');
+}
+const inactiveRemoveReuseCount = firstPascal[cursor++];
+if (inactiveRemoveReuseCount !== 1) throw new Error('Expected one inactive RemoveStat/reuse case');
+names.push('inactive RemoveStat/reuse marker', 'inactive RemoveStat/reuse case count');
+const inactiveRemoveReuseFields = [
+  'case id', 'stat id', 'stat count after remove', 'tick after remove',
+  'removed slot data length', 'removed slot data present',
+  'stat count after replacement AddStat', 'replacement data length',
+  'replacement data present', 'replacement script byte',
+  'freed block reused by replacement stat',
+  'restored fringe tile element', 'restored fringe tile color',
+  'replacement tile element', 'replacement tile color',
+  'draw callback count', 'ordered cell-write count',
+];
+for (let scenario = 1; scenario <= inactiveRemoveReuseCount; scenario++) {
+  for (const field of inactiveRemoveReuseFields) names.push('inactive RemoveStat/reuse ' + scenario + ' ' + field);
+  const eventCount = firstPascal[cursor + 16];
+  if (!Number.isInteger(eventCount) || eventCount < 0 || cursor + 17 + eventCount * 4 > firstPascal.length) {
+    throw new Error('Malformed inactive RemoveStat/reuse draw list');
+  }
+  for (let event = 0; event < eventCount; event++) {
+    names.push('inactive RemoveStat/reuse ' + scenario + ' draw ' + (event + 1) + ' x');
+    names.push('inactive RemoveStat/reuse ' + scenario + ' draw ' + (event + 1) + ' y');
+    names.push('inactive RemoveStat/reuse ' + scenario + ' draw ' + (event + 1) + ' color');
+    names.push('inactive RemoveStat/reuse ' + scenario + ' draw ' + (event + 1) + ' character');
+  }
+  cursor += 17 + eventCount * 4;
+}
 if (cursor !== firstPascal.length) {
   throw new Error('Unexpected trailing stat capture fields: parsed ' + cursor + ' of ' + firstPascal.length);
 }
@@ -175,4 +205,4 @@ if (outputCount !== firstPascal.length) {
     + ' production=' + (production[index] ?? '<end>'));
 }
 console.log('Direct Pascal/production stat comparison matched ' + outputCount + ' fields, including MoveStat redraw and inactive-slot paths plus inactive-slot RemoveStat.');
-console.log('Coverage: object movement across empty/nonempty tiles; player movement with darkness/torch redraw; allocated inactive stat slots; legal outer tile-array fringe; inactive-slot removal at IDs 2 and 151, including fringe tile (61,26), stat links, tick index, tile restoration, and ordered draw writes.');
+console.log('Coverage: object movement across empty/nonempty tiles; player movement with darkness/torch redraw; allocated inactive stat slots; legal outer tile-array fringe; inactive-slot removal at IDs 2 and 151, including fringe tile (61,26), stat links, tick index, tile restoration, non-empty script release, next-AddStat block reuse, and ordered draw writes.');
