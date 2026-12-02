@@ -66,6 +66,41 @@ def main() -> None:
             f" ({state.get('differences', 'not recorded')} differences; excluded: {excluded})"
         )
 
+    def boundary_matrix_summary(item: dict) -> str:
+        comparison = item.get("comparison", {})
+        if item.get("format") == ".SAV" and "prefix_bytes_verified" in comparison:
+            capture = item.get("pascal_capture", {})
+            published_revision = item.get("published_revision")
+            published = (
+                f" Probe code is published in [`{published_revision}`](https://github.com/kerryhigh/zzt-port/commit/{published_revision})."
+                if published_revision
+                else ""
+            )
+            return (
+                f"- Supplemental serialization matrix `{item.get('matrix', item.get('probe', 'unnamed'))}`: "
+                f"**{comparison.get('cases_matched', 'not recorded')}/{comparison.get('cases_total', 'not recorded')}** "
+                f"strict header prefixes (lengths {item.get('fixture', {}).get('prefix_length_minimum', 'not recorded')}–"
+                f"{item.get('fixture', {}).get('prefix_length_maximum', 'not recorded')}; "
+                f"{comparison.get('prefix_bytes_verified', 'not recorded')} bytes); "
+                f"{comparison.get('state_fields_matched', 'not recorded')}/{comparison.get('state_fields_total', 'not recorded')} "
+                f"comparable state fields matched, excluding {comparison.get('excluded_fields_per_case', 'not recorded')} "
+                f"private internal field per case; production returned `{comparison.get('production_error_class', 'not recorded')}`; "
+                f"{comparison.get('unexplained_differences', 'not recorded')} unexplained differences. Pascal captures repeated "
+                f"{'identically' if capture.get('identical_across_fresh_sessions') else 'not yet verified'} across "
+                f"{capture.get('fresh_dosbox_x_sessions', 'not recorded')} fresh DOSBox-X sessions. This supplemental result "
+                f"adds no acceptance-case or blocker-closure credit. See [evidence]({item.get('evidence', 'not recorded')}).{published}"
+            )
+        return (
+            f"- Supplemental serialization matrix `{item.get('matrix', item.get('probe', 'unnamed'))}`: "
+            f"**{comparison.get('cases_matched', 'not recorded')}/{comparison.get('cases_total', 'not recorded')}** direct cases; "
+            f"{comparison.get('state_fields_matched', 'not recorded')}/{comparison.get('state_fields_total', 'not recorded')} state fields; "
+            f"{comparison.get('serialized_board_bytes_matched', 'not recorded')}/{comparison.get('serialized_board_bytes_total', 'not recorded')} serialized bytes; "
+            f"{comparison.get('unexplained_differences', 'not recorded')} unexplained differences ({item.get('evidence_class', 'unclassified')}). "
+            f"Pascal captures repeated {'identically' if item.get('pascal_capture', {}).get('identical_across_fresh_sessions') else 'not yet verified'} "
+            f"across {item.get('pascal_capture', {}).get('fresh_dosbox_x_sessions', 'not recorded')} fresh DOSBox-X sessions. "
+            f"This supplemental result adds no acceptance-case or blocker-closure credit. See [evidence]({item.get('evidence', 'not recorded')})."
+        )
+
     completed_integrated_fixtures = [
         item for item in integrated_fixtures if fixture_has_completion_evidence(item)
     ]
@@ -177,6 +212,13 @@ def main() -> None:
             "date": monitor_tick_run.get("date"),
             "routine": "ElementMonitorTick source branch cross-reference (reused D/DP output)",
             "source_revision": monitor_tick_run.get("source_revision"),
+        }
+    sav_header_prefix_run = runner.get("sav_header_prefix_differential", {})
+    if sav_header_prefix_run and sav_header_prefix_run.get("date", "") >= latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": sav_header_prefix_run.get("date"),
+            "routine": ".SAV fixed-header strict-prefix WorldLoad differential",
+            "source_revision": sav_header_prefix_run.get("source_revision"),
         }
     clean_runs = runner.get("clean_verification_runs", [])
     latest_clean_run = clean_runs[-1] if clean_runs else {}
@@ -472,10 +514,7 @@ def main() -> None:
             f"  - `{item.get('format', 'unknown')}`: {item.get('comparison', {}).get('bytes_matched', 'not recorded')}/{item.get('comparison', {}).get('bytes_total', 'not recorded')} bytes; SHA-256 `{item.get('sha256', 'not recorded')}`; {'pass' if item.get('comparison', {}).get('exit_code') == 0 and item.get('comparison', {}).get('bytes_matched') == item.get('comparison', {}).get('bytes_total') else 'pending/fail'} ({item.get('evidence_class', 'unclassified')})."
             for item in serialization_formats
         ] if serialization_formats else ["  - No source-produced serialization samples are recorded in a manifest."]),
-        *([
-            f"- Supplemental serialization matrix `{item.get('matrix', item.get('probe', 'unnamed'))}`: **{item.get('comparison', {}).get('cases_matched', 'not recorded')}/{item.get('comparison', {}).get('cases_total', 'not recorded')}** direct cases; {item.get('comparison', {}).get('state_fields_matched', 'not recorded')}/{item.get('comparison', {}).get('state_fields_total', 'not recorded')} state fields; {item.get('comparison', {}).get('serialized_board_bytes_matched', 'not recorded')}/{item.get('comparison', {}).get('serialized_board_bytes_total', 'not recorded')} serialized bytes; {item.get('comparison', {}).get('unexplained_differences', 'not recorded')} unexplained differences ({item.get('evidence_class', 'unclassified')}). Pascal captures repeated {'identically' if item.get('pascal_capture', {}).get('identical_across_fresh_sessions') else 'not yet verified'} across {item.get('pascal_capture', {}).get('fresh_dosbox_x_sessions', 'not recorded')} fresh DOSBox-X sessions. This supplemental result adds no acceptance-case or blocker-closure credit. See [evidence]({item.get('evidence', 'not recorded')})."
-            for item in serialization_boundary_matrices
-        ] if serialization_boundary_matrices else []),
+        *([boundary_matrix_summary(item) for item in serialization_boundary_matrices] if serialization_boundary_matrices else []),
         f"- Source-derived expectation cases: **{evidence.get('source_derived_expectations', 'not enumerated')}**; these are separate from compiled-Pascal probes.",
         f"- Production-only regression cases: **{evidence.get('production_only_regressions', 'not enumerated')}**; these remain separate from direct Pascal probes and differentials.",
         f"- Integrated replay fixtures: **{len(completed_integrated_fixtures)}/{required_fixture_count}** complete from [`integrated_replay_fixture_manifest.json`](tools/compatibility/integrated_replay_fixture_manifest.json). Prototype comparisons: {integrated.get('prototype_field_comparisons', 'not recorded')} fields across {integrated.get('prototype_checkpoint_count', 'not recorded')} checkpoints; per-cycle checkpoints: {'present' if integrated.get('per_cycle_checkpoints') else 'not implemented'}.",

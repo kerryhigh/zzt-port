@@ -4,7 +4,7 @@
   "last_verified": "2026-12-02",
   "runner": "tools/pascal-compat/verify-brd-truncation.ps1 (supplemental every-byte .BRD prefix matrix)",
   "status": "partial",
-  "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Outputs are generated in the ignored Pascal staging directory; this manifest records their reproducible source, hashes, and comparison paths. The full serialized-field and boundary fixture matrix is incomplete. Supplemental .BRD trailing-data and save/reopen D/DP subcases are recorded below; they do not complete the four-format boundary matrix.",
+  "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Outputs are generated in the ignored Pascal staging directory; this manifest records their reproducible source, hashes, and comparison paths. The full serialized-field and boundary fixture matrix is incomplete. Supplemental .BRD truncation/trailing-data/save-reopen and .SAV fixed-header strict-prefix D/DP subcases are recorded below; they do not complete the four-format boundary matrix.",
   "formats": [
     {
       "format": ".ZZT",
@@ -418,10 +418,70 @@
       },
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-trailing-save-reopen.md",
       "scope_note": "The test sets BoardCount=0 after transfer in both runs to exclude allocator-dependent absent-board state. It compares the saved first-board record, not the full .ZZT header. Supplemental only; no acceptance or blocker closure."
+    },
+    {
+      "probe": "tools/pascal-compat/SAVHDR.PAS",
+      "matrix": ".SAV fixed 512-byte header strict prefixes, lengths 0 through 511",
+      "format": ".SAV",
+      "acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004",
+        "E2-02-AC005"
+      ],
+      "evidence_class": "D+DP",
+      "date": "2026-12-02",
+      "source_revision": "ba7981ee6fbfc829b5665536704ecae74687b514",
+      "fixture": {
+        "source_world": "third_party/reconstruction-of-zzt/RES/DEMO.ZZT",
+        "source_operation": "WorldCreate -> WorldLoad(DEMO.ZZT) -> set IsSave -> WorldSave(HDSAVE.SAV)",
+        "staging_file": "build/pascal-sav-header-prefix-20261202-080216-584/HDSAVE.SAV",
+        "source_save_bytes": 26465,
+        "source_save_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+        "prefix_count": 512,
+        "prefix_length_minimum": 0,
+        "prefix_length_maximum": 511,
+        "prefix_bytes_total": 130816
+      },
+      "pascal_capture": {
+        "operation": "WorldCreate -> WorldLoad(Pnnnn.SAV) -> capture world, board, stat, and tile state",
+        "fresh_dosbox_x_sessions": 2,
+        "cases_per_session": 512,
+        "identical_across_fresh_sessions": true,
+        "capture_sha256": "91a005b9a747d5aeeeb88e340b4bf1a2dfa8b9c405b3e5bb517181a1100b09cc",
+        "staging_intervention": "GAME.PAS changes only the DisplayIOError modal acknowledgement to its post-acknowledgement state. SAVHDR.PAS seeds the eight Board.Stats[0] fields left uninitialized by BoardCreate to zero, matching production's zeroed allocation; WorldLoad and WorldUnload remain unmodified."
+      },
+      "comparison": {
+        "production_operation": "seed equivalent state -> zoo_world_load",
+        "cases_matched": 512,
+        "cases_total": 512,
+        "state_fields_matched": 1733120,
+        "state_fields_total": 1733120,
+        "comparable_fields_per_case": 3385,
+        "excluded_fields_per_case": 1,
+        "excluded_fields": [
+          "World.BoardLen[0] private internal board-buffer length (Pascal 319, LibZoo 327)"
+        ],
+        "prefix_bytes_verified": 130816,
+        "production_error_class": "ZOO_ERROR_INVAL (-2) for all 512 short headers",
+        "unexplained_differences": 0,
+        "exit_code": 0
+      },
+      "toolchain": {
+        "turbo_pascal": "Turbo Pascal Version 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "turbo_tpl_sha256": "98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "production_wasm_sha256": "4bd2164a38d1277d8de24efe9b0ba276a73dd1c6dcb5c31d9ed538351e1f383a",
+        "reference_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+      },
+      "published_revision": "391d0abb1256e0dfbdb10820c63cf173cf60c9b9",
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-header-prefix.md",
+      "scope_note": "Supplemental fixed-header coverage only. No acceptance case, blocker, or E2-10 fixture is closed; full-world .ZZT/.SAV truncation and other malformed-format cases remain required."
     }
   ],
   "remaining": [
     "Check in a versioned generated fixture set for every required serialized field and value boundary across the four formats.",
-    "Complete the remaining full-world .ZZT and .SAV truncation-at-every-byte and malformed/error-class comparisons; cover the remaining applicable .BRD/.HI malformed and trailing-data classes beyond the verified .BRD strict-prefix sweep and .HI incomplete-prefix sweep."
+    "Complete full-world .ZZT truncation and the remaining .SAV body truncation/malformed error-class comparisons; cover the remaining applicable .BRD/.HI malformed and trailing-data classes beyond the verified .BRD strict-prefix sweep, .HI incomplete-prefix sweep, and .SAV fixed-header strict-prefix sweep."
   ]
 }

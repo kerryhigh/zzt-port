@@ -26405,6 +26405,54 @@
       "source_commit": "d243cbf40b094714a34c510780b7004c6a6d21a5",
       "source_tree_sha": "c1b4eaca9bf21cf5cd523c29549cf47020394477",
       "published_revision": "7de45613a4427aefd8270d1203206045e4c77843"
+    },
+    "sav_header_prefix_differential": {
+      "date": "2026-12-02",
+      "source_revision": "ba7981ee6fbfc829b5665536704ecae74687b514",
+      "acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004",
+        "E2-02-AC005"
+      ],
+      "evidence_class": "D+DP",
+      "result": "passed",
+      "prefix_cases_matched": 512,
+      "prefix_cases_total": 512,
+      "prefix_bytes_verified": 130816,
+      "comparable_state_fields_matched": 1733120,
+      "comparable_state_fields_total": 1733120,
+      "comparable_state_fields_per_case": 3385,
+      "excluded_fields_per_case": 1,
+      "excluded_field": "World.BoardLen[0] private internal board-buffer length; Pascal=319, LibZoo=327",
+      "production_error_class": "ZOO_ERROR_INVAL (-2) for all prefixes",
+      "unexplained_mismatches": 0,
+      "direct_pascal_capture_sessions": 2,
+      "pascal_cases_per_session": 512,
+      "pascal_captures_identical": true,
+      "pascal_capture_sha256": "91a005b9a747d5aeeeb88e340b4bf1a2dfa8b9c405b3e5bb517181a1100b09cc",
+      "source_save_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+      "source_save_regeneration_identical": true,
+      "staging_interventions": [
+        "Staged GAME.PAS changes only the DisplayIOError modal acknowledgement to its post-acknowledgement state; WorldLoad/WorldUnload behavior is untouched.",
+        "SAVHDR.PAS seeds the eight Board.Stats[0] fields left uninitialized by BoardCreate to zero, matching the production harness's controlled initial allocation."
+      ],
+      "toolchain": {
+        "turbo_pascal": "Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "turbo_tpl_sha256": "98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949",
+        "dosbox_x": "2022.09.0",
+        "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "production_wasm_sha256": "4bd2164a38d1277d8de24efe9b0ba276a73dd1c6dcb5c31d9ed538351e1f383a",
+        "reference_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+      },
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-sav-header-prefix.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe -WasmPath build/serializer-compatibility/world_roundtrip.wasm",
+      "runner_exit_code": 0,
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "acceptance_case_closure_credit": false,
+      "blocker_closure_credit": false,
+      "published_revision": "391d0abb1256e0dfbdb10820c63cf173cf60c9b9",
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-header-prefix.md"
     }
   }
 }
