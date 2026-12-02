@@ -21783,7 +21783,8 @@
       "2026-12-02 E2-06: added supplemental inactive-board serialized #BIND alias/WorldUnload differential. Two direct Pascal captures and fixtures repeat byte-identically; production matches 42/42 fields, including caller-owned ReturnBoardId. Focused runtime suite passes; no acceptance cases closed, no clean-suite/E2-10 credit. The initial harness offset error was corrected before the successful differential.",
       "2026-12-02 E2-06: reran the existing BINDTAIL matrix from two fresh Pascal sessions and two production instances. All 49 scenarios per trace and 294/294 relationship/follow-up fields matched. The no-reusable-block N0 case is 1 1 7 on both sides. Runtime compatibility suite passed. This confirms existing D/DP evidence; it adds no acceptance case, clean-suite, E2-10 fixture, or blocker-closure credit.",
       "2026-12-02 E2-06: direct Pascal/production testing found and fixed zero-length RemoveStat releasing an aliased script block. Both removal orders now match 43/43 fields across two repeatable Pascal sessions; runtime, existing 78/78 stat-removal, and 49-scenario-per-trace allocator-tail regressions pass. AC001-AC004 remain partial; no clean-suite or E2-10 credit. Android assembleDebug and Windows Release x64 rebuilt successfully; Windows CTest passed 3/3, with no Android device test. Local commit cef2718 is published as e5eaa18 on zzt-port with the exact tree.",
-      "2026-12-02 E2-06: extended the existing BoardPrepareTileForPlacement probe with zero-length stat cleanup through the real caller and a replacement AddStat. Two direct Pascal captures repeated byte-identically; five scene calls matched production on 67/67 fields and the focused runtime suite exited 0. The initial production harness setup guard was corrected before the passing comparison; no compatibility mismatch was counted. E2-06-AC001 remains partial; no new acceptance ID, clean-suite, E2-10, or blocker-closure credit. Local commit 758597c was published as 97905f2 on kerryhigh/zzt-port with the exact tree; all six changed files read back through the GitHub integration."
+      "2026-12-02 E2-06: extended the existing BoardPrepareTileForPlacement probe with zero-length stat cleanup through the real caller and a replacement AddStat. Two direct Pascal captures repeated byte-identically; five scene calls matched production on 67/67 fields and the focused runtime suite exited 0. The initial production harness setup guard was corrected before the passing comparison; no compatibility mismatch was counted. E2-06-AC001 remains partial; no new acceptance ID, clean-suite, E2-10, or blocker-closure credit. Local commit 758597c was published as 97905f2 on kerryhigh/zzt-port with the exact tree; all six changed files read back through the GitHub integration.",
+      "2026-12-02 E2-01: classified the 12 reconstructed VIDEO routines as explicit presentation-adapter exclusions with source reasons and linked evidence. Routine inventory audit passed: 326/326 declarations mapped to 223 records; all 12 exclusion records validated; 152 routine records still need mapping or scope decisions. S-only; no Pascal gameplay probe, production differential, E2-08 cell-write coverage, acceptance status change, or blocker closure."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -25256,6 +25257,38 @@
       "publication_method": "Connected GitHub integration created the matching tree and fast-forwarded kerryhigh/zzt-port main with expected head 199a1037f1757408e10b692044f9c14d9ef13ffd; remote commit e5eaa1890ee48e4259ff66a71481b56336f44211 reads back with tree e02aeb1a5671596893b37afd3ba589c9989bbbdf and parent 199a1037f1757408e10b692044f9c14d9ef13ffd.",
       "remote_parent": "199a1037f1757408e10b692044f9c14d9ef13ffd",
       "publication_verified_through_github_integration": true
+    },
+    "e2_01_video_adapter_scope_audit": {
+      "id": "2026-12-02-e2-01-video-adapter-exclusion-audit",
+      "date": "2026-12-02",
+      "blocker": "E2-01",
+      "acceptance_case": "E2-01-AC001",
+      "evidence_class": "S",
+      "result": "passed_for_declaration_coverage_and_video_adapter_scope_metadata",
+      "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
+      "exit_code": 0,
+      "local_base_revision": "4ccdb4974de89f3c804125fe5d3d588fbe51f79d",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-1",
+      "source_units": 11,
+      "inventory_routine_records": 223,
+      "pascal_declaration_sites": 326,
+      "matched_declaration_sites": 326,
+      "missing_inventory_declarations": 0,
+      "stale_inventory_locations": 0,
+      "video_adapter_exclusions": 12,
+      "video_adapter_exclusion_errors": 0,
+      "scope_mapping_still_required": 152,
+      "reference_video_pas_source_sha256": "79becdf46717af20002048c916a4f6274027f8ff6825dfebb0f012e778e601cc",
+      "toolchain": {
+        "python": "Python 3.13.7"
+      },
+      "pascal_oracle_invoked": false,
+      "production_behavior_invoked": false,
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md",
+      "acceptance_status": "partial",
+      "acceptance_ids_added": [],
+      "blocker_closed": false,
+      "limitation": "This classifies only the pure physical-display adapter routines. Shared engine text-cell producers and all other routine mappings remain in scope."
     }
   }
 }

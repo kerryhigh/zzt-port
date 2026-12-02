@@ -13416,9 +13416,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Selects a display mode and handles adapter-level cancellation; it does not update game-world state.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOHIDECURSOR",
@@ -13432,9 +13436,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Controls BIOS text cursor visibility and scan lines.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOINSTALL",
@@ -13448,9 +13456,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Initializes the DOS video mode and installs output, cursor, and border controls.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOMOVE",
@@ -13464,9 +13476,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Copies bytes between a caller buffer and active text video memory.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOSETBORDERCOLOR",
@@ -13480,9 +13496,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Writes the CGA display border register.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOSETCURSORSHAPE",
@@ -13495,9 +13515,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Writes BIOS text cursor scan-line settings.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOSHOWCURSOR",
@@ -13511,9 +13535,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Controls BIOS text cursor visibility and scan lines.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOUNINSTALL",
@@ -13527,9 +13555,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Restores physical display and border state.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOWRITETEXTBW40",
@@ -13542,9 +13574,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Maps caller-supplied attributes for monochrome output and writes text memory.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOWRITETEXTBW80",
@@ -13557,9 +13593,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Maps caller-supplied attributes for monochrome output and writes text memory.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOWRITETEXTCO40",
@@ -13572,9 +13612,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Writes caller-supplied cells to 40-column color text memory.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-VIDEO-VIDEOWRITETEXTCO80",
@@ -13587,9 +13631,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S source-derived adapter exclusion; no compiled-Pascal output or D/DP differential is claimed.",
+        "scope_status": "excluded_presentation_adapter",
+        "exclusion_reason": "Writes caller-supplied cells to 80-column color text memory.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md"
+        ]
       }
     ],
     "element_callback_routines": [

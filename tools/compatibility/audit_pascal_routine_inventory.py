@@ -88,9 +88,24 @@ def main() -> int:
         if actual.get((path, line), "").lower() != symbol.lower()
     ]
     scope_status_counts = Counter(row.get("scope_status", "unclassified") for row in inventory_rows)
+    video_adapter_rows = [
+        row for row in inventory_rows
+        if row.get("id", "").startswith("E2-08-ROUTINE-VIDEO-")
+    ]
+    video_adapter_errors = []
+    for row in video_adapter_rows:
+        evidence = row.get("exclusion_evidence", [])
+        if (
+            row.get("scope_status") != "excluded_presentation_adapter"
+            or row.get("evidence_class") != "S"
+            or not row.get("exclusion_reason")
+            or not evidence
+            or any(not (ROOT / path).is_file() for path in evidence)
+        ):
+            video_adapter_errors.append(row.get("id", row.get("symbol", "unknown")))
     report = {
         "audit": "reconstructed_pascal_routine_inventory",
-        "result": "passed" if not missing and not stale else "failed",
+        "result": "passed" if not missing and not stale and not video_adapter_errors else "failed",
         "inventory_revision": inventory.get("inventory_revision"),
         "source_units": len(SOURCE_UNITS),
         "inventory_routine_records": len(inventory_rows),
@@ -102,6 +117,9 @@ def main() -> int:
         "scope_mapping_still_required": scope_status_counts.get(
             "requires_shared_mapping_or_adapter_exclusion", 0
         ),
+        "explicit_video_presentation_adapter_exclusions": len(video_adapter_rows)
+        - len(video_adapter_errors),
+        "video_presentation_adapter_exclusion_errors": video_adapter_errors,
         "per_unit": per_unit,
         "source_sha256": hashes,
     }

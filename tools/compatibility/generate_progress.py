@@ -311,6 +311,17 @@ def main() -> None:
     inventory_correction_date = inv.get("source_inventory_correction", {}).get("date")
     branch_audit = runner.get("pascal_branch_inventory_audit", {})
     source_entries = [item for group in source.values() for item in group]
+    routine_rows = source.get("routines", [])
+    routine_scope_pending = sum(
+        1 for item in routine_rows
+        if item.get("scope_status", "requires_shared_mapping_or_adapter_exclusion")
+        == "requires_shared_mapping_or_adapter_exclusion"
+    )
+    video_adapter_exclusions = sum(
+        1 for item in routine_rows
+        if item.get("id", "").startswith("E2-08-ROUTINE-VIDEO-")
+        and item.get("scope_status") == "excluded_presentation_adapter"
+    )
     explicitly_excluded = sum(1 for item in source_entries if item.get("scope_status", "").startswith("excluded_"))
     unclassified = sum(
         1 for item in source_entries
@@ -405,6 +416,7 @@ def main() -> None:
         f"- Acceptance cases missing or invalid required evidence classes: **{len(unmapped_required_classes)}**; IDs: {', '.join(unmapped_required_classes) or 'none'}.",
         f"- Acceptance cases without an evidence classification: **{len(unclassified_acceptance)}**; IDs: {', '.join(item['id'] for item in unclassified_acceptance) or 'none'}.",
         f"- Unclassified source inventory entries: **{unclassified}**; explicitly excluded adapter/presentation entries: **{explicitly_excluded}**.",
+        f"- Pascal routine scope review: **{len(routine_rows) - routine_scope_pending}/{len(routine_rows)}** records have a scope decision; **{routine_scope_pending}** still require a shared mapping or explicit adapter exclusion. The current source-only VIDEO adapter review accounts for **{video_adapter_exclusions}** routines and does not close E2-01-AC001.",
         "- Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.",
         "",
         "## Evidence inventory",
