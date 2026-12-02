@@ -64,3 +64,4 @@ tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.out -text whitesp
 tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out -text whitespace=cr-at-eol

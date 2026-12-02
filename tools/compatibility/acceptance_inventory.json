@@ -2815,6 +2815,77 @@
           "published_tree_sha": "8149b26663284dce88186ea52d053f57ff44313e",
           "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
           "reference_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+        },
+        {
+          "id": "2026-12-02-e2-06-stat-move-inactive-slots",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::MoveStat",
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardDrawTile",
+            "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::TBoard.Stats,Tiles"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/STATMOVE.PAS",
+            "tools/pascal-compat/compare-stat-move.js",
+            "tools/pascal-compat/verify.ps1 -StatMoveOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_stat_move_capture_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out",
+            "bytes": 2417,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "BB7F731CB54CA484B644D0D4A8CC0470A2B7B1C264274574EC7FC81385D06CF2",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "direct_pascal_interventions": [
+            "Each fresh DOSBox-X session allocates IoTmpBuf, calls original WorldCreate/BoardCreate for controlled setup, installs VideoWriteText := CaptureWrite, and captures output.",
+            "The probe sets StatCount=1 and initializes stat slots 2 and 151, then calls the unmodified MoveStat with destinations inside the declared Tiles[0..61][0..26] array.",
+            "Only normalized stat/tile fields and ordered VideoWriteText coordinates, colors, and glyphs are compared; numeric pointer values are not captured.",
+            "No reconstructed Pascal gameplay routine or expected output was modified."
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 269915,
+            "sha256": "FCB77F14FAA7E74903841AF7DB7738444A78871E4124D99F0F558443FF15302A",
+            "retained": false
+          },
+          "production_verification": {
+            "cases_matched": 9,
+            "cases_total": 9,
+            "checkpoints_matched": 9,
+            "checkpoints_total": 9,
+            "fields_matched": 881,
+            "fields_total": 881,
+            "ordered_cell_write_events_matched": 170,
+            "ordered_cell_write_events_total": 170,
+            "ordered_cell_write_fields_matched": 680,
+            "ordered_cell_write_fields_total": 680,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two direct compiled-Pascal captures were byte-identical. Production matched 881/881 fields across three object-move checkpoints, three player redraw routes, and three inactive-stat scenes, including all 170 ordered draw writes. Initial differentials exposed and fixed the active StatCount guard, visible-playfield-only draw bound, and signed coordinate versus Pascal byte wrapping. E2-06-AC001 remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md",
+          "local_source_commit": "3417d70737018e0d73aaf7dc97789d20dbb95f38",
+          "local_source_tree": "14d0991febff29cf14d846af46c2d2c8edd24775",
+          "local_parent_commit": "80a8c32358cb4babe1aac5e517b47b95a3a43c50",
+          "production_engine_commit": "3417d70737018e0d73aaf7dc97789d20dbb95f38",
+          "published_revision": "84780e50143048219c48242ef2e4af7bceac0f02",
+          "published_tree_sha": "14d0991febff29cf14d846af46c2d2c8edd24775",
+          "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+          "reference_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
         }
       ],
       "supplemental_oracle_outputs": [
@@ -2855,6 +2926,16 @@
           "raw_record_separator": "0D 0A",
           "line_endings": "DOS CRLF",
           "sha256": "d46c9b0e5d6d7454dcdf8ec28871c54a704648cdfa1c5ec2aa498259b13af5a3",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out",
+          "bytes": 2417,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "BB7F731CB54CA484B644D0D4A8CC0470A2B7B1C264274574EC7FC81385D06CF2",
           "repeat_sessions": 2,
           "repeat_output_identical": true
         }
