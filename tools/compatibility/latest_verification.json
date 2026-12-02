@@ -20616,7 +20616,7 @@
         "integrated_fixture_credit": 0,
         "clean_suite_credit": false,
         "blocker_closed": false,
-        "remaining_limitation": "One controlled 50/51-byte allocation history and one 50-character TextWindow line only. Other text-window sizes, allocator/free histories, selector variants, aliases, and board cleanup routes remain in the frozen E2-06 inventory.",
+        "remaining_limitation": "One controlled 50/51-byte allocation history and one 50-character TextWindow line only. TTextWindowLine is a fixed string[50] with a 51-byte allocation request; remaining multi-line append/free lifetimes, allocator/free histories, selector variants, aliases, and board cleanup routes remain in the frozen E2-06 inventory.",
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.md",
         "published_revision": "f92cdfb3cd00a41a9551fd33adda1ac2a04673ae",
         "published_source_tree": "ebee4c205586a4799481532b0b5a750f908d659f",
