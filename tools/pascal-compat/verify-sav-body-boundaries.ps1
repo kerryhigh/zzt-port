@@ -219,8 +219,29 @@ function New-ProbeBatch([string]$Channel, [int]$ChunkIndex, [int]$FirstId, [int]
     [IO.File]::WriteAllLines($batchPath, $commands, [Text.Encoding]::ASCII)
     return [pscustomobject]@{ name = $batchName; failureMarker = $failureName }
 }
+
+function Get-AppendedLineStats([string]$Path, [long]$StartOffset) {
+    $stream = [IO.File]::Open($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+    try {
+        if ($StartOffset -gt $stream.Length) { throw "Capture file shrank before line scan: $Path" }
+        $stream.Position = $StartOffset
+        $buffer = [byte[]]::new(16384)
+        $lineCount = 0
+        while (($read = $stream.Read($buffer, 0, $buffer.Length)) -gt 0) {
+            for ($i = 0; $i -lt $read; $i++) {
+                if ($buffer[$i] -eq 10) { $lineCount++ }
+            }
+        }
+        return [pscustomobject]@{ lineCount = $lineCount; endOffset = $stream.Position }
+    } finally {
+        $stream.Dispose()
+    }
+}
+
 $captureChunkSize = 16
 $chunkCount = [int][Math]::Ceiling($cuts.Count / $captureChunkSize)
+$captureOffsets = @{ A = [long]0; B = [long]0 }
+$captureRows = @{ A = 0; B = 0 }
 for ($chunkIndex = 0; $chunkIndex -lt $chunkCount; $chunkIndex++) {
     $firstId = $chunkIndex * $captureChunkSize
     $lastId = [Math]::Min($cuts.Count - 1, $firstId + $captureChunkSize - 1)
@@ -235,15 +256,24 @@ for ($chunkIndex = 0; $chunkIndex -lt $chunkCount; $chunkIndex++) {
         $sessionResults.Add($result)
         if ($result.failed) { throw "Pascal probe batch $sessionName returned an error before completing rows $($firstId + 1)-$cumulativeRows. Stage: $stageRoot" }
         $capturePath = Join-Path $stageRoot $captureName
-        $actualRows = if (Test-Path -LiteralPath $capturePath -PathType Leaf) { [IO.File]::ReadAllLines($capturePath).Length } else { 0 }
-        if ($actualRows -lt $cumulativeRows) { throw "Pascal probe batch $sessionName captured $actualRows rows; expected at least $cumulativeRows. Stage: $stageRoot" }
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) { throw "Pascal probe batch $sessionName did not create $captureName. Stage: $stageRoot" }
+        $scan = Get-AppendedLineStats $capturePath $captureOffsets[$channel]
+        $expectedAddedRows = $cumulativeRows - $captureRows[$channel]
+        if ($scan.lineCount -ne $expectedAddedRows) {
+            throw "Pascal probe batch $sessionName added $($scan.lineCount) complete rows; expected $expectedAddedRows. Stage: $stageRoot"
+        }
+        $captureOffsets[$channel] = $scan.endOffset
+        $captureRows[$channel] = $cumulativeRows
     }
 }
 foreach ($channel in @('A', 'B')) {
     $capturePath = Join-Path $stageRoot ("CAP$channel.OUT")
     if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) { throw "Pascal capture $channel is missing. Stage: $stageRoot" }
-    $capturedRows = [IO.File]::ReadAllLines($capturePath).Length
+    $capturedRows = $captureRows[$channel]
     if ($capturedRows -ne $cuts.Count) { throw "Pascal capture $channel has $capturedRows rows; expected $($cuts.Count). Stage: $stageRoot" }
+    if ((Get-Item -LiteralPath $capturePath).Length -ne $captureOffsets[$channel]) {
+        throw "Pascal capture $channel contains an unterminated trailing row. Stage: $stageRoot"
+    }
 }
 
 $node = Get-Command node -ErrorAction Stop

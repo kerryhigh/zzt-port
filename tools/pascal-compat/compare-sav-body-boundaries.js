@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const readline = require('node:readline');
 
 const pascalAPath = process.argv[2];
 const pascalBPath = process.argv[3];
@@ -39,41 +40,41 @@ function describeField(index) {
 function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
 }
-function parseRows(filePath, label) {
-  const text = fs.readFileSync(filePath, 'ascii').trim();
-  if (!text) throw new Error(`${label} capture is empty: ${filePath}`);
-  const lines = text.split(/\r?\n/);
-  if (lines.length !== cuts.length) throw new Error(`${label} has ${lines.length} rows; expected ${cuts.length}.`);
-  return lines.map((line, rowIndex) => {
-    const values = line.trim().split(/\s+/).map(Number);
-    if (values.length !== expectedFields + 1 || values.some(value => !Number.isInteger(value))) {
-      throw new Error(`${label} line ${rowIndex + 1} has ${values.length} integers; expected ${expectedFields + 1}.`);
-    }
-    if (values[0] !== rowIndex) throw new Error(`${label} line ${rowIndex + 1} has case id ${values[0]}, expected ${rowIndex}.`);
-    return values.slice(1);
+function hashFile(filePath) {
+  return new Promise((resolve, reject) => {
+    const hash = crypto.createHash('sha256');
+    const stream = fs.createReadStream(filePath);
+    stream.on('data', chunk => hash.update(chunk));
+    stream.on('error', reject);
+    stream.on('end', () => resolve(hash.digest('hex')));
   });
 }
 
-(async () => {
-  const captureABytes = fs.readFileSync(pascalAPath);
-  const captureBBytes = fs.readFileSync(pascalBPath);
-  const captureA = parseRows(pascalAPath, 'Pascal session A');
-  const captureB = parseRows(pascalBPath, 'Pascal session B');
-  const fullSave = fs.readFileSync(fullSavePath);
-  const fixtureHashes = [];
-  for (let row = 0; row < cuts.length; row++) {
-    const name = `P${String(row).padStart(5, '0')}.SAV`;
-    const prefix = fs.readFileSync(path.join(fixtureDir, name));
-    if (prefix.length !== cuts[row] || !prefix.equals(fullSave.subarray(0, cuts[row]))) {
-      throw new Error(`${name} is not the exact ${cuts[row]}-byte source-generated .SAV prefix.`);
-    }
-    fixtureHashes.push(sha256(prefix));
-    const field = captureA[row].findIndex((value, index) => value !== captureB[row][index]);
-    if (field >= 0) {
-      throw new Error(`Fresh-session Pascal mismatch at prefix ${cuts[row]}, field ${field} (${describeField(field)}): A=${captureA[row][field]}, B=${captureB[row][field]}.`);
-    }
+function openCapture(filePath) {
+  const lines = readline.createInterface({
+    input: fs.createReadStream(filePath, { encoding: 'ascii' }),
+    crlfDelay: Infinity,
+  });
+  return { lines, iterator: lines[Symbol.asyncIterator]() };
+}
+
+async function readStateRow(capture, label, rowIndex) {
+  const result = await capture.iterator.next();
+  if (result.done) throw new Error(`${label} ended after ${rowIndex} rows; expected ${cuts.length}.`);
+  const values = result.value.trim().split(/\s+/).map(Number);
+  if (values.length !== expectedFields + 1 || values.some(value => !Number.isInteger(value))) {
+    throw new Error(`${label} line ${rowIndex + 1} has ${values.length} integers; expected ${expectedFields + 1}.`);
   }
-  if (!captureABytes.equals(captureBBytes)) throw new Error('Fresh-session Pascal capture files differ byte-for-byte.');
+  if (values[0] !== rowIndex) throw new Error(`${label} line ${rowIndex + 1} has case id ${values[0]}, expected ${rowIndex}.`);
+  return values.slice(1);
+}
+
+(async () => {
+  const [captureAHash, captureBHash] = await Promise.all([hashFile(pascalAPath), hashFile(pascalBPath)]);
+  if (captureAHash !== captureBHash) throw new Error('Fresh-session Pascal capture files differ byte-for-byte.');
+  const captureA = openCapture(pascalAPath);
+  const captureB = openCapture(pascalBPath);
+  const fullSave = fs.readFileSync(fullSavePath);
 
   const wasm = await WebAssembly.compile(fs.readFileSync(wasmPath));
   const instance = await WebAssembly.instantiate(wasm, {});
@@ -86,7 +87,21 @@ function parseRows(filePath, label) {
   let comparedBytes = 0;
   const caseResults = [];
   for (let row = 0; row < cuts.length; row++) {
-    const prefix = fs.readFileSync(path.join(fixtureDir, `P${String(row).padStart(5, '0')}.SAV`));
+    const [stateA, stateB] = await Promise.all([
+      readStateRow(captureA, 'Pascal session A', row),
+      readStateRow(captureB, 'Pascal session B', row),
+    ]);
+    const repeatedField = stateA.findIndex((value, index) => value !== stateB[index]);
+    if (repeatedField >= 0) {
+      throw new Error(`Fresh-session Pascal mismatch at prefix ${cuts[row]}, field ${repeatedField} (${describeField(repeatedField)}): A=${stateA[repeatedField]}, B=${stateB[repeatedField]}.`);
+    }
+
+    const name = `P${String(row).padStart(5, '0')}.SAV`;
+    const prefix = fs.readFileSync(path.join(fixtureDir, name));
+    if (prefix.length !== cuts[row] || !prefix.equals(fullSave.subarray(0, cuts[row]))) {
+      throw new Error(`${name} is not the exact ${cuts[row]}-byte source-generated .SAV prefix.`);
+    }
+    const fixtureHash = sha256(prefix);
     new Uint8Array(memory.buffer, input_ptr(), prefix.length).set(prefix);
     const captureRc = run_world_load_sav_header_prefix(prefix.length);
     if (captureRc !== 0) throw new Error(`Production capture wrapper failed at prefix ${cuts[row]}: ${captureRc}.`);
@@ -96,21 +111,23 @@ function parseRows(filePath, label) {
     }
     const actual = Array.from(new Int32Array(memory.buffer, output_ptr(), byteLength / 4));
     if (actual[0] !== 0) throw new Error(`Production WorldLoad returned ${actual[0]} for ${cuts[row]}-byte prefix; source accepted it.`);
-    if (captureA[row][0] !== 1) throw new Error(`Compiled Pascal WorldLoad rejected ${cuts[row]}-byte prefix.`);
-    const expected = captureA[row];
-    const fields = actual.slice(1);
-    const field = fields.findIndex((value, index) => index !== 2 && value !== expected[index]);
+    if (stateA[0] !== 1) throw new Error(`Compiled Pascal WorldLoad rejected ${cuts[row]}-byte prefix.`);
+    const field = stateA.findIndex((value, index) => index !== 2 && value !== actual[index + 1]);
     if (field >= 0) {
       const nearby = [];
       for (let near = Math.max(0, field - 2); near <= Math.min(expectedFields - 1, field + 2); near++) {
-        nearby.push({ field: describeField(near), pascal: expected[near], production: fields[near] });
+        nearby.push({ field: describeField(near), pascal: stateA[near], production: actual[near + 1] });
       }
-      throw new Error(`First Pascal/production divergence: .SAV prefix ${cuts[row]} bytes; field ${field} (${describeField(field)}); Pascal=${expected[field]}, production=${fields[field]}; nearby=${JSON.stringify(nearby)}.`);
+      throw new Error(`First Pascal/production divergence: .SAV prefix ${cuts[row]} bytes; field ${field} (${describeField(field)}); Pascal=${stateA[field]}, production=${actual[field + 1]}; nearby=${JSON.stringify(nearby)}.`);
     }
     comparedFields += expectedFields - 1;
     comparedBytes += prefix.length;
-    caseResults.push({ prefixBytes: cuts[row], sourceLoaded: true, productionResult: 0, comparableFieldsMatched: expectedFields - 1, fixtureSha256: fixtureHashes[row] });
+    caseResults.push({ prefixBytes: cuts[row], sourceLoaded: true, productionResult: 0, comparableFieldsMatched: expectedFields - 1, fixtureSha256: fixtureHash });
   }
+  const [tailA, tailB] = await Promise.all([captureA.iterator.next(), captureB.iterator.next()]);
+  if (!tailA.done || !tailB.done) throw new Error(`Pascal capture contains more than ${cuts.length} rows.`);
+  captureA.lines.close();
+  captureB.lines.close();
 
   const summary = {
     scenario: 'supplemental E2-02 .SAV body-prefix WorldLoad differential',
@@ -131,7 +148,7 @@ function parseRows(filePath, label) {
     comparableFieldsTotal: cuts.length * (expectedFields - 1),
     excludedField: 'World.BoardLen[0] private internal board-buffer length (source and production may retain different in-memory buffer lengths at an absent record boundary)',
     prefixBytesVerified: comparedBytes,
-    pascalFreshSessionCaptureSha256: sha256(captureABytes),
+    pascalFreshSessionCaptureSha256: captureAHash,
     pascalFreshSessionCapturesIdentical: true,
     unexplainedDifferences: 0,
     caseResults,
