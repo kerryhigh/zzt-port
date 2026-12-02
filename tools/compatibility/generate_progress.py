@@ -201,6 +201,45 @@ def main() -> None:
     ) or "none"
     body_prefix_sessions = sum(item.get("dosbox_x_sessions", 0) for item in passing_body_prefix_shards)
     body_prefix_unexplained = sum(item.get("unexplained_differences", 0) for item in passing_body_prefix_shards)
+    zzt_file_prefix_sweep = serialization_manifest.get("zzt_file_prefix_sweep", {})
+    zzt_prefix_shards = zzt_file_prefix_sweep.get("verified_shards", [])
+    passing_zzt_prefix_shards = []
+    covered_zzt_prefixes: set[int] = set()
+    for shard in zzt_prefix_shards:
+        prefix_range = shard.get("prefix_range", {})
+        first = prefix_range.get("first_bytes")
+        last = prefix_range.get("last_bytes")
+        count = shard.get("cases_total", 0)
+        complete = (
+            shard.get("result") == "passed"
+            and shard.get("evidence_class") == "D+DP"
+            and isinstance(first, int)
+            and isinstance(last, int)
+            and first >= 0
+            and last >= first
+            and count == last - first + 1
+            and shard.get("cases_matched") == count
+            and shard.get("comparable_fields_matched") == shard.get("comparable_fields_total")
+            and shard.get("pascal_captures_identical_across_fresh_sessions") is True
+            and shard.get("unexplained_differences") == 0
+        )
+        if not complete:
+            continue
+        current_range = set(range(first, last + 1))
+        if covered_zzt_prefixes.intersection(current_range):
+            raise ValueError(f"Overlapping completed .ZZT file-prefix shard at {first}..{last}")
+        covered_zzt_prefixes.update(current_range)
+        passing_zzt_prefix_shards.append(shard)
+    zzt_prefix_cases_required = zzt_file_prefix_sweep.get("required_prefix_count", 0)
+    zzt_prefix_cases_verified = len(covered_zzt_prefixes)
+    zzt_prefix_fields_matched = sum(item.get("comparable_fields_matched", 0) for item in passing_zzt_prefix_shards)
+    zzt_prefix_fields_total = sum(item.get("comparable_fields_total", 0) for item in passing_zzt_prefix_shards)
+    zzt_prefix_ranges_display = ", ".join(
+        f"{item['prefix_range']['first_bytes']}–{item['prefix_range']['last_bytes']}"
+        for item in passing_zzt_prefix_shards
+    ) or "none"
+    zzt_prefix_sessions = sum(item.get("dosbox_x_sessions", 0) for item in passing_zzt_prefix_shards)
+    zzt_prefix_unexplained = sum(item.get("unexplained_differences", 0) for item in passing_zzt_prefix_shards)
     by_blocker: defaultdict[str, list[dict]] = defaultdict(list)
     acceptance_status_by_id = {
         item["id"]: item["status"] for item in inv["acceptance_cases"]
@@ -327,6 +366,25 @@ def main() -> None:
                     f"({prefix_range.get('first_bytes', '?')}–{prefix_range.get('last_bytes', '?')})"
                 ),
                 "source_revision": latest_body_prefix_shard.get("source_revision"),
+            }
+    zzt_file_prefix_shards = serialization_manifest.get("zzt_file_prefix_sweep", {}).get("verified_shards", [])
+    if zzt_file_prefix_shards:
+        latest_zzt_prefix_shard = max(
+            zzt_file_prefix_shards,
+            key=lambda item: (
+                item.get("date", ""),
+                item.get("prefix_range", {}).get("last_bytes", -1),
+            ),
+        )
+        if latest_zzt_prefix_shard.get("date", "") >= latest_focused_run.get("date", ""):
+            prefix_range = latest_zzt_prefix_shard.get("prefix_range", {})
+            latest_focused_run = {
+                "date": latest_zzt_prefix_shard.get("date"),
+                "routine": (
+                    ".ZZT file-prefix WorldLoad direct-Pascal differential "
+                    f"({prefix_range.get('first_bytes', '?')}–{prefix_range.get('last_bytes', '?')})"
+                ),
+                "source_revision": latest_zzt_prefix_shard.get("source_revision"),
             }
     clean_runs = runner.get("clean_verification_runs", [])
     latest_clean_run = clean_runs[-1] if clean_runs else {}
@@ -588,6 +646,7 @@ def main() -> None:
         f"- Unclassified source inventory entries: **{unclassified}**; explicitly excluded adapter/presentation entries: **{explicitly_excluded}**.",
         f"- Frozen serialized-field source map: **{field_audit_summary.get('frozen_field_rows', 'not generated')}/{inv.get('summary', {}).get('serialized_fields', 'not recorded')}** field rows mapped; **{field_audit_summary.get('rows_with_valid_sample_file_fixture', 'not recorded')}** rows link to compiled-Pascal sample files and direct byte comparisons, while {field_audit_classes.get('runtime_only', 0)} runtime-only rows and {field_audit_classes.get('runtime_only_pointer_to_serialized_payload', 0)} pointer-container row are explicitly classified. Sample mapping does not satisfy the per-field boundary matrix or close acceptance cases. See [`serialization_field_audit.json`](tools/compatibility/serialization_field_audit.json) and [field-map evidence](tools/compatibility/evidence/2026-12-02-e2-02-serialized-field-map.md).",
         f"- Direct `.SAV` body-prefix WorldLoad matrix: **{body_prefix_cases_verified:,}/{body_prefix_cases_required:,}** strict prefixes verified in non-overlapping consecutive shards ({body_prefix_ranges_display}); **{body_prefix_fields_matched:,}/{body_prefix_fields_total:,}** comparable state fields matched across {body_prefix_sessions} DOSBox-X sessions, excluding the documented private board-buffer length; unexplained differences: {body_prefix_unexplained}; remaining prefixes: **{max(0, body_prefix_cases_required - body_prefix_cases_verified):,}**. These are supplemental shard results, not clean-suite or acceptance-closure credit. See [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json).",
+        f"- Direct `.ZZT` file-prefix WorldLoad matrix: **{zzt_prefix_cases_verified:,}/{zzt_prefix_cases_required:,}** strict prefixes verified in non-overlapping consecutive shards ({zzt_prefix_ranges_display}); **{zzt_prefix_fields_matched:,}/{zzt_prefix_fields_total:,}** comparable state fields matched across {zzt_prefix_sessions} DOSBox-X sessions, excluding the documented private board-buffer length; unexplained differences: {zzt_prefix_unexplained}; remaining prefixes: **{max(0, zzt_prefix_cases_required - zzt_prefix_cases_verified):,}**. This is supplemental D/DP coverage with no clean-suite or acceptance-closure credit. See [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json).",
         f"- Pascal routine scope review: **{len(routine_rows) - routine_scope_pending}/{len(routine_rows)}** records have a scope decision; **{routine_scope_pending}** still require a shared mapping or explicit adapter exclusion. Current recorded subsets: **{video_adapter_exclusions}** VIDEO presentation adapters, **{input_adapter_exclusions}** platform input adapters, and **{input_update_mapped}** captured shared `InputUpdate` mapping; E2-01-AC001 remains open.",
         "- Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.",
         "",
