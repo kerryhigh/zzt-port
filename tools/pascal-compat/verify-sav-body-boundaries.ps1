@@ -66,7 +66,7 @@ function New-DosboxConfig([string]$Name, [string[]]$Commands, [string]$DoneMarke
     return (Resolve-Path -LiteralPath $configPath).Path
 }
 
-function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$DoneMarker, [string]$CaptureName = '', [int]$ExpectedRows = 0, [int]$TimeoutMs = 300000) {
+function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$DoneMarker, [string]$CaptureName = '', [int]$ExpectedRows = 0, [int]$TimeoutMs = 300000, [string]$FailureMarker = '') {
     $markerPath = Join-Path $stageRoot $DoneMarker
     Remove-Item -LiteralPath $markerPath -Force -ErrorAction SilentlyContinue
     $configPath = New-DosboxConfig $Name $Commands $DoneMarker
@@ -77,9 +77,12 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$DoneM
     $deadline = [DateTime]::UtcNow.AddMilliseconds($TimeoutMs)
     $markerObserved = $false
     $captureComplete = $false
+    $probeFailed = $false
     $capturePath = if ($CaptureName) { Join-Path $stageRoot $CaptureName } else { $null }
+    $failurePath = if ($FailureMarker) { Join-Path $stageRoot $FailureMarker } else { $null }
     while ([DateTime]::UtcNow -lt $deadline) {
         if (Test-Path -LiteralPath $markerPath -PathType Leaf) { $markerObserved = $true; break }
+        if ($failurePath -and (Test-Path -LiteralPath $failurePath -PathType Leaf)) { $probeFailed = $true; break }
         if ($capturePath -and (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
             try {
                 if ([IO.File]::ReadAllLines($capturePath).Length -ge $ExpectedRows) { $captureComplete = $true; break }
@@ -90,7 +93,7 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$DoneM
         if ($process.HasExited) { break }
         Start-Sleep -Milliseconds 100
     }
-    if (-not $markerObserved -and -not $captureComplete) {
+    if (-not $markerObserved -and -not $captureComplete -and -not $probeFailed) {
         if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
         throw "DOSBox-X did not complete $Name (marker $DoneMarker; capture rows $ExpectedRows). Staged inputs and logs are in $stageRoot."
     }
@@ -104,7 +107,7 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$DoneM
     }
     $exitCode = $null
     if ($process.HasExited) { try { $exitCode = $process.ExitCode } catch { $exitCode = $null } }
-    return [pscustomobject]@{ name = $Name; marker = $DoneMarker; markerObserved = $markerObserved; captureComplete = $captureComplete; captureRows = $ExpectedRows; stoppedAfterCaptureOrMarker = $stoppedAfterCompletion; processExitCode = $exitCode }
+    return [pscustomobject]@{ name = $Name; marker = $DoneMarker; markerObserved = $markerObserved; captureComplete = $captureComplete; captureRows = $ExpectedRows; failed = $probeFailed; failureMarker = $FailureMarker; stoppedAfterCaptureOrMarker = $stoppedAfterCompletion; processExitCode = $exitCode }
 }
 
 $cuts = @(512, 513, 514, 515, 1648, 1649, 1650, 26464)
@@ -174,30 +177,50 @@ for ($id = 0; $id -lt $cuts.Count; $id++) {
 [IO.File]::WriteAllText((Join-Path $stageRoot 'CAPA.OUT'), '', [Text.Encoding]::ASCII)
 [IO.File]::WriteAllText((Join-Path $stageRoot 'CAPB.OUT'), '', [Text.Encoding]::ASCII)
 
-function New-ProbeBatch([string]$Channel) {
-    $batchPath = Join-Path $stageRoot ('RUN' + $Channel + '.BAT')
+function New-ProbeBatch([string]$Channel, [int]$ChunkIndex, [int]$FirstId, [int]$LastId) {
+    $suffix = $ChunkIndex.ToString('D2')
+    $batchName = 'RUN' + $Channel + $suffix + '.BAT'
+    $failureName = 'FAIL' + $Channel + $suffix + '.OUT'
+    $batchPath = Join-Path $stageRoot $batchName
     $commands = [Collections.Generic.List[string]]::new()
     $commands.Add('@ECHO OFF')
-    for ($id = 0; $id -lt $cuts.Count; $id++) {
+    for ($id = $FirstId; $id -le $LastId; $id++) {
         $base = 'P' + $id.ToString('D5')
         $commands.Add("BIN\SAVBODY.EXE $base $Channel")
         $commands.Add('IF ERRORLEVEL 1 GOTO FAILED')
     }
     $commands.Add('GOTO DONE')
     $commands.Add(':FAILED')
-    $commands.Add("ECHO probe failed>>FAIL$Channel.OUT")
+    $commands.Add("ECHO probe failed>>$failureName")
     $commands.Add(':DONE')
     [IO.File]::WriteAllLines($batchPath, $commands, [Text.Encoding]::ASCII)
+    return [pscustomobject]@{ name = $batchName; failureMarker = $failureName }
 }
-New-ProbeBatch 'A'
-New-ProbeBatch 'B'
-$sessionResults.Add((Invoke-DosboxSession 'PROBES-A' @('RUNA.BAT') 'PROBA.DON' 'CAPA.OUT' $cuts.Count))
-$sessionResults.Add((Invoke-DosboxSession 'PROBES-B' @('RUNB.BAT') 'PROBB.DON' 'CAPB.OUT' $cuts.Count))
+$captureChunkSize = 16
+$chunkCount = [int][Math]::Ceiling($cuts.Count / $captureChunkSize)
+for ($chunkIndex = 0; $chunkIndex -lt $chunkCount; $chunkIndex++) {
+    $firstId = $chunkIndex * $captureChunkSize
+    $lastId = [Math]::Min($cuts.Count - 1, $firstId + $captureChunkSize - 1)
+    $cumulativeRows = $lastId + 1
+    $suffix = $chunkIndex.ToString('D2')
+    foreach ($channel in @('A', 'B')) {
+        $batch = New-ProbeBatch $channel $chunkIndex $firstId $lastId
+        $doneMarker = 'DONE' + $channel + $suffix + '.DON'
+        $captureName = 'CAP' + $channel + '.OUT'
+        $sessionName = 'PROBES-' + $channel + '-' + $suffix
+        $result = Invoke-DosboxSession $sessionName @($batch.name) $doneMarker $captureName $cumulativeRows 60000 $batch.failureMarker
+        $sessionResults.Add($result)
+        if ($result.failed) { throw "Pascal probe batch $sessionName returned an error before completing rows $($firstId + 1)-$cumulativeRows. Stage: $stageRoot" }
+        $capturePath = Join-Path $stageRoot $captureName
+        $actualRows = if (Test-Path -LiteralPath $capturePath -PathType Leaf) { [IO.File]::ReadAllLines($capturePath).Length } else { 0 }
+        if ($actualRows -lt $cumulativeRows) { throw "Pascal probe batch $sessionName captured $actualRows rows; expected at least $cumulativeRows. Stage: $stageRoot" }
+    }
+}
 foreach ($channel in @('A', 'B')) {
     $capturePath = Join-Path $stageRoot ("CAP$channel.OUT")
     if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) { throw "Pascal capture $channel is missing. Stage: $stageRoot" }
-    if ((Get-Item -LiteralPath $capturePath).Length -eq 0) { throw "Pascal capture $channel is empty. Stage: $stageRoot" }
-    if (Test-Path -LiteralPath (Join-Path $stageRoot "FAIL$channel.OUT")) { throw "Pascal batch $channel stopped early. Stage: $stageRoot" }
+    $capturedRows = [IO.File]::ReadAllLines($capturePath).Length
+    if ($capturedRows -ne $cuts.Count) { throw "Pascal capture $channel has $capturedRows rows; expected $($cuts.Count). Stage: $stageRoot" }
 }
 
 $node = Get-Command node -ErrorAction Stop
