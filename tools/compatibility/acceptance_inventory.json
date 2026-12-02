@@ -2189,7 +2189,9 @@
         "tools/serializer-compat/world_roundtrip.c::run_zero_length_board_reopen_alias",
         "tools/serializer-compat/verify.ps1",
         "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.md",
-        "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.out"
       ],
       "oracle_output": null,
       "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: the existing BoardPrepare probe was expanded with a zero-length script alias cleanup through the actual caller; the surviving script byte and replacement allocation matched production after two repeatable Pascal sessions (67/67 fields; runtime exit 0). Other E2-06 allocation/free histories and editor/cleanup paths remain open.",
@@ -2734,6 +2736,85 @@
           "published_tree_sha": "5d0ccbabc4c38618f08f5aa696c347132504473c",
           "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
           "reference_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+        },
+        {
+          "id": "2026-12-02-e2-06-board-zero-close-boardchange",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat,BoardCreate,BoardClose,BoardOpen,BoardChange"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/include/zoo.h::zoo_world.board_zero_data_group",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add,zoo_board_create,zoo_board_change",
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close_internal,zoo_board_open"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/ZCLSALI.PAS",
+            "tools/pascal-compat/compare-pascal-zero-close-alias.js",
+            "tools/pascal-compat/verify.ps1 -BoardZeroAliasOnly",
+            "tools/serializer-compat/world_roundtrip.c::run_zero_length_board_reopen_alias",
+            "tools/serializer-compat/verify.ps1",
+            "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.md",
+            "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.out"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.out",
+            "bytes": 134,
+            "line_count": 7,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "d46c9b0e5d6d7454dcdf8ec28871c54a704648cdfa1c5ec2aa498259b13af5a3",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "rows": [
+              "created 1 0 1",
+              "closed 1 0 1",
+              "opened 1 0 1",
+              "clone 2 0 1 0 1 0",
+              "reopened 2 0 1 0 1 0",
+              "switch0 0 2 0 1 0 1 0",
+              "switch0back 0 2 0 1 0 1 0"
+            ]
+          },
+          "direct_pascal_interventions": [
+            "Each fresh process allocates IoTmpBuf, installs quiet VideoWriteText, and calls WorldCreate.",
+            "The probe creates a zero-length Data alias on board 0 and an empty board 1, then calls original BoardChange three times through boards 1 -> 0 -> 1 -> 0.",
+            "The output captures DataLen, Data nullness, and logical alias equality after two actual transitions.",
+            "No numeric host pointers are compared and no reconstructed gameplay routine or behavior was modified."
+          ],
+          "production_capture": {
+            "path": "build/serializer-compatibility/world_roundtrip.wasm",
+            "bytes": 53045,
+            "sha256": "8af88317e4a0d99f31efa4511b9bde6c3441af3363f786be79fd01cf0d7ccaa2",
+            "retained": false
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "checkpoints_matched": 7,
+            "checkpoints_total": 7,
+            "board_change_calls": 3,
+            "fields_matched": 35,
+            "fields_total": 35,
+            "direct_differential_comparisons": 1,
+            "serializer_suite_exit_code": 0,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two fresh direct-Pascal captures were byte-identical. The original zero-length alias remained non-null and shared through board 1 -> 0 -> 1 -> 0; production matched 35/35 fields over seven checkpoints. Serializer and focused runtime suites exited 0. AC001 remains partial; no clean-suite, E2-10, or blocker-closure credit.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.md",
+          "local_source_commit": "cf99d2632a33c0b287c00c994e3c6370201cda2d",
+          "local_source_tree": "8149b26663284dce88186ea52d053f57ff44313e",
+          "local_parent_commit": "29aea189e8531120e334316a5eadea3e58dec70f",
+          "production_engine_commit": "df49eee55a0a2af17267df39b5898081221de63d",
+          "published_revision": "99546f753e0616bd4b97463ef74a2fdfc3147a7c",
+          "published_tree_sha": "8149b26663284dce88186ea52d053f57ff44313e",
+          "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+          "reference_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
         }
       ],
       "supplemental_oracle_outputs": [
@@ -2764,6 +2845,16 @@
           "raw_record_separator": "0D 0A",
           "line_endings": "DOS CRLF",
           "sha256": "9b4f95ce19283297ffbc374652209cc349dad5590daffc8c2949fb75c2ab2158",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.out",
+          "bytes": 134,
+          "line_count": 7,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "d46c9b0e5d6d7454dcdf8ec28871c54a704648cdfa1c5ec2aa498259b13af5a3",
           "repeat_sessions": 2,
           "repeat_output_identical": true
         }
