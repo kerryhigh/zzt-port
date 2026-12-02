@@ -8162,6 +8162,95 @@ static int append_stat_remove_inactive_reuse_case(int16_t **out, int16_t case_id
 	return 0;
 }
 
+static int append_stat_remove_inactive_alias_case(int16_t **out, int16_t case_id,
+	int16_t stat_id, int16_t tile_x, int16_t tile_y) {
+	static char replacement = 'R';
+	int16_t *cursor = *out;
+	int16_t removed_stat_count, removed_tick, removed_data_len, removed_data_present;
+	int16_t removed_data_byte;
+	uint32_t data_offset = 0;
+	zoo_stat template;
+	char *data;
+	int index;
+
+	reset_movement_state("");
+	zoo_board_create(&state);
+	state.board.stat_count = 1;
+	memset(&state.board.stats[1], 0, sizeof(zoo_stat));
+	state.board.stats[1].x = 10;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].follower = 3;
+	state.board.stats[1].leader = 2;
+	memset(&state.board.stats[stat_id], 0, sizeof(zoo_stat));
+	state.board.stats[stat_id].x = tile_x;
+	state.board.stats[stat_id].y = tile_y;
+	state.board.stats[stat_id].under.element = ZOO_E_EMPTY;
+	state.board.stats[stat_id].under.color = 0x70;
+	state.board.stats[stat_id].data_pos = 1;
+	state.board.stats[stat_id].data_len = 1;
+	data = zoo_board_data_heap_alloc(&state.board, 1, &data_offset);
+	if (data == NULL) return 1;
+	*data = 'Q';
+	state.board.stats[stat_id].data = data;
+	state.board.stats[stat_id].data_in_heap = true;
+	state.board.stats[stat_id].data_heap_offset = data_offset;
+	state.board.stats[1].data = data;
+	state.board.stats[1].data_len = 1;
+	state.board.stats[1].data_in_heap = true;
+	state.board.stats[1].data_heap_offset = data_offset;
+	zoo_board_data_heap_mark_allocated(&state.board, data_offset, 1);
+	state.board.tiles[tile_x][tile_y].element = ZOO_E_OBJECT;
+	state.board.tiles[tile_x][tile_y].color = 0x2B;
+	state.board.tiles[10][10].element = ZOO_E_EMPTY;
+	state.board.tiles[10][10].color = 0x07;
+	state.current_stat_tick = 4;
+	video_write_count = 0;
+	stat_move_cell_event_count = 0;
+	stat_move_cell_event_overflow = 0;
+	stat_move_cell_capture_enabled = 1;
+	zoo_stat_remove(&state, stat_id);
+	removed_stat_count = state.board.stat_count;
+	removed_tick = state.current_stat_tick;
+	removed_data_len = state.board.stats[stat_id].data_len;
+	removed_data_present = state.board.stats[stat_id].data != NULL ? 1 : 0;
+	removed_data_byte = (uint8_t) state.board.stats[stat_id].data[0];
+	memset(&template, 0, sizeof(template));
+	template.data = &replacement;
+	template.data_len = 1;
+	zoo_stat_add(&state, 10, 10, ZOO_E_OBJECT, 0x2A, 4, &template);
+	stat_move_cell_capture_enabled = 0;
+	if (state.board.stats[1].data == NULL || stat_move_cell_event_overflow) return 2;
+	if (cursor + 18 + stat_move_cell_event_count * 4
+		> oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_CAPACITY) return 3;
+	*cursor++ = case_id;
+	*cursor++ = stat_id;
+	*cursor++ = removed_stat_count;
+	*cursor++ = removed_tick;
+	*cursor++ = removed_data_len;
+	*cursor++ = removed_data_present;
+	*cursor++ = removed_data_byte;
+	*cursor++ = state.board.stat_count;
+	*cursor++ = state.board.stats[1].data_len;
+	*cursor++ = state.board.stats[1].data != NULL ? 1 : 0;
+	*cursor++ = (uint8_t) state.board.stats[1].data[0];
+	*cursor++ = state.board.stats[stat_id].data == state.board.stats[1].data ? 1 : 0;
+	*cursor++ = state.board.tiles[tile_x][tile_y].element;
+	*cursor++ = state.board.tiles[tile_x][tile_y].color;
+	*cursor++ = state.board.tiles[10][10].element;
+	*cursor++ = state.board.tiles[10][10].color;
+	*cursor++ = (int16_t) video_write_count;
+	*cursor++ = (int16_t) stat_move_cell_event_count;
+	for (index = 0; index < stat_move_cell_event_count; index++) {
+		int offset = index * 4;
+		*cursor++ = stat_move_cell_events[offset];
+		*cursor++ = stat_move_cell_events[offset + 1];
+		*cursor++ = stat_move_cell_events[offset + 2];
+		*cursor++ = stat_move_cell_events[offset + 3];
+	}
+	*out = cursor;
+	return 0;
+}
+
 int32_t run_oop_stat_move_capture_checks(void) {
 	static char script[] = "X";
 	int16_t *out = oop_stat_move_outputs;
@@ -8215,6 +8304,10 @@ int32_t run_oop_stat_move_capture_checks(void) {
 	*out++ = 1;
 	if (append_stat_remove_inactive_reuse_case(&out, 1, ZOO_MAX_STAT + 1,
 		ZOO_BOARD_WIDTH + 1, ZOO_BOARD_HEIGHT + 1) != 0) return 11;
+	*out++ = -809;
+	*out++ = 1;
+	if (append_stat_remove_inactive_alias_case(&out, 1, ZOO_MAX_STAT + 1,
+		ZOO_BOARD_WIDTH + 1, ZOO_BOARD_HEIGHT + 1) != 0) return 12;
 	if (out > oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_CAPACITY) return 5;
 	oop_stat_move_output_count_value = (int) (out - oop_stat_move_outputs);
 	return 0;

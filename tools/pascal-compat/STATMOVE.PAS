@@ -277,6 +277,80 @@ procedure RunInactiveStatRemoveReuse(var output: text; caseId, statId, tileX, ti
 				Write(output, ' ', MoveCellWrites[index].X, ' ', MoveCellWrites[index].Y,
 					' ', MoveCellWrites[index].Color, ' ', MoveCellWrites[index].Character);
 	end;
+
+procedure RunInactiveStatRemoveAlias(var output: text; caseId, statId, tileX, tileY: integer);
+	var
+		index: integer;
+		removedStatCount, removedTick, removedDataLen, removedDataPresent: integer;
+		removedDataByte, reusedBlock: integer;
+		template: TStat;
+		replacement: string[1];
+	begin
+		WorldCreate;
+		BoardCreate;
+		Board.StatCount := 1;
+		FillChar(Board.Stats[1], SizeOf(TStat), 0);
+		Board.Stats[1].X := 10;
+		Board.Stats[1].Y := 10;
+		Board.Stats[1].Follower := 3;
+		Board.Stats[1].Leader := 2;
+		FillChar(Board.Stats[statId], SizeOf(TStat), 0);
+		with Board.Stats[statId] do begin
+			X := tileX;
+			Y := tileY;
+			Under.Element := E_EMPTY;
+			Under.Color := $70;
+			DataPos := 1;
+			GetMem(Data, 1);
+			if Data = nil then Halt(14);
+			dataPtr := Data;
+			dataChar := 'Q';
+			Move(dataChar, dataPtr^, 1);
+			DataLen := 1;
+		end;
+		Board.Stats[1].Data := Board.Stats[statId].Data;
+		Board.Stats[1].DataLen := 1;
+		Board.Tiles[tileX][tileY].Element := E_OBJECT;
+		Board.Tiles[tileX][tileY].Color := $2B;
+		Board.Tiles[10][10].Element := E_EMPTY;
+		Board.Tiles[10][10].Color := $07;
+		CurrentStatTicked := 4;
+		MoveDrawCount := 0;
+		MoveCellWriteCount := 0;
+		MoveCellWriteOverflow := false;
+		MoveCellCaptureEnabled := true;
+		RemoveStat(statId);
+		removedStatCount := Board.StatCount;
+		removedTick := CurrentStatTicked;
+		removedDataLen := Board.Stats[statId].DataLen;
+		removedDataPresent := Ord(Board.Stats[statId].Data <> nil);
+		dataPtr := Board.Stats[statId].Data;
+		Move(dataPtr^, dataChar, 1);
+		removedDataByte := Ord(dataChar);
+		FillChar(template, SizeOf(TStat), 0);
+		replacement[0] := Chr(1);
+		replacement[1] := 'R';
+		template.Data := @replacement[1];
+		template.DataLen := 1;
+		AddStat(10, 10, E_OBJECT, $2A, 4, template);
+		MoveCellCaptureEnabled := false;
+		if Board.Stats[1].Data = nil then Halt(15);
+		dataPtr := Board.Stats[1].Data;
+		Move(dataPtr^, dataChar, 1);
+		reusedBlock := Ord(Board.Stats[statId].Data = Board.Stats[1].Data);
+		if MoveCellWriteOverflow then Halt(16);
+		Write(output, ' ', caseId, ' ', statId, ' ', removedStatCount,
+			' ', removedTick, ' ', removedDataLen, ' ', removedDataPresent,
+			' ', removedDataByte, ' ', Board.StatCount, ' ', Board.Stats[1].DataLen,
+			' ', Ord(Board.Stats[1].Data <> nil), ' ', Ord(dataChar), ' ', reusedBlock,
+			' ', Board.Tiles[tileX][tileY].Element, ' ', Board.Tiles[tileX][tileY].Color,
+			' ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color,
+			' ', MoveDrawCount, ' ', MoveCellWriteCount);
+		for index := 1 to MoveCellWriteCount do
+			if index <= MoveWriteCapacity then
+				Write(output, ' ', MoveCellWrites[index].X, ' ', MoveCellWrites[index].Y,
+					' ', MoveCellWrites[index].Color, ' ', MoveCellWrites[index].Character);
+	end;
 begin
 	New(IoTmpBuf);
 	MoveCellCaptureEnabled := false;
@@ -331,6 +405,8 @@ begin
 	RunInactiveStatRemove(output, 2, 151, 61, 26);
 	Write(output, ' -808 1');
 	RunInactiveStatRemoveReuse(output, 1, 151, 61, 26);
+	Write(output, ' -809 1');
+	RunInactiveStatRemoveAlias(output, 1, 151, 61, 26);
 	if MoveCellWriteOverflow then Halt(8);
 	WriteLn(output);
 	Close(output);

@@ -141,6 +141,36 @@ for (let scenario = 1; scenario <= inactiveRemoveReuseCount; scenario++) {
   }
   cursor += 17 + eventCount * 4;
 }
+if (firstPascal[cursor++] !== -809) {
+  throw new Error('Missing inactive RemoveStat/active-alias compatibility marker');
+}
+const inactiveRemoveAliasCount = firstPascal[cursor++];
+if (inactiveRemoveAliasCount !== 1) throw new Error('Expected one inactive RemoveStat/active-alias case');
+names.push('inactive RemoveStat/active-alias marker', 'inactive RemoveStat/active-alias case count');
+const inactiveRemoveAliasFields = [
+  'case id', 'stat id', 'stat count after remove', 'tick after remove',
+  'removed slot data length', 'removed slot data present', 'retained aliased byte after remove',
+  'stat count after replacement AddStat', 'replacement data length',
+  'replacement data present', 'replacement script byte',
+  'freed block reused despite active alias',
+  'restored fringe tile element', 'restored fringe tile color',
+  'replacement tile element', 'replacement tile color',
+  'draw callback count', 'ordered cell-write count',
+];
+for (let scenario = 1; scenario <= inactiveRemoveAliasCount; scenario++) {
+  for (const field of inactiveRemoveAliasFields) names.push('inactive RemoveStat/active-alias ' + scenario + ' ' + field);
+  const eventCount = firstPascal[cursor + 17];
+  if (!Number.isInteger(eventCount) || eventCount < 0 || cursor + 18 + eventCount * 4 > firstPascal.length) {
+    throw new Error('Malformed inactive RemoveStat/active-alias draw list');
+  }
+  for (let event = 0; event < eventCount; event++) {
+    names.push('inactive RemoveStat/active-alias ' + scenario + ' draw ' + (event + 1) + ' x');
+    names.push('inactive RemoveStat/active-alias ' + scenario + ' draw ' + (event + 1) + ' y');
+    names.push('inactive RemoveStat/active-alias ' + scenario + ' draw ' + (event + 1) + ' color');
+    names.push('inactive RemoveStat/active-alias ' + scenario + ' draw ' + (event + 1) + ' character');
+  }
+  cursor += 18 + eventCount * 4;
+}
 if (cursor !== firstPascal.length) {
   throw new Error('Unexpected trailing stat capture fields: parsed ' + cursor + ' of ' + firstPascal.length);
 }
@@ -205,4 +235,4 @@ if (outputCount !== firstPascal.length) {
     + ' production=' + (production[index] ?? '<end>'));
 }
 console.log('Direct Pascal/production stat comparison matched ' + outputCount + ' fields, including MoveStat redraw and inactive-slot paths plus inactive-slot RemoveStat.');
-console.log('Coverage: object movement across empty/nonempty tiles; player movement with darkness/torch redraw; allocated inactive stat slots; legal outer tile-array fringe; inactive-slot removal at IDs 2 and 151, including fringe tile (61,26), stat links, tick index, tile restoration, non-empty script release, next-AddStat block reuse, and ordered draw writes.');
+console.log('Coverage: object movement across empty/nonempty tiles; player movement with darkness/torch redraw; allocated inactive stat slots; legal outer tile-array fringe; inactive-slot removal at IDs 2 and 151, including fringe tile (61,26), stat links, tick index, tile restoration, non-empty script release, immediate AddStat block reuse, preservation of a block shared with an active stat, and ordered draw writes.');

@@ -69,3 +69,4 @@ tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.out -text whit
 tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-alias-retain.out -text whitespace=cr-at-eol
