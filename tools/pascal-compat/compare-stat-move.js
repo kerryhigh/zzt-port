@@ -82,8 +82,37 @@ for (let scenario = 1; scenario <= inactiveCaseCount; scenario++) {
   }
   cursor += 26 + eventCount * 4;
 }
+if (firstPascal[cursor++] !== -707) {
+  throw new Error('Missing inactive RemoveStat compatibility marker');
+}
+const inactiveRemoveCount = firstPascal[cursor++];
+if (inactiveRemoveCount !== 1) throw new Error('Expected one inactive RemoveStat case');
+names.push('inactive RemoveStat marker', 'inactive RemoveStat case count');
+const inactiveRemoveFields = [
+  'case id', 'stat id', 'stat count', 'current stat tick',
+  'active stat follower', 'active stat leader',
+  'removed slot x', 'removed slot y', 'removed slot step x', 'removed slot step y',
+  'removed slot cycle', 'removed slot follower', 'removed slot leader',
+  'removed slot under element', 'removed slot under color',
+  'removed slot data position', 'removed slot data length', 'removed slot data present',
+  'restored tile element', 'restored tile color', 'draw callback count', 'ordered cell-write count',
+];
+for (let scenario = 1; scenario <= inactiveRemoveCount; scenario++) {
+  for (const field of inactiveRemoveFields) names.push('inactive RemoveStat ' + scenario + ' ' + field);
+  const eventCount = firstPascal[cursor + 21];
+  if (!Number.isInteger(eventCount) || eventCount < 0 || cursor + 22 + eventCount * 4 > firstPascal.length) {
+    throw new Error('Malformed inactive RemoveStat draw list');
+  }
+  for (let event = 0; event < eventCount; event++) {
+    names.push('inactive RemoveStat ' + scenario + ' draw ' + (event + 1) + ' x');
+    names.push('inactive RemoveStat ' + scenario + ' draw ' + (event + 1) + ' y');
+    names.push('inactive RemoveStat ' + scenario + ' draw ' + (event + 1) + ' color');
+    names.push('inactive RemoveStat ' + scenario + ' draw ' + (event + 1) + ' character');
+  }
+  cursor += 22 + eventCount * 4;
+}
 if (cursor !== firstPascal.length) {
-  throw new Error('Unexpected trailing MoveStat capture fields: parsed ' + cursor + ' of ' + firstPascal.length);
+  throw new Error('Unexpected trailing stat capture fields: parsed ' + cursor + ' of ' + firstPascal.length);
 }
 
 const module = new WebAssembly.Module(fs.readFileSync(wasmPath));
@@ -124,11 +153,8 @@ const result = instance.exports.run_oop_stat_move_capture_checks();
 if (result !== 0) throw new Error('Production MoveStat scenario returned ' + result);
 const ptr = instance.exports.oop_stat_move_output_ptr() >>> 0;
 const outputCount = instance.exports.oop_stat_move_output_count() >>> 0;
-if (outputCount !== firstPascal.length) {
-  throw new Error('MoveStat output length differs: Pascal=' + firstPascal.length + ' production=' + outputCount);
-}
 const production = new Int16Array(instance.exports.memory.buffer, ptr, outputCount);
-for (let index = 0; index < firstPascal.length; index++) {
+for (let index = 0; index < Math.min(firstPascal.length, outputCount); index++) {
   if (firstPascal[index] !== production[index]) {
     const first = Math.max(0, index - 3);
     const last = Math.min(firstPascal.length, index + 5);
@@ -141,5 +167,12 @@ for (let index = 0; index < firstPascal.length; index++) {
       + '; context=' + JSON.stringify(context));
   }
 }
-console.log('Direct Pascal/production MoveStat comparison matched ' + outputCount + ' fields, including three player-movement paths and three inactive-stat array-slot paths.');
-console.log('Coverage: object movement across empty/nonempty tiles; adjacent dark-board torch redraw; clipped non-adjacent torch redraw; ordinary player movement; allocated but inactive stat slots; the legal outer tile-array fringe; ordered draw coordinates, colors, and glyphs.');
+if (outputCount !== firstPascal.length) {
+  const index = Math.min(firstPascal.length, outputCount);
+  throw new Error('Stat output length differs after matching ' + index + ' fields: Pascal='
+    + firstPascal.length + ' production=' + outputCount + '; next field='
+    + (names[index] || '<unnamed>') + '; Pascal=' + (firstPascal[index] ?? '<end>')
+    + ' production=' + (production[index] ?? '<end>'));
+}
+console.log('Direct Pascal/production stat comparison matched ' + outputCount + ' fields, including MoveStat redraw and inactive-slot paths plus inactive-slot RemoveStat.');
+console.log('Coverage: object movement across empty/nonempty tiles; player movement with darkness/torch redraw; allocated inactive stat slots; legal outer tile-array fringe; inactive-slot removal, stat links, tick index, tile restoration, and ordered draw writes.');

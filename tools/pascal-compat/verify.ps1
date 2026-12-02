@@ -3144,7 +3144,7 @@ if ($StatMoveOnly) {
     } finally {
         Pop-Location
     }
-    Write-Host 'Focused direct Pascal repeat and D/DP MoveStat tile/color comparison passed.'
+    Write-Host 'Focused direct Pascal repeat and D/DP stat movement/removal comparison passed.'
     return
 }
 

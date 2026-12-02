@@ -613,8 +613,9 @@ void zoo_stat_remove(zoo_state *state, int16_t stat_id) {
 	int i;
 	zoo_stat *stat;
 
-	// FIX: bounds check
-	if (stat_id < 0 || stat_id > state->board.stat_count) return;
+	// Pascal indexes Stats directly; StatCount does not bound RemoveStat.
+	// Keep only the declared physical array bounds for controlled compatibility.
+	if (stat_id < 0 || stat_id > ZOO_MAX_STAT + 1) return;
 	stat = &(state->board.stats[stat_id]);
 
 	if (stat->data_len != 0) {

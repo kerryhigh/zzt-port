@@ -8014,6 +8014,74 @@ static int append_stat_move_inactive_case(int16_t **out, int16_t case_id,
 	return 0;
 }
 
+static int append_stat_remove_inactive_case(int16_t **out, int16_t case_id,
+	int16_t stat_id) {
+	int16_t *cursor = *out;
+	int index;
+	reset_movement_state("");
+	zoo_board_create(&state);
+	state.board.stat_count = 1;
+	memset(&state.board.stats[1], 0, sizeof(zoo_stat));
+	state.board.stats[1].follower = 3;
+	state.board.stats[1].leader = 2;
+	memset(&state.board.stats[stat_id], 0, sizeof(zoo_stat));
+	state.board.stats[stat_id].x = 10;
+	state.board.stats[stat_id].y = 10;
+	state.board.stats[stat_id].step_x = -2;
+	state.board.stats[stat_id].step_y = 3;
+	state.board.stats[stat_id].cycle = 7;
+	state.board.stats[stat_id].follower = 4;
+	state.board.stats[stat_id].leader = 5;
+	state.board.stats[stat_id].under.element = ZOO_E_EMPTY;
+	state.board.stats[stat_id].under.color = 0x70;
+	state.board.stats[stat_id].data_pos = 1;
+	state.board.stats[stat_id].data_len = 0;
+	state.board.stats[stat_id].data = NULL;
+	state.board.tiles[10][10].element = ZOO_E_OBJECT;
+	state.board.tiles[10][10].color = 0x2B;
+	state.current_stat_tick = 4;
+	video_write_count = 0;
+	stat_move_cell_event_count = 0;
+	stat_move_cell_event_overflow = 0;
+	stat_move_cell_capture_enabled = 1;
+	zoo_stat_remove(&state, stat_id);
+	stat_move_cell_capture_enabled = 0;
+	if (stat_move_cell_event_overflow) return 1;
+	if (cursor + 22 + stat_move_cell_event_count * 4
+		> oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_CAPACITY) return 2;
+	*cursor++ = case_id;
+	*cursor++ = stat_id;
+	*cursor++ = state.board.stat_count;
+	*cursor++ = state.current_stat_tick;
+	*cursor++ = state.board.stats[1].follower;
+	*cursor++ = state.board.stats[1].leader;
+	*cursor++ = state.board.stats[stat_id].x;
+	*cursor++ = state.board.stats[stat_id].y;
+	*cursor++ = state.board.stats[stat_id].step_x;
+	*cursor++ = state.board.stats[stat_id].step_y;
+	*cursor++ = state.board.stats[stat_id].cycle;
+	*cursor++ = state.board.stats[stat_id].follower;
+	*cursor++ = state.board.stats[stat_id].leader;
+	*cursor++ = state.board.stats[stat_id].under.element;
+	*cursor++ = state.board.stats[stat_id].under.color;
+	*cursor++ = state.board.stats[stat_id].data_pos;
+	*cursor++ = state.board.stats[stat_id].data_len;
+	*cursor++ = state.board.stats[stat_id].data != NULL ? 1 : 0;
+	*cursor++ = state.board.tiles[10][10].element;
+	*cursor++ = state.board.tiles[10][10].color;
+	*cursor++ = (int16_t) video_write_count;
+	*cursor++ = (int16_t) stat_move_cell_event_count;
+	for (index = 0; index < stat_move_cell_event_count; index++) {
+		int offset = index * 4;
+		*cursor++ = stat_move_cell_events[offset];
+		*cursor++ = stat_move_cell_events[offset + 1];
+		*cursor++ = stat_move_cell_events[offset + 2];
+		*cursor++ = stat_move_cell_events[offset + 3];
+	}
+	*out = cursor;
+	return 0;
+}
+
 int32_t run_oop_stat_move_capture_checks(void) {
 	static char script[] = "X";
 	int16_t *out = oop_stat_move_outputs;
@@ -8059,6 +8127,9 @@ int32_t run_oop_stat_move_capture_checks(void) {
 	if (append_stat_move_inactive_case(&out, 1, 2, 10, 10, 11, 10) != 0) return 6;
 	if (append_stat_move_inactive_case(&out, 2, 2, 10, 10, 0, 10) != 0) return 7;
 	if (append_stat_move_inactive_case(&out, 3, ZOO_MAX_STAT + 1, 60, 25, 61, 26) != 0) return 8;
+	*out++ = -707;
+	*out++ = 1;
+	if (append_stat_remove_inactive_case(&out, 1, 2) != 0) return 9;
 	if (out > oop_stat_move_outputs + OOP_STAT_MOVE_OUTPUT_CAPACITY) return 5;
 	oop_stat_move_output_count_value = (int) (out - oop_stat_move_outputs);
 	return 0;

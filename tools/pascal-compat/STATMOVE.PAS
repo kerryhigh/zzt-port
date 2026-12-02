@@ -161,6 +161,56 @@ procedure RunInactiveStatMove(var output: text; snapshotId, statId: integer;
 				Write(output, ' ', MoveCellWrites[index].X, ' ', MoveCellWrites[index].Y,
 					' ', MoveCellWrites[index].Color, ' ', MoveCellWrites[index].Character);
 	end;
+
+procedure RunInactiveStatRemove(var output: text; caseId: integer);
+	var
+		index: integer;
+	begin
+		WorldCreate;
+		BoardCreate;
+		Board.StatCount := 1;
+		FillChar(Board.Stats[1], SizeOf(TStat), 0);
+		Board.Stats[1].Follower := 3;
+		Board.Stats[1].Leader := 2;
+		FillChar(Board.Stats[2], SizeOf(TStat), 0);
+		with Board.Stats[2] do begin
+			X := 10;
+			Y := 10;
+			StepX := -2;
+			StepY := 3;
+			Cycle := 7;
+			Follower := 4;
+			Leader := 5;
+			Under.Element := E_EMPTY;
+			Under.Color := $70;
+			DataPos := 1;
+			DataLen := 0;
+			Data := nil;
+		end;
+		Board.Tiles[10][10].Element := E_OBJECT;
+		Board.Tiles[10][10].Color := $2B;
+		CurrentStatTicked := 4;
+		MoveDrawCount := 0;
+		MoveCellWriteCount := 0;
+		MoveCellWriteOverflow := false;
+		MoveCellCaptureEnabled := true;
+		RemoveStat(2);
+		MoveCellCaptureEnabled := false;
+		if MoveCellWriteOverflow then Halt(10);
+		with Board.Stats[2] do
+			Write(output, ' ', caseId, ' ', 2, ' ', Board.StatCount,
+				' ', CurrentStatTicked, ' ', Board.Stats[1].Follower,
+				' ', Board.Stats[1].Leader, ' ', X, ' ', Y,
+				' ', StepX, ' ', StepY, ' ', Cycle,
+				' ', Follower, ' ', Leader, ' ', Under.Element, ' ', Under.Color,
+				' ', DataPos, ' ', DataLen, ' ', Ord(Data <> nil),
+				' ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color,
+				' ', MoveDrawCount, ' ', MoveCellWriteCount);
+		for index := 1 to MoveCellWriteCount do
+			if index <= MoveWriteCapacity then
+				Write(output, ' ', MoveCellWrites[index].X, ' ', MoveCellWrites[index].Y,
+					' ', MoveCellWrites[index].Color, ' ', MoveCellWrites[index].Character);
+	end;
 begin
 	New(IoTmpBuf);
 	MoveCellCaptureEnabled := false;
@@ -210,6 +260,8 @@ begin
 	RunInactiveStatMove(output, 1, 2, 10, 10, 11, 10);
 	RunInactiveStatMove(output, 2, 2, 10, 10, 0, 10);
 	RunInactiveStatMove(output, 3, 151, 60, 25, 61, 26);
+	Write(output, ' -707 1');
+	RunInactiveStatRemove(output, 1);
 	if MoveCellWriteOverflow then Halt(8);
 	WriteLn(output);
 	Close(output);
