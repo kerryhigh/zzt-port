@@ -49,6 +49,7 @@ $transporterTouchFunction = Join-Path $buildDir 'transporter_touch_production.in
 $oopTokenC = Join-Path $buildDir 'libzoo\zoo_oop_token.c'
 $statMoveFunction = Join-Path $buildDir 'zoo_stat_move_production.inc'
 $statMutationFunction = Join-Path $buildDir 'zoo_stat_mutation_production.inc'
+$boardPrepareAdapterFunction = Join-Path $buildDir 'zoo_board_prepare_adapter.inc'
 $source = Join-Path $PSScriptRoot 'tick_exit.c'
 $windowSource = Join-Path $PSScriptRoot 'window_label.c'
 $windowAppendSource = Join-Path $PSScriptRoot 'window_append.c'
@@ -79,6 +80,7 @@ $boardEdgeExtractor = Join-Path $PSScriptRoot 'extract_board_edge.py'
 $editorFloodExtractor = Join-Path $PSScriptRoot 'extract_editor_flood_fill.py'
 $editorPlacementExtractor = Join-Path $PSScriptRoot 'extract_editor_placement.py'
 $statAddExtractor = Join-Path $PSScriptRoot 'extract_stat_add.py'
+$boardPrepareExtractor = Join-Path $PSScriptRoot 'extract_board_prepare.py'
 $transporterExtractor = Join-Path $PSScriptRoot 'extract_transporter.py'
 $clangArgs = @(
     '--target=wasm32-unknown-unknown', '-std=c99', '-DZOO_CONFIG_USE_DOUBLE_FOR_MS', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
@@ -214,6 +216,9 @@ if ($LASTEXITCODE -ne 0) { throw "Production stat-move extraction failed with ex
 & $python.Source (Join-Path $PSScriptRoot 'extract_stat_mutation.py') `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $statMutationFunction
 if ($LASTEXITCODE -ne 0) { throw "Production stat-mutation extraction failed with exit code $LASTEXITCODE." }
+& $python.Source $boardPrepareExtractor `
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $boardPrepareAdapterFunction
+if ($LASTEXITCODE -ne 0) { throw "Production board-prepare adapter extraction failed with exit code $LASTEXITCODE." }
 $oopArgs = @(
     '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
     '-ffunction-sections', '-fdata-sections',
@@ -398,6 +403,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_oop_bind_alias_reuse_capture_checks', '-Wl,--export=oop_bind_alias_reuse_output_ptr',
 	'-Wl,--export=run_oop_stat_remove_alias_checks', '-Wl,--export=oop_stat_remove_output_ptr',
 	'-Wl,--export=run_oop_stat_move_capture_checks', '-Wl,--export=oop_stat_move_output_ptr',
+	'-Wl,--export=run_oop_board_prepare_capture_checks', '-Wl,--export=oop_board_prepare_output_ptr',
 	'-Wl,--export=run_oop_bind_text_window_reuse_checks',
     '-Wl,--export=run_slime_tick_capture_checks', '-Wl,--export=slime_tick_output_ptr',
     '-Wl,--export=run_bullet_tick_capture_checks', '-Wl,--export=bullet_tick_output_ptr',

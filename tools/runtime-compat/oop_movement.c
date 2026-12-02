@@ -197,6 +197,8 @@ static int16_t player_movement_outputs[4 * 17];
 static int16_t oop_stat_remove_outputs[OOP_STAT_REMOVE_OUTPUT_FIELDS];
 #define OOP_STAT_MOVE_OUTPUT_FIELDS 69
 static int16_t oop_stat_move_outputs[OOP_STAT_MOVE_OUTPUT_FIELDS];
+#define OOP_BOARD_PREPARE_OUTPUT_FIELDS 44
+static int16_t oop_board_prepare_outputs[OOP_BOARD_PREPARE_OUTPUT_FIELDS];
 #define PLAYER_MOVEMENT_SOUND_CASE_COUNT 3
 #define PLAYER_MOVEMENT_SOUND_STRIDE 22
 static int16_t player_movement_sound_outputs[PLAYER_MOVEMENT_SOUND_CASE_COUNT * PLAYER_MOVEMENT_SOUND_STRIDE];
@@ -7413,6 +7415,100 @@ int32_t run_oop_stat_move_capture_checks(void) {
 
 int32_t oop_stat_move_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_stat_move_outputs;
+}
+
+static void capture_board_prepare_snapshot(int16_t **out, int16_t scenario_id,
+	bool modified, int16_t x, int16_t y) {
+	*(*out)++ = scenario_id;
+	*(*out)++ = modified ? 1 : 0;
+	*(*out)++ = state.board.stat_count;
+	*(*out)++ = state.current_stat_tick;
+	*(*out)++ = state.board.tiles[x][y].element;
+	*(*out)++ = state.board.tiles[x][y].color;
+	*(*out)++ = (int16_t) video_write_count;
+	if (state.board.stat_count > 0) {
+		*(*out)++ = state.board.stats[1].x;
+		*(*out)++ = state.board.stats[1].y;
+		*(*out)++ = state.board.stats[1].follower;
+		*(*out)++ = state.board.stats[1].leader;
+	} else {
+		*(*out)++ = -1;
+		*(*out)++ = -1;
+		*(*out)++ = -1;
+		*(*out)++ = -1;
+	}
+}
+
+int32_t run_oop_board_prepare_capture_checks(void) {
+	int16_t *out = oop_board_prepare_outputs;
+	bool modified;
+	int16_t x, y;
+
+	/* Player/stat 0 is refused, but Pascal still redraws the original tile. */
+	reset_movement_state("");
+	state.board.stat_count = 0;
+	x = 30;
+	y = 12;
+	state.board.stats[0].x = x;
+	state.board.stats[0].y = y;
+	state.board.tiles[x][y].element = ZOO_E_PLAYER;
+	state.board.tiles[x][y].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	video_write_count = 0;
+	modified = zoo_board_prepare_tile_for_placement(&state, x, y);
+	capture_board_prepare_snapshot(&out, 1, modified, x, y);
+
+	/* Removing stat 1 restores its under-water tile and updates both links. */
+	reset_movement_state("");
+	memset(&state.board.stats[1], 0, sizeof(zoo_stat));
+	memset(&state.board.stats[2], 0, sizeof(zoo_stat));
+	state.board.stat_count = 2;
+	state.board.stats[1].x = 20;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].follower = -1;
+	state.board.stats[1].leader = -1;
+	state.board.stats[1].under.element = ZOO_E_WATER;
+	state.board.stats[1].under.color = 0x1F;
+	state.board.stats[2].x = 22;
+	state.board.stats[2].y = 10;
+	state.board.stats[2].follower = 1;
+	state.board.stats[2].leader = 1;
+	state.board.tiles[20][10].element = ZOO_E_OBJECT;
+	state.board.tiles[20][10].color = 0x2B;
+	state.board.tiles[22][10].element = ZOO_E_OBJECT;
+	state.board.tiles[22][10].color = 0x3C;
+	state.current_stat_tick = 2;
+	video_write_count = 0;
+	modified = zoo_board_prepare_tile_for_placement(&state, 20, 10);
+	capture_board_prepare_snapshot(&out, 2, modified, 20, 10);
+
+	/* A non-stat solid is emptied while the Pascal color byte survives. */
+	reset_movement_state("");
+	state.board.stat_count = 0;
+	x = 25;
+	y = 10;
+	state.board.tiles[x][y].element = ZOO_E_SOLID;
+	state.board.tiles[x][y].color = 0x4E;
+	video_write_count = 0;
+	modified = zoo_board_prepare_tile_for_placement(&state, x, y);
+	capture_board_prepare_snapshot(&out, 3, modified, x, y);
+
+	/* The source-defined PlaceableOnTop water tile remains intact. */
+	reset_movement_state("");
+	state.board.stat_count = 0;
+	x = 26;
+	y = 10;
+	state.board.tiles[x][y].element = ZOO_E_WATER;
+	state.board.tiles[x][y].color = 0x2F;
+	video_write_count = 0;
+	modified = zoo_board_prepare_tile_for_placement(&state, x, y);
+	capture_board_prepare_snapshot(&out, 4, modified, x, y);
+
+	if (out != oop_board_prepare_outputs + OOP_BOARD_PREPARE_OUTPUT_FIELDS) return 1;
+	return 0;
+}
+
+int32_t oop_board_prepare_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_board_prepare_outputs;
 }
 
 static int check_oop_bind_text_window_case(uint32_t source_len, int expected_reuse) {

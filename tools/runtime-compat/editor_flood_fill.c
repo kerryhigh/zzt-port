@@ -114,6 +114,7 @@ void zoo_stat_add(zoo_state *state, int16_t tx, int16_t ty, uint8_t element,
 		int16_t color, int16_t tcycle, const zoo_stat *stat_template);
 
 #include "zoo_stat_add_production.inc"
+#include "zoo_board_prepare_adapter.inc"
 #include "editor_placement_production.inc"
 #include "editor_flood_fill_production.inc"
 

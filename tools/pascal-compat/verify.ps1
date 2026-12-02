@@ -53,7 +53,8 @@ param(
     [switch]$BindTailOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
-    [switch]$BoardEdgeOnly
+    [switch]$BoardEdgeOnly,
+    [switch]$BoardPrepareOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -105,6 +106,7 @@ if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
 if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
+if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -2707,6 +2709,48 @@ if ($StatMoveOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat and D/DP MoveStat tile/color comparison passed.'
+    return
+}
+
+if ($BoardPrepareOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STATPREP.PAS') -Destination (Join-Path $stageRoot 'STATPREP.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused BoardPrepareTileForPlacement behavior matrix.'
+    Invoke-DosboxSession 'STATPREP-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'STATPREP-COMPILE' @('TPC.EXE /EBIN /UBIN STATPREP.PAS > STATPREP.LOG')
+    $compileLogPath = Join-Path $stageRoot 'STATPREP.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal STATPREP compilation reported an error. See $compileLogPath."
+    }
+
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "STATPREP-DP-$sessionIndex" @('BIN\STATPREP.EXE')
+        $capturePath = Join-Path $stageRoot 'STATPREP.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal STATPREP session $sessionIndex did not write STATPREP.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "STATPREP$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'STATPREP1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'STATPREP2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal STATPREP sessions did not produce byte-identical output.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-prepare.js' (Join-Path $stageRoot 'STATPREP1.OUT') (Join-Path $stageRoot 'STATPREP2.OUT') (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BoardPrepareTileForPlacement comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat, runtime, and D/DP BoardPrepareTileForPlacement comparison passed.'
     return
 }
 

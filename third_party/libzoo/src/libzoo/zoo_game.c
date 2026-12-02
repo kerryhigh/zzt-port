@@ -666,6 +666,27 @@ int16_t zoo_stat_get_id(zoo_state *state, int16_t x, int16_t y) {
 	return -1;
 }
 
+bool zoo_board_prepare_tile_for_placement(zoo_state *state, int16_t x, int16_t y) {
+	int16_t stat_id = zoo_stat_get_id(state, x, y);
+	bool result;
+
+	if (stat_id > 0) {
+		zoo_stat_remove(state, stat_id);
+		result = true;
+	} else if (stat_id < 0) {
+		if (!zoo_element_defs[state->board.tiles[x][y].element].placeable_on_top) {
+			state->board.tiles[x][y].element = ZOO_E_EMPTY;
+		}
+		result = true;
+	} else {
+		result = false;
+	}
+
+	// The Pascal routine redraws unconditionally, including player-tile refusal.
+	zoo_board_draw_tile(state, x, y);
+	return result;
+}
+
 GBA_FAST_CODE
 zoo_stat *zoo_stat_get(zoo_state *state, int16_t x, int16_t y, int16_t *stat_id) {
 	int16_t i;

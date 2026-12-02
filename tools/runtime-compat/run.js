@@ -683,6 +683,9 @@ function pascalSoundParse(input) {
   const statMoveResult = oopMovementInstance.exports.run_oop_stat_move_capture_checks();
   if (statMoveResult !== 0) throw new Error('Stat MoveStat check returned ' + statMoveResult);
 	console.log('Stats: MoveStat preserves stat fields and script data while moving across empty and nonempty destination tiles');
+  const boardPrepareResult = oopMovementInstance.exports.run_oop_board_prepare_capture_checks();
+  if (boardPrepareResult !== 0) throw new Error('Board placement preparation check returned ' + boardPrepareResult);
+  console.log('Editor placement preparation matches Pascal for player refusal redraw, stat removal, solid clearing, and water preservation');
   const bindTextWindowResult = oopMovementInstance.exports.run_oop_bind_text_window_reuse_checks();
   if (bindTextWindowResult !== 0) throw new Error(`OOP #BIND TextWindow allocation check returned ${bindTextWindowResult}`);
   console.log('ZZT-OOP #BIND: Pascal TextWindow short-string allocations reuse and overwrite aliased script blocks at the measured 50/51-byte boundary');

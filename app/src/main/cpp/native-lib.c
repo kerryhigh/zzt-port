@@ -90,16 +90,7 @@ static bool editor_prepare_tile(int16_t x, int16_t y) {
     // Pascal sets wasModified before BoardPrepareTileForPlacement, including
     // attempts to overwrite the player tile that the placement then rejects.
     editor_was_modified = true;
-    int16_t stat_id = zoo_stat_get_id(&game, x, y);
-    if (stat_id > 0) {
-        zoo_stat_remove(&game, stat_id);
-    } else if (stat_id == 0) {
-        return false;
-    } else if (!zoo_element_defs[game.board.tiles[x][y].element].placeable_on_top) {
-        game.board.tiles[x][y].element = ZOO_E_EMPTY;
-    }
-    zoo_board_draw_tile(&game, x, y);
-    return true;
+    return zoo_board_prepare_tile_for_placement(&game, x, y);
 }
 
 static void editor_draw_tile_and_neighbors(int16_t x, int16_t y) {

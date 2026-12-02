@@ -585,6 +585,7 @@ void zoo_board_draw(zoo_state *state);
 void zoo_board_draw_transition(zoo_state *state);
 void zoo_board_draw_fill_transition(zoo_state *state, uint8_t color);
 void zoo_board_draw_ordered(zoo_state *state);
+bool zoo_board_prepare_tile_for_placement(zoo_state *state, int16_t x, int16_t y);
 
 void zoo_stat_add(zoo_state *state, int16_t tx, int16_t ty, uint8_t element, int16_t color, int16_t tcycle, const zoo_stat *stat_template);
 void zoo_stat_remove(zoo_state *state, int16_t stat_id);
