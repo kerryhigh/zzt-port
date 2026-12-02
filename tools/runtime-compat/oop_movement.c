@@ -195,6 +195,10 @@ static bool scroll_window_capture_enabled;
 static int16_t player_movement_outputs[4 * 17];
 #define OOP_STAT_REMOVE_OUTPUT_FIELDS 95
 static int16_t oop_stat_remove_outputs[OOP_STAT_REMOVE_OUTPUT_FIELDS];
+#define OOP_BIND_REMOVE_SCRIPT_BYTES 22
+#define OOP_BIND_REMOVE_FIELDS (17 + OOP_BIND_REMOVE_SCRIPT_BYTES)
+#define OOP_BIND_REMOVE_SCENARIO_COUNT 2
+static int16_t oop_bind_remove_outputs[OOP_BIND_REMOVE_SCENARIO_COUNT * OOP_BIND_REMOVE_FIELDS];
 #define OOP_STAT_MOVE_OUTPUT_FIELDS 69
 static int16_t oop_stat_move_outputs[OOP_STAT_MOVE_OUTPUT_FIELDS];
 #define OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY 4096
@@ -7351,6 +7355,115 @@ int32_t run_oop_stat_remove_alias_checks(void) {
 
 int32_t oop_stat_remove_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_stat_remove_outputs;
+}
+
+static int initialize_oop_bind_remove_state(char **target_data) {
+	static const char source_script[] = "#BIND TARGET\r#END\r";
+	static const char recipient_script[] = "@TARGET\r#CYCLE 9\r#END\r";
+	zoo_stat *source;
+	zoo_stat *recipient;
+	char *source_data;
+	char *recipient_data;
+
+	reset_movement_state("X");
+	state.board.stat_count = 2;
+	memset(&state.board.stats[1], 0, sizeof(zoo_stat) * 2);
+	source = &state.board.stats[1];
+	recipient = &state.board.stats[2];
+	source->x = 10;
+	source->y = 10;
+	source->cycle = 4;
+	source->follower = 2;
+	source->leader = 0;
+	source->under.element = ZOO_E_WATER;
+	source->under.color = 0x1E;
+	recipient->x = 11;
+	recipient->y = 10;
+	recipient->cycle = 5;
+	recipient->follower = 1;
+	recipient->leader = 1;
+	recipient->under.element = ZOO_E_EMPTY;
+	recipient->under.color = 0x73;
+	source_data = (char *) malloc(sizeof(source_script) - 1);
+	recipient_data = (char *) malloc(sizeof(recipient_script) - 1);
+	if (source_data == NULL || recipient_data == NULL) {
+		free(source_data);
+		free(recipient_data);
+		return 0;
+	}
+	memcpy(source_data, source_script, sizeof(source_script) - 1);
+	memcpy(recipient_data, recipient_script, sizeof(recipient_script) - 1);
+	source->data = source_data;
+	source->data_len = (int16_t) (sizeof(source_script) - 1);
+	recipient->data = recipient_data;
+	recipient->data_len = (int16_t) (sizeof(recipient_script) - 1);
+	state.board.tiles[10][10].element = ZOO_E_OBJECT;
+	state.board.tiles[10][10].color = 0x2A;
+	state.board.tiles[11][10].element = ZOO_E_OBJECT;
+	state.board.tiles[11][10].color = 0x2B;
+	state.current_stat_tick = 2;
+	*target_data = recipient_data;
+	return 1;
+}
+
+static void capture_bind_remove_survivor(int16_t **out, int16_t removed_x,
+		const char *target_data) {
+	const zoo_stat *survivor = &state.board.stats[1];
+	int byte_index;
+	*(*out)++ = state.board.stat_count;
+	*(*out)++ = state.current_stat_tick;
+	*(*out)++ = state.board.tiles[removed_x][10].element;
+	*(*out)++ = state.board.tiles[removed_x][10].color;
+	*(*out)++ = survivor->x;
+	*(*out)++ = survivor->y;
+	*(*out)++ = survivor->step_x;
+	*(*out)++ = survivor->step_y;
+	*(*out)++ = survivor->cycle;
+	*(*out)++ = survivor->follower;
+	*(*out)++ = survivor->leader;
+	*(*out)++ = survivor->under.element;
+	*(*out)++ = survivor->under.color;
+	*(*out)++ = survivor->data_pos;
+	*(*out)++ = survivor->data_len;
+	*(*out)++ = survivor->data != NULL ? 1 : 0;
+	*(*out)++ = survivor->data == target_data ? 1 : 0;
+	for (byte_index = 0; byte_index < OOP_BIND_REMOVE_SCRIPT_BYTES; byte_index++) {
+		*(*out)++ = survivor->data != NULL && byte_index < survivor->data_len
+			? (uint8_t) survivor->data[byte_index] : -1;
+	}
+}
+
+int32_t run_oop_bind_remove_checks(void) {
+	static const int16_t removed_x[OOP_BIND_REMOVE_SCENARIO_COUNT] = { 10, 11 };
+	int16_t *out = oop_bind_remove_outputs;
+	int scenario;
+	for (scenario = 0; scenario < OOP_BIND_REMOVE_SCENARIO_COUNT; scenario++) {
+		char *target_data = NULL;
+		int16_t position = 0;
+		if (!initialize_oop_bind_remove_state(&target_data)) return 1 + scenario;
+		zoo_oop_execute(&state, 1, &position, "Bind/remove recipient lifetime");
+		if (state.board.stats[1].data != target_data
+			|| state.board.stats[2].data != target_data
+			|| state.board.stats[1].cycle != 9) return 3 + scenario;
+		if (scenario == 0) {
+			zoo_stat_remove(&state, 1);
+		} else {
+			zoo_stat_remove(&state, 2);
+		}
+		if (state.board.stat_count != 1 || state.board.stats[1].data != target_data) return 5 + scenario;
+		position = 0;
+		zoo_oop_execute(&state, 1, &position, "Bound script after stat removal");
+		if (state.board.stats[1].data != target_data || state.board.stats[1].cycle != 9) return 7 + scenario;
+		capture_bind_remove_survivor(&out, removed_x[scenario], target_data);
+		zoo_stat_remove(&state, 1);
+		if (state.board.stat_count != 0) return 9 + scenario;
+	}
+	if (out != oop_bind_remove_outputs + OOP_BIND_REMOVE_SCENARIO_COUNT * OOP_BIND_REMOVE_FIELDS) return 11;
+	return 0;
+}
+
+int32_t oop_bind_remove_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_remove_outputs;
 }
 
 static void capture_stat_move_snapshot(int16_t **out, int16_t snapshot_id) {

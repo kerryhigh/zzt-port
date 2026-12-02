@@ -51,6 +51,7 @@ param(
     [switch]$BindReuseOnly,
     [switch]$BindOrderOnly,
     [switch]$BindTailOnly,
+    [switch]$BindRemoveOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
     [switch]$StatBoardChangeOnly,
@@ -105,6 +106,7 @@ $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThen
 if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
 if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
+if ($BindRemoveOnly) { $stageName = 'pascal-compat-bind-remove' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
@@ -573,6 +575,7 @@ foreach ($probe in $probeFiles) {
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDALIA.PAS') -Destination (Join-Path $stageRoot 'BINDALIA.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDREUS.PAS') -Destination (Join-Path $stageRoot 'BINDREUS.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDORDR.PAS') -Destination (Join-Path $stageRoot 'BINDORDR.PAS')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDREM.PAS') -Destination (Join-Path $stageRoot 'BINDREM.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDSIZE.PAS') -Destination (Join-Path $stageRoot 'BINDSIZE.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SOUNDFRQ.PAS') -Destination (Join-Path $stageRoot 'SOUNDFRQ.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDTAIL.PAS') -Destination (Join-Path $stageRoot 'BINDTAIL.PAS')
@@ -2671,6 +2674,49 @@ if ($StatRemoveOnly) {
     return
 }
 
+if ($BindRemoveOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDREM.PAS') -Destination (Join-Path $stageRoot 'BINDREM.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused #BIND source/recipient removal history.'
+    Invoke-DosboxSession 'BINDREM-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'BINDREM-COMPILE' @('TPC.EXE /EBIN /UBIN BINDREM.PAS > BINDREM.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BINDREM.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BINDREM compilation reported an error. See $compileLogPath."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BINDREM-DP-$sessionIndex" @('BIN\BINDREM.EXE')
+        $capturePath = Join-Path $stageRoot 'BINDREM.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal BINDREM session $sessionIndex did not write BINDREM.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "BINDREM$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDREM1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDREM2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal BINDREM sessions did not produce byte-identical output.'
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-bind-remove.js' `
+            (Join-Path $stageRoot 'BINDREM1.OUT') `
+            (Join-Path $stageRoot 'BINDREM2.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production #BIND source/recipient removal comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat, runtime, and D/DP #BIND source/recipient removal comparison passed.'
+    return
+}
+
 if ($StatMoveOnly) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STATMOVE.PAS') -Destination (Join-Path $stageRoot 'STATMOVE.PAS')
     Write-Host 'Compiling the reconstructed Pascal engine for the focused MoveStat tile/color history.'
@@ -3277,6 +3323,20 @@ Invoke-DosboxSession 'BINDREUS' @(
     'TPC.EXE /EBIN /UBIN BINDREUS.PAS > BINDREUS.LOG',
     'BIN\BINDREUS.EXE'
 )
+Write-Host 'Compiling and running direct Turbo Pascal #BIND source/recipient removal probe...'
+Invoke-DosboxSession 'BINDREM-COMPILE' @('TPC.EXE /EBIN /UBIN BINDREM.PAS > BINDREM.LOG')
+$bindRemoveCompileLog = [IO.File]::ReadAllText((Join-Path $stageRoot 'BINDREM.LOG'))
+if ($bindRemoveCompileLog -match 'Error\s+\d+:') {
+    throw "Turbo Pascal BINDREM compilation reported an error. See $(Join-Path $stageRoot 'BINDREM.LOG')."
+}
+foreach ($sessionIndex in 1..2) {
+    Invoke-DosboxSession "BINDREM-DP-$sessionIndex" @('BIN\BINDREM.EXE')
+    $capturePath = Join-Path $stageRoot 'BINDREM.OUT'
+    if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+        throw "Direct Pascal BINDREM session $sessionIndex did not write BINDREM.OUT."
+    }
+    Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "BINDREM$sessionIndex.OUT") -Force
+}
 Write-Host 'Compiling and running direct Turbo Pascal #BIND multi-buffer reuse-order probe...'
 Invoke-DosboxSession 'BINDORDR-COMPILE' @('TPC.EXE /EBIN /UBIN BINDORDR.PAS > BINDORDR.LOG')
 Invoke-DosboxSession 'BINDORDR-RUN' @('BIN\BINDORDR.EXE') 'max'
@@ -5373,6 +5433,11 @@ try {
         (Join-Path $stageRoot 'BINDREUS.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP BIND alias/AddStat comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-stat-bind-remove.js' `
+        (Join-Path $stageRoot 'BINDREM1.OUT') `
+        (Join-Path $stageRoot 'BINDREM2.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production #BIND source/recipient removal comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-oop-bind-order.js' `
         (Join-Path $stageRoot 'BINDORDR.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')

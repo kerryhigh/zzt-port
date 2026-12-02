@@ -402,6 +402,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=oop_bind_tail_output_ptr',
 	'-Wl,--export=run_oop_bind_alias_reuse_capture_checks', '-Wl,--export=oop_bind_alias_reuse_output_ptr',
 	'-Wl,--export=run_oop_stat_remove_alias_checks', '-Wl,--export=oop_stat_remove_output_ptr',
+	'-Wl,--export=run_oop_bind_remove_checks', '-Wl,--export=oop_bind_remove_output_ptr',
 	'-Wl,--export=run_oop_stat_move_capture_checks', '-Wl,--export=oop_stat_move_output_ptr',
 	'-Wl,--export=run_oop_stat_board_change_capture_checks', '-Wl,--export=oop_stat_board_change_output_ptr', '-Wl,--export=oop_stat_board_change_output_count',
 	'-Wl,--export=run_oop_board_prepare_capture_checks', '-Wl,--export=oop_board_prepare_output_ptr',
