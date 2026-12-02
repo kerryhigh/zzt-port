@@ -8,11 +8,15 @@ const wasmPath = process.argv[4];
 const fixtureDir = process.argv[5];
 const fullSavePath = process.argv[6];
 const summaryPath = process.argv[7];
-if (![pascalAPath, pascalBPath, wasmPath, fixtureDir, fullSavePath, summaryPath].every(Boolean)) {
-  throw new Error('Usage: compare-sav-body-boundaries.js <CAPA.OUT> <CAPB.OUT> <world_roundtrip.wasm> <fixture-dir> <HDSAVE.SAV> <summary.json>');
+const cutsPath = process.argv[8];
+if (![pascalAPath, pascalBPath, wasmPath, fixtureDir, fullSavePath, summaryPath, cutsPath].every(Boolean)) {
+  throw new Error('Usage: compare-sav-body-boundaries.js <CAPA.OUT> <CAPB.OUT> <world_roundtrip.wasm> <fixture-dir> <HDSAVE.SAV> <summary.json> <cuts.json>');
 }
 
-const cuts = [512, 513, 514, 515, 1648, 1649, 1650, 26464];
+const cuts = JSON.parse(fs.readFileSync(cutsPath, 'utf8'));
+if (!Array.isArray(cuts) || cuts.length === 0 || cuts.some((cut, index) => !Number.isInteger(cut) || cut < 512 || (index > 0 && cut <= cuts[index - 1]))) {
+  throw new Error('The .SAV boundary cut list must contain increasing integer prefixes of at least 512 bytes.');
+}
 const expectedFields = 3386;
 const fixedNames = [
   'GameWorldLoad accepted', 'World.BoardCount', 'World.BoardLen[0]', 'ReturnBoardId',
@@ -109,6 +113,7 @@ function parseRows(filePath, label) {
 
   const summary = {
     scenario: 'supplemental E2-02 .SAV body record boundary differential',
+    matrixScope: 'all_board_record_boundaries_and_selected_payload_interiors',
     acceptanceCases: ['E2-02-AC003', 'E2-02-AC004', 'E2-02-AC005'],
     evidenceClass: 'D+DP',
     sourceGeneratedSaveSha256: sha256(fullSave),
@@ -126,7 +131,7 @@ function parseRows(filePath, label) {
     caseResults,
   };
   fs.writeFileSync(summaryPath, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
-  console.log(`.SAV body boundary direct Pascal differential: ${caseResults.length}/${caseResults.length} selected cuts matched in two fresh DOSBox-X sessions; ${comparedFields.toLocaleString('en-US')}/${(cuts.length * (expectedFields - 1)).toLocaleString('en-US')} comparable world/board/stat/tile fields matched; ${comparedBytes.toLocaleString('en-US')} prefix bytes verified; private internal board-buffer length excluded; zero unexplained differences.`);
+  console.log(`.SAV record-boundary direct Pascal differential: ${caseResults.length}/${caseResults.length} record-boundary/interior cuts matched in two fresh DOSBox-X sessions; ${comparedFields.toLocaleString('en-US')}/${(cuts.length * (expectedFields - 1)).toLocaleString('en-US')} comparable world/board/stat/tile fields matched; ${comparedBytes.toLocaleString('en-US')} prefix bytes verified; private internal board-buffer length excluded; zero unexplained differences.`);
 })().catch(error => {
   console.error(error.stack || error);
   process.exitCode = 1;

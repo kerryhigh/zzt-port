@@ -133,6 +133,39 @@ if (-not (Test-Path -LiteralPath $fullSavePath -PathType Leaf)) { throw 'Turbo P
 $fullSave = [IO.File]::ReadAllBytes($fullSavePath)
 if ($fullSave.Length -lt 26465) { throw "Source-produced .SAV fixture has only $($fullSave.Length) bytes." }
 
+$cutsSet = [Collections.Generic.SortedSet[int]]::new()
+$recordOffset = 512
+$recordCount = 0
+while ($recordOffset + 2 -le $fullSave.Length) {
+    $recordLength = [int][BitConverter]::ToUInt16($fullSave, $recordOffset)
+    $payloadStart = $recordOffset + 2
+    $recordEnd = $payloadStart + $recordLength
+    if ($recordEnd -gt $fullSave.Length) { throw "Source-produced board record $recordCount extends past the .SAV fixture." }
+
+    foreach ($cut in @($recordOffset, ($recordOffset + 1), $payloadStart)) {
+        if ($cut -lt $fullSave.Length) { $null = $cutsSet.Add([int]$cut) }
+    }
+    if ($recordLength -gt 1) {
+        $null = $cutsSet.Add([int]($payloadStart + 1))
+        $middle = $payloadStart + [Math]::Floor($recordLength / 2)
+        if ($middle -gt $payloadStart -and $middle -lt $recordEnd) { $null = $cutsSet.Add([int]$middle) }
+        $null = $cutsSet.Add([int]($recordEnd - 1))
+    }
+    if ($recordEnd -lt $fullSave.Length) { $null = $cutsSet.Add([int]$recordEnd) }
+    $recordOffset = $recordEnd
+    $recordCount++
+}
+if ($recordOffset -ne $fullSave.Length) { throw "Source-produced .SAV has an incomplete trailing board record at byte $recordOffset." }
+if ($recordCount -ne ([int][BitConverter]::ToInt16($fullSave, 2) + 1)) {
+    throw "Parsed $recordCount board records, but the source .SAV header declares $([int][BitConverter]::ToInt16($fullSave, 2) + 1)."
+}
+foreach ($cut in @(512, 513, 514, 515, 1648, 1649, 1650, ($fullSave.Length - 1))) {
+    if ($cut -lt $fullSave.Length) { $null = $cutsSet.Add([int]$cut) }
+}
+$cuts = @($cutsSet)
+$cutsPath = Join-Path $stageRoot 'SAVCUTS.JSON'
+[IO.File]::WriteAllText($cutsPath, (ConvertTo-Json -InputObject $cuts -Compress), [Text.Encoding]::ASCII)
+
 for ($id = 0; $id -lt $cuts.Count; $id++) {
     $prefix = [byte[]]::new($cuts[$id])
     [Array]::Copy($fullSave, 0, $prefix, 0, $prefix.Length)
@@ -158,8 +191,8 @@ function New-ProbeBatch([string]$Channel) {
 }
 New-ProbeBatch 'A'
 New-ProbeBatch 'B'
-$sessionResults.Add((Invoke-DosboxSession 'PROBES-A' @('RUNA.BAT') 'PROBA.DON' 'CAPA.OUT' $cuts.Count))
-$sessionResults.Add((Invoke-DosboxSession 'PROBES-B' @('RUNB.BAT') 'PROBB.DON' 'CAPB.OUT' $cuts.Count))
+$sessionResults.Add((Invoke-DosboxSession 'PROBES-A' @('RUNA.BAT') 'PROBA.DON'))
+$sessionResults.Add((Invoke-DosboxSession 'PROBES-B' @('RUNB.BAT') 'PROBB.DON'))
 foreach ($channel in @('A', 'B')) {
     $capturePath = Join-Path $stageRoot ("CAP$channel.OUT")
     if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) { throw "Pascal capture $channel is missing. Stage: $stageRoot" }
@@ -170,7 +203,7 @@ foreach ($channel in @('A', 'B')) {
 $node = Get-Command node -ErrorAction Stop
 $summaryPath = Join-Path $stageRoot 'sav-body-boundaries-summary.json'
 & $node.Source (Join-Path $PSScriptRoot 'compare-sav-body-boundaries.js') `
-    (Join-Path $stageRoot 'CAPA.OUT') (Join-Path $stageRoot 'CAPB.OUT') $WasmPath $stageRoot $fullSavePath $summaryPath
+    (Join-Path $stageRoot 'CAPA.OUT') (Join-Path $stageRoot 'CAPB.OUT') $WasmPath $stageRoot $fullSavePath $summaryPath $cutsPath
 if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production .SAV boundary comparison failed with exit code $LASTEXITCODE. Stage: $stageRoot" }
 
 $git = Get-Command git -ErrorAction SilentlyContinue
