@@ -41,6 +41,7 @@ static zoo_tick_retval zoo_ui_load_world_cb(zoo_state *zoo, zoo_ui_state *cb_sta
 		ret = as_save ? zoo_world_restore(zoo, &h) : zoo_world_load(zoo, &h, false);
 		if (!ret) {
 			if (!as_save) {
+				zoo->return_board_id = zoo->world.info.current_board;
 				zoo_board_change(zoo, 0);
 				zoo_game_start(zoo, GS_TITLE);
 			}

@@ -233,6 +233,9 @@ static int16_t oop_board_prepare_outputs[OOP_BOARD_PREPARE_OUTPUT_FIELDS];
 #define OOP_BIND_WORLD_UNLOAD_OUTPUT_FIELDS 42
 static int16_t oop_bind_world_unload_outputs[OOP_BIND_WORLD_UNLOAD_OUTPUT_FIELDS];
 static uint8_t oop_bind_world_unload_fixture[32768];
+#define OOP_BIND_WORLD_UNLOAD_MULTI_OUTPUT_FIELDS 69
+static int16_t oop_bind_world_unload_multi_outputs[OOP_BIND_WORLD_UNLOAD_MULTI_OUTPUT_FIELDS];
+static uint8_t oop_bind_world_unload_multi_fixture[32768];
 #define PLAYER_MOVEMENT_SOUND_CASE_COUNT 3
 #define PLAYER_MOVEMENT_SOUND_STRIDE 22
 static int16_t player_movement_sound_outputs[PLAYER_MOVEMENT_SOUND_CASE_COUNT * PLAYER_MOVEMENT_SOUND_STRIDE];
@@ -8398,6 +8401,135 @@ int32_t run_oop_bind_world_unload_checks(uint32_t fixture_length) {
 
 int32_t oop_bind_world_unload_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_bind_world_unload_outputs;
+}
+
+int32_t oop_bind_world_unload_multi_fixture_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_world_unload_multi_fixture;
+}
+
+int32_t run_oop_bind_world_unload_multi_checks(uint32_t fixture_length) {
+	static const char source_script[] = "#BIND TARGET\r#CYCLE 5\r#END\r";
+	static const char target_script[] = "@TARGET\r#CYCLE 9\r#END\r";
+	zoo_stat template_stat;
+	zoo_io_handle fixture_handle;
+	int16_t *out = oop_bind_world_unload_multi_outputs;
+	int16_t result;
+	int16_t x, y;
+	int16_t position = 0;
+
+	if (fixture_length == 0 || fixture_length > sizeof(oop_bind_world_unload_multi_fixture)) return 1;
+	memset(oop_bind_world_unload_multi_outputs, 0, sizeof(oop_bind_world_unload_multi_outputs));
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	video.func_write = test_video_write;
+	state.d_video = &video;
+	zoo_world_create(&state);
+	fixture_handle = zoo_io_open_file_mem(oop_bind_world_unload_multi_fixture, fixture_length, MODE_READ);
+	result = (int16_t) zoo_world_load(&state, &fixture_handle, false);
+	if (result != 0) return 2 + result;
+	if (state.world.board_count != 1 || state.world.info.current_board != 1) return 3;
+
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.follower = -1;
+	template_stat.leader = -1;
+	template_stat.data = (char *) source_script;
+	template_stat.data_len = (int16_t) (sizeof(source_script) - 1);
+	zoo_stat_add(&state, 10, 10, ZOO_E_OBJECT, 0x0F, 5, &template_stat);
+	if (state.board.stat_count != 1 || state.board.stats[1].data == NULL) return 4;
+	template_stat.data = (char *) target_script;
+	template_stat.data_len = (int16_t) (sizeof(target_script) - 1);
+	zoo_stat_add(&state, 12, 10, ZOO_E_OBJECT, 0x0B, 7, &template_stat);
+	if (state.board.stat_count != 2 || state.board.stats[2].data == NULL) return 5;
+	zoo_oop_execute(&state, 1, &position, "WorldUnload multi-board alias setup");
+	if (state.board.stats[1].data != state.board.stats[2].data || state.board.stats[1].cycle != 9) return 6;
+
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[1].x;
+	*out++ = state.board.stats[1].y;
+	*out++ = state.board.stats[1].cycle;
+	*out++ = state.board.stats[1].data_pos;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = state.board.stats[1].data == state.board.stats[2].data;
+	*out++ = state.board.stats[2].data_pos;
+	*out++ = state.board.stats[2].data_len;
+	// Pascal Data^[1] is one byte after the raw pointer address; mirror that indexing explicitly.
+	*out++ = (uint8_t) state.board.stats[1].data[1];
+	*out++ = (uint8_t) state.board.stats[1].data[2];
+	*out++ = (uint8_t) state.board.stats[1].data[13];
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	*out++ = state.board.tiles[12][10].element;
+	*out++ = state.board.tiles[12][10].color;
+	*out++ = state.world.board_count;
+	*out++ = state.world.info.current_board;
+	*out++ = state.world.board_len[0];
+	*out++ = state.world.board_len[1];
+	*out++ = state.world.board_data[0] != NULL;
+	*out++ = state.world.board_data[1] != NULL;
+
+	fixture_handle = zoo_io_open_file_mem(oop_bind_world_unload_multi_fixture, fixture_length, MODE_READ);
+	result = (int16_t) zoo_world_load(&state, &fixture_handle, false);
+	if (result != 0) return 10 + result;
+	x = state.board.stats[0].x;
+	y = state.board.stats[0].y;
+	*out++ = state.world.board_count;
+	*out++ = state.world.info.current_board;
+	*out++ = state.return_board_id;
+	*out++ = state.world.info.health;
+	*out++ = state.world.info.ammo;
+	*out++ = state.world.info.is_save;
+	*out++ = state.board.stat_count;
+	*out++ = x;
+	*out++ = y;
+	*out++ = state.board.stats[0].cycle;
+	*out++ = state.board.stats[0].under.element;
+	*out++ = state.board.stats[0].under.color;
+	*out++ = state.board.tiles[x][y].element;
+	*out++ = state.board.tiles[x][y].color;
+	*out++ = state.board.io_name_length;
+	*out++ = (uint8_t) state.board.name[0];
+	*out++ = (uint8_t) state.board.name[4];
+	*out++ = (uint8_t) state.board.name[11];
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.board.info.max_shots;
+	*out++ = state.board.info.is_dark;
+	*out++ = state.board.info.time_limit_sec;
+	*out++ = state.board.info.neighbor_boards[0];
+	*out++ = state.board.info.neighbor_boards[1];
+	*out++ = state.board.info.neighbor_boards[2];
+	*out++ = state.board.info.neighbor_boards[3];
+	*out++ = state.world.board_len[0];
+	*out++ = state.world.board_len[1];
+	*out++ = state.world.board_data[0] != NULL;
+	*out++ = state.world.board_data[1] != NULL;
+	*out++ = state.board.tiles[8][8].element;
+	*out++ = state.board.tiles[8][8].color;
+
+	zoo_board_change(&state, 0);
+	if (state.error_value != 0) return 40 + state.error_value;
+	*out++ = state.world.info.current_board;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	*out++ = state.board.io_name_length;
+	*out++ = state.board.info.io_message_length;
+	*out++ = state.board.tiles[7][8].element;
+	*out++ = state.board.tiles[7][8].color;
+
+	zoo_board_change(&state, 1);
+	if (state.error_value != 0) return 50 + state.error_value;
+	*out++ = state.world.info.current_board;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	*out++ = state.board.io_name_length;
+	*out++ = state.board.tiles[8][8].element;
+	*out++ = state.board.tiles[8][8].color;
+	return out == oop_bind_world_unload_multi_outputs + OOP_BIND_WORLD_UNLOAD_MULTI_OUTPUT_FIELDS ? 0 : 60;
+}
+
+int32_t oop_bind_world_unload_multi_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_world_unload_multi_outputs;
 }
 
 static void reset_player_time_limit_state(int16_t time_limit_sec, int16_t health) {

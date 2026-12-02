@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <strings.h>
 
 #include "zoo.h"
 #include "libzoo/zoo_internal.h"
@@ -155,6 +156,8 @@ static void redraw(void) {
 
 static int load_file(const char *filename, bool animate_picker_load) {
     if (!ready || filename == NULL || filename[0] == '\0') return ZOO_ERROR_INVAL;
+    const char *extension = strrchr(filename, '.');
+    bool as_save = extension != NULL && strcasecmp(extension, ".SAV") == 0;
     zoo_io_handle file = disk.parent.func_open_file(&disk.parent, filename, MODE_READ);
     // Pascal's WorldLoad calls Reset before WorldUnload. If opening fails,
     // DisplayIOError prevents the current world from being unloaded.
@@ -163,15 +166,19 @@ static int load_file(const char *filename, bool animate_picker_load) {
         last_error = ZOO_ERROR_INVAL;
         return last_error;
     }
-    int result = zoo_world_load(&game, &file, false);
+    int result = as_save ? zoo_world_restore(&game, &file) : zoo_world_load(&game, &file, false);
     if (file.func_close != NULL) file.func_close(&file);
     last_error = result;
     if (result != 0) return result;
+    if (!as_save) game.return_board_id = game.world.info.current_board;
 
     if (animate_picker_load) {
         zoo_board_draw_fill_transition(&game, 0x44);
     }
-    if (game.world.info.is_save) {
+    if (as_save) {
+        // WorldRestore has already selected the save's board and entered play.
+        zoo_board_draw_transition(&game);
+    } else if (game.world.info.is_save) {
         zoo_game_start(&game, GS_PLAY);
         zoo_board_draw_transition(&game);
     } else {

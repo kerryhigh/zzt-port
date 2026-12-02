@@ -103,6 +103,7 @@ int zoo_world_restore(zoo_state *state, zoo_io_handle *h) {
 
 	/* Pascal's GameTitleLoop R branch reopens the saved current board, then
 	   enters GamePlayLoop directly; it does not reload the .ZZT or BoardEnter. */
+	state->return_board_id = state->world.info.current_board;
 	zoo_board_change(state, state->return_board_id);
 	zoo_game_start_preserving_input(state, GS_PLAY);
 	return 0;

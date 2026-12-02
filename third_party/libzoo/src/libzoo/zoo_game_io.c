@@ -829,9 +829,9 @@ int zoo_world_load(zoo_state *state, zoo_io_handle *h, bool title_only) {
 
 	ret = zoo_io_world_read(h, &state->world, title_only);
 	if (ret) return ret;
-	state->return_board_id = state->world.info.current_board;
 
-	ret = zoo_board_open(state, state->return_board_id);
+	/* Pascal WorldLoad opens the selected board but leaves ReturnBoardId to its caller. */
+	ret = zoo_board_open(state, state->world.info.current_board);
 	if (ret) return ret;
 
 	return 0;

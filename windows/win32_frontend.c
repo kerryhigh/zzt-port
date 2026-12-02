@@ -731,14 +731,13 @@ static bool load_world_path(const char *path, bool show_error) {
 		return false;
 	}
 	EnterCriticalSection(&g_state_lock);
-	result = zoo_world_load(&g_zoo, &handle, false);
+	result = as_save ? zoo_world_restore(&g_zoo, &handle) : zoo_world_load(&g_zoo, &handle, false);
+	if (result == 0 && !as_save) {
+		g_zoo.return_board_id = g_zoo.world.info.current_board;
+		zoo_board_change(&g_zoo, 0);
+		zoo_game_start(&g_zoo, GS_TITLE);
+	}
 	if (result == 0) {
-		if (as_save) {
-			zoo_game_start(&g_zoo, GS_PLAY);
-		} else {
-			zoo_board_change(&g_zoo, 0);
-			zoo_game_start(&g_zoo, GS_TITLE);
-		}
 		zoo_redraw(&g_zoo);
 	}
 	LeaveCriticalSection(&g_state_lock);
