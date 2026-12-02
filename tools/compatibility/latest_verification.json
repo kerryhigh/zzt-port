@@ -20504,6 +20504,123 @@
         "blocker_closed": false,
         "remaining_limitation": "One controlled 19/12/37/23-byte script allocation history and one repeated two-target binding path only. Other allocator/free histories, selector variants, alias counts, text-window allocation boundaries, and board cleanup remain in the frozen E2-06 inventory.",
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.md"
+      },
+      {
+        "id": "2026-12-02-e2-06-bind-window-allocation",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "#BIND/TextWindow 50/51-byte Pascal short-string allocation boundary",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC002",
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "BINDWIN.PAS runs original OopExecute and TextWindowAppend after controlled setup of a 50-byte or 51-byte script block plus a live alias. It installs a quiet VideoWriteText callback and captures the alias length/bytes, TextWindow allocation identity, and source cycle.",
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 14,
+        "fields_total": 14,
+        "fields_per_comparison": 14,
+        "captured_fields": [
+          "source length",
+          "TextWindow line aliases old block",
+          "aliased short-string length",
+          "aliased bytes 1, 2, and 13",
+          "source object cycle"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches_in_case": 0,
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0 (executable file metadata)",
+          "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018",
+          "clang": "18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindWindowOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+        "source_revision": "d5ef33854e25252fe06bc4f8bc7d033aca289625",
+        "source_tree_sha": "ebee4c205586a4799481532b0b5a750f908d659f",
+        "local_source_commit": "d5ef33854e25252fe06bc4f8bc7d033aca289625",
+        "local_source_tree": "ebee4c205586a4799481532b0b5a750f908d659f",
+        "oracle_source_revision": "Untouched reconstructed Pascal source manifest tools/compatibility/reference_source_hashes.sha256; manifest SHA-256 E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538.",
+        "source_hashes": {
+          "tools/pascal-compat/BINDWIN.PAS": "AE5734563B096E3A89BA9A4734EC7E2C5BF11F235CE906A6AEDF233F94A2EA73",
+          "tools/pascal-compat/compare-bind-window-allocation.js": "753CD54B1CD53D01DE881355C6A74E0958C96A3213A99A58CD17F6AC32567A1E",
+          "tools/pascal-compat/verify.ps1": "EB8F8EF46C4985A0BD4F71572EBBF696F2B22A6B75175482E6CE8DEEB90808D9",
+          "tools/runtime-compat/oop_movement.c": "A66E903E30C6AFE1EDDCC5102BA6B382A66DBF2325B42D4B8420B4A3DFB1F8F3",
+          "tools/runtime-compat/verify.ps1": "BE9D75249D37315178FCADA9EED1B7A2343BF8571DFE28E186E8972871950BB8",
+          "third_party/libzoo/src/libzoo/zoo_game.c": "AB08ABAC82F901011F352D147631355A94197C357613DCAD74E0F23F134251C0",
+          "third_party/libzoo/src/libzoo/zoo_window.c": "CB1725A8800EEB24CB830D96ACB64F0D0809358E9F757F16E5C534AB66EA66A3",
+          "third_party/libzoo/src/libzoo/zoo_oop.c": "5E07C22A48227AD17C743112667BF3767B5CF8CAF04C06FF382836EB64E507B1",
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+          "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538"
+        },
+        "direct_pascal_intervention": "BINDWIN.PAS allocates IoTmpBuf, replaces only VideoWriteText with QuietWrite, builds deterministic board/stat/script state including a deliberate live pointer alias, and captures output. Original WorldCreate, BoardCreate, OopExecute, TextWindowInitState, and TextWindowAppend execute unchanged.",
+        "production_intervention": "The C capture mirrors the controlled setup and calls shared zoo_oop_execute and zoo_window_append_pascal. The WASM host uses a bounded deterministic allocator. Only within-instance alias identity and visible bytes are compared; numeric pointer values are excluded.",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.out",
+          "bytes": 40,
+          "line_count": 2,
+          "raw_record_separator": "0D 0A",
+          "sha256": "624AE77F1023747BCA7748F7F4223808E93ED92CBBB408C24DFE1170B7D7009F",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF",
+          "rows": [
+            "50 0 35 66 73 35 9",
+            "51 1 50 48 49 50 9"
+          ]
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 250201,
+          "sha256": "C6920E83F7414D91F0720EF2BA473881A777590CE5DD31A9C0DC499F1B4E0BE4",
+          "retained": false
+        },
+        "acceptance_case_updates": [
+          {
+            "id": "E2-06-AC002",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          },
+          {
+            "id": "E2-06-AC003",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          },
+          {
+            "id": "E2-06-AC004",
+            "status": "partial",
+            "evidence_class": "D+DP"
+          }
+        ],
+        "acceptance_case_ids_changed": [],
+        "acceptance_case_closures": [],
+        "new_unique_acceptance_cases": 0,
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "blocker_closed": false,
+        "remaining_limitation": "One controlled 50/51-byte allocation history and one 50-character TextWindow line only. Other text-window sizes, allocator/free histories, selector variants, aliases, and board cleanup routes remain in the frozen E2-06 inventory.",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.md",
+        "published_revision": "f92cdfb3cd00a41a9551fd33adda1ac2a04673ae",
+        "published_source_tree": "ebee4c205586a4799481532b0b5a750f908d659f",
+        "publication_method": "Connected @GitHub integration published the exact tested code tree to kerryhigh/zzt-port main using expected-SHA fast-forward. GitHub readback confirmed branch tree ebee4c205586a4799481532b0b5a750f908d659f and comparator blob c7f03f6488849a968034fb4dd262a6303ca05e55."
       }
     ],
     "clean_verification_runs": [
@@ -20704,7 +20821,8 @@
       "2026-12-01 E2-06-AC001: direct Pascal BoardPrepareTileForPlacement exposed and fixed a missing redraw on player-tile refusal; the shared engine now matches 44/44 fields across four branches. Runtime suite passed; Android arm64-v8a assembleDebug passed; Windows Release x64 build and CTest passed 3/3. The source checkpoint is public on zzt-port as cf3072e with its exact tree. AC001/E2-06 remain partial; no clean-suite or E2-10 fixture credit.",
       "2026-12-02 E2-06 BoardChange: found and fixed WorldSave leaving production on the last resaved board instead of the Pascal-selected board. The direct two-board Pascal/production replay passes 2,740/2,740 fields and 2,654 normalized save bytes; TP Data pointer bytes are handled under the existing nondeterminism rule. Shared engine rebuilt: Android arm64-v8a/x86_64 assembleDebug passed, Windows Release x64 build passed, CTest 3/3. E2-06 remains partial; no E2-10 or clean-suite credit.",
       "2026-12-02 E2-06 fragmented script allocation: two fresh Pascal runs and the shared-engine differential confirm first-fit reuse across separated 24- and 48-byte blocks; 51/51 fields match and the runtime compatibility suite passes. No acceptance case or blocker was closed.",
-      "2026-12-02 E2-06 repeated #BIND lifetime: two compiled-Pascal captures were byte-identical; production matched 269/269 fields and the shared runtime suite passed. Local d77fc0b is published on zzt-port main as fea867f with the exact tree. No acceptance case or blocker closed; no clean-suite or E2-10 fixture credit."
+      "2026-12-02 E2-06 repeated #BIND lifetime: two compiled-Pascal captures were byte-identical; production matched 269/269 fields and the shared runtime suite passed. Local d77fc0b is published on zzt-port main as fea867f with the exact tree. No acceptance case or blocker closed; no clean-suite or E2-10 fixture credit.",
+      "2026-12-02 E2-06: direct Pascal/production #BIND/TextWindow 50/51-byte allocation differential passed: two fresh captures were identical, 14/14 fields matched, and the runtime suite passed. E2-06-AC002/AC003/AC004 remain partial; no new acceptance case or E2-10/clean-suite credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

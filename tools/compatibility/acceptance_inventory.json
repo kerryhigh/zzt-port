@@ -2486,6 +2486,55 @@
           },
           "verification_result": "One controlled path changes the executing source from TARGET1 to TARGET2 during the same original OopExecute call. A live TARGET1 alias continues to expose the old block until a later 37-byte AddStat overwrites it. Two fresh Pascal captures were byte-identical; production matched 269/269 state, alias, tile, allocation-reuse, and script-byte fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-window-allocation",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS::TextWindowAppend"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_pascal",
+            "third_party/libzoo/src/libzoo/zoo_game.c::board-data heap allocation/release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDWIN.PAS",
+            "tools/pascal-compat/compare-bind-window-allocation.js",
+            "tools/pascal-compat/verify.ps1 -BindWindowOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_text_window_reuse_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.out",
+            "bytes": 40,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "624AE77F1023747BCA7748F7F4223808E93ED92CBBB408C24DFE1170B7D7009F",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF",
+            "rows": [
+              "50 0 35 66 73 35 9",
+              "51 1 50 48 49 50 9"
+            ]
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 14,
+            "fields_total": 14,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two fresh direct Pascal sessions produced identical captures. The 50-byte block was not reused by the 51-byte TextWindow short string; the 51-byte block was reused and overwritten. The production differential matched all 14 alias, short-string, visible-byte, and cycle fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.md"
         }
       ]
     },
@@ -2695,6 +2744,55 @@
           },
           "verification_result": "One controlled path changes the executing source from TARGET1 to TARGET2 during the same original OopExecute call. A live TARGET1 alias continues to expose the old block until a later 37-byte AddStat overwrites it. Two fresh Pascal captures were byte-identical; production matched 269/269 state, alias, tile, allocation-reuse, and script-byte fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-window-allocation",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS::TextWindowAppend"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_pascal",
+            "third_party/libzoo/src/libzoo/zoo_game.c::board-data heap allocation/release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDWIN.PAS",
+            "tools/pascal-compat/compare-bind-window-allocation.js",
+            "tools/pascal-compat/verify.ps1 -BindWindowOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_text_window_reuse_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.out",
+            "bytes": 40,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "624AE77F1023747BCA7748F7F4223808E93ED92CBBB408C24DFE1170B7D7009F",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF",
+            "rows": [
+              "50 0 35 66 73 35 9",
+              "51 1 50 48 49 50 9"
+            ]
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 14,
+            "fields_total": 14,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two fresh direct Pascal sessions produced identical captures. The 50-byte block was not reused by the 51-byte TextWindow short string; the 51-byte block was reused and overwritten. The production differential matched all 14 alias, short-string, visible-byte, and cycle fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.md"
         }
       ]
     },
@@ -2929,6 +3027,55 @@
           },
           "verification_result": "One controlled path changes the executing source from TARGET1 to TARGET2 during the same original OopExecute call. A live TARGET1 alias continues to expose the old block until a later 37-byte AddStat overwrites it. Two fresh Pascal captures were byte-identical; production matched 269/269 state, alias, tile, allocation-reuse, and script-byte fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-window-allocation",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS::TextWindowAppend"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_pascal",
+            "third_party/libzoo/src/libzoo/zoo_game.c::board-data heap allocation/release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDWIN.PAS",
+            "tools/pascal-compat/compare-bind-window-allocation.js",
+            "tools/pascal-compat/verify.ps1 -BindWindowOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_text_window_reuse_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.out",
+            "bytes": 40,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "624AE77F1023747BCA7748F7F4223808E93ED92CBBB408C24DFE1170B7D7009F",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF",
+            "rows": [
+              "50 0 35 66 73 35 9",
+              "51 1 50 48 49 50 9"
+            ]
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 14,
+            "fields_total": 14,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two fresh direct Pascal sessions produced identical captures. The 50-byte block was not reused by the 51-byte TextWindow short string; the 51-byte block was reused and overwritten. The production differential matched all 14 alias, short-string, visible-byte, and cycle fields.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.md"
         }
       ]
     },
