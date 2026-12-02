@@ -7950,34 +7950,8 @@
       "commands": [
         "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'"
       ],
-      "platform_builds": {
-        "windows": {
-          "configuration": "Release x64",
-          "build_exit_code": 0,
-          "ctest_passed": 3,
-          "ctest_total": 3
-        },
-        "android": {
-          "assembleDebug_exit_code": 0,
-          "assembleDebugAndroidTest_exit_code": 0,
-          "device_tested": false,
-          "debug_apk_bytes": 1063758,
-          "debug_apk_sha256": "0daad66f9541c861f2a6475b826af28329b34dd0670f67734a4e38e4118316ee",
-          "android_test_apk_bytes": 67144,
-          "android_test_apk_sha256": "68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa"
-        }
-      },
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md",
       "direct_pascal_probe": "Extended the existing STATMOVE.PAS fixture to call original GAME.PAS::RemoveStat(151) on a controlled inactive physical slot and declared fringe tile; original gameplay source remained untouched.",
-      "legacy_guard_reproduction": {
-        "source_revision": "069db20121a31361593df95303874f273dca895b",
-        "fields_emitted": 905,
-        "pascal_fields": 909,
-        "first_difference_zero_based": 885,
-        "field": "inactive RemoveStat 1 stat count",
-        "pascal": 0,
-        "production": 1
-      },
       "publication_verified_through_github_integration": true,
       "publication_method": "The extended STATMOVE harness was published as the exact local tree through the connected GitHub integration; the evidence bundle is published with this report checkpoint.",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
@@ -22082,34 +22056,8 @@
         "commands": [
           "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'"
         ],
-        "platform_builds": {
-          "windows": {
-            "configuration": "Release x64",
-            "build_exit_code": 0,
-            "ctest_passed": 3,
-            "ctest_total": 3
-          },
-          "android": {
-            "assembleDebug_exit_code": 0,
-            "assembleDebugAndroidTest_exit_code": 0,
-            "device_tested": false,
-            "debug_apk_bytes": 1063758,
-            "debug_apk_sha256": "0daad66f9541c861f2a6475b826af28329b34dd0670f67734a4e38e4118316ee",
-            "android_test_apk_bytes": 67144,
-            "android_test_apk_sha256": "68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa"
-          }
-        },
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md",
         "direct_pascal_probe": "Extended the existing STATMOVE.PAS fixture to call original GAME.PAS::RemoveStat(151) on a controlled inactive physical slot and declared fringe tile; original gameplay source remained untouched.",
-        "legacy_guard_reproduction": {
-          "source_revision": "069db20121a31361593df95303874f273dca895b",
-          "fields_emitted": 905,
-          "pascal_fields": 909,
-          "first_difference_zero_based": 885,
-          "field": "inactive RemoveStat 1 stat count",
-          "pascal": 0,
-          "production": 1
-        },
         "publication_verified_through_github_integration": true,
         "publication_method": "The extended STATMOVE harness was published as the exact local tree through the connected GitHub integration; the evidence bundle is published with this report checkpoint.",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
