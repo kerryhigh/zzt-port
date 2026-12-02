@@ -41,6 +41,25 @@ function readCapture(path) {
     throw new Error(`Malformed BINFIT capture in ${path}: expected ${fields.length} integer values, got ${values.length}`);
   }
   if (values[0] !== 4) throw new Error(`Expected four final stats in ${path}, got ${values[0]}`);
+  const expected = new Map([
+    [19, 40], // larger replacement's requested length
+    [26, 20], // smaller replacement's requested length
+    [37, 1],  // larger request skips the 24-byte block and reuses the 48-byte block
+    [38, 0],
+    [39, 1],  // smaller request later reuses the still-free 24-byte block
+    [40, 0],
+    [41, 0],
+    [42, 0],
+    [43, 0],
+    [44, 0],
+    [45, 1],
+    [46, 1],
+  ]);
+  for (const [index, value] of expected) {
+    if (values[index] !== value) {
+      throw new Error(`Pascal BINFIT expectation ${fields[index]} differs in ${path}: got ${values[index]}, expected ${value}`);
+    }
+  }
   return { bytes, values };
 }
 
