@@ -97,15 +97,27 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$DoneM
         Start-Sleep -Milliseconds 100
     }
     if (-not $markerObserved -and -not $captureComplete -and -not $probeFailed) {
-        if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
+        if (-not $process.HasExited) {
+            try {
+                Stop-Process -Id $process.Id -Force -ErrorAction Stop
+            } catch {
+                $process.Refresh()
+                if (-not $process.HasExited) { throw }
+            }
+        }
         throw "DOSBox-X did not complete $Name (marker $DoneMarker; capture rows $ExpectedRows). Staged inputs and logs are in $stageRoot."
     }
     $stoppedAfterCompletion = $false
     if (-not $process.HasExited) {
         Start-Sleep -Milliseconds 250
         if (-not $process.HasExited) {
-            Stop-Process -Id $process.Id -Force
-            $stoppedAfterCompletion = $true
+            try {
+                Stop-Process -Id $process.Id -Force -ErrorAction Stop
+                $stoppedAfterCompletion = $true
+            } catch {
+                $process.Refresh()
+                if (-not $process.HasExited) { throw }
+            }
         }
     }
     $exitCode = $null
