@@ -4588,7 +4588,7 @@
       "evidence": "tools/compatibility/evidence/2026-11-26-e2-03-empty-save-refusal.md"
     },
     "platform_build_checks": {
-      "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+      "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
       "source_payload_sha256": "057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
       "android_compat": {
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1",
@@ -4597,7 +4597,7 @@
         "source_revision": "05d15023eed608a0c4598fcb65456294ce821203"
       },
       "android_build": {
-        "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+        "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
         "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
         "exit_code": 0,
         "actionable_tasks": 38,
@@ -4617,10 +4617,12 @@
           "Android metrics settings file was not writable.",
           "Installed SDK processing tools reported an SDK XML version mismatch.",
           "Clang reported the existing unused old_board variable in zoo_game.c."
-        ]
+        ],
+        "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
+        "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf"
       },
       "windows_build": {
-        "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+        "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
         "exit_code": 0,
         "configuration": "Release x64",
@@ -4637,8 +4639,13 @@
         "artifact_sha256": "F70C57F721AD885F963769AC1FBF1885203230A49E7F8E12F5E496E45A9CA812",
         "non_fatal_warnings": [
           "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
-        ]
-      }
+        ],
+        "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
+        "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf"
+      },
+      "local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+      "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
+      "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf"
     },
     "title_refused_abort_return": {
       "acceptance_case": "E2-03-AC001",
@@ -7192,7 +7199,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "dbb80927a6abfc777ce046bbb2d860ce0673b61f",
+    "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -7922,10 +7929,10 @@
       "blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md",
       "status": "both zero-length stat removal orders pass 43/43 fields after the fix; E2-06-AC001-AC004 remain partial",
-      "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+      "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
       "platform_builds": {
         "android": {
-          "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+          "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
           "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
           "exit_code": 0,
           "actionable_tasks": 38,
@@ -7948,7 +7955,7 @@
           ]
         },
         "windows": {
-          "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+          "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
           "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
           "exit_code": 0,
           "configuration": "Release x64",
@@ -7967,7 +7974,17 @@
             "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
           ]
         }
-      }
+      },
+      "source_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+      "local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+      "local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+      "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
+      "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+      "published_local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+      "published_local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+      "publication_method": "Connected GitHub integration created the matching tree and fast-forwarded kerryhigh/zzt-port main with expected head 199a1037f1757408e10b692044f9c14d9ef13ffd; remote commit e5eaa1890ee48e4259ff66a71481b56336f44211 reads back with tree e02aeb1a5671596893b37afd3ba589c9989bbbdf and parent 199a1037f1757408e10b692044f9c14d9ef13ffd.",
+      "remote_parent": "199a1037f1757408e10b692044f9c14d9ef13ffd",
+      "publication_verified_through_github_integration": true
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -9186,8 +9203,8 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
-      "source_tree_sha": "467da1732745d148e929da2e7cfe6b189a9b46d2",
+      "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+      "source_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
       "source_payload_sha256": "057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
       "android": {
         "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
@@ -9231,7 +9248,10 @@
         "non_fatal_warnings": [
           "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
         ]
-      }
+      },
+      "local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+      "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
+      "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf"
     },
     "e2_04_touch_callback_revalidation": {
       "date": "2026-11-29",
@@ -21478,10 +21498,10 @@
         "blocker_closed": false,
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md",
         "status": "both zero-length stat removal orders pass 43/43 fields after the fix; E2-06-AC001-AC004 remain partial",
-        "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+        "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
         "platform_builds": {
           "android": {
-            "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+            "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
             "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
             "exit_code": 0,
             "actionable_tasks": 38,
@@ -21504,7 +21524,7 @@
             ]
           },
           "windows": {
-            "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+            "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
             "exit_code": 0,
             "configuration": "Release x64",
@@ -21523,7 +21543,17 @@
               "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
             ]
           }
-        }
+        },
+        "source_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+        "local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+        "local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+        "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
+        "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+        "published_local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+        "published_local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+        "publication_method": "Connected GitHub integration created the matching tree and fast-forwarded kerryhigh/zzt-port main with expected head 199a1037f1757408e10b692044f9c14d9ef13ffd; remote commit e5eaa1890ee48e4259ff66a71481b56336f44211 reads back with tree e02aeb1a5671596893b37afd3ba589c9989bbbdf and parent 199a1037f1757408e10b692044f9c14d9ef13ffd.",
+        "remote_parent": "199a1037f1757408e10b692044f9c14d9ef13ffd",
+        "publication_verified_through_github_integration": true
       }
     ],
     "clean_verification_runs": [
@@ -21732,7 +21762,7 @@
       "2026-12-02 E2-03/E2-06 multi-board WorldLoad: the focused Pascal differential exposed a caller-owned ReturnBoardId mismatch (Pascal 0, production 1); production now preserves the field and callers use the source-defined save/title routes. Two fresh Pascal captures match production on 69/69 fields; runtime and serializer suites pass; Android assembleDebug and Windows CTest 3/3 pass. Local 6239f20 was published to kerryhigh/zzt-port as dbb8092 with the exact tree. E2-03-AC001 and E2-06-AC001-AC004 remain partial; no clean-suite, E2-10, or blocker-closure credit. See [evidence](tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md).",
       "2026-12-02 E2-06: added supplemental inactive-board serialized #BIND alias/WorldUnload differential. Two direct Pascal captures and fixtures repeat byte-identically; production matches 42/42 fields, including caller-owned ReturnBoardId. Focused runtime suite passes; no acceptance cases closed, no clean-suite/E2-10 credit. The initial harness offset error was corrected before the successful differential.",
       "2026-12-02 E2-06: reran the existing BINDTAIL matrix from two fresh Pascal sessions and two production instances. All 49 scenarios per trace and 294/294 relationship/follow-up fields matched. The no-reusable-block N0 case is 1 1 7 on both sides. Runtime compatibility suite passed. This confirms existing D/DP evidence; it adds no acceptance case, clean-suite, E2-10 fixture, or blocker-closure credit.",
-      "2026-12-02 E2-06: direct Pascal/production testing found and fixed zero-length RemoveStat releasing an aliased script block. Both removal orders now match 43/43 fields across two repeatable Pascal sessions; runtime, existing 78/78 stat-removal, and 49-scenario-per-trace allocator-tail regressions pass. AC001-AC004 remain partial; no clean-suite or E2-10 credit. Android assembleDebug and Windows Release x64 rebuilt successfully; Windows CTest passed 3/3, with no Android device test."
+      "2026-12-02 E2-06: direct Pascal/production testing found and fixed zero-length RemoveStat releasing an aliased script block. Both removal orders now match 43/43 fields across two repeatable Pascal sessions; runtime, existing 78/78 stat-removal, and 49-scenario-per-trace allocator-tail regressions pass. AC001-AC004 remain partial; no clean-suite or E2-10 credit. Android assembleDebug and Windows Release x64 rebuilt successfully; Windows CTest passed 3/3, with no Android device test. Local commit cef2718 is published as e5eaa18 on zzt-port with the exact tree."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -23295,8 +23325,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "467da1732745d148e929da2e7cfe6b189a9b46d2",
-    "remote_parent": "1b5e6f38b53123fb991b1551d25ea98e39c4686b",
+    "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+    "remote_parent": "199a1037f1757408e10b692044f9c14d9ef13ffd",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -23450,8 +23480,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "6239f2031a4ec201a2f2f086171982045d4fd371",
-    "publication_method": "Connected GitHub integration published local commit 6239f2031a4ec201a2f2f086171982045d4fd371 as remote commit dbb80927a6abfc777ce046bbb2d860ce0673b61f on kerryhigh/zzt-port main; exact tree 467da1732745d148e929da2e7cfe6b189a9b46d2 and changed blob SHAs verified.",
+    "published_local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+    "publication_method": "Connected GitHub integration created the matching tree and fast-forwarded kerryhigh/zzt-port main with expected head 199a1037f1757408e10b692044f9c14d9ef13ffd; remote commit e5eaa1890ee48e4259ff66a71481b56336f44211 reads back with tree e02aeb1a5671596893b37afd3ba589c9989bbbdf and parent 199a1037f1757408e10b692044f9c14d9ef13ffd.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -24584,7 +24614,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "467da1732745d148e929da2e7cfe6b189a9b46d2",
+    "published_local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -25149,10 +25179,10 @@
       "blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md",
       "status": "both zero-length stat removal orders pass 43/43 fields after the fix; E2-06-AC001-AC004 remain partial",
-      "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+      "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
       "platform_builds": {
         "android": {
-          "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+          "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
           "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
           "exit_code": 0,
           "actionable_tasks": 38,
@@ -25175,7 +25205,7 @@
           ]
         },
         "windows": {
-          "source_revision": "worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe; tested source payload SHA-256 057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
+          "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
           "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
           "exit_code": 0,
           "configuration": "Release x64",
@@ -25194,7 +25224,17 @@
             "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
           ]
         }
-      }
+      },
+      "source_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+      "local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+      "local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+      "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
+      "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+      "published_local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
+      "published_local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+      "publication_method": "Connected GitHub integration created the matching tree and fast-forwarded kerryhigh/zzt-port main with expected head 199a1037f1757408e10b692044f9c14d9ef13ffd; remote commit e5eaa1890ee48e4259ff66a71481b56336f44211 reads back with tree e02aeb1a5671596893b37afd3ba589c9989bbbdf and parent 199a1037f1757408e10b692044f9c14d9ef13ffd.",
+      "remote_parent": "199a1037f1757408e10b692044f9c14d9ef13ffd",
+      "publication_verified_through_github_integration": true
     }
   }
 }
