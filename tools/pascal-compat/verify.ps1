@@ -52,6 +52,7 @@ param(
     [switch]$BindOrderOnly,
     [switch]$BindTailOnly,
     [switch]$BindRemoveOnly,
+    [switch]$BindFitOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
     [switch]$StatBoardChangeOnly,
@@ -107,6 +108,7 @@ if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
 if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
 if ($BindRemoveOnly) { $stageName = 'pascal-compat-bind-remove' }
+if ($BindFitOnly) { $stageName = 'pascal-compat-bind-fit' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
@@ -2714,6 +2716,49 @@ if ($BindRemoveOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat, runtime, and D/DP #BIND source/recipient removal comparison passed.'
+    return
+}
+
+if ($BindFitOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINFIT.PAS') -Destination (Join-Path $stageRoot 'BINFIT.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused fragmented-stat-data first-fit trace.'
+    Invoke-DosboxSession 'BINFIT-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'BINFIT-COMPILE' @('TPC.EXE /EBIN /UBIN BINFIT.PAS > BINFIT.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BINFIT.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BINFIT compilation reported an error. See $compileLogPath."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BINFIT-DP-$sessionIndex" @('BIN\BINFIT.EXE')
+        $capturePath = Join-Path $stageRoot 'BINFIT.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal BINFIT session $sessionIndex did not write BINFIT.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "BINFIT$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINFIT1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINFIT2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal BINFIT sessions did not produce byte-identical output.'
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-bind-fit.js' `
+            (Join-Path $stageRoot 'BINFIT1.OUT') `
+            (Join-Path $stageRoot 'BINFIT2.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production fragmented AddStat reuse comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat, runtime, and D/DP fragmented first-fit comparison passed.'
     return
 }
 
