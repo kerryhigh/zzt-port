@@ -2568,7 +2568,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size case, other free and allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and board cleanup/change remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. One three-line append/reverse-free/AddStat alias lifetime now matches 98/98 fields after correcting production first-fit selection; alternate append/free patterns, allocator histories, alias patterns, and board cleanup/change remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
+      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size history is now directly verified: two fresh Pascal sessions capture N0 1 1 7, the production comparisons match those three fields in both sessions, and the full 49-scenario matrix matches 294/294 fields. Other free/allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and additional board cleanup/change histories remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. One three-line append/reverse-free/AddStat alias lifetime now matches 98/98 fields after correcting production first-fit selection; alternate append/free patterns, allocator histories, alias patterns, and board cleanup/change remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2631,6 +2631,19 @@
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.out",
+          "size_bytes": 10,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "sha256": "DBE53CAC245121C7BFF90FDA61DA24468C0CCA0F0AC3420117D94942348A4F56",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF",
+          "rows": [
+            "N0 1 1 7"
+          ]
         }
       ],
       "supplemental_evidence": [
@@ -3068,6 +3081,56 @@
             "blocker_closed": false
           },
           "verification_result": "Two fresh Pascal captures and Pascal-generated two-board world fixtures were byte-identical. The inactive board stored a live #BIND alias through BoardClose serialization and WorldLoad/WorldUnload; subsequent BoardChange restored the alias and exposed script bytes. Production matched 42/42 compared fields, including caller-owned ReturnBoardId=55. The focused runtime suite passed. This remains supplemental evidence; all four related acceptance cases remain partial."
+        },
+        {
+          "evidence_id": "2026-12-01-e2-06-bind-zero-no-free",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_data_heap_alloc"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDTAIL.PAS scenario N0",
+            "tools/pascal-compat/compare-oop-bind-tail.js",
+            "tools/pascal-compat/verify.ps1 -BindTailOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_reuse_addstat_checks",
+            "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.out",
+            "size_bytes": 10,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "DBE53CAC245121C7BFF90FDA61DA24468C0CCA0F0AC3420117D94942348A4F56",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF",
+            "rows": [
+              "N0 1 1 7"
+            ]
+          },
+          "production_verification": {
+            "no_reusable_stat_data_block_scenarios_each_trace": 1,
+            "allocation_scenarios_each_trace": 49,
+            "direct_pascal_sessions": 2,
+            "repeat_capture_identical": true,
+            "direct_differential_comparisons": 2,
+            "differential_comparisons_passed": 2,
+            "cases_matched": 98,
+            "cases_total": 98,
+            "fields_matched": 294,
+            "fields_total": 294,
+            "zero_size_no_free_fields_per_comparison": 3,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "The no-free N0 history directly runs AddStat with DataLen=0 before any stat-data block is freed, then adds a one-byte Q script. Two fresh Pascal captures match; two fresh production instances pass the entire 49-scenario matrix. N0 is 1/1/7 on both sides, and all 294 fields across both differential invocations match. Numeric host pointers are not compared. The zero-size no-free history is verified, but the wider allocation/free history remains incomplete."
         }
       ]
     },
@@ -3707,7 +3770,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: existing alias and FIFO-reuse traces remain repeated in two fresh direct Pascal sessions. The BINDTAIL sizes 0, 1, and 26-70, 255 matrix was also repeated twice; the two direct captures are byte-identical and each fresh production run matches 48/48 sizes (288/288 relationship fields across both comparisons). This covers repeatability for one controlled allocation history only; other required histories and allocator invariance remain unverified. Repeatability also covers the controlled two-target repeated-bind trace and the 50/51-byte TextWindow boundary in two byte-identical Pascal sessions; the latter compares 14/14 fields. Other required histories and allocator behavior envelopes remain unverified. The three-line TextWindow reverse-free/AddStat alias probe also produced identical direct captures in two fresh Pascal sessions and matched 98/98 fields after the production fix; broader allocator histories remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
+      "verification_result": "Partial D/DP: existing alias and FIFO-reuse traces remain repeated in two fresh direct Pascal sessions. The BINDTAIL sizes 0, 1, and 26-70, 255 matrix was also repeated twice; the two direct captures are byte-identical and each fresh production run matches 48/48 sizes (288/288 relationship fields across both comparisons). This covers repeatability for one controlled allocation history only; other required histories and allocator invariance remain unverified. Repeatability also covers the controlled two-target repeated-bind trace and the 50/51-byte TextWindow boundary in two byte-identical Pascal sessions; the latter compares 14/14 fields. Other required histories and allocator behavior envelopes remain unverified. The three-line TextWindow reverse-free/AddStat alias probe also produced identical direct captures in two fresh Pascal sessions and matched 98/98 fields after the production fix; broader allocator histories remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. The no-free N0 scenario also repeats in two fresh Pascal sessions and two separate production comparisons; the entire 49-scenario matrix matches 294/294 fields, while other allocation histories remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -3790,6 +3853,19 @@
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.out",
+          "size_bytes": 10,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "sha256": "DBE53CAC245121C7BFF90FDA61DA24468C0CCA0F0AC3420117D94942348A4F56",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF",
+          "rows": [
+            "N0 1 1 7"
+          ]
         }
       ],
       "supplemental_evidence": [
@@ -4227,6 +4303,56 @@
             "blocker_closed": false
           },
           "verification_result": "Two fresh Pascal captures and Pascal-generated two-board world fixtures were byte-identical. The inactive board stored a live #BIND alias through BoardClose serialization and WorldLoad/WorldUnload; subsequent BoardChange restored the alias and exposed script bytes. Production matched 42/42 compared fields, including caller-owned ReturnBoardId=55. The focused runtime suite passed. This remains supplemental evidence; all four related acceptance cases remain partial."
+        },
+        {
+          "evidence_id": "2026-12-01-e2-06-bind-zero-no-free",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_data_heap_alloc"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDTAIL.PAS scenario N0",
+            "tools/pascal-compat/compare-oop-bind-tail.js",
+            "tools/pascal-compat/verify.ps1 -BindTailOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_reuse_addstat_checks",
+            "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-zero-no-free.out",
+            "size_bytes": 10,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "DBE53CAC245121C7BFF90FDA61DA24468C0CCA0F0AC3420117D94942348A4F56",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF",
+            "rows": [
+              "N0 1 1 7"
+            ]
+          },
+          "production_verification": {
+            "no_reusable_stat_data_block_scenarios_each_trace": 1,
+            "allocation_scenarios_each_trace": 49,
+            "direct_pascal_sessions": 2,
+            "repeat_capture_identical": true,
+            "direct_differential_comparisons": 2,
+            "differential_comparisons_passed": 2,
+            "cases_matched": 98,
+            "cases_total": 98,
+            "fields_matched": 294,
+            "fields_total": 294,
+            "zero_size_no_free_fields_per_comparison": 3,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "The no-free N0 history directly runs AddStat with DataLen=0 before any stat-data block is freed, then adds a one-byte Q script. Two fresh Pascal captures match; two fresh production instances pass the entire 49-scenario matrix. N0 is 1/1/7 on both sides, and all 294 fields across both differential invocations match. Numeric host pointers are not compared. The zero-size no-free history is verified, but the wider allocation/free history remains incomplete."
         }
       ]
     },
