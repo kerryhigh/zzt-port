@@ -54,4 +54,5 @@ tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out -text whitespace=cr-a
 tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.out -text -eol whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.out -text -eol whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.out -text whitespace=cr-at-eol

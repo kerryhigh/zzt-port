@@ -2124,7 +2124,9 @@
       "evidence_class": "D+DP",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add,zoo_stat_remove,zoo_stat_move,zoo_board_prepare_tile_for_placement",
-        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND"
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDSEL.PAS",
@@ -2146,10 +2148,16 @@
         "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks",
         "tools/pascal-compat/STATMOVE.PAS",
         "tools/pascal-compat/compare-stat-move.js",
-        "tools/pascal-compat/verify.ps1 -StatMoveOnly"
+        "tools/pascal-compat/verify.ps1 -StatMoveOnly",
+        "tools/pascal-compat/BUNLD.PAS",
+        "tools/pascal-compat/compare-bind-world-unload.js",
+        "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
       ],
       "oracle_output": null,
-      "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial.",
+      "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -2333,6 +2341,42 @@
           },
           "verification_result": "Two fresh Turbo Pascal sessions produced byte-identical captures. The production comparison matched all 777 fields, including the 164 ordered draw events. The production harness reproduces BoardCreate edge tiles and the Pascal player glyph phase. This supplemental evidence verifies three player redraw paths and does not close E2-06.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-player-redraw.md"
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload",
+          "evidence_class": "D+DP",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute (#BIND); GAME.PAS::WorldLoad and WorldUnload",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNLD.PAS",
+            "tools/pascal-compat/compare-bind-world-unload.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out",
+            "bytes": 109,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "869BBBE62AECD4BFF383EEF121A90712D78B7146A55A599636340017BB9F4995",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF"
+          },
+          "generated_world_fixture": {
+            "path": "build/pascal-compat-bind-world-unload/UNLD1.ZZT (regenerated by the focused runner)",
+            "bytes": 833,
+            "sha256": "2C56BA79FEB1B17F9AFF6ED35804E1F2C9A22F10D3D0A068E0115CA83D1D3215",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "verification_result": "Two fresh direct Pascal sessions emitted byte-identical captures and identical generated world fixtures. Production consumed the exact Pascal-generated UNLD.ZZT; 42/42 live-alias and valid post-reload fields matched. The probe compares only the valid reloaded board after WorldUnload has freed the old script storage. One controlled one-board alias history only; acceptance status remains partial."
         }
       ]
     },
@@ -2347,7 +2391,8 @@
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
-        "tools/runtime-compat/oop_movement.c::check_oop_bind_tail_case"
+        "tools/runtime-compat/oop_movement.c::check_oop_bind_tail_case",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDTAIL.PAS",
@@ -2364,7 +2409,13 @@
         "tools/pascal-compat/BINDREM.PAS",
         "tools/pascal-compat/compare-stat-bind-remove.js",
         "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
-        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks"
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks",
+        "tools/pascal-compat/BUNLD.PAS",
+        "tools/pascal-compat/compare-bind-world-unload.js",
+        "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
@@ -2376,7 +2427,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size case, other free and allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and board cleanup/change remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. One three-line append/reverse-free/AddStat alias lifetime now matches 98/98 fields after correcting production first-fit selection; alternate append/free patterns, allocator histories, alias patterns, and board cleanup/change remain open.",
+      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size case, other free and allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and board cleanup/change remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. One three-line append/reverse-free/AddStat alias lifetime now matches 98/98 fields after correcting production first-fit selection; alternate append/free patterns, allocator histories, alias patterns, and board cleanup/change remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2733,6 +2784,42 @@
           "production_regression_fields_total": 1652,
           "verification_result": "Three 51-byte Pascal TextWindow records were freed in descending order before AddStat cloned the surviving #BIND alias. Both 50- and 51-byte cases match all 98/98 fields after the address-order first-fit correction. Seven stored-oracle allocator regressions pass 1,652/1,652 fields on the rebuilt production WASM.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.md"
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload",
+          "evidence_class": "D+DP",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute (#BIND); GAME.PAS::WorldLoad and WorldUnload",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNLD.PAS",
+            "tools/pascal-compat/compare-bind-world-unload.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out",
+            "bytes": 109,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "869BBBE62AECD4BFF383EEF121A90712D78B7146A55A599636340017BB9F4995",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF"
+          },
+          "generated_world_fixture": {
+            "path": "build/pascal-compat-bind-world-unload/UNLD1.ZZT (regenerated by the focused runner)",
+            "bytes": 833,
+            "sha256": "2C56BA79FEB1B17F9AFF6ED35804E1F2C9A22F10D3D0A068E0115CA83D1D3215",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "verification_result": "Two fresh direct Pascal sessions emitted byte-identical captures and identical generated world fixtures. Production consumed the exact Pascal-generated UNLD.ZZT; 42/42 live-alias and valid post-reload fields matched. The probe compares only the valid reloaded board after WorldUnload has freed the old script storage. One controlled one-board alias history only; acceptance status remains partial."
         }
       ]
     },
@@ -2748,7 +2835,8 @@
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks",
-        "tools/runtime-compat/oop_movement.c::run_oop_bind_reuse_addstat_checks"
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_reuse_addstat_checks",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDREUS.PAS",
@@ -2771,7 +2859,13 @@
         "tools/pascal-compat/BINDREM.PAS",
         "tools/pascal-compat/compare-stat-bind-remove.js",
         "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
-        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks"
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks",
+        "tools/pascal-compat/BUNLD.PAS",
+        "tools/pascal-compat/compare-bind-world-unload.js",
+        "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -2783,7 +2877,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the existing single-source alias/AddStat trace matches 172/172 fields per run (344/344 total), and the two-source FIFO reuse-order trace matches 301/301 fields in each of two fresh direct Pascal/production comparisons (602/602 total). The latter compares seven stats, nine logical alias predicates, two replacement tiles, and 27 script-byte slots for each stat. Other required allocation sizes, free histories, selector paths, and stat operations remain unverified. Supplemental edge-size evidence adds only the zero/one/255-byte allocation relationship predicates; it does not compare the full stat field set or alias bytes for those three cases. The repeated-bind lifetime trace captures logical alias relationships and all bytes visible through six final script views (269/269 fields matched). The 50/51-byte TextWindow boundary also matches 14/14 fields, including the retained alias short-string length and selected bytes; it is one fixed-size request and one allocation history only. Other allocator histories and alias patterns remain unverified. One three-line TextWindow reverse-free/AddStat script-alias lifetime now matches 98/98 D/DP fields after the address-order allocator correction; other allocator histories and alias patterns remain unverified.",
+      "verification_result": "Partial D/DP: the existing single-source alias/AddStat trace matches 172/172 fields per run (344/344 total), and the two-source FIFO reuse-order trace matches 301/301 fields in each of two fresh direct Pascal/production comparisons (602/602 total). The latter compares seven stats, nine logical alias predicates, two replacement tiles, and 27 script-byte slots for each stat. Other required allocation sizes, free histories, selector paths, and stat operations remain unverified. Supplemental edge-size evidence adds only the zero/one/255-byte allocation relationship predicates; it does not compare the full stat field set or alias bytes for those three cases. The repeated-bind lifetime trace captures logical alias relationships and all bytes visible through six final script views (269/269 fields matched). The 50/51-byte TextWindow boundary also matches 14/14 fields, including the retained alias short-string length and selected bytes; it is one fixed-size request and one allocation history only. Other allocator histories and alias patterns remain unverified. One three-line TextWindow reverse-free/AddStat script-alias lifetime now matches 98/98 D/DP fields after the address-order allocator correction; other allocator histories and alias patterns remain unverified. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -3140,6 +3234,42 @@
           "production_regression_fields_total": 1652,
           "verification_result": "Three 51-byte Pascal TextWindow records were freed in descending order before AddStat cloned the surviving #BIND alias. Both 50- and 51-byte cases match all 98/98 fields after the address-order first-fit correction. Seven stored-oracle allocator regressions pass 1,652/1,652 fields on the rebuilt production WASM.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.md"
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload",
+          "evidence_class": "D+DP",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute (#BIND); GAME.PAS::WorldLoad and WorldUnload",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNLD.PAS",
+            "tools/pascal-compat/compare-bind-world-unload.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out",
+            "bytes": 109,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "869BBBE62AECD4BFF383EEF121A90712D78B7146A55A599636340017BB9F4995",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF"
+          },
+          "generated_world_fixture": {
+            "path": "build/pascal-compat-bind-world-unload/UNLD1.ZZT (regenerated by the focused runner)",
+            "bytes": 833,
+            "sha256": "2C56BA79FEB1B17F9AFF6ED35804E1F2C9A22F10D3D0A068E0115CA83D1D3215",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "verification_result": "Two fresh direct Pascal sessions emitted byte-identical captures and identical generated world fixtures. Production consumed the exact Pascal-generated UNLD.ZZT; 42/42 live-alias and valid post-reload fields matched. The probe compares only the valid reloaded board after WorldUnload has freed the old script storage. One controlled one-board alias history only; acceptance status remains partial."
         }
       ]
     },
@@ -3156,7 +3286,8 @@
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_reuse_addstat_checks",
-        "tools/runtime-compat/oop_movement.c::check_oop_bind_tail_case"
+        "tools/runtime-compat/oop_movement.c::check_oop_bind_tail_case",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDREUS.PAS",
@@ -3183,7 +3314,13 @@
         "tools/pascal-compat/BINDREM.PAS",
         "tools/pascal-compat/compare-stat-bind-remove.js",
         "tools/pascal-compat/verify.ps1 -BindRemoveOnly",
-        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks"
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_remove_checks",
+        "tools/pascal-compat/BUNLD.PAS",
+        "tools/pascal-compat/compare-bind-world-unload.js",
+        "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -3195,7 +3332,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: existing alias and FIFO-reuse traces remain repeated in two fresh direct Pascal sessions. The BINDTAIL sizes 0, 1, and 26-70, 255 matrix was also repeated twice; the two direct captures are byte-identical and each fresh production run matches 48/48 sizes (288/288 relationship fields across both comparisons). This covers repeatability for one controlled allocation history only; other required histories and allocator invariance remain unverified. Repeatability also covers the controlled two-target repeated-bind trace and the 50/51-byte TextWindow boundary in two byte-identical Pascal sessions; the latter compares 14/14 fields. Other required histories and allocator behavior envelopes remain unverified. The three-line TextWindow reverse-free/AddStat alias probe also produced identical direct captures in two fresh Pascal sessions and matched 98/98 fields after the production fix; broader allocator histories remain open.",
+      "verification_result": "Partial D/DP: existing alias and FIFO-reuse traces remain repeated in two fresh direct Pascal sessions. The BINDTAIL sizes 0, 1, and 26-70, 255 matrix was also repeated twice; the two direct captures are byte-identical and each fresh production run matches 48/48 sizes (288/288 relationship fields across both comparisons). This covers repeatability for one controlled allocation history only; other required histories and allocator invariance remain unverified. Repeatability also covers the controlled two-target repeated-bind trace and the 50/51-byte TextWindow boundary in two byte-identical Pascal sessions; the latter compares 14/14 fields. Other required histories and allocator behavior envelopes remain unverified. The three-line TextWindow reverse-free/AddStat alias probe also produced identical direct captures in two fresh Pascal sessions and matched 98/98 fields after the production fix; broader allocator histories remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -3572,6 +3709,42 @@
           "production_regression_fields_total": 1652,
           "verification_result": "Three 51-byte Pascal TextWindow records were freed in descending order before AddStat cloned the surviving #BIND alias. Both 50- and 51-byte cases match all 98/98 fields after the address-order first-fit correction. Seven stored-oracle allocator regressions pass 1,652/1,652 fields on the rebuilt production WASM.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.md"
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload",
+          "evidence_class": "D+DP",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute (#BIND); GAME.PAS::WorldLoad and WorldUnload",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNLD.PAS",
+            "tools/pascal-compat/compare-bind-world-unload.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out",
+            "bytes": 109,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "869BBBE62AECD4BFF383EEF121A90712D78B7146A55A599636340017BB9F4995",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF"
+          },
+          "generated_world_fixture": {
+            "path": "build/pascal-compat-bind-world-unload/UNLD1.ZZT (regenerated by the focused runner)",
+            "bytes": 833,
+            "sha256": "2C56BA79FEB1B17F9AFF6ED35804E1F2C9A22F10D3D0A068E0115CA83D1D3215",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "verification_result": "Two fresh direct Pascal sessions emitted byte-identical captures and identical generated world fixtures. Production consumed the exact Pascal-generated UNLD.ZZT; 42/42 live-alias and valid post-reload fields matched. The probe compares only the valid reloaded board after WorldUnload has freed the old script storage. One controlled one-board alias history only; acceptance status remains partial."
         }
       ]
     },
