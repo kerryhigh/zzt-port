@@ -255,6 +255,25 @@ foreach ($name in @('TPC.EXE', 'TURBO.TPL')) {
     $tpHashes[$name] = (Get-FileHash -LiteralPath (Join-Path $stageRoot $name) -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 $wasmSha = (Get-FileHash -LiteralPath $wasm -Algorithm SHA256).Hash.ToLowerInvariant()
+$git = Get-Command git -ErrorAction Stop
+$engineSourceRevision = (& $git.Source -C $repoRoot show -s --format=%H HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $engineSourceRevision) {
+    throw 'Could not record the local engine source commit.'
+}
+$engineSourceTreeSha = (& $git.Source -C $repoRoot show -s --format=%T HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $engineSourceTreeSha) {
+    throw 'Could not record the local engine source tree.'
+}
+$enginePaths = @(
+    'third_party/libzoo/src/libzoo/zoo_editor_brd.c',
+    'tools/pascal-compat/BRDXFER.PAS',
+    'tools/pascal-compat/compare-editor-brd-truncation.js',
+    'tools/serializer-compat/world_roundtrip.c'
+)
+$engineDirtyPaths = @(& $git.Source -C $repoRoot status --short -- $enginePaths)
+if ($LASTEXITCODE -ne 0) {
+    throw 'Could not check whether the verified engine sources are modified.'
+}
 $summary | Add-Member -NotePropertyName toolchain -NotePropertyValue ([ordered]@{
     compiler = 'Turbo Pascal 5.5'
     compiler_file_sha256 = $tpHashes
@@ -264,7 +283,9 @@ $summary | Add-Member -NotePropertyName toolchain -NotePropertyValue ([ordered]@
     reference_source_hash_manifest = 'tools/compatibility/reference_source_hashes.sha256'
     reference_source_hash_manifest_sha256 = $referenceHashManifestSha
     reference_source_files_verified = $verifiedReferenceSourceFiles
-    engine_source_revision = 'e64e948c5240385e017c378c7ce326b90ff8ae38'
+    engine_source_revision = $engineSourceRevision
+    engine_source_tree_sha = $engineSourceTreeSha
+    engine_source_dirty = ($engineDirtyPaths.Count -ne 0)
 })
 [IO.File]::WriteAllText($summaryPath, ($summary | ConvertTo-Json -Depth 8) + "`n", [Text.UTF8Encoding]::new($false))
 Write-Host "Direct Pascal/production prefix matrix passed; summary: $summaryPath"

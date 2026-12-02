@@ -4,7 +4,7 @@
   "last_verified": "2026-12-02",
   "runner": "tools/pascal-compat/verify-brd-truncation.ps1 (supplemental every-byte .BRD prefix matrix)",
   "status": "partial",
-  "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Outputs are generated in the ignored Pascal staging directory; this manifest records their reproducible source, hashes, and comparison paths. The full serialized-field and boundary fixture matrix is incomplete.",
+  "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Outputs are generated in the ignored Pascal staging directory; this manifest records their reproducible source, hashes, and comparison paths. The full serialized-field and boundary fixture matrix is incomplete. Supplemental .BRD trailing-data and save/reopen D/DP subcases are recorded below; they do not complete the four-format boundary matrix.",
   "formats": [
     {
       "format": ".ZZT",
@@ -271,7 +271,7 @@
         "prefix_cases": 289
       },
       "pascal_capture": {
-        "operation": "EditorLoop -> EditorTransferBoard -> BoardCreate on short payload -> BoardClose capture",
+        "operation": "EditorLoop -> EditorTransferBoard -> BoardCreate on each strict short prefix -> BoardClose; two fresh DOSBox-X captures",
         "fresh_dosbox_x_sessions": 2,
         "aggregate_sha256": "f0ea432ffc975cf609645e07ca29b8354a903d4848e647e033024bc90686d3f0",
         "identical_across_fresh_sessions": true
@@ -286,7 +286,9 @@
         "serialized_board_bytes_total": 92191,
         "unexplained_differences": 0,
         "production_capture_sha256": "c4e5ca3221d692a08a9c53adca4e5ca26db9301b0f0f64e802ae93c22060bb28",
-        "exit_code": 0
+        "exit_code": 0,
+        "direct_pascal_boardclose_body_sha256": "99757536dcf1bd346d92e9abd9c31bed921c0aa9e0d62b4c322ab830603e05f2",
+        "production_boardclose_body_sha256": "99757536dcf1bd346d92e9abd9c31bed921c0aa9e0d62b4c322ab830603e05f2"
       },
       "toolchain": {
         "compiler": "Turbo Pascal 5.5",
@@ -303,7 +305,119 @@
         "engine_source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38"
       },
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-every-byte-truncation.md",
-      "scope_note": "Every strict prefix of this one source-produced .BRD record is paired D/DP evidence. This does not complete the .ZZT/.SAV matrix, other .BRD malformed classes, AC003/AC004, or E2-02."
+      "scope_note": "Every strict prefix of this source-produced .BRD record is paired D/DP evidence. The same runner now also verifies separate valid trailing-data and save/reopen subcases, listed below. The .ZZT/.SAV matrix, other .BRD malformed classes, AC003/AC004, and E2-02 remain open."
+    },
+    {
+      "probe": "tools/pascal-compat/verify-brd-truncation.ps1 / EXTRATRL.BRD",
+      "subcase_id": "E2-02-BRD-TRAILING-DATA",
+      "format": ".BRD",
+      "acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004"
+      ],
+      "evidence_class": "D+DP",
+      "fixture": {
+        "source_record": "BOARDENC.BRD",
+        "source_record_bytes": 291,
+        "declared_body_bytes": 289,
+        "appended_bytes_hex": "dead00ff",
+        "input_bytes": 295,
+        "sha256": "a4d4ad7470106c38fd6845b7c82ecaed827eb8b3e34cd3a0bb942873e2450da0"
+      },
+      "pascal_capture": {
+        "operation": "EditorLoop -> EditorTransferBoard -> capture World.BoardData and BoardClose",
+        "fresh_dosbox_x_sessions": 2,
+        "repeat_capture_identical": true,
+        "raw_board_data": {
+          "file": "build/pascal-compat-brd-truncation-20261202-071526/EXTRATRL.RAW",
+          "bytes": 291,
+          "sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd"
+        },
+        "boardclose_record": {
+          "file": "build/pascal-compat-brd-truncation-20261202-071526/EXTRATRL.DAT",
+          "bytes": 291,
+          "sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd"
+        },
+        "identical_across_fresh_sessions": true
+      },
+      "comparison": {
+        "production_operation": "zoo_editor_brd_transfer -> zoo_editor_brd_serialize",
+        "cases_matched": 1,
+        "cases_total": 1,
+        "state_fields_matched": 8,
+        "state_fields_total": 8,
+        "boardclose_body_bytes_matched": 289,
+        "boardclose_body_bytes_total": 289,
+        "raw_board_data_bytes_matched": 291,
+        "raw_board_data_bytes_total": 291,
+        "pascal_raw_board_data_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+        "production_raw_board_data_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+        "unexplained_differences": 0,
+        "exit_code": 0,
+        "serialized_board_bytes_matched": 289,
+        "serialized_board_bytes_total": 289
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-trailing-save-reopen.md",
+      "scope_note": "Pascal ignores the four appended bytes and retains exactly the declared record. This subcase fixed the stale production World.BoardData length/buffer discrepancy; it adds no acceptance or blocker closure."
+    },
+    {
+      "probe": "tools/pascal-compat/BRDXFER.PAS / RNDTRP.ZZT",
+      "subcase_id": "E2-02-BRD-ZZT-SAVE-REOPEN",
+      "format": ".ZZT",
+      "acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004"
+      ],
+      "evidence_class": "D+DP",
+      "fixture": {
+        "source_record": "EXTRATRL.BRD",
+        "appended_bytes_hex": "dead00ff",
+        "saved_board_count": 0,
+        "saved_file_bytes": 803,
+        "sha256": "f62faf60c340ac3b796e7556a5428347290cb6bd201764fcc5445a77c8011bad"
+      },
+      "pascal_capture": {
+        "operation": "EditorLoop -> EditorTransferBoard -> WorldSave -> WorldLoad -> BoardClose capture",
+        "fresh_dosbox_x_sessions": 2,
+        "repeat_capture_identical": true,
+        "reopened_state": {
+          "file": "build/pascal-compat-brd-truncation-20261202-071526/RNDTRP.OUT",
+          "bytes": 39,
+          "sha256": "24bd6b75497d38a7ccab2f6001e19e26fcf2bfb24515bb72473812c91537291f"
+        },
+        "raw_board_data": {
+          "file": "build/pascal-compat-brd-truncation-20261202-071526/RNDTRP.RAW",
+          "bytes": 291,
+          "sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd"
+        },
+        "boardclose_record": {
+          "file": "build/pascal-compat-brd-truncation-20261202-071526/RNDTRP.DAT",
+          "bytes": 291,
+          "sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd"
+        },
+        "identical_across_fresh_sessions": true
+      },
+      "comparison": {
+        "production_operation": "zoo_editor_brd_transfer -> zoo_world_save -> zoo_world_load -> zoo_editor_brd_serialize",
+        "cases_matched": 1,
+        "cases_total": 1,
+        "state_fields_matched": 8,
+        "state_fields_total": 8,
+        "reopened_raw_board_data_bytes_matched": 291,
+        "reopened_raw_board_data_bytes_total": 291,
+        "boardclose_body_bytes_matched": 289,
+        "boardclose_body_bytes_total": 289,
+        "saved_first_board_record_bytes_matched": 289,
+        "saved_first_board_record_bytes_total": 289,
+        "pascal_and_production_saved_world_bytes": 803,
+        "saved_world_board_record_sha256": "1d1c38b9ddb9ebf38dde6c85306abc4e608f0db1daed7e50c42dee68e8fe3fdf",
+        "unexplained_differences": 0,
+        "exit_code": 0,
+        "serialized_board_bytes_matched": 289,
+        "serialized_board_bytes_total": 289
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-trailing-save-reopen.md",
+      "scope_note": "The test sets BoardCount=0 after transfer in both runs to exclude allocator-dependent absent-board state. It compares the saved first-board record, not the full .ZZT header. Supplemental only; no acceptance or blocker closure."
     }
   ],
   "remaining": [
