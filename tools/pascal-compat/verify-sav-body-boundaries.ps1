@@ -191,8 +191,8 @@ function New-ProbeBatch([string]$Channel) {
 }
 New-ProbeBatch 'A'
 New-ProbeBatch 'B'
-$sessionResults.Add((Invoke-DosboxSession 'PROBES-A' @('RUNA.BAT') 'PROBA.DON'))
-$sessionResults.Add((Invoke-DosboxSession 'PROBES-B' @('RUNB.BAT') 'PROBB.DON'))
+$sessionResults.Add((Invoke-DosboxSession 'PROBES-A' @('RUNA.BAT') 'PROBA.DON' 'CAPA.OUT' $cuts.Count))
+$sessionResults.Add((Invoke-DosboxSession 'PROBES-B' @('RUNB.BAT') 'PROBB.DON' 'CAPB.OUT' $cuts.Count))
 foreach ($channel in @('A', 'B')) {
     $capturePath = Join-Path $stageRoot ("CAP$channel.OUT")
     if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) { throw "Pascal capture $channel is missing. Stage: $stageRoot" }
