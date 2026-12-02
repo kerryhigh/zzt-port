@@ -21,7 +21,7 @@ foreach ($requiredFile in @('TPC.EXE', 'TURBO.TPL')) {
 }
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = 'pascal-sav-body-boundaries-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
+$stageName = 'pascal-sav-body-boundaries-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + [Guid]::NewGuid().ToString('N')
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -29,7 +29,8 @@ if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCa
 }
 $stageSource = Join-Path $stageRoot 'SRC'
 $stageBin = Join-Path $stageRoot 'BIN'
-New-Item -ItemType Directory -Force -Path $stageSource, $stageBin | Out-Null
+New-Item -ItemType Directory -Path $stageRoot -ErrorAction Stop | Out-Null
+New-Item -ItemType Directory -Path $stageSource, $stageBin -ErrorAction Stop | Out-Null
 Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE') -Destination $stageRoot
 Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL') -Destination $stageRoot
 Copy-Item -Path (Join-Path $repoRoot 'third_party\reconstruction-of-zzt\SRC\*') -Destination $stageSource -Recurse -Force
