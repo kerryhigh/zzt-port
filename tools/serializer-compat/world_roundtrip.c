@@ -300,6 +300,107 @@ int run_world_read(uint32_t input_len) {
     return zoo_io_world_read(&in_handle, &world, false);
 }
 
+static int append_sav_header_prefix_value(int32_t value) {
+    if (output_size + sizeof(value) > FIXTURE_CAP) return -1;
+    memcpy(output_data + output_size, &value, sizeof(value));
+    output_size += sizeof(value);
+    return 0;
+}
+
+int run_world_load_sav_header_prefix(uint32_t input_len) {
+    int ret;
+    int i, j;
+    zoo_io_handle in_handle;
+    zoo_stat *player;
+
+    if (input_len > FIXTURE_CAP) return -90;
+    heap_used = 0;
+    output_size = 0;
+    memset(&state, 0, sizeof(state));
+    memset(output_data, 0, sizeof(output_data));
+    zoo_world_create(&state);
+
+    /* Match the Pascal probe's known pre-load world so a failed header read
+     * verifies both the error result and preservation of existing state. */
+    state.world.info.ammo = 8;
+    state.world.info.gems = 4;
+    state.world.info.health = 37;
+    state.world.info.torches = 2;
+    state.world.info.torch_ticks = 123;
+    state.world.info.energizer_ticks = 43;
+    state.world.info.score = 777;
+    state.world.info.board_time_sec = 17;
+    state.world.info.board_time_hsec = 23;
+    state.world.info.is_save = true;
+    state.world.info.io_is_save_byte = 1;
+    state.world.info.io_key_bytes[0] = 1;
+    state.world.info.keys[0] = true;
+    state.world.info.io_key_bytes[2] = 1;
+    state.world.info.keys[2] = true;
+    state.world.info.io_key_bytes[6] = 1;
+    state.world.info.keys[6] = true;
+    zoo_io_pstring_assign_pascal(state.world.info.name,
+            sizeof(state.world.info.name) - 1,
+            state.world.info.io_name_data, &state.world.info.io_name_length,
+            &state.world.info.io_name_valid, "PRELOAD", 7);
+
+    in_handle = zoo_io_open_file_mem(input_data, input_len, MODE_READ);
+    ret = zoo_world_load(&state, &in_handle, false);
+
+    /* Prefix 0 is the production error; the following fixed vector uses the
+     * same order as TITLEIN.PAS's 3,386-field refusal capture. */
+    if (append_sav_header_prefix_value(ret) != 0
+            || append_sav_header_prefix_value(ret == 0 ? 1 : 0) != 0
+            || append_sav_header_prefix_value(state.world.board_count) != 0
+            || append_sav_header_prefix_value(state.world.board_len[0]) != 0
+            || append_sav_header_prefix_value(state.return_board_id) != 0
+            || append_sav_header_prefix_value(state.world.info.current_board) != 0
+            || append_sav_header_prefix_value(state.world.info.ammo) != 0
+            || append_sav_header_prefix_value(state.world.info.gems) != 0
+            || append_sav_header_prefix_value(state.world.info.health) != 0
+            || append_sav_header_prefix_value(state.world.info.torches) != 0
+            || append_sav_header_prefix_value(state.world.info.torch_ticks) != 0
+            || append_sav_header_prefix_value(state.world.info.energizer_ticks) != 0
+            || append_sav_header_prefix_value(state.world.info.score) != 0
+            || append_sav_header_prefix_value(state.world.info.board_time_sec) != 0
+            || append_sav_header_prefix_value(state.world.info.board_time_hsec) != 0
+            || append_sav_header_prefix_value(state.world.info.is_save ? 1 : 0) != 0
+            || append_sav_header_prefix_value(state.board.stat_count) != 0
+            || append_sav_header_prefix_value(state.input.key_pressed) != 0) {
+        return -91;
+    }
+    player = &state.board.stats[0];
+    if (append_sav_header_prefix_value(player->x) != 0
+            || append_sav_header_prefix_value(player->y) != 0
+            || append_sav_header_prefix_value(player->step_x) != 0
+            || append_sav_header_prefix_value(player->step_y) != 0
+            || append_sav_header_prefix_value(player->cycle) != 0
+            || append_sav_header_prefix_value(player->p1) != 0
+            || append_sav_header_prefix_value(player->p2) != 0
+            || append_sav_header_prefix_value(player->p3) != 0
+            || append_sav_header_prefix_value(player->follower) != 0
+            || append_sav_header_prefix_value(player->leader) != 0
+            || append_sav_header_prefix_value(player->under.element) != 0
+            || append_sav_header_prefix_value(player->under.color) != 0
+            || append_sav_header_prefix_value(player->data_pos) != 0
+            || append_sav_header_prefix_value(player->data_len) != 0) {
+        return -92;
+    }
+    for (i = 0; i < 7; i++) {
+        if (append_sav_header_prefix_value(state.world.info.keys[i] ? 1 : 0) != 0)
+            return -93;
+    }
+    for (i = 0; i <= ZOO_BOARD_WIDTH + 1; i++) {
+        for (j = 0; j <= ZOO_BOARD_HEIGHT + 1; j++) {
+            if (append_sav_header_prefix_value(state.board.tiles[i][j].element) != 0
+                    || append_sav_header_prefix_value(state.board.tiles[i][j].color) != 0) {
+                return -94;
+            }
+        }
+    }
+    return 0;
+}
+
 int run_world_read_preserves_tail(uint32_t input_len, uint32_t expected_board_len) {
     int ret;
     zoo_io_handle in_handle;
