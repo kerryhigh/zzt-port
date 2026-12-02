@@ -229,7 +229,7 @@ static int16_t stat_move_cell_events[OOP_STAT_MOVE_CELL_EVENT_CAPACITY * 4];
 #define OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY 4096
 static int16_t oop_stat_board_change_outputs[OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY];
 static int oop_stat_board_change_output_count_value;
-#define OOP_BOARD_PREPARE_OUTPUT_FIELDS 44
+#define OOP_BOARD_PREPARE_OUTPUT_FIELDS 67
 static int16_t oop_board_prepare_outputs[OOP_BOARD_PREPARE_OUTPUT_FIELDS];
 // 16 live shared-script fields followed by 26 fields from the valid world reloaded after WorldUnload.
 #define OOP_BIND_WORLD_UNLOAD_OUTPUT_FIELDS 42
@@ -8142,9 +8142,14 @@ static void capture_board_prepare_snapshot(int16_t **out, int16_t scenario_id,
 }
 
 int32_t run_oop_board_prepare_capture_checks(void) {
+	static const char zero_source[] = "Z";
+	static const char positive_source[] = "Q";
+	static const char replacement_source[] = "R";
 	int16_t *out = oop_board_prepare_outputs;
 	bool modified;
 	int16_t x, y;
+	char *original_data;
+	zoo_stat template_stat;
 
 	/* Player/stat 0 is refused, but Pascal still redraws the original tile. */
 	reset_movement_state("");
@@ -8204,6 +8209,55 @@ int32_t run_oop_board_prepare_capture_checks(void) {
 	video_write_count = 0;
 	modified = zoo_board_prepare_tile_for_placement(&state, x, y);
 	capture_board_prepare_snapshot(&out, 4, modified, x, y);
+
+	/* Removing a zero-length alias through the real caller preserves its script allocation. */
+	reset_movement_state("");
+	state.board.stat_count = 0;
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = (char *) zero_source;
+	template_stat.data_len = 0;
+	zoo_stat_add(&state, 20, 10, ZOO_E_OBJECT, 0x2B, 4, &template_stat);
+	original_data = state.board.stats[1].data;
+	template_stat.data = (char *) positive_source;
+	template_stat.data_len = 1;
+	zoo_stat_add(&state, 21, 10, ZOO_E_OBJECT, 0x3C, 4, &template_stat);
+	if (state.board.stat_count != 2 || state.board.stats[1].data_len != 0
+		|| state.board.stats[2].data_len != 1 || original_data == NULL
+		|| state.board.stats[1].data != original_data
+		|| state.board.stats[2].data != original_data) return 2;
+	state.current_stat_tick = 2;
+	video_write_count = 0;
+	x = 20;
+	y = 10;
+	modified = zoo_board_prepare_tile_for_placement(&state, x, y);
+	*out++ = 5;
+	*out++ = modified ? 1 : 0;
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.board.tiles[x][y].element;
+	*out++ = state.board.tiles[x][y].color;
+	*out++ = (int16_t) video_write_count;
+	*out++ = state.board.stats[1].x;
+	*out++ = state.board.stats[1].y;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = state.board.stats[1].data == original_data ? 1 : 0;
+	*out++ = state.board.stats[1].data != NULL ? (uint8_t) state.board.stats[1].data[0] : -1;
+
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = (char *) replacement_source;
+	template_stat.data_len = 1;
+	zoo_stat_add(&state, 22, 10, ZOO_E_OBJECT, 0x4D, 4, &template_stat);
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = (int16_t) video_write_count;
+	*out++ = state.board.stats[1].data == original_data ? 1 : 0;
+	*out++ = state.board.stats[1].data_len;
+	*out++ = state.board.stats[1].data != NULL ? (uint8_t) state.board.stats[1].data[0] : -1;
+	*out++ = state.board.stats[2].x;
+	*out++ = state.board.stats[2].y;
+	*out++ = state.board.stats[2].data == original_data ? 1 : 0;
+	*out++ = state.board.stats[2].data_len;
+	*out++ = state.board.stats[2].data != NULL ? (uint8_t) state.board.stats[2].data[0] : -1;
 
 	if (out != oop_board_prepare_outputs + OOP_BOARD_PREPARE_OUTPUT_FIELDS) return 1;
 	return 0;

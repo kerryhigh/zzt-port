@@ -12,7 +12,7 @@ function readCapture(path) {
     if (!/^-?\d+$/.test(token)) throw new Error(path + ': nonnumeric capture token ' + JSON.stringify(token));
     return Number(token);
   });
-  if (values.length !== 44) throw new Error(path + ': expected 44 capture fields, got ' + values.length);
+  if (values.length !== 67) throw new Error(path + ': expected 67 capture fields, got ' + values.length);
   return values;
 }
 
@@ -28,6 +28,13 @@ for (let scenario = 1; scenario <= 4; scenario++) {
   names.push('scenario id', 'placement result', 'stat count', 'current stat tick', 'tile element',
     'tile color', 'draw callback count', 'stat 1 x', 'stat 1 y', 'stat 1 follower', 'stat 1 leader');
 }
+names.push('alias scenario id', 'placement result', 'stat count after prepare', 'current stat tick after prepare',
+  'prepared tile element', 'prepared tile color', 'draw callbacks after prepare', 'survivor x after prepare',
+  'survivor y after prepare', 'survivor script length after prepare', 'survivor retains original script after prepare',
+  'survivor script byte after prepare', 'stat count after replacement', 'current stat tick after replacement',
+  'draw callbacks after replacement', 'survivor retains original script after replacement',
+  'survivor script length after replacement', 'survivor script byte after replacement', 'replacement x',
+  'replacement y', 'replacement aliases original script', 'replacement script length', 'replacement script byte');
 
 const module = new WebAssembly.Module(fs.readFileSync(wasmPath));
 let instance;
@@ -66,12 +73,12 @@ instance = new WebAssembly.Instance(module, { env });
 const result = instance.exports.run_oop_board_prepare_capture_checks();
 if (result !== 0) throw new Error('Production BoardPrepareTileForPlacement scenario returned ' + result);
 const ptr = instance.exports.oop_board_prepare_output_ptr() >>> 0;
-const production = new Int16Array(instance.exports.memory.buffer, ptr, 44);
+const production = new Int16Array(instance.exports.memory.buffer, ptr, 67);
 for (let index = 0; index < firstPascal.length; index++) {
   if (firstPascal[index] !== production[index]) {
     throw new Error('Direct Pascal/production mismatch at field ' + index + ' (' + names[index]
       + '): Pascal=' + firstPascal[index] + ' production=' + production[index]);
   }
 }
-console.log('Direct Pascal/production BoardPrepareTileForPlacement comparison matched all 44 fields over four real calls.');
-console.log('Coverage: player refusal redraw, object removal and link/tick mutation, solid clearing, and placeable water preservation.');
+console.log('Direct Pascal/production BoardPrepareTileForPlacement comparison matched all 67 fields over five real calls.');
+console.log('Coverage: player refusal redraw, object removal and link/tick mutation, solid clearing, placeable water preservation, and zero-length aliased script lifetime after replacement allocation.');
