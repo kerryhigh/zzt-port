@@ -7810,24 +7810,19 @@
     },
     "current_development_attempt": {
       "date": "2026-12-02",
-      "status": "focused E2-06 BoardChange regression passed",
-      "source_revision": "303c30c78ac7a6ac6f13162bd9c93c6f3b49774e",
-      "source_tree": "414392f998d7a70433b4c969dc0089811bbe5ad2",
+      "status": "focused E2-06 multi-line TextWindow lifetime mismatch fixed and verified",
+      "source_revision": "58addb2e2eb00936aa2db9b8f4153d0eebe87601",
+      "source_tree": "373c6fe9faa743aa3896bb90a68b711dfffdcdec",
       "direct_pascal_sessions": 2,
       "repeat_capture_identical": true,
       "direct_differential_comparisons": 1,
-      "fields_matched": 2740,
-      "fields_total": 2740,
+      "fields_matched": 98,
+      "fields_total": 98,
       "runtime_suite_exit_code": 0,
-      "windows_build_exit_code": 0,
-      "windows_ctest_passed": 3,
-      "windows_ctest_total": 3,
-      "android_build_exit_code": 0,
-      "android_abis": [
-        "arm64-v8a",
-        "x86_64"
-      ],
-      "device_tested": false,
+      "allocator_regression_comparisons": 7,
+      "allocator_regression_fields_matched": 1652,
+      "allocator_regression_fields_total": 1652,
+      "windows_android_builds_rerun": false,
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
       "blocker_closed": false
@@ -20656,6 +20651,179 @@
           "node": "v22.19.0",
           "python": "3.13.7"
         }
+      },
+      {
+        "id": "2026-12-02-e2-06-bind-window-lifetime",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "#BIND/TextWindow multi-line append, reverse free, and AddStat alias lifetime",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential_after_allocator_fix",
+        "related_acceptance_cases": [
+          "E2-06-AC002",
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "BINDWLF.PAS invokes original OopExecute, three TextWindowAppend calls, TextWindowFree, and AddStat after a controlled 50/51-byte #BIND alias history. It records the three line identities, reverse-free state, post-AddStat pointer relations, visible script bytes, and stat/tile fields.",
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 98,
+        "fields_total": 98,
+        "fields_per_comparison": 98,
+        "captured_fields": [
+          "50/51-byte source alias and #BIND cycle",
+          "three 51-byte TextWindow records and line/source identity predicates",
+          "source bytes before append, after append, after reverse free, and after AddStat",
+          "post-free stat count, coordinates, cycle, data position/length, under tile, and heap allocation identity predicates"
+        ],
+        "first_divergence_before_fix": {
+          "fields_matched": 95,
+          "fields_total": 98,
+          "case": "51-byte source block",
+          "difference": "Pascal selected the lowest-address free line-1 block while production selected the older-released line-2 block; only three pointer-identity predicates differed.",
+          "resolved_by": "Address-ordered first-fit selection for positive-size data heap requests."
+        },
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches_in_case": 0,
+        "production_regression_differentials": [
+          {
+            "name": "#BIND two-source reuse order",
+            "comparator": "tools/pascal-compat/compare-oop-bind-order.js",
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 602,
+            "fields_total": 602,
+            "exit_code": 0,
+            "pascal_capture_reused": "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out"
+          },
+          {
+            "name": "Fragmented AddStat first-fit",
+            "comparator": "tools/pascal-compat/compare-stat-bind-fit.js",
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 51,
+            "fields_total": 51,
+            "exit_code": 0,
+            "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out"
+          },
+          {
+            "name": "#BIND tail split/reuse matrix",
+            "comparator": "tools/pascal-compat/compare-oop-bind-tail.js",
+            "cases_matched": 98,
+            "cases_total": 98,
+            "fields_matched": 294,
+            "fields_total": 294,
+            "exit_code": 0,
+            "pascal_capture_reused": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out"
+          },
+          {
+            "name": "Repeated #BIND lifetime",
+            "comparator": "tools/pascal-compat/compare-stat-bind-repeat.js",
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 269,
+            "fields_total": 269,
+            "exit_code": 0,
+            "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.out"
+          },
+          {
+            "name": "Bound-stat removal",
+            "comparator": "tools/pascal-compat/compare-stat-bind-remove.js",
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 78,
+            "fields_total": 78,
+            "exit_code": 0,
+            "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out"
+          },
+          {
+            "name": "Bound alias and AddStat",
+            "comparator": "tools/pascal-compat/compare-oop-bind-reuse.js",
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 344,
+            "fields_total": 344,
+            "exit_code": 0,
+            "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out"
+          },
+          {
+            "name": "50/51-byte TextWindow allocation boundary",
+            "comparator": "tools/pascal-compat/compare-bind-window-allocation.js",
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 14,
+            "fields_total": 14,
+            "exit_code": 0,
+            "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.out"
+          }
+        ],
+        "production_regression_fields_matched": 1652,
+        "production_regression_fields_total": 1652,
+        "source_revision": "58addb2e2eb00936aa2db9b8f4153d0eebe87601",
+        "source_tree_sha": "373c6fe9faa743aa3896bb90a68b711dfffdcdec",
+        "local_source_commit": "58addb2e2eb00936aa2db9b8f4153d0eebe87601",
+        "local_source_tree": "373c6fe9faa743aa3896bb90a68b711dfffdcdec",
+        "published_revision": "86004c8c3f82cd9c488637309233e0b555bf7430",
+        "oracle_source_revision": "Untouched reconstructed Pascal source manifest tools/compatibility/reference_source_hashes.sha256; manifest SHA-256 E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538.",
+        "source_hashes": {
+          "tools/pascal-compat/BINDWLF.PAS": "FBB0FFDAFB9977D5050485DB15279E6E960A8352014BEA591444A5E8A94B82CB",
+          "tools/pascal-compat/compare-bind-window-lifetime.js": "85BD86019C4375296B2CCEF479FE8B3CF081199329017DD7FA5D2FD488985E06",
+          "tools/pascal-compat/verify.ps1": "DABFF364BA8E08142887FC13956C075350A6DF3D6C60A044B60FD9E2D0681D55",
+          "tools/runtime-compat/oop_movement.c": "9410E1E3928ADD34992B00D6476AEC08BC9982FF5DA73C153BACEE491632AF53",
+          "tools/runtime-compat/verify.ps1": "D94F8348F87085358E389DE26678D2DB68B824F9123E0E54914602BDEBB25B5B",
+          "third_party/libzoo/src/libzoo/zoo_game.c": "D40041EB03102735C39F30630EAB638D5726C1A458592B7BB35674BB8F9064F6",
+          "third_party/libzoo/src/libzoo/zoo_window.c": "CB1725A8800EEB24CB830D96ACB64F0D0809358E9F757F16E5C534AB66EA66A3",
+          "third_party/libzoo/src/libzoo/zoo_oop.c": "5E07C22A48227AD17C743112667BF3767B5CF8CAF04C06FF382836EB64E507B1",
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
+          "tools/compatibility/reference_source_hashes.sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538"
+        },
+        "direct_pascal_intervention": "The probe runs from the clean staged Turbo Pascal 5.5 reference units. It allocates IoTmpBuf, replaces only VideoWriteText with QuietWrite, constructs a deterministic WorldCreate/BoardCreate state and intentional #BIND data alias, then calls original OopExecute, TextWindowAppend, TextWindowFree, and AddStat unchanged.",
+        "production_intervention": "The C capture mirrors the controlled setup and calls shared zoo_oop_execute, zoo_window_append_pascal, zoo_window_close, and zoo_stat_add. The runtime verifier compiles the shared source with NDK Clang 18.0.3; the WASM host uses the bounded deterministic allocator. Pointer values are compared only as in-process equality predicates.",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.out",
+          "bytes": 262,
+          "line_count": 2,
+          "raw_record_separator": "0D 0A",
+          "sha256": "AB1ED6412E08D6F8396ED2A9A2A8974EC75E1436DA26ECCCD0070BCA1937D6F2",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF",
+          "rows": [
+            "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
+            "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
+          ]
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 256876,
+          "sha256": "835F1D93EDF3B83E4382A4F463A3D8A6CDD6E1DDE966B246E37D80CFA39E5604"
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018",
+          "clang": "18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools\\pascal-compat\\verify.ps1 -BindWindowLifetimeOnly -PascalToolchain 'build\\pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.md",
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false
       }
     ],
     "clean_verification_runs": [
@@ -20858,7 +21026,8 @@
       "2026-12-02 E2-06 fragmented script allocation: two fresh Pascal runs and the shared-engine differential confirm first-fit reuse across separated 24- and 48-byte blocks; 51/51 fields match and the runtime compatibility suite passes. No acceptance case or blocker was closed.",
       "2026-12-02 E2-06 repeated #BIND lifetime: two compiled-Pascal captures were byte-identical; production matched 269/269 fields and the shared runtime suite passed. Local d77fc0b is published on zzt-port main as fea867f with the exact tree. No acceptance case or blocker closed; no clean-suite or E2-10 fixture credit.",
       "2026-12-02 E2-06: direct Pascal/production #BIND/TextWindow 50/51-byte allocation differential passed: two fresh captures were identical, 14/14 fields matched, and the runtime suite passed. E2-06-AC002/AC003/AC004 remain partial; no new acceptance case or E2-10/clean-suite credit.",
-      "2026-12-02 E2-06-AC001: expanded the direct MoveStat differential to three player paths; 2/2 Pascal sessions were byte-identical, 777/777 fields and 164 ordered cell writes matched production, and the runtime suite exited 0. AC001 remains partial; no clean-suite, E2-10, or blocker-closure credit."
+      "2026-12-02 E2-06-AC001: expanded the direct MoveStat differential to three player paths; 2/2 Pascal sessions were byte-identical, 777/777 fields and 164 ordered cell writes matched production, and the runtime suite exited 0. AC001 remains partial; no clean-suite, E2-10, or blocker-closure credit.",
+      "2026-12-02 E2-06-AC002/AC003/AC004: direct Pascal exposed a first-fit mismatch after three 51-byte TextWindow records were freed in reverse order and AddStat cloned a surviving #BIND alias. Shared allocation now selects the first adequate address-ordered block; two fresh Pascal captures are identical, the D/DP result is 98/98 fields, the focused runtime suite passed, and seven existing allocator comparators pass 1,652/1,652 fields using their preserved oracle captures. Local 58addb2 is published on zzt-port main as 86004c8 with the same tree. All three acceptance cases remain partial; 54 frozen cases and 2/11 blockers remain unchanged; no E2-10 or clean-suite credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

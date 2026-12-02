@@ -2376,7 +2376,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size case, other free and allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and board cleanup/change remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. Multi-line append/free lifetimes, alternate allocator histories, alias patterns, and board cleanup/change remain open.",
+      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size case, other free and allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and board cleanup/change remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. One three-line append/reverse-free/AddStat alias lifetime now matches 98/98 fields after correcting production first-fit selection; alternate append/free patterns, allocator histories, alias patterns, and board cleanup/change remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2405,6 +2405,20 @@
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.out",
+          "bytes": 262,
+          "line_count": 2,
+          "raw_record_separator": "0D 0A",
+          "sha256": "AB1ED6412E08D6F8396ED2A9A2A8974EC75E1436DA26ECCCD0070BCA1937D6F2",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF",
+          "rows": [
+            "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
+            "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
+          ]
         }
       ],
       "supplemental_evidence": [
@@ -2584,6 +2598,141 @@
           },
           "verification_result": "Two fresh direct Pascal sessions produced identical captures. The 50-byte block was not reused by the 51-byte TextWindow short string; the 51-byte block was reused and overwritten. The production differential matched all 14 alias, short-string, visible-byte, and cycle fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-window-lifetime",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS::TextWindowAppend",
+            "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS::TextWindowFree",
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_pascal / zoo_window_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add / zoo_board_data_heap_alloc / zoo_board_data_heap_release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDWLF.PAS",
+            "tools/pascal-compat/compare-bind-window-lifetime.js",
+            "tools/pascal-compat/verify.ps1 -BindWindowLifetimeOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_window_lifetime_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.out",
+            "bytes": 262,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "AB1ED6412E08D6F8396ED2A9A2A8974EC75E1436DA26ECCCD0070BCA1937D6F2",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF",
+            "rows": [
+              "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
+              "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
+            ]
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 98,
+            "fields_total": 98,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "resolved_first_fit_mismatch": {
+            "before_fix_fields_matched": 95,
+            "before_fix_fields_total": 98,
+            "mismatching_relations": [
+              "AddStat clone equals surviving source alias",
+              "AddStat clone equals freed TextWindow line 1",
+              "AddStat clone equals freed TextWindow line 2"
+            ],
+            "resolution": "Positive-size allocation now selects the first adequate free segment in ascending heap-address order; direct Pascal/production comparison now matches 98/98 fields."
+          },
+          "production_regression_differentials": [
+            {
+              "name": "#BIND two-source reuse order",
+              "comparator": "tools/pascal-compat/compare-oop-bind-order.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 602,
+              "fields_total": 602,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out"
+            },
+            {
+              "name": "Fragmented AddStat first-fit",
+              "comparator": "tools/pascal-compat/compare-stat-bind-fit.js",
+              "cases_matched": 1,
+              "cases_total": 1,
+              "fields_matched": 51,
+              "fields_total": 51,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out"
+            },
+            {
+              "name": "#BIND tail split/reuse matrix",
+              "comparator": "tools/pascal-compat/compare-oop-bind-tail.js",
+              "cases_matched": 98,
+              "cases_total": 98,
+              "fields_matched": 294,
+              "fields_total": 294,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out"
+            },
+            {
+              "name": "Repeated #BIND lifetime",
+              "comparator": "tools/pascal-compat/compare-stat-bind-repeat.js",
+              "cases_matched": 1,
+              "cases_total": 1,
+              "fields_matched": 269,
+              "fields_total": 269,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.out"
+            },
+            {
+              "name": "Bound-stat removal",
+              "comparator": "tools/pascal-compat/compare-stat-bind-remove.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 78,
+              "fields_total": 78,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out"
+            },
+            {
+              "name": "Bound alias and AddStat",
+              "comparator": "tools/pascal-compat/compare-oop-bind-reuse.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 344,
+              "fields_total": 344,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out"
+            },
+            {
+              "name": "50/51-byte TextWindow allocation boundary",
+              "comparator": "tools/pascal-compat/compare-bind-window-allocation.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 14,
+              "fields_total": 14,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.out"
+            }
+          ],
+          "production_regression_fields_matched": 1652,
+          "production_regression_fields_total": 1652,
+          "verification_result": "Three 51-byte Pascal TextWindow records were freed in descending order before AddStat cloned the surviving #BIND alias. Both 50- and 51-byte cases match all 98/98 fields after the address-order first-fit correction. Seven stored-oracle allocator regressions pass 1,652/1,652 fields on the rebuilt production WASM.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.md"
         }
       ]
     },
@@ -2634,7 +2783,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the existing single-source alias/AddStat trace matches 172/172 fields per run (344/344 total), and the two-source FIFO reuse-order trace matches 301/301 fields in each of two fresh direct Pascal/production comparisons (602/602 total). The latter compares seven stats, nine logical alias predicates, two replacement tiles, and 27 script-byte slots for each stat. Other required allocation sizes, free histories, selector paths, and stat operations remain unverified. Supplemental edge-size evidence adds only the zero/one/255-byte allocation relationship predicates; it does not compare the full stat field set or alias bytes for those three cases. The repeated-bind lifetime trace captures logical alias relationships and all bytes visible through six final script views (269/269 fields matched). The 50/51-byte TextWindow boundary also matches 14/14 fields, including the retained alias short-string length and selected bytes; it is one fixed-size request and one allocation history only. Other allocator histories and alias patterns remain unverified.",
+      "verification_result": "Partial D/DP: the existing single-source alias/AddStat trace matches 172/172 fields per run (344/344 total), and the two-source FIFO reuse-order trace matches 301/301 fields in each of two fresh direct Pascal/production comparisons (602/602 total). The latter compares seven stats, nine logical alias predicates, two replacement tiles, and 27 script-byte slots for each stat. Other required allocation sizes, free histories, selector paths, and stat operations remain unverified. Supplemental edge-size evidence adds only the zero/one/255-byte allocation relationship predicates; it does not compare the full stat field set or alias bytes for those three cases. The repeated-bind lifetime trace captures logical alias relationships and all bytes visible through six final script views (269/269 fields matched). The 50/51-byte TextWindow boundary also matches 14/14 fields, including the retained alias short-string length and selected bytes; it is one fixed-size request and one allocation history only. Other allocator histories and alias patterns remain unverified. One three-line TextWindow reverse-free/AddStat script-alias lifetime now matches 98/98 D/DP fields after the address-order allocator correction; other allocator histories and alias patterns remain unverified.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2663,6 +2812,20 @@
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.out",
+          "bytes": 262,
+          "line_count": 2,
+          "raw_record_separator": "0D 0A",
+          "sha256": "AB1ED6412E08D6F8396ED2A9A2A8974EC75E1436DA26ECCCD0070BCA1937D6F2",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF",
+          "rows": [
+            "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
+            "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
+          ]
         }
       ],
       "supplemental_evidence": [
@@ -2842,6 +3005,141 @@
           },
           "verification_result": "Two fresh direct Pascal sessions produced identical captures. The 50-byte block was not reused by the 51-byte TextWindow short string; the 51-byte block was reused and overwritten. The production differential matched all 14 alias, short-string, visible-byte, and cycle fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-window-lifetime",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS::TextWindowAppend",
+            "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS::TextWindowFree",
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_pascal / zoo_window_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add / zoo_board_data_heap_alloc / zoo_board_data_heap_release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDWLF.PAS",
+            "tools/pascal-compat/compare-bind-window-lifetime.js",
+            "tools/pascal-compat/verify.ps1 -BindWindowLifetimeOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_window_lifetime_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.out",
+            "bytes": 262,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "AB1ED6412E08D6F8396ED2A9A2A8974EC75E1436DA26ECCCD0070BCA1937D6F2",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF",
+            "rows": [
+              "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
+              "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
+            ]
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 98,
+            "fields_total": 98,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "resolved_first_fit_mismatch": {
+            "before_fix_fields_matched": 95,
+            "before_fix_fields_total": 98,
+            "mismatching_relations": [
+              "AddStat clone equals surviving source alias",
+              "AddStat clone equals freed TextWindow line 1",
+              "AddStat clone equals freed TextWindow line 2"
+            ],
+            "resolution": "Positive-size allocation now selects the first adequate free segment in ascending heap-address order; direct Pascal/production comparison now matches 98/98 fields."
+          },
+          "production_regression_differentials": [
+            {
+              "name": "#BIND two-source reuse order",
+              "comparator": "tools/pascal-compat/compare-oop-bind-order.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 602,
+              "fields_total": 602,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out"
+            },
+            {
+              "name": "Fragmented AddStat first-fit",
+              "comparator": "tools/pascal-compat/compare-stat-bind-fit.js",
+              "cases_matched": 1,
+              "cases_total": 1,
+              "fields_matched": 51,
+              "fields_total": 51,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out"
+            },
+            {
+              "name": "#BIND tail split/reuse matrix",
+              "comparator": "tools/pascal-compat/compare-oop-bind-tail.js",
+              "cases_matched": 98,
+              "cases_total": 98,
+              "fields_matched": 294,
+              "fields_total": 294,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out"
+            },
+            {
+              "name": "Repeated #BIND lifetime",
+              "comparator": "tools/pascal-compat/compare-stat-bind-repeat.js",
+              "cases_matched": 1,
+              "cases_total": 1,
+              "fields_matched": 269,
+              "fields_total": 269,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.out"
+            },
+            {
+              "name": "Bound-stat removal",
+              "comparator": "tools/pascal-compat/compare-stat-bind-remove.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 78,
+              "fields_total": 78,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out"
+            },
+            {
+              "name": "Bound alias and AddStat",
+              "comparator": "tools/pascal-compat/compare-oop-bind-reuse.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 344,
+              "fields_total": 344,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out"
+            },
+            {
+              "name": "50/51-byte TextWindow allocation boundary",
+              "comparator": "tools/pascal-compat/compare-bind-window-allocation.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 14,
+              "fields_total": 14,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.out"
+            }
+          ],
+          "production_regression_fields_matched": 1652,
+          "production_regression_fields_total": 1652,
+          "verification_result": "Three 51-byte Pascal TextWindow records were freed in descending order before AddStat cloned the surviving #BIND alias. Both 50- and 51-byte cases match all 98/98 fields after the address-order first-fit correction. Seven stored-oracle allocator regressions pass 1,652/1,652 fields on the rebuilt production WASM.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.md"
         }
       ]
     },
@@ -2897,7 +3195,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: existing alias and FIFO-reuse traces remain repeated in two fresh direct Pascal sessions. The BINDTAIL sizes 0, 1, and 26-70, 255 matrix was also repeated twice; the two direct captures are byte-identical and each fresh production run matches 48/48 sizes (288/288 relationship fields across both comparisons). This covers repeatability for one controlled allocation history only; other required histories and allocator invariance remain unverified. Repeatability also covers the controlled two-target repeated-bind trace and the 50/51-byte TextWindow boundary in two byte-identical Pascal sessions; the latter compares 14/14 fields. Other required histories and allocator behavior envelopes remain unverified.",
+      "verification_result": "Partial D/DP: existing alias and FIFO-reuse traces remain repeated in two fresh direct Pascal sessions. The BINDTAIL sizes 0, 1, and 26-70, 255 matrix was also repeated twice; the two direct captures are byte-identical and each fresh production run matches 48/48 sizes (288/288 relationship fields across both comparisons). This covers repeatability for one controlled allocation history only; other required histories and allocator invariance remain unverified. Repeatability also covers the controlled two-target repeated-bind trace and the 50/51-byte TextWindow boundary in two byte-identical Pascal sessions; the latter compares 14/14 fields. Other required histories and allocator behavior envelopes remain unverified. The three-line TextWindow reverse-free/AddStat alias probe also produced identical direct captures in two fresh Pascal sessions and matched 98/98 fields after the production fix; broader allocator histories remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2946,6 +3244,20 @@
           "repeat_sessions": 2,
           "repeat_output_identical": true,
           "line_endings": "DOS CRLF"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.out",
+          "bytes": 262,
+          "line_count": 2,
+          "raw_record_separator": "0D 0A",
+          "sha256": "AB1ED6412E08D6F8396ED2A9A2A8974EC75E1436DA26ECCCD0070BCA1937D6F2",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF",
+          "rows": [
+            "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
+            "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
+          ]
         }
       ],
       "supplemental_evidence": [
@@ -3125,6 +3437,141 @@
           },
           "verification_result": "Two fresh direct Pascal sessions produced identical captures. The 50-byte block was not reused by the 51-byte TextWindow short string; the 51-byte block was reused and overwritten. The production differential matched all 14 alias, short-string, visible-byte, and cycle fields.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-bind-window-lifetime",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+            "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS::TextWindowAppend",
+            "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS::TextWindowFree",
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
+            "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_pascal / zoo_window_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add / zoo_board_data_heap_alloc / zoo_board_data_heap_release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BINDWLF.PAS",
+            "tools/pascal-compat/compare-bind-window-lifetime.js",
+            "tools/pascal-compat/verify.ps1 -BindWindowLifetimeOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_window_lifetime_checks",
+            "tools/runtime-compat/verify.ps1"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.out",
+            "bytes": 262,
+            "line_count": 2,
+            "raw_record_separator": "0D 0A",
+            "sha256": "AB1ED6412E08D6F8396ED2A9A2A8974EC75E1436DA26ECCCD0070BCA1937D6F2",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF",
+            "rows": [
+              "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
+              "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
+            ]
+          },
+          "production_verification": {
+            "cases_matched": 2,
+            "cases_total": 2,
+            "fields_matched": 98,
+            "fields_total": 98,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "resolved_first_fit_mismatch": {
+            "before_fix_fields_matched": 95,
+            "before_fix_fields_total": 98,
+            "mismatching_relations": [
+              "AddStat clone equals surviving source alias",
+              "AddStat clone equals freed TextWindow line 1",
+              "AddStat clone equals freed TextWindow line 2"
+            ],
+            "resolution": "Positive-size allocation now selects the first adequate free segment in ascending heap-address order; direct Pascal/production comparison now matches 98/98 fields."
+          },
+          "production_regression_differentials": [
+            {
+              "name": "#BIND two-source reuse order",
+              "comparator": "tools/pascal-compat/compare-oop-bind-order.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 602,
+              "fields_total": 602,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-01-e2-06-bind-order.out"
+            },
+            {
+              "name": "Fragmented AddStat first-fit",
+              "comparator": "tools/pascal-compat/compare-stat-bind-fit.js",
+              "cases_matched": 1,
+              "cases_total": 1,
+              "fields_matched": 51,
+              "fields_total": 51,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-fit.out"
+            },
+            {
+              "name": "#BIND tail split/reuse matrix",
+              "comparator": "tools/pascal-compat/compare-oop-bind-tail.js",
+              "cases_matched": 98,
+              "cases_total": 98,
+              "fields_matched": 294,
+              "fields_total": 294,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail-26-70.out"
+            },
+            {
+              "name": "Repeated #BIND lifetime",
+              "comparator": "tools/pascal-compat/compare-stat-bind-repeat.js",
+              "cases_matched": 1,
+              "cases_total": 1,
+              "fields_matched": 269,
+              "fields_total": 269,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-repeat.out"
+            },
+            {
+              "name": "Bound-stat removal",
+              "comparator": "tools/pascal-compat/compare-stat-bind-remove.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 78,
+              "fields_total": 78,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-remove.out"
+            },
+            {
+              "name": "Bound alias and AddStat",
+              "comparator": "tools/pascal-compat/compare-oop-bind-reuse.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 344,
+              "fields_total": 344,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out"
+            },
+            {
+              "name": "50/51-byte TextWindow allocation boundary",
+              "comparator": "tools/pascal-compat/compare-bind-window-allocation.js",
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 14,
+              "fields_total": 14,
+              "exit_code": 0,
+              "pascal_capture_reused": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-allocation.out"
+            }
+          ],
+          "production_regression_fields_matched": 1652,
+          "production_regression_fields_total": 1652,
+          "verification_result": "Three 51-byte Pascal TextWindow records were freed in descending order before AddStat cloned the surviving #BIND alias. Both 50- and 51-byte cases match all 98/98 fields after the address-order first-fit correction. Seven stored-oracle allocator regressions pass 1,652/1,652 fields on the rebuilt production WASM.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-window-lifetime.md"
         }
       ]
     },
