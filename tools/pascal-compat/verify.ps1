@@ -54,6 +54,7 @@ param(
     [switch]$BindRemoveOnly,
     [switch]$BindFitOnly,
     [switch]$BindRepeatOnly,
+    [switch]$BindWindowOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
     [switch]$StatBoardChangeOnly,
@@ -111,6 +112,7 @@ if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
 if ($BindRemoveOnly) { $stageName = 'pascal-compat-bind-remove' }
 if ($BindFitOnly) { $stageName = 'pascal-compat-bind-fit' }
 if ($BindRepeatOnly) { $stageName = 'pascal-compat-bind-repeat' }
+if ($BindWindowOnly) { $stageName = 'pascal-compat-bind-window' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
@@ -2761,6 +2763,61 @@ if ($BindRepeatOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat, runtime, and D/DP repeated-#BIND target-change lifetime comparison passed.'
+    return
+}
+
+if ($BindWindowOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDWIN.PAS') -Destination (Join-Path $stageRoot 'BINDWIN.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused #BIND/TextWindow 50/51-byte allocation boundary.'
+    Invoke-DosboxSession 'BINDWIN-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'BINDWIN-COMPILE' @('TPC.EXE /EBIN /UBIN BINDWIN.PAS > BINDWIN.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BINDWIN.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BINDWIN compilation reported an error. See $compileLogPath."
+    }
+
+    $expectedRows = @('50 0 35 66 73 35 9', '51 1 50 48 49 50 9')
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BINDWIN-DP-$sessionIndex" @('BIN\BINDWIN.EXE 50', 'BIN\BINDWIN.EXE 51')
+        $sessionRows = [Collections.Generic.List[string]]::new()
+        foreach ($caseIndex in 0..1) {
+            $lineSize = 50 + $caseIndex
+            $capturePath = Join-Path $stageRoot ('BW{0}.OUT' -f $lineSize)
+            if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+                throw "Direct Pascal BINDWIN session $sessionIndex, size $lineSize, did not write its output."
+            }
+            $captureRows = [IO.File]::ReadAllLines($capturePath)
+            if ($captureRows.Count -ne 1 -or $captureRows[0] -cne $expectedRows[$caseIndex]) {
+                throw "Unexpected direct Pascal BINDWIN session $sessionIndex, size $lineSize output: $([string]::Join('; ', $captureRows))"
+            }
+            $sessionRows.Add($captureRows[0])
+        }
+        [IO.File]::WriteAllLines((Join-Path $stageRoot "BINDWIN$sessionIndex.OUT"), $sessionRows, [Text.Encoding]::ASCII)
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDWIN1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDWIN2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal BINDWIN sessions did not produce byte-identical output.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-bind-window-allocation.js' `
+            (Join-Path $stageRoot 'BINDWIN1.OUT') `
+            (Join-Path $stageRoot 'BINDWIN2.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production #BIND/TextWindow allocation comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal, runtime, and D/DP #BIND/TextWindow 50/51-byte allocation comparison passed.'
     return
 }
 

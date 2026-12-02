@@ -180,6 +180,9 @@ static int16_t oop_bind_fit_outputs[OOP_BIND_FIT_FIELDS];
 #define OOP_BIND_REPEAT_FINAL_FIELDS (1 + (OOP_BIND_REPEAT_STAT_COUNT * OOP_BIND_REPEAT_STAT_FIELDS) + 12 + 11 + OOP_BIND_REPEAT_DATA_BYTES)
 #define OOP_BIND_REPEAT_FIELDS (OOP_BIND_REPEAT_PRE_FIELDS + OOP_BIND_REPEAT_FINAL_FIELDS)
 static int16_t oop_bind_repeat_outputs[OOP_BIND_REPEAT_FIELDS];
+#define OOP_BIND_TEXT_WINDOW_FIELDS 14
+#define OOP_BIND_TEXT_WINDOW_CASE_FIELDS 7
+static int16_t oop_bind_text_window_outputs[OOP_BIND_TEXT_WINDOW_FIELDS];
 #define OOP_BIND_TAIL_REQUEST_COUNT 48
 #define OOP_BIND_TAIL_CASE_COUNT (OOP_BIND_TAIL_REQUEST_COUNT + 1)
 #define OOP_BIND_TAIL_FIELDS 4
@@ -7994,7 +7997,7 @@ int32_t oop_board_prepare_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_board_prepare_outputs;
 }
 
-static int check_oop_bind_text_window_case(uint32_t source_len, int expected_reuse) {
+static int check_oop_bind_text_window_case(uint32_t source_len, int expected_reuse, int16_t *out) {
 	static const char bind_source[] = "#BIND TARGET\r#CYCLE 5\r#END\r";
 	static const char target_source[] = "@TARGET\r#CYCLE 9\r#END\r";
 	static const char window_text[] = "01234567890123456789012345678901234567890123456789";
@@ -8049,17 +8052,32 @@ static int check_oop_bind_text_window_case(uint32_t source_len, int expected_reu
 	} else if (alias_data[0] != '#') {
 		return 7;
 	}
+	*out++ = (int16_t) source_len;
+	*out++ = state.object_window.pascal_heap_line_records != NULL
+		&& state.object_window.pascal_heap_line_records[0] == alias_data;
+	*out++ = (uint8_t) alias_data[0];
+	*out++ = (uint8_t) alias_data[1];
+	*out++ = (uint8_t) alias_data[2];
+	*out++ = (uint8_t) alias_data[13];
+	*out++ = state.board.stats[1].cycle;
 	zoo_window_close(&state.object_window);
 	return 0;
 }
 
 int32_t run_oop_bind_text_window_reuse_checks(void) {
-	int result = check_oop_bind_text_window_case(50, 0);
+	int result;
+	memset(oop_bind_text_window_outputs, 0, sizeof(oop_bind_text_window_outputs));
+	result = check_oop_bind_text_window_case(50, 0, oop_bind_text_window_outputs);
 	if (result != 0) return result;
-	result = check_oop_bind_text_window_case(51, 1);
+	result = check_oop_bind_text_window_case(51, 1,
+		oop_bind_text_window_outputs + OOP_BIND_TEXT_WINDOW_CASE_FIELDS);
 	if (result != 0) return result + 10;
 	zoo_board_data_heap_reset(&state.board);
 	return 0;
+}
+
+int32_t oop_bind_text_window_reuse_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_text_window_outputs;
 }
 
 static void reset_player_time_limit_state(int16_t time_limit_sec, int16_t health) {
