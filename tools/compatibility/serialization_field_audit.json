@@ -1,0 +1,3668 @@
+{
+  "schema_version": 1,
+  "inventory_revision": "engine-2.0-initial-freeze-correction-1",
+  "source_inventory_correction": "engine-2.0-initial-freeze-correction-1",
+  "scope_note": "This is a source/fixture mapping aid, not an acceptance-test result. A sample byte match does not satisfy the checklist's field-boundary matrix or close an acceptance case.",
+  "oracle_source_sha256": {
+    "GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "GAMEVARS.PAS": "95f0f75261840f15297465e23a40f7c7df592292c810a53a4faa144ac318e1e0",
+    "EDITOR.PAS": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1"
+  },
+  "summary": {
+    "frozen_field_rows": 87,
+    "rows_with_valid_sample_file_fixture": 55,
+    "serialization_classes": {
+      "encoded_file_data": 2,
+      "field_specific_header_and_board_records": 3,
+      "field_specific_variable_record": 5,
+      "raw_fixed_record": 2,
+      "raw_header_record": 16,
+      "raw_nondeterministic_pointer_bytes": 2,
+      "raw_record": 9,
+      "raw_record_plus_script_payload": 14,
+      "raw_rle_record": 2,
+      "runtime_only": 31,
+      "runtime_only_pointer_to_serialized_payload": 1
+    },
+    "acceptance_case_ids_added": [],
+    "acceptance_cases_closed": []
+  },
+  "fields": [
+    {
+      "id": "E2-02-FIELD-TCOORD-X",
+      "blocker": "E2-02",
+      "record": "TCoord",
+      "field": "X",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:46",
+      "serialization_class": "runtime_only",
+      "serialization_note": "TransitionTable coordinates used by screen effects; no WorldSave, BoardClose, or HighScoresSave record write.",
+      "production_implementation": "No file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TCOORD-Y",
+      "blocker": "E2-02",
+      "record": "TCoord",
+      "field": "Y",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:47",
+      "serialization_class": "runtime_only",
+      "serialization_note": "TransitionTable coordinates used by screen effects; no WorldSave, BoardClose, or HighScoresSave record write.",
+      "production_implementation": "No file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TTILE-ELEMENT",
+      "blocker": "E2-02",
+      "record": "TTile",
+      "field": "Element",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:50",
+      "serialization_class": "encoded_file_data",
+      "serialization_note": "GAME.PAS BoardClose moves TRleTile records; each record contains Count and TTile. Only board cells x=1..60, y=1..25 are encoded.",
+      "production_implementation": "zoo_board_close / zoo_editor_brd_serialize / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; per-field_boundary_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TTILE-COLOR",
+      "blocker": "E2-02",
+      "record": "TTile",
+      "field": "Color",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:51",
+      "serialization_class": "encoded_file_data",
+      "serialization_note": "GAME.PAS BoardClose moves TRleTile records; each record contains Count and TTile. Only board cells x=1..60, y=1..25 are encoded.",
+      "production_implementation": "zoo_board_close / zoo_editor_brd_serialize / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; per-field_boundary_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-CHARACTER",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "Character",
+      "type": "char",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:57",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-COLOR",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "Color",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:58",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-DESTRUCTIBLE",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "Destructible",
+      "type": "boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:59",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-PUSHABLE",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "Pushable",
+      "type": "boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:60",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-VISIBLEINDARK",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "VisibleInDark",
+      "type": "boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:61",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-PLACEABLEONTOP",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "PlaceableOnTop",
+      "type": "boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:62",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-WALKABLE",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "Walkable",
+      "type": "boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:63",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-HASDRAWPROC",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "HasDrawProc",
+      "type": "boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:64",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-DRAWPROC",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "DrawProc",
+      "type": "TElementDrawProc",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:65",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-CYCLE",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "Cycle",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:66",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-TICKPROC",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "TickProc",
+      "type": "TElementTickProc",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:67",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-TOUCHPROC",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "TouchProc",
+      "type": "TElementTouchProc",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:68",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-EDITORCATEGORY",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "EditorCategory",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:69",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-EDITORSHORTCUT",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "EditorShortcut",
+      "type": "char",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:70",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-NAME",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "Name",
+      "type": "string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:71",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-CATEGORYNAME",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "CategoryName",
+      "type": "string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:72",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-PARAM1NAME",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "Param1Name",
+      "type": "string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:73",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-PARAM2NAME",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "Param2Name",
+      "type": "string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:74",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-PARAMBULLETTYPENAME",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "ParamBulletTypeName",
+      "type": "string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:75",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-PARAMBOARDNAME",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "ParamBoardName",
+      "type": "string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:76",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-PARAMDIRNAME",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "ParamDirName",
+      "type": "string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:77",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-PARAMTEXTNAME",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "ParamTextName",
+      "type": "string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:78",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TELEMENTDEF-SCOREVALUE",
+      "blocker": "E2-02",
+      "record": "TElementDef",
+      "field": "ScoreValue",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:79",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Runtime element properties and procedure pointers initialized by ELEMENTS.PAS; no file writer copies this record.",
+      "production_implementation": "Shared element definition table; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-X",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "X",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:82",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-Y",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "Y",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:82",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-STEPX",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "StepX",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:83",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-STEPY",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "StepY",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:83",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-CYCLE",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "Cycle",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:84",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-P1",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "P1",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:85",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-P2",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "P2",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:85",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-P3",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "P3",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:85",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-FOLLOWER",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "Follower",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:86",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-LEADER",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "Leader",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:87",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-UNDER",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "Under",
+      "type": "TTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:88",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-DATA",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "Data",
+      "type": "^string",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:89",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "Raw Data pointer bytes remain in TStat; DataLen>0 appends script bytes and DataLen<0 encodes aliasing to an earlier stat.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-DATAPOS",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "DataPos",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:90",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-DATALEN",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "DataLen",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:91",
+      "serialization_class": "raw_record_plus_script_payload",
+      "serialization_note": "GAME.PAS BoardClose moves SizeOf(TStat) bytes for stats 0..StatCount, followed by script bytes when DataLen>0; negative DataLen encodes an earlier shared-script stat index.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-UNK1",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "unk1",
+      "type": "pointer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:92",
+      "serialization_class": "raw_nondeterministic_pointer_bytes",
+      "serialization_note": "Opaque pointer-sized bytes are copied as part of raw TStat; their numeric values are environment-dependent.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-06-FIELD-TSTAT-UNK2",
+      "blocker": "E2-06",
+      "record": "TStat",
+      "field": "unk2",
+      "type": "pointer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:92",
+      "serialization_class": "raw_nondeterministic_pointer_bytes",
+      "serialization_note": "Opaque pointer-sized bytes are copied as part of raw TStat; their numeric values are environment-dependent.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_world_save; Data alias graph is modeled separately from host pointers.",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_file_bytes_match; aliasing_has_direct_coverage; full_field_edge_matrix_pending",
+      "nondeterminism_note": "TStat.Data, unk1, and unk2 contain copied pointer bytes in the original raw record. Compatibility compares pointer identity/alias semantics and only requires numeric Pascal pointer bytes when the controlled allocation history makes them stable."
+    },
+    {
+      "id": "E2-02-FIELD-TRLETILE-COUNT",
+      "blocker": "E2-02",
+      "record": "TRleTile",
+      "field": "Count",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:95",
+      "serialization_class": "raw_rle_record",
+      "serialization_note": "GAME.PAS BoardClose moves each TRleTile with Move; Count is capped at 255 and covers the 1500 interior cells in x-fast then y order.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_run_boundary_bytes_match; complete_rle_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TRLETILE-TILE",
+      "blocker": "E2-02",
+      "record": "TRleTile",
+      "field": "Tile",
+      "type": "TTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:96",
+      "serialization_class": "raw_rle_record",
+      "serialization_note": "GAME.PAS BoardClose moves each TRleTile with Move; Count is capped at 255 and covers the 1500 interior cells in x-fast then y order.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_run_boundary_bytes_match; complete_rle_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARDINFO-MAXSHOTS",
+      "blocker": "E2-02",
+      "record": "TBoardInfo",
+      "field": "MaxShots",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:99",
+      "serialization_class": "raw_record",
+      "serialization_note": "GAME.PAS BoardClose moves the complete SizeOf(Board.Info) record, including the 16-byte unkPad tail.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARDINFO-ISDARK",
+      "blocker": "E2-02",
+      "record": "TBoardInfo",
+      "field": "IsDark",
+      "type": "boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:100",
+      "serialization_class": "raw_record",
+      "serialization_note": "GAME.PAS BoardClose moves the complete SizeOf(Board.Info) record, including the 16-byte unkPad tail.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARDINFO-NEIGHBORBOARDS",
+      "blocker": "E2-02",
+      "record": "TBoardInfo",
+      "field": "NeighborBoards",
+      "type": "array[0 .. 3] of byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:101",
+      "serialization_class": "raw_record",
+      "serialization_note": "GAME.PAS BoardClose moves the complete SizeOf(Board.Info) record, including the 16-byte unkPad tail.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARDINFO-REENTERWHENZAPPED",
+      "blocker": "E2-02",
+      "record": "TBoardInfo",
+      "field": "ReenterWhenZapped",
+      "type": "boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:102",
+      "serialization_class": "raw_record",
+      "serialization_note": "GAME.PAS BoardClose moves the complete SizeOf(Board.Info) record, including the 16-byte unkPad tail.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARDINFO-MESSAGE",
+      "blocker": "E2-02",
+      "record": "TBoardInfo",
+      "field": "Message",
+      "type": "string[58]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:103",
+      "serialization_class": "raw_record",
+      "serialization_note": "GAME.PAS BoardClose moves the complete SizeOf(Board.Info) record, including the 16-byte unkPad tail.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARDINFO-STARTPLAYERX",
+      "blocker": "E2-02",
+      "record": "TBoardInfo",
+      "field": "StartPlayerX",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:104",
+      "serialization_class": "raw_record",
+      "serialization_note": "GAME.PAS BoardClose moves the complete SizeOf(Board.Info) record, including the 16-byte unkPad tail.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARDINFO-STARTPLAYERY",
+      "blocker": "E2-02",
+      "record": "TBoardInfo",
+      "field": "StartPlayerY",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:105",
+      "serialization_class": "raw_record",
+      "serialization_note": "GAME.PAS BoardClose moves the complete SizeOf(Board.Info) record, including the 16-byte unkPad tail.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARDINFO-TIMELIMITSEC",
+      "blocker": "E2-02",
+      "record": "TBoardInfo",
+      "field": "TimeLimitSec",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:106",
+      "serialization_class": "raw_record",
+      "serialization_note": "GAME.PAS BoardClose moves the complete SizeOf(Board.Info) record, including the 16-byte unkPad tail.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARDINFO-UNKPAD",
+      "blocker": "E2-02",
+      "record": "TBoardInfo",
+      "field": "unkPad",
+      "type": "array[70 .. 85] of byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:107",
+      "serialization_class": "raw_record",
+      "serialization_note": "GAME.PAS BoardClose moves the complete SizeOf(Board.Info) record, including the 16-byte unkPad tail.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-AMMO",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "Ammo",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:110",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-GEMS",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "Gems",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:111",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-KEYS",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "Keys",
+      "type": "array [1..7] of boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:112",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-HEALTH",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "Health",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:113",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-CURRENTBOARD",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "CurrentBoard",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:114",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-TORCHES",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "Torches",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:115",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-TORCHTICKS",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "TorchTicks",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:116",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-ENERGIZERTICKS",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "EnergizerTicks",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:117",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-UNK1",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "unk1",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:118",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-SCORE",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "Score",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:119",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-NAME",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "Name",
+      "type": "string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:120",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-FLAGS",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "Flags",
+      "type": "array[1 .. MAX_FLAG] of string[20]",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:121",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-BOARDTIMESEC",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "BoardTimeSec",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:122",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-BOARDTIMEHSEC",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "BoardTimeHsec",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:123",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-ISSAVE",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "IsSave",
+      "type": "boolean",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:124",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLDINFO-UNKPAD",
+      "blocker": "E2-02",
+      "record": "TWorldInfo",
+      "field": "unkPad",
+      "type": "array[0 .. 13] of byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:125",
+      "serialization_class": "raw_header_record",
+      "serialization_note": "GAME.PAS WorldLoad and WorldSave move the complete World.Info record into/out of the fixed 512-byte file header, preserving raw strings, booleans, and unkPad.",
+      "production_implementation": "zoo_io_world_read / zoo_world_save / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TEDITORSTATSETTING-P1",
+      "blocker": "E2-02",
+      "record": "TEditorStatSetting",
+      "field": "P1",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:128",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Editor object defaults initialized in ELEMENTS.PAS and consumed by EDITOR.PAS; their resulting object stats are serialized, but this settings array is not written as a file record.",
+      "production_implementation": "Editor defaults are shared runtime state; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TEDITORSTATSETTING-P2",
+      "blocker": "E2-02",
+      "record": "TEditorStatSetting",
+      "field": "P2",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:128",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Editor object defaults initialized in ELEMENTS.PAS and consumed by EDITOR.PAS; their resulting object stats are serialized, but this settings array is not written as a file record.",
+      "production_implementation": "Editor defaults are shared runtime state; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TEDITORSTATSETTING-P3",
+      "blocker": "E2-02",
+      "record": "TEditorStatSetting",
+      "field": "P3",
+      "type": "byte",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:128",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Editor object defaults initialized in ELEMENTS.PAS and consumed by EDITOR.PAS; their resulting object stats are serialized, but this settings array is not written as a file record.",
+      "production_implementation": "Editor defaults are shared runtime state; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TEDITORSTATSETTING-STEPX",
+      "blocker": "E2-02",
+      "record": "TEditorStatSetting",
+      "field": "StepX",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:129",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Editor object defaults initialized in ELEMENTS.PAS and consumed by EDITOR.PAS; their resulting object stats are serialized, but this settings array is not written as a file record.",
+      "production_implementation": "Editor defaults are shared runtime state; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TEDITORSTATSETTING-STEPY",
+      "blocker": "E2-02",
+      "record": "TEditorStatSetting",
+      "field": "StepY",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:129",
+      "serialization_class": "runtime_only",
+      "serialization_note": "Editor object defaults initialized in ELEMENTS.PAS and consumed by EDITOR.PAS; their resulting object stats are serialized, but this settings array is not written as a file record.",
+      "production_implementation": "Editor defaults are shared runtime state; no file serializer route.",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARD-NAME",
+      "blocker": "E2-02",
+      "record": "TBoard",
+      "field": "Name",
+      "type": "TString50",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:132",
+      "serialization_class": "field_specific_variable_record",
+      "serialization_note": "GAME.PAS BoardClose writes Board.Name, RLE interior tiles, Board.Info, StatCount, and stats 0..StatCount in that order; this is not a raw TBoard dump.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "complete_valid_sample_bytes_match; format_boundary_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARD-TILES",
+      "blocker": "E2-02",
+      "record": "TBoard",
+      "field": "Tiles",
+      "type": "array[0 .. BOARD_WIDTH + 1] of array[0 .. BOARD_HEIGHT + 1] of TTile",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:133",
+      "serialization_class": "field_specific_variable_record",
+      "serialization_note": "Only the 60x25 interior is serialized through RLE; allocated border cells are not included.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "complete_valid_sample_bytes_match; format_boundary_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARD-STATCOUNT",
+      "blocker": "E2-02",
+      "record": "TBoard",
+      "field": "StatCount",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:134",
+      "serialization_class": "field_specific_variable_record",
+      "serialization_note": "GAME.PAS BoardClose writes Board.Name, RLE interior tiles, Board.Info, StatCount, and stats 0..StatCount in that order; this is not a raw TBoard dump.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "complete_valid_sample_bytes_match; format_boundary_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARD-STATS",
+      "blocker": "E2-02",
+      "record": "TBoard",
+      "field": "Stats",
+      "type": "array[0 .. MAX_STAT + 1] of TStat",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:135",
+      "serialization_class": "field_specific_variable_record",
+      "serialization_note": "Only indices 0..StatCount are serialized; record bytes and script payloads follow the source order.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "complete_valid_sample_bytes_match; format_boundary_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TBOARD-INFO",
+      "blocker": "E2-02",
+      "record": "TBoard",
+      "field": "Info",
+      "type": "TBoardInfo",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:136",
+      "serialization_class": "field_specific_variable_record",
+      "serialization_note": "GAME.PAS BoardClose writes Board.Name, RLE interior tiles, Board.Info, StatCount, and stats 0..StatCount in that order; this is not a raw TBoard dump.",
+      "production_implementation": "zoo_board_close / zoo_board_open / zoo_editor_brd_serialize / zoo_io_world_write",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Capture the BoardClose record with a DOS two-byte length prefix.",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.BRD",
+          "oracle_output_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 289,
+            "bytes_total": 289,
+            "exit_code": 0,
+            "note": "The length word is validated; production import/export compares the complete record payload."
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "complete_valid_sample_bytes_match; format_boundary_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLD-BOARDCOUNT",
+      "blocker": "E2-02",
+      "record": "TWorld",
+      "field": "BoardCount",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:139",
+      "serialization_class": "field_specific_header_and_board_records",
+      "serialization_note": "GAME.PAS WorldSave writes a fixed header (version, BoardCount, World.Info), then a two-byte BoardLen and BoardData pointee bytes per board.",
+      "production_implementation": "zoo_world_save / zoo_io_world_write / zoo_io_world_read",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "complete_valid_sample_and_selected_boundary_bytes_match; full_world_header_and_board_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLD-BOARDDATA",
+      "blocker": "E2-02",
+      "record": "TWorld",
+      "field": "BoardData",
+      "type": "array[0 .. MAX_BOARD] of pointer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:140",
+      "serialization_class": "runtime_only_pointer_to_serialized_payload",
+      "serialization_note": "The pointer value is not written; WorldSave writes BoardData[i]^ payload bytes. Those payloads are mapped under TBoard fields.",
+      "production_implementation": "zoo_world_save / zoo_io_world_write / zoo_io_world_read",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_pointer_not_serialized_payload_is_written",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLD-BOARDLEN",
+      "blocker": "E2-02",
+      "record": "TWorld",
+      "field": "BoardLen",
+      "type": "array[0 .. MAX_BOARD] of integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:141",
+      "serialization_class": "field_specific_header_and_board_records",
+      "serialization_note": "Each in-memory Pascal Integer becomes a two-byte little-endian record-length word before the board payload.",
+      "production_implementation": "zoo_world_save / zoo_io_world_write / zoo_io_world_read",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "complete_valid_sample_and_selected_boundary_bytes_match; full_world_header_and_board_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLD-INFO",
+      "blocker": "E2-02",
+      "record": "TWorld",
+      "field": "Info",
+      "type": "TWorldInfo",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:142",
+      "serialization_class": "field_specific_header_and_board_records",
+      "serialization_note": "GAME.PAS WorldSave writes a fixed header (version, BoardCount, World.Info), then a two-byte BoardLen and BoardData pointee bytes per board.",
+      "production_implementation": "zoo_world_save / zoo_io_world_write / zoo_io_world_read",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/BOARDENC.PAS",
+          "source_operation": "Load DEMO.ZZT, replace the current 60x25 playfield tiles, call BoardClose, then WorldSave('BOARDENC', '.ZZT').",
+          "oracle_output": "build/pascal-compat-verification/BOARDENC.ZZT",
+          "oracle_output_sha256": "5ca053d06dbc8673c93c02e65c97bdf4692995bd1642d6341cc1b8ed24f6f9fa",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-pascal-boardenc.js",
+            "bytes_matched": 25928,
+            "bytes_total": 25928,
+            "exit_code": 0
+          }
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/WORLDSAV.PAS",
+          "source_operation": "Load DEMO.ZZT, set save-state semantics, and call WorldSave with the .SAV extension.",
+          "oracle_output": "build/pascal-compat-verification/PASOUT.SAV",
+          "oracle_output_sha256": "956ffd4165a10113f2b1c9fb9a396018bfa1eb59c566dffb612285f93eb41f37",
+          "production_path": "zoo_world_save",
+          "comparison": {
+            "tool": "tools/pascal-compat/compare-save.js",
+            "bytes_matched": 26465,
+            "bytes_total": 26465,
+            "exit_code": 0
+          }
+        }
+      ],
+      "verification_result": "complete_valid_sample_and_selected_boundary_bytes_match; full_world_header_and_board_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-TWORLD-EDITORSTATSETTINGS",
+      "blocker": "E2-02",
+      "record": "TWorld",
+      "field": "EditorStatSettings",
+      "type": "array[0 .. MAX_ELEMENT] of TEditorStatSetting",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:143",
+      "serialization_class": "runtime_only",
+      "serialization_note": "The defaults array is not written; values may later be copied into TStat fields, which are serialized through the board record.",
+      "production_implementation": "zoo_world_save / zoo_io_world_write / zoo_io_world_read",
+      "evidence_class": "S",
+      "acceptance_case_ids": [],
+      "test_fixtures": [],
+      "verification_result": "source_audited_not_serialized",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-THIGHSCOREENTRY-NAME",
+      "blocker": "E2-02",
+      "record": "THighScoreEntry",
+      "field": "Name",
+      "type": "TString50",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:146",
+      "serialization_class": "raw_fixed_record",
+      "serialization_note": "EDITOR.PAS HighScoresSave writes THighScoreList as one typed-file record: 30 entries of TString50 plus Integer.",
+      "production_implementation": "shared LibZoo high-score table save/load implementation",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".HI",
+          "source_probe": "tools/pascal-compat/HISAVPRB.PAS",
+          "source_operation": "Call reconstructed-Pascal HighScoresSave for the complete high-score table.",
+          "oracle_output": "build/pascal-compat-verification/PASPROBE.HI",
+          "oracle_output_sha256": "419fceab58ebf6880d90ba7d87b3584f08ac8af63564eab0d86276e7544da09c",
+          "production_path": "shared LibZoo high-score table save/load implementation",
+          "comparison": {
+            "tool": "tools/highscore-compat/verify.ps1",
+            "bytes_matched": 1590,
+            "bytes_total": 1590,
+            "exit_code": 0,
+            "note": "The source-produced save is included in the current 1,606 direct Pascal high-score comparisons; this manifest entry describes the valid 1,590-byte save fixture."
+          }
+        }
+      ],
+      "verification_result": "complete_valid_table_bytes_match; malformed_and_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    },
+    {
+      "id": "E2-02-FIELD-THIGHSCOREENTRY-SCORE",
+      "blocker": "E2-02",
+      "record": "THighScoreEntry",
+      "field": "Score",
+      "type": "integer",
+      "source_location": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS:147",
+      "serialization_class": "raw_fixed_record",
+      "serialization_note": "EDITOR.PAS HighScoresSave writes THighScoreList as one typed-file record: 30 entries of TString50 plus Integer.",
+      "production_implementation": "shared LibZoo high-score table save/load implementation",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC001",
+        "E2-02-AC004"
+      ],
+      "test_fixtures": [
+        {
+          "format": ".HI",
+          "source_probe": "tools/pascal-compat/HISAVPRB.PAS",
+          "source_operation": "Call reconstructed-Pascal HighScoresSave for the complete high-score table.",
+          "oracle_output": "build/pascal-compat-verification/PASPROBE.HI",
+          "oracle_output_sha256": "419fceab58ebf6880d90ba7d87b3584f08ac8af63564eab0d86276e7544da09c",
+          "production_path": "shared LibZoo high-score table save/load implementation",
+          "comparison": {
+            "tool": "tools/highscore-compat/verify.ps1",
+            "bytes_matched": 1590,
+            "bytes_total": 1590,
+            "exit_code": 0,
+            "note": "The source-produced save is included in the current 1,606 direct Pascal high-score comparisons; this manifest entry describes the valid 1,590-byte save fixture."
+          }
+        }
+      ],
+      "verification_result": "complete_valid_table_bytes_match; malformed_and_field_edge_matrix_pending",
+      "nondeterminism_note": null
+    }
+  ]
+}

@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 INVENTORY = ROOT / "tools/compatibility/acceptance_inventory.json"
 RUN = ROOT / "tools/compatibility/latest_verification.json"
 SERIALIZATION_MANIFEST = ROOT / "tools/compatibility/serialization_fixture_manifest.json"
+SERIALIZATION_FIELD_AUDIT = ROOT / "tools/compatibility/serialization_field_audit.json"
 INTEGRATED_FIXTURE_MANIFEST = ROOT / "tools/compatibility/integrated_replay_fixture_manifest.json"
 OUT = ROOT / "COMPATIBILITY_PROGRESS.md"
 
@@ -23,6 +24,11 @@ def main() -> None:
         json.loads(SERIALIZATION_MANIFEST.read_text(encoding="utf-8"))
         if SERIALIZATION_MANIFEST.exists()
         else {}
+    )
+    serialization_field_audit = (
+        json.loads(SERIALIZATION_FIELD_AUDIT.read_text(encoding="utf-8"))
+        if SERIALIZATION_FIELD_AUDIT.exists()
+        else {"summary": {}}
     )
     integrated_fixture_manifest = (
         json.loads(INTEGRATED_FIXTURE_MANIFEST.read_text(encoding="utf-8"))
@@ -162,6 +168,8 @@ def main() -> None:
         item["id"]: item["status"] for item in inv["acceptance_cases"]
     }
     acceptance_counts = Counter(item["status"] for item in inv["acceptance_cases"])
+    field_audit_summary = serialization_field_audit.get("summary", {})
+    field_audit_classes = field_audit_summary.get("serialization_classes", {})
     unclassified_acceptance = [item for item in inv["acceptance_cases"] if not item.get("evidence_class")]
     evidence_class_names = set(inv["evidence_classes"])
     required_class_counts: Counter[str] = Counter()
@@ -521,6 +529,7 @@ def main() -> None:
         f"- Acceptance cases missing or invalid required evidence classes: **{len(unmapped_required_classes)}**; IDs: {', '.join(unmapped_required_classes) or 'none'}.",
         f"- Acceptance cases without an evidence classification: **{len(unclassified_acceptance)}**; IDs: {', '.join(item['id'] for item in unclassified_acceptance) or 'none'}.",
         f"- Unclassified source inventory entries: **{unclassified}**; explicitly excluded adapter/presentation entries: **{explicitly_excluded}**.",
+        f"- Frozen serialized-field source map: **{field_audit_summary.get('frozen_field_rows', 'not generated')}/{inv.get('summary', {}).get('serialized_fields', 'not recorded')}** field rows mapped; **{field_audit_summary.get('rows_with_valid_sample_file_fixture', 'not recorded')}** rows link to compiled-Pascal sample files and direct byte comparisons, while {field_audit_classes.get('runtime_only', 0)} runtime-only rows and {field_audit_classes.get('runtime_only_pointer_to_serialized_payload', 0)} pointer-container row are explicitly classified. Sample mapping does not satisfy the per-field boundary matrix or close acceptance cases. See [`serialization_field_audit.json`](tools/compatibility/serialization_field_audit.json) and [field-map evidence](tools/compatibility/evidence/2026-12-02-e2-02-serialized-field-map.md).",
         f"- Pascal routine scope review: **{len(routine_rows) - routine_scope_pending}/{len(routine_rows)}** records have a scope decision; **{routine_scope_pending}** still require a shared mapping or explicit adapter exclusion. Current recorded subsets: **{video_adapter_exclusions}** VIDEO presentation adapters, **{input_adapter_exclusions}** platform input adapters, and **{input_update_mapped}** captured shared `InputUpdate` mapping; E2-01-AC001 remains open.",
         "- Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.",
         "",
