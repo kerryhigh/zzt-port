@@ -573,8 +573,23 @@ static int zoo_board_close_internal(zoo_state *state, bool external) {
 	size_t buf_len;
 	int ret;
 	uint8_t *new_ptr;
+	uint8_t zero_data_groups[ZOO_MAX_STAT + 2];
+	int ix, iy;
 
 	board_id = state->world.info.current_board;
+	memset(zero_data_groups, 0, sizeof(zero_data_groups));
+	for (ix = 0; ix <= state->board.stat_count; ix++) {
+		if (state->board.stats[ix].data != NULL) {
+			for (iy = 0; iy <= ix; iy++) {
+				if (state->board.stats[iy].data == state->board.stats[ix].data
+						&& state->board.stats[iy].data_len == 0) {
+					zero_data_groups[ix] = zero_data_groups[iy] != 0
+						? zero_data_groups[iy] : (uint8_t) (iy + 1);
+					break;
+				}
+			}
+		}
+	}
 	if (state->world.board_data[board_id] != NULL) {
 		if (!platform_is_rom_ptr(state->world.board_data[board_id]))
 			free(state->world.board_data[board_id]);
@@ -590,7 +605,18 @@ static int zoo_board_close_internal(zoo_state *state, bool external) {
 
 	ret = zoo_io_board_write_internal(&handle, &state->board, external);
 	if (ret) return ret;
+	memcpy(state->world.board_zero_data_group[board_id],
+		zero_data_groups, sizeof(zero_data_groups));
 	zoo_board_data_heap_reset(&state->board);
+	for (ix = 0; ix <= state->board.stat_count; ix++) {
+		if (state->board.stats[ix].data_len == 0
+				&& zero_data_groups[ix] != 0) {
+			state->board.stats[ix].data =
+				(char *) &state->world.board_zero_data_group[board_id][zero_data_groups[ix] - 1];
+			state->board.stats[ix].data_in_heap = false;
+			state->board.stats[ix].data_heap_offset = 0;
+		}
+	}
 
 	state->world.board_external[board_id] = external;
 
@@ -624,6 +650,16 @@ int zoo_board_open(zoo_state *state, int16_t board_id) {
 
 	ret = zoo_io_board_read_internal(&handle, &state->board, state->world.board_external[board_id]);
 	if (ret) return ret;
+	for (int i = 0; i <= state->board.stat_count; i++) {
+		if (state->board.stats[i].data_len == 0) {
+			uint8_t group = state->world.board_zero_data_group[board_id][i];
+			state->board.stats[i].data = group != 0
+				? (char *) &state->world.board_zero_data_group[board_id][group - 1]
+				: NULL;
+			state->board.stats[i].data_in_heap = false;
+			state->board.stats[i].data_heap_offset = 0;
+		}
+	}
 
 	state->world.info.current_board = board_id;
 	return 0;
@@ -640,6 +676,8 @@ int zoo_world_close(zoo_state *state) {
 			free(state->world.board_data[i]);
 		state->world.board_data[i] = NULL;
 	}
+	memset(state->world.board_zero_data_group, 0,
+		sizeof(state->world.board_zero_data_group));
 
 	return 0;
 }
@@ -661,6 +699,8 @@ int zoo_io_world_read(zoo_io_handle *h, zoo_world *world, bool title_only) {
 	header_read = h->func_read(h, header, sizeof(header));
 	if (header_read != sizeof(header))
 		return ZOO_ERROR_INVAL;
+	memset(world->board_zero_data_group, 0,
+		sizeof(world->board_zero_data_group));
 	header_handle = zoo_io_open_file_mem(header, sizeof(header), MODE_READ);
 	h = &header_handle;
 	header_start = h->func_tell(h);

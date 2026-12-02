@@ -374,6 +374,10 @@ typedef struct {
 	void *board_data[ZOO_MAX_BOARD + 2];
 	int16_t board_len[ZOO_MAX_BOARD + 2];
 	bool board_external[ZOO_MAX_BOARD + 2];
+	// Runtime-only logical groups for non-null zero-length stat Data pointers.
+	// Pascal BoardClose preserves these pointers in its in-memory TStat records;
+	// they are reconstructed as per-world sentinels and never written to files.
+	uint8_t board_zero_data_group[ZOO_MAX_BOARD + 2][ZOO_MAX_STAT + 2];
 	zoo_world_info info;
 } zoo_world;
 

@@ -63,7 +63,8 @@ param(
     [switch]$StatMoveOnly,
     [switch]$StatBoardChangeOnly,
     [switch]$BoardEdgeOnly,
-    [switch]$BoardPrepareOnly
+    [switch]$BoardPrepareOnly,
+    [switch]$BoardZeroAliasOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -124,6 +125,7 @@ if ($BindWorldUnloadMultiOnly) { $stageName = 'pascal-compat-bind-world-unload-m
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
+if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -560,6 +562,7 @@ $probeFiles = @(
     @{ Source = 'BOARDIN.PAS'; DosName = 'BOARDIN.PAS'; Program = 'BOARDIN'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDENC.PAS'; DosName = 'BOARDENC.PAS'; Program = 'BOARDENC'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BRDALI.PAS'; DosName = 'BRDALI.PAS'; Program = 'BRDALI'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'ZCLSALI.PAS'; DosName = 'ZCLSALI.PAS'; Program = 'ZCLSALI'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDDEC.PAS'; DosName = 'BOARDDEC.PAS'; Program = 'BOARDDEC'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDRLE.PAS'; DosName = 'BOARDRLE.PAS'; Program = 'BOARDRLE'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'WORLDTIT.PAS'; DosName = 'WORLDTIT.PAS'; Program = 'WORLDTIT'; CompileFlags = '/B /EBIN /UBIN' },
@@ -3187,6 +3190,46 @@ if ($StatBoardChangeOnly) {
     return
 }
 
+if ($BoardZeroAliasOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ZCLSALI.PAS') -Destination (Join-Path $stageRoot 'ZCLSALI.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused zero-length BoardClose/BoardOpen alias trace.'
+    Invoke-DosboxSession 'ZCLSALI-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'ZCLSALI-COMPILE' @('TPC.EXE /B /EBIN /UBIN ZCLSALI.PAS > ZCLSALI.LOG')
+    $compileLogPath = Join-Path $stageRoot 'ZCLSALI.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal ZCLSALI compilation reported an error. See $compileLogPath."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "ZCLSALI-DP-$sessionIndex" @('BIN\ZCLSALI.EXE')
+        $capturePath = Join-Path $stageRoot 'ZCLSALI.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal ZCLSALI session $sessionIndex did not write ZCLSALI.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "ZCLSALI$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'ZCLSALI1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'ZCLSALI2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal ZCLSALI sessions did not produce byte-identical output.'
+    }
+    Push-Location $repoRoot
+    try {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File 'tools/serializer-compat/verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Serializer verification failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-pascal-zero-close-alias.js' $stageRoot (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') (Join-Path $stageRoot 'ZCLSALI1.OUT')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal zero-length BoardClose/BoardOpen alias differential failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat and zero-length BoardClose/BoardOpen differential passed.'
+    return
+}
+
 if ($BoardPrepareOnly) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STATPREP.PAS') -Destination (Join-Path $stageRoot 'STATPREP.PAS')
     Write-Host 'Compiling the reconstructed Pascal engine for the focused BoardPrepareTileForPlacement behavior matrix.'
@@ -5558,6 +5601,9 @@ if (-not (Test-Path -LiteralPath (Join-Path $stageRoot 'ALIAS2.BRD') -PathType L
 if (-not (Test-Path -LiteralPath (Join-Path $stageRoot 'BRDALI.OUT') -PathType Leaf)) {
     throw "Direct Pascal BoardClose shared/chained-DataLen probe did not write BRDALI.OUT. See $stageRoot\BRDALI.LOG."
 }
+if (-not (Test-Path -LiteralPath (Join-Path $stageRoot 'ZCLSALI.OUT') -PathType Leaf)) {
+    throw "Direct Pascal zero-length BoardClose/BoardOpen alias probe did not write ZCLSALI.OUT. See $stageRoot\ZCLSALI.LOG."
+}
 foreach ($signedFixture in @('SIG0.BRD', 'SIG1.BRD', 'SIG2.BRD', 'SIG3.BRD', 'SIG4.BRD')) {
     if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $signedFixture) -PathType Leaf)) {
         throw "BoardClose signed-field probe did not write $signedFixture. See $stageRoot\BOARDENC.LOG."
@@ -5621,6 +5667,8 @@ try {
         (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') `
         (Join-Path $stageRoot 'BRDALI.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal BoardClose/BoardOpen .BRD shared/chained-DataLen alias differential failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-pascal-zero-close-alias.js' $stageRoot (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') (Join-Path $stageRoot 'ZCLSALI.OUT')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal zero-length BoardClose/BoardOpen alias differential failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-brd-transfer.js' `
         $stageRoot `
         (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm')

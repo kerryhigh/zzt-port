@@ -350,6 +350,8 @@ void zoo_reset_message_flags(zoo_state *state) {
 void zoo_world_create(zoo_state *state) {
 	int16_t i;
 
+	memset(state->world.board_zero_data_group, 0,
+		sizeof(state->world.board_zero_data_group));
 	state->world.board_count = 0;
 	state->world.board_len[0] = 0;
 	zoo_reset_message_flags(state);

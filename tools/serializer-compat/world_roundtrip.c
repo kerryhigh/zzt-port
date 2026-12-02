@@ -52,6 +52,67 @@ int run_roundtrip(uint32_t input_len) {
     return 0;
 }
 
+int run_zero_length_board_reopen_alias(void) {
+    static char zero_source = 'Z';
+    zoo_stat zero_template;
+    zoo_stat clone_template;
+    int zero_stat, clone_stat;
+
+    heap_used = 0;
+    output_size = 0;
+    memset(&state, 0, sizeof(state));
+    memset(output_data, 0, sizeof(output_data));
+
+    state.world.info.current_board = 0;
+    state.world.board_count = 0;
+    state.board.info.max_shots = 255;
+    state.board.stats[0].x = ZOO_BOARD_WIDTH / 2;
+    state.board.stats[0].y = ZOO_BOARD_HEIGHT / 2;
+    state.board.stats[0].cycle = 1;
+    state.board.stats[0].under.element = 0;
+    state.board.stats[0].under.color = 0;
+    state.board.tiles[ZOO_BOARD_WIDTH / 2][ZOO_BOARD_HEIGHT / 2].element = ZOO_E_PLAYER;
+    state.board.tiles[ZOO_BOARD_WIDTH / 2][ZOO_BOARD_HEIGHT / 2].color = 0x1F;
+
+    zero_template = zoo_stat_template_default;
+    zero_template.data = &zero_source;
+    zero_template.data_len = 0;
+    zoo_stat_add(&state, 10, 10, ZOO_E_OBJECT, 0x2B, 4, &zero_template);
+    zero_stat = state.board.stat_count;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    output_data[output_size++] = (uint8_t) state.board.stats[zero_stat].data_len;
+    output_data[output_size++] = state.board.stats[zero_stat].data != NULL;
+
+    if (zoo_board_close(&state) != 0) return -101;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    output_data[output_size++] = (uint8_t) state.board.stats[zero_stat].data_len;
+    output_data[output_size++] = state.board.stats[zero_stat].data != NULL;
+    if (zoo_board_open(&state, 0) != 0) return -102;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    output_data[output_size++] = (uint8_t) state.board.stats[zero_stat].data_len;
+    output_data[output_size++] = state.board.stats[zero_stat].data != NULL;
+
+    clone_template = state.board.stats[zero_stat];
+    zoo_stat_add(&state, 11, 10, ZOO_E_OBJECT, 0x3C, 4, &clone_template);
+    clone_stat = state.board.stat_count;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    output_data[output_size++] = (uint8_t) state.board.stats[zero_stat].data_len;
+    output_data[output_size++] = state.board.stats[zero_stat].data != NULL;
+    output_data[output_size++] = (uint8_t) state.board.stats[clone_stat].data_len;
+    output_data[output_size++] = state.board.stats[clone_stat].data != NULL;
+    output_data[output_size++] = state.board.stats[zero_stat].data == state.board.stats[clone_stat].data;
+
+    if (zoo_board_close(&state) != 0) return -103;
+    if (zoo_board_open(&state, 0) != 0) return -104;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    output_data[output_size++] = (uint8_t) state.board.stats[zero_stat].data_len;
+    output_data[output_size++] = state.board.stats[zero_stat].data != NULL;
+    output_data[output_size++] = (uint8_t) state.board.stats[clone_stat].data_len;
+    output_data[output_size++] = state.board.stats[clone_stat].data != NULL;
+    output_data[output_size++] = state.board.stats[zero_stat].data == state.board.stats[clone_stat].data;
+    return 0;
+}
+
 int run_signed_serialization_codec(void) {
     zoo_io_handle out_handle;
     zoo_io_handle in_handle;
