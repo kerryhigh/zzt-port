@@ -14,6 +14,10 @@ All **512/512** prefixes matched in two fresh DOSBox-X captures. All **1,733,120
 
 The same compiled-Pascal and production `WorldLoad` paths were run on the next consecutive 512 strict prefixes, covering the first serialized board-record bytes. All **512/512** prefixes matched in two fresh DOSBox-X captures. All **1,733,120/1,733,120** comparable state fields matched, covering **392,960** input-prefix bytes. The captures were byte-identical (SHA-256 `97af105f63ba145d5467b3458a317adf8925bfd24186c0a47fe198cd77e2eb89`); there were zero unexplained differences across **66** successful DOSBox-X sessions.
 
+## Shard 3: prefixes 1024-1535
+
+The third consecutive 512 prefixes also matched through the original Pascal and shared production `WorldLoad` paths. All **512/512** prefixes and **1,733,120/1,733,120** comparable state fields matched, covering **655,104** input-prefix bytes. The two fresh DOSBox-X captures were byte-identical (SHA-256 `5005432d02ef97b02c65b61c931139d288133e2e8d0bcd23c4834e69e0662a6c`), with zero unexplained differences across **66** successful sessions.
+
 For malformed headers, this comparison establishes the same load success/refusal outcome and resulting defined state. The original Pascal API returns a Boolean, so it does not expose a matching numeric production error code.
 
 ## Oracle and environment controls
@@ -33,4 +37,4 @@ python tools\compatibility\generate_progress.py
 
 ## Remaining work
 
-The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first two shards verify **1,024/26,465**; **25,441** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
+The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first three shards verify **1,536/26,465**; **24,929** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
