@@ -309,6 +309,25 @@ def main() -> None:
             "routine": ".SAV body-boundary WorldLoad direct-Pascal differential",
             "source_revision": sav_body_boundary_run.get("source_revision"),
         }
+    body_prefix_shards = serialization_manifest.get("body_prefix_sweep", {}).get("verified_shards", [])
+    if body_prefix_shards:
+        latest_body_prefix_shard = max(
+            body_prefix_shards,
+            key=lambda item: (
+                item.get("date", ""),
+                item.get("prefix_range", {}).get("last_bytes", -1),
+            ),
+        )
+        if latest_body_prefix_shard.get("date", "") >= latest_focused_run.get("date", ""):
+            prefix_range = latest_body_prefix_shard.get("prefix_range", {})
+            latest_focused_run = {
+                "date": latest_body_prefix_shard.get("date"),
+                "routine": (
+                    ".SAV body-prefix WorldLoad direct-Pascal differential "
+                    f"({prefix_range.get('first_bytes', '?')}–{prefix_range.get('last_bytes', '?')})"
+                ),
+                "source_revision": latest_body_prefix_shard.get("source_revision"),
+            }
     clean_runs = runner.get("clean_verification_runs", [])
     latest_clean_run = clean_runs[-1] if clean_runs else {}
     player_draw = runner.get("player_tick_draw_differential", {})
