@@ -106,7 +106,7 @@ The thirty-sixth adjacent shard covered **16304–16815** at source revision `e8
 
 Across the thirty-six adjacent shards, **16,304/16,304** prefixes (512–16815) matched, covering **55,189,040/55,189,040** comparable state fields and **141,249,704** prefix bytes over **2,074** DOSBox-X sessions. Each shard's individual toolchain hashes, staged source hash manifest, and capture digest are recorded in the manifest.
 
-The 41th adjacent shard covered **18864-19375** at source revision `05f8f845933db6b3757d70ce679fdc5619c989c4`. All **512/512** prefixes matched across **1,733,120/1,733,120** comparable state fields and **9,789,184** source-prefix bytes. Its Pascal captures were byte-identical (SHA-256 `c78e2b4cffe3834dbbc486dc434f141ef92f7c4942fcc75b0ee439a13327ca46`), with zero unexplained differences, across **65** DOSBox-X sessions.
+The 41st adjacent shard covered **18864-19375** at source revision `05f8f845933db6b3757d70ce679fdc5619c989c4`. All **512/512** prefixes matched across **1,733,120/1,733,120** comparable state fields and **9,789,184** source-prefix bytes. Its Pascal captures were byte-identical (SHA-256 `c78e2b4cffe3834dbbc486dc434f141ef92f7c4942fcc75b0ee439a13327ca46`), with zero unexplained differences, across **65** DOSBox-X sessions.
 
 Across the 41 adjacent shards, **18,864/18,864** prefixes (512-19375) matched, covering **63,854,640/63,854,640** comparable state fields and **187,574,184** prefix bytes over **2,399** DOSBox-X sessions. Each shard's individual toolchain hashes, staged source hash manifest, and capture digest are recorded in the manifest.
 
