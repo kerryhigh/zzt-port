@@ -53,6 +53,7 @@ param(
     [switch]$BindTailOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
+    [switch]$StatBoardChangeOnly,
     [switch]$BoardEdgeOnly,
     [switch]$BoardPrepareOnly
 )
@@ -2709,6 +2710,48 @@ if ($StatMoveOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat and D/DP MoveStat tile/color comparison passed.'
+    return
+}
+
+if ($StatBoardChangeOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STATBRD.PAS') -Destination (Join-Path $stageRoot 'STATBRD.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused BoardChange shared-script cleanup/reload history.'
+    Invoke-DosboxSession 'STATBRD-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'STATBRD-COMPILE' @('TPC.EXE /EBIN /UBIN STATBRD.PAS > STATBRD.LOG')
+    $compileLogPath = Join-Path $stageRoot 'STATBRD.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal STATBRD compilation reported an error. See $compileLogPath."
+    }
+
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "STATBRD-DP-$sessionIndex" @('BIN\STATBRD.EXE')
+        $capturePath = Join-Path $stageRoot 'STATBRD.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal STATBRD session $sessionIndex did not write STATBRD.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "STATBRD$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'STATBRD1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'STATBRD2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal STATBRD sessions did not produce byte-identical output.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-board-change.js' (Join-Path $stageRoot 'STATBRD1.OUT') (Join-Path $stageRoot 'STATBRD2.OUT') (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BoardChange shared-script comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat and D/DP BoardChange shared-script cleanup/reload comparison passed.'
     return
 }
 

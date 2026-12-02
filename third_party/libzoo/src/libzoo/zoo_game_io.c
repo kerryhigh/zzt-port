@@ -760,11 +760,15 @@ int zoo_io_world_read(zoo_io_handle *h, zoo_world *world, bool title_only) {
 // TODO: FIXME! This is GROSS.
 static void zoo_resave_board(int i, zoo_world *world, bool external) {
 	zoo_state state;
+	int16_t current_board = world->info.current_board;
 	memset(&state, 0, sizeof(state));
 	memcpy(&state.world, world, sizeof(zoo_world));
 	zoo_board_open(&state, i);
 	zoo_board_close_internal(&state, external);
 	memcpy(world, &state.world, sizeof(zoo_world));
+	/* BoardOpen selects i in its temporary world copy; resaving board records
+	 * must not change the player's current board in the live world. */
+	world->info.current_board = current_board;
 }
 
 int zoo_io_world_write(zoo_io_handle *h, zoo_world *world) {

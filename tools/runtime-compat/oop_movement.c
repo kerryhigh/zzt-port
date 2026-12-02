@@ -197,6 +197,9 @@ static int16_t player_movement_outputs[4 * 17];
 static int16_t oop_stat_remove_outputs[OOP_STAT_REMOVE_OUTPUT_FIELDS];
 #define OOP_STAT_MOVE_OUTPUT_FIELDS 69
 static int16_t oop_stat_move_outputs[OOP_STAT_MOVE_OUTPUT_FIELDS];
+#define OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY 4096
+static int16_t oop_stat_board_change_outputs[OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY];
+static int oop_stat_board_change_output_count_value;
 #define OOP_BOARD_PREPARE_OUTPUT_FIELDS 44
 static int16_t oop_board_prepare_outputs[OOP_BOARD_PREPARE_OUTPUT_FIELDS];
 #define PLAYER_MOVEMENT_SOUND_CASE_COUNT 3
@@ -7415,6 +7418,132 @@ int32_t run_oop_stat_move_capture_checks(void) {
 
 int32_t oop_stat_move_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_stat_move_outputs;
+}
+
+static void setup_stat_board_change_board(int16_t board_id, int16_t player_x,
+		int16_t player_y, char *script) {
+	zoo_stat template_stat;
+	zoo_stat *first;
+	zoo_stat *second;
+
+	state.world.info.current_board = board_id;
+	zoo_board_create(&state);
+	state.board.stats[0].x = player_x;
+	state.board.stats[0].y = player_y;
+	state.board.tiles[player_x][player_y].element = ZOO_E_PLAYER;
+	state.board.tiles[player_x][player_y].color = zoo_element_defs[ZOO_E_PLAYER].color;
+
+	state.board.tiles[10][10].element = ZOO_E_EMPTY;
+	state.board.tiles[10][10].color = 0x34;
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0x51;
+	memset(&template_stat, 0, sizeof(template_stat));
+	template_stat.data = script;
+	template_stat.data_len = 7;
+	template_stat.cycle = 9;
+	zoo_stat_add(&state, 10, 10, ZOO_E_OBJECT, 0x2A, 9, &template_stat);
+	first = &state.board.stats[1];
+	first->data_pos = 1;
+	first->follower = 2;
+
+	state.board.stat_count = 2;
+	second = &state.board.stats[2];
+	*second = *first;
+	second->x = 11;
+	second->y = 10;
+	second->data_pos = 4;
+	second->follower = -1;
+	second->leader = 1;
+	second->under = state.board.tiles[11][10];
+	state.board.tiles[11][10].element = ZOO_E_OBJECT;
+	state.board.tiles[11][10].color = 0x5B;
+}
+
+static int capture_stat_board_change_snapshot(int16_t **out, int16_t checkpoint) {
+	int i, stat_id;
+	int save_result;
+	uint8_t world_bytes[8192];
+	size_t world_len;
+	zoo_io_handle handle;
+	handle = zoo_io_open_file_mem(world_bytes, sizeof(world_bytes), MODE_WRITE);
+	save_result = zoo_world_save(&state, &handle);
+	if (save_result != 0) return save_result;
+	world_len = handle.func_tell(&handle);
+	if (world_len > sizeof(world_bytes)) return ZOO_ERROR_NOMEM;
+	*(*out)++ = checkpoint;
+	*(*out)++ = state.world.info.current_board;
+	*(*out)++ = state.board.stat_count;
+	*(*out)++ = state.board.stats[0].x;
+	*(*out)++ = state.board.stats[0].y;
+	*(*out)++ = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].element;
+	*(*out)++ = state.board.tiles[state.board.stats[0].x][state.board.stats[0].y].color;
+	*(*out)++ = state.board.stats[1].data == state.board.stats[2].data;
+	for (stat_id = 1; stat_id <= 2; stat_id++) {
+		zoo_stat *stat = &state.board.stats[stat_id];
+		*(*out)++ = stat->x;
+		*(*out)++ = stat->y;
+		*(*out)++ = stat->cycle;
+		*(*out)++ = stat->follower;
+		*(*out)++ = stat->leader;
+		*(*out)++ = stat->under.element;
+		*(*out)++ = stat->under.color;
+		*(*out)++ = stat->data_pos;
+		*(*out)++ = stat->data_len;
+		*(*out)++ = stat->data != NULL;
+		for (i = 0; i < 7; i++) {
+			*(*out)++ = stat->data != NULL && stat->data_len >= 7
+				? (uint8_t) stat->data[i] : -1;
+		}
+	}
+	*(*out)++ = (int16_t) world_len;
+	for (i = 0; i < (int) world_len; i++) *(*out)++ = world_bytes[i];
+	return 0;
+}
+
+int32_t run_oop_stat_board_change_capture_checks(void) {
+	static char board_zero_script[] = "A012345";
+	static char board_one_script[] = "B987654";
+	int16_t *out = oop_stat_board_change_outputs;
+	int result;
+
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	video.func_write = test_video_write;
+	state.d_video = &video;
+	zoo_world_create(&state);
+	state.world.board_count = 1;
+	state.world.board_data[1] = NULL;
+	state.world.board_len[1] = 0;
+
+	setup_stat_board_change_board(0, 2, 3, board_zero_script);
+	result = zoo_board_close(&state);
+	if (result != 0) return 1;
+	setup_stat_board_change_board(1, 4, 5, board_one_script);
+	result = zoo_board_close(&state);
+	if (result != 0) return 2;
+	result = zoo_board_open(&state, 1);
+	if (result != 0) return 3;
+	state.error_value = 0;
+	zoo_board_change(&state, 0);
+	if (state.error_value != 0) return 4;
+	result = capture_stat_board_change_snapshot(&out, 1);
+	if (result != 0) return 6;
+	state.error_value = 0;
+	zoo_board_change(&state, 1);
+	if (state.error_value != 0) return 5;
+	result = capture_stat_board_change_snapshot(&out, 2);
+	if (result != 0) return 7;
+	if (out > oop_stat_board_change_outputs + OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY) return 8;
+	oop_stat_board_change_output_count_value = (int) (out - oop_stat_board_change_outputs);
+	return 0;
+}
+
+int32_t oop_stat_board_change_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_stat_board_change_outputs;
+}
+
+int32_t oop_stat_board_change_output_count(void) {
+	return oop_stat_board_change_output_count_value;
 }
 
 static void capture_board_prepare_snapshot(int16_t **out, int16_t scenario_id,

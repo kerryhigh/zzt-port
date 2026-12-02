@@ -4,8 +4,8 @@
     "E2-10"
   ],
   "verification": {
-    "date": "2026-12-01",
-    "root_revision": "87f4e0fd321018fc5b9747a3f00cef3a22707953",
+    "date": "2026-12-02",
+    "root_revision": "303c30c78ac7a6ac6f13162bd9c93c6f3b49774e",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
     "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X verification passed on local source commit c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct Pascal sessions (64 standard, 103 standalone/fixture), 81/81 pinned direct outputs, 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). High-score byte/truncation matrix, serializer boundaries, runtime probes, and the expected divergence negative control passed. Zero unexplained comparable mismatches; full runner exit code 0.",
@@ -5662,7 +5662,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "04c062428b565b781c977f6adcfbefb64aa2675c",
+    "source_tree_sha": "414392f998d7a70433b4c969dc0089811bbe5ad2",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -7809,603 +7809,28 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "date": "2026-11-28",
-      "acceptance_case": "E2-08-AC002",
-      "status": "focused_scroll_label_append_close_restore_pass_full_clean_runner_timed_out_at_existing_SHORTRD",
-      "classification": "D+DP focused verification; excluded from clean-suite and E2-10 fixture totals",
-      "base_source_revision": "b4c85539d32bdbdf283c93dbe9fe0163aa3cbf5a",
-      "focused_scroll_text_window": {
-        "result": "passed",
-        "pascal_probe": "tools/pascal-compat/SCROLLTH.PAS",
-        "production_capture": "tools/runtime-compat/oop_movement.c::run_scroll_touch_capture_checks",
-        "production_window": "third_party/libzoo/src/libzoo/zoo_window_classic.c",
-        "comparator": "tools/pascal-compat/compare-scroll-touch.js",
-        "cases": [
-          "default Scroll title with First line / Second line",
-          "custom @Scroll title with First line / Second line"
-        ],
-        "title_line_cases_matched": 2,
-        "title_line_cases_total": 2,
-        "ordered_in_window_cell_events_matched": 9782,
-        "ordered_in_window_cell_events_total": 9782,
-        "event_fields_matched": 39128,
-        "event_fields_total": 39128,
-        "final_screen_bytes_matched": 8000,
-        "final_screen_bytes_total": 8000,
-        "includes_scroll_removal_draw": true,
-        "unexplained_differences": 0,
-        "pascal_output": {
-          "path": "build/pascal-compat-verification/SCROLLTH.OUT",
-          "bytes": 313,
-          "sha256": "B855E2AEC16EBBE9E26EE074E73DB4896F62B7E4ECD4A3F6D2E89E994899A31C",
-          "retained": false
-        },
-        "pascal_cell_events_output": {
-          "path": "build/pascal-compat-verification/SCROLLCE.OUT",
-          "bytes": 212997,
-          "sha256": "EA6E0CF491B95C7025155F09659578721090A15670B188BD48A90A8DDF878DF2",
-          "retained": false
-        },
-        "pascal_screen_output": {
-          "path": "build/pascal-compat-verification/SCROLLSC.OUT",
-          "bytes": 29293,
-          "sha256": "D78F8DB3A6040A62E14785C95532681CADAA84C17B50FEF34A92738835DFEAB2",
-          "retained": false
-        },
-        "production_module": {
-          "path": "build/runtime-compatibility/oop_movement.wasm",
-          "bytes": 181072,
-          "sha256": "181072F4AF2BBEA37D033878DEF557D43946CC07F817B15F467AD959C3B3437F",
-          "retained": false
-        },
-        "command": "node tools/pascal-compat/compare-scroll-touch.js build/pascal-compat-verification/SCROLLTH.OUT build/pascal-compat-verification/SCROLLCE.OUT build/pascal-compat-verification/SCROLLSC.OUT build/runtime-compatibility/oop_movement.wasm",
-        "exit_code": 0,
-        "toolchain": {
-          "pascal": "Borland Turbo Pascal 5.5",
-          "dosbox_x": "2026.10.01",
-          "node": "v22.19.0",
-          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909"
-        },
-        "instrumentation": "Clean staged copies of VIDEO.PAS and TXTWIND.PAS add deterministic screen/event capture and controlled modal exit only; original TextWindowInit, TextWindowDrawTitle, TextWindowDrawLine, Scroll continuation and cell write calls execute. No oracle gameplay/window semantics changed.",
-        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC SCROLLTH.PAS > SCROLLTH.LOG; BIN\\SCROLLTH.EXE, in a fresh DOSBox-X session using staged Pascal units.",
-        "source_sha256": {
-          "clean_reference_TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
-          "clean_reference_VIDEO.PAS": "79BECDF46717AF20002048C916A4F6274027F8FF6825DFEBB0F012E778E601CC",
-          "SCROLLTH.PAS": "628B2DEF27EACCF49D0158B60304F930EE236A6D63CFD5631CEEB6EAD5CEEF54",
-          "compare-scroll-touch.js": "D2FCDAB76144D9A8B6DEAF0156D69D3F165CD6119F4874C58B71F1615F04D267",
-          "zoo_window_classic.c": "3587A02FF314ABA9EF19AEAAFB6C919D1E19793E6C08BD86DDC452458FD58BC5",
-          "oop_movement.c": "D2707D2B41CDBEB6C3F221507175D47B0FBB05DA9442586E24F2175C6F24B9C7",
-          "window_file_hints.c": "D35ADE3BEA5167B084B4062307318E31CC137B0E8F657258D6B29C87A00B3F8F"
-        }
-      },
-      "runtime_suite": {
-        "result": "passed",
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
-        "exit_code": 0
-      },
-      "latest_full_clean_runner_attempt": {
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable <external DOSBox-X 2026.10.01 executable>",
-        "status": "timed_out_at_existing_SHORTRD_session",
-        "runner_exit_code": null,
-        "compiler_result": "TPC compiled SHORTRD successfully",
-        "observed_failure": "DOSBox-X timed out during the existing SHORTRD run; SHORTRD.OUT was not created and the runner stopped before the new Scroll comparator.",
-        "completed_session_count": null,
-        "configured_comparison_count": null,
-        "counts_in_completed_clean_suite": false
-      },
-      "last_completed_full_clean_suite": {
-        "source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
-        "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
-        "direct_pascal_sessions": 163,
-        "direct_comparisons_passed": 87,
-        "direct_comparisons_configured": 87,
-        "integrated_fixtures_completed": 10,
-        "integrated_checkpoints": 238,
-        "integrated_state_fields": 824821,
-        "integrated_logical_cycles": 169,
-        "unexplained_mismatches": 0,
-        "date": "2026-11-28",
-        "note": "This is the prior completed clean run; it predates the current Scroll window changes."
-      },
+      "date": "2026-12-02",
+      "status": "focused E2-06 BoardChange regression passed",
+      "source_revision": "303c30c78ac7a6ac6f13162bd9c93c6f3b49774e",
+      "source_tree": "414392f998d7a70433b4c969dc0089811bbe5ad2",
+      "direct_pascal_sessions": 2,
+      "repeat_capture_identical": true,
+      "direct_differential_comparisons": 1,
+      "fields_matched": 2740,
+      "fields_total": 2740,
+      "runtime_suite_exit_code": 0,
+      "windows_build_exit_code": 0,
+      "windows_ctest_passed": 3,
+      "windows_ctest_total": 3,
+      "android_build_exit_code": 0,
+      "android_abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "device_tested": false,
+      "clean_suite_credit": false,
       "integrated_fixture_credit": false,
-      "acceptance_case_status_changed": false,
-      "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-scroll-window-cell-events.md; tools/compatibility/evidence/2026-11-28-e2-08-label-jump-cell-events.md",
-      "tested_source_revision": "47e31f9cf6e31ff726b262da791a0685a328df03",
-      "tested_source_tree_sha": "664f1e00f2b6a8f99e3639a18c8e3a10636bc096",
-      "published_source_commit": "f48e912fbce9039c11310ecef89751e061103d45",
-      "published_source_tree_sha": "664f1e00f2b6a8f99e3639a18c8e3a10636bc096",
-      "publication_verified_through_github_integration": true,
-      "standalone_focused_runner": {
-        "date": "2026-11-28",
-        "result": "passed",
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ScrollTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'",
-        "staging_path": "build/pascal-compat-scroll-window",
-        "direct_pascal_compile_and_run_exit_code": 0,
-        "runtime_suite_exit_code": 0,
-        "differential_exit_code": 0,
-        "outputs": {
-          "SCROLLTH.OUT": {
-            "bytes": 313,
-            "sha256": "B855E2AEC16EBBE9E26EE074E73DB4896F62B7E4ECD4A3F6D2E89E994899A31C"
-          },
-          "SCROLLCE.OUT": {
-            "bytes": 212997,
-            "sha256": "EA6E0CF491B95C7025155F09659578721090A15670B188BD48A90A8DDF878DF2"
-          },
-          "SCROLLSC.OUT": {
-            "bytes": 29293,
-            "sha256": "D78F8DB3A6040A62E14785C95532681CADAA84C17B50FEF34A92738835DFEAB2"
-          },
-          "oop_movement.wasm": {
-            "bytes": 181072,
-            "sha256": "181072F4AF2BBEA37D033878DEF557D43946CC07F817B15F467AD959C3B3437F"
-          }
-        },
-        "reproduced_previous_output_hashes": true,
-        "acceptance_status_changed": false,
-        "integrated_fixture_credit": false
-      },
-      "label_jump_cell_differential": {
-        "date": "2026-11-28",
-        "result": "passed",
-        "evidence_class": "D+DP",
-        "direct_pascal_sessions": 1,
-        "direct_pascal_exit_code": 0,
-        "runtime_suite_exit_code": 0,
-        "differential_exit_code": 0,
-        "probe": "tools/pascal-compat/WINLABEL.PAS",
-        "production_harness": "tools/runtime-compat/window_label.c::run_window_label_render_checks",
-        "production_routines": [
-          "zoo_window_hyperlink",
-          "zoo_window_jump_to_label",
-          "zoo_window_draw_text",
-          "zoo_window_draw_line"
-        ],
-        "comparator": "tools/pascal-compat/compare-window-label.js",
-        "cases": [
-          {
-            "id": "mixed_case_target",
-            "input": "!mIxEd;Open section",
-            "label": ":MiXeD;Target",
-            "pascal_line_pos": 2,
-            "production_line_pos": 1,
-            "result": "passed"
-          },
-          {
-            "id": "prefix_target",
-            "input": "!prefix;Open section",
-            "label": ":PrefixRoom;Prefix target",
-            "pascal_line_pos": 3,
-            "production_line_pos": 2,
-            "result": "passed"
-          }
-        ],
-        "selector_cases_matched": 2,
-        "selector_cases_total": 2,
-        "ordered_cell_events_matched": 3408,
-        "ordered_cell_events_total": 3408,
-        "event_fields_matched": 13632,
-        "event_fields_total": 13632,
-        "final_screen_bytes_matched": 8000,
-        "final_screen_bytes_total": 8000,
-        "unexplained_differences": 0,
-        "output_files": {
-          "WINLAB.OUT": {
-            "path": "build/pascal-compat-window-label/WINLAB.OUT",
-            "bytes": 27,
-            "sha256": "6835A9FE5935BB654C51FB20D18309C40DFE099713E10FB5DCF417E99BA7FC90",
-            "retained": false
-          },
-          "WINLABCE.OUT": {
-            "path": "build/pascal-compat-window-label/WINLABCE.OUT",
-            "bytes": 65377,
-            "sha256": "2E2B1EF179466320544CC763F68295C512F408C5695B86772D7BEC2A3F667406",
-            "retained": false
-          },
-          "WINLABSC.OUT": {
-            "path": "build/pascal-compat-window-label/WINLABSC.OUT",
-            "bytes": 27191,
-            "sha256": "FC65FEB8C7DFA93E4AB127E240EE01AE762F69E53E802A86D194002093B9F6A7",
-            "retained": false
-          },
-          "window_label.wasm": {
-            "path": "build/runtime-compatibility/window_label.wasm",
-            "bytes": 5335,
-            "sha256": "8100E4B39D531F1E0085DDDFA478BCAB96D2F72F3E39D010D170388675DCB2BB",
-            "retained": false
-          }
-        },
-        "command": "node tools/pascal-compat/compare-window-label.js build/pascal-compat-window-label/WINLAB.OUT build/pascal-compat-window-label/WINLABCE.OUT build/pascal-compat-window-label/WINLABSC.OUT build/runtime-compatibility/window_label.wasm",
-        "toolchain": {
-          "pascal": "Borland Turbo Pascal 5.5",
-          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
-          "dosbox_x": "2022.09.0",
-          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-          "node": "v22.19.0"
-        },
-        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC WINLABEL.PAS > WINLABEL.LOG; BIN\\WINLABEL.EXE",
-        "staging_interventions": [
-          "In ignored staging only, VIDEO.PAS VideoMove uses a deterministic virtual 80x25 byte-array framebuffer.",
-          "In ignored staging only, TXTWIND.PAS injects Enter then Escape after the original TextWindowSelect InputUpdate; original selector and draw logic execute unchanged.",
-          "The Pascal program captures VideoWriteText calls as ordered (x, y, attribute, CP437 byte) events and snapshots the final screen.",
-          "The production harness stubs unrelated close/file-I/O paths and supplies only zoo_window_line_at array lookup; classic hyperlink and renderer routines are the production source."
-        ],
-        "source_sha256": {
-          "clean_reference_TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
-          "clean_reference_VIDEO.PAS": "79BECDF46717AF20002048C916A4F6274027F8FF6825DFEBB0F012E778E601CC",
-          "WINLABEL.PAS": "C4E1677EA2BD79C894209B8DADC1A87D9E06F8E49CDF64AB84D8875A2F4BCB90",
-          "compare-window-label.js": "0D9D7767D8BF9195321F8401BDB38D71110C9C87D44D0F4999C0D5953416CBB1",
-          "window_label.c": "1520305ED9CCE10C54090EA47418B3152C7E8401D5277CED648800D2372A9E92",
-          "runtime-compat-verify.ps1": "19163265056AD3412F5C0BA5094F33F9689115202A6EA4C50E5B9F0940BA8D24"
-        },
-        "acceptance_status_changed": false,
-        "integrated_fixture_credit": false,
-        "tested_source_revision": "15093c2e041415d5433a21e7bbe5cd8936396ad7",
-        "tested_source_tree_sha": "9db2e2d258595639626aafc057eff634de072352",
-        "published_source_commit": "8416444b8a1cfb453ff9cb8e706758f4b8ad4341",
-        "published_tree_sha": "9db2e2d258595639626aafc057eff634de072352"
-      },
-      "standalone_label_jump_runner": {
-        "date": "2026-11-28",
-        "result": "passed",
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowLabelOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
-        "staging_path": "build/pascal-compat-window-label",
-        "direct_pascal_compile_and_run_exit_code": 0,
-        "runtime_suite_exit_code": 0,
-        "differential_exit_code": 0,
-        "direct_pascal_sessions": 1,
-        "differential_invocations": 1,
-        "selector_cases_matched": "2/2",
-        "ordered_cell_events_matched": "3408/3408",
-        "event_fields_matched": "13632/13632",
-        "final_screen_bytes_matched": "8000/8000",
-        "outputs": {
-          "WINLAB.OUT": {
-            "path": "build/pascal-compat-window-label/WINLAB.OUT",
-            "bytes": 27,
-            "sha256": "6835A9FE5935BB654C51FB20D18309C40DFE099713E10FB5DCF417E99BA7FC90",
-            "retained": false
-          },
-          "WINLABCE.OUT": {
-            "path": "build/pascal-compat-window-label/WINLABCE.OUT",
-            "bytes": 65377,
-            "sha256": "2E2B1EF179466320544CC763F68295C512F408C5695B86772D7BEC2A3F667406",
-            "retained": false
-          },
-          "WINLABSC.OUT": {
-            "path": "build/pascal-compat-window-label/WINLABSC.OUT",
-            "bytes": 27191,
-            "sha256": "FC65FEB8C7DFA93E4AB127E240EE01AE762F69E53E802A86D194002093B9F6A7",
-            "retained": false
-          },
-          "window_label.wasm": {
-            "path": "build/runtime-compatibility/window_label.wasm",
-            "bytes": 5335,
-            "sha256": "8100E4B39D531F1E0085DDDFA478BCAB96D2F72F3E39D010D170388675DCB2BB",
-            "retained": false
-          }
-        },
-        "toolchain": {
-          "pascal": "Borland Turbo Pascal 5.5",
-          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
-          "dosbox_x": "2022.09.0",
-          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-          "node": "v22.19.0"
-        },
-        "acceptance_status_changed": false,
-        "integrated_fixture_credit": false,
-        "local_commit": "15093c2e041415d5433a21e7bbe5cd8936396ad7",
-        "local_tree_sha": "9db2e2d258595639626aafc057eff634de072352",
-        "published_commit": "8416444b8a1cfb453ff9cb8e706758f4b8ad4341",
-        "published_tree_sha": "9db2e2d258595639626aafc057eff634de072352",
-        "publication_verified_through_github_integration": true
-      },
-      "append_cell_differential": {
-        "date": "2026-11-28",
-        "acceptance_case": "E2-08-AC002",
-        "result": "passed_after_shared_renderer_fix",
-        "evidence_class": "D+DP",
-        "direct_pascal_sessions": 1,
-        "direct_pascal_exit_code": 0,
-        "runtime_suite_exit_code": 0,
-        "differential_exit_code": 0,
-        "probe": "tools/pascal-compat/WNAPPEND.PAS",
-        "production_harness": "tools/runtime-compat/window_append.c::run_window_append_checks",
-        "production_routines": [
-          "zoo_window_append",
-          "zoo_window_draw_text",
-          "zoo_window_draw_line",
-          "zoo_window_close"
-        ],
-        "comparator": "tools/pascal-compat/compare-window-append.js",
-        "cases": [
-          {
-            "id": "empty_line",
-            "pascal_line_count": 1,
-            "pascal_line_pos": 1,
-            "production_line_pos": 0,
-            "line_length": 0,
-            "result": "passed"
-          },
-          {
-            "id": "full_50_byte_cp437",
-            "pascal_line_count": 1,
-            "pascal_line_pos": 1,
-            "production_line_pos": 0,
-            "line_length": 50,
-            "last_byte": 255,
-            "result": "passed"
-          },
-          {
-            "id": "production_append_clamp",
-            "pascal_input_length": 50,
-            "production_input_length": 51,
-            "expected_clamped_length": 50,
-            "result": "passed"
-          },
-          {
-            "id": "multiple_formatted_lines",
-            "pascal_line_count": 3,
-            "pascal_line_pos": 2,
-            "production_line_pos": 1,
-            "centered_line": "$Centered",
-            "result": "passed_after_renderer_fix"
-          }
-        ],
-        "append_cases_matched": 4,
-        "append_cases_total": 4,
-        "ordered_cell_events_matched": 3403,
-        "ordered_cell_events_total": 3403,
-        "event_fields_matched": 13612,
-        "event_fields_total": 13612,
-        "final_screen_bytes_matched": 16000,
-        "final_screen_bytes_total": 16000,
-        "unexplained_differences": 0,
-        "discovered_and_corrected_discrepancy": {
-          "first_run": "Production $Centered first glyph at x=29; compiled Pascal at x=25.",
-          "cause": "The production centering path included its normal four-column inset after computing an already window-relative centered offset.",
-          "fix": "zoo_window_draw_line subtracts the four-column common inset for $ formatted rows, matching the Pascal start coordinate.",
-          "verified_rerun": true
-        },
-        "output_files": {
-          "APPEND.OUT": {
-            "path": "build/pascal-compat-window-append/APPEND.OUT",
-            "bytes": 73,
-            "sha256": "452BE5F1A9F886B4EA88A5019548F7748876E909E44F65E1D64A7F00D9DDF4A7",
-            "retained": false
-          },
-          "APPENDCE.OUT": {
-            "path": "build/pascal-compat-window-append/APPENDCE.OUT",
-            "bytes": 67829,
-            "sha256": "ACDF5381E13973566189F7F8044F809C6F343A529C63C87B7ECD6DFE3C1CD089",
-            "retained": false
-          },
-          "APPENDSC.OUT": {
-            "path": "build/pascal-compat-window-append/APPENDSC.OUT",
-            "bytes": 54382,
-            "sha256": "7C68A1F858E717DE8A2B8EA84F54D107162AF581DE7BDDB10A2D8751C0487065",
-            "retained": false
-          },
-          "window_append.wasm": {
-            "path": "build/runtime-compatibility/window_append.wasm",
-            "bytes": 5926,
-            "sha256": "ADAD4D9F211B9C11033C990C006E9C551B574C1BD8F9F09C5F8EAA46066F87BF",
-            "retained": false
-          }
-        },
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowAppendOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
-        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC WNAPPEND.PAS > WNAPPEND.LOG; BIN\\WNAPPEND.EXE",
-        "staging_interventions": [
-          "Runner copies reconstructed source to ignored build/pascal-compat-window-append and uses a deterministic virtual framebuffer hook in staged VIDEO.PAS.",
-          "The existing staged TXTWIND.PAS selector auto-escape hook is not invoked; this probe calls TextWindowDraw directly and does not change reference append or formatting semantics.",
-          "Capture stores ordered cell writes and final screen bytes after each deterministic initial-screen reset.",
-          "Production uses actual LibZoo append, line lookup, classic drawing, and close routines with a bounded deterministic arena allocator; Pascal heap alias release stub is behind a null-alias guard because this probe creates no aliases."
-        ],
-        "toolchain": {
-          "pascal": "Borland Turbo Pascal 5.5",
-          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
-          "dosbox_x": "2022.09.0",
-          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-          "node": "v22.19.0",
-          "android_ndk": "27.2.12479018",
-          "android_ndk_clang": "18.0.3"
-        },
-        "source_sha256": {
-          "clean_reference_TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
-          "clean_reference_VIDEO.PAS": "79BECDF46717AF20002048C916A4F6274027F8FF6825DFEBB0F012E778E601CC",
-          "WNAPPEND.PAS": "AF9CC89705BE9327DC4C1499F3A27B76A6884B6D2E00AEB02795297414A6D180",
-          "compare-window-append.js": "9CA67CA00643970305AC1CF1C43354A14A0CE8E242465A227395C4B285B4F39A",
-          "window_append.c": "210C96461EF6E8454A46EDE95618B9FCDD89C9E29D9E680A04AA1C1B5E58AF69",
-          "zoo_window_classic.c": "6DA36723F1EC077A54CC0B7AA28123884E36608BC83B6D7B9E9096E41DA8061F",
-          "pascal_compat_verify.ps1": "DDEDC69FDBCFD346863A2B2BAD129BF1F0FFCE8C62D6022C98A82AF28685F98D",
-          "runtime_compat_verify.ps1": "6BCABBBEE7750CFB29EFE574D26697FDCFEEA276B4AEE5D6347B5104D0B12AB3"
-        },
-        "tested_source_revision": "e3425e70dd932511f94061559f8b1a095f133ac0",
-        "tested_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
-        "published_source_commit": "ef30d78cfd716e999e020a98a90d6246563a6be3",
-        "published_source_tree_sha": "7bd66e4cc1233e57ec7e06e4cd4eb5577e8adf51",
-        "acceptance_status_changed": false,
-        "integrated_fixture_credit": false
-      },
-      "close_restore_cell_differential": {
-        "date": "2026-11-28",
-        "acceptance_case": "E2-08-AC002",
-        "result": "passed",
-        "evidence_class": "D+DP",
-        "direct_pascal_sessions": 1,
-        "direct_pascal_exit_code": 0,
-        "runtime_suite_exit_code": 0,
-        "differential_exit_code": 0,
-        "probe": "tools/pascal-compat/WNCLOSE.PAS",
-        "production_harness": "tools/runtime-compat/window_close.c::run_window_close_checks",
-        "production_routines": [
-          "zoo_window_draw_close",
-          "zoo_store_display",
-          "zoo_restore_display",
-          "zoo_free_display"
-        ],
-        "production_display_source": "third_party/libzoo/src/libzoo/zoo.c; exact routine bodies extracted by tools/runtime-compat/extract_window_display.py",
-        "comparator": "tools/pascal-compat/compare-window-close.js",
-        "frames_matched": 10,
-        "frames_total": 10,
-        "ordered_cell_events_matched": 1980,
-        "ordered_cell_events_total": 1980,
-        "writes_per_frame": [
-          198,
-          198,
-          198,
-          198,
-          198,
-          198,
-          198,
-          198,
-          198,
-          198
-        ],
-        "event_fields_matched": 7920,
-        "event_fields_total": 7920,
-        "per_frame_screen_bytes_matched": 40000,
-        "per_frame_screen_bytes_total": 40000,
-        "final_screen_bytes_matched": 4000,
-        "final_screen_bytes_total": 4000,
-        "final_screen_restored_to_seeded_background": true,
-        "unexplained_differences": 0,
-        "pascal_open_screen_used_as_production_close_input": true,
-        "output_files": {
-          "WNCLOSE.OUT": {
-            "path": "build/pascal-compat-window-close/WNCLOSE.OUT",
-            "bytes": 12,
-            "sha256": "DBE9514DFB12C1923AB18D8CB48CA21EBE070817164F68546CF5973DA20633DC",
-            "retained": false
-          },
-          "WNCLOCE.OUT": {
-            "path": "build/pascal-compat-window-close/WNCLOCE.OUT",
-            "bytes": 39115,
-            "sha256": "79385448BF223BBB88B71EE4A17C9B9400FC1416EB349CD0B4F222BBD85F4515",
-            "retained": false
-          },
-          "WNCLOOP.OUT": {
-            "path": "build/pascal-compat-window-close/WNCLOOP.OUT",
-            "bytes": 13455,
-            "sha256": "604F7FA441DF44EAE103D66C61B249BA12ADA06FFC5CD90D546E08B6EA779575",
-            "retained": false
-          },
-          "WNCLOSC.OUT": {
-            "path": "build/pascal-compat-window-close/WNCLOSC.OUT",
-            "bytes": 14585,
-            "sha256": "448BB33BA836678C44D3F9172191AEDDB8C3B58E211A956C362D6CBFBA894C33",
-            "retained": false
-          },
-          "window_close.wasm": {
-            "path": "build/runtime-compatibility/window_close.wasm",
-            "bytes": 3221,
-            "sha256": "37F1184868AE5EDDC52868049DF844204BC7BA039C952F844035474917DE7D8C",
-            "retained": false
-          }
-        },
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowCloseOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
-        "direct_pascal_invocation": "TPC.EXE /B /EBIN /ISRC /USRC WNCLOSE.PAS > WNCLOSE.LOG; BIN\\WNCLOSE.EXE",
-        "staging_interventions": [
-          "Runner copies reconstructed units into ignored build/pascal-compat-window-close staging and uses the deterministic virtual 80x25 framebuffer hook in staged VIDEO.PAS.",
-          "The original Pascal TextWindowDrawOpen runs to capture the open-window framebuffer and fills the original state.ScreenCopy; original TextWindowDrawClose runs unchanged.",
-          "Production captures the seeded background with actual zoo_store_display, receives the Pascal-captured visible open-window image, then invokes actual zoo_window_draw_close for counters zero through nine.",
-          "The original zoo_restore_display and zoo_free_display bodies are extracted unchanged from zoo.c by the source-hashed build helper. A no-op zoo_board_draw_tile symbol satisfies the unreachable no-snapshot fallback; a non-null snapshot is always used."
-        ],
-        "toolchain": {
-          "pascal": "Borland Turbo Pascal 5.5",
-          "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
-          "dosbox_x": "2022.09.0",
-          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-          "node": "v22.19.0",
-          "android_ndk": "27.2.12479018",
-          "android_ndk_clang": "18.0.3"
-        },
-        "source_sha256": {
-          "clean_reference_TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
-          "clean_reference_VIDEO.PAS": "79BECDF46717AF20002048C916A4F6274027F8FF6825DFEBB0F012E778E601CC",
-          "WNCLOSE.PAS": "3FDE56F441B54A582102DA00F3A777033940DBF8642A154C37ABB0785F968EBF",
-          "compare-window-close.js": "99C899650F750D70F57B5B894A39538B1020F2A58D0540CBE3602A01A6346855",
-          "window_close.c": "6883A16BB1622E50BA12132FD70418B63DC9607518D648FC5041248FC267562C",
-          "extract_window_display.py": "22D5900024CE84852E431DF093613C8BB702B763F7F1B71D7FA5681E5A2A2A16",
-          "zoo.c": "963E542C97C5DBBA9246A6C92D91FFD7D6908AC1F427051247D1961712B068FF",
-          "zoo_window_classic.c": "6DA36723F1EC077A54CC0B7AA28123884E36608BC83B6D7B9E9096E41DA8061F",
-          "pascal_compat_verify.ps1": "742404C9FA23A0FB34FCEFBE26C0CD99CC90DBF7CD4F2DEEFDDA8EC89842802A",
-          "runtime_compat_verify.ps1": "888CB5145954FA81059A8AD8B24B8D72A9CDF577F9F7D626599F68C6D51F6BA5"
-        },
-        "acceptance_status_changed": false,
-        "integrated_fixture_credit": false
-      },
-      "damage_stat_sound_probe": {
-        "date": "2026-12-01",
-        "acceptance_case": "E2-08-AC003",
-        "status": "direct_compiled_pascal_and_production_comparisons_passed",
-        "evidence_class": "D+DP+P",
-        "production_capture_harness": "tools/runtime-compat/oop_movement.c::run_player_damage_sound_capture_checks",
-        "direct_pascal_probe": "tools/pascal-compat/DAMAGE.PAS::GAME.PAS::DamageStat",
-        "comparator": "tools/pascal-compat/compare-player-damage-sound.js",
-        "production_capture_cases_ready": 6,
-        "production_capture_exit_code": 0,
-        "runtime_suite_command": "tools/runtime-compat/verify.ps1 invoked by -DamagingTouchOnly",
-        "runtime_suite_exit_code": 0,
-        "direct_pascal_sessions": 1,
-        "direct_differential_cases_passed": 6,
-        "direct_differential_cases_total": 6,
-        "clean_suite_credit": false,
-        "integrated_fixture_credit": 0,
-        "acceptance_case_closures": 0,
-        "pending_dependency": null,
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DamagingTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'",
-        "direct_pascal_sessions_passed": 1,
-        "direct_differential_comparisons": 2,
-        "direct_differential_comparisons_passed": 2,
-        "direct_differential_fields_matched": 139,
-        "direct_differential_fields_total": 139,
-        "reused_element_damaging_touch_comparison": {
-          "cases_matched": 1,
-          "cases_total": 1,
-          "fields_matched": 20,
-          "fields_total": 20,
-          "new_unique_routes": 0,
-          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md"
-        },
-        "source_revision": "7f5619bad4bccd9b056e2472a02dfe026ccadbe7",
-        "source_tree_sha": "80f5dd28c52bea0c717af904d1f60984399ed157",
-        "oracle_source_revision": "7f5619bad4bccd9b056e2472a02dfe026ccadbe7",
-        "oracle_source_tree_sha": "80f5dd28c52bea0c717af904d1f60984399ed157",
-        "direct_pascal_intervention": "DAMAGE.PAS establishes controlled scene state, assigns VideoWriteText to the quiet test callback, and invokes the original compiled GAME.PAS::DamageStat routine. No reference gameplay routine is patched, replaced, or instrumented.",
-        "oracle_output": {
-          "path": "tools/compatibility/evidence/2026-12-01-e2-08-damage-stat-sound.out",
-          "staged_bytes": 925,
-          "staged_sha256": "99FC90BC108B05473937DD70B59B36477CEFA4BA31E75D2BABD434766797260D",
-          "tracked_lf_bytes": 917,
-          "tracked_lf_sha256": "CB5D7767B3E3A4F5F09B8E6DE66649ED569A737D975CC9C8E1A84D6EB54090D7",
-          "retained": true
-        },
-        "production_capture": {
-          "path": "build/runtime-compatibility/oop_movement.wasm",
-          "bytes": 226994,
-          "sha256": "0524C9D9CD241B183839C4C1FD11354141A500E7568649BC3EC047A7E3405F5D",
-          "retained": false
-        },
-        "source_hashes": {
-          "reference_GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
-          "DAMAGE.PAS": "DB64FFED8019D58A0425362296C70A361AAD3476204BF827EFD27273BE560F09",
-          "compare-player-damage-sound.js": "103DD1991417B506CC79EEFA86A12E7400C8C72F697728C515DF753CC00AF898",
-          "runtime-oop_movement.c": "11B1E9987365F7E0358E05B9688F158E896A002ECC65229F24F6A7F9A94C8485",
-          "pascal_verify.ps1": "AE2F339288CFE074ED23FC72FD68F2B34533F823AB59F57B0AECAF7EAC882548",
-          "runtime_verify.ps1": "0BE104901CA306D44B3AF3BBA5E8E5609D7F6701BB06CFD487602E5FF4371368"
-        },
-        "toolchain": {
-          "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
-          "dosbox_x": "DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262AC94C7D11971D3",
-          "dosbox_x_file_version": "2026.10.01",
-          "node": "v22.19.0",
-          "python": "3.13.7",
-          "android_ndk": "27.2.12479018; Clang 18.0.3"
-        },
-        "acceptance_case_ids_changed": [],
-        "remaining_limitation": "This adds direct coverage for the DamageStat sound branches only. Gameplay-wide sound producer ordering and remaining AC003 queue/timer interactions remain open."
-      }
+      "blocker_closed": false
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -20675,6 +20100,129 @@
         "blocker_closed": false,
         "remaining_limitation": "Four controlled placement branches only. Other BoardPrepareTileForPlacement states/callers, full editor interaction, Board cleanup, additional stat and allocator histories, and other E2-06 requirements remain open.",
         "evidence": "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.md"
+      },
+      {
+        "id": "2026-12-02-e2-06-board-change",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "BoardChange and WorldSave shared-script cleanup/reload across two boards",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential_after_fix",
+        "related_acceptance_cases": [
+          "E2-06-AC001",
+          "E2-06-AC002"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe": "STATBRD.PAS calls original WorldCreate, BoardCreate, AddStat, BoardClose, BoardOpen, BoardChange, and WorldSave; quiet VideoWriteText and deterministic setup/capture only; reconstructed gameplay source unchanged.",
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "checkpoints_matched": 2,
+        "checkpoints_total": 2,
+        "state_fields_matched": 84,
+        "state_fields_total": 84,
+        "normalized_save_bytes_matched": 2654,
+        "normalized_save_bytes_total": 2654,
+        "normalized_save_size_per_checkpoint": 1327,
+        "normalized_tp_data_pointer_fields": 12,
+        "fields_matched": 2740,
+        "fields_total": 2740,
+        "discrepancy_found_and_fixed": "Before the fix, after WorldSave resaved each board through a temporary BoardOpen, production retained the last board ID (1) in world.info.current_board while Pascal retained the active board (0). zoo_resave_board now restores the caller current-board value after converting each board. Remaining raw save differences were only four-byte Pascal TStat.Data numeric pointers; the comparator normalizes these per the nondeterminism contract while comparing alias relations and all script bytes separately.",
+        "snapshots": [
+          "BoardChange from board 1 to board 0, followed by WorldSave and reloaded state/save capture",
+          "BoardChange from board 0 to board 1, followed by WorldSave and reloaded state/save capture"
+        ],
+        "normalized_save_sha256": [
+          "8BA9B9DB8C9AEA2C5F518AE168FDD9E18803716D5055C48123059BF06013511E",
+          "6FD635F6E51A06CE651FCDE412232443BD2D072650675D5880DDB3A971130A6E"
+        ],
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches_in_case": 0,
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatBoardChangeOnly -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'",
+        "source_revision": "d1ec7083d263ce3e170509645395c75d77124aaa",
+        "source_tree_sha": "6ae4b17d08a8050581f72766e6eb336086a11974",
+        "verification_record_revision": "303c30c78ac7a6ac6f13162bd9c93c6f3b49774e",
+        "verification_record_tree": "414392f998d7a70433b4c969dc0089811bbe5ad2",
+        "direct_capture": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-change.out",
+          "bytes": 6088,
+          "sha256": "A56EB2BF5098CDD36A9D3066AC0D944609AB24A8273F45B3BAA5A84FE487E415",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 243804,
+          "sha256": "E69B2B790D1B137E8B7A576931937645EFA1831E7F0EC166BEF4635C1E367861",
+          "retained": false
+        },
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x": "DOSBox-X 2026.10.01",
+          "dosbox_executable_sha256": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "windows_msbuild": "Visual Studio 2022 MSBuild 17.14.19",
+          "android_gradle": "Gradle 8.11.1 offline",
+          "android_ndk": "27.2.12479018"
+        },
+        "probe_source_hashes": {
+          "pascal": "1C9015B007A8F306E8DE813C990E0B7582A0B3C891A9FC4EB6BA1A6060F395DE",
+          "comparator": "406DFA275CCB0A008E3D8477748C3FA15050819A3217FD0AFF2FD744BD89D69E",
+          "production_harness": "5FCD04391F0BB250212EE744A76D97615188A7D8F0FC1469D05B51F117063C67",
+          "libzoo_world_io": "73BDBE3CE55DA2C0FE7C181BD1422DF2E3DDB1F843592667DF271AFDFC393F29",
+          "pascal_runner": "BA5BE158CADF67DD32655115A42E76D4C9D86E23A4D684A136CD1A05D8A19E0B",
+          "runtime_runner": "528F6C303E454BAF30A85C2961D5F3F2770A8C4F4F1DE88A3B310C82B1BDC503"
+        },
+        "platform_builds": {
+          "android": {
+            "command": "Gradle 8.11.1 assembleDebug --offline",
+            "exit_code": 0,
+            "ndk": "27.2.12479018",
+            "native_abis_built": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+            "artifact_bytes": 1061982,
+            "artifact_sha256": "3475C04BBE0CA1FE0C9EFFA8AAD43252AC68497E503BBC5711F97CFBED6FA4B9",
+            "device_tested": false
+          },
+          "windows": {
+            "configuration": "Release x64",
+            "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+            "targets_built": [
+              "zzt_core",
+              "zzt_windows",
+              "zzt_renderer_test",
+              "zzt_sound_pcm_test",
+              "zzt_windows_smoke"
+            ],
+            "build_exit_code": 0,
+            "ctest_command": "ctest --test-dir build/windows-stage1 -C Release --output-on-failure",
+            "ctest_passed": 3,
+            "ctest_total": 3,
+            "tests": [
+              "win32_engine_io_and_80x25",
+              "sharp_bilinear_integer_and_fractional",
+              "win32_pcm_pascal_drum_timing"
+            ],
+            "artifact": "build/windows-stage1/Release/ZZT.exe",
+            "artifact_bytes": 140288,
+            "artifact_sha256": "45E5B27866B0DBF5AFCC0B6FDDAD243AD4537AE2915E0D3253F5193D8EF0DBFE"
+          }
+        },
+        "remaining_limitation": "One controlled two-board shared-script history only. Other allocator histories, text-window allocation boundaries, all #BIND selectors, other stat removal/movement paths, board unload, full editor flow, and the rest of E2-06 remain open.",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-change.md"
       }
     ],
     "clean_verification_runs": [
@@ -20872,7 +20420,8 @@
       "2026-12-01 E2-06-AC002/AC004: added a separate no-reusable-stat-block zero-size AddStat trace. Two fresh TP 5.5 sessions emitted identical N0 1 1 7 records; two production comparisons matched the 49 allocation scenarios, 294/294 fields total, and the focused runtime compatibility suite passed. AC002/AC004 remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
       "2026-12-02 E2-06-AC001/AC002/AC003/AC004: compiled-Pascal RemoveStat retained a shared 27-byte script block after the first owner was removed, released it after the final owner, and AddStat reused it. Two Pascal sessions were byte-identical; one D/DP comparison matched 95/95 fields and runtime compatibility passed. Source commit 899519c is published on zzt-port main as 0196074 with the exact tree; E2-06 remains partial, with no clean-suite or E2-10 fixture credit.",
       "2026-12-02 E2-06-AC001: compiled-Pascal MoveStat crossed an empty tile and two nonempty water tiles. Two fresh Pascal sessions were identical; the production differential matched 69/69 fields over three moves and the runtime suite passed. Object-stat paths only; player torch redraw and other routes remain open. Source commit 96ce4f5 is published on zzt-port main as 4ecda42 with the exact tree; E2-06 remains partial.",
-      "2026-12-01 E2-06-AC001: direct Pascal BoardPrepareTileForPlacement exposed and fixed a missing redraw on player-tile refusal; the shared engine now matches 44/44 fields across four branches. Runtime suite passed; Android arm64-v8a assembleDebug passed; Windows Release x64 build and CTest passed 3/3. The source checkpoint is public on zzt-port as cf3072e with its exact tree. AC001/E2-06 remain partial; no clean-suite or E2-10 fixture credit."
+      "2026-12-01 E2-06-AC001: direct Pascal BoardPrepareTileForPlacement exposed and fixed a missing redraw on player-tile refusal; the shared engine now matches 44/44 fields across four branches. Runtime suite passed; Android arm64-v8a assembleDebug passed; Windows Release x64 build and CTest passed 3/3. The source checkpoint is public on zzt-port as cf3072e with its exact tree. AC001/E2-06 remain partial; no clean-suite or E2-10 fixture credit.",
+      "2026-12-02 E2-06 BoardChange: found and fixed WorldSave leaving production on the last resaved board instead of the Pascal-selected board. The direct two-board Pascal/production replay passes 2,740/2,740 fields and 2,654 normalized save bytes; TP Data pointer bytes are handled under the existing nondeterminism rule. Shared engine rebuilt: Android arm64-v8a/x86_64 assembleDebug passed, Windows Release x64 build passed, CTest 3/3. E2-06 remains partial; no E2-10 or clean-suite credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -23976,6 +23525,129 @@
       "blocker_closed": false,
       "remaining_limitation": "Four controlled placement branches only. Other BoardPrepareTileForPlacement states/callers, full editor interaction, Board cleanup, additional stat and allocator histories, and other E2-06 requirements remain open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.md"
+    },
+    "e2_06_board_change_differential": {
+      "id": "2026-12-02-e2-06-board-change",
+      "date": "2026-12-02",
+      "blocker": "E2-06",
+      "routine": "BoardChange and WorldSave shared-script cleanup/reload across two boards",
+      "evidence_class": "D+DP",
+      "result": "passed_direct_compiled_pascal_production_differential_after_fix",
+      "related_acceptance_cases": [
+        "E2-06-AC001",
+        "E2-06-AC002"
+      ],
+      "acceptance_case_status": "partial",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_probes_added": 1,
+      "direct_pascal_probe": "STATBRD.PAS calls original WorldCreate, BoardCreate, AddStat, BoardClose, BoardOpen, BoardChange, and WorldSave; quiet VideoWriteText and deterministic setup/capture only; reconstructed gameplay source unchanged.",
+      "repeat_capture_identical": true,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
+      "checkpoints_matched": 2,
+      "checkpoints_total": 2,
+      "state_fields_matched": 84,
+      "state_fields_total": 84,
+      "normalized_save_bytes_matched": 2654,
+      "normalized_save_bytes_total": 2654,
+      "normalized_save_size_per_checkpoint": 1327,
+      "normalized_tp_data_pointer_fields": 12,
+      "fields_matched": 2740,
+      "fields_total": 2740,
+      "discrepancy_found_and_fixed": "Before the fix, after WorldSave resaved each board through a temporary BoardOpen, production retained the last board ID (1) in world.info.current_board while Pascal retained the active board (0). zoo_resave_board now restores the caller current-board value after converting each board. Remaining raw save differences were only four-byte Pascal TStat.Data numeric pointers; the comparator normalizes these per the nondeterminism contract while comparing alias relations and all script bytes separately.",
+      "snapshots": [
+        "BoardChange from board 1 to board 0, followed by WorldSave and reloaded state/save capture",
+        "BoardChange from board 0 to board 1, followed by WorldSave and reloaded state/save capture"
+      ],
+      "normalized_save_sha256": [
+        "8BA9B9DB8C9AEA2C5F518AE168FDD9E18803716D5055C48123059BF06013511E",
+        "6FD635F6E51A06CE651FCDE412232443BD2D072650675D5880DDB3A971130A6E"
+      ],
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches_in_case": 0,
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "blocker_closed": false,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatBoardChangeOnly -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'",
+      "source_revision": "d1ec7083d263ce3e170509645395c75d77124aaa",
+      "source_tree_sha": "6ae4b17d08a8050581f72766e6eb336086a11974",
+      "verification_record_revision": "303c30c78ac7a6ac6f13162bd9c93c6f3b49774e",
+      "verification_record_tree": "414392f998d7a70433b4c969dc0089811bbe5ad2",
+      "direct_capture": {
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-change.out",
+        "bytes": 6088,
+        "sha256": "A56EB2BF5098CDD36A9D3066AC0D944609AB24A8273F45B3BAA5A84FE487E415",
+        "repeat_sessions": 2,
+        "repeat_output_identical": true
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 243804,
+        "sha256": "E69B2B790D1B137E8B7A576931937645EFA1831E7F0EC166BEF4635C1E367861",
+        "retained": false
+      },
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+        "dosbox_x": "DOSBox-X 2026.10.01",
+        "dosbox_executable_sha256": "B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "windows_msbuild": "Visual Studio 2022 MSBuild 17.14.19",
+        "android_gradle": "Gradle 8.11.1 offline",
+        "android_ndk": "27.2.12479018"
+      },
+      "probe_source_hashes": {
+        "pascal": "1C9015B007A8F306E8DE813C990E0B7582A0B3C891A9FC4EB6BA1A6060F395DE",
+        "comparator": "406DFA275CCB0A008E3D8477748C3FA15050819A3217FD0AFF2FD744BD89D69E",
+        "production_harness": "5FCD04391F0BB250212EE744A76D97615188A7D8F0FC1469D05B51F117063C67",
+        "libzoo_world_io": "73BDBE3CE55DA2C0FE7C181BD1422DF2E3DDB1F843592667DF271AFDFC393F29",
+        "pascal_runner": "BA5BE158CADF67DD32655115A42E76D4C9D86E23A4D684A136CD1A05D8A19E0B",
+        "runtime_runner": "528F6C303E454BAF30A85C2961D5F3F2770A8C4F4F1DE88A3B310C82B1BDC503"
+      },
+      "platform_builds": {
+        "android": {
+          "command": "Gradle 8.11.1 assembleDebug --offline",
+          "exit_code": 0,
+          "ndk": "27.2.12479018",
+          "native_abis_built": [
+            "arm64-v8a",
+            "x86_64"
+          ],
+          "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+          "artifact_bytes": 1061982,
+          "artifact_sha256": "3475C04BBE0CA1FE0C9EFFA8AAD43252AC68497E503BBC5711F97CFBED6FA4B9",
+          "device_tested": false
+        },
+        "windows": {
+          "configuration": "Release x64",
+          "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+          "targets_built": [
+            "zzt_core",
+            "zzt_windows",
+            "zzt_renderer_test",
+            "zzt_sound_pcm_test",
+            "zzt_windows_smoke"
+          ],
+          "build_exit_code": 0,
+          "ctest_command": "ctest --test-dir build/windows-stage1 -C Release --output-on-failure",
+          "ctest_passed": 3,
+          "ctest_total": 3,
+          "tests": [
+            "win32_engine_io_and_80x25",
+            "sharp_bilinear_integer_and_fractional",
+            "win32_pcm_pascal_drum_timing"
+          ],
+          "artifact": "build/windows-stage1/Release/ZZT.exe",
+          "artifact_bytes": 140288,
+          "artifact_sha256": "45E5B27866B0DBF5AFCC0B6FDDAD243AD4537AE2915E0D3253F5193D8EF0DBFE"
+        }
+      },
+      "remaining_limitation": "One controlled two-board shared-script history only. Other allocator histories, text-window allocation boundaries, all #BIND selectors, other stat removal/movement paths, board unload, full editor flow, and the rest of E2-06 remain open.",
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-change.md"
     }
   }
 }
