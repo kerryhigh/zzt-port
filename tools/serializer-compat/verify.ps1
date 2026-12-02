@@ -57,7 +57,7 @@ $clangArgs = @(
     '-Wl,--export=run_board_rle_writer_boundary',
     '-Wl,--export=run_editor_brd_roundtrip', '-Wl,--export=run_editor_brd_record_roundtrip', '-Wl,--export=run_editor_brd_chained_alias_topology',
     '-Wl,--export=run_editor_brd_signed_field_roundtrip',
-    '-Wl,--export=run_editor_brd_zero_count_rle', '-Wl,--export=run_editor_brd_reject_truncated', '-Wl,--export=run_editor_brd_transfer',
+    '-Wl,--export=run_editor_brd_zero_count_rle', '-Wl,--export=run_editor_brd_reject_truncated', '-Wl,--export=run_editor_brd_transfer', '-Wl,--export=run_editor_brd_transfer_save_reopen',
     '-Wl,--export=run_shared_stat_data_alias',
     '-Wl,--export-memory', '-Wl,--gc-sections', '-Wl,--initial-memory=16777216',
     '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576', $source, '-o', $wasm

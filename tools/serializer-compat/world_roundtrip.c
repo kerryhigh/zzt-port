@@ -9,6 +9,7 @@
 #define HEAP_CAP 2097152
 static uint8_t input_data[FIXTURE_CAP];
 static uint8_t output_data[FIXTURE_CAP];
+static uint8_t world_save_data[FIXTURE_CAP];
 static uint8_t heap_data[HEAP_CAP];
 static size_t heap_used;
 static size_t output_size;
@@ -888,6 +889,7 @@ int run_editor_brd_reject_truncated(void) {
 int run_editor_brd_transfer(uint32_t input_len) {
     int result;
     size_t board_length = 0;
+    uint16_t raw_board_length = 0;
     zoo_editor_brd_transfer_outcome outcome = ZOO_EDITOR_BRD_TRANSFER_IMPORTED;
     if (input_len > FIXTURE_CAP) return -90;
 
@@ -918,9 +920,92 @@ int run_editor_brd_transfer(uint32_t input_len) {
     output_data[1] = (uint8_t) state.world.board_len[0];
     output_data[2] = (uint8_t) ((uint16_t) state.world.board_len[0] >> 8);
     result = zoo_editor_brd_serialize(&state.board, output_data + 3,
-            FIXTURE_CAP - 3, &board_length);
+            FIXTURE_CAP - 5, &board_length);
     if (result != 0) return result;
-    output_size = board_length + 3;
+    if (state.world.board_data[0] != NULL && state.world.board_len[0] > 0)
+        raw_board_length = (uint16_t) state.world.board_len[0];
+    if (board_length + raw_board_length + 5 > FIXTURE_CAP) return -91;
+    if (raw_board_length > 0) {
+        memcpy(output_data + 3 + board_length, state.world.board_data[0], raw_board_length);
+    }
+    output_data[3 + board_length + raw_board_length] = (uint8_t) raw_board_length;
+    output_data[4 + board_length + raw_board_length] = (uint8_t) (raw_board_length >> 8);
+    output_size = board_length + raw_board_length + 5;
+    return 0;
+}
+
+int run_editor_brd_transfer_save_reopen(uint32_t input_len) {
+    int result;
+    size_t board_length = 0;
+    uint16_t raw_board_length = 0;
+    size_t world_file_length;
+    zoo_io_handle save_handle, load_handle;
+    zoo_editor_brd_transfer_outcome outcome = ZOO_EDITOR_BRD_TRANSFER_IMPORTED;
+    if (input_len > FIXTURE_CAP) return -90;
+
+    heap_used = 0;
+    output_size = 0;
+    memset(&state, 0, sizeof(state));
+    memset(output_data, 0, sizeof(output_data));
+    memset(world_save_data, 0, sizeof(world_save_data));
+    zoo_world_create(&state);
+    state.world.board_count = 1;
+    state.world.info.current_board = 0;
+    zoo_io_pstring_assign_pascal(state.board.name, sizeof(state.board.name) - 1,
+            state.board.io_name_data, &state.board.io_name_length,
+            &state.board.io_name_valid, "BEFORE", 6);
+    state.board.info.max_shots = 41;
+    state.board.info.neighbor_boards[0] = 1;
+    state.board.info.neighbor_boards[1] = 2;
+    state.board.info.neighbor_boards[2] = 3;
+    state.board.info.neighbor_boards[3] = 4;
+    state.board.tiles[30][12].element = ZOO_E_SOLID;
+    state.board.tiles[30][12].color = 0x2F;
+    result = zoo_board_close(&state);
+    if (result != 0) return result;
+
+    result = zoo_editor_brd_transfer(&state, input_len == 0 ? NULL : input_data,
+            input_len, &outcome);
+    if (result != 0) return result;
+    if (outcome != ZOO_EDITOR_BRD_TRANSFER_IMPORTED) return -92;
+
+    /* Use one defined board in the in-memory world so this focused case does
+     * not depend on the source runtime's allocator value for an absent board. */
+    state.world.board_count = 0;
+    save_handle = zoo_io_open_file_mem(world_save_data, FIXTURE_CAP, MODE_WRITE);
+    result = zoo_world_save(&state, &save_handle);
+    if (result != 0) return result;
+    world_file_length = (size_t) save_handle.func_tell(&save_handle);
+    if (world_file_length > FIXTURE_CAP) return -93;
+
+    load_handle = zoo_io_open_file_mem(world_save_data, world_file_length, MODE_READ);
+    result = zoo_world_load(&state, &load_handle, false);
+    if (result != 0) return result;
+
+    output_data[0] = (uint8_t) outcome;
+    output_data[1] = (uint8_t) state.world.board_len[0];
+    output_data[2] = (uint8_t) ((uint16_t) state.world.board_len[0] >> 8);
+    result = zoo_editor_brd_serialize(&state.board, output_data + 3,
+            FIXTURE_CAP - 11, &board_length);
+    if (result != 0) return result;
+    if (state.world.board_data[0] != NULL && state.world.board_len[0] > 0)
+        raw_board_length = (uint16_t) state.world.board_len[0];
+    if (board_length + raw_board_length + world_file_length + 11 > FIXTURE_CAP)
+        return -94;
+    if (raw_board_length > 0) {
+        memcpy(output_data + 3 + board_length,
+                state.world.board_data[0], raw_board_length);
+    }
+    size_t at = 3 + board_length + raw_board_length;
+    output_data[at++] = (uint8_t) raw_board_length;
+    output_data[at++] = (uint8_t) (raw_board_length >> 8);
+    memcpy(output_data + at, world_save_data, world_file_length);
+    at += world_file_length;
+    output_data[at++] = (uint8_t) world_file_length;
+    output_data[at++] = (uint8_t) (world_file_length >> 8);
+    output_data[at++] = (uint8_t) (world_file_length >> 16);
+    output_data[at++] = (uint8_t) (world_file_length >> 24);
+    output_size = at;
     return 0;
 }
 

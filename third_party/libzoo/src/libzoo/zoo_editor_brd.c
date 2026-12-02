@@ -250,11 +250,29 @@ int zoo_editor_brd_transfer(zoo_state *state, const uint8_t *bytes, size_t lengt
         return result;
     }
 
+    /* EditorTransferBoard reads the declared external record into
+     * World.BoardData before BoardOpen. Keep those bytes and their Pascal
+     * signed length alongside the decoded live board; the next BoardOpen or
+     * WorldSave must see the imported record, not the board closed above. */
+    uint8_t *replacement_data = (uint8_t *) malloc((size_t) board_length);
+    if (replacement_data == NULL) {
+        zoo_editor_brd_free(replacement);
+        free(replacement);
+        return ZOO_ERROR_NOMEM;
+    }
+    memcpy(replacement_data, bytes + 2, (size_t) board_length);
+
     zoo_editor_brd_free(&state->board);
     memcpy(&state->board, replacement, sizeof(state->board));
     free(replacement);
     memset(state->board.info.neighbor_boards, 0,
             sizeof(state->board.info.neighbor_boards));
+    free(state->world.board_data[board_id]);
+    state->world.board_data[board_id] = replacement_data;
+    state->world.board_len[board_id] = zoo_editor_brd_i16(bytes);
+    state->world.board_external[board_id] = true;
+    memset(state->world.board_zero_data_group[board_id], 0,
+            sizeof(state->world.board_zero_data_group[board_id]));
     state->error_value = 0;
     *outcome = ZOO_EDITOR_BRD_TRANSFER_IMPORTED;
     return 0;

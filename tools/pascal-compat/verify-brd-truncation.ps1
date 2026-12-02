@@ -143,6 +143,11 @@ $declaredLength = [BitConverter]::ToUInt16($validRecord, 0)
 if ($declaredLength -ne ($validRecord.Length - 2)) {
     throw "Pascal BoardClose fixture length word $declaredLength differs from body length $($validRecord.Length - 2)."
 }
+$trailingBytes = [byte[]]@(0xDE, 0xAD, 0x00, 0xFF)
+$trailingRecord = [byte[]]::new($validRecord.Length + $trailingBytes.Length)
+[Array]::Copy($validRecord, 0, $trailingRecord, 0, $validRecord.Length)
+[Array]::Copy($trailingBytes, 0, $trailingRecord, $validRecord.Length, $trailingBytes.Length)
+[IO.File]::WriteAllBytes((Join-Path $stageRoot 'EXTRATRL.BRD'), $trailingRecord)
 
 $prefixCases = [Collections.Generic.List[int]]::new()
 $batchLines = [Collections.Generic.List[string]]::new()
@@ -155,6 +160,7 @@ for ($cut = 2; $cut -lt $validRecord.Length; $cut++) {
     $batchLines.Add("BIN\BRDXFER.EXE $base $base.OUT")
     $prefixCases.Add($cut)
 }
+$batchLines.Add('BIN\BRDXFER.EXE EXTRATRL EXTRATRL.OUT')
 $batchLines.Add('EXIT')
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'BRDTRUNC.BAT'), $batchLines, [Text.Encoding]::ASCII)
 Write-Host "Running the original EditorTransferBoard route for $($prefixCases.Count) every-byte short .BRD prefix cases."
@@ -163,10 +169,18 @@ Invoke-DosboxSession 'BRDTRUNC-RUN' @('BRDTRUNC.BAT') 'max' 300000
 $missing = [Collections.Generic.List[string]]::new()
 foreach ($cut in $prefixCases) {
     $base = 'P' + $cut.ToString('D4')
-    foreach ($extension in @('.OUT', '.DAT')) {
+    foreach ($extension in @('.OUT', '.DAT', '.RAW')) {
         $path = Join-Path $stageRoot ($base + $extension)
         if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { $missing.Add($path) }
     }
+}
+foreach ($extension in @('.OUT', '.DAT', '.RAW')) {
+    $path = Join-Path $stageRoot ('EXTRATRL' + $extension)
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { $missing.Add($path) }
+}
+foreach ($extension in @('.OUT', '.DAT', '.RAW', '.ZZT')) {
+    $path = Join-Path $stageRoot ('RNDTRP' + $extension)
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { $missing.Add($path) }
 }
 if ($missing.Count -ne 0) {
     throw "Pascal truncation run omitted $($missing.Count) output files; first missing: $($missing[0])"
@@ -183,6 +197,12 @@ $summaryPath = Join-Path $stageRoot 'brd-truncation-summary.json'
 $firstSummary = Get-Content -LiteralPath $summaryPath -Raw | ConvertFrom-Json
 $firstPascalHash = $firstSummary.direct_pascal_capture_sha256
 $firstProductionHash = $firstSummary.production_capture_sha256
+$firstPascalRawHash = $firstSummary.direct_pascal_raw_board_data_sha256
+$firstProductionRawHash = $firstSummary.production_raw_board_data_sha256
+$firstRoundtripPascalHash = $firstSummary.save_reopen.direct_pascal_capture_sha256
+$firstRoundtripProductionHash = $firstSummary.save_reopen.production_capture_sha256
+$firstRoundtripPascalRawHash = $firstSummary.save_reopen.direct_raw_board_data_sha256
+$firstRoundtripProductionRawHash = $firstSummary.save_reopen.production_raw_board_data_sha256
 
 Write-Host 'Repeating the source capture in a second fresh DOSBox-X session to check allocator-history stability.'
 Invoke-DosboxSession 'BRDTRUNC-REPEAT' @('BRDTRUNC.BAT') 'max' 300000
@@ -194,6 +214,36 @@ if ($summary.direct_pascal_capture_sha256 -ne $firstPascalHash) {
 }
 if ($summary.production_capture_sha256 -ne $firstProductionHash) {
     throw 'Production .BRD prefix capture changed across the repeated comparison.'
+}
+if ($summary.direct_pascal_raw_board_data_sha256 -ne $firstPascalRawHash) {
+    throw 'Direct Pascal raw .BRD BoardData captures changed across the two fresh DOSBox-X sessions.'
+}
+if ($summary.production_raw_board_data_sha256 -ne $firstProductionRawHash) {
+    throw 'Production raw .BRD BoardData capture changed across the repeated comparison.'
+}
+if ($summary.trailing_data.direct_pascal_capture_sha256 -ne $firstSummary.trailing_data.direct_pascal_capture_sha256) {
+    throw 'Direct Pascal .BRD trailing-data capture changed across the two fresh DOSBox-X sessions.'
+}
+if ($summary.trailing_data.production_capture_sha256 -ne $firstSummary.trailing_data.production_capture_sha256) {
+    throw 'Production .BRD trailing-data capture changed across the repeated comparison.'
+}
+if ($summary.trailing_data.direct_raw_capture_sha256 -ne $firstSummary.trailing_data.direct_raw_capture_sha256) {
+    throw 'Direct Pascal .BRD trailing-data raw capture changed across fresh DOSBox-X sessions.'
+}
+if ($summary.trailing_data.production_raw_capture_sha256 -ne $firstSummary.trailing_data.production_raw_capture_sha256) {
+    throw 'Production .BRD trailing-data raw capture changed across repeated comparisons.'
+}
+if ($summary.save_reopen.direct_pascal_capture_sha256 -ne $firstRoundtripPascalHash) {
+    throw 'Direct Pascal .ZZT save/reopen capture changed across fresh DOSBox-X sessions.'
+}
+if ($summary.save_reopen.production_capture_sha256 -ne $firstRoundtripProductionHash) {
+    throw 'Production .ZZT save/reopen capture changed across repeated comparisons.'
+}
+if ($summary.save_reopen.direct_raw_board_data_sha256 -ne $firstRoundtripPascalRawHash) {
+    throw 'Direct Pascal reopened World.BoardData changed across fresh DOSBox-X sessions.'
+}
+if ($summary.save_reopen.production_raw_board_data_sha256 -ne $firstRoundtripProductionRawHash) {
+    throw 'Production reopened World.BoardData changed across repeated comparisons.'
 }
 $summary | Add-Member -NotePropertyName fresh_dosbox_sessions -NotePropertyValue 2
 $summary | Add-Member -NotePropertyName identical_direct_pascal_capture_hash_across_sessions -NotePropertyValue $true
