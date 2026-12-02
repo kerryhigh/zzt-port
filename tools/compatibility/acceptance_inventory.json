@@ -42,7 +42,7 @@
         "tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md"
       ],
       "oracle_output": null,
-      "verification_result": "Partial S audit: a reproducible source check matched all 326 declaration locations (including forward declarations) to the 223 frozen routine records across the eleven listed Pascal units, with zero missing or stale locations. The inventory is enumerated; 181 routine records remain marked requires_shared_mapping_or_adapter_exclusion, so source-to-production/test mapping and explicit adapter decisions are incomplete. No D, DP, P, or I evidence is claimed.",
+      "verification_result": "Partial S/D/DP inventory work. The declaration audit matches 326/326 source locations to 223 routine records. On 2026-12-02, 21 OOP routine rows were mapped to shared production routes and existing direct-Pascal fixtures; ten preserved oracle outputs were re-compared against a fresh production runtime build and passed. 103/223 routine records now have a mapping or explicit scope decision; 120 still require mapping or adapter/out-of-engine decisions. E2-01-AC001 remains partial.",
       "required_evidence_classes": [
         "S",
         "P"
@@ -12802,12 +12802,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:387"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (ANY tile search)"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS",
+          "tools/pascal-compat/compare-oop-any.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-any.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-any.out (SHA-256 23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-GETCOLORFORTILEMATCH",
@@ -12817,12 +12823,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:377"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition (ANY color match)"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS",
+          "tools/pascal-compat/compare-oop-any.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-any.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-any.out (SHA-256 23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPCHECKCONDITION",
@@ -12832,12 +12844,21 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:442"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPANYPRB.PAS",
+          "tools/pascal-compat/compare-oop-any.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-any.out",
+          "tools/pascal-compat/OOPIFPRB.PAS",
+          "tools/pascal-compat/compare-oop-if.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-if.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-any.out (SHA-256 23685ef12179991aedf3e07f18a95844232d6c40e60bcd87a86039079e08cd8c); tools/compatibility/evidence/2026-12-01-e2-05-oop-if.out (SHA-256 d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPERROR",
@@ -12847,12 +12868,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:40"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_error"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPERR.PAS",
+          "tools/pascal-compat/compare-oop-errors.js",
+          "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-errors.out (SHA-256 e7b1ffa47ef82518b1376f35483d2615d50df0d1fad5233acb94c816565a20cb); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPEXECUTE",
@@ -12894,12 +12921,21 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:262"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_find_label"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPSEND.PAS",
+          "tools/pascal-compat/compare-oop-send.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-send.out",
+          "tools/pascal-compat/OOPZR.PAS",
+          "tools/pascal-compat/compare-oop-zap-restore.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-send.out (SHA-256 a92090817a92e6741bc6af28dcfa9b21d18b5bdc8d692ae6d8b11c530f4f9b3b); tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore.out (SHA-256 4e6a0fb2d725625bc896e2b8994929015ce648d9dd74f2948adaec285274509f); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPFINDSTRING",
@@ -12909,12 +12945,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:182"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_find_string"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPZR.PAS",
+          "tools/pascal-compat/compare-oop-zap-restore.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore.out (SHA-256 4e6a0fb2d725625bc896e2b8994929015ce648d9dd74f2948adaec285274509f); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPITERATESTAT",
@@ -12924,12 +12966,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:217"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_iterate_stat"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPSEND.PAS",
+          "tools/pascal-compat/compare-oop-send.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-send.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-send.out (SHA-256 a92090817a92e6741bc6af28dcfa9b21d18b5bdc8d692ae6d8b11c530f4f9b3b); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPPARSEDIRECTION",
@@ -12939,12 +12987,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:114"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS",
+          "tools/pascal-compat/compare-oop-directions.js",
+          "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out (SHA-256 f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPPARSETILE",
@@ -12954,12 +13008,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:350"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLC.PAS",
+          "tools/pascal-compat/compare-oop-place-tile.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile.out (SHA-256 14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPPLACETILE",
@@ -12969,12 +13029,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:407"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_place_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPPLC.PAS",
+          "tools/pascal-compat/compare-oop-place-tile.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-place-tile.out (SHA-256 14f45ff4c47aa1ff639134c43f81f9db9aeaa7a79427c6bde8f82e20f97658d7); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPREADCHAR",
@@ -12984,12 +13050,21 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:49"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_char"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+          "tools/pascal-compat/OOPPARSE.PAS",
+          "tools/pascal-compat/compare-oop-parser.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out (SHA-256 aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e); tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out (SHA-256 524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPREADDIRECTION",
@@ -12999,12 +13074,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:175"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_direction"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPDIR.PAS",
+          "tools/pascal-compat/compare-oop-directions.js",
+          "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out (SHA-256 f872bff3b70ce969107300ca37a8e0f54ac971892b85f7be685fa315f1fb6bb4); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPREADLINETOEND",
@@ -13014,12 +13095,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:474"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_line_to_end"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS",
+          "tools/pascal-compat/compare-oop-parser.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out (SHA-256 524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPREADVALUE",
@@ -13029,12 +13116,21 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:81"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_value"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+          "tools/pascal-compat/OOPPARSE.PAS",
+          "tools/pascal-compat/compare-oop-parser.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out (SHA-256 aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e); tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out (SHA-256 524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPREADWORD",
@@ -13044,12 +13140,18 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:61"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_word"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPPARSE.PAS",
+          "tools/pascal-compat/compare-oop-parser.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out (SHA-256 524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPSEND",
@@ -13060,12 +13162,18 @@
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:34",
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:487"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_send"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPSEND.PAS",
+          "tools/pascal-compat/compare-oop-send.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-send.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-send.out (SHA-256 a92090817a92e6741bc6af28dcfa9b21d18b5bdc8d692ae6d8b11c530f4f9b3b); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPSKIPLINE",
@@ -13075,12 +13183,21 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:107"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_skip_line"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+          "tools/pascal-compat/OOPPARSE.PAS",
+          "tools/pascal-compat/compare-oop-parser.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out (SHA-256 aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e); tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out (SHA-256 524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-05-ROUTINE-OOP-OOPSTRINGTOWORD",
@@ -13090,12 +13207,21 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:334"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_read_value (embedded decimal conversion; no separate C helper)"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPCHAR.PAS",
+          "tools/pascal-compat/compare-oop-char.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out",
+          "tools/pascal-compat/OOPPARSE.PAS",
+          "tools/pascal-compat/compare-oop-parser.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out (SHA-256 aaa351ab8e393017e6b12136f8966cf03ee72a974c4e5467ff80c11b41c4d80e); tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out (SHA-256 524126fbbc57d3beb75783e87620ac70500780937d7325f91a6dcda7b8eb2766); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_parser_routes"
       },
       {
         "id": "E2-05-ROUTINE-OOP-WORLDCLEARFLAG",
@@ -13106,12 +13232,18 @@
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:33",
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:326"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (flag clear command path)"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLAGS.PAS",
+          "tools/pascal-compat/compare-oop-flags.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out (SHA-256 7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-WORLDGETFLAGPOSITION",
@@ -13122,12 +13254,21 @@
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:31",
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:303"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_check_condition and zoo_oop_execute (flag lookup paths)"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPIFPRB.PAS",
+          "tools/pascal-compat/compare-oop-if.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-if.out",
+          "tools/pascal-compat/OOPFLAGS.PAS",
+          "tools/pascal-compat/compare-oop-flags.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-if.out (SHA-256 d752ee7b54ed2194d4490703879ad90aabd8606ffc155ff4adeee4cc92dda5e4); tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out (SHA-256 7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-05-ROUTINE-OOP-WORLDSETFLAG",
@@ -13138,12 +13279,18 @@
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:32",
           "third_party/reconstruction-of-zzt/SRC/OOP.PAS:314"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute (flag set command path)"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPFLAGS.PAS",
+          "tools/pascal-compat/compare-oop-flags.js",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out (SHA-256 7456445f2403ce40b35dfc883d81eb5276febbbc642d18ff8a6144f0ddeae683); mapping note: tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md",
+        "evidence_class": "S+D+DP",
+        "verification_result": "Mapped to the captured shared-engine route. The preserved compiled-Pascal output was re-compared against a fresh 2026-12-02 production runtime build and passed. This maps the evidenced route only; E2-05-AC002/AC003 still require the full per-command state matrix and compound interactions.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-BOOLTOSTRING",

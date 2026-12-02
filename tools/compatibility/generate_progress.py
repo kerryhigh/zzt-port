@@ -617,12 +617,15 @@ def main() -> None:
         else:
             fixture_summary_lines.append(f"- `{fixture['id']}` {fixture['scenario']}: no result in the latest verification record.")
 
+    latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
+    if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
+        latest_focused_date = latest_focused_date[:10]
     lines = [
         "# Engine 2.0 compatibility progress",
         "",
         f"**Milestone status:** {'complete' if closed == 11 and not remaining else 'in progress'}  ",
         f"**Mandatory blockers closed:** {closed}/11  ",
-        f"**Most recent focused verification:** {latest_focused_run.get('date', 'not recorded')} — `{latest_focused_run.get('routine', 'no focused run recorded')}`; source `{latest_focused_run.get('source_revision', 'not recorded')}`  ",
+        f"**Most recent focused verification:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`; source `{latest_focused_run.get('source_revision', 'not recorded')}`  ",
         f"**Last full clean-suite verification:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}`  ",
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-row correction {inventory_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
