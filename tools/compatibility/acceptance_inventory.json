@@ -2435,10 +2435,62 @@
             "repeat_output_identical": true
           },
           "verification_result": "Two fresh compiled Turbo Pascal sessions and their 1,166-byte fixtures were byte-identical. Production matched 69/69 live-alias, reload, ReturnBoardId, and subsequent board-change fields after the caller-state fix. One controlled two-board allocation/alias history only; no case status or blocker closure."
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload-inactive",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardClose, WorldLoad, WorldUnload, BoardChange",
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load, zoo_world_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change, zoo_stat_add",
+            "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNMA.PAS",
+            "tools/pascal-compat/compare-bind-world-unload-inactive.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_inactive_checks",
+            "tools/runtime-compat/verify.ps1",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+            "bytes": 117,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF"
+          },
+          "generated_world_fixture": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.zzt",
+            "bytes": 1268,
+            "sha256": "6ea5f9ab42f4163ec002f5ee3746660c1438c18a725eba4967dd296a87f068aa",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 42,
+            "fields_total": 42,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two fresh Pascal captures and Pascal-generated two-board world fixtures were byte-identical. The inactive board stored a live #BIND alias through BoardClose serialization and WorldLoad/WorldUnload; subsequent BoardChange restored the alias and exposed script bytes. Production matched 42/42 compared fields, including caller-owned ReturnBoardId=55. The focused runtime suite passed. This remains supplemental evidence; all four related acceptance cases remain partial."
         }
       ],
       "supplemental_oracle_outputs": [
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out"
       ]
     },
     {
@@ -2542,7 +2594,8 @@
             "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
           ]
         },
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out"
       ],
       "supplemental_evidence": [
         {
@@ -2928,6 +2981,57 @@
             "repeat_output_identical": true
           },
           "verification_result": "Two fresh compiled Turbo Pascal sessions and their 1,166-byte fixtures were byte-identical. Production matched 69/69 live-alias, reload, ReturnBoardId, and subsequent board-change fields after the caller-state fix. One controlled two-board allocation/alias history only; no case status or blocker closure."
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload-inactive",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardClose, WorldLoad, WorldUnload, BoardChange",
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load, zoo_world_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change, zoo_stat_add",
+            "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNMA.PAS",
+            "tools/pascal-compat/compare-bind-world-unload-inactive.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_inactive_checks",
+            "tools/runtime-compat/verify.ps1",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+            "bytes": 117,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF"
+          },
+          "generated_world_fixture": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.zzt",
+            "bytes": 1268,
+            "sha256": "6ea5f9ab42f4163ec002f5ee3746660c1438c18a725eba4967dd296a87f068aa",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 42,
+            "fields_total": 42,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two fresh Pascal captures and Pascal-generated two-board world fixtures were byte-identical. The inactive board stored a live #BIND alias through BoardClose serialization and WorldLoad/WorldUnload; subsequent BoardChange restored the alias and exposed script bytes. Production matched 42/42 compared fields, including caller-owned ReturnBoardId=55. The focused runtime suite passed. This remains supplemental evidence; all four related acceptance cases remain partial."
         }
       ]
     },
@@ -3039,7 +3143,8 @@
             "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
           ]
         },
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out"
       ],
       "supplemental_evidence": [
         {
@@ -3425,6 +3530,57 @@
             "repeat_output_identical": true
           },
           "verification_result": "Two fresh compiled Turbo Pascal sessions and their 1,166-byte fixtures were byte-identical. Production matched 69/69 live-alias, reload, ReturnBoardId, and subsequent board-change fields after the caller-state fix. One controlled two-board allocation/alias history only; no case status or blocker closure."
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload-inactive",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardClose, WorldLoad, WorldUnload, BoardChange",
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load, zoo_world_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change, zoo_stat_add",
+            "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNMA.PAS",
+            "tools/pascal-compat/compare-bind-world-unload-inactive.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_inactive_checks",
+            "tools/runtime-compat/verify.ps1",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+            "bytes": 117,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF"
+          },
+          "generated_world_fixture": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.zzt",
+            "bytes": 1268,
+            "sha256": "6ea5f9ab42f4163ec002f5ee3746660c1438c18a725eba4967dd296a87f068aa",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 42,
+            "fields_total": 42,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two fresh Pascal captures and Pascal-generated two-board world fixtures were byte-identical. The inactive board stored a live #BIND alias through BoardClose serialization and WorldLoad/WorldUnload; subsequent BoardChange restored the alias and exposed script bytes. Production matched 42/42 compared fields, including caller-owned ReturnBoardId=55. The focused runtime suite passed. This remains supplemental evidence; all four related acceptance cases remain partial."
         }
       ]
     },
@@ -3561,7 +3717,8 @@
             "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
           ]
         },
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out"
       ],
       "supplemental_evidence": [
         {
@@ -3947,6 +4104,57 @@
             "repeat_output_identical": true
           },
           "verification_result": "Two fresh compiled Turbo Pascal sessions and their 1,166-byte fixtures were byte-identical. Production matched 69/69 live-alias, reload, ReturnBoardId, and subsequent board-change fields after the caller-state fix. One controlled two-board allocation/alias history only; no case status or blocker closure."
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload-inactive",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardClose, WorldLoad, WorldUnload, BoardChange",
+            "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load, zoo_world_close",
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change, zoo_stat_add",
+            "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNMA.PAS",
+            "tools/pascal-compat/compare-bind-world-unload-inactive.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_inactive_checks",
+            "tools/runtime-compat/verify.ps1",
+            "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+            "bytes": 117,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true,
+            "line_endings": "DOS CRLF"
+          },
+          "generated_world_fixture": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.zzt",
+            "bytes": 1268,
+            "sha256": "6ea5f9ab42f4163ec002f5ee3746660c1438c18a725eba4967dd296a87f068aa",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "production_verification": {
+            "cases_matched": 1,
+            "cases_total": 1,
+            "fields_matched": 42,
+            "fields_total": 42,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "Two fresh Pascal captures and Pascal-generated two-board world fixtures were byte-identical. The inactive board stored a live #BIND alias through BoardClose serialization and WorldLoad/WorldUnload; subsequent BoardChange restored the alias and exposed script bytes. Production matched 42/42 compared fields, including caller-owned ReturnBoardId=55. The focused runtime suite passed. This remains supplemental evidence; all four related acceptance cases remain partial."
         }
       ]
     },

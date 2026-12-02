@@ -2932,6 +2932,7 @@ if ($BindWorldUnloadOnly) {
 
 if ($BindWorldUnloadMultiOnly) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BUNML.PAS') -Destination (Join-Path $stageRoot 'BUNML.PAS')
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BUNMA.PAS') -Destination (Join-Path $stageRoot 'BUNMA.PAS')
     Write-Host 'Compiling the reconstructed Pascal engine for shared-script WorldUnload across two boards.'
     Invoke-DosboxSession 'BUNML-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
     $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
@@ -2942,6 +2943,11 @@ if ($BindWorldUnloadMultiOnly) {
     $compileLogPath = Join-Path $stageRoot 'BUNML.LOG'
     if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
         throw "Turbo Pascal BUNML compilation reported an error. See $compileLogPath."
+    }
+    Invoke-DosboxSession 'BUNMA-COMPILE' @('TPC.EXE /EBIN /UBIN BUNMA.PAS > BUNMA.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BUNMA.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BUNMA compilation reported an error. See $compileLogPath."
     }
 
     foreach ($sessionIndex in 1..2) {
@@ -2962,6 +2968,24 @@ if ($BindWorldUnloadMultiOnly) {
         throw 'Fresh Pascal BUNML sessions did not produce byte-identical two-board UNML.ZZT fixtures.'
     }
 
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BUNMA-DP-$sessionIndex" @('BIN\BUNMA.EXE')
+        $capturePath = Join-Path $stageRoot 'BUNMA.OUT'
+        $worldPath = Join-Path $stageRoot 'UNMA.ZZT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf) -or
+            -not (Test-Path -LiteralPath $worldPath -PathType Leaf)) {
+            throw "Direct Pascal BUNMA session $sessionIndex did not write both capture and world fixture."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "BUNMA$sessionIndex.OUT") -Force
+        Copy-Item -LiteralPath $worldPath -Destination (Join-Path $stageRoot "UNMA$sessionIndex.ZZT") -Force
+    }
+    $inactiveWorldOne = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'UNMA1.ZZT'))
+    $inactiveWorldTwo = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'UNMA2.ZZT'))
+    if ($inactiveWorldOne.Length -ne $inactiveWorldTwo.Length -or
+        [Convert]::ToBase64String($inactiveWorldOne) -cne [Convert]::ToBase64String($inactiveWorldTwo)) {
+        throw 'Fresh Pascal BUNMA sessions did not produce byte-identical two-board UNMA.ZZT fixtures.'
+    }
+
     Push-Location $repoRoot
     try {
         & '.\tools\runtime-compat\verify.ps1'
@@ -2972,10 +2996,16 @@ if ($BindWorldUnloadMultiOnly) {
             (Join-Path $stageRoot 'UNML1.ZZT') `
             (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production multi-board WorldUnload comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-bind-world-unload-inactive.js' `
+            (Join-Path $stageRoot 'BUNMA1.OUT') `
+            (Join-Path $stageRoot 'BUNMA2.OUT') `
+            (Join-Path $stageRoot 'UNMA1.ZZT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production inactive-board WorldUnload comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }
-    Write-Host 'Focused direct Pascal repeat, runtime, and multi-board WorldUnload/reload differential passed.'
+    Write-Host 'Focused direct Pascal repeat, runtime, and active/inactive multi-board WorldUnload differentials passed.'
     return
 }
 

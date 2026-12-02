@@ -7812,14 +7812,13 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "id": "2026-12-02-e2-06-bind-world-unload-multi",
+      "id": "2026-12-02-e2-06-bind-world-unload-inactive",
       "date": "2026-12-02",
       "blocker": "E2-06",
-      "routine": "Two-board live #BIND alias through WorldLoad/WorldUnload and board switches; caller-owned ReturnBoardId",
-      "evidence_class": "D+DP+S",
-      "result": "passed_direct_compiled_pascal_production_differential_after_caller_state_fix",
+      "routine": "Inactive-board serialized #BIND alias through BoardClose, WorldLoad/WorldUnload, and BoardChange",
+      "evidence_class": "D+DP",
+      "result": "passed_direct_compiled_pascal_production_differential",
       "related_acceptance_cases": [
-        "E2-03-AC001",
         "E2-06-AC001",
         "E2-06-AC002",
         "E2-06-AC003",
@@ -7835,113 +7834,73 @@
       "differential_exit_code": 0,
       "cases_matched": 1,
       "cases_total": 1,
-      "fields_matched": 69,
-      "fields_total": 69,
+      "fields_matched": 42,
+      "fields_total": 42,
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
-      "serializer_suite_exit_code": 0,
       "unexplained_mismatches_in_case": 0,
-      "initial_mismatch": {
-        "field": "ReturnBoardId",
-        "first_run": "Pascal retained 0; production assigned 1 while loading World.Info.CurrentBoard=1.",
-        "source_resolution": "GAME.PAS::WorldLoad opens the current board but leaves ReturnBoardId to its caller; title/play/restore callers assign it in their own routes.",
-        "production_resolution": "zoo_world_load opens World.Info.CurrentBoard without assigning ReturnBoardId; restore/reload and front-end callers assign it at source-defined call sites.",
-        "follow_up": "69/69 fields matched."
-      },
-      "script_alias_setup": "The original Pascal OopExecute and production TOK_INS_BIND establish source/recipient script aliasing on board 1; no alias is manually injected.",
-      "post_unload_scope": "WorldLoad invokes WorldUnload on the old two-board state; the probe compares the fresh valid board and later board switches, never reads freed Pascal script storage, and compares logical alias identity rather than host pointer numbers.",
+      "script_alias_setup": "Original Pascal OopExecute #BIND creates the source/recipient alias on board 0; BoardClose serializes it while board 1 is active. Production executes the corresponding real TOK_INS_BIND path.",
+      "post_unload_scope": "WorldLoad invokes WorldUnload on the old two-board state. The probe switches back to board 0 and checks logical alias identity and visible script data; it never reads freed script storage and does not compare numeric host pointers.",
       "direct_pascal_interventions": [
-        "WorldCreate and explicit two-board/stat setup",
+        "Controlled WorldCreate and explicit two-board/stat setup",
         "RandSeed := 0",
-        "VideoWriteText := QuietWrite to suppress DOS output",
-        "Original OopExecute #BIND and WorldLoad/WorldUnload routines remain unmodified."
+        "Quiet VideoWriteText callback to suppress DOS output",
+        "Original BoardClose, WorldLoad/WorldUnload, BoardChange, and OopExecute #BIND routines remain unmodified."
       ],
       "oracle_output": {
-        "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
-        "bytes": 186,
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+        "bytes": 117,
         "line_count": 1,
         "raw_record_separator": "0D 0A",
-        "line_endings": "DOS CRLF",
-        "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+        "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
         "repeat_sessions": 2,
-        "repeat_output_identical": true
+        "repeat_output_identical": true,
+        "line_endings": "DOS CRLF"
       },
       "generated_world_fixture": {
-        "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.zzt",
-        "bytes": 1166,
-        "sha256": "ca0ba203ba8fe4c37d677e18947787de283afd08d28d23418394522f8388eb18",
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.zzt",
+        "bytes": 1268,
+        "sha256": "6ea5f9ab42f4163ec002f5ee3746660c1438c18a725eba4967dd296a87f068aa",
         "repeat_sessions": 2,
         "repeat_output_identical": true
       },
       "production_capture": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "size_bytes": 263383,
-        "sha256": "18d1631361a151d90db52845b17f3f7e6d54cc687a7351202a84a98099b5dbdd"
+        "size_bytes": 265095,
+        "sha256": "b7d0f1588d244e2a6d73152a5eefaba9f077f5dea2744b2d9cde8e616ee59bad"
       },
       "source_locations": [
-        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload",
-        "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
-        "GAME.PAS::GameTitleLoop W/P/R caller assignments"
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardClose/WorldLoad/WorldUnload/BoardChange",
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND"
       ],
-      "oracle_source_revision": "Untouched reconstructed GAME.PAS; SHA-256 38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596.",
-      "source_revision": "6239f2031a4ec201a2f2f086171982045d4fd371",
-      "source_tree_sha": "467da1732745d148e929da2e7cfe6b189a9b46d2",
-      "local_source_commit": "6239f2031a4ec201a2f2f086171982045d4fd371",
-      "local_source_tree": "467da1732745d148e929da2e7cfe6b189a9b46d2",
-      "published_revision": "dbb80927a6abfc777ce046bbb2d860ce0673b61f",
-      "published_tree_sha": "467da1732745d148e929da2e7cfe6b189a9b46d2",
-      "published_local_source_commit": "6239f2031a4ec201a2f2f086171982045d4fd371",
-      "published_local_source_tree": "467da1732745d148e929da2e7cfe6b189a9b46d2",
-      "oracle_source_hash_manifest": "tools/compatibility/reference_source_hashes.sha256; reference source remains unchanged.",
+      "oracle_source_revision": "Untouched reconstructed Pascal source; GAME.PAS SHA-256 38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596.",
+      "oracle_source_hash_manifest": "tools/compatibility/reference_source_hashes.sha256; manifest SHA-256 E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538.",
+      "source_revision": "ff8d1504ad0ecfa33b3d2e3ac313a1631f36f8e3",
+      "source_tree_sha": "b6c6ecbbdc01c41bd74c63f0c6abf04835514985",
+      "source_revision_note": "The engine semantics match local commit 6239f2031a4ec201a2f2f086171982045d4fd371. The focused production harness and verification scripts had local test-only edits during this run; no engine implementation changed.",
+      "local_source_commit": "ff8d1504ad0ecfa33b3d2e3ac313a1631f36f8e3",
+      "local_source_tree": "b6c6ecbbdc01c41bd74c63f0c6abf04835514985",
+      "published_revision": "88512e94f4463f6a3889fb0a75e2b4309dbd27da",
+      "published_tree_sha": "b6c6ecbbdc01c41bd74c63f0c6abf04835514985",
+      "published_local_source_commit": "ff8d1504ad0ecfa33b3d2e3ac313a1631f36f8e3",
+      "published_local_source_tree": "b6c6ecbbdc01c41bd74c63f0c6abf04835514985",
       "toolchain": {
         "turbo_pascal": "Borland Turbo Pascal 5.5",
-        "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
-        "turbo_tpl_sha256": "98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949",
+        "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
         "dosbox_x_file_version": "2022.09.0",
-        "dosbox_executable_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
-        "android_gradle": "8.11.1",
-        "android_ndk": "27.2.12479018",
-        "clang": "18.0.3",
-        "windows_msbuild": "17.14.19",
         "node": "v22.19.0",
-        "python": "3.13.7"
+        "python": "3.13.7",
+        "clang": "18.0.3"
       },
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
-      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md",
-      "platform_builds_rerun": true,
-      "platform_build_results": {
-        "android": {
-          "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
-          "exit_code": 0,
-          "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-          "artifact_bytes": 816558,
-          "gradle": "8.11.1",
-          "ndk": "27.2.12479018",
-          "device_tested": false,
-          "non_fatal_warnings": [
-            "Android metrics settings file was not writable.",
-            "Installed SDK processing tools reported an SDK XML version mismatch."
-          ]
-        },
-        "windows": {
-          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
-          "exit_code": 0,
-          "configuration": "Release x64",
-          "msbuild": "17.14.19",
-          "ctest_passed": 3,
-          "ctest_total": 3,
-          "tests": [
-            "win32_engine_io_and_80x25",
-            "sharp_bilinear_integer_and_fractional",
-            "win32_pcm_pascal_drum_timing"
-          ]
-        }
-      },
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'; exit 0",
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.md",
+      "platform_builds_rerun": false,
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
       "blocker_closed": false,
-      "status": "focused two-board WorldUnload differential passed; all related acceptance cases remain partial",
-      "progress_summary": "2026-12-02 E2-03/E2-06 multi-board WorldLoad: the focused Pascal differential exposed a caller-owned ReturnBoardId mismatch (Pascal 0, production 1); production now preserves the field and callers use the source-defined save/title routes. Two fresh Pascal captures match production on 69/69 fields; runtime and serializer suites pass; Android assembleDebug and Windows CTest 3/3 pass. Local 6239f20 was published to kerryhigh/zzt-port as dbb8092 with the exact tree. E2-03-AC001 and E2-06-AC001-AC004 remain partial; no clean-suite, E2-10, or blocker-closure credit. See [evidence](tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md)."
+      "status": "focused inactive-board WorldUnload differential passed; all related acceptance cases remain partial",
+      "progress_summary": "2026-12-02 E2-06 inactive-board WorldUnload: the direct Pascal probe persisted a #BIND alias in board 0 while board 1 was active, then exercised WorldLoad/WorldUnload and board switches. Two fresh Pascal outputs and .ZZT fixtures were byte-identical; production matched 42/42 fields including ReturnBoardId=55. The focused production runtime suite passed. No clean-suite, E2-10, or blocker-closure credit; E2-06 cases remain partial. The initial 8-byte discrepancy was a test-harness offset mapping error corrected before the passing run, not an engine mismatch."
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -21150,6 +21109,97 @@
         "blocker_closed": false,
         "status": "focused two-board WorldUnload differential passed; all related acceptance cases remain partial",
         "progress_summary": "2026-12-02 E2-03/E2-06 multi-board WorldLoad: the focused Pascal differential exposed a caller-owned ReturnBoardId mismatch (Pascal 0, production 1); production now preserves the field and callers use the source-defined save/title routes. Two fresh Pascal captures match production on 69/69 fields; runtime and serializer suites pass; Android assembleDebug and Windows CTest 3/3 pass. Local 6239f20 was published to kerryhigh/zzt-port as dbb8092 with the exact tree. E2-03-AC001 and E2-06-AC001-AC004 remain partial; no clean-suite, E2-10, or blocker-closure credit. See [evidence](tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md)."
+      },
+      {
+        "id": "2026-12-02-e2-06-bind-world-unload-inactive",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "Inactive-board serialized #BIND alias through BoardClose, WorldLoad/WorldUnload, and BoardChange",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC001",
+          "E2-06-AC002",
+          "E2-06-AC003",
+          "E2-06-AC004"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 42,
+        "fields_total": 42,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches_in_case": 0,
+        "script_alias_setup": "Original Pascal OopExecute #BIND creates the source/recipient alias on board 0; BoardClose serializes it while board 1 is active. Production executes the corresponding real TOK_INS_BIND path.",
+        "post_unload_scope": "WorldLoad invokes WorldUnload on the old two-board state. The probe switches back to board 0 and checks logical alias identity and visible script data; it never reads freed script storage and does not compare numeric host pointers.",
+        "direct_pascal_interventions": [
+          "Controlled WorldCreate and explicit two-board/stat setup",
+          "RandSeed := 0",
+          "Quiet VideoWriteText callback to suppress DOS output",
+          "Original BoardClose, WorldLoad/WorldUnload, BoardChange, and OopExecute #BIND routines remain unmodified."
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+          "bytes": 117,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true,
+          "line_endings": "DOS CRLF"
+        },
+        "generated_world_fixture": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.zzt",
+          "bytes": 1268,
+          "sha256": "6ea5f9ab42f4163ec002f5ee3746660c1438c18a725eba4967dd296a87f068aa",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "size_bytes": 265095,
+          "sha256": "b7d0f1588d244e2a6d73152a5eefaba9f077f5dea2744b2d9cde8e616ee59bad"
+        },
+        "source_locations": [
+          "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardClose/WorldLoad/WorldUnload/BoardChange",
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND"
+        ],
+        "oracle_source_revision": "Untouched reconstructed Pascal source; GAME.PAS SHA-256 38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596.",
+        "oracle_source_hash_manifest": "tools/compatibility/reference_source_hashes.sha256; manifest SHA-256 E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538.",
+        "source_revision": "ff8d1504ad0ecfa33b3d2e3ac313a1631f36f8e3",
+        "source_tree_sha": "b6c6ecbbdc01c41bd74c63f0c6abf04835514985",
+        "source_revision_note": "The engine semantics match local commit 6239f2031a4ec201a2f2f086171982045d4fd371. The focused production harness and verification scripts had local test-only edits during this run; no engine implementation changed.",
+        "local_source_commit": "ff8d1504ad0ecfa33b3d2e3ac313a1631f36f8e3",
+        "local_source_tree": "b6c6ecbbdc01c41bd74c63f0c6abf04835514985",
+        "published_revision": "88512e94f4463f6a3889fb0a75e2b4309dbd27da",
+        "published_tree_sha": "b6c6ecbbdc01c41bd74c63f0c6abf04835514985",
+        "published_local_source_commit": "ff8d1504ad0ecfa33b3d2e3ac313a1631f36f8e3",
+        "published_local_source_tree": "b6c6ecbbdc01c41bd74c63f0c6abf04835514985",
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "clang": "18.0.3"
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'; exit 0",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.md",
+        "platform_builds_rerun": false,
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "status": "focused inactive-board WorldUnload differential passed; all related acceptance cases remain partial",
+        "progress_summary": "2026-12-02 E2-06 inactive-board WorldUnload: the direct Pascal probe persisted a #BIND alias in board 0 while board 1 was active, then exercised WorldLoad/WorldUnload and board switches. Two fresh Pascal outputs and .ZZT fixtures were byte-identical; production matched 42/42 fields including ReturnBoardId=55. The focused production runtime suite passed. No clean-suite, E2-10, or blocker-closure credit; E2-06 cases remain partial. The initial 8-byte discrepancy was a test-harness offset mapping error corrected before the passing run, not an engine mismatch."
       }
     ],
     "clean_verification_runs": [
@@ -21355,7 +21405,8 @@
       "2026-12-02 E2-06-AC001: expanded the direct MoveStat differential to three player paths; 2/2 Pascal sessions were byte-identical, 777/777 fields and 164 ordered cell writes matched production, and the runtime suite exited 0. AC001 remains partial; no clean-suite, E2-10, or blocker-closure credit.",
       "2026-12-02 E2-06-AC002/AC003/AC004: direct Pascal exposed a first-fit mismatch after three 51-byte TextWindow records were freed in reverse order and AddStat cloned a surviving #BIND alias. Shared allocation now selects the first adequate address-ordered block; two fresh Pascal captures are identical, the D/DP result is 98/98 fields, the focused runtime suite passed, and seven existing allocator comparators pass 1,652/1,652 fields using their preserved oracle captures. Local 58addb2 is published on zzt-port main as 86004c8 with the same tree. All three acceptance cases remain partial; 54 frozen cases and 2/11 blockers remain unchanged; no E2-10 or clean-suite credit.",
       "2026-12-02 E2-06 WorldUnload/reload: the original and production #BIND dispatchers created the live alias, then the real WorldLoad path unloaded and reopened the Pascal-generated world. Two fresh Pascal sessions were identical; production matched 42/42 fields and the runtime suite passed. The four existing cases remain partial; no clean-suite or E2-10 fixture credit. Local 35dca8f is published on zzt-port main as f273faf with the exact tree.",
-      "2026-12-02 E2-03/E2-06 multi-board WorldLoad: the focused Pascal differential exposed a caller-owned ReturnBoardId mismatch (Pascal 0, production 1); production now preserves the field and callers use the source-defined save/title routes. Two fresh Pascal captures match production on 69/69 fields; runtime and serializer suites pass; Android assembleDebug and Windows CTest 3/3 pass. Local 6239f20 was published to kerryhigh/zzt-port as dbb8092 with the exact tree. E2-03-AC001 and E2-06-AC001-AC004 remain partial; no clean-suite, E2-10, or blocker-closure credit. See [evidence](tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md)."
+      "2026-12-02 E2-03/E2-06 multi-board WorldLoad: the focused Pascal differential exposed a caller-owned ReturnBoardId mismatch (Pascal 0, production 1); production now preserves the field and callers use the source-defined save/title routes. Two fresh Pascal captures match production on 69/69 fields; runtime and serializer suites pass; Android assembleDebug and Windows CTest 3/3 pass. Local 6239f20 was published to kerryhigh/zzt-port as dbb8092 with the exact tree. E2-03-AC001 and E2-06-AC001-AC004 remain partial; no clean-suite, E2-10, or blocker-closure credit. See [evidence](tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md).",
+      "2026-12-02 E2-06: added supplemental inactive-board serialized #BIND alias/WorldUnload differential. Two direct Pascal captures and fixtures repeat byte-identically; production matches 42/42 fields, including caller-owned ReturnBoardId. Focused runtime suite passes; no acceptance cases closed, no clean-suite/E2-10 credit. The initial harness offset error was corrected before the successful differential."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
