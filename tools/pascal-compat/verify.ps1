@@ -3192,7 +3192,7 @@ if ($StatBoardChangeOnly) {
 
 if ($BoardZeroAliasOnly) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ZCLSALI.PAS') -Destination (Join-Path $stageRoot 'ZCLSALI.PAS')
-    Write-Host 'Compiling the reconstructed Pascal engine for the focused zero-length BoardClose/BoardOpen alias trace.'
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused zero-length BoardClose/BoardOpen/BoardChange alias trace.'
     Invoke-DosboxSession 'ZCLSALI-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
     $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
     if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
@@ -3226,7 +3226,7 @@ if ($BoardZeroAliasOnly) {
     } finally {
         Pop-Location
     }
-    Write-Host 'Focused direct Pascal repeat and zero-length BoardClose/BoardOpen differential passed.'
+    Write-Host 'Focused direct Pascal repeat and zero-length BoardClose/BoardOpen/BoardChange differential passed.'
     return
 }
 

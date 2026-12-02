@@ -110,6 +110,33 @@ int run_zero_length_board_reopen_alias(void) {
     output_data[output_size++] = (uint8_t) state.board.stats[clone_stat].data_len;
     output_data[output_size++] = state.board.stats[clone_stat].data != NULL;
     output_data[output_size++] = state.board.stats[zero_stat].data == state.board.stats[clone_stat].data;
+
+    state.world.board_count = 1;
+    if (zoo_board_close(&state) != 0) return -105;
+    state.world.info.current_board = 1;
+    zoo_board_create(&state);
+    if (zoo_board_close(&state) != 0) return -106;
+    zoo_board_change(&state, 0);
+    if (state.error_value != 0) return -107;
+    output_data[output_size++] = (uint8_t) state.world.info.current_board;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    output_data[output_size++] = (uint8_t) state.board.stats[zero_stat].data_len;
+    output_data[output_size++] = state.board.stats[zero_stat].data != NULL;
+    output_data[output_size++] = (uint8_t) state.board.stats[clone_stat].data_len;
+    output_data[output_size++] = state.board.stats[clone_stat].data != NULL;
+    output_data[output_size++] = state.board.stats[zero_stat].data == state.board.stats[clone_stat].data;
+
+    zoo_board_change(&state, 1);
+    if (state.error_value != 0) return -108;
+    zoo_board_change(&state, 0);
+    if (state.error_value != 0) return -109;
+    output_data[output_size++] = (uint8_t) state.world.info.current_board;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    output_data[output_size++] = (uint8_t) state.board.stats[zero_stat].data_len;
+    output_data[output_size++] = state.board.stats[zero_stat].data != NULL;
+    output_data[output_size++] = (uint8_t) state.board.stats[clone_stat].data_len;
+    output_data[output_size++] = state.board.stats[clone_stat].data != NULL;
+    output_data[output_size++] = state.board.stats[zero_stat].data == state.board.stats[clone_stat].data;
     return 0;
 }
 

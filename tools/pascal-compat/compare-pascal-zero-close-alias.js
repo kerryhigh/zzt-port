@@ -5,7 +5,7 @@ function fail(message) {
 }
 
 function readPascalRows(outputPath) {
-  const labels = ['created', 'closed', 'opened', 'clone', 'reopened'];
+  const labels = ['created', 'closed', 'opened', 'clone', 'reopened', 'switch0', 'switch0back'];
   const rows = fs.readFileSync(outputPath, 'utf8').replace(/\r/g, '').trim().split('\n');
   if (rows.length !== labels.length) {
     fail(`Expected ${labels.length} zero-length close snapshots, found ${rows.length}.`);
@@ -41,7 +41,7 @@ async function main() {
   if (mismatch >= 0) {
     fail(`First zero-length BoardClose/BoardOpen difference at normalized field ${mismatch}: Pascal=${expected[mismatch]}, production=${actual[mismatch]}; Pascal fields=[${expected.join(',')}], production fields=[${actual.join(',')}].`);
   }
-  console.log(`Pascal zero-length BoardClose/BoardOpen/AddStat trace matched production across ${expected.length} normalized fields.`);
+  console.log(`Pascal zero-length BoardClose/BoardOpen/AddStat/BoardChange trace matched production across ${expected.length} normalized fields.`);
 }
 
 main().catch(error => {

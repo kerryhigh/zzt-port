@@ -17,6 +17,16 @@ begin
 		Board.Stats[statId].DataLen, ' ',
 		Ord(Board.Stats[statId].Data <> nil));
 end;
+procedure WriteAliasSnapshot(labelText: string);
+begin
+	Write(output, labelText, ' ', World.Info.CurrentBoard, ' ', Board.StatCount, ' ',
+		Board.Stats[zeroStat].DataLen, ' ',
+		Ord(Board.Stats[zeroStat].Data <> nil), ' ',
+		Board.Stats[cloneStat].DataLen, ' ',
+		Ord(Board.Stats[cloneStat].Data <> nil), ' ',
+		Ord(Board.Stats[zeroStat].Data = Board.Stats[cloneStat].Data));
+	WriteLn(output);
+end;
 begin
 	VideoWriteText := QuietWrite;
 	New(IoTmpBuf);
@@ -59,5 +69,18 @@ begin
 		Ord(Board.Stats[cloneStat].Data <> nil), ' ',
 		Ord(Board.Stats[zeroStat].Data = Board.Stats[cloneStat].Data));
 	WriteLn(output);
+
+	World.BoardCount := 1;
+	World.BoardData[1] := nil;
+	World.BoardLen[1] := 0;
+	BoardClose;
+	World.Info.CurrentBoard := 1;
+	BoardCreate;
+	BoardClose;
+	BoardChange(0);
+	WriteAliasSnapshot('switch0');
+	BoardChange(1);
+	BoardChange(0);
+	WriteAliasSnapshot('switch0back');
 	Close(output);
 end.
