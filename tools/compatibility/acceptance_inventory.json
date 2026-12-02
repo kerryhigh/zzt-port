@@ -695,7 +695,11 @@
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_board_edge_touch (actual callback in full transition replay; also separately extracted for callback-boundary replay)",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change/zoo_board_enter/zoo_stat_move/zoo_board_draw_transition/zoo_call_stack_tick (actual production transition and queued TOUCH_FUNC continuation)",
         "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close/zoo_board_open (actual serialized per-board records in world.board_data[])",
-        "third_party/libzoo/src/libzoo/zoo.c::zoo_world_play (the selected world board is changed/entered before GS_PLAY scheduler initialization; title-W replay verified)"
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_world_play (the selected world board is changed/entered before GS_PLAY scheduler initialization; title-W replay verified)",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore,zoo_world_reload",
+        "app/src/main/cpp/native-lib.c::load_file",
+        "windows/win32_frontend.c::load_world_path",
+        "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_load_world_cb"
       ],
       "test_fixture": [
         "tools/pascal-compat/DEMOINT.PAS (F01 initial full-world load and gameplay)",
@@ -753,7 +757,12 @@
         "tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md",
         "tools/pascal-compat/TITLEIN.PAS mode N",
         "tools/pascal-compat/compare-title-lifecycle.js --world-select-play-empty",
-        "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+        "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md",
+        "tools/pascal-compat/BUNML.PAS",
+        "tools/pascal-compat/compare-bind-world-unload-multi.js",
+        "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments."
       ],
       "oracle_output": "TITLEIN P output: build/pascal-compat-verification/INTEGPR.OUT (50,437 bytes; SHA-256 fc4d432a6ccbf007b95d50114cb7e3a8cccfd18c9eec2060d088210e0a1d62f1). R output: build/pascal-compat-verification/TITLER/INTEGPR.OUT (69,715 bytes; SHA-256 1ec2b9ed36354468804e57d7a2c7c0179ed175fea128eadafc7f941f10e0e0ea). R consumes Pascal-generated build/pascal-compat-verification/TITLER/RESTORE.SAV (1,649 bytes; SHA-256 f1b86edd83a2d0d8a0ff3279ddbb75afb9fd072188e78968b0036f8a5c498611). Unsupported-version R refusal output: build/pascal-compat-verification/TITLFAIL/TITLFAIL.OUT (7,115 bytes; SHA-256 52057421f0e73bf296cdb117660f20010f7317ee5ba9473c3485b024f303412c), using malformed build/pascal-compat-verification/TITLFAIL/RESTORE.SAV (512 bytes; SHA-256 378621df4e6f111e6ce670297eeb7a21a6613732b88b22d79619124cd7894c2f). Transient verification outputs; not committed. Cancel/retry output: build/pascal-compat-verification/TITLRTY/INTEGPR.OUT (99,592 bytes; SHA-256 4cc0243c80d0742bd16e60d56d9f07e59074bf8d68263ed76597678a4f081d97), using the same Pascal-generated build/pascal-compat-verification/TITLRTY/RESTORE.SAV (1,649 bytes; SHA-256 f1b86edd83a2d0d8a0ff3279ddbb75afb9fd072188e78968b0036f8a5c498611). Transient outputs are regenerated and not committed. Player abort decision captures: build/pascal-compat-verification/ABORT.OUT (83 bytes; SHA-256 B81BBC6D066E636BF3EEC8A236376CF2F7BF51C8AF94314716899B37A00E9511), seven rows for Yes/No/Escape at both pause states plus health-zero no-prompt. Title quit decisions: build/pascal-compat-verification/TQUIT.OUT (15 bytes; SHA-256 183886D371228921F1F961DF371EE891D14EC00CC771F6F376D389964697AEA4), three Yes/No/Escape rows. Transient captures are regenerated, not committed. Missing-file reload capture: MISSLOAD.OUT (51 bytes; SHA-256 CA813E093836052530ADE37C5D89B36C592FAA8819A3792FDCF16DDEBF5C45E8); Pascal returned false and all 18 preserved fields matched production. Empty-file R refusal: TILEMPT/TITLFAIL.OUT, 7,113 bytes, SHA-256 61003ce108e18dfd7bf5b7826df3801ddbda76ae93bebdbefd9115e523bcc42; RESTORE.SAV is 0 bytes (SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855). Accepted player-abort loop: build/pascal-compat-verification/ABORTLP.OUT (51 bytes; SHA-256 FAEF2D8E8EE74B138178B061437AF70DACC8F792ECA498D155FB0B731C680F65); compared 22 fields. Transient capture, regenerated and not committed. Refused No-then-Yes and Escape-then-Yes loops: ABORTN.OUT and ABORTE.OUT are each 51 bytes; SHA-256 D51169E041296F0D5B093250239F464F5A101C88A9668D5E64A79928B63D06F9; each compared 22 fields, 44 total. Exact DEMO.ZZT fixture SHA-256 B54610B5A52B125FA3083F38F6BEEC1CF2178655575FC0D60E999E2659253831. Transient captures, regenerated and not committed. New refused-abort return capture: build/pascal-compat-verification/TITLABRT/INTEGPR.OUT (50434 bytes; SHA-256 1f5290b2866d0df2f33d2a5943318eed67902f2613741ccb700697ecbd809a06); transient, regenerated, not committed. Board-edge direct capture: build/pascal-compat-verification/BOARDENT.OUT (474 bytes; SHA-256 debe775c8bca090eba0ced94e3846aaf2c39a834419598036110c7c0ab87c84); six route outputs are regenerated by the clean runner and are transient. Full production board-edge differential: same 474-byte BOARDENT.OUT; six routes / 60 selected state fields compared through actual production BoardChange, BoardClose/Open, call-stack continuation, and BoardEnter. D-only output: build/missing-board-open-diagnostic/results.json (2,944 bytes, SHA-256 3eebfcc541f9da2d80e7fd048f65245c624280c5e8880531de0604e4e7e207fb; generated/ignored). Separate direct Pascal/production comparator: tools/serializer-compat/run.js --pascal-missing-trailing-open; 2/2 control outcomes matched (Pascal procedure completed/CurrentBoard=1; production returned 0/CurrentBoard=1). No bytes beyond the zero-length record compared; no acceptance closure.; supplemental output: build/pascal-compat-verification/TITLMIS/INTEGPR.OUT, 89,517 bytes, SHA-256 066f0d665d57567d5c9765cfe673d5dfbc97fed2b4c72dfa161271b85940e7ec; evidence tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md; FULLBRD1.ZZT: 1,649 bytes, SHA-256 16DFA254B93AAAB39E73CC3BF1A99ED2A367FCBE859D2CED24DEB4F2CB00A344; TITLBRD1/INTEGPR.OUT: 75,846 bytes, SHA-256 C041514D6706466041EEC6E43CEA14223951B5B8C03D3BD47F2A19C4DA44D3AB; 36/36 defined fields across P/C/T, allocator-dependent zero-length record tail excluded; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
       "additional_oracle_outputs": [
@@ -763,9 +772,12 @@
         "Board-edge D/DP output: build/pascal-compat-verification/BOARDENT.OUT (474 bytes; SHA-256 debe775c8bca090eba0ced94e3846aaf2c39a834419598036110c7c0ab87c84); 6 routes / 60 state fields matched; transient and regenerated.",
         "Title-W direct Pascal output: build/pascal-compat-verification/TITLWLD/INTEGPR.OUT (85,500 bytes; SHA-256 7446bad95daff2c933ab90bc6b4009ca5b40a3466bb3d04d66d2d848ccb1afd6); exact DEMO.ZZT fixture (26,465 bytes; SHA-256 b54610b5a52b125fa3083f38f6beec1cf2178655575fc0d60e999e2659253831). Three checkpoints / 10,360 state fields matched production. Clean Pascal staging outputs are regenerated and not committed.",
         "F10STAT.OUT: 3,386 selected post-failure world/input/player/tile fields; 3,385 compared after excluding private World.BoardLen[0].",
-        "tools/compatibility/evidence/2026-11-26-e2-10-f10-malformed-load-boundary.md"
+        "tools/compatibility/evidence/2026-11-26-e2-10-f10-malformed-load-boundary.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.zzt",
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md"
       ],
-      "verification_result": "Partial D/DP: the clean 2026-11-26 Turbo Pascal 5.5/DOSBox-X run passed 147 direct sessions, 65/65 configured differentials, and frozen F01-F10 (238 checkpoints / 824,821 checkpoint fields / 169 logical cycles). The F10 malformed-load boundary snapshot matched 3,385/3,385 comparable fields immediately before fallback WorldCreate; private World.BoardLen[0] was excluded. E2-03 AC001 remains partial because broader lifecycle transition coverage is still mandatory. Supplemental missing-board BoardOpen evidence: 5/5 controlled direct Pascal runs returned; the sampled out-of-record zeros remain D-only and receive no equality credit. A separate D/DP control comparison matched 2/2 outcomes (Pascal procedure completion/CurrentBoard=1; production success/CurrentBoard=1). No full GameTitleLoop/BoardChange route or acceptance closure is claimed. Supplemental D/DP evidence: the original GameTitleLoop W selection, WorldLoad, title-P play, one paused cycle, and return-to-title on the missing-trailing-board fixture matched 10,278/10,278 state fields at three checkpoints. The route stays on complete board 0; it does not open absent board 1, does not count as E2-10 I evidence, and closes no acceptance case. See tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md. Supplemental current-board-1 GameTitleLoop W/P replay in the latest clean runner matches 36/36 defined fields over three checkpoints; allocator-dependent board-name and out-of-record bytes are excluded. Evidence is supplemental and does not close this case.",
+      "verification_result": "Partial D/DP: the clean 2026-11-26 Turbo Pascal 5.5/DOSBox-X run passed 147 direct sessions, 65/65 configured differentials, and frozen F01-F10 (238 checkpoints / 824,821 checkpoint fields / 169 logical cycles). The F10 malformed-load boundary snapshot matched 3,385/3,385 comparable fields immediately before fallback WorldCreate; private World.BoardLen[0] was excluded. E2-03 AC001 remains partial because broader lifecycle transition coverage is still mandatory. Supplemental missing-board BoardOpen evidence: 5/5 controlled direct Pascal runs returned; the sampled out-of-record zeros remain D-only and receive no equality credit. A separate D/DP control comparison matched 2/2 outcomes (Pascal procedure completion/CurrentBoard=1; production success/CurrentBoard=1). No full GameTitleLoop/BoardChange route or acceptance closure is claimed. Supplemental D/DP evidence: the original GameTitleLoop W selection, WorldLoad, title-P play, one paused cycle, and return-to-title on the missing-trailing-board fixture matched 10,278/10,278 state fields at three checkpoints. The route stays on complete board 0; it does not open absent board 1, does not count as E2-10 I evidence, and closes no acceptance case. See tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md. Supplemental current-board-1 GameTitleLoop W/P replay in the latest clean runner matches 36/36 defined fields over three checkpoints; allocator-dependent board-name and out-of-record bytes are excluded. Evidence is supplemental and does not close this case. Supplemental D/DP/S two-board WorldLoad/WorldUnload comparison: the initial ReturnBoardId mismatch (Pascal 0, production 1) was resolved; two fresh Pascal captures matched production on 69/69 fields. This covers one transition only; AC001 remains partial.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2126,7 +2138,12 @@
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add,zoo_stat_remove,zoo_stat_move,zoo_board_prepare_tile_for_placement",
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
         "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close",
-        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore,zoo_world_reload",
+        "app/src/main/cpp/native-lib.c::load_file",
+        "windows/win32_frontend.c::load_world_path",
+        "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_load_world_cb"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDSEL.PAS",
@@ -2154,7 +2171,12 @@
         "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
         "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out",
+        "tools/pascal-compat/BUNML.PAS",
+        "tools/pascal-compat/compare-bind-world-unload-multi.js",
+        "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments."
       ],
       "oracle_output": null,
       "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
@@ -2377,7 +2399,46 @@
             "repeat_output_identical": true
           },
           "verification_result": "Two fresh direct Pascal sessions emitted byte-identical captures and identical generated world fixtures. Production consumed the exact Pascal-generated UNLD.ZZT; 42/42 live-alias and valid post-reload fields matched. The probe compares only the valid reloaded board after WorldUnload has freed the old script storage. One controlled one-board alias history only; acceptance status remains partial."
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload-multi",
+          "evidence_class": "D+DP+S",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments.",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+            "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore,zoo_world_reload",
+            "app/src/main/cpp/native-lib.c::load_file",
+            "windows/win32_frontend.c::load_world_path",
+            "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_load_world_cb"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNML.PAS",
+            "tools/pascal-compat/compare-bind-world-unload-multi.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+            "bytes": 186,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "generated_world_fixture": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.zzt",
+            "bytes": 1166,
+            "sha256": "ca0ba203ba8fe4c37d677e18947787de283afd08d28d23418394522f8388eb18",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "verification_result": "Two fresh compiled Turbo Pascal sessions and their 1,166-byte fixtures were byte-identical. Production matched 69/69 live-alias, reload, ReturnBoardId, and subsequent board-change fields after the caller-state fix. One controlled two-board allocation/alias history only; no case status or blocker closure."
         }
+      ],
+      "supplemental_oracle_outputs": [
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out"
       ]
     },
     {
@@ -2392,7 +2453,12 @@
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add",
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
         "tools/runtime-compat/oop_movement.c::check_oop_bind_tail_case",
-        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close"
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore,zoo_world_reload",
+        "app/src/main/cpp/native-lib.c::load_file",
+        "windows/win32_frontend.c::load_world_path",
+        "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_load_world_cb"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDTAIL.PAS",
@@ -2415,7 +2481,12 @@
         "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
         "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out",
+        "tools/pascal-compat/BUNML.PAS",
+        "tools/pascal-compat/compare-bind-world-unload-multi.js",
+        "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments."
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-01-e2-06-bind-tail.out",
@@ -2470,7 +2541,8 @@
             "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
             "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
           ]
-        }
+        },
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out"
       ],
       "supplemental_evidence": [
         {
@@ -2820,6 +2892,42 @@
             "repeat_output_identical": true
           },
           "verification_result": "Two fresh direct Pascal sessions emitted byte-identical captures and identical generated world fixtures. Production consumed the exact Pascal-generated UNLD.ZZT; 42/42 live-alias and valid post-reload fields matched. The probe compares only the valid reloaded board after WorldUnload has freed the old script storage. One controlled one-board alias history only; acceptance status remains partial."
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload-multi",
+          "evidence_class": "D+DP+S",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments.",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+            "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore,zoo_world_reload",
+            "app/src/main/cpp/native-lib.c::load_file",
+            "windows/win32_frontend.c::load_world_path",
+            "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_load_world_cb"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNML.PAS",
+            "tools/pascal-compat/compare-bind-world-unload-multi.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+            "bytes": 186,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "generated_world_fixture": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.zzt",
+            "bytes": 1166,
+            "sha256": "ca0ba203ba8fe4c37d677e18947787de283afd08d28d23418394522f8388eb18",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "verification_result": "Two fresh compiled Turbo Pascal sessions and their 1,166-byte fixtures were byte-identical. Production matched 69/69 live-alias, reload, ReturnBoardId, and subsequent board-change fields after the caller-state fix. One controlled two-board allocation/alias history only; no case status or blocker closure."
         }
       ]
     },
@@ -2836,7 +2944,12 @@
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute / TOK_INS_BIND",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_reuse_addstat_checks",
-        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close"
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore,zoo_world_reload",
+        "app/src/main/cpp/native-lib.c::load_file",
+        "windows/win32_frontend.c::load_world_path",
+        "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_load_world_cb"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDREUS.PAS",
@@ -2865,7 +2978,12 @@
         "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
         "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out",
+        "tools/pascal-compat/BUNML.PAS",
+        "tools/pascal-compat/compare-bind-world-unload-multi.js",
+        "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments."
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -2920,7 +3038,8 @@
             "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
             "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
           ]
-        }
+        },
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out"
       ],
       "supplemental_evidence": [
         {
@@ -3270,6 +3389,42 @@
             "repeat_output_identical": true
           },
           "verification_result": "Two fresh direct Pascal sessions emitted byte-identical captures and identical generated world fixtures. Production consumed the exact Pascal-generated UNLD.ZZT; 42/42 live-alias and valid post-reload fields matched. The probe compares only the valid reloaded board after WorldUnload has freed the old script storage. One controlled one-board alias history only; acceptance status remains partial."
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload-multi",
+          "evidence_class": "D+DP+S",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments.",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+            "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore,zoo_world_reload",
+            "app/src/main/cpp/native-lib.c::load_file",
+            "windows/win32_frontend.c::load_world_path",
+            "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_load_world_cb"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNML.PAS",
+            "tools/pascal-compat/compare-bind-world-unload-multi.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+            "bytes": 186,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "generated_world_fixture": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.zzt",
+            "bytes": 1166,
+            "sha256": "ca0ba203ba8fe4c37d677e18947787de283afd08d28d23418394522f8388eb18",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "verification_result": "Two fresh compiled Turbo Pascal sessions and their 1,166-byte fixtures were byte-identical. Production matched 69/69 live-alias, reload, ReturnBoardId, and subsequent board-change fields after the caller-state fix. One controlled two-board allocation/alias history only; no case status or blocker closure."
         }
       ]
     },
@@ -3287,7 +3442,12 @@
         "tools/runtime-compat/oop_movement.c::run_oop_bind_alias_reuse_capture_checks",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_reuse_addstat_checks",
         "tools/runtime-compat/oop_movement.c::check_oop_bind_tail_case",
-        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close"
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load,zoo_world_close",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore,zoo_world_reload",
+        "app/src/main/cpp/native-lib.c::load_file",
+        "windows/win32_frontend.c::load_world_path",
+        "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_load_world_cb"
       ],
       "test_fixture": [
         "tools/pascal-compat/BINDREUS.PAS",
@@ -3320,7 +3480,12 @@
         "tools/pascal-compat/verify.ps1 -BindWorldUnloadOnly",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_checks",
         "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.md",
-        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload.out",
+        "tools/pascal-compat/BUNML.PAS",
+        "tools/pascal-compat/compare-bind-world-unload-multi.js",
+        "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments."
       ],
       "oracle_output": {
         "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
@@ -3395,7 +3560,8 @@
             "50 9 3 0 50 65 65 0 50 66 66 0 50 67 67 35 66 73 35 88 0 35 66 73 35 88 4 13 10 1 0 50 0 0 1 1 0 0 0 35 66 73 35 88 35 66 13 88 9",
             "51 9 3 1 50 65 65 0 50 66 66 0 50 67 67 50 65 65 65 65 0 50 65 65 65 65 4 13 10 1 0 51 0 0 1 1 1 0 0 50 65 65 65 65 50 65 65 65 9"
           ]
-        }
+        },
+        "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out"
       ],
       "supplemental_evidence": [
         {
@@ -3745,6 +3911,42 @@
             "repeat_output_identical": true
           },
           "verification_result": "Two fresh direct Pascal sessions emitted byte-identical captures and identical generated world fixtures. Production consumed the exact Pascal-generated UNLD.ZZT; 42/42 live-alias and valid post-reload fields matched. The probe compares only the valid reloaded board after WorldUnload has freed the old script storage. One controlled one-board alias history only; acceptance status remains partial."
+        },
+        {
+          "evidence_id": "2026-12-02-e2-06-bind-world-unload-multi",
+          "evidence_class": "D+DP+S",
+          "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments.",
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+            "third_party/libzoo/src/libzoo/zoo.c::zoo_world_restore,zoo_world_reload",
+            "app/src/main/cpp/native-lib.c::load_file",
+            "windows/win32_frontend.c::load_world_path",
+            "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_load_world_cb"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/BUNML.PAS",
+            "tools/pascal-compat/compare-bind-world-unload-multi.js",
+            "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+            "bytes": 186,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "generated_world_fixture": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.zzt",
+            "bytes": 1166,
+            "sha256": "ca0ba203ba8fe4c37d677e18947787de283afd08d28d23418394522f8388eb18",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "verification_result": "Two fresh compiled Turbo Pascal sessions and their 1,166-byte fixtures were byte-identical. Production matched 69/69 live-alias, reload, ReturnBoardId, and subsequent board-change fields after the caller-state fix. One controlled two-board allocation/alias history only; no case status or blocker closure."
         }
       ]
     },

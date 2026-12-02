@@ -223,6 +223,29 @@ def main() -> None:
     integrated_roundtrip = integrated.get("generated_roundtrip_comparison", {})
     evidence = runner.get("evidence_case_counts", {})
     misc = runner.get("other_suites", {})
+    platform_builds = runner.get("current_shared_engine_builds", {})
+    platform_revision = platform_builds.get("source_revision", "not recorded")
+    android_build = platform_builds.get("android", {})
+    windows_build = platform_builds.get("windows", {})
+    if android_build:
+        android_build_summary = (
+            f"Shared engine revision `{platform_revision}`: assembleDebug exit "
+            f"{android_build.get('exit_code', 'not recorded')}, artifact "
+            f"{android_build.get('artifact_bytes', 'not recorded')} bytes; "
+            f"device tested: {'yes' if android_build.get('device_tested') else 'no'}."
+        )
+    else:
+        android_build_summary = misc.get("android_build", "not recorded").rstrip().rstrip(".") + "."
+    if windows_build:
+        windows_build_summary = (
+            f"Shared engine revision `{windows_build.get('source_revision', platform_revision)}`: "
+            f"{windows_build.get('configuration', 'configuration not recorded')}; build exit "
+            f"{windows_build.get('exit_code', 'not recorded')}; CTest "
+            f"{windows_build.get('ctest_passed', 'not recorded')}/"
+            f"{windows_build.get('ctest_total', 'not recorded')} passed."
+        )
+    else:
+        windows_build_summary = misc.get("windows_ctest", "not recorded").rstrip().rstrip(".") + "."
     source = inv["source_inventory"]
     oop_token_rows = source.get("oop_words_aliases_and_parser_tokens", [])
     oop_parser_errors = source.get("oop_parser_error_paths", [])
@@ -425,8 +448,8 @@ def main() -> None:
         f"- Serializer suite: {misc.get('serializer', 'not recorded').rstrip().rstrip('.')}.",
         f"- Runtime compatibility suite: {misc.get('runtime', 'not recorded').rstrip().rstrip('.')}.",
         f"- Android CP437/key bridge: {misc.get('android_compat', 'not recorded').rstrip().rstrip('.')}.",
-        f"- Android build: {misc.get('android_build', 'not recorded').rstrip().rstrip('.')}.",
-        f"- Windows build/CTest: {misc.get('windows_ctest', 'not recorded').rstrip().rstrip('.')}.",
+        f"- Android build: {android_build_summary}",
+        f"- Windows build/CTest: {windows_build_summary}",
         "",
         "## Frozen source inventory",
         "",
