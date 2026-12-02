@@ -21784,7 +21784,8 @@
       "2026-12-02 E2-06: reran the existing BINDTAIL matrix from two fresh Pascal sessions and two production instances. All 49 scenarios per trace and 294/294 relationship/follow-up fields matched. The no-reusable-block N0 case is 1 1 7 on both sides. Runtime compatibility suite passed. This confirms existing D/DP evidence; it adds no acceptance case, clean-suite, E2-10 fixture, or blocker-closure credit.",
       "2026-12-02 E2-06: direct Pascal/production testing found and fixed zero-length RemoveStat releasing an aliased script block. Both removal orders now match 43/43 fields across two repeatable Pascal sessions; runtime, existing 78/78 stat-removal, and 49-scenario-per-trace allocator-tail regressions pass. AC001-AC004 remain partial; no clean-suite or E2-10 credit. Android assembleDebug and Windows Release x64 rebuilt successfully; Windows CTest passed 3/3, with no Android device test. Local commit cef2718 is published as e5eaa18 on zzt-port with the exact tree.",
       "2026-12-02 E2-06: extended the existing BoardPrepareTileForPlacement probe with zero-length stat cleanup through the real caller and a replacement AddStat. Two direct Pascal captures repeated byte-identically; five scene calls matched production on 67/67 fields and the focused runtime suite exited 0. The initial production harness setup guard was corrected before the passing comparison; no compatibility mismatch was counted. E2-06-AC001 remains partial; no new acceptance ID, clean-suite, E2-10, or blocker-closure credit. Local commit 758597c was published as 97905f2 on kerryhigh/zzt-port with the exact tree; all six changed files read back through the GitHub integration.",
-      "2026-12-02 E2-01: classified the 12 reconstructed VIDEO routines as explicit presentation-adapter exclusions with source reasons and linked evidence. Routine inventory audit passed: 326/326 declarations mapped to 223 records; all 12 exclusion records validated; 152 routine records still need mapping or scope decisions. S-only; no Pascal gameplay probe, production differential, E2-08 cell-write coverage, acceptance status change, or blocker closure."
+      "2026-12-02 E2-01: classified the 12 reconstructed VIDEO routines as explicit presentation-adapter exclusions with source reasons and linked evidence. Routine inventory audit passed: 326/326 declarations mapped to 223 records; all 12 exclusion records validated; 152 routine records still need mapping or scope decisions. S-only; no Pascal gameplay probe, production differential, E2-08 cell-write coverage, acceptance status change, or blocker closure.",
+      "2026-12-02 E2-01/E2-07: reconciled all 11 frozen INPUT/KEYS routine records with the existing source-scope map. Ten BIOS/device/configuration/wait routines are explicit S-only platform-input adapters; mixed InputUpdate is mapped to the shared queued-key implementation and its existing 256-length/512-transition D/DP matrix (3584/3584 fields). Routine inventory audit passed 326/326 declaration sites; 141 mappings/scope decisions remain. No new Pascal session, differential, acceptance ID, or blocker closure."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -25289,6 +25290,57 @@
       "acceptance_ids_added": [],
       "blocker_closed": false,
       "limitation": "This classifies only the pure physical-display adapter routines. Shared engine text-cell producers and all other routine mappings remain in scope."
+    },
+    "e2_01_input_source_scope_inventory_audit": {
+      "id": "2026-12-02-e2-01-input-source-scope-inventory-audit",
+      "date": "2026-12-02",
+      "blocker": "E2-01",
+      "acceptance_case": "E2-01-AC001",
+      "related_acceptance_case": "E2-07-AC001",
+      "evidence_class": "S",
+      "reused_evidence_classes": [
+        "D",
+        "DP"
+      ],
+      "result": "passed_for_declaration_coverage_and_input_scope_metadata",
+      "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
+      "exit_code": 0,
+      "local_base_revision": "af7cb73747df215a0624322367e5952815144214",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-1",
+      "source_units": 11,
+      "inventory_routine_records": 223,
+      "pascal_declaration_sites": 326,
+      "matched_declaration_sites": 326,
+      "missing_inventory_declarations": 0,
+      "stale_inventory_locations": 0,
+      "platform_input_adapter_exclusions": 10,
+      "captured_shared_input_update_mappings": 1,
+      "input_scope_errors": 0,
+      "scope_mapping_still_required": 141,
+      "reused_input_matrix": {
+        "initial_queue_lengths_matched": 256,
+        "input_update_transitions_matched": 512,
+        "fields_matched": 3584,
+        "field_differences": 0,
+        "pascal_output": "INPUTMAT.OUT",
+        "sha256": "e295f5a2e375916e174f22b1a8263b934f5410d0c0790a68e339a0474dfc0185"
+      },
+      "reference_source_sha256": {
+        "INPUT.PAS": "7b36ff4a6c3f607db86bef210a7ed8a924b25fafa3acb13c5553702ce933bcea",
+        "KEYS.PAS": "6bd5176158956f69a1a33be087c12fbb51fa97c52ed7640e1ead34860e292173"
+      },
+      "pascal_oracle_invoked": false,
+      "production_behavior_invoked": false,
+      "new_probe_sessions": 0,
+      "new_direct_differential_comparisons": 0,
+      "evidence": [
+        "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md",
+        "tools/compatibility/evidence/2026-11-28-e2-07-input-buffer-matrix.md"
+      ],
+      "acceptance_status": "partial",
+      "acceptance_ids_added": [],
+      "blocker_closed": false,
+      "limitation": "This inventory audit reuses prior direct input evidence. It does not test physical device timing, BIOS modifiers, joystick, or DOS mouse-driver output; shared InputUpdate coverage is limited to the buffered logical-key path."
     }
   }
 }

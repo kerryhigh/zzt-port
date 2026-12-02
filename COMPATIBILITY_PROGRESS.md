@@ -33,8 +33,8 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **14**; IDs: E2-01-AC003, E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **801**; explicitly excluded adapter/presentation entries: **88**.
-- Pascal routine scope review: **71/223** records have a scope decision; **152** still require a shared mapping or explicit adapter exclusion. The current source-only VIDEO adapter review accounts for **12** routines and does not close E2-01-AC001.
+- Unclassified source inventory entries: **790**; explicitly excluded adapter/presentation entries: **98**.
+- Pascal routine scope review: **82/223** records have a scope decision; **141** still require a shared mapping or explicit adapter exclusion. Current recorded subsets: **12** VIDEO presentation adapters, **10** platform input adapters, and **1** captured shared `InputUpdate` mapping; E2-01-AC001 remains open.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -85,7 +85,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 63 | 17 | 143 |
+| Pascal routines | 223 | 64 | 27 | 132 |
 | Element callback routines | 58 | 58 | 0 | 0 |
 | Pascal branch sites | 991 | 395 | 47 | 549 |
 | OOP words and aliases | 122 | 110 | 12 | 0 |
@@ -95,7 +95,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | Editor routines requiring scope/mutation mapping | 27 | 3 | 2 | 22 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **801**; explicitly excluded: **88**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **790**; explicitly excluded: **98**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - E2-05 finite OOP token/error inventory: 122 token rows include 42 normalized element names, 12 explicit empty-name element exclusions, 7 colors, and 3 special #BIND selectors. All 9 OopError call sites are enumerated; 0 still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is S+D+DP+P; direct differential passed (1/1 SELF cases, 3/3 fields). This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).
 - E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): 122/122 token rows have both D and DP; 122/122 have S source mapping; 7/122 have P production-only regression evidence; 6/6 alias groups have both D and DP; 9/9 parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.
 - E2-05 OOP executable Pascal branch inventory: **178/178** source branch rows have direct-Pascal plus production-comparison evidence; 0 executable rows still lack D+DP mapping; 7 comment/string rows are excluded. A mapped row records exercised route evidence, not exhaustive truth-table coverage for every compound predicate.
@@ -525,7 +525,6 @@ Total unclassified source inventory entries: **801**; explicitly excluded: **88*
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-02 E2-06-AC002/AC003/AC004: direct Pascal exposed a first-fit mismatch after three 51-byte TextWindow records were freed in reverse order and AddStat cloned a surviving #BIND alias. Shared allocation now selects the first adequate address-ordered block; two fresh Pascal captures are identical, the D/DP result is 98/98 fields, the focused runtime suite passed, and seven existing allocator comparators pass 1,652/1,652 fields using their preserved oracle captures. Local 58addb2 is published on zzt-port main as 86004c8 with the same tree. All three acceptance cases remain partial; 54 frozen cases and 2/11 blockers remain unchanged; no E2-10 or clean-suite credit.
 - 2026-12-02 E2-06 WorldUnload/reload: the original and production #BIND dispatchers created the live alias, then the real WorldLoad path unloaded and reopened the Pascal-generated world. Two fresh Pascal sessions were identical; production matched 42/42 fields and the runtime suite passed. The four existing cases remain partial; no clean-suite or E2-10 fixture credit. Local 35dca8f is published on zzt-port main as f273faf with the exact tree.
 - 2026-12-02 E2-03/E2-06 multi-board WorldLoad: the focused Pascal differential exposed a caller-owned ReturnBoardId mismatch (Pascal 0, production 1); production now preserves the field and callers use the source-defined save/title routes. Two fresh Pascal captures match production on 69/69 fields; runtime and serializer suites pass; Android assembleDebug and Windows CTest 3/3 pass. Local 6239f20 was published to kerryhigh/zzt-port as dbb8092 with the exact tree. E2-03-AC001 and E2-06-AC001-AC004 remain partial; no clean-suite, E2-10, or blocker-closure credit. See [evidence](tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md).
 - 2026-12-02 E2-06: added supplemental inactive-board serialized #BIND alias/WorldUnload differential. Two direct Pascal captures and fixtures repeat byte-identically; production matches 42/42 fields, including caller-owned ReturnBoardId. Focused runtime suite passes; no acceptance cases closed, no clean-suite/E2-10 credit. The initial harness offset error was corrected before the successful differential.
@@ -533,6 +532,7 @@ Total unclassified source inventory entries: **801**; explicitly excluded: **88*
 - 2026-12-02 E2-06: direct Pascal/production testing found and fixed zero-length RemoveStat releasing an aliased script block. Both removal orders now match 43/43 fields across two repeatable Pascal sessions; runtime, existing 78/78 stat-removal, and 49-scenario-per-trace allocator-tail regressions pass. AC001-AC004 remain partial; no clean-suite or E2-10 credit. Android assembleDebug and Windows Release x64 rebuilt successfully; Windows CTest passed 3/3, with no Android device test. Local commit cef2718 is published as e5eaa18 on zzt-port with the exact tree.
 - 2026-12-02 E2-06: extended the existing BoardPrepareTileForPlacement probe with zero-length stat cleanup through the real caller and a replacement AddStat. Two direct Pascal captures repeated byte-identically; five scene calls matched production on 67/67 fields and the focused runtime suite exited 0. The initial production harness setup guard was corrected before the passing comparison; no compatibility mismatch was counted. E2-06-AC001 remains partial; no new acceptance ID, clean-suite, E2-10, or blocker-closure credit. Local commit 758597c was published as 97905f2 on kerryhigh/zzt-port with the exact tree; all six changed files read back through the GitHub integration.
 - 2026-12-02 E2-01: classified the 12 reconstructed VIDEO routines as explicit presentation-adapter exclusions with source reasons and linked evidence. Routine inventory audit passed: 326/326 declarations mapped to 223 records; all 12 exclusion records validated; 152 routine records still need mapping or scope decisions. S-only; no Pascal gameplay probe, production differential, E2-08 cell-write coverage, acceptance status change, or blocker closure.
+- 2026-12-02 E2-01/E2-07: reconciled all 11 frozen INPUT/KEYS routine records with the existing source-scope map. Ten BIOS/device/configuration/wait routines are explicit S-only platform-input adapters; mixed InputUpdate is mapped to the shared queued-key implementation and its existing 256-length/512-transition D/DP matrix (3584/3584 fields). Routine inventory audit passed 326/326 declaration sites; 141 mappings/scope decisions remain. No new Pascal session, differential, acceptance ID, or blocker closure.
 
 ## Latest E2-04 focused follow-ups
 

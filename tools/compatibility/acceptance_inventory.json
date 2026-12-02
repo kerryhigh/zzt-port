@@ -12743,9 +12743,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Runs interactive calibration prompts for three physical joystick positions and updates adapter calibration thresholds.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTCALIBRATEJOYSTICKPOSITION",
@@ -12758,9 +12762,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Polls physical joystick timing/coordinates and Escape during interactive device calibration.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTCONFIGURE",
@@ -12774,9 +12782,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Presents DOS device-configuration prompts and invokes physical joystick calibration.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTINITDEVICES",
@@ -12790,9 +12802,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Chooses DOS joystick and mouse device-detection paths.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTINITJOYSTICK",
@@ -12805,9 +12821,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Samples the physical joystick port and timing to detect and initialize a joystick.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTINITMOUSE",
@@ -12820,9 +12840,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Queries the DOS mouse driver interrupt to detect a physical mouse.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTISJOYSTICKBUTTONPRESSED",
@@ -12835,9 +12859,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Reads physical joystick button bits from I/O port 0x0201.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTJOYSTICKGETCOORDS",
@@ -12850,9 +12878,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Polls the physical joystick port and BIOS timer to measure device coordinates.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTREADWAITKEY",
@@ -12866,9 +12898,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Blocks while polling InputUpdate for physical key arrival; wait/event scheduling is an adapter concern.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-07-ROUTINE-INPUT-INPUTUPDATE",
@@ -12879,12 +12915,22 @@
           "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:69",
           "third_party/reconstruction-of-zzt/SRC/INPUT.PAS:193"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_input.c::zoo_input_update",
+          "third_party/libzoo/src/libzoo/zoo_input.c::zoo_input_key_press",
+          "third_party/libzoo/src/ui/zoo_ui_input.c::zoo_ui_input_key"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/INPUTBUF.PAS",
+          "tools/pascal-compat/compare-input-buffer.js",
+          "tools/runtime-compat/player_input.c",
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-buffer-matrix.md",
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ],
+        "oracle_output": "INPUTBUF.OUT: 548 bytes SHA-256 1fc3eb4e65f445b474ea84f858470cb62eb0ef1c9ef78740a41efc8853cc2f6c; INPUTMAT.OUT: 13127 bytes SHA-256 e295f5a2e375916e174f22b1a8263b934f5410d0c0790a68e339a0474dfc0185.",
+        "evidence_class": "D+DP+S",
+        "verification_result": "Direct Pascal/production matrix passed 256/256 initial queue lengths, 512/512 InputUpdate transitions, and 3584/3584 fields with zero differences. This covers the shared queued-key path only; BIOS, joystick, mouse acquisition and physical timing remain adapters.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-07-ROUTINE-KEYS-KEYSUPDATEMODIFIERS",
@@ -12898,9 +12944,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "S-only platform-input adapter classification; normalized logical input behavior is covered separately and this does not assert physical-device equality.",
+        "scope_status": "excluded_platform_input_adapter",
+        "exclusion_reason": "Reads physical BIOS keyboard modifier bits through interrupt 0x16.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-11-28-e2-07-input-source-scope.md"
+        ]
       },
       {
         "id": "E2-08-ROUTINE-SOUNDS-ADVANCEINPUT",

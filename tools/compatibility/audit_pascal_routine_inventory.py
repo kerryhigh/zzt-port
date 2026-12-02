@@ -103,9 +103,53 @@ def main() -> int:
             or any(not (ROOT / path).is_file() for path in evidence)
         ):
             video_adapter_errors.append(row.get("id", row.get("symbol", "unknown")))
+    input_rows = [
+        row for row in inventory_rows
+        if row.get("id", "").startswith(("E2-07-ROUTINE-INPUT-", "E2-07-ROUTINE-KEYS-"))
+    ]
+    input_adapter_rows = [row for row in input_rows if row.get("symbol") != "InputUpdate"]
+    input_boundary_rows = [row for row in input_rows if row.get("symbol") == "InputUpdate"]
+    input_scope_errors = []
+    if len(input_rows) != 11 or len(input_adapter_rows) != 10 or len(input_boundary_rows) != 1:
+        input_scope_errors.append("expected 10 adapter routines and one mixed InputUpdate boundary")
+    for row in input_adapter_rows:
+        evidence = row.get("exclusion_evidence", [])
+        if (
+            row.get("scope_status") != "excluded_platform_input_adapter"
+            or row.get("evidence_class") != "S"
+            or not row.get("exclusion_reason")
+            or not evidence
+            or any(not (ROOT / path).is_file() for path in evidence)
+        ):
+            input_scope_errors.append(row.get("id", row.get("symbol", "unknown")))
+    for row in input_boundary_rows:
+        required = {"D", "DP", "S"}
+        classes = set((row.get("evidence_class") or "").split("+"))
+        if (
+            row.get("scope_status") != "shared_engine_mapping_verified_for_captured_path"
+            or not required.issubset(classes)
+            or not row.get("production_implementation")
+            or not row.get("test_fixture")
+            or not row.get("oracle_output")
+        ):
+            input_scope_errors.append(row.get("id", row.get("symbol", "unknown")))
+        else:
+            for implementation in row["production_implementation"]:
+                if "::" not in implementation:
+                    input_scope_errors.append(f"{row.get('id')}: malformed implementation {implementation}")
+                    continue
+                path, symbol = implementation.rsplit("::", 1)
+                source_path = ROOT / path
+                if not source_path.is_file() or symbol not in source_path.read_text(encoding="utf-8"):
+                    input_scope_errors.append(f"{row.get('id')}: unresolved implementation {implementation}")
+            for path in row["test_fixture"]:
+                if not (ROOT / path).is_file():
+                    input_scope_errors.append(f"{row.get('id')}: missing fixture {path}")
     report = {
         "audit": "reconstructed_pascal_routine_inventory",
-        "result": "passed" if not missing and not stale and not video_adapter_errors else "failed",
+        "result": "passed"
+        if not missing and not stale and not video_adapter_errors and not input_scope_errors
+        else "failed",
         "inventory_revision": inventory.get("inventory_revision"),
         "source_units": len(SOURCE_UNITS),
         "inventory_routine_records": len(inventory_rows),
@@ -120,6 +164,11 @@ def main() -> int:
         "explicit_video_presentation_adapter_exclusions": len(video_adapter_rows)
         - len(video_adapter_errors),
         "video_presentation_adapter_exclusion_errors": video_adapter_errors,
+        "explicit_platform_input_adapter_exclusions": len(input_adapter_rows)
+        - len(input_scope_errors),
+        "captured_shared_input_update_boundaries": len(input_boundary_rows)
+        - len(input_scope_errors),
+        "input_boundary_scope_errors": input_scope_errors,
         "per_unit": per_unit,
         "source_sha256": hashes,
     }

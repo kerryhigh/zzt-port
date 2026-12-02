@@ -322,6 +322,20 @@ def main() -> None:
         if item.get("id", "").startswith("E2-08-ROUTINE-VIDEO-")
         and item.get("scope_status") == "excluded_presentation_adapter"
     )
+    input_routine_rows = [
+        item for item in routine_rows
+        if item.get("id", "").startswith(("E2-07-ROUTINE-INPUT-", "E2-07-ROUTINE-KEYS-"))
+    ]
+    input_adapter_exclusions = sum(
+        1 for item in input_routine_rows
+        if item.get("symbol") != "InputUpdate"
+        and item.get("scope_status") == "excluded_platform_input_adapter"
+    )
+    input_update_mapped = sum(
+        1 for item in input_routine_rows
+        if item.get("symbol") == "InputUpdate"
+        and item.get("scope_status") == "shared_engine_mapping_verified_for_captured_path"
+    )
     explicitly_excluded = sum(1 for item in source_entries if item.get("scope_status", "").startswith("excluded_"))
     unclassified = sum(
         1 for item in source_entries
@@ -416,7 +430,7 @@ def main() -> None:
         f"- Acceptance cases missing or invalid required evidence classes: **{len(unmapped_required_classes)}**; IDs: {', '.join(unmapped_required_classes) or 'none'}.",
         f"- Acceptance cases without an evidence classification: **{len(unclassified_acceptance)}**; IDs: {', '.join(item['id'] for item in unclassified_acceptance) or 'none'}.",
         f"- Unclassified source inventory entries: **{unclassified}**; explicitly excluded adapter/presentation entries: **{explicitly_excluded}**.",
-        f"- Pascal routine scope review: **{len(routine_rows) - routine_scope_pending}/{len(routine_rows)}** records have a scope decision; **{routine_scope_pending}** still require a shared mapping or explicit adapter exclusion. The current source-only VIDEO adapter review accounts for **{video_adapter_exclusions}** routines and does not close E2-01-AC001.",
+        f"- Pascal routine scope review: **{len(routine_rows) - routine_scope_pending}/{len(routine_rows)}** records have a scope decision; **{routine_scope_pending}** still require a shared mapping or explicit adapter exclusion. Current recorded subsets: **{video_adapter_exclusions}** VIDEO presentation adapters, **{input_adapter_exclusions}** platform input adapters, and **{input_update_mapped}** captured shared `InputUpdate` mapping; E2-01-AC001 remains open.",
         "- Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.",
         "",
         "## Evidence inventory",
