@@ -1,7 +1,10 @@
 param(
     [string]$PascalToolchain = 'build\pascal-compat-run\Z',
     [string]$DosboxExecutable = 'C:\DOSBox-X\dosbox-x.exe',
-    [string]$WasmPath = 'build\serializer-compatibility\world_roundtrip.wasm'
+    [string]$WasmPath = 'build\serializer-compatibility\world_roundtrip.wasm',
+    [switch]$EveryBodyPrefix,
+    [int]$FirstPrefix = 0,
+    [int]$LastPrefix = 0
 )
 
 $ErrorActionPreference = 'Stop'
@@ -145,16 +148,18 @@ while ($recordOffset + 2 -le $fullSave.Length) {
     $recordEnd = $payloadStart + $recordLength
     if ($recordEnd -gt $fullSave.Length) { throw "Source-produced board record $recordCount extends past the .SAV fixture." }
 
-    foreach ($cut in @($recordOffset, ($recordOffset + 1), $payloadStart)) {
-        if ($cut -lt $fullSave.Length) { $null = $cutsSet.Add([int]$cut) }
+    if (-not $EveryBodyPrefix) {
+        foreach ($cut in @($recordOffset, ($recordOffset + 1), $payloadStart)) {
+            if ($cut -lt $fullSave.Length) { $null = $cutsSet.Add([int]$cut) }
+        }
+        if ($recordLength -gt 1) {
+            $null = $cutsSet.Add([int]($payloadStart + 1))
+            $middle = $payloadStart + [Math]::Floor($recordLength / 2)
+            if ($middle -gt $payloadStart -and $middle -lt $recordEnd) { $null = $cutsSet.Add([int]$middle) }
+            $null = $cutsSet.Add([int]($recordEnd - 1))
+        }
+        if ($recordEnd -lt $fullSave.Length) { $null = $cutsSet.Add([int]$recordEnd) }
     }
-    if ($recordLength -gt 1) {
-        $null = $cutsSet.Add([int]($payloadStart + 1))
-        $middle = $payloadStart + [Math]::Floor($recordLength / 2)
-        if ($middle -gt $payloadStart -and $middle -lt $recordEnd) { $null = $cutsSet.Add([int]$middle) }
-        $null = $cutsSet.Add([int]($recordEnd - 1))
-    }
-    if ($recordEnd -lt $fullSave.Length) { $null = $cutsSet.Add([int]$recordEnd) }
     $recordOffset = $recordEnd
     $recordCount++
 }
@@ -162,8 +167,26 @@ if ($recordOffset -ne $fullSave.Length) { throw "Source-produced .SAV has an inc
 if ($recordCount -ne ([int][BitConverter]::ToInt16($fullSave, 2) + 1)) {
     throw "Parsed $recordCount board records, but the source .SAV header declares $([int][BitConverter]::ToInt16($fullSave, 2) + 1)."
 }
-foreach ($cut in @(512, 513, 514, 515, 1648, 1649, 1650, ($fullSave.Length - 1))) {
-    if ($cut -lt $fullSave.Length) { $null = $cutsSet.Add([int]$cut) }
+$matrixScope = 'all_board_record_boundaries_and_selected_payload_interiors'
+if ($EveryBodyPrefix) {
+    if (($FirstPrefix -gt 0) -xor ($LastPrefix -gt 0)) { throw 'Specify both FirstPrefix and LastPrefix for a prefix shard, or omit both for the complete body-prefix matrix.' }
+    $firstCut = if ($FirstPrefix -gt 0) { $FirstPrefix } else { 512 }
+    $lastCut = if ($LastPrefix -gt 0) { $LastPrefix } else { $fullSave.Length - 1 }
+    if ($firstCut -lt 512 -or $lastCut -ge $fullSave.Length -or $lastCut -lt $firstCut) {
+        throw "Invalid .SAV body-prefix range $firstCut..$lastCut for a $($fullSave.Length)-byte source file."
+    }
+    $cutsSet.Clear()
+    for ($cut = $firstCut; $cut -le $lastCut; $cut++) { $null = $cutsSet.Add([int]$cut) }
+    if ($firstCut -eq 512 -and $lastCut -eq ($fullSave.Length - 1)) {
+        $matrixScope = 'every_body_prefix_512_through_last_strict_prefix'
+    } else {
+        $matrixScope = 'consecutive_body_prefix_shard'
+    }
+} else {
+    if ($FirstPrefix -ne 0 -or $LastPrefix -ne 0) { throw 'FirstPrefix and LastPrefix require EveryBodyPrefix.' }
+    foreach ($cut in @(512, 513, 514, 515, 1648, 1649, 1650, ($fullSave.Length - 1))) {
+        if ($cut -lt $fullSave.Length) { $null = $cutsSet.Add([int]$cut) }
+    }
 }
 $cuts = @($cutsSet)
 $cutsPath = Join-Path $stageRoot 'SAVCUTS.JSON'
@@ -208,7 +231,7 @@ for ($chunkIndex = 0; $chunkIndex -lt $chunkCount; $chunkIndex++) {
         $doneMarker = 'DONE' + $channel + $suffix + '.DON'
         $captureName = 'CAP' + $channel + '.OUT'
         $sessionName = 'PROBES-' + $channel + '-' + $suffix
-        $result = Invoke-DosboxSession $sessionName @($batch.name) $doneMarker $captureName $cumulativeRows 60000 $batch.failureMarker
+        $result = Invoke-DosboxSession $sessionName @("CALL $($batch.name)") $doneMarker '' 0 60000 $batch.failureMarker
         $sessionResults.Add($result)
         if ($result.failed) { throw "Pascal probe batch $sessionName returned an error before completing rows $($firstId + 1)-$cumulativeRows. Stage: $stageRoot" }
         $capturePath = Join-Path $stageRoot $captureName
@@ -226,7 +249,7 @@ foreach ($channel in @('A', 'B')) {
 $node = Get-Command node -ErrorAction Stop
 $summaryPath = Join-Path $stageRoot 'sav-body-boundaries-summary.json'
 & $node.Source (Join-Path $PSScriptRoot 'compare-sav-body-boundaries.js') `
-    (Join-Path $stageRoot 'CAPA.OUT') (Join-Path $stageRoot 'CAPB.OUT') $WasmPath $stageRoot $fullSavePath $summaryPath $cutsPath
+    (Join-Path $stageRoot 'CAPA.OUT') (Join-Path $stageRoot 'CAPB.OUT') $WasmPath $stageRoot $fullSavePath $summaryPath $cutsPath $matrixScope
 if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production .SAV boundary comparison failed with exit code $LASTEXITCODE. Stage: $stageRoot" }
 
 $git = Get-Command git -ErrorAction SilentlyContinue
@@ -235,6 +258,9 @@ $summary = Get-Content -LiteralPath $summaryPath -Raw | ConvertFrom-Json
 $summary | Add-Member -NotePropertyName sourceRevision -NotePropertyValue $revision -Force
 $summary | Add-Member -NotePropertyName sourceHashManifestSha256 -NotePropertyValue $sourceHashManifest.Hash -Force
 $summary | Add-Member -NotePropertyName gamePasSha256 -NotePropertyValue $gameSourceHash.Hash -Force
+$summary | Add-Member -NotePropertyName verificationScriptSha256 -NotePropertyValue (Get-FileHash -Algorithm SHA256 -LiteralPath $PSCommandPath).Hash -Force
+$summary | Add-Member -NotePropertyName comparatorScriptSha256 -NotePropertyValue (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $PSScriptRoot 'compare-sav-body-boundaries.js')).Hash -Force
+$summary | Add-Member -NotePropertyName pascalProbeSourceSha256 -NotePropertyValue (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $PSScriptRoot 'SAVBODY.PAS')).Hash -Force
 $summary | Add-Member -NotePropertyName turboPascal -NotePropertyValue $turboPascalBanner -Force
 $summary | Add-Member -NotePropertyName turboPascalCompilerSha256 -NotePropertyValue (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE')).Hash -Force
 $summary | Add-Member -NotePropertyName turboPascalRuntimeSha256 -NotePropertyValue (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL')).Hash -Force

@@ -9,6 +9,7 @@ const fixtureDir = process.argv[5];
 const fullSavePath = process.argv[6];
 const summaryPath = process.argv[7];
 const cutsPath = process.argv[8];
+const matrixScope = process.argv[9] || 'all_board_record_boundaries_and_selected_payload_interiors';
 if (![pascalAPath, pascalBPath, wasmPath, fixtureDir, fullSavePath, summaryPath, cutsPath].every(Boolean)) {
   throw new Error('Usage: compare-sav-body-boundaries.js <CAPA.OUT> <CAPB.OUT> <world_roundtrip.wasm> <fixture-dir> <HDSAVE.SAV> <summary.json> <cuts.json>');
 }
@@ -112,12 +113,17 @@ function parseRows(filePath, label) {
   }
 
   const summary = {
-    scenario: 'supplemental E2-02 .SAV body record boundary differential',
-    matrixScope: 'all_board_record_boundaries_and_selected_payload_interiors',
+    scenario: 'supplemental E2-02 .SAV body-prefix WorldLoad differential',
+    matrixScope,
     acceptanceCases: ['E2-02-AC003', 'E2-02-AC004', 'E2-02-AC005'],
     evidenceClass: 'D+DP',
     sourceGeneratedSaveSha256: sha256(fullSave),
     sourceGeneratedSaveBytes: fullSave.length,
+    prefixRange: {
+      firstBytes: cuts[0],
+      lastBytes: cuts[cuts.length - 1],
+      consecutive: cuts.every((cut, index) => index === 0 || cut === cuts[index - 1] + 1),
+    },
     cuts,
     casesMatched: caseResults.length,
     casesTotal: caseResults.length,
@@ -131,7 +137,10 @@ function parseRows(filePath, label) {
     caseResults,
   };
   fs.writeFileSync(summaryPath, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
-  console.log(`.SAV record-boundary direct Pascal differential: ${caseResults.length}/${caseResults.length} record-boundary/interior cuts matched in two fresh DOSBox-X sessions; ${comparedFields.toLocaleString('en-US')}/${(cuts.length * (expectedFields - 1)).toLocaleString('en-US')} comparable world/board/stat/tile fields matched; ${comparedBytes.toLocaleString('en-US')} prefix bytes verified; private internal board-buffer length excluded; zero unexplained differences.`);
+  const cutDescription = matrixScope === 'consecutive_body_prefix_shard' || matrixScope === 'every_body_prefix_512_through_last_strict_prefix'
+    ? `consecutive body-prefix cuts ${cuts[0]}..${cuts[cuts.length - 1]}`
+    : 'board-record boundary/interior cuts';
+  console.log(`.SAV direct Pascal differential: ${caseResults.length}/${caseResults.length} ${cutDescription} matched in two fresh DOSBox-X captures; ${comparedFields.toLocaleString('en-US')}/${(cuts.length * (expectedFields - 1)).toLocaleString('en-US')} comparable world/board/stat/tile fields matched; ${comparedBytes.toLocaleString('en-US')} prefix bytes verified; private internal board-buffer length excluded; zero unexplained differences.`);
 })().catch(error => {
   console.error(error.stack || error);
   process.exitCode = 1;
