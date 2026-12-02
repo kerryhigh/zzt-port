@@ -173,6 +173,13 @@ static int16_t oop_bind_alias_reuse_outputs[OOP_BIND_ALIAS_REUSE_STRIDE];
 #define OOP_BIND_ORDER_STRIDE (1 + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_STAT_FIELDS) + OOP_BIND_ORDER_ALIAS_FIELDS + OOP_BIND_ORDER_TILE_FIELDS + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_DATA_BYTES))
 static int16_t oop_bind_order_outputs[OOP_BIND_ORDER_STRIDE];
 static int16_t oop_bind_fit_outputs[OOP_BIND_FIT_FIELDS];
+#define OOP_BIND_REPEAT_PRE_FIELDS 22
+#define OOP_BIND_REPEAT_STAT_COUNT 6
+#define OOP_BIND_REPEAT_STAT_FIELDS 9
+#define OOP_BIND_REPEAT_DATA_BYTES (23 + 12 + 37 + 23 + 37 + 37)
+#define OOP_BIND_REPEAT_FINAL_FIELDS (1 + (OOP_BIND_REPEAT_STAT_COUNT * OOP_BIND_REPEAT_STAT_FIELDS) + 12 + 11 + OOP_BIND_REPEAT_DATA_BYTES)
+#define OOP_BIND_REPEAT_FIELDS (OOP_BIND_REPEAT_PRE_FIELDS + OOP_BIND_REPEAT_FINAL_FIELDS)
+static int16_t oop_bind_repeat_outputs[OOP_BIND_REPEAT_FIELDS];
 #define OOP_BIND_TAIL_REQUEST_COUNT 48
 #define OOP_BIND_TAIL_CASE_COUNT (OOP_BIND_TAIL_REQUEST_COUNT + 1)
 #define OOP_BIND_TAIL_FIELDS 4
@@ -7538,6 +7545,133 @@ int32_t run_oop_bind_fit_checks(void) {
 
 int32_t oop_bind_fit_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_bind_fit_outputs;
+}
+
+int32_t run_oop_bind_repeat_checks(void) {
+	static const char source_script[] = "#BIND TARGET1\r#END\r";
+	static const char guard_script[] = "@GUARD\r#END\r";
+	static const char target_one_script[] = "@TARGET1\r#BIND TARGET2\r#CYCLE 9\r#END\r";
+	static const char target_two_script[] = "@TARGET2\r#CYCLE 7\r#END\r";
+	char replacement[37];
+	zoo_stat template_stat;
+	char *source_data;
+	char *target_one_data;
+	char *target_two_data;
+	int16_t position = 0;
+	int16_t *out = oop_bind_repeat_outputs;
+	int stat_id;
+	int byte_index;
+	static const int16_t tile_x[6] = { 10, 11, 12, 13, 14, 20 };
+	static const int16_t tile_y[6] = { 10, 10, 10, 10, 10, 10 };
+
+	if (sizeof(source_script) - 1 != 19 || sizeof(guard_script) - 1 != 12
+		|| sizeof(target_one_script) - 1 != 37 || sizeof(target_two_script) - 1 != 23) return 1;
+	reset_movement_state("");
+	zoo_world_create(&state);
+	zoo_board_create(&state);
+	state.board.tiles[10][10].color = 0x12;
+	state.board.tiles[11][10].color = 0x23;
+	state.board.tiles[12][10].color = 0x34;
+	state.board.tiles[13][10].color = 0x45;
+	state.board.tiles[14][10].color = 0x56;
+	state.board.tiles[20][10].color = 0x67;
+	memset(&template_stat, 0, sizeof(template_stat));
+
+	template_stat.data = (char *) source_script;
+	template_stat.data_len = (int16_t) (sizeof(source_script) - 1);
+	zoo_stat_add(&state, 10, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stat_count != 1 || state.board.stats[1].data == NULL) return 2;
+	source_data = state.board.stats[1].data;
+	template_stat.data = (char *) guard_script;
+	template_stat.data_len = (int16_t) (sizeof(guard_script) - 1);
+	zoo_stat_add(&state, 11, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	template_stat.data = (char *) target_one_script;
+	template_stat.data_len = (int16_t) (sizeof(target_one_script) - 1);
+	zoo_stat_add(&state, 12, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stat_count != 3 || state.board.stats[3].data == NULL) return 3;
+	target_one_data = state.board.stats[3].data;
+	template_stat.data = (char *) target_two_script;
+	template_stat.data_len = (int16_t) (sizeof(target_two_script) - 1);
+	zoo_stat_add(&state, 13, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stat_count != 4 || state.board.stats[4].data == NULL) return 4;
+	target_two_data = state.board.stats[4].data;
+
+	/* Model the Pascal probe's fifth stat as a second live owner of target one. */
+	state.board.stat_count = 5;
+	state.board.stats[5] = state.board.stats[3];
+	state.board.stats[5].x = 14;
+	state.board.stats[5].y = 10;
+	state.board.stats[5].under = state.board.tiles[14][10];
+	state.board.stats[5].data_pos = 0;
+	state.board.tiles[14][10].element = ZOO_E_OBJECT;
+	state.board.tiles[14][10].color = 0x0F;
+
+	zoo_oop_execute(&state, 1, &position, "Two repeated target changes");
+	*out++ = state.board.stat_count;
+	*out++ = position;
+	for (stat_id = 1; stat_id <= 4; stat_id++) *out++ = state.board.stats[stat_id].cycle;
+	for (stat_id = 1; stat_id <= 5; stat_id++) *out++ = state.board.stats[stat_id].data_len;
+	*out++ = state.board.stats[1].data == target_two_data;
+	*out++ = state.board.stats[1].data == target_one_data;
+	*out++ = state.board.stats[3].data == target_one_data;
+	*out++ = state.board.stats[5].data == target_one_data;
+	*out++ = state.board.stats[3].data == state.board.stats[5].data;
+	*out++ = state.board.stats[4].data == target_two_data;
+	for (stat_id = 1; stat_id <= 5; stat_id++) {
+		if (state.board.stats[stat_id].data == NULL || state.board.stats[stat_id].data_len <= 0) return 5;
+		*out++ = (uint8_t) state.board.stats[stat_id].data[0];
+	}
+	if (out != oop_bind_repeat_outputs + OOP_BIND_REPEAT_PRE_FIELDS) return 6;
+	if (state.board.stats[1].data != target_two_data || state.board.stats[1].cycle != 7
+		|| state.board.stats[3].data != target_one_data || state.board.stats[5].data != target_one_data) return 7;
+
+	memset(replacement, 'R', sizeof(replacement));
+	template_stat.data = replacement;
+	template_stat.data_len = (int16_t) sizeof(replacement);
+	zoo_stat_add(&state, 20, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stat_count != 6 || state.board.stats[6].data == NULL) return 8;
+
+	*out++ = state.board.stat_count;
+	for (stat_id = 1; stat_id <= OOP_BIND_REPEAT_STAT_COUNT; stat_id++) {
+		zoo_stat *stat = &state.board.stats[stat_id];
+		*out++ = stat->x;
+		*out++ = stat->y;
+		*out++ = stat->cycle;
+		*out++ = stat->data_pos;
+		*out++ = stat->data_len;
+		*out++ = stat->follower;
+		*out++ = stat->leader;
+		*out++ = stat->under.element;
+		*out++ = stat->under.color;
+	}
+	for (stat_id = 0; stat_id < 6; stat_id++) {
+		*out++ = state.board.tiles[tile_x[stat_id]][tile_y[stat_id]].element;
+		*out++ = state.board.tiles[tile_x[stat_id]][tile_y[stat_id]].color;
+	}
+	*out++ = state.board.stats[1].data == target_two_data;
+	*out++ = state.board.stats[1].data == target_one_data;
+	*out++ = state.board.stats[3].data == target_one_data;
+	*out++ = state.board.stats[5].data == target_one_data;
+	*out++ = state.board.stats[6].data == target_one_data;
+	*out++ = state.board.stats[3].data == state.board.stats[5].data;
+	*out++ = state.board.stats[5].data == state.board.stats[6].data;
+	*out++ = state.board.stats[1].data == state.board.stats[4].data;
+	*out++ = state.board.stats[6].data == target_two_data;
+	*out++ = state.board.stats[6].data == source_data;
+	*out++ = state.board.stats[3].data == state.board.stats[6].data;
+	for (stat_id = 1; stat_id <= OOP_BIND_REPEAT_STAT_COUNT; stat_id++) {
+		zoo_stat *stat = &state.board.stats[stat_id];
+		if (stat->data == NULL || stat->data_len < 0) return 9;
+		for (byte_index = 0; byte_index < stat->data_len; byte_index++) {
+			*out++ = (uint8_t) stat->data[byte_index];
+		}
+	}
+	if (out != oop_bind_repeat_outputs + OOP_BIND_REPEAT_FIELDS) return 10;
+	return 0;
+}
+
+int32_t oop_bind_repeat_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_repeat_outputs;
 }
 
 int32_t run_oop_bind_remove_checks(void) {

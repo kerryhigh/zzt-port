@@ -53,6 +53,7 @@ param(
     [switch]$BindTailOnly,
     [switch]$BindRemoveOnly,
     [switch]$BindFitOnly,
+    [switch]$BindRepeatOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
     [switch]$StatBoardChangeOnly,
@@ -109,6 +110,7 @@ if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
 if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
 if ($BindRemoveOnly) { $stageName = 'pascal-compat-bind-remove' }
 if ($BindFitOnly) { $stageName = 'pascal-compat-bind-fit' }
+if ($BindRepeatOnly) { $stageName = 'pascal-compat-bind-repeat' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
@@ -2716,6 +2718,49 @@ if ($BindRemoveOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat, runtime, and D/DP #BIND source/recipient removal comparison passed.'
+    return
+}
+
+if ($BindRepeatOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDRPT.PAS') -Destination (Join-Path $stageRoot 'BINDRPT.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused repeated-#BIND target-change lifetime trace.'
+    Invoke-DosboxSession 'BINDRPT-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'BINDRPT-COMPILE' @('TPC.EXE /EBIN /UBIN BINDRPT.PAS > BINDRPT.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BINDRPT.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BINDRPT compilation reported an error. See $compileLogPath."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BINDRPT-DP-$sessionIndex" @('BIN\BINDRPT.EXE')
+        $capturePath = Join-Path $stageRoot 'BINDRPT.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal BINDRPT session $sessionIndex did not write BINDRPT.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "BINDRPT$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDRPT1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDRPT2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal BINDRPT sessions did not produce byte-identical output.'
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-bind-repeat.js' `
+            (Join-Path $stageRoot 'BINDRPT1.OUT') `
+            (Join-Path $stageRoot 'BINDRPT2.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production repeated-#BIND lifetime comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat, runtime, and D/DP repeated-#BIND target-change lifetime comparison passed.'
     return
 }
 
