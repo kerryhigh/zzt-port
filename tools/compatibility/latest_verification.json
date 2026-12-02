@@ -7870,12 +7870,12 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "id": "2026-12-02-e2-06-board-prepare-alias",
+      "id": "2026-12-02-e2-06-stat-inactive-slots",
       "date": "2026-12-02",
       "blocker": "E2-06",
-      "routine": "BoardPrepareTileForPlacement zero-length alias removal and script lifetime after replacement allocation",
+      "routine": "MoveStat fringe and RemoveStat on allocated inactive stat slots",
       "evidence_class": "D+DP",
-      "result": "passed_direct_compiled_pascal_production_differential",
+      "result": "passed_repeat_direct_compiled_pascal_production_differential",
       "related_acceptance_cases": [
         "E2-06-AC001"
       ],
@@ -7883,79 +7883,109 @@
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_probes_added": 0,
-      "direct_pascal_probe": "Extended the existing STATPREP.PAS probe from four to five controlled scenes. Original GAME.PAS AddStat creates a zero-length object and a following one-byte script with an aliased Data pointer; original BoardPrepareTileForPlacement removes the zero-length object and a replacement AddStat follows. Only setup, VideoWriteText draw counting, normalized pointer-equality capture, and output capture are instrumented.",
-      "direct_pascal_interventions": [
-        "Each fresh process calls New(IoTmpBuf), installs VideoWriteText := CaptureWrite, and calls WorldCreate.",
-        "The probe explicitly sets up zero-length and one-byte AddStat templates and verifies the source-derived Data alias before invoking the unmodified BoardPrepareTileForPlacement.",
-        "The second allocation observes script bytes and pointer relationships only; no numeric host pointer is captured.",
-        "No reconstructed Pascal gameplay routine or behavior was modified."
-      ],
       "repeat_capture_identical": true,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
       "differential_exit_code": 0,
-      "cases_matched": 5,
-      "cases_total": 5,
-      "fields_matched": 67,
-      "fields_total": 67,
-      "fields_per_comparison": 67,
-      "snapshots": [
-        "Player/stat-0 refusal with unconditional redraw",
-        "Object/stat removal with under-tile restoration and follower/leader/current-tick update",
-        "Non-stat solid clearing with retained color byte",
-        "Placeable-on-top water preservation",
-        "Zero-length object removal through BoardPrepareTileForPlacement, preserving the aliased positive-length script through replacement allocation"
-      ],
-      "captured_fields": [
-        "Placement result, stat counts/order, current stat tick, target tile element/color, and draw callbacks",
-        "Surviving and replacement stat coordinates, script lengths and bytes, and normalized pointer-alias relationships before and after replacement allocation"
-      ],
+      "cases_matched": 10,
+      "cases_total": 10,
+      "checkpoints_matched": 10,
+      "checkpoints_total": 10,
+      "fields_matched": 909,
+      "fields_total": 909,
+      "ordered_cell_write_events_matched": 171,
+      "ordered_cell_write_events_total": 171,
+      "ordered_cell_write_fields_matched": 684,
+      "ordered_cell_write_fields_total": 684,
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
-      "unexplained_mismatches": 0,
+      "unexplained_mismatches_in_case": 0,
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
       "blocker_closed": false,
-      "harness_setup_adjustment": "The first production harness attempt stopped at its setup guard because reset_movement_state begins with stat_count=1. The fixture now sets stat_count=0 before controlled AddStat calls. This was a harness setup failure, not a Pascal/production differential result; the subsequent focused run passed.",
-      "toolchain": {
-        "turbo_pascal": "Borland Turbo Pascal 5.5",
-        "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
-        "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
-        "dosbox_x_file_version": "2022.09.0",
-        "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-        "android_ndk": "27.2.12479018; Clang 18.0.3",
-        "node": "v22.19.0",
-        "python": "3.13.7"
-      },
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardPrepareOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
-      "oracle_source_revision": "Untouched reconstructed GAME.PAS; SHA-256 38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596; full manifest tools/compatibility/reference_source_hashes.sha256.",
-      "source_revision": "758597c854de8349f7f8046467fb3d280abadaea",
-      "source_tree_sha": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
-      "local_source_commit": "758597c854de8349f7f8046467fb3d280abadaea",
-      "local_source_tree": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
-      "published_revision": "97905f216ce20b70d30065ace96c40b1b7b4ccb8",
-      "published_source_tree": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
-      "remote_parent": "e6a4e173c27a3f6b987d882eb36cc5ba2d898d24",
-      "publication_verified_through_github_integration": true,
-      "publication_method": "Connected GitHub integration fast-forwarded kerryhigh/zzt-port main from e6a4e173c27a3f6b987d882eb36cc5ba2d898d24 to 97905f216ce20b70d30065ace96c40b1b7b4ccb8 with force=false. Remote tree exactly matches the local tree; all six changed files were fetched through the integration and their blob SHAs matched.",
-      "pascal_capture": {
-        "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out",
-        "bytes": 172,
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.out",
+        "bytes": 2486,
         "line_count": 1,
         "raw_record_separator": "0D 0A",
         "line_endings": "DOS CRLF",
-        "sha256": "E935D947480AD58213310D679DC696B14C7B65FBF23D6C0D673440341171A8A0",
+        "sha256": "df20ebcf2717a699e5518b5eee2e16e3187e15c32e7883d07165e77e98afa1a9",
         "repeat_sessions": 2,
         "repeat_output_identical": true
       },
       "production_capture": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 268494,
-        "sha256": "2252320C5C28D05F6B21EBBA331BBFDCCF0F8804C5D6D83CB5F4C9649D7255D4",
+        "bytes": 271023,
+        "sha256": "0966c5bf377aa52167abffc26525078eff30a7560b8aad9d5b6c61489582d96c",
+        "fresh_production_instances_per_comparison": 1,
         "retained": false
       },
-      "remaining_limitation": "This verifies five BoardPrepareTileForPlacement scene calls only. Other stat allocator/free histories, board cleanup, other placement callers, complete editor behavior, and the remaining E2-06 matrix stay open. No full clean suite, E2-10 fixture, platform build, or device test was run.",
-      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.md"
+      "production_resolution": [
+        "Changed zoo_stat_remove to retain only the declared physical Stats[0..151] bounds; StatCount does not bound the original Pascal routine."
+      ],
+      "source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+      "source_tree_sha": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+      "local_source_commit": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+      "local_source_tree": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+      "local_parent_commit": "069db20121a31361593df95303874f273dca895b",
+      "published_revision": "1f93022bd088ec0c1b3903daaf21f1642a5d8aa8",
+      "published_tree_sha": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+      "published_local_source_commit": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+      "published_local_source_tree": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+      "remote_parent": "d1889cc20412c45bfe8be51f4ecfba2e52d89f4a",
+      "oracle_source_revision": "Reconstructed Pascal sources pinned by tools/compatibility/reference_source_hashes.sha256",
+      "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+      "direct_pascal_interventions": [
+        "WorldCreate/BoardCreate controlled setup",
+        "Explicit in-range Stats[1]/Stats[2] and tile initialization",
+        "VideoWriteText capture callback",
+        "Output capture; no original gameplay routine modified"
+      ],
+      "toolchain": {
+        "turbo_pascal": "5.5 (TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909)",
+        "dosbox_x_file_version": "2022.09.0 (SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6)",
+        "android_ndk": "27.2.12479018; Gradle 8.11.1",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "windows": "MSVC 19.44.35215; Windows SDK 10.0.26100.0"
+      },
+      "commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+        "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory build/windows-e2-06-movestat",
+        ".\\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest"
+      ],
+      "platform_builds": {
+        "windows": {
+          "configuration": "Release x64",
+          "build_exit_code": 0,
+          "ctest_passed": 3,
+          "ctest_total": 3
+        },
+        "android": {
+          "assembleDebug_exit_code": 0,
+          "assembleDebugAndroidTest_exit_code": 0,
+          "device_tested": false,
+          "debug_apk_bytes": 1063758,
+          "debug_apk_sha256": "0daad66f9541c861f2a6475b826af28329b34dd0670f67734a4e38e4118316ee",
+          "android_test_apk_bytes": 67144,
+          "android_test_apk_sha256": "68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa"
+        }
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md",
+      "direct_pascal_probe": "Expanded the existing STATMOVE.PAS capture with original GAME.PAS::RemoveStat(2); only controlled WorldCreate/BoardCreate setup and VideoWriteText/output capture are used.",
+      "legacy_guard_reproduction": {
+        "source_revision": "069db20121a31361593df95303874f273dca895b",
+        "fields_emitted": 905,
+        "pascal_fields": 909,
+        "first_difference_zero_based": 885,
+        "field": "inactive RemoveStat 1 stat count",
+        "pascal": 0,
+        "production": 1
+      },
+      "publication_verified_through_github_integration": true,
+      "publication_method": "GitHub integration create-blob/create-tree/create-commit and fast-forward main update",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "remaining_limitation": "One controlled inactive slot with DataLen=0 is verified. Other RemoveStat allocation histories and the rest of E2-06 remain open."
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -9174,13 +9204,13 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "3417d70737018e0d73aaf7dc97789d20dbb95f38",
-      "verified_tree_sha": "14d0991febff29cf14d846af46c2d2c8edd24775",
+      "source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+      "verified_tree_sha": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
       "android": {
-        "source_revision": "3417d70737018e0d73aaf7dc97789d20dbb95f38",
+        "source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38",
         "exit_code": 0,
-        "artifact_bytes": 1063758,
-        "artifact_sha256": "0daad66f9541c861f2a6475b826af28329b34dd0670f67734a4e38e4118316ee",
+        "artifact_bytes": 817998,
+        "artifact_sha256": "6a0a6b33f7edd3e44b3fe86b91a87f59f4b64a51295214b53cdf700416f596f6",
         "assembleDebugAndroidTest_exit_code": 0,
         "android_test_artifact_bytes": 67144,
         "android_test_artifact_sha256": "68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa",
@@ -9188,11 +9218,14 @@
         "command": ".\\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest"
       },
       "windows": {
-        "source_revision": "3417d70737018e0d73aaf7dc97789d20dbb95f38",
+        "source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38",
         "configuration": "Release x64",
         "exit_code": 0,
         "ctest_passed": 3,
         "ctest_total": 3,
+        "artifact": "build/windows-e2-06-movestat/Release/ZZT.exe",
+        "artifact_bytes": 140800,
+        "artifact_sha256": "0346c1ec3a912eee3b012ad730e4513134155389b963a4d6d034df1f42046bc9",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory build/windows-e2-06-movestat"
       }
     },
@@ -21850,6 +21883,124 @@
           }
         },
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md"
+      },
+      {
+        "id": "2026-12-02-e2-06-stat-inactive-slots",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "MoveStat fringe and RemoveStat on allocated inactive stat slots",
+        "evidence_class": "D+DP",
+        "result": "passed_repeat_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC001"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 10,
+        "cases_total": 10,
+        "checkpoints_matched": 10,
+        "checkpoints_total": 10,
+        "fields_matched": 909,
+        "fields_total": 909,
+        "ordered_cell_write_events_matched": 171,
+        "ordered_cell_write_events_total": 171,
+        "ordered_cell_write_fields_matched": 684,
+        "ordered_cell_write_fields_total": 684,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches_in_case": 0,
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.out",
+          "bytes": 2486,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "df20ebcf2717a699e5518b5eee2e16e3187e15c32e7883d07165e77e98afa1a9",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 271023,
+          "sha256": "0966c5bf377aa52167abffc26525078eff30a7560b8aad9d5b6c61489582d96c",
+          "fresh_production_instances_per_comparison": 1,
+          "retained": false
+        },
+        "production_resolution": [
+          "Changed zoo_stat_remove to retain only the declared physical Stats[0..151] bounds; StatCount does not bound the original Pascal routine."
+        ],
+        "source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+        "source_tree_sha": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+        "local_source_commit": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+        "local_source_tree": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+        "local_parent_commit": "069db20121a31361593df95303874f273dca895b",
+        "published_revision": "1f93022bd088ec0c1b3903daaf21f1642a5d8aa8",
+        "published_tree_sha": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+        "published_local_source_commit": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+        "published_local_source_tree": "bb5602a07d31d4b58d5d514225a16ec1837fcc44",
+        "remote_parent": "d1889cc20412c45bfe8be51f4ecfba2e52d89f4a",
+        "oracle_source_revision": "Reconstructed Pascal sources pinned by tools/compatibility/reference_source_hashes.sha256",
+        "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "direct_pascal_interventions": [
+          "WorldCreate/BoardCreate controlled setup",
+          "Explicit in-range Stats[1]/Stats[2] and tile initialization",
+          "VideoWriteText capture callback",
+          "Output capture; no original gameplay routine modified"
+        ],
+        "toolchain": {
+          "turbo_pascal": "5.5 (TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909)",
+          "dosbox_x_file_version": "2022.09.0 (SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6)",
+          "android_ndk": "27.2.12479018; Gradle 8.11.1",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "windows": "MSVC 19.44.35215; Windows SDK 10.0.26100.0"
+        },
+        "commands": [
+          "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1 -BuildDirectory build/windows-e2-06-movestat",
+          ".\\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest"
+        ],
+        "platform_builds": {
+          "windows": {
+            "configuration": "Release x64",
+            "build_exit_code": 0,
+            "ctest_passed": 3,
+            "ctest_total": 3
+          },
+          "android": {
+            "assembleDebug_exit_code": 0,
+            "assembleDebugAndroidTest_exit_code": 0,
+            "device_tested": false,
+            "debug_apk_bytes": 1063758,
+            "debug_apk_sha256": "0daad66f9541c861f2a6475b826af28329b34dd0670f67734a4e38e4118316ee",
+            "android_test_apk_bytes": 67144,
+            "android_test_apk_sha256": "68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa"
+          }
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md",
+        "direct_pascal_probe": "Expanded the existing STATMOVE.PAS capture with original GAME.PAS::RemoveStat(2); only controlled WorldCreate/BoardCreate setup and VideoWriteText/output capture are used.",
+        "legacy_guard_reproduction": {
+          "source_revision": "069db20121a31361593df95303874f273dca895b",
+          "fields_emitted": 905,
+          "pascal_fields": 909,
+          "first_difference_zero_based": 885,
+          "field": "inactive RemoveStat 1 stat count",
+          "pascal": 0,
+          "production": 1
+        },
+        "publication_verified_through_github_integration": true,
+        "publication_method": "GitHub integration create-blob/create-tree/create-commit and fast-forward main update",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StatMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "remaining_limitation": "One controlled inactive slot with DataLen=0 is verified. Other RemoveStat allocation histories and the rest of E2-06 remain open."
       }
     ],
     "clean_verification_runs": [
@@ -22064,7 +22215,8 @@
       "2026-12-02 E2-01/E2-07: reconciled all 11 frozen INPUT/KEYS routine records with the existing source-scope map. Ten BIOS/device/configuration/wait routines are explicit S-only platform-input adapters; mixed InputUpdate is mapped to the shared queued-key implementation and its existing 256-length/512-transition D/DP matrix (3584/3584 fields). Routine inventory audit passed 326/326 declaration sites; 141 mappings/scope decisions remain. No new Pascal session, differential, acceptance ID, or blocker closure.",
       "2026-12-02 E2-06: fixed and verified the original non-null zero-length stat Data alias across BoardClose, BoardOpen, AddStat cloning, and reopen. Two fresh compiled-Pascal captures repeated byte-identically; production matched 21/21 normalized fields; serializer and runtime suites passed. Android debug and Android test APK builds passed, and Windows Release x64 plus CTest passed 3/3 on the same code. E2-06-AC001 remains partial; no clean-suite, E2-10 fixture, or blocker-closure credit. Local df49eee is published as bb577a2 on the new kerryhigh/zzt-port repository with the exact tree.",
       "2026-12-02 E2-06: expanded the zero-length Data alias probe through three actual BoardChange calls between two boards. Two fresh Pascal captures were identical; production matched 35/35 fields across seven checkpoints; serializer and runtime suites passed. The alias survived board 1 -> 0 -> 1 -> 0. E2-06-AC001 remains partial, with no new acceptance case, clean-suite, E2-10 fixture, or blocker closure. Local probe commit cf99d26 is published as 99546f7 in kerryhigh/zzt-port.",
-      "2026-12-02 E2-06: extended the existing MoveStat direct-Pascal differential to allocated inactive stat indices 2 and 151 with StatCount=1 and the declared tile-array fringe. Two fresh DOSBox-X captures were byte-identical; production matched 881/881 fields across nine MoveStat scenes and all 170 ordered draw writes. D/DP exposed and fixed the StatCount-based stat rejection, visible-playfield-only drawing bound, and signed coordinate versus Pascal byte wrapping. Runtime suite passed; Windows Release x64 build/CTest passed 3/3; Android debug and test APK builds passed. AC001 remains partial; no E2-10, clean-suite, or blocker-closure credit."
+      "2026-12-02 E2-06: extended the existing MoveStat direct-Pascal differential to allocated inactive stat indices 2 and 151 with StatCount=1 and the declared tile-array fringe. Two fresh DOSBox-X captures were byte-identical; production matched 881/881 fields across nine MoveStat scenes and all 170 ordered draw writes. D/DP exposed and fixed the StatCount-based stat rejection, visible-playfield-only drawing bound, and signed coordinate versus Pascal byte wrapping. Runtime suite passed; Windows Release x64 build/CTest passed 3/3; Android debug and test APK builds passed. AC001 remains partial; no E2-10, clean-suite, or blocker-closure credit.",
+      "2026-12-02 E2-06: extended STATMOVE.PAS to call original RemoveStat on allocated inactive Stats[2] with StatCount=1. The legacy guard reproduced the first divergence at field 885 (Pascal count 0, production 1); the corrected physical-array guard matched 909/909 fields across ten scenes and 171 ordered cell writes. Two Pascal captures were byte-identical and the runtime suite passed. Windows Release x64/CTest passed 3/3 and Android debug/test APK builds passed. AC001 and E2-06 remain partial; no E2-10 or clean-suite credit."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

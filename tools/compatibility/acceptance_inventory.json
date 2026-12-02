@@ -2191,10 +2191,12 @@
         "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.md",
         "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-alias.out",
         "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.md",
-        "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.out"
+        "tools/compatibility/evidence/2026-12-02-e2-06-board-zero-close-boardchange.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.out",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.md"
       ],
       "oracle_output": null,
-      "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: the existing BoardPrepare probe was expanded with a zero-length script alias cleanup through the actual caller; the surviving script byte and replacement allocation matched production after two repeatable Pascal sessions (67/67 fields; runtime exit 0). Other E2-06 allocation/free histories and editor/cleanup paths remain open.",
+      "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: the existing BoardPrepare probe was expanded with a zero-length script alias cleanup through the actual caller; the surviving script byte and replacement allocation matched production after two repeatable Pascal sessions (67/67 fields; runtime exit 0). Other E2-06 allocation/free histories and editor/cleanup paths remain open. Supplemental D/DP also verifies RemoveStat on allocated inactive slot 2 with StatCount=1: the legacy guard diverges; the physical-array guard matches the direct Pascal trace. AC001 remains partial.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -2886,6 +2888,41 @@
           "published_tree_sha": "14d0991febff29cf14d846af46c2d2c8edd24775",
           "reference_game_pas_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
           "reference_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+        },
+        {
+          "id": "2026-12-02-e2-06-stat-inactive-slots",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::RemoveStat",
+            "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::TBoard.Stats"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/STATMOVE.PAS",
+            "tools/pascal-compat/compare-stat-move.js",
+            "tools/pascal-compat/verify.ps1 -StatMoveOnly",
+            "tools/runtime-compat/oop_movement.c",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.out",
+            "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.md"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.out",
+            "bytes": 2486,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "df20ebcf2717a699e5518b5eee2e16e3187e15c32e7883d07165e77e98afa1a9",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "acceptance_case_status": "partial",
+          "verification_result": "Two byte-identical direct Pascal sessions; corrected D/DP comparison matched 909/909 fields across ten scenes and 171 cell writes; runtime suite exit 0. The old StatCount guard first diverged at field 885 (Pascal count 0, production 1).",
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": false,
+          "blocker_closed": false
         }
       ],
       "supplemental_oracle_outputs": [
@@ -2936,6 +2973,16 @@
           "raw_record_separator": "0D 0A",
           "line_endings": "DOS CRLF",
           "sha256": "BB7F731CB54CA484B644D0D4A8CC0470A2B7B1C264274574EC7FC81385D06CF2",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots.out",
+          "bytes": 2486,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "df20ebcf2717a699e5518b5eee2e16e3187e15c32e7883d07165e77e98afa1a9",
           "repeat_sessions": 2,
           "repeat_output_identical": true
         }
