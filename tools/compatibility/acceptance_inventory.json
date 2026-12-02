@@ -2176,10 +2176,16 @@
         "tools/pascal-compat/compare-bind-world-unload-multi.js",
         "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
         "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
-        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments."
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::WorldLoad/WorldUnload; OOP.PAS::OopExecute #BIND; GameTitleLoop caller assignments.",
+        "tools/pascal-compat/STATPREP.PAS",
+        "tools/pascal-compat/compare-stat-prepare.js",
+        "tools/pascal-compat/verify.ps1 -BoardPrepareOnly",
+        "tools/runtime-compat/oop_movement.c::run_oop_board_prepare_capture_checks",
+        "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out"
       ],
       "oracle_output": null,
-      "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open.",
+      "verification_result": "Partial D/DP coverage includes the AddStat/#BIND allocation and selector traces, one object-stat MoveStat route, and three player MoveStat redraw branches (777/777 fields, including 164 ordered cell writes). The player cases cover adjacent dark-board torch redraw, clipped non-adjacent DrawPlayerSurroundings at board edges, and ordinary lit movement. Other required allocation/free histories, AddStat/RemoveStat variants, board preparation/cleanup, and other MoveStat callers remain incomplete; AC001 remains partial. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: the existing BoardPrepare probe was expanded with a zero-length script alias cleanup through the actual caller; the surviving script byte and replacement allocation matched production after two repeatable Pascal sessions (67/67 fields; runtime exit 0). Other E2-06 allocation/free histories and editor/cleanup paths remain open.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -2591,6 +2597,62 @@
           },
           "verification_result": "The direct Pascal/production probe first exposed a zero-length RemoveStat free mismatch (3/43 fields); production was corrected to match GAME.PAS FreeMem scoping. Two fresh Pascal captures were byte-identical, both removal orders match 43/43 fields, and the runtime suite passes. Existing positive-length removal and allocator-tail regressions pass 78/78 and 294/294 fields respectively. All associated acceptance cases remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
           "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md"
+        },
+        {
+          "id": "2026-12-02-e2-06-board-prepare-alias",
+          "date": "2026-12-02",
+          "evidence_class": "D+DP",
+          "source_location": [
+            "third_party/reconstruction-of-zzt/SRC/GAME.PAS::AddStat,RemoveStat,BoardPrepareTileForPlacement"
+          ],
+          "production_implementation": [
+            "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add,zoo_stat_remove,zoo_board_prepare_tile_for_placement,zoo_board_data_heap_alloc,zoo_board_data_heap_release"
+          ],
+          "test_fixture": [
+            "tools/pascal-compat/STATPREP.PAS",
+            "tools/pascal-compat/compare-stat-prepare.js",
+            "tools/pascal-compat/verify.ps1 -BoardPrepareOnly",
+            "tools/runtime-compat/oop_movement.c::run_oop_board_prepare_capture_checks",
+            "tools/runtime-compat/verify.ps1",
+            "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.md",
+            "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out"
+          ],
+          "oracle_output": {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out",
+            "bytes": 172,
+            "line_count": 1,
+            "raw_record_separator": "0D 0A",
+            "line_endings": "DOS CRLF",
+            "sha256": "E935D947480AD58213310D679DC696B14C7B65FBF23D6C0D673440341171A8A0",
+            "repeat_sessions": 2,
+            "repeat_output_identical": true
+          },
+          "direct_pascal_interventions": [
+            "Each fresh process calls New(IoTmpBuf), installs VideoWriteText := CaptureWrite, and calls WorldCreate.",
+            "The probe explicitly sets up zero-length and one-byte AddStat templates and verifies the source-derived Data alias before invoking the unmodified BoardPrepareTileForPlacement.",
+            "The second allocation observes script bytes and pointer relationships only; no numeric host pointer is captured.",
+            "No reconstructed Pascal gameplay routine or behavior was modified."
+          ],
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 268494,
+            "sha256": "2252320C5C28D05F6B21EBBA331BBFDCCF0F8804C5D6D83CB5F4C9649D7255D4",
+            "retained": false
+          },
+          "production_verification": {
+            "cases_matched": 5,
+            "cases_total": 5,
+            "fields_matched": 67,
+            "fields_total": 67,
+            "direct_differential_comparisons": 1,
+            "runtime_suite_exit_code": 0,
+            "unexplained_mismatches": 0,
+            "clean_suite_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closed": false
+          },
+          "verification_result": "The original BoardPrepareTileForPlacement removed a zero-length stat sharing Data with a positive-length stat; a subsequent AddStat retained the original Q byte and used separate storage for R. Two fresh Pascal captures repeated byte-identically. Five scene calls matched production on 67/67 fields; runtime suite exit 0. Initial production harness setup was corrected before this successful comparison and is not a compatibility discrepancy. AC001 remains partial; no clean-suite, E2-10, or blocker-closure credit.",
+          "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.md"
         }
       ],
       "supplemental_oracle_outputs": [

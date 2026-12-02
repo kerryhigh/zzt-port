@@ -20,6 +20,6 @@ Exit code: **0**. The focused runner compiled the untouched reconstructed engine
 - Borland Turbo Pascal 5.5 `TPC.EXE` SHA-256 `3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909`; `TURBO.TPL` SHA-256 `98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949`.
 - DOSBox-X file version `2022.09.0`; executable SHA-256 `B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6`.
 - Node.js `v22.19.0`; Python `3.13.7`; Clang `18.0.3`.
+- Generated production module: `build/runtime-compatibility/oop_movement.wasm`, 268,494 bytes, SHA-256 `2252320C5C28D05F6B21EBBA331BBFDCCF0F8804C5D6D83CB5F4C9649D7255D4` (local ignored build artifact).
 - Capture: [`2026-12-02-e2-06-board-prepare-alias.out`](2026-12-02-e2-06-board-prepare-alias.out), 172 bytes; two session files were byte-identical.
-- Production module `build/runtime-compatibility/oop_movement.wasm` was generated locally by the focused verifier and is an ignored build artifact.
-- Tested implementation base was local commit `dbc20256ba62a8de33a6a6d14686e4299fbe6ef1`; this supplemental probe and harness change are recorded in the following implementation checkpoint.
+- Tested implementation commit `758597c854de8349f7f8046467fb3d280abadaea`, tree `19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49`, parent `dbc20256ba62a8de33a6a6d14686e4299fbe6ef1`; published through the connected GitHub integration as [`97905f216ce20b70d30065ace96c40b1b7b4ccb8`](https://github.com/kerryhigh/zzt-port/commit/97905f216ce20b70d30065ace96c40b1b7b4ccb8) with the exact tree and remote parent `e6a4e173c27a3f6b987d882eb36cc5ba2d898d24`.

@@ -7199,7 +7199,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
+    "published_revision": "97905f216ce20b70d30065ace96c40b1b7b4ccb8",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -7831,160 +7831,92 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "id": "2026-12-02-e2-06-bind-zero-remove",
+      "id": "2026-12-02-e2-06-board-prepare-alias",
       "date": "2026-12-02",
       "blocker": "E2-06",
-      "routine": "RemoveStat zero-length DataLen and aliased script storage in both deletion orders",
+      "routine": "BoardPrepareTileForPlacement zero-length alias removal and script lifetime after replacement allocation",
       "evidence_class": "D+DP",
-      "result": "passed_after_direct_pascal_production_mismatch_fix",
+      "result": "passed_direct_compiled_pascal_production_differential",
       "related_acceptance_cases": [
-        "E2-06-AC001",
-        "E2-06-AC002",
-        "E2-06-AC003",
-        "E2-06-AC004"
+        "E2-06-AC001"
       ],
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
-      "direct_pascal_probes_added": 1,
+      "direct_pascal_probes_added": 0,
+      "direct_pascal_probe": "Extended the existing STATPREP.PAS probe from four to five controlled scenes. Original GAME.PAS AddStat creates a zero-length object and a following one-byte script with an aliased Data pointer; original BoardPrepareTileForPlacement removes the zero-length object and a replacement AddStat follows. Only setup, VideoWriteText draw counting, normalized pointer-equality capture, and output capture are instrumented.",
+      "direct_pascal_interventions": [
+        "Each fresh process calls New(IoTmpBuf), installs VideoWriteText := CaptureWrite, and calls WorldCreate.",
+        "The probe explicitly sets up zero-length and one-byte AddStat templates and verifies the source-derived Data alias before invoking the unmodified BoardPrepareTileForPlacement.",
+        "The second allocation observes script bytes and pointer relationships only; no numeric host pointer is captured.",
+        "No reconstructed Pascal gameplay routine or behavior was modified."
+      ],
       "repeat_capture_identical": true,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
       "differential_exit_code": 0,
-      "cases_matched": 2,
-      "cases_total": 2,
-      "fields_matched": 43,
-      "fields_total": 43,
+      "cases_matched": 5,
+      "cases_total": 5,
+      "fields_matched": 67,
+      "fields_total": 67,
+      "fields_per_comparison": 67,
+      "snapshots": [
+        "Player/stat-0 refusal with unconditional redraw",
+        "Object/stat removal with under-tile restoration and follower/leader/current-tick update",
+        "Non-stat solid clearing with retained color byte",
+        "Placeable-on-top water preservation",
+        "Zero-length object removal through BoardPrepareTileForPlacement, preserving the aliased positive-length script through replacement allocation"
+      ],
+      "captured_fields": [
+        "Placement result, stat counts/order, current stat tick, target tile element/color, and draw callbacks",
+        "Surviving and replacement stat coordinates, script lengths and bytes, and normalized pointer-alias relationships before and after replacement allocation"
+      ],
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
-      "unexplained_mismatches_in_case": 0,
-      "pre_fix_mismatch": {
-        "fields": 3,
-        "first_divergence": "After positive-length-first removal, next replacement alias: Pascal 0, production 1.",
-        "additional_fields": [
-          "surviving script byte",
-          "later replacement alias"
-        ]
-      },
-      "production_resolution": "In the Pascal source, RemoveStat performs both alias scanning and FreeMem only when DataLen <> 0. zoo_stat_remove now preserves that scoping, so a zero-length stat does not release the aliased block.",
-      "direct_pascal_interventions": [
-        "New(IoTmpBuf), WorldCreate, and BoardCreate in each fresh Pascal process.",
-        "Explicit zero-length and one-byte stat templates create the observed alias; the probe checks equality but records no numeric host address.",
-        "The Z and P removal-order scenarios run in each fresh direct-Pascal session.",
-        "VideoWriteText := QuietWrite suppresses DOS display output; original GAME.PAS gameplay routines remain untouched."
-      ],
+      "unexplained_mismatches": 0,
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "blocker_closed": false,
+      "harness_setup_adjustment": "The first production harness attempt stopped at its setup guard because reset_movement_state begins with stat_count=1. The fixture now sets stat_count=0 before controlled AddStat calls. This was a harness setup failure, not a Pascal/production differential result; the subsequent focused run passed.",
       "toolchain": {
         "turbo_pascal": "Borland Turbo Pascal 5.5",
         "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
         "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
         "dosbox_x_file_version": "2022.09.0",
         "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018; Clang 18.0.3",
         "node": "v22.19.0",
-        "python": "3.13.7",
-        "clang": "18.0.3"
+        "python": "3.13.7"
       },
-      "oracle_source_revision": "Untouched reconstructed GAME.PAS; SHA-256 38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596; source manifest tools/compatibility/reference_source_hashes.sha256.",
-      "oracle_output": {
-        "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.out",
-        "bytes": 226,
-        "line_count": 4,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardPrepareOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+      "oracle_source_revision": "Untouched reconstructed GAME.PAS; SHA-256 38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596; full manifest tools/compatibility/reference_source_hashes.sha256.",
+      "source_revision": "758597c854de8349f7f8046467fb3d280abadaea",
+      "source_tree_sha": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
+      "local_source_commit": "758597c854de8349f7f8046467fb3d280abadaea",
+      "local_source_tree": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
+      "published_revision": "97905f216ce20b70d30065ace96c40b1b7b4ccb8",
+      "published_source_tree": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
+      "remote_parent": "e6a4e173c27a3f6b987d882eb36cc5ba2d898d24",
+      "publication_verified_through_github_integration": true,
+      "publication_method": "Connected GitHub integration fast-forwarded kerryhigh/zzt-port main from e6a4e173c27a3f6b987d882eb36cc5ba2d898d24 to 97905f216ce20b70d30065ace96c40b1b7b4ccb8 with force=false. Remote tree exactly matches the local tree; all six changed files were fetched through the integration and their blob SHAs matched.",
+      "pascal_capture": {
+        "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out",
+        "bytes": 172,
+        "line_count": 1,
         "raw_record_separator": "0D 0A",
         "line_endings": "DOS CRLF",
-        "sha256": "BEB505EF86871B63DDD032BB4CA6D7336F6B08B1D8951E829DE9BEEEC17C32BF",
+        "sha256": "E935D947480AD58213310D679DC696B14C7B65FBF23D6C0D673440341171A8A0",
         "repeat_sessions": 2,
-        "repeat_output_identical": true,
-        "rows": [
-          "ZERO",
-          "POSITIVE",
-          "ZERO",
-          "POSITIVE"
-        ]
+        "repeat_output_identical": true
       },
       "production_capture": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
-        "bytes": 267197,
-        "sha256": "EDCC5E90482B09245102117D45AF5EED96D783DB4BA56586AEB8FF680F05B3B5",
+        "bytes": 268494,
+        "sha256": "2252320C5C28D05F6B21EBBA331BBFDCCF0F8804C5D6D83CB5F4C9649D7255D4",
         "retained": false
       },
-      "tested_source_revision": "local worktree based on 713409dcd5694ab9b35a63e4fb3248ce9943dbbe",
-      "tested_source_payload_sha256": "057056dcc98c9ef989cbd4ff393e815c2c9d9aa983512b11e4f45282f87b243f",
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindZeroRemoveOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
-      "regression_runs": [
-        {
-          "command": "-BindRemoveOnly",
-          "fields_matched": 78,
-          "fields_total": 78,
-          "exit_code": 0
-        },
-        {
-          "command": "-BindTailOnly",
-          "allocation_scenarios_per_trace": 49,
-          "fields_matched": 294,
-          "fields_total": 294,
-          "exit_code": 0
-        }
-      ],
-      "clean_suite_credit": false,
-      "integrated_fixture_credit": false,
-      "blocker_closed": false,
-      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-bind-zero-remove.md",
-      "status": "both zero-length stat removal orders pass 43/43 fields after the fix; E2-06-AC001-AC004 remain partial",
-      "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
-      "platform_builds": {
-        "android": {
-          "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
-          "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat assembleDebug",
-          "exit_code": 0,
-          "actionable_tasks": 38,
-          "executed_tasks": 7,
-          "up_to_date_tasks": 31,
-          "native_abis": [
-            "arm64-v8a",
-            "x86_64"
-          ],
-          "gradle": "8.11.1",
-          "ndk": "27.2.12479018",
-          "device_tested": false,
-          "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-          "artifact_bytes": 816558,
-          "artifact_sha256": "69C6DD6237353AC2A9DB46561C3B67325AA6201C411D48C95D5BF8DA06C8F2EF",
-          "non_fatal_warnings": [
-            "Android metrics settings file was not writable.",
-            "Installed SDK processing tools reported an SDK XML version mismatch.",
-            "Clang reported the existing unused old_board variable in zoo_game.c."
-          ]
-        },
-        "windows": {
-          "source_revision": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
-          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
-          "exit_code": 0,
-          "configuration": "Release x64",
-          "compiler": "Visual Studio 2022 MSBuild 17.14.19",
-          "ctest_passed": 3,
-          "ctest_total": 3,
-          "tests": [
-            "win32_engine_io_and_80x25",
-            "sharp_bilinear_integer_and_fractional",
-            "win32_pcm_pascal_drum_timing"
-          ],
-          "artifact": "build/windows-stage1/Release/ZZT.exe",
-          "artifact_bytes": 140288,
-          "artifact_sha256": "F70C57F721AD885F963769AC1FBF1885203230A49E7F8E12F5E496E45A9CA812",
-          "non_fatal_warnings": [
-            "MSVC reported existing int16_t-to-uint8_t narrowing conversions in zoo_game.c."
-          ]
-        }
-      },
-      "source_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
-      "local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
-      "local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
-      "published_revision": "e5eaa1890ee48e4259ff66a71481b56336f44211",
-      "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
-      "published_local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
-      "published_local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
-      "publication_method": "Connected GitHub integration created the matching tree and fast-forwarded kerryhigh/zzt-port main with expected head 199a1037f1757408e10b692044f9c14d9ef13ffd; remote commit e5eaa1890ee48e4259ff66a71481b56336f44211 reads back with tree e02aeb1a5671596893b37afd3ba589c9989bbbdf and parent 199a1037f1757408e10b692044f9c14d9ef13ffd.",
-      "remote_parent": "199a1037f1757408e10b692044f9c14d9ef13ffd",
-      "publication_verified_through_github_integration": true
+      "remaining_limitation": "This verifies five BoardPrepareTileForPlacement scene calls only. Other stat allocator/free histories, board cleanup, other placement callers, complete editor behavior, and the remaining E2-06 matrix stay open. No full clean suite, E2-10 fixture, platform build, or device test was run.",
+      "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.md"
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -21554,6 +21486,94 @@
         "publication_method": "Connected GitHub integration created the matching tree and fast-forwarded kerryhigh/zzt-port main with expected head 199a1037f1757408e10b692044f9c14d9ef13ffd; remote commit e5eaa1890ee48e4259ff66a71481b56336f44211 reads back with tree e02aeb1a5671596893b37afd3ba589c9989bbbdf and parent 199a1037f1757408e10b692044f9c14d9ef13ffd.",
         "remote_parent": "199a1037f1757408e10b692044f9c14d9ef13ffd",
         "publication_verified_through_github_integration": true
+      },
+      {
+        "id": "2026-12-02-e2-06-board-prepare-alias",
+        "date": "2026-12-02",
+        "blocker": "E2-06",
+        "routine": "BoardPrepareTileForPlacement zero-length alias removal and script lifetime after replacement allocation",
+        "evidence_class": "D+DP",
+        "result": "passed_direct_compiled_pascal_production_differential",
+        "related_acceptance_cases": [
+          "E2-06-AC001"
+        ],
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_probe": "Extended the existing STATPREP.PAS probe from four to five controlled scenes. Original GAME.PAS AddStat creates a zero-length object and a following one-byte script with an aliased Data pointer; original BoardPrepareTileForPlacement removes the zero-length object and a replacement AddStat follows. Only setup, VideoWriteText draw counting, normalized pointer-equality capture, and output capture are instrumented.",
+        "direct_pascal_interventions": [
+          "Each fresh process calls New(IoTmpBuf), installs VideoWriteText := CaptureWrite, and calls WorldCreate.",
+          "The probe explicitly sets up zero-length and one-byte AddStat templates and verifies the source-derived Data alias before invoking the unmodified BoardPrepareTileForPlacement.",
+          "The second allocation observes script bytes and pointer relationships only; no numeric host pointer is captured.",
+          "No reconstructed Pascal gameplay routine or behavior was modified."
+        ],
+        "repeat_capture_identical": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 67,
+        "fields_total": 67,
+        "fields_per_comparison": 67,
+        "snapshots": [
+          "Player/stat-0 refusal with unconditional redraw",
+          "Object/stat removal with under-tile restoration and follower/leader/current-tick update",
+          "Non-stat solid clearing with retained color byte",
+          "Placeable-on-top water preservation",
+          "Zero-length object removal through BoardPrepareTileForPlacement, preserving the aliased positive-length script through replacement allocation"
+        ],
+        "captured_fields": [
+          "Placement result, stat counts/order, current stat tick, target tile element/color, and draw callbacks",
+          "Surviving and replacement stat coordinates, script lengths and bytes, and normalized pointer-alias relationships before and after replacement allocation"
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches": 0,
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closed": false,
+        "harness_setup_adjustment": "The first production harness attempt stopped at its setup guard because reset_movement_state begins with stat_count=1. The fixture now sets stat_count=0 before controlled AddStat calls. This was a harness setup failure, not a Pascal/production differential result; the subsequent focused run passed.",
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "turbo_tpl_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018; Clang 18.0.3",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardPrepareOnly -PascalToolchain 'build/pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+        "oracle_source_revision": "Untouched reconstructed GAME.PAS; SHA-256 38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596; full manifest tools/compatibility/reference_source_hashes.sha256.",
+        "source_revision": "758597c854de8349f7f8046467fb3d280abadaea",
+        "source_tree_sha": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
+        "local_source_commit": "758597c854de8349f7f8046467fb3d280abadaea",
+        "local_source_tree": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
+        "published_revision": "97905f216ce20b70d30065ace96c40b1b7b4ccb8",
+        "published_source_tree": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
+        "remote_parent": "e6a4e173c27a3f6b987d882eb36cc5ba2d898d24",
+        "publication_verified_through_github_integration": true,
+        "publication_method": "Connected GitHub integration fast-forwarded kerryhigh/zzt-port main from e6a4e173c27a3f6b987d882eb36cc5ba2d898d24 to 97905f216ce20b70d30065ace96c40b1b7b4ccb8 with force=false. Remote tree exactly matches the local tree; all six changed files were fetched through the integration and their blob SHAs matched.",
+        "pascal_capture": {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out",
+          "bytes": 172,
+          "line_count": 1,
+          "raw_record_separator": "0D 0A",
+          "line_endings": "DOS CRLF",
+          "sha256": "E935D947480AD58213310D679DC696B14C7B65FBF23D6C0D673440341171A8A0",
+          "repeat_sessions": 2,
+          "repeat_output_identical": true
+        },
+        "production_capture": {
+          "path": "build/runtime-compatibility/oop_movement.wasm",
+          "bytes": 268494,
+          "sha256": "2252320C5C28D05F6B21EBBA331BBFDCCF0F8804C5D6D83CB5F4C9649D7255D4",
+          "retained": false
+        },
+        "remaining_limitation": "This verifies five BoardPrepareTileForPlacement scene calls only. Other stat allocator/free histories, board cleanup, other placement callers, complete editor behavior, and the remaining E2-06 matrix stay open. No full clean suite, E2-10 fixture, platform build, or device test was run.",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.md"
       }
     ],
     "clean_verification_runs": [
@@ -21762,7 +21782,8 @@
       "2026-12-02 E2-03/E2-06 multi-board WorldLoad: the focused Pascal differential exposed a caller-owned ReturnBoardId mismatch (Pascal 0, production 1); production now preserves the field and callers use the source-defined save/title routes. Two fresh Pascal captures match production on 69/69 fields; runtime and serializer suites pass; Android assembleDebug and Windows CTest 3/3 pass. Local 6239f20 was published to kerryhigh/zzt-port as dbb8092 with the exact tree. E2-03-AC001 and E2-06-AC001-AC004 remain partial; no clean-suite, E2-10, or blocker-closure credit. See [evidence](tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md).",
       "2026-12-02 E2-06: added supplemental inactive-board serialized #BIND alias/WorldUnload differential. Two direct Pascal captures and fixtures repeat byte-identically; production matches 42/42 fields, including caller-owned ReturnBoardId. Focused runtime suite passes; no acceptance cases closed, no clean-suite/E2-10 credit. The initial harness offset error was corrected before the successful differential.",
       "2026-12-02 E2-06: reran the existing BINDTAIL matrix from two fresh Pascal sessions and two production instances. All 49 scenarios per trace and 294/294 relationship/follow-up fields matched. The no-reusable-block N0 case is 1 1 7 on both sides. Runtime compatibility suite passed. This confirms existing D/DP evidence; it adds no acceptance case, clean-suite, E2-10 fixture, or blocker-closure credit.",
-      "2026-12-02 E2-06: direct Pascal/production testing found and fixed zero-length RemoveStat releasing an aliased script block. Both removal orders now match 43/43 fields across two repeatable Pascal sessions; runtime, existing 78/78 stat-removal, and 49-scenario-per-trace allocator-tail regressions pass. AC001-AC004 remain partial; no clean-suite or E2-10 credit. Android assembleDebug and Windows Release x64 rebuilt successfully; Windows CTest passed 3/3, with no Android device test. Local commit cef2718 is published as e5eaa18 on zzt-port with the exact tree."
+      "2026-12-02 E2-06: direct Pascal/production testing found and fixed zero-length RemoveStat releasing an aliased script block. Both removal orders now match 43/43 fields across two repeatable Pascal sessions; runtime, existing 78/78 stat-removal, and 49-scenario-per-trace allocator-tail regressions pass. AC001-AC004 remain partial; no clean-suite or E2-10 credit. Android assembleDebug and Windows Release x64 rebuilt successfully; Windows CTest passed 3/3, with no Android device test. Local commit cef2718 is published as e5eaa18 on zzt-port with the exact tree.",
+      "2026-12-02 E2-06: extended the existing BoardPrepareTileForPlacement probe with zero-length stat cleanup through the real caller and a replacement AddStat. Two direct Pascal captures repeated byte-identically; five scene calls matched production on 67/67 fields and the focused runtime suite exited 0. The initial production harness setup guard was corrected before the passing comparison; no compatibility mismatch was counted. E2-06-AC001 remains partial; no new acceptance ID, clean-suite, E2-10, or blocker-closure credit. Local commit 758597c was published as 97905f2 on kerryhigh/zzt-port with the exact tree; all six changed files read back through the GitHub integration."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -23325,8 +23346,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
-    "remote_parent": "199a1037f1757408e10b692044f9c14d9ef13ffd",
+    "published_tree_sha": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
+    "remote_parent": "e6a4e173c27a3f6b987d882eb36cc5ba2d898d24",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -23480,8 +23501,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "cef2718ff72ce9f73850f26adb67d6797ef6abb3",
-    "publication_method": "Connected GitHub integration created the matching tree and fast-forwarded kerryhigh/zzt-port main with expected head 199a1037f1757408e10b692044f9c14d9ef13ffd; remote commit e5eaa1890ee48e4259ff66a71481b56336f44211 reads back with tree e02aeb1a5671596893b37afd3ba589c9989bbbdf and parent 199a1037f1757408e10b692044f9c14d9ef13ffd.",
+    "published_local_source_commit": "758597c854de8349f7f8046467fb3d280abadaea",
+    "publication_method": "Connected GitHub integration fast-forwarded kerryhigh/zzt-port main from e6a4e173c27a3f6b987d882eb36cc5ba2d898d24 to 97905f216ce20b70d30065ace96c40b1b7b4ccb8 with force=false. Remote tree exactly matches the local tree; all six changed files were fetched through the integration and their blob SHAs matched.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -24614,7 +24635,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "e02aeb1a5671596893b37afd3ba589c9989bbbdf",
+    "published_local_source_tree": "19d4c6ec4b34ef8a4f1e02cbdff7715b60be5c49",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
