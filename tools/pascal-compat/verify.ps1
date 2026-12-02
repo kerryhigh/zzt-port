@@ -55,6 +55,7 @@ param(
     [switch]$BindFitOnly,
     [switch]$BindRepeatOnly,
     [switch]$BindWindowOnly,
+    [switch]$BindWindowLifetimeOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
     [switch]$StatBoardChangeOnly,
@@ -113,6 +114,7 @@ if ($BindRemoveOnly) { $stageName = 'pascal-compat-bind-remove' }
 if ($BindFitOnly) { $stageName = 'pascal-compat-bind-fit' }
 if ($BindRepeatOnly) { $stageName = 'pascal-compat-bind-repeat' }
 if ($BindWindowOnly) { $stageName = 'pascal-compat-bind-window' }
+if ($BindWindowLifetimeOnly) { $stageName = 'pascal-compat-bind-window-lifetime' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
@@ -2818,6 +2820,60 @@ if ($BindWindowOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal, runtime, and D/DP #BIND/TextWindow 50/51-byte allocation comparison passed.'
+    return
+}
+
+if ($BindWindowLifetimeOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDWLF.PAS') -Destination (Join-Path $stageRoot 'BINDWLF.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for #BIND/TextWindow reverse-free and AddStat alias reuse.'
+    Invoke-DosboxSession 'BINDWLF-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Invoke-DosboxSession 'BINDWLF-COMPILE' @('TPC.EXE /EBIN /UBIN BINDWLF.PAS > BINDWLF.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BINDWLF.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BINDWLF compilation reported an error. See $compileLogPath."
+    }
+
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BINDWLF-DP-$sessionIndex" @('BIN\BINDWLF.EXE 50', 'BIN\BINDWLF.EXE 51')
+        $sessionRows = [Collections.Generic.List[string]]::new()
+        foreach ($caseIndex in 0..1) {
+            $lineSize = 50 + $caseIndex
+            $capturePath = Join-Path $stageRoot ('BWL{0}.OUT' -f $lineSize)
+            if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+                throw "Direct Pascal BINDWLF session $sessionIndex, size $lineSize, did not write its output."
+            }
+            $captureRows = [IO.File]::ReadAllLines($capturePath)
+            if ($captureRows.Count -ne 1) {
+                throw "Direct Pascal BINDWLF session $sessionIndex, size $lineSize, produced $($captureRows.Count) rows instead of one."
+            }
+            $sessionRows.Add($captureRows[0])
+        }
+        [IO.File]::WriteAllLines((Join-Path $stageRoot "BINDWLF$sessionIndex.OUT"), $sessionRows, [Text.Encoding]::ASCII)
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDWLF1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDWLF2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal BINDWLF sessions did not produce byte-identical output.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-bind-window-lifetime.js' `
+            (Join-Path $stageRoot 'BINDWLF1.OUT') `
+            (Join-Path $stageRoot 'BINDWLF2.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production #BIND/TextWindow lifetime comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused direct Pascal repeat, runtime, and D/DP reverse-free/AddStat lifetime comparison passed.'
     return
 }
 

@@ -409,6 +409,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_oop_stat_board_change_capture_checks', '-Wl,--export=oop_stat_board_change_output_ptr', '-Wl,--export=oop_stat_board_change_output_count',
 	'-Wl,--export=run_oop_board_prepare_capture_checks', '-Wl,--export=oop_board_prepare_output_ptr',
 	'-Wl,--export=run_oop_bind_text_window_reuse_checks', '-Wl,--export=oop_bind_text_window_reuse_output_ptr',
+	'-Wl,--export=run_oop_bind_window_lifetime_checks', '-Wl,--export=oop_bind_window_lifetime_output_ptr',
     '-Wl,--export=run_slime_tick_capture_checks', '-Wl,--export=slime_tick_output_ptr',
     '-Wl,--export=run_bullet_tick_capture_checks', '-Wl,--export=bullet_tick_output_ptr',
     '-Wl,--export=run_bomb_tick_capture_checks', '-Wl,--export=bomb_tick_output_ptr',

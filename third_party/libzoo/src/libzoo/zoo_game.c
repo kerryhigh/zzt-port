@@ -127,12 +127,13 @@ char *zoo_board_data_heap_alloc(zoo_board *board, uint32_t size, uint32_t *offse
 		*offset = board->data_heap_used;
 		return board->data_heap + *offset;
 	}
+	// Turbo Pascal GetMem scans the address-ordered heap and takes the first
+	// adequate free block. Release order is not the selection order.
 	for (i = 0; i < board->data_heap_segment_count; i++) {
 		zoo_data_heap_segment *segment = &board->data_heap_segments[i];
-		if (segment->is_free && segment->size >= size
-			&& segment->reuse_order < oldest_order) {
-			oldest_order = segment->reuse_order;
+		if (segment->is_free && segment->size >= size) {
 			oldest_index = i;
+			break;
 		}
 	}
 

@@ -183,6 +183,10 @@ static int16_t oop_bind_repeat_outputs[OOP_BIND_REPEAT_FIELDS];
 #define OOP_BIND_TEXT_WINDOW_FIELDS 14
 #define OOP_BIND_TEXT_WINDOW_CASE_FIELDS 7
 static int16_t oop_bind_text_window_outputs[OOP_BIND_TEXT_WINDOW_FIELDS];
+#define OOP_BIND_WINDOW_LIFETIME_CASE_COUNT 2
+#define OOP_BIND_WINDOW_LIFETIME_FIELD_COUNT 49
+static int16_t oop_bind_window_lifetime_outputs[
+	OOP_BIND_WINDOW_LIFETIME_CASE_COUNT * OOP_BIND_WINDOW_LIFETIME_FIELD_COUNT];
 #define OOP_BIND_TAIL_REQUEST_COUNT 48
 #define OOP_BIND_TAIL_CASE_COUNT (OOP_BIND_TAIL_REQUEST_COUNT + 1)
 #define OOP_BIND_TAIL_FIELDS 4
@@ -8171,6 +8175,133 @@ int32_t run_oop_bind_text_window_reuse_checks(void) {
 
 int32_t oop_bind_text_window_reuse_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_bind_text_window_outputs;
+}
+
+static int check_oop_bind_window_lifetime_case(uint32_t source_len, int16_t *out) {
+	static const char bind_source[] = "#BIND TARGET\r#CYCLE 5\r#END\r";
+	static const char target_source[] = "@TARGET\r#CYCLE 9\r#END\r";
+	static const char *window_text[3] = {
+		"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+		"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+		"CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+	};
+	uint32_t source_offset, target_offset;
+	char *source_data, *target_data, *alias_data, *line_data[3];
+	int16_t position = 0;
+	int i;
+
+	if (state.object_window.line_count > 0) zoo_window_close(&state.object_window);
+	zoo_board_data_heap_reset(&state.board);
+	reset_movement_state(bind_source);
+	state.board.stat_count = 3;
+	memset(&state.object_window, 0, sizeof(state.object_window));
+	source_data = zoo_board_data_heap_alloc(&state.board, source_len, &source_offset);
+	if (source_data == NULL || source_len < sizeof(bind_source) - 1) return 1;
+	memcpy(source_data, bind_source, sizeof(bind_source) - 1);
+	memset(source_data + sizeof(bind_source) - 1, 'X', source_len - (sizeof(bind_source) - 1));
+	state.board.stats[1].x = 10;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].data = source_data;
+	state.board.stats[1].data_len = (int16_t) source_len;
+	state.board.stats[1].data_in_heap = true;
+	state.board.stats[1].data_heap_offset = source_offset;
+	alias_data = source_data;
+
+	target_data = zoo_board_data_heap_alloc(&state.board, sizeof(target_source) - 1, &target_offset);
+	if (target_data == NULL) return 2;
+	memcpy(target_data, target_source, sizeof(target_source) - 1);
+	state.board.stats[2].x = 11;
+	state.board.stats[2].y = 10;
+	state.board.stats[2].data = target_data;
+	state.board.stats[2].data_len = (int16_t) (sizeof(target_source) - 1);
+	state.board.stats[2].data_in_heap = true;
+	state.board.stats[2].data_heap_offset = target_offset;
+	state.board.stats[3].x = 12;
+	state.board.stats[3].y = 10;
+	state.board.stats[3].data = alias_data;
+	state.board.stats[3].data_len = (int16_t) source_len;
+	state.board.stats[3].data_in_heap = true;
+	state.board.stats[3].data_heap_offset = source_offset;
+	state.board.tiles[10][10].element = ZOO_E_OBJECT;
+	state.board.tiles[11][10].element = ZOO_E_OBJECT;
+	state.board.tiles[12][10].element = ZOO_E_OBJECT;
+
+	zoo_oop_execute(&state, 1, &position, "Bind window lifetime");
+	if (state.board.stats[1].cycle != 9 || state.board.stats[1].data != target_data) return 3;
+	for (i = 0; i < 3; i++) zoo_window_append_pascal(&state, &state.object_window, window_text[i]);
+	if (state.object_window.line_count != 3 || state.object_window.pascal_heap_line_records == NULL) return 4;
+	for (i = 0; i < 3; i++) line_data[i] = state.object_window.pascal_heap_line_records[i];
+
+	*out++ = (int16_t) source_len;
+	*out++ = state.board.stats[1].cycle;
+	*out++ = state.object_window.line_count;
+	for (i = 0; i < 3; i++) {
+		*out++ = line_data[i] == alias_data;
+		*out++ = (int16_t) strlen(window_text[i]);
+		*out++ = (uint8_t) window_text[i][0];
+		*out++ = (uint8_t) window_text[i][49];
+	}
+	*out++ = (uint8_t) alias_data[0];
+	*out++ = (uint8_t) alias_data[1];
+	*out++ = (uint8_t) alias_data[2];
+	*out++ = (uint8_t) alias_data[13];
+	*out++ = (uint8_t) alias_data[48];
+
+	zoo_window_close(&state.object_window);
+	*out++ = state.object_window.line_count;
+	*out++ = (uint8_t) alias_data[0];
+	*out++ = (uint8_t) alias_data[1];
+	*out++ = (uint8_t) alias_data[2];
+	*out++ = (uint8_t) alias_data[13];
+	*out++ = (uint8_t) alias_data[48];
+
+	zoo_stat_add(&state, 13, 10, ZOO_E_OBJECT, 0x0F, 1, &state.board.stats[3]);
+	if (state.board.stat_count < 4) return 5;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[4].x;
+	*out++ = state.board.stats[4].y;
+	*out++ = state.board.stats[4].cycle;
+	*out++ = state.board.stats[4].data_pos;
+	*out++ = state.board.stats[4].data_len;
+	*out++ = state.board.stats[4].under.element;
+	*out++ = state.board.stats[4].under.color;
+	*out++ = state.board.stats[4].data != NULL;
+	*out++ = state.board.stats[4].data == alias_data;
+	for (i = 0; i < 3; i++) *out++ = state.board.stats[4].data == line_data[i];
+	*out++ = (uint8_t) alias_data[0];
+	*out++ = (uint8_t) alias_data[1];
+	*out++ = (uint8_t) alias_data[2];
+	*out++ = (uint8_t) alias_data[13];
+	*out++ = (uint8_t) alias_data[48];
+	if (state.board.stats[4].data != NULL) {
+		*out++ = (uint8_t) state.board.stats[4].data[0];
+		*out++ = (uint8_t) state.board.stats[4].data[1];
+		*out++ = (uint8_t) state.board.stats[4].data[12];
+		*out++ = (uint8_t) state.board.stats[4].data[47];
+	} else {
+		*out++ = 0;
+		*out++ = 0;
+		*out++ = 0;
+		*out++ = 0;
+	}
+	*out++ = state.board.stats[1].cycle;
+	return 0;
+}
+
+int32_t run_oop_bind_window_lifetime_checks(void) {
+	int result;
+	memset(oop_bind_window_lifetime_outputs, 0, sizeof(oop_bind_window_lifetime_outputs));
+	result = check_oop_bind_window_lifetime_case(50, oop_bind_window_lifetime_outputs);
+	if (result != 0) return result;
+	result = check_oop_bind_window_lifetime_case(51,
+		oop_bind_window_lifetime_outputs + OOP_BIND_WINDOW_LIFETIME_FIELD_COUNT);
+	if (result != 0) return result + 10;
+	zoo_board_data_heap_reset(&state.board);
+	return 0;
+}
+
+int32_t oop_bind_window_lifetime_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_window_lifetime_outputs;
 }
 
 static void reset_player_time_limit_state(int16_t time_limit_sec, int16_t health) {
