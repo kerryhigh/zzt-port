@@ -70,7 +70,7 @@
       "blocker": "E2-01",
       "kind": "acceptance_requirement",
       "requirement": "Move editor board mutations and `.HI` load/rank/insert/save semantics through platform-neutral APIs; frontend code may only adapt files, controls, prompts, and display. There must be one implementation of each shared semantic operation, with no frontend-specific duplicate game rules.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:147",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:160",
       "status": "partial",
       "evidence_class": "S+D+DP+P",
       "production_implementation": [
@@ -87,7 +87,11 @@
         "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_insertion_position",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_insert_at",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_table_save",
-        "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_table_reset_after_io_error"
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_table_reset_after_io_error",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_world_write"
       ],
       "test_fixture": [
         "tools/pascal-compat/EDPLACE.PAS",
@@ -105,7 +109,10 @@
         "tools/pascal-compat/EDAPPEND.PAS",
         "tools/pascal-compat/compare-editor-append.js",
         "tools/pascal-compat/EDAPHIST.PAS",
-        "tools/pascal-compat/compare-editor-append-history.js"
+        "tools/pascal-compat/compare-editor-append-history.js",
+        "tools/serializer-compat/world_roundtrip.c",
+        "tools/serializer-compat/run.js",
+        "tools/serializer-compat/verify.ps1"
       ],
       "oracle_output": [
         "build/pascal-compat-investigation/EDPLACE.OUT (reused D output)",
@@ -113,9 +120,10 @@
         "Direct Pascal high-score load/rank/insert/save outputs documented in existing E2-09 source inventory and latest_verification.json",
         "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
         "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT",
-        "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT"
+        "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT",
+        "tools/pascal-compat/oracle-outputs/EDAPPSAV.ZZT"
       ],
-      "verification_result": "Partial evidence: .HI load/reset, ranking/insertion, and record-save semantics use shared LibZoo APIs with prior direct-Pascal differential evidence; physical files remain frontend adapters. EDPLACE/EDSTAT matched 65/65 fields using preserved direct-Pascal outputs. EditorAppendBoard follows reconstructed Pascal order; its direct EditorLoop route matches 28/28 defined production fields (D/DP), and the production runtime suite passes seven focused append assertions. A separate D-only saved-game allocator history repeated in 3 DOSBox-X sessions: the stale zero-length slot remained non-null, and original BoardClose produced the same complete 319-byte buffer as the clean Pascal control. The production differential still stubs BoardClose, so production serializer effects remain unverified. Empty-title retry, broader allocator histories, board clearing, copy-routine mapping, and remaining stat/UI mutation paths remain open. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md and tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
+      "verification_result": "Partial evidence: shared .HI routes and prior editor mutations remain as previously recorded. EditorAppendBoard follows reconstructed Pascal order; its direct EditorLoop mutation route matches 28/28 defined fields (D/DP), with seven focused production regressions passing. A separate D-only saved-game allocator history matched 3/3 runs and the clean Pascal BoardClose record at 319/319 bytes. For the zero-initialized append route, actual Pascal WorldSave output was regenerated identically to the pinned 1,154-byte oracle, then shared production zoo_editor_append_board/zoo_world_save/zoo_board_close/zoo_board_open/zoo_io_world_write matched all 1,154 bytes (D/DP, zero differences). The 28-field mutation comparator uses a BoardClose stub; the full save route does not. Empty-title retry, production stale-slot/allocation-failure behavior, remaining editor mutations, and full .HI semantics remain open. No acceptance closure or integrated-fixture credit is added.",
       "required_evidence_classes": [
         "P",
         "DP"
@@ -13363,17 +13371,21 @@
           "tools/runtime-compat/verify.ps1",
           "tools/runtime-compat/editor-flood-fill-smoke.js",
           "tools/pascal-compat/EDAPPEND.PAS",
-        "tools/pascal-compat/compare-editor-append.js",
-        "tools/pascal-compat/EDAPHIST.PAS",
-        "tools/pascal-compat/compare-editor-append-history.js"
+          "tools/pascal-compat/compare-editor-append.js",
+          "tools/pascal-compat/EDAPHIST.PAS",
+          "tools/pascal-compat/compare-editor-append-history.js",
+          "tools/serializer-compat/world_roundtrip.c",
+          "tools/serializer-compat/run.js",
+          "tools/serializer-compat/verify.ps1"
         ],
         "oracle_output": [
-        "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
-        "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT",
-        "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT"
+          "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
+          "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT",
+          "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT",
+          "tools/pascal-compat/oracle-outputs/EDAPPSAV.ZZT"
         ],
         "evidence_class": "S+D+DP+P",
-      "verification_result": "Shared zoo_editor_append_board and BoardCreate path; direct compiled Pascal call through EditorLoop automatic append matches 28/28 defined fields in the pinned zero-initialized startup fixture. Production comparator uses a successful BoardClose stub. A separate D-only saved-game EditorLoop history repeated 3/3 sessions; the stale zero-length slot persisted, and original BoardClose emitted the same full 319-byte board buffer as the clean Pascal control. This does not verify production close/save, broader allocator histories, or empty-title prompt retry.",
+        "verification_result": "Shared zoo_editor_append_board and BoardCreate path; direct compiled Pascal EditorLoop append matches 28/28 fields. Actual Pascal WorldSave and shared production append/WorldSave/BoardClose/BoardOpen/world-write path match the pinned full 1,154-byte .ZZT oracle byte-for-byte. The separate saved-game allocator-history probe remains D-only at 3/3 sessions and matches the clean Pascal 319-byte BoardClose control. The mutation comparator uses a BoardClose stub; the full save comparator does not. Empty-title retry, other allocator histories, and allocation-failure behavior remain open.",
         "scope_status": "shared_mapping_present; direct_Pascal_and_limited_D_DP_verified; edge_semantics_pending"
       },
       {
@@ -58052,17 +58064,21 @@
           "tools/runtime-compat/verify.ps1",
           "tools/runtime-compat/editor-flood-fill-smoke.js",
           "tools/pascal-compat/EDAPPEND.PAS",
-        "tools/pascal-compat/compare-editor-append.js",
-        "tools/pascal-compat/EDAPHIST.PAS",
-        "tools/pascal-compat/compare-editor-append-history.js"
+          "tools/pascal-compat/compare-editor-append.js",
+          "tools/pascal-compat/EDAPHIST.PAS",
+          "tools/pascal-compat/compare-editor-append-history.js",
+          "tools/serializer-compat/world_roundtrip.c",
+          "tools/serializer-compat/run.js",
+          "tools/serializer-compat/verify.ps1"
         ],
         "oracle_output": [
-        "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
-        "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT",
-        "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT"
+          "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
+          "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT",
+          "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT",
+          "tools/pascal-compat/oracle-outputs/EDAPPSAV.ZZT"
         ],
         "evidence_class": "S+D+DP+P",
-      "verification_result": "Shared zoo_editor_append_board and BoardCreate path; direct compiled Pascal call through EditorLoop automatic append matches 28/28 defined fields in the pinned zero-initialized startup fixture. Production comparator uses a successful BoardClose stub. A separate D-only saved-game EditorLoop history repeated 3/3 sessions; the stale zero-length slot persisted, and original BoardClose emitted the same full 319-byte board buffer as the clean Pascal control. This does not verify production close/save, broader allocator histories, or empty-title prompt retry.",
+        "verification_result": "Shared zoo_editor_append_board and BoardCreate path; direct compiled Pascal EditorLoop append matches 28/28 fields. Actual Pascal WorldSave and shared production append/WorldSave/BoardClose/BoardOpen/world-write path match the pinned full 1,154-byte .ZZT oracle byte-for-byte. The separate saved-game allocator-history probe remains D-only at 3/3 sessions and matches the clean Pascal 319-byte BoardClose control. The mutation comparator uses a BoardClose stub; the full save comparator does not. Empty-title retry, other allocator histories, and allocation-failure behavior remain open.",
         "scope_status": "shared_mapping_present; direct_Pascal_and_limited_D_DP_verified; edge_semantics_pending"
       },
       {

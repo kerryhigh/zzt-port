@@ -2284,7 +2284,7 @@
       "Player element metadata representation differs: Pascal mutates ElementDefs[4].Character while LibZoo uses a draw callback. The resulting Player tick glyph and virtual-cell behavior now directly match across 18 routes, all 14 CurrentTick residues, and 144/144 compared fields (E2-08-AC004 complete); broad cell, text-window, and sound coverage remains open under AC002/AC003.",
       "Editor flood-fill and .HI table semantics are now shared and directly compared; placement/paste/stat mutation side effects and other Editor.PAS state changes remain outside the platform-neutral API.",
       "F05 and F08 each counted 834 Pascal and 835 production identical-value redraws; that one-count same-value output cadence remains classified under the existing poll/render environment rule. In F05 state-transition T3, the cumulative effective-cell counter is Pascal 6003 versus production 6004 even though the complete ordered 6006-write stream and every logical-cycle counter match; this derived counter is excluded only at intermediate T checkpoints in F05/F08 and remains recorded for E2-03 transition acceptance. Undefined and process-pointer bytes follow the checklist contract.",
-      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo\u2019s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
+      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo’s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
       "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator matched only procedure completion/success and CurrentBoard=1 (2/2 outcomes). A W/P replay on the CurrentBoard=0 truncated file matched 10,278 state fields through GameTitleLoop while staying on complete board 0. A second W/P route selected CurrentBoard=1 and opened the missing zero-length board; 36/36 defined world/game fields matched across P/C/T. Its 12-byte stale `Title screen` Pascal board-name tail and all other out-of-record state are allocator-dependent and excluded. The latter route is counted in the latest clean suite, but neither route adds E2-10 credit or closes AC001/AC003/AC004; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
       "The Pascal sidebar is emitted by GAME.PAS::SidebarClearLine as x=60-79 VideoWriteText presentation cells, while LibZoo exposes sidebar state through func_draw_sidebar update flags for the frontend. A temporary widened cell-counter trace therefore compared different capture scopes (T1 count 35 versus 5); it is classified as frontend presentation scope, excluded from clean-suite and unexplained-mismatch totals, and does not demonstrate a shared-engine behavior mismatch. See tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md.",
       "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
@@ -4713,7 +4713,7 @@
       "logical_clock": "UseSystemTimeForElapsed=false; the staged Sounds unit does not install the hardware timer vector, leaving its zero-initialized TimerTicks fixed; production uses a fixed logical clock at 0 hsec and immediate zero-duration scheduler checks.",
       "staging_interventions": [
         "Staging hooks provide deterministic input, state capture, and termination after return to the title monitor; the original GamePromptEndPlay, GamePlayLoop, and GameTitleLoop control flow is unchanged.",
-        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probe\u2019s deterministic logical clock; no hardware timing output is compared.",
+        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probe’s deterministic logical clock; no hardware timing output is compared.",
         "Production resolves the same refused and accepted prompt results at the shared API boundary, then executes the real zoo_tick scheduler and zoo_world_return_title path."
       ],
       "oracle_output": {
@@ -27019,8 +27019,8 @@
       "source_tree_sha": "91f8deb0c831bc0044355ed387c27bf320bfdd31"
     },
     "e2_01_editor_append_board": {
-      "id": "2026-12-03-e2-01-shared-editor-append-board",
-      "date": "2026-12-03T01:33:07Z",
+      "id": "2026-12-03-e2-01-shared-editor-append-board-save",
+      "date": "2026-12-03T02:42:49Z",
       "blocker": "E2-01",
       "acceptance_case": "E2-01-AC003",
       "routine": "EditorAppendBoard shared mutation path",
@@ -27030,22 +27030,28 @@
       "cases_total": 7,
       "runtime_suite_exit_code": 0,
       "direct_pascal_sessions": 1,
-      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons": 2,
       "test_scope": [
         "direct EditorLoop automatic-append route with nonempty title NEW",
-        "28 defined world/board fields including active board ID and zero saved length compared D/DP",
+        "28 defined board/world fields match between compiled Pascal and production",
         "production validation assertions for maximum count, empty and embedded-NUL title, and initial close error",
-        "production assertions that append performs no extra BoardClose or BoardOpen after BoardCreate"
+        "production assertions that append performs no extra BoardClose or BoardOpen after BoardCreate",
+        "real Pascal WorldSave executes BoardClose, writes a complete .ZZT, and reopens the current board",
+        "regenerated Pascal save matches the pinned oracle and production append/WorldSave output matches all 1,154 bytes"
       ],
       "production_sources_exercised": [
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_data_heap_reset",
-        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_create"
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_create",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_world_write"
       ],
       "controlled_stubs": [
-        "production differential: zoo_board_close returns deterministic success; serializer effects are not compared",
-        "production regression suite: zoo_board_close call-count failure injection",
-        "zoo_board_open stub is available in the harness but the source-ordered append path does not call it"
+        "The 28-field mutation comparator uses a deterministic successful zoo_board_close stub.",
+        "The full .ZZT save differential calls real zoo_board_close, zoo_world_save, zoo_board_open, and zoo_io_world_write with no close/save stubs.",
+        "Production regression suite uses close-call counting/failure injection for validation cases."
       ],
       "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (invoked by the focused EditorAppendOnly verification)",
       "android_build_command": ".\\gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug",
@@ -27063,25 +27069,38 @@
         "android_ndk_clang": "18.0.3",
         "gradle": "8.11.1"
       },
-      "tested_source_revision": "6cc53ad39e142eedd449673fc8aad14a8f174ef5",
-      "tested_source_tree_sha": "b9ba90eba137c524d6ac17bb944babe7791c4ee1",
-      "published_source_revision": "41e950ccae617d16969b7042ebe152b8c15377ff",
-      "published_source_tree_sha": "b9ba90eba137c524d6ac17bb944babe7791c4ee1",
+      "tested_source_revision": "be8b5bee0616c99520db3e1dec21db54ba1e7182",
+      "tested_source_tree_sha": "4f15c15f825c0e99a5c8619a00009f9120da2ec0",
+      "published_source_revision": "62d0794f454e76aa88298e14152a5477ba44f49c",
+      "published_source_tree_sha": "4f15c15f825c0e99a5c8619a00009f9120da2ec0",
       "acceptance_case_closure_credit": false,
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
       "blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md",
-      "remaining_limitations": "Empty-title prompt retry is not exercised. The zero-initialized fixture does not cover stale World.BoardData[newBoard] slots retained by Pascal after prior unload/load histories; the shared helper currently clears that descriptor. Production BoardClose/save bytes and allocation/failure effects are not included in this DP comparator. Other editor mutations and full .HI semantics remain outstanding.",
+      "remaining_limitations": "This full save differential covers one zero-initialized EditorAppendBoard route, not general .ZZT serialization or the stale-slot allocator history. Empty-title prompt retry, production allocator reuse/failure effects, other editor mutations, and complete .HI semantics remain open.",
       "production_regression_cases": 7,
       "direct_fields_matched": 28,
       "direct_fields_total": 28,
       "unexplained_differences": 0,
-      "direct_pascal_probe": "tools/pascal-compat/EDAPPEND.PAS via actual EditorLoop automatic append route",
+      "direct_pascal_probe": "tools/pascal-compat/EDAPPEND.PAS via actual EditorLoop automatic append and WorldSave",
       "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
-      "oracle_output_sha256": "18ffb7c9fc73bc827f9249580d38f4437d07d68b0033f16e459346341aa081db",
+      "oracle_output_sha256": {
+        "EDAPPEND.OUT": "18ffb7c9fc73bc827f9249580d38f4437d07d68b0033f16e459346341aa081db",
+        "EDAPPSAV.ZZT": "7583AED4B8E35C33F8B9AD84525D8BE7F3267366D51C6B4ED33E5C021FC1028F"
+      },
       "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
-      "pascal_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorAppendOnly -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe"
+      "pascal_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorAppendOnly -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+      "save_file_bytes_matched": 1154,
+      "save_file_bytes_total": 1154,
+      "save_file_sha256": "7583AED4B8E35C33F8B9AD84525D8BE7F3267366D51C6B4ED33E5C021FC1028F",
+      "serializer_suite_exit_code": 0,
+      "oracle_output_files": [
+        "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
+        "tools/pascal-compat/oracle-outputs/EDAPPSAV.ZZT"
+      ],
+      "probe_source_sha256": "0FE7635312416818FE2433C2614A290CA049EB5523C4E53FCEBE18275164120B",
+      "serializer_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1 -PascalEditorAppendSaveOutput build/pascal-compat-editor-append/EDAPPSAV.ZZT"
     },
     "e2_01_editor_append_history": {
       "id": "2026-12-03-e2-01-editor-append-allocator-history",
