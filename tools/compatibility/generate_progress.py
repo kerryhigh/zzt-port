@@ -667,7 +667,7 @@ def main() -> None:
         "",
         f"**Milestone status:** {'complete' if closed == 11 and not remaining else 'in progress'}  ",
         f"**Mandatory blockers closed:** {closed}/11  ",
-        f"**Most recent focused verification:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`; source `{latest_focused_source}`  ",
+        f"**Most recent focused differential:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`; source `{latest_focused_source}`  ",
         f"**Last full clean-suite verification:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}`  ",
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-row correction {inventory_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
