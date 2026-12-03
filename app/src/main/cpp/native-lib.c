@@ -483,15 +483,11 @@ Java_com_kerry_zzt_ZztNative_editorClearBoard(JNIEnv *env, jclass clazz) {
 JNIEXPORT jint JNICALL
 Java_com_kerry_zzt_ZztNative_editorSwitchBoard(JNIEnv *env, jclass clazz, jint board_id) {
     (void) env; (void) clazz;
-    if (!ready || !editor_active || board_id < 0 || board_id > game.world.board_count) {
+    if (!ready || !editor_active || board_id < 0 || board_id > INT16_MAX) {
         return ZOO_ERROR_INVAL;
     }
-    if (board_id == game.world.info.current_board) return 0;
-    int result = zoo_board_close(&game);
-    if (result != 0) return result;
-    result = zoo_board_open(&game, (int16_t) board_id);
-    if (result != 0) return result;
-    game.error_value = 0;
+    zoo_board_change(&game, (int16_t) board_id);
+    if (game.error_value != 0) return game.error_value;
     zoo_board_draw_ordered(&game);
     return 0;
 }

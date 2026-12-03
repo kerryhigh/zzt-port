@@ -92,6 +92,15 @@ static bool editor_clear_capture_enabled;
 static int editor_clear_remove_count;
 static int16_t editor_clear_remove_ids[ZOO_MAX_STAT + 1];
 static int editor_clear_draw_count;
+static bool editor_switch_capture_enabled;
+static int editor_switch_close_calls;
+static int editor_switch_open_calls;
+static int editor_switch_close_error;
+static int editor_switch_open_error;
+static int16_t editor_switch_requested_board;
+static int16_t editor_switch_opened_board;
+static uint8_t editor_switch_close_tile_element;
+static uint8_t editor_switch_close_tile_color;
 
 typedef zoo_editor_stat_setting editor_stat_setting;
 #define editor_stat_settings (editor_context.stat_settings)
@@ -152,6 +161,7 @@ void zoo_stat_add(zoo_state *state, int16_t tx, int16_t ty, uint8_t element,
 
 #include "zoo_stat_add_production.inc"
 #include "zoo_board_create_production.inc"
+#include "zoo_board_change_production.inc"
 #include "zoo_board_prepare_adapter.inc"
 #include "editor_placement_production.inc"
 #include "editor_flood_fill_production.inc"
@@ -164,6 +174,15 @@ static void clear_state(void) {
 	editor_clear_capture_enabled = false;
 	editor_clear_remove_count = 0;
 	editor_clear_draw_count = 0;
+	editor_switch_capture_enabled = false;
+	editor_switch_close_calls = 0;
+	editor_switch_open_calls = 0;
+	editor_switch_close_error = 0;
+	editor_switch_open_error = 0;
+	editor_switch_requested_board = -1;
+	editor_switch_opened_board = -1;
+	editor_switch_close_tile_element = 0;
+	editor_switch_close_tile_color = 0;
 	zoo_editor_context_init(&editor_context);
 	for (int16_t x = 0; x <= ZOO_BOARD_WIDTH + 1; x++) {
 		for (int16_t y = 0; y <= ZOO_BOARD_HEIGHT + 1; y++) {
@@ -655,6 +674,14 @@ static int editor_append_fail_close_call;
 static int32_t editor_append_success_output[28];
 
 int zoo_board_close(zoo_state *state) {
+	if (editor_switch_capture_enabled) {
+		editor_switch_close_calls++;
+		zoo_stat *player = &state->board.stats[0];
+		zoo_tile tile = state->board.tiles[player->x][player->y];
+		editor_switch_close_tile_element = tile.element;
+		editor_switch_close_tile_color = tile.color;
+		return editor_switch_close_error;
+	}
 	(void) state;
 	editor_append_close_calls++;
 	return editor_append_close_calls == editor_append_fail_close_call
@@ -662,6 +689,15 @@ int zoo_board_close(zoo_state *state) {
 }
 
 int zoo_board_open(zoo_state *state, int16_t board_id) {
+	if (editor_switch_capture_enabled) {
+		editor_switch_open_calls++;
+		editor_switch_requested_board = board_id;
+		if (editor_switch_open_error != 0) return editor_switch_open_error;
+		if (board_id > state->world.board_count) board_id = state->world.info.current_board;
+		editor_switch_opened_board = board_id;
+		state->world.info.current_board = board_id;
+		return 0;
+	}
 	editor_append_open_calls++;
 	state->world.info.current_board = board_id;
 	return 0;
@@ -821,6 +857,77 @@ int32_t run_editor_clear_board_checks(void) {
 	if (Java_com_kerry_zzt_ZztNative_editorClearBoard(NULL, NULL) != ZOO_ERROR_INVAL
 			|| game.board.stat_count != 1 || editor_clear_remove_count != 0
 			|| editor_clear_draw_count != 0) return 4;
+	return 0;
+}
+
+int32_t run_editor_switch_board_checks(void) {
+	clear_state();
+	game.world.board_count = 2;
+	game.world.info.current_board = 1;
+	game.board.stats[0].x = 15;
+	game.board.stats[0].y = 9;
+	set_tile(15, 9, ZOO_E_WATER, 0x17);
+	editor_switch_capture_enabled = true;
+	int result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 2);
+	editor_switch_capture_enabled = false;
+	if (result != 0 || editor_switch_close_calls != 1 || editor_switch_open_calls != 1
+			|| editor_switch_close_tile_element != ZOO_E_PLAYER
+			|| editor_switch_close_tile_color != zoo_element_defs[ZOO_E_PLAYER].color
+			|| editor_switch_requested_board != 2 || editor_switch_opened_board != 2
+			|| game.world.info.current_board != 2 || editor_clear_draw_count != 1) return 1;
+
+	clear_state();
+	game.world.board_count = 1;
+	game.world.info.current_board = 1;
+	game.board.stats[0].x = 10;
+	game.board.stats[0].y = 10;
+	set_tile(10, 10, ZOO_E_EMPTY, 0x07);
+	editor_switch_capture_enabled = true;
+	result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 1);
+	editor_switch_capture_enabled = false;
+	if (result != 0 || editor_switch_close_calls != 1 || editor_switch_open_calls != 1
+			|| editor_switch_close_tile_element != ZOO_E_PLAYER
+			|| editor_switch_requested_board != 1 || editor_switch_opened_board != 1
+			|| editor_clear_draw_count != 1) return 2;
+
+	clear_state();
+	game.world.board_count = 1;
+	game.world.info.current_board = 0;
+	game.board.stats[0].x = 10;
+	game.board.stats[0].y = 10;
+	set_tile(10, 10, ZOO_E_EMPTY, 0x07);
+	editor_switch_capture_enabled = true;
+	result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 2);
+	editor_switch_capture_enabled = false;
+	if (result != 0 || editor_switch_close_calls != 1 || editor_switch_open_calls != 1
+			|| editor_switch_requested_board != 2 || editor_switch_opened_board != 0
+			|| game.world.info.current_board != 0 || editor_clear_draw_count != 1) return 3;
+
+	clear_state();
+	game.world.board_count = 1;
+	game.world.info.current_board = 0;
+	editor_switch_close_error = ZOO_ERROR_INVAL;
+	editor_switch_capture_enabled = true;
+	result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 1);
+	editor_switch_capture_enabled = false;
+	if (result != ZOO_ERROR_INVAL || editor_switch_close_calls != 1 || editor_switch_open_calls != 0
+			|| game.error_value != ZOO_ERROR_INVAL || editor_clear_draw_count != 0) return 4;
+
+	clear_state();
+	game.world.board_count = 1;
+	game.world.info.current_board = 0;
+	editor_switch_open_error = ZOO_ERROR_INVAL;
+	editor_switch_capture_enabled = true;
+	result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 1);
+	editor_switch_capture_enabled = false;
+	if (result != ZOO_ERROR_INVAL || editor_switch_close_calls != 1 || editor_switch_open_calls != 1
+			|| editor_switch_requested_board != 1 || game.error_value != ZOO_ERROR_INVAL
+			|| editor_clear_draw_count != 0) return 5;
+
+	clear_state();
+	game.world.board_count = 1;
+	if (Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, INT16_MAX + 1)
+			!= ZOO_ERROR_INVAL || editor_switch_close_calls != 0 || editor_switch_open_calls != 0) return 6;
 	return 0;
 }
 

@@ -23367,6 +23367,11 @@
         "date": "2026-12-03",
         "summary": "moved confirmed board clearing into shared zoo_editor_clear_board. The runtime suite passed using the extracted Android bridge plus production RemoveStat/BoardCreate; Android assembleDebug passed for arm64-v8a and x86_64. Evidence is S+P only, with no new Pascal differential, acceptance case, integrated fixture, or blocker closure. E2-01-AC003 remains partial. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-clear-board.md.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-clear-board.md"
+      },
+      {
+        "date": "2026-12-03",
+        "summary": "E2-01 editor board switching now delegates to shared zoo_board_change, fixing player-tile restoration, same-board close/open, and positive invalid-ID fallback. Runtime suite passed with extracted Android adapter plus production BoardChange; Android arm64-v8a/x86_64 build passed. S+P for the adapter route; existing shared BoardChange D/DP reused without recounting. No editor-loop Pascal probe, new acceptance closure, fixture credit, or blocker closure.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-board-change.md"
       }
     ],
     "e2_01_routine_inventory_audit": {

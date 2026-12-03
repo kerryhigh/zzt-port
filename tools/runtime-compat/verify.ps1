@@ -633,6 +633,7 @@ $editorFloodArgs = @(
     '-Wl,--export=run_editor_stat_copy_checks', '-Wl,--export=editor_stat_copy_output_ptr',
     '-Wl,--export=run_editor_board_info_checks', '-Wl,--export=run_editor_append_board_checks',
     '-Wl,--export=run_editor_clear_board_checks',
+    '-Wl,--export=run_editor_switch_board_checks',
     '-Wl,--export=run_editor_board_info_action_probe', '-Wl,--export=editor_board_info_action_output_ptr',
     '-Wl,--export=editor_append_success_output_ptr',
     '-Wl,--export-memory', '-Wl,--gc-sections',
@@ -656,6 +657,10 @@ if ($LASTEXITCODE -ne 0) { throw "Production stat-add extraction failed with exi
 & $python.Source $boardCreateExtractor `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $boardCreateFunction
 if ($LASTEXITCODE -ne 0) { throw "Production board-create extraction failed with exit code $LASTEXITCODE." }
+& $python.Source (Join-Path $PSScriptRoot 'extract_board_change.py') `
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') `
+    (Join-Path $buildDir 'zoo_board_change_production.inc')
+if ($LASTEXITCODE -ne 0) { throw "Production board-change extraction failed with exit code $LASTEXITCODE." }
 & $clang @editorFloodArgs
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill harness compilation failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'run.js') $wasm $windowWasm $reloadWasm $soundWasm $oopWasm $rngWasm $playerInputWasm $spinningGunWasm $blinkWallWasm $directionSeekWasm $boardEdgeWasm $transporterWasm $soundPcmWasm $playerGlyphWasm $windowFileHintsWasm $monitorWasm $boardShootWasm $oopMovementWasm $soundTickWasm $gameClockWasm $integratedGameplayWasm
