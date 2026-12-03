@@ -72,7 +72,7 @@
       "requirement": "Move editor board mutations and `.HI` load/rank/insert/save semantics through platform-neutral APIs; frontend code may only adapt files, controls, prompts, and display. There must be one implementation of each shared semantic operation, with no frontend-specific duplicate game rules.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:147",
       "status": "partial",
-      "evidence_class": "D+DP+P",
+      "evidence_class": "S+D+DP+P",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_place_tile",
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_copy_tile",
@@ -81,6 +81,7 @@
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_stat",
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_stat_text",
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_board_info",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board",
         "app/src/main/cpp/native-lib.c:editor JNI adapters",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_table_load",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_insertion_position",
@@ -98,14 +99,16 @@
         "tools/pascal-compat/HILOADPRB.PAS",
         "tools/pascal-compat/HISAVPRB.PAS",
         "tools/highscore-compat/high_scores_wasm.c",
-        "tools/highscore-compat/verify.js"
+        "tools/highscore-compat/verify.js",
+        "tools/runtime-compat/extract_board_create.py",
+        "tools/runtime-compat/editor-flood-fill-smoke.js"
       ],
       "oracle_output": [
         "build/pascal-compat-investigation/EDPLACE.OUT (reused D output)",
         "build/pascal-compat-investigation/EDSTAT.OUT (reused D output)",
         "Direct Pascal high-score load/rank/insert/save outputs documented in existing E2-09 source inventory and latest_verification.json"
       ],
-      "verification_result": "Partial P/DP evidence: .HI load/reset, ranking/insertion, and record save semantics already use shared LibZoo APIs with prior direct-Pascal differential evidence; physical files remain frontend adapters. Tile, stat, clipboard, and board-info mutations now route through shared LibZoo APIs. EDPLACE/EDSTAT matched 65/65 fields using preserved direct-Pascal outputs. A production-only board-info regression passed CP437 name-byte, field-boundary, same-name, embedded-NUL refusal, and invalid-value/no-partial-write checks; no direct Pascal board-info probe ran. Board clear, append, copy-routine, remaining stat/UI mutation paths, and menu behavior still need sharing or full verification. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
+      "verification_result": "Partial evidence: .HI load/reset, ranking/insertion, and record-save semantics use shared LibZoo APIs with prior direct-Pascal differential evidence; physical files remain frontend adapters. Tile, stat, clipboard, board-info, and append-board mutations now route through shared LibZoo APIs. EDPLACE/EDSTAT matched 65/65 fields using preserved direct-Pascal outputs. Board-info and append-board edge regressions passed production-only checks; the append-board harness uses deterministic BoardClose/BoardOpen stubs and no direct Pascal EditorAppendBoard run. Board clearing, copy-routine mapping, remaining stat/UI mutation paths, prompt behavior, and full append close/open behavior remain open. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md and tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
       "required_evidence_classes": [
         "P",
         "DP"
@@ -13344,12 +13347,19 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:51"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board"
+        ],
+        "test_fixture": [
+          "tools/runtime-compat/editor_flood_fill.c",
+          "tools/runtime-compat/extract_board_create.py",
+          "tools/runtime-compat/verify.ps1",
+          "tools/runtime-compat/editor-flood-fill-smoke.js"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S+P",
+        "verification_result": "Shared board-count/current-board changes, board creation, title assignment, close/open handling, and rollback now route through zoo_editor_append_board. Seven focused production cases pass; the harness calls production BoardCreate/heap-reset code but controls BoardClose/BoardOpen with deterministic stubs. No direct compiled-Pascal call or D/DP comparison was run; prompt retry and full close/open semantics remain unverified.",
+        "scope_status": "shared_mapping_present; direct_Pascal_and_callback_verification_partial"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORASKSAVECHANGED",
@@ -13411,7 +13421,7 @@
         "verification_result": "unclassified",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-            {
+      {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITBOARDINFO",
         "blocker": "E2-09",
         "kind": "source_routine",
@@ -13494,7 +13504,7 @@
         "verification_result": "unclassified",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-            {
+      {
         "id": "E2-09-ROUTINE-EDITOR-EDITORFLOODFILL",
         "blocker": "E2-09",
         "kind": "source_routine",
@@ -13569,7 +13579,7 @@
         "verification_result": "unclassified",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-            {
+      {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPLACETILE",
         "blocker": "E2-09",
         "kind": "source_routine",
@@ -13610,7 +13620,7 @@
         "verification_result": "unclassified",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-            {
+      {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPREPAREMODIFYTILE",
         "blocker": "E2-09",
         "kind": "source_routine",
@@ -58004,12 +58014,19 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:51"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board"
+        ],
+        "test_fixture": [
+          "tools/runtime-compat/editor_flood_fill.c",
+          "tools/runtime-compat/extract_board_create.py",
+          "tools/runtime-compat/verify.ps1",
+          "tools/runtime-compat/editor-flood-fill-smoke.js"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S+P",
+        "verification_result": "Shared board-count/current-board changes, board creation, title assignment, close/open handling, and rollback now route through zoo_editor_append_board. Seven focused production cases pass; the harness calls production BoardCreate/heap-reset code but controls BoardClose/BoardOpen with deterministic stubs. No direct compiled-Pascal call or D/DP comparison was run; prompt retry and full close/open semantics remain unverified.",
+        "scope_status": "shared_mapping_present; direct_Pascal_and_callback_verification_partial"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORASKSAVECHANGED",
@@ -58071,7 +58088,7 @@
         "verification_result": "requires_mutation_or_ui_scope_review",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-            {
+      {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITBOARDINFO",
         "blocker": "E2-09",
         "kind": "editor_routine_scope_case",
@@ -58154,7 +58171,7 @@
         "verification_result": "requires_mutation_or_ui_scope_review",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-            {
+      {
         "id": "E2-09-ROUTINE-EDITOR-EDITORFLOODFILL",
         "blocker": "E2-09",
         "kind": "editor_routine_scope_case",
@@ -58229,7 +58246,7 @@
         "verification_result": "requires_mutation_or_ui_scope_review",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-            {
+      {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPLACETILE",
         "blocker": "E2-09",
         "kind": "editor_routine_scope_case",
@@ -58271,7 +58288,7 @@
         "verification_result": "requires_mutation_or_ui_scope_review",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-            {
+      {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPREPAREMODIFYTILE",
         "blocker": "E2-09",
         "kind": "editor_routine_scope_case",

@@ -617,6 +617,14 @@ def main() -> None:
         else:
             fixture_summary_lines.append(f"- `{fixture['id']}` {fixture['scenario']}: no result in the latest verification record.")
 
+    editor_append_board_run = runner.get("e2_01_editor_append_board", {})
+    if editor_append_board_run and editor_append_board_run.get("date", "") > latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": editor_append_board_run.get("date"),
+            "routine": "EditorAppendBoard shared mutation (production-only regression)",
+            "source_revision": editor_append_board_run.get("tested_source_revision"),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
