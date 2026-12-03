@@ -662,6 +662,14 @@ def main() -> None:
             "source_revision": f08_followup.get("source_revision", "current source plus recorded replay-harness correction"),
         }
 
+    editor_stat_board_run = runner.get("e2_09_editor_stat_board", {})
+    if editor_stat_board_run and editor_stat_board_run.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": editor_stat_board_run.get("date"),
+            "routine": "EditorEditStatSettings Passage P3 existing-board selection (focused D/DP)",
+            "source_revision": editor_stat_board_run.get("source_revision"),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
@@ -860,6 +868,16 @@ def main() -> None:
             f"- Direct compiled-Pascal/production comparison: {editor_board_info.get('cases_matched', 'not recorded')}/{editor_board_info.get('cases_total', 'not recorded')} selected row-3 toggle route and {editor_board_info.get('fields_matched', 'not recorded')}/{editor_board_info.get('fields_total', 'not recorded')} dark/dirty fields; title/input checks {editor_board_info.get('title_and_input_tape_assertions_passed', 'not recorded')}/{editor_board_info.get('title_and_input_tape_assertions_total', 'not recorded')}. Result: {editor_board_info.get('pascal_result', 'not recorded')}; focused runtime exit {editor_board_info.get('production_runtime_suite_exit_code', 'not recorded')}. E2-09-AC002 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
             f"- Evidence: [`{editor_board_info.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md).",
         ])
+    editor_stat_board = runner.get("e2_09_editor_stat_board", {})
+    if editor_stat_board:
+        lines.extend([
+            "",
+            "### Supplemental E2-09 Passage board-selection differential",
+            "",
+            f"- Direct compiled-Pascal output repeated identically in {editor_stat_board.get('direct_pascal_sessions_passed', 'not recorded')}/{editor_stat_board.get('direct_pascal_sessions', 'not recorded')} fresh sessions; {editor_stat_board.get('differential_comparisons_passed', 'not recorded')}/{editor_stat_board.get('direct_differential_comparisons', 'not recorded')} production comparisons matched {editor_stat_board.get('fields_matched', 'not recorded')}/{editor_stat_board.get('fields_total', 'not recorded')} stat/default fields. The selected Passage P3 and board count/current fields were {editor_stat_board.get('pascal_result', 'not recorded')}; focused runtime-suite runs passed {editor_stat_board.get('runtime_suite_runs_passed', 'not recorded')}/{editor_stat_board.get('runtime_suite_runs', 'not recorded')} with one production-only regression check per run.",
+            f"- Scope: one existing-board selection route only. Selector drawing and physical key handling are excluded; the selected state mutation maps to shared `zoo_editor_update_stat`. E2-09-AC002 and AC004 remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
+            f"- Tested source `{editor_stat_board.get('source_revision', 'not recorded')}` (tree `{editor_stat_board.get('source_tree_sha', 'not recorded')}`); published code checkpoint [`{editor_stat_board.get('published_source_commit', editor_stat_board.get('published_revision', 'not recorded'))}`](https://github.com/kerryhigh/zzt-port/commit/{editor_stat_board.get('published_source_commit', editor_stat_board.get('published_revision', 'not recorded'))}). Evidence: [`{editor_stat_board.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md).",
+        ])
     f08_followup = runner.get("e2_10_f08_followup", {})
     if f08_followup:
         lines.extend([
@@ -882,8 +900,18 @@ def main() -> None:
             f"- Evidence: [`{abort_followup.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md).",
         ])
     star_tick_attempt = runner.get("star_tick_branch_cross_reference", {})
+    engine_attempt = runner.get("latest_focused_engine_attempt", {})
     colorname_alias = runner.get("e2_04_black_colorname_alias_differential", {})
-    if star_tick_attempt:
+    if engine_attempt:
+        lines.extend([
+            "",
+            "### Current development attempt",
+            "",
+            f"- Focused {engine_attempt.get('blocker', 'engine')} case `{engine_attempt.get('id', 'not recorded')}`: {engine_attempt.get('cases_matched', 'not recorded')}/{engine_attempt.get('cases_total', 'not recorded')} selected route; {engine_attempt.get('fields_matched', 'not recorded')}/{engine_attempt.get('fields_total', 'not recorded')} fields matched. Direct Pascal sessions: {engine_attempt.get('direct_pascal_sessions_passed', 'not recorded')}/{engine_attempt.get('direct_pascal_sessions', 'not recorded')}; differential invocations: {engine_attempt.get('differential_comparisons_passed', 'not recorded')}/{engine_attempt.get('direct_differential_comparisons', 'not recorded')}; runtime-suite executions: {engine_attempt.get('runtime_suite_runs_passed', 'not recorded')}/{engine_attempt.get('runtime_suite_runs', 'not recorded')}; unexplained mismatches: {engine_attempt.get('unexplained_mismatches', 'not recorded')}.",
+            f"- Source `{engine_attempt.get('source_revision', 'not recorded')}` (tree `{engine_attempt.get('source_tree_sha', 'not recorded')}`); published source checkpoint [`{engine_attempt.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{engine_attempt.get('published_source_commit', 'not recorded')}). This supplemental route does not alter clean-suite totals or close an acceptance case.",
+            f"- Evidence: [`{engine_attempt.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md).",
+        ])
+    elif star_tick_attempt:
         star_toolchain = star_tick_attempt.get("toolchain", {})
         lines.extend([
             "",

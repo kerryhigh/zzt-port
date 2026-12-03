@@ -23203,6 +23203,88 @@
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-direction.md",
         "limitations": "One selected Duplicator route only. Other element settings, Param1Name/text editing, bullet-choice routes, ParamBoardName board selection and append, cancel/escape, and integrated editor/gameplay behavior remain pending. Duplicator parameter metadata in the production harness is source-derived and is not a check of the linked complete element-definition table.",
         "harness_correction": "The first runtime harness invocation lacked explicit Wasm exports for the new production regression and failed before comparison. Both required exports were added; the standalone runtime suite and both later focused runs passed. This was not a gameplay differential."
+      },
+      {
+        "id": "2026-12-03-e2-09-passage-existing-board-selection",
+        "date": "2026-12-03",
+        "blocker": "E2-09",
+        "routine": "EditorEditStatSettings -> EditorSelectBoard (Passage P3 existing-board selection)",
+        "evidence_class": "D+S+DP+P",
+        "acceptance_case_status": "partial",
+        "related_acceptance_cases": [
+          "E2-09-AC002",
+          "E2-09-AC004"
+        ],
+        "direct_pascal_sessions": 4,
+        "direct_pascal_sessions_passed": 4,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_codes": [
+          0,
+          0
+        ],
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 20,
+        "fields_total": 20,
+        "fields_per_comparison": 10,
+        "production_runtime_suite_exit_code": 0,
+        "runtime_suite_runs": 4,
+        "runtime_suite_runs_passed": 4,
+        "runtime_suite_exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "production_only_regression_cases_per_run": 1,
+        "unexplained_mismatches": 0,
+        "pascal_result": "31 42 2 0 1 11 22 2 -1 0 2 1",
+        "direct_pascal_probe": "tools/pascal-compat/EDBOARD.PAS",
+        "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+        "element_metadata_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "pascal_probe_sha256": "5b46b9b351bcca39c9f606beb546c66f6407b88798c598133c2a6864b847ab",
+        "pascal_staging_verifier": "tools/pascal-compat/verify.ps1",
+        "pascal_staging_verifier_sha256": "d5eaceb994656bd592276dc335c8b891f2f2ef8cb074e6bab915df7271e84412",
+        "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDBOARD.OUT",
+        "oracle_output_bytes": 30,
+        "oracle_output_sha256": "86f556d72f4a4e656d0eed7cc2b763602eb9d46e72c31db49875d182a2fb0cdd",
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat",
+        "production_comparator": "tools/pascal-compat/compare-editor-stat-board.js",
+        "production_comparator_sha256": "bc339532907cfe8cc306bd29a9886b1c37dbbfd21a9bfcea72117570a5e5d9ce",
+        "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_update_stat_board_checks",
+        "production_runtime_suite": "tools/runtime-compat/verify.ps1",
+        "production_wasm": {
+          "bytes": 38103,
+          "sha256": "4fd2345cc838f8e308cba750bab6072482f655b0b655d821842a4f3f75b4586b"
+        },
+        "direct_only_interventions": "A temporary verification staging copy supplies deterministic Enter/Down/Enter at the existing text-window input boundary and captures fields after the original editor routine returns. Controlled two-board state and source-derived Passage parameter metadata are test setup; no Pascal gameplay or mutation semantics are patched.",
+        "harness_corrections": [
+          "The focused production fixture initially omitted the source-derived Passage ParamBoardName and failed its assertion; ELEMENTS.PAS:1691 metadata was added to the harness.",
+          "An early output capture concatenated adjacent fields; the staging output delimiter was corrected. These were harness defects, not engine differentials."
+        ],
+        "verification_limit": "One selected existing-board Passage P3 route only. Does not cover all EditorSelectBoard branches, new-board/append, cancel, other element types, remaining editor mutations, or integrated editor/gameplay. No acceptance completion, clean-suite, E2-10 fixture, or release-blocker closure.",
+        "source_revision": "703531702649ab9105466166021bf0dfd19f8093",
+        "source_tree_sha": "f46f387522b9b688f713fd4555ff90e895aa3b6c",
+        "source_parent": "4cf38bed4d5142a8e71d9dc0e409f539d90bad58",
+        "published_revision": "7c89c4a05115e210c33b56a7e50570d13e0ae7e5",
+        "published_tree_sha": "f46f387522b9b688f713fd4555ff90e895aa3b6c",
+        "published_parent": "b00e6ec2805f7642ae0497cc3ed87ae0551a027a",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatBoardOnly -PascalToolchain '<Turbo Pascal 5.5 toolchain>' -DosboxExecutable '<DOSBox-X executable>'",
+        "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+          "dosbox_x_file_version": "2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018; Clang 18.0.3"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
       }
     ],
     "e2_09_editor_set_copy": {
@@ -23855,6 +23937,11 @@
         "date": "2026-12-03",
         "summary": "Direct compiled-Pascal EditorLoop B/Down/Enter board selection now has a pinned 32-value trace. The subsequent clean suite passed 175 sessions, 84 pinned outputs, 89 configured comparisons, and all ten integrated fixtures. The probe is D-only; E2-01-AC003 remains partial and no case, fixture, or blocker closed.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-board-select-direct.md"
+      },
+      {
+        "date": "2026-12-03",
+        "summary": "E2-09 Passage P3 existing-board selection: four fresh compiled-Pascal sessions repeated the pinned capture; two direct comparisons matched 20/20 field observations; the shared production regression passed in four runtime-suite executions. One selected route only; AC002/AC004 remain partial and no clean-suite, integrated, acceptance, or blocker-closure credit is added.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -28603,6 +28690,108 @@
       "integrated_fixture_credit": false,
       "blocker_closure_credit": false,
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-board-select-direct.md"
+    },
+    "e2_09_editor_stat_board": {
+      "id": "2026-12-03-e2-09-passage-existing-board-selection",
+      "date": "2026-12-03",
+      "blocker": "E2-09",
+      "routine": "EditorEditStatSettings -> EditorSelectBoard (Passage P3 existing-board selection)",
+      "evidence_class": "D+S+DP+P",
+      "acceptance_case_status": "partial",
+      "related_acceptance_cases": [
+        "E2-09-AC002",
+        "E2-09-AC004"
+      ],
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_differential_comparisons": 2,
+      "differential_comparisons_passed": 2,
+      "differential_exit_codes": [
+        0,
+        0
+      ],
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 20,
+      "fields_total": 20,
+      "fields_per_comparison": 10,
+      "production_runtime_suite_exit_code": 0,
+      "runtime_suite_runs": 4,
+      "runtime_suite_runs_passed": 4,
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "production_only_regression_cases_per_run": 1,
+      "unexplained_mismatches": 0,
+      "pascal_result": "31 42 2 0 1 11 22 2 -1 0 2 1",
+      "direct_pascal_probe": "tools/pascal-compat/EDBOARD.PAS",
+      "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+      "element_metadata_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+      "pascal_probe_sha256": "5b46b9b351bcca39c9f606beb546c66f6407b88798c598133c2a6864b847ab",
+      "pascal_staging_verifier": "tools/pascal-compat/verify.ps1",
+      "pascal_staging_verifier_sha256": "d5eaceb994656bd592276dc335c8b891f2f2ef8cb074e6bab915df7271e84412",
+      "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDBOARD.OUT",
+      "oracle_output_bytes": 30,
+      "oracle_output_sha256": "86f556d72f4a4e656d0eed7cc2b763602eb9d46e72c31db49875d182a2fb0cdd",
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat",
+      "production_comparator": "tools/pascal-compat/compare-editor-stat-board.js",
+      "production_comparator_sha256": "bc339532907cfe8cc306bd29a9886b1c37dbbfd21a9bfcea72117570a5e5d9ce",
+      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_update_stat_board_checks",
+      "production_runtime_suite": "tools/runtime-compat/verify.ps1",
+      "production_wasm": {
+        "bytes": 38103,
+        "sha256": "4fd2345cc838f8e308cba750bab6072482f655b0b655d821842a4f3f75b4586b"
+      },
+      "direct_only_interventions": "A temporary verification staging copy supplies deterministic Enter/Down/Enter at the existing text-window input boundary and captures fields after the original editor routine returns. Controlled two-board state and source-derived Passage parameter metadata are test setup; no Pascal gameplay or mutation semantics are patched.",
+      "harness_corrections": [
+        "The focused production fixture initially omitted the source-derived Passage ParamBoardName and failed its assertion; ELEMENTS.PAS:1691 metadata was added to the harness.",
+        "An early output capture concatenated adjacent fields; the staging output delimiter was corrected. These were harness defects, not engine differentials."
+      ],
+      "verification_limit": "One selected existing-board Passage P3 route only. Does not cover all EditorSelectBoard branches, new-board/append, cancel, other element types, remaining editor mutations, or integrated editor/gameplay. No acceptance completion, clean-suite, E2-10 fixture, or release-blocker closure.",
+      "source_revision": "703531702649ab9105466166021bf0dfd19f8093",
+      "source_tree_sha": "f46f387522b9b688f713fd4555ff90e895aa3b6c",
+      "source_parent": "4cf38bed4d5142a8e71d9dc0e409f539d90bad58",
+      "published_revision": "7c89c4a05115e210c33b56a7e50570d13e0ae7e5",
+      "published_tree_sha": "f46f387522b9b688f713fd4555ff90e895aa3b6c",
+      "published_parent": "b00e6ec2805f7642ae0497cc3ed87ae0551a027a",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatBoardOnly -PascalToolchain '<Turbo Pascal 5.5 toolchain>' -DosboxExecutable '<DOSBox-X executable>'",
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_file_version": "2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018; Clang 18.0.3"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md",
+      "acceptance_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
+    },
+    "latest_focused_engine_attempt": {
+      "id": "2026-12-03-e2-09-passage-existing-board-selection",
+      "date": "2026-12-03",
+      "blocker": "E2-09",
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 20,
+      "fields_total": 20,
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "direct_differential_comparisons": 2,
+      "differential_comparisons_passed": 2,
+      "runtime_suite_runs": 4,
+      "runtime_suite_runs_passed": 4,
+      "unexplained_mismatches": 0,
+      "source_revision": "703531702649ab9105466166021bf0dfd19f8093",
+      "source_tree_sha": "f46f387522b9b688f713fd4555ff90e895aa3b6c",
+      "published_source_commit": "7c89c4a05115e210c33b56a7e50570d13e0ae7e5",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md"
     }
   }
 }
