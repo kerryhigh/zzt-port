@@ -56,6 +56,16 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (updateStat.some((value, index) => value !== expectedUpdateStat[index])) {
     throw new Error(`Editor stat-update production state differs: ${updateStat.join(',')}`);
   }
+  const directionStatResult = instance.exports.run_editor_update_stat_direction_checks();
+  if (directionStatResult !== 0) {
+    throw new Error(`Shared LibZoo editor stat-direction checks failed: ${directionStatResult}`);
+  }
+  const directionStatPointer = instance.exports.editor_update_stat_direction_output_ptr();
+  const directionStat = Array.from(new Int16Array(instance.exports.memory.buffer, directionStatPointer, 11));
+  const expectedDirectionStat = [0, 45, 6, 77, -1, 0, 6, 6, 99, -1, 0];
+  if (directionStat.some((value, index) => value !== expectedDirectionStat[index])) {
+    throw new Error(`Editor Duplicator stat-direction state differs: ${directionStat.join(',')}`);
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);
@@ -72,7 +82,7 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (switchBoardResult !== 0) {
     throw new Error('Shared editor switch-board production checks failed: ' + switchBoardResult);
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, stat parameter/default updates, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, and shared BoardChange same/other/invalid-positive routes.');
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, Tiger parameter/default updates, Duplicator parameter/direction caching, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, and shared BoardChange same/other/invalid-positive routes.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

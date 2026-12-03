@@ -69,7 +69,8 @@ param(
     [switch]$EditorSetCopyOnly,
     [switch]$EditorClearBoardOnly,
     [switch]$EditorBoardSelectOnly,
-    [switch]$EditorStatSettingsOnly
+    [switch]$EditorStatSettingsOnly,
+    [switch]$EditorStatDirectionOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -134,6 +135,7 @@ if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
 if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
 if ($EditorBoardSelectOnly) { $stageName = 'pascal-compat-editor-board-select' }
 if ($EditorStatSettingsOnly) { $stageName = 'pascal-compat-editor-stat-settings' }
+if ($EditorStatDirectionOnly) { $stageName = 'pascal-compat-editor-stat-direction' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -979,9 +981,11 @@ end;
 
 function Invoke-EditorStatSettingsProbe {
     # Keep the oracle source untouched. The staged InputUpdate tape supplies
-    # Enter/Right inputs through the original EditorLoop and sidebar prompts;
+    # deterministic keys through the original EditorLoop and sidebar prompts;
     # capture and exit occur only after the original EditorEditStat returns.
-    $statStageRoot = Join-Path $stageRoot 'EDPARMSTAGE'
+    $probeName = if ($EditorStatDirectionOnly) { 'EDDIR' } else { 'EDPARM' }
+    $probeElement = if ($EditorStatDirectionOnly) { 'E_DUPLICATOR' } else { 'E_TIGER' }
+    $statStageRoot = Join-Path $stageRoot 'EDITORSTATSTAGE'
     $statStageSource = Join-Path $statStageRoot 'SRC'
     $statStageBin = Join-Path $statStageRoot 'BIN'
     if (Test-Path -LiteralPath $statStageRoot) {
@@ -1033,6 +1037,14 @@ function Invoke-EditorStatSettingsProbe {
 		World.EditorStatSettings[E_TIGER].StepX := -1;
 		World.EditorStatSettings[E_TIGER].StepY := 0;
 '@
+    if ($EditorStatDirectionOnly) {
+        $statSetup = $statSetup.Replace('E_TIGER', $probeElement)
+        $statSetup = $statSetup.Replace('Board.Stats[1].P1 := 0;', 'Board.Stats[1].P1 := 45;')
+        $statSetup = $statSetup.Replace('Board.Stats[1].P2 := 0;', 'Board.Stats[1].P2 := 5;')
+        $statSetup = $statSetup.Replace('World.EditorStatSettings[E_DUPLICATOR].P2 := 8;', 'World.EditorStatSettings[E_DUPLICATOR].P2 := 3;')
+        $statSetup = $statSetup.Replace('World.EditorStatSettings[E_DUPLICATOR].StepX := -1;', 'World.EditorStatSettings[E_DUPLICATOR].StepX := 1;')
+        $statSetup = $statSetup.Replace('World.EditorStatSettings[E_DUPLICATOR].StepY := 0;', 'World.EditorStatSettings[E_DUPLICATOR].StepY := -1;')
+    }
     $statSetup = $statSetup.Replace('`t', "`t").TrimEnd("`r", "`n")
     $stagedEditor = $stagedEditor.Insert($elementInitIndex + $elementInitAnchor.Length, $statSetup)
     $statEditIndex = $stagedEditor.IndexOf($statEditAnchor, $editorLoopIndex, [StringComparison]::Ordinal)
@@ -1052,6 +1064,9 @@ function Invoke-EditorStatSettingsProbe {
 										Close(editorStatProbeOutput);
 										Exit;
 '@
+    if ($EditorStatDirectionOnly) {
+        $statCapture = $statCapture.Replace('EDPARM.OUT', 'EDDIR.OUT').Replace('E_TIGER', $probeElement)
+    }
     $statCapture = $statCapture.Replace('`t', "`t").TrimEnd("`r", "`n")
     $stagedEditor = $stagedEditor.Insert($statEditIndex + $statEditAnchor.Length, $statCapture)
 
@@ -1109,39 +1124,39 @@ end;
     $stagedInput = $stagedInput.Insert($inputUpdateIndex + $inputEndOffset, $inputTapeHook)
     [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText($stagedInputPath, $stagedInput, [Text.UTF8Encoding]::new($false))
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDPARM.PAS') -Destination (Join-Path $statStageRoot 'EDPARM.PAS')
-    Write-Host 'Compiling the direct Turbo Pascal EditorLoop stat-settings probe: EDPARM'
-    Invoke-DosboxSession 'EDPARM-COMPILE' @('TPC.EXE /B /EBIN /ISRC /USRC EDPARM.PAS > EDPARM.LOG') '3000' $statStageRoot
-    $probeExe = Join-Path $statStageBin 'EDPARM.EXE'
-    $compileLog = Join-Path $statStageRoot 'EDPARM.LOG'
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot ($probeName + '.PAS')) -Destination (Join-Path $statStageRoot ($probeName + '.PAS'))
+    Write-Host "Compiling the direct Turbo Pascal EditorLoop stat-settings probe: $probeName"
+    Invoke-DosboxSession ($probeName + '-COMPILE') @("TPC.EXE /B /EBIN /ISRC /USRC $probeName.PAS > $probeName.LOG") '3000' $statStageRoot
+    $probeExe = Join-Path $statStageBin ($probeName + '.EXE')
+    $compileLog = Join-Path $statStageRoot ($probeName + '.LOG')
     if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
         [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
-        throw "Turbo Pascal EditorLoop stat-settings probe compilation failed. See $compileLog."
+        throw "Turbo Pascal EditorLoop stat-settings probe compilation failed for $probeName. See $compileLog."
     }
-    Invoke-DosboxSession 'EDPARM-RUN-A' @('BIN\EDPARM.EXE') 'max' $statStageRoot
-    $firstOutput = Join-Path $statStageRoot 'EDPARM.OUT'
+    Invoke-DosboxSession ($probeName + '-RUN-A') @("BIN\$probeName.EXE") 'max' $statStageRoot
+    $firstOutput = Join-Path $statStageRoot ($probeName + '.OUT')
     if (-not (Test-Path -LiteralPath $firstOutput -PathType Leaf)) {
-        throw "Direct Pascal EditorLoop stat-settings probe did not write EDPARM.OUT. See $statStageRoot\EDPARM-RUN-A.LOG."
+        throw "Direct Pascal EditorLoop stat-settings probe did not write $probeName.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
     }
-    $firstCopy = Join-Path $stageRoot 'EDPARM-A.OUT'
+    $firstCopy = Join-Path $stageRoot ($probeName + '-A.OUT')
     Copy-Item -LiteralPath $firstOutput -Destination $firstCopy -Force
-    Invoke-DosboxSession 'EDPARM-RUN-B' @('BIN\EDPARM.EXE') 'max' $statStageRoot
-    $secondOutput = Join-Path $statStageRoot 'EDPARM.OUT'
+    Invoke-DosboxSession ($probeName + '-RUN-B') @("BIN\$probeName.EXE") 'max' $statStageRoot
+    $secondOutput = Join-Path $statStageRoot ($probeName + '.OUT')
     if (-not (Test-Path -LiteralPath $secondOutput -PathType Leaf)) {
-        throw "Second direct Pascal stat-settings capture did not write EDPARM.OUT. See $statStageRoot\EDPARM-RUN-B.LOG."
+        throw "Second direct Pascal stat-settings capture did not write $probeName.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
     }
     $firstHash = (Get-FileHash -LiteralPath $firstCopy -Algorithm SHA256).Hash
     $secondHash = (Get-FileHash -LiteralPath $secondOutput -Algorithm SHA256).Hash
     if ($firstHash -ne $secondHash) {
         throw "Fresh DOSBox-X stat-settings captures differ: $firstHash versus $secondHash."
     }
-    $stageOutput = Join-Path $stageRoot 'EDPARM.OUT'
+    $stageOutput = Join-Path $stageRoot ($probeName + '.OUT')
     Copy-Item -LiteralPath $secondOutput -Destination $stageOutput -Force
-    $oracleOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDPARM.OUT'
+    $oracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') ($probeName + '.OUT')
     if (Test-Path -LiteralPath $oracleOutput -PathType Leaf) {
         $oracleHash = (Get-FileHash -LiteralPath $oracleOutput -Algorithm SHA256).Hash
         if ($secondHash -ne $oracleHash) {
-            throw "Direct Pascal EDPARM output differs from its pinned oracle: $secondHash versus $oracleHash."
+            throw "Direct Pascal $probeName output differs from its pinned oracle: $secondHash versus $oracleHash."
         }
     }
     Write-Host "Direct Pascal EditorLoop stat-settings captures repeated identically: SHA-256 $secondHash."
@@ -1287,13 +1302,14 @@ if ($EditorBoardSelectOnly) {
     return
 }
 
-if ($EditorStatSettingsOnly) {
+if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly) {
     $statSettingsOutput = Invoke-EditorStatSettingsProbe
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
         if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
-        & node 'tools/pascal-compat/compare-editor-stat-settings.js' `
+        $statComparator = if ($EditorStatDirectionOnly) { 'tools/pascal-compat/compare-editor-stat-direction.js' } else { 'tools/pascal-compat/compare-editor-stat-settings.js' }
+        & node $statComparator `
             $statSettingsOutput `
             (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditStat comparison failed with exit code $LASTEXITCODE." }

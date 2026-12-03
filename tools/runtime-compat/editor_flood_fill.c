@@ -88,6 +88,7 @@ static int16_t editor_stat_copy_outputs[24];
 static int16_t editor_update_stat_outputs[11];
 static int32_t editor_clear_board_output[40];
 static uint8_t editor_board_info_action_outputs[2];
+static int16_t editor_update_stat_direction_outputs[11];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
 static uint8_t editor_fill_snapshot[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
 static bool editor_clear_capture_enabled;
@@ -120,6 +121,10 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 		.param1_name = "Intelligence?",
 		.param2_name = "Firing rate?",
 		.param_bullet_type_name = "Firing type?",
+	},
+	[ZOO_E_DUPLICATOR] = {
+		.param2_name = "Duplication rate?;SF",
+		.param_dir_name = "Source direction?",
 	},
 };
 
@@ -653,6 +658,53 @@ int32_t run_editor_update_stat_checks(void) {
 
 uint32_t editor_update_stat_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_update_stat_outputs;
+}
+
+int32_t run_editor_update_stat_direction_checks(void) {
+	clear_state();
+	game.board.stat_count = 1;
+	game.board.stats[0].x = 0;
+	game.board.stats[0].y = 0;
+	game.board.stats[1].x = 30;
+	game.board.stats[1].y = 12;
+	game.board.stats[1].p1 = 45;
+	game.board.stats[1].p2 = 5;
+	game.board.stats[1].p3 = 77;
+	game.board.stats[1].step_x = 1;
+	game.board.stats[1].step_y = 0;
+	set_tile(30, 12, ZOO_E_DUPLICATOR, 0x0F);
+	editor_context.stat_settings[ZOO_E_DUPLICATOR] = (editor_stat_setting) {
+		.p1 = 6,
+		.p2 = 3,
+		.p3 = 99,
+		.step_x = 1,
+		.step_y = -1,
+	};
+
+	int result = zoo_editor_update_stat(&game, &editor_context, 30, 12,
+		45, 6, 77, -1, 0);
+	int offset = 0;
+	editor_update_stat_direction_outputs[offset++] = (int16_t) result;
+	editor_update_stat_direction_outputs[offset++] = game.board.stats[1].p1;
+	editor_update_stat_direction_outputs[offset++] = game.board.stats[1].p2;
+	editor_update_stat_direction_outputs[offset++] = game.board.stats[1].p3;
+	editor_update_stat_direction_outputs[offset++] = game.board.stats[1].step_x;
+	editor_update_stat_direction_outputs[offset++] = game.board.stats[1].step_y;
+	editor_update_stat_direction_outputs[offset++] = editor_context.stat_settings[ZOO_E_DUPLICATOR].p1;
+	editor_update_stat_direction_outputs[offset++] = editor_context.stat_settings[ZOO_E_DUPLICATOR].p2;
+	editor_update_stat_direction_outputs[offset++] = editor_context.stat_settings[ZOO_E_DUPLICATOR].p3;
+	editor_update_stat_direction_outputs[offset++] = editor_context.stat_settings[ZOO_E_DUPLICATOR].step_x;
+	editor_update_stat_direction_outputs[offset++] = editor_context.stat_settings[ZOO_E_DUPLICATOR].step_y;
+	static const int16_t expected[11] = {0, 45, 6, 77, -1, 0, 6, 6, 99, -1, 0};
+	if (offset != 11) return 1;
+	for (int i = 0; i < 11; i++) {
+		if (editor_update_stat_direction_outputs[i] != expected[i]) return i + 2;
+	}
+	return 0;
+}
+
+uint32_t editor_update_stat_direction_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_update_stat_direction_outputs;
 }
 
 uint32_t editor_placement_output_ptr(void) {
