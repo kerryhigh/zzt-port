@@ -27082,6 +27082,71 @@
       "oracle_output_sha256": "18ffb7c9fc73bc827f9249580d38f4437d07d68b0033f16e459346341aa081db",
       "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
       "pascal_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorAppendOnly -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe"
+    },
+    "e2_01_editor_append_history": {
+      "id": "2026-12-03-e2-01-editor-append-allocator-history",
+      "date": "2026-12-03T02:17:00Z",
+      "blocker": "E2-01",
+      "acceptance_case": "E2-01-AC003",
+      "routine": "EditorAppendBoard WorldUnload/WorldCreate stale-slot close history",
+      "evidence_class": "D",
+      "result": "passed_controlled_allocator_history",
+      "direct_pascal_sessions": 3,
+      "history_runs_matched": 3,
+      "history_runs_total": 3,
+      "direct_pascal_control_comparisons": 1,
+      "clean_control_sessions": 1,
+      "serialized_board_bytes_matched_clean_control": 319,
+      "serialized_board_bytes_compared": 319,
+      "unexplained_differences": 0,
+      "observed_pre_close_state": {
+        "current_board": 1,
+        "board_count": 1,
+        "board0_length": 319,
+        "board1_length": 0,
+        "board1_descriptor_nonnull": true,
+        "board1_aliases_board0": false
+      },
+      "test_scope": [
+        "original EditorLoop saved-game route executes WorldUnload, WorldCreate, and automatic EditorAppendBoard",
+        "original Pascal BoardClose runs after append with the retained freed slot and zero saved length",
+        "three fresh DOSBox-X sessions match pinned output byte-for-byte",
+        "complete 319-byte post-close board buffer matches a clean-slot Pascal control"
+      ],
+      "oracle_interventions": [
+        "staged prompt returns title NEW and EditorLoop exits immediately after EditorAppendBoard returns",
+        "probe initializes a 17-byte BoardData[1] block, BoardCount=1, and Info.IsSave=true before calling EditorLoop",
+        "QuietWrite captures no video output; IoTmpBuf and RandSeed are initialized and the transition table is generated",
+        "original WorldUnload, WorldCreate, EditorAppendBoard, BoardClose, and board serialization statements remain unchanged"
+      ],
+      "direct_pascal_probe": "tools/pascal-compat/EDAPHIST.PAS",
+      "clean_control_probe": "tools/pascal-compat/EDAPPEND.PAS",
+      "comparator": "tools/pascal-compat/compare-editor-append-history.js",
+      "oracle_output_files": [
+        "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT",
+        "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT"
+      ],
+      "oracle_output_sha256": {
+        "EDAPHIST.OUT": "E2B9B0A1F62D0555C4DDDB422CF50C842089D11A0BD333C32A9C4667D4D014EA",
+        "EDAPCLOS.OUT": "01C47DDE85385150D156CFEEFF4EAD643D13931DB3777210874BE20DB7558BF4"
+      },
+      "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+      "runtime_suite_exit_code": 0,
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "dosbox_x": "2026.10.01",
+        "node": "v22.19.0"
+      },
+      "tested_source_revision": "8725143350d924899f331c0a7eb31e6fb9a3a2d6",
+      "tested_source_tree_sha": "b1361ed02b7ce0cc52edce9bb15ff6a5cea51711",
+      "published_source_revision": "9139a2bdc414703a5ad675078571289cde9ac84c",
+      "published_source_tree_sha": "b1361ed02b7ce0cc52edce9bb15ff6a5cea51711",
+      "acceptance_case_closure_credit": false,
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "blocker_closed": false,
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md",
+      "remaining_limitations": "D-only evidence covers the controlled 17-byte allocator history in three DOSBox-X sessions. Numeric pointer addresses, arbitrary freed-memory contents, other allocation histories, and production BoardClose/WorldSave output are not compared. Empty-title retry remains open."
     }
   }
 }

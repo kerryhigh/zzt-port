@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-12-03 — `EditorAppendBoard shared mutation (D/DP focused differential)`; source `6cc53ad39e142eedd449673fc8aad14a8f174ef5`  
+**Most recent focused verification:** 2026-12-03 — `EditorAppendBoard saved-game allocator history (D-only)`; source `8725143350d924899f331c0a7eb31e6fb9a3a2d6`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -44,6 +44,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 - Direct compiled-Pascal probe sessions in the last completed full suite: **167** (64 standard programs; 103 standalone sessions).
 - Supplemental EditorAppendBoard evidence: **1** direct Pascal probe; **1** D/DP comparison, **28/28** captured fields, plus 7 P-only regression assertions. This focused evidence is separate from the last clean-suite totals and adds no acceptance closure.
+- Supplemental EditorAppendBoard allocator-history probe: **3/3** fresh direct-Pascal runs matched; the stale zero-length descriptor remained non-null, and the complete **319/319** post-close board bytes matched the clean Pascal control. This is D-only, separate from production-differential and full-suite totals, with no acceptance closure; toolchain TP 5.5, DOSBox-X 2026.10.01, Node v22.19.0; local `8725143350d924899f331c0a7eb31e6fb9a3a2d6` and published `9139a2bdc414703a5ad675078571289cde9ac84c` use the same tree. See [`2026-12-03-e2-01-shared-editor-append-board.md`](tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md).
 - Supplemental missing-board `BoardOpen` evidence: **5/5** direct Pascal runs returned under controlled heap fills; the separate Pascal/production control comparison matched **2/2** defined outcomes. Both are outside clean-suite totals; out-of-record heap bytes are excluded, with no acceptance closure.
 - Supplemental missing-trailing-board title route: **10278/10278** state fields matched across 3 title/play/return checkpoints; 0 differences. This route starts on complete board 0. The earlier focused capture used DOSBox-X file version 2022.09.0; the same route is included in the latest clean suite as one direct session and one comparison. It adds no E2-10 fixture or acceptance closure. See [`2026-11-28-e2-02-missing-trailing-title-route.md`](tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md).
 - Supplemental missing-current-board title route: **36/36** defined fields matched across 3 P/C/T checkpoints; 0 differences. It selects absent CurrentBoard=1, opens the zero-length record, plays one paused cycle, and returns to title. The clean suite includes one direct session and one comparison. Pascal's stale board-name bytes and all out-of-record state are excluded as allocator-dependent. No E2-10 fixture or acceptance status is closed. See [`2026-11-28-e2-02-missing-current-board-title-route.md`](tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md).
