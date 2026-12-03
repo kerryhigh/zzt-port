@@ -22939,7 +22939,8 @@
         "acceptance_case_closure_credit": false,
         "clean_suite_credit": false,
         "integrated_replay_credit": false,
-        "blocker_closure_credit": false
+        "blocker_closure_credit": false,
+        "published_revision": "aac339d19387b7e73d64042e67bf70e549abf7b3"
       }
     ],
     "e2_09_editor_set_copy": {
