@@ -14808,8 +14808,8 @@
           "tools/pascal-compat/oracle-outputs/TWMISS.OUT (4 bytes; SHA-256 B7979B30C698FA3B1AFA487737A18CABCA0978EEFF039C9812B4C5447D993A2B; zero lines, IOResult=103)"
         ],
         "evidence_class": "D+S+DP+P",
-        "verification_result": "Partial D/S/DP/P: the external-file route has two byte-identical fresh Pascal sessions per probe; production matches 10/10 populated-file routes and 15/15 line records, 11/11 normalized paths, plus 1/1 missing-file line-count check. A P-only sort regression verifies explicit line lengths remain associated with sorted lines. Pascal IOResult=103 is not represented in the shared I/O API; ResourceDataHeader fallback, TextWindowSaveFile, editor dispatch/edit/save, and remaining allocation histories are open. No acceptance, E2-10, clean-suite, or blocker closure.",
-        "scope_status": "shared_mapping_present; external_file_route_D_DP_verified; IOResult_and_resource_routes_pending"
+        "verification_result": "Partial D/S/DP/P: the external-file route has two byte-identical fresh Pascal sessions per probe; production matches 10/10 populated-file routes and 15/15 line records, 11/11 normalized paths, plus 1/1 missing-file line-count check. A P-only sort regression verifies explicit line lengths remain associated with sorted lines. Pascal IOResult=103 is not represented in the shared I/O API; ResourceDataHeader fallback, editor dispatch/edit, open-file-to-save round trips, and remaining allocation histories are open. Ordinary TextWindowSaveFile output is separately verified in tools/compatibility/evidence/2026-12-03-e2-06-text-window-save-file.md. No acceptance, E2-10, clean-suite, or blocker closure.",
+        "scope_status": "shared_mapping_present; external_file_route_D_DP_verified; save_output_separately_verified; IOResult_resource_and_editor_routes_pending"
       },
       {
         "id": "E2-06-ROUTINE-TXTWIND-TEXTWINDOWPRINT",
@@ -14835,12 +14835,27 @@
           "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:75",
           "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:600"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_save_file",
+        "third_party/libzoo/include/zoo.h::zoo_io_handle.opened",
+        "third_party/libzoo/src/libzoo/zoo_io.c::zoo_io_open_file_empty",
+        "third_party/libzoo/src/drivers/zoo_io_posix.c::zoo_io_open_file_posix",
+        "windows/win32_io.c::open_absolute"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/TWSAVE.PAS",
+        "tools/pascal-compat/compare-text-window-save-file.js",
+        "tools/pascal-compat/verify.ps1 -TextWindowFileOnly",
+        "tools/runtime-compat/window_file.c",
+        "tools/runtime-compat/window-file-smoke.js"
+      ],
+      "oracle_output": [
+        "tools/pascal-compat/oracle-outputs/TWSAVE.OUT (95 bytes; SHA-256 F181CBAD25F349B09FE317B9C41E2F460529892E336AA7FFA95ACABD177AFD08; original six success cases retained)",
+        "tools/pascal-compat/oracle-outputs/TWSAVF.OUT (99 bytes; SHA-256 DC2F831D13A328F65AE9E6D4C899AE10E5663DBA33C33A1413364F0841EF0225; seven cases including failed Rewrite)"
+      ],
+      "evidence_class": "D+S+DP+P",
+      "verification_result": "Partial D/S/DP/P: two fresh direct Pascal sessions produced byte-identical seven-case output. Production matches 7/7 cases, all 71 ordinary saved-file bytes, all seven supplied paths and MODE_WRITE routes, and the failed-open result for a zero-line state. Runtime suite passes. Numeric IOResult, direct write/flush/close failures, editor dispatch/editing, .HLP round trips, and ResourceDataHeader fallback remain open.",
+      "scope_status": "shared_mapping_present; successful_save_bytes_and_failed_open_D_DP_verified; write_error_and_editor_workflow_pending"
       },
       {
         "id": "E2-06-ROUTINE-TXTWIND-TEXTWINDOWSELECT",
