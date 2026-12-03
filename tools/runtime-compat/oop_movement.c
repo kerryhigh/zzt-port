@@ -10802,6 +10802,8 @@ int32_t run_integrated_demo_gameplay_checks(int32_t demo_world_length) {
 		(size_t) demo_world_length, MODE_READ);
 	result = zoo_world_load(&state, &demo_handle, false);
 	if (result != 0) return 31;
+	/* Match DEMOINT.PAS: the caller selects the loaded world's current board. */
+	state.return_board_id = state.world.info.current_board;
 	zoo_board_change(&state, state.return_board_id);
 	if (state.error_value != 0) return 32;
 	zoo_board_enter(&state);
@@ -11617,6 +11619,8 @@ int32_t integrated_gameplay_reload_f08_save_from_pascal(int32_t length) {
 		(size_t) length, MODE_READ);
 	integrated_gameplay_reload_result_value = zoo_world_load(&state, &load_handle, false);
 	if (integrated_gameplay_reload_result_value != 0) return 49;
+	/* Match SAVEIN.PAS: the caller selects the loaded SAV board before BoardChange. */
+	state.return_board_id = state.world.info.current_board;
 	zoo_board_change(&state, state.return_board_id);
 	if (state.error_value != 0) return 50;
 	if (!capture_integrated_gameplay_snapshot(
@@ -11631,6 +11635,8 @@ int32_t integrated_gameplay_reload_f08_world_from_pascal(int32_t length) {
 		(size_t) length, MODE_READ);
 	integrated_gameplay_reload_result_value = zoo_world_load(&state, &load_handle, false);
 	if (integrated_gameplay_reload_result_value != 0) return 53;
+	/* Match SAVEIN.PAS: the caller selects the loaded ZZT board before BoardChange. */
+	state.return_board_id = state.world.info.current_board;
 	zoo_board_change(&state, state.return_board_id);
 	if (state.error_value != 0) return 54;
 	if (!capture_integrated_gameplay_snapshot(

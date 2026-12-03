@@ -34,7 +34,8 @@ final class ZztNative {
     static native byte[] editorBoardNameBytes(int boardId);
     static native int[] editorBoardInfo();
     static native int editorUpdateBoardInfo(byte[] cp437Name, int maxShots, int isDark,
-            int reenterWhenZapped, int north, int south, int west, int east, int timeLimitSec);
+            int reenterWhenZapped, int north, int south, int west, int east, int timeLimitSec,
+            boolean markModified);
     static native int editorImportBoard(byte[] boardFile);
     static native byte[] editorExportBoard();
     static native String[] editorElements(int category);

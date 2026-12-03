@@ -2759,7 +2759,8 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
                     }
                     int result = ZztNative.editorUpdateBoardInfo(titleBytes, maxShots.getValue(),
                             dark.isChecked() ? 1 : 0, reenter.isChecked() ? 1 : 0,
-                            neighbors[0], neighbors[1], neighbors[2], neighbors[3], seconds);
+                            neighbors[0], neighbors[1], neighbors[2], neighbors[3], seconds,
+                            changesTrackedByPascal);
                     if (result != 0) {
                         toastError("Save board information", result);
                         return;

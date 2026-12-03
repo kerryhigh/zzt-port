@@ -567,7 +567,7 @@ Java_com_kerry_zzt_ZztNative_editorBoardInfo(JNIEnv *env, jclass clazz) {
 JNIEXPORT jint JNICALL
 Java_com_kerry_zzt_ZztNative_editorUpdateBoardInfo(JNIEnv *env, jclass clazz, jbyteArray name,
         jint max_shots, jint is_dark, jint reenter_when_zapped, jint north, jint south,
-        jint west, jint east, jint time_limit_sec) {
+        jint west, jint east, jint time_limit_sec, jboolean mark_modified) {
     (void) clazz;
     if (!ready || !editor_active || name == NULL) {
         return ZOO_ERROR_INVAL;
@@ -580,9 +580,11 @@ Java_com_kerry_zzt_ZztNative_editorUpdateBoardInfo(JNIEnv *env, jclass clazz, jb
         if ((*env)->ExceptionCheck(env)) return ZOO_ERROR_INVAL;
     }
 
-    int result = zoo_editor_update_board_info(&game, (const uint8_t *) new_name,
+    if (mark_modified != JNI_FALSE && mark_modified != JNI_TRUE) return ZOO_ERROR_INVAL;
+    int result = zoo_editor_update_board_info(&game, &editor_context,
+            (const uint8_t *) new_name,
             (int32_t) name_length, max_shots, is_dark, reenter_when_zapped,
-            north, south, west, east, time_limit_sec);
+            north, south, west, east, time_limit_sec, mark_modified == JNI_TRUE);
     if (result == 0) zoo_board_draw_ordered(&game);
     return result;
 }

@@ -4008,6 +4008,17 @@ foreach ($scenario in $bindTailScenarios) {
 }
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'BINDTAIL.OUT'), $bindTailRows, [Text.Encoding]::ASCII)
 Write-Host 'Turbo Pascal #BIND allocation cases: captured reuse relationships for requests 0, 1, 26 through 70, and 255; the established 26 through 70 expectations remain checked.'
+Write-Host 'Running the zero-length #BIND allocation scenario in its own fresh DOSBox-X session...'
+Invoke-DosboxSession 'BINDTAIL-N0' @('BIN\BINDTAIL.EXE N0') 'max'
+$bindTailZeroOutputPath = Join-Path $stageRoot 'N0.OUT'
+if (-not (Test-Path -LiteralPath $bindTailZeroOutputPath -PathType Leaf)) {
+    throw 'Turbo Pascal #BIND zero-length allocation scenario did not write N0.OUT.'
+}
+$bindTailZeroOutput = [IO.File]::ReadAllLines($bindTailZeroOutputPath)
+if ($bindTailZeroOutput.Count -ne 1 -or $bindTailZeroOutput[0] -notmatch '^N0 [01] [01] [0-7]$') {
+    throw "Unexpected Turbo Pascal #BIND zero-length allocation output: $([string]::Join('; ', $bindTailZeroOutput))"
+}
+Write-Host "Turbo Pascal #BIND N0 result captured from a fresh session: $($bindTailZeroOutput[0]); allocator-dependent final state remains within the existing accepted range."
 Write-Host 'Compiling and running direct Turbo Pascal #BIND selector cases...'
 Invoke-DosboxSession 'BINDSEL' @(
     'TPC.EXE /EBIN /UBIN BINDSEL.PAS > BINDSEL.LOG',
@@ -4082,7 +4093,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -4110,6 +4121,9 @@ foreach ($probe in $probeFiles) {
         # wrote an empty output in the combined session; its fresh run produced
         # all nine rows and matched the production comparison. PUSHTCH resets
         # the board and exercises the compiled touch callback repeatedly.
+        # BOARDENT builds and changes several serialized boards; when compiled
+        # and run inside the long batch its output stayed empty, while the
+        # focused direct-Pascal/production run captured all seven routes.
         # All are clock-independent.
         if ($probe.Program -eq 'CENTIPR') {
             Invoke-DosboxSession "$sessionPrefix-RUN" @(
@@ -5212,6 +5226,81 @@ Invoke-DosboxSession 'BRDXFER-PAYLOAD-THREE-RUN' @('BIN\BRDXFER.EXE PAYTHREE PAY
 [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedGamePath, $stagedGameBeforeBrdProbe, [Text.UTF8Encoding]::new($false))
 
+# Execute the original nested EditorEditBoardInfo routine using a deterministic
+# TextWindowSelect input tape: Enter on row 3 (toggle darkness), then Escape.
+# The staging copy changes only input delivery and captures local wasModified;
+# all board-info and dirty-state gameplay semantics stay compiled from Pascal.
+$stagedEditor = [IO.File]::ReadAllText($stagedEditorPath)
+$editorDirtyVarAnchor = "`t`twasModified: boolean;"
+if (-not $stagedEditor.Contains($editorDirtyVarAnchor)) {
+    throw 'Could not locate EditorLoop dirty-state declaration for EDBINFO capture.'
+}
+$stagedEditor = $stagedEditor.Replace($editorDirtyVarAnchor,
+    $editorDirtyVarAnchor + "`r`n`t`teditorBoardInfoProbeFile: text;")
+$editorInfoCallIndex = $stagedEditor.LastIndexOf($editorFillCallAnchor, [StringComparison]::Ordinal)
+if ($editorInfoCallIndex -lt 0) { throw 'Could not locate EditorLoop state setup for EDBINFO.' }
+$editorInfoCallEnd = $editorInfoCallIndex + $editorFillCallAnchor.Length
+$editorInfoCapture = @'
+
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		TextWindowProbeAutoEscape := false;
+		TextWindowProbeInjectEscape := false;
+		EditorEditBoardInfo;
+		Assign(editorBoardInfoProbeFile, 'EDBINFO.OUT');
+		Rewrite(editorBoardInfoProbeFile);
+		WriteLn(editorBoardInfoProbeFile, Ord(Board.Info.IsDark), ' ', Ord(wasModified), ' ',
+			TextWindowProbeBoardInfoStep, ' ', Ord(TextWindowProbeBoardInfoWrongTitle));
+		Close(editorBoardInfoProbeFile);
+		Exit;
+'@
+$stagedEditor = $stagedEditor.Insert($editorInfoCallEnd, $editorInfoCapture)
+[IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
+
+$stagedTxtWindPath = Join-Path $stageSource 'TXTWIND.PAS'
+$textWindowSourceForBoardInfoProbe = [IO.File]::ReadAllText($stagedTxtWindPath)
+$boardInfoProbeVarAnchor = "`t`tTextWindowRejected: boolean;"
+if (-not $textWindowSourceForBoardInfoProbe.Contains($boardInfoProbeVarAnchor)) {
+    throw 'Could not locate TXTWIND probe state for deterministic EDBINFO selection.'
+}
+$stagedTxtWind = $textWindowSourceForBoardInfoProbe.Replace($boardInfoProbeVarAnchor,
+    $boardInfoProbeVarAnchor + "`r`n`t`tTextWindowProbeBoardInfoStep: integer;`r`n`t`tTextWindowProbeBoardInfoWrongTitle: boolean;")
+$textWindowSelectAnchor = 'procedure TextWindowSelect(var state: TTextWindowState; hyperlinkAsSelect, viewingFile: boolean);'
+$textWindowSelectStart = $stagedTxtWind.LastIndexOf($textWindowSelectAnchor, [StringComparison]::Ordinal)
+$textWindowInputCall = 'InputUpdate;'
+$textWindowInputIndex = $stagedTxtWind.IndexOf($textWindowInputCall, $textWindowSelectStart, [StringComparison]::Ordinal)
+if ($textWindowSelectStart -lt 0 -or $textWindowInputIndex -lt 0) {
+    throw 'Could not locate TextWindowSelect input polling for deterministic EDBINFO selection.'
+}
+$boardInfoInputHook = @'
+
+				if TextWindowProbeBoardInfoStep < 2 then begin
+					if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
+					if TextWindowProbeBoardInfoStep = 0 then begin
+						LinePos := 3;
+						InputKeyPressed := KEY_ENTER;
+					end else begin
+						InputKeyPressed := KEY_ESCAPE;
+					end;
+					TextWindowProbeBoardInfoStep := TextWindowProbeBoardInfoStep + 1;
+				end else begin
+					InputUpdate;
+				end;
+'@
+$stagedTxtWind = $stagedTxtWind.Remove($textWindowInputIndex, $textWindowInputCall.Length).Insert($textWindowInputIndex, $boardInfoInputHook)
+[IO.File]::WriteAllText($stagedTxtWindPath, $stagedTxtWind, [Text.UTF8Encoding]::new($false))
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDBINFO.PAS') -Destination (Join-Path $stageRoot 'EDBINFO.PAS')
+Write-Host 'Compiling and running direct Pascal EditorEditBoardInfo row-3 toggle probe: EDBINFO'
+Invoke-DosboxSession 'EDBINFO' @(
+    'TPC.EXE /B /EBIN /ISRC /USRC EDBINFO.PAS > EDBINFO.LOG',
+    'BIN\EDBINFO.EXE'
+)
+[IO.File]::WriteAllText($stagedTxtWindPath, $textWindowSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
+if ([IO.File]::ReadAllText($stagedEditorPath) -cne $editorSourceOriginal) {
+    throw 'EDBINFO staging failed to restore the clean Editor.PAS source before later fixtures.'
+}
+
 $editorWrapExpected = [Collections.Generic.List[string]]::new()
 $editorWrapExpected.Add('queue-wrap filled 792 empty 0')
 for ($y = 1; $y -le 25; $y++) {
@@ -5247,8 +5336,15 @@ $expectedOutputs = [ordered]@{
     'EDFLDOVR.OUT' = $editorWrapExpected.ToArray()
     'EDFLDQ17.OUT' = $editorDenseExpected.ToArray()
     'EDFLDFUL.OUT' = $editorFullExpected.ToArray()
+    'EDBINFO.OUT' = @('1 1 2 0')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')
-    'EDCOPY.OUT' = @('S 22 255 1 22 255 0 22 255 0', 'U 30 12')
+    'EDCOPY.OUT' = @(
+        'S 22 255 1 22 255 0 22 255 0',
+        'U 30 12',
+        'T 2 36 30 36 30',
+        'P 34 12 -2 3 5 17 34 51 -4 8 0 15 0 4',
+        'D 65 204 13 0 90'
+    )
     'EDSTAT.OUT' = @(
         'S 13 23 1 1 35 12 9 2 3 77 88 99 255 255 0 47 0 0 0 0 0 0 0',
         'D 13 23 1 2 36 12 9 2 3 77 88 99 255 255 0 47 4 0 66 13 0 90 1'
@@ -5442,10 +5538,6 @@ $expectedOutputs = [ordered]@{
         '14 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 3 29 7 0 7 0 7 21 112 0 0 0 0 0 0 29 7 0 7 4 31',
         '15 5 5 100 1 1 -1 0 -1 -1 -1 -1 -1 0 112 20 10 0 1 3 29 7 43 7 21 112 0 0 0 0 0 0 0 0 29 7 21 112 4 31'
     )
-    'SCROLLTH.OUT' = @(
-        'default 6 83 99 114 111 108 108 2 10 70 105 114 115 116 32 108 105 110 101 11 83 101 99 111 110 100 32 108 105 110 101 4 0 0 2 -1',
-        'override 19 83 99 114 111 108 108 32 99 117 115 116 111 109 32 116 105 116 108 101 2 10 70 105 114 115 116 32 108 105 110 101 11 83 101 99 111 110 100 32 108 105 110 101 4 0 0 2 -1'
-    )
     'SPINGUN.OUT' = @(
         'aimed-vertical-bullet stats 2 player 10 20 gun 12 10 rng 134775814 projectile 18 12 11 step 0 1 p1 1 p2 100 under 0 0',
         'aimed-same-row-bullet stats 2 player 20 10 gun 10 12 rng 134775814 projectile 18 11 12 step 1 0 p1 1 p2 100 under 0 0',
@@ -5605,12 +5697,6 @@ $expectedOutputs = [ordered]@{
         'fake-repeat 27 44 0 0 0 -1 0 2 -1',
         'water 19 45 29 1 20 3 4 64 1 80 1 2 -1'
     )
-    'DAMAGE.OUT' = @(
-        'damage-nonlethal health 5 player 4 127 tile 0 0 message "Ouch!" stats 1 20 sound 4 8 16 1 32 1 19 1 35 1 delta 2 -1',
-        'damage-lethal health 0 player 4 127 tile 0 0 message "Ouch!" stats 1 20 sound 5 26 32 3 35 3 39 3 48 3 39 3 42 3 50 3 55 3 53 3 56 3 64 3 69 3 16 10 delta 2 -1',
-        'slime-touch health 100 player 4 31 tile 23 58 message "" stats 0 sound 3 8 64 1 16 1 80 1 48 1 delta 2 -1',
-        'damaging-touch health 90 player 4 127 tile 0 112 message "Ouch!" stats 1 20 sound 4 8 16 1 32 1 19 1 35 1 delta 2 -1'
-    )
     'PASSAGE.OUT' = @('passage 1 player 22 17 start 22 17 spawn 0 0 first 11 42 last 11 42 paused 1 time 0 delta 0 0 sound 4 30 48 1 52 1 55 1 49 1 53 1 56 1 50 1 54 1 57 1 51 1 55 1 58 1 52 1 56 1 64 1')
     'BOARDENT.OUT' = @(
         'edge-north board 1 player 30 25 tile 4 delta 0 0 start 30 25 time 0 paused 0',
@@ -5625,12 +5711,6 @@ $expectedOutputs = [ordered]@{
         'light start 12 19 time 0 hint 1 stats 0 message-length 0',
         'dark-first start 13 17 time 0 hint 0 stats 1 timer 22 message Room is dark - you need to light a torch!',
         'dark-repeat start 20 12 time 0 hint 0 stats 1 timer 22 message-length 41'
-    )
-    'TRANSPRT.OUT' = @(
-        'transport-open player 12 10 delta 0 0 sound 3 16 48 1 66 1 52 1 70 1 56 1 74 1 64 1 82 1',
-        'transport-reverse-chain player 13 10 delta 0 0 sound 3 16 48 1 66 1 52 1 70 1 56 1 74 1 64 1 82 1',
-        'transport-wrong-way player 10 10 delta 0 0 sound -1 0',
-        'transport-blocked player 10 10 delta 0 0 sound -1 0'
     )
     'BULLETPR.OUT' = @(
         'bullet-move stats 1 bullet 11 10 step 1 0 old 0 112 target 18 14 left 0 112 up 0 112 down 0 112 under 0 112 tick 1 score 0 event -1 sound -1 0',
@@ -5687,6 +5767,47 @@ $expectedOutputs = [ordered]@{
         '50 1', '51 0', '52 1', '53 0', '54 1', '55 0'
     )
 }
+# DAMAGE.PAS's complete eight-row direct-Pascal capture is preserved in the
+# E2-08 evidence record. Normalize line endings so the fixed digest is portable
+# across Windows and Unix worktrees, then use those rows as the exact oracle.
+$damageOracle = Join-Path $repoRoot 'tools\compatibility\evidence\2026-12-01-e2-08-damage-stat-sound.out'
+$damageOracleText = [IO.File]::ReadAllText($damageOracle).Replace("`r`n", "`n")
+$damageHasher = [Security.Cryptography.SHA256]::Create()
+try {
+    $damageOracleHash = [BitConverter]::ToString($damageHasher.ComputeHash([Text.Encoding]::ASCII.GetBytes($damageOracleText))).Replace('-', '')
+} finally {
+    $damageHasher.Dispose()
+}
+if ($damageOracleHash -cne 'CB5D7767B3E3A4F5F09B8E6DE66649ED569A737D975CC9C8E1A84D6EB54090D7') {
+    throw "Pinned direct-Pascal DAMAGE oracle hash changed: $damageOracleHash"
+}
+$expectedOutputs['DAMAGE.OUT'] = @([IO.File]::ReadAllLines($damageOracle))
+$transporterOracle = Join-Path $PSScriptRoot 'oracle-outputs\TRANSPRT.OUT'
+$transporterOracleText = [IO.File]::ReadAllText($transporterOracle).Replace("`r`n", "`n")
+$transporterHasher = [Security.Cryptography.SHA256]::Create()
+try {
+    $transporterOracleHash = [BitConverter]::ToString($transporterHasher.ComputeHash([Text.Encoding]::ASCII.GetBytes($transporterOracleText))).Replace('-', '')
+} finally {
+    $transporterHasher.Dispose()
+}
+if ($transporterOracleHash -cne '145AC5FE9C769E77D60CC1DBB0E9C8E131D4BFD32EAC2F1389E2D3495DA1C9EC') {
+    throw "Pinned direct-Pascal TRANSPRT oracle hash changed: $transporterOracleHash"
+}
+$expectedOutputs['TRANSPRT.OUT'] = @([IO.File]::ReadAllLines($transporterOracle))
+
+# This direct compiled-Pascal capture was independently repeated in two fresh
+# DOSBox-X sessions and is pinned by the E2-08 evidence record.
+$scrollTouchOracle = Join-Path $PSScriptRoot 'oracle-outputs\SCROLLTH.OUT'
+$scrollTouchOracleHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $scrollTouchOracle).Hash
+if ($scrollTouchOracleHash -cne '452CA9BBF44FA961CD12868CFD05CB102AF0CE176283F15735891C882CA7E24B') {
+    throw "Pinned direct-Pascal SCROLLTH oracle hash changed: $scrollTouchOracleHash"
+}
+$expectedOutputs['SCROLLTH.OUT'] = @([IO.File]::ReadAllLines($scrollTouchOracle))
+
+# BLINKPRB.WriteField appends a separator after every numeric field, including
+# the last field on each direct-Pascal output row. Preserve those text bytes.
+$expectedOutputs['BLINKPRB.OUT'] = @($expectedOutputs['BLINKPRB.OUT'] | ForEach-Object { $_ + ' ' })
+
 foreach ($fileName in $expectedOutputs.Keys) {
     $outputPath = Join-Path $stageRoot $fileName
     if (-not (Test-Path -LiteralPath $outputPath -PathType Leaf)) {
@@ -5964,6 +6085,10 @@ try {
         $editorSetCopyOutputPath `
         (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorSetAndCopyTile comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-editor-board-info.js' `
+        (Join-Path $stageRoot 'EDBINFO.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditBoardInfo comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-element-defs.js' `
         (Join-Path $stageRoot 'ELDEFPRB.OUT') `
         (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_element_defs.inc')
@@ -6951,6 +7076,6 @@ if ($stageName -eq 'pascal-compat-verification') {
 	$playerMoveSoundProbeCount = 1
 }
 
-$directProbeCount = $probeFiles.Count + 102 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus the BRDALI alias session, controlled short-header BRDXFER session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, missing-trailing-board W/P play and return, missing-current-board W/P play and return, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
+$directProbeCount = $probeFiles.Count + 104 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus the BRDALI alias session, controlled short-header BRDXFER session, EDBINFO board-info action, fresh BINDTAIL N0 allocation session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, missing-trailing-board W/P play and return, missing-current-board W/P play and return, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including PLAYERMS, TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"

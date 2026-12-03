@@ -55,10 +55,12 @@ bool zoo_editor_context_clipboard_has_stat(const zoo_editor_context *context) {
     return context != NULL && context->clipboard_has_stat;
 }
 
-int zoo_editor_update_board_info(zoo_state *state, const uint8_t *name,
-        int32_t name_length, int max_shots, int is_dark, int reenter_when_zapped,
-        int north, int south, int west, int east, int time_limit_sec) {
-    if (state == NULL || name == NULL || name_length < 0 || name_length > 50
+int zoo_editor_update_board_info(zoo_state *state, zoo_editor_context *context,
+        const uint8_t *name, int32_t name_length, int max_shots, int is_dark,
+        int reenter_when_zapped, int north, int south, int west, int east,
+        int time_limit_sec, bool mark_modified) {
+    if (state == NULL || context == NULL || name == NULL
+            || name_length < 0 || name_length > 50
             || max_shots < 0 || max_shots > 255
             || (is_dark != 0 && is_dark != 1)
             || (reenter_when_zapped != 0 && reenter_when_zapped != 1)
@@ -87,6 +89,7 @@ int zoo_editor_update_board_info(zoo_state *state, const uint8_t *name,
     board->info.neighbor_boards[2] = (uint8_t) west;
     board->info.neighbor_boards[3] = (uint8_t) east;
     board->info.time_limit_sec = (int16_t) time_limit_sec;
+    if (mark_modified) context->was_modified = true;
     return 0;
 }
 

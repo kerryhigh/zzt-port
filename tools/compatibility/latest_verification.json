@@ -23166,6 +23166,16 @@
         "date": "2026-12-03T04:20:38Z",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-copy.md",
         "summary": "E2-09 EditorPlaceTile copied-stat paste: one fresh direct Turbo Pascal session and one production differential matched 24/24 copied-stat and script fields; the same run also revalidated the plain-tile case at 9/9. The focused runtime suite exited 0. Clipboard source state was controlled to the successful post-EditorEditStat result; EditStat UI/settings behavior is not covered. E2-09 remains open with no acceptance, clean-suite, integrated-fixture, or blocker-closure credit. See tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-copy.md."
+      },
+      {
+        "date": "2026-12-03",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md",
+        "summary": "E2-09 EditorEditBoardInfo row-3 dark toggle: one direct compiled-Pascal session and production differential matched 2/2 dark/dirty fields (1 1 2 0); title and two-key tape checks passed; focused runtime suite passed. AC002 remains partial, frozen denominator unchanged. The latest full-run attempt stopped at stale DAMAGE expected rows before subsequent evidence-backed manifest corrections; a 87-entry staged-output manifest diagnostic now passes but no fresh full run has passed. Android assembleDebug passes arm64-v8a and x86_64."
+      },
+      {
+        "date": "2026-12-03T08:22:50Z",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md",
+        "summary": "E2-10-F08 full-run attempt exposed a replay-harness omission: it failed to set ReturnBoardId from the loaded current board before the source-matching BoardChange after SAV/ZZT loads. After matching SAVEIN.PAS in both harness transitions, the focused runtime suite passed and F08 matched 17 checkpoints / 58,328 fields, 6,006 cell writes, 896 stable save bytes, and 1,562 round-trip bytes. This is test-harness correction evidence only; full clean rerun required."
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -27508,6 +27518,115 @@
       "clean_suite_credit": false,
       "integrated_replay_credit": false,
       "blocker_closure_credit": false
+    },
+    "e2_09_editor_board_info": {
+      "id": "2026-12-03-e2-09-editor-board-info-differential",
+      "date": "2026-12-03T07:15:27Z",
+      "blocker": "E2-09",
+      "routine": "EditorEditBoardInfo row-3 dark-board toggle through EditorLoop",
+      "evidence_class": "D+DP+P",
+      "acceptance_case_status": "partial",
+      "related_acceptance_cases": [
+        "E2-09-AC002"
+      ],
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 2,
+      "fields_total": 2,
+      "title_and_input_tape_assertions_passed": 2,
+      "title_and_input_tape_assertions_total": 2,
+      "production_runtime_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "pascal_result": "1 1 2 0 (dark=1, dirty=1, key_count=2, wrong_title=0)",
+      "direct_pascal_probe": "tools/pascal-compat/EDBINFO.PAS; staged EditorLoop input tape selects row 3 with Enter then Escape",
+      "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+      "pascal_probe_sha256": "319C30B31B45661BF11D11C67F031420E5A52564537DDBC2C859AB6FE7148A6C",
+      "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDBINFO.OUT",
+      "oracle_output_sha256": "A29FB63C23F4EB7C1354CD75F9114CD7B77445059AC74002A1E9251CBA82B057",
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
+      "production_comparator": "tools/pascal-compat/compare-editor-board-info.js",
+      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_board_info_action_probe",
+      "direct_only_interventions": "staged TextWindowSelect hook supplies deterministic Enter/Escape and captures the EditorLoop-local wasModified flag; no Pascal gameplay semantics changed",
+      "verification_limit": "One row-3 toggle only; no full board properties/editor coverage, clean-suite credit, E2-10 credit, or blocker closure.",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md",
+      "source_revision": "4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7",
+      "worktree_changes_included_in_checkpoint": true
+    },
+    "latest_full_runner_attempt": {
+      "date": "2026-12-03",
+      "status": "failed_at_f08_restored_sav_harness_transition",
+      "runner_exit_code": null,
+      "console_exit_code_captured": false,
+      "command": "tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<configured DOSBox-X executable>'",
+      "observed_failure": "The full run stopped at F08's restored SAV checkpoint before F09. The replay harness omitted the source fixture's ReturnBoardId assignment after WorldLoad; this test-only omission was corrected and the focused F08 rerun now passes.",
+      "focused_followup": {
+        "date": "2026-12-03T08:22:50Z",
+        "blocker": "E2-10",
+        "fixture_id": "E2-10-F08",
+        "evidence_class": "D+DP+I",
+        "pascal_fixture": "tools/pascal-compat/SAVEIN.PAS",
+        "production_harness": "tools/runtime-compat/oop_movement.c::integrated_gameplay_reload_f08_save_from_pascal, integrated_gameplay_reload_f08_world_from_pascal",
+        "comparison_tool": "tools/pascal-compat/compare-integrated-gameplay.js",
+        "initial_full_runner_differential_exit_code": 1,
+        "initial_divergence": "restored SAV state field count: Pascal 3438, production 3402; Pascal board/player/statCount=2/(23,17)/2, production=0/(1,5)/0",
+        "cause": "Replay harness omitted SAVEIN.PAS caller assignments ReturnBoardId := World.Info.CurrentBoard after both successful WorldLoad calls and before BoardChange.",
+        "correction": "Production replay harness now assigns state.return_board_id = state.world.info.current_board before BoardChange after the SAV and ZZT loads. No Pascal source or production engine gameplay routine changed.",
+        "runtime_compatibility_suite_exit_code": 0,
+        "focused_f08_differential_exit_code": 0,
+        "direct_pascal_fixture_capture": "Fresh Turbo Pascal 5.5 SAVEIN.PAS output from the current full-run attempt; the follow-up changed/rebuilt only the production replay harness.",
+        "checkpoints_matched": 17,
+        "state_fields_matched": 58328,
+        "logical_sound_events_matched": 1,
+        "sound_event_fields_matched": 66,
+        "ordered_cell_writes_matched": 6006,
+        "cell_event_fields_matched": 24024,
+        "pascal_idempotent_redraws": 834,
+        "production_idempotent_redraws": 835,
+        "generated_save_stable_bytes_matched": 896,
+        "generated_save_classified_positions": 684,
+        "generated_save_classified_differences": 0,
+        "roundtrip_preserved_bytes_matched": 1562,
+        "roundtrip_pointer_positions_classified": 24,
+        "world_loads_matched": 2,
+        "full_clean_suite_credit": false,
+        "acceptance_case_closure_credit": false,
+        "integrated_fixture_credit": false,
+        "blocker_closure_credit": false,
+        "full_runner_rerun_required": true,
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md",
+        "source_revision": "root 4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7 plus tested working-tree changes including the F08 harness correction",
+        "toolchain": {
+          "turbo_pascal": "5.5",
+          "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "ndk_clang": "Android NDK 27.2.12479018 / Clang 18.0.3",
+          "python": "3.13.7"
+        }
+      },
+      "previous_attempt": {
+        "date": "2026-12-03",
+        "status": "failed_before_post_fix_output_manifest_diagnostic",
+        "runner_exit_code": 1,
+        "command": "Fresh full invocation of tools/pascal-compat/verify.ps1 with the configured Turbo Pascal 5.5 and DOSBox-X toolchain; the prior console attempt reached the output expectation gate.",
+        "observed_failure": "The runner stopped on stale DAMAGE expected rows. DAMAGE expectations and the other identified stale output pins were subsequently corrected from existing direct-Pascal evidence.",
+        "post_fix_output_manifest_diagnostic": {
+          "entries_compared": 87,
+          "missing": 0,
+          "mismatched": 0,
+          "result": "passed_manifest_only_diagnostic",
+          "setup_note": "Compared the updated expected-output manifest with staged outputs; the already validated isolated BOARDENT output was copied into this diagnostic stage. This did not rerun the Pascal oracle or full runner and earns no clean-suite credit.",
+          "full_runner_rerun_required": true
+        },
+        "clean_suite_credit": false
+      },
+      "clean_suite_credit": false,
+      "full_runner_rerun_required": true,
+      "source_revision": "root 4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7 plus tested working-tree changes before the F08 harness correction"
     }
   }
 }

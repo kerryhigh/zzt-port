@@ -639,6 +639,23 @@ def main() -> None:
             "source_revision": editor_append_history_run.get("tested_source_revision"),
         }
 
+    editor_board_info_run = runner.get("e2_09_editor_board_info", {})
+    if editor_board_info_run and editor_board_info_run.get("date", "") > latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": editor_board_info_run.get("date"),
+            "routine": "EditorEditBoardInfo row-3 dark-board toggle (focused D/DP differential)",
+            "source_revision": editor_board_info_run.get("source_revision"),
+            "worktree_changes_included_in_checkpoint": editor_board_info_run.get("worktree_changes_included_in_checkpoint", False),
+        }
+
+    f08_followup = runner.get("latest_full_runner_attempt", {}).get("focused_followup", {})
+    if f08_followup and f08_followup.get("date", "") > latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": f08_followup.get("date"),
+            "routine": "E2-10-F08 SAV/ZZT restore replay after caller-order harness correction (focused D/DP)",
+            "source_revision": f08_followup.get("source_revision", "current source plus recorded replay-harness correction"),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
@@ -818,8 +835,35 @@ def main() -> None:
         f"- Platform build toolchains: Windows: {runner.get('toolchain', {}).get('windows_build', 'not recorded').rstrip().rstrip('.')}; Android: {runner.get('toolchain', {}).get('android_gradle', 'not recorded').rstrip().rstrip('.')}.",
         f"- Source revision: LibZoo baseline `{inv['baseline']['libzoo_commit']}`; local LibZoo overlay `{runner.get('libzoo_local_commit', 'not recorded')}`; Pascal source hashes in the manifest; tested local root revision: `{runner.get('root_revision', 'not yet recorded')}`; published GitHub mirror: {published_revision_display}.",
         f"- Last completed full Pascal suite exit code: {runner.get('pascal_exit_code', 'not recorded')}; command recorded: `{runner.get('command', 'not recorded')}`.",
+        f"- Latest full-runner attempt ({runner.get('latest_full_runner_attempt', {}).get('date', 'date not recorded')}): {runner.get('latest_full_runner_attempt', {}).get('status', 'not recorded')}; {runner.get('latest_full_runner_attempt', {}).get('observed_failure', 'no failure detail recorded')}",
         f"- Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).",
     ])
+    full_attempt = runner.get("latest_full_runner_attempt", {})
+    output_diagnostic = full_attempt.get("post_fix_output_manifest_diagnostic", {})
+    if output_diagnostic:
+        lines.append(
+            f"- Post-fix expected-output manifest diagnostic: {output_diagnostic.get('entries_compared', 'not recorded') - output_diagnostic.get('missing', 0) - output_diagnostic.get('mismatched', 0)}/{output_diagnostic.get('entries_compared', 'not recorded')} entries matched. This used existing staged output (including one separately validated isolated BOARDENT capture); it did not rerun the oracle or full suite and earns no clean-suite credit. A fresh full-runner pass is required."
+        )
+    editor_board_info = runner.get("e2_09_editor_board_info", {})
+    if editor_board_info:
+        lines.extend([
+            "",
+            "### Supplemental E2-09 board-info toggle differential",
+            "",
+            f"- Direct compiled-Pascal/production comparison: {editor_board_info.get('cases_matched', 'not recorded')}/{editor_board_info.get('cases_total', 'not recorded')} selected row-3 toggle route and {editor_board_info.get('fields_matched', 'not recorded')}/{editor_board_info.get('fields_total', 'not recorded')} dark/dirty fields; title/input checks {editor_board_info.get('title_and_input_tape_assertions_passed', 'not recorded')}/{editor_board_info.get('title_and_input_tape_assertions_total', 'not recorded')}. Result: {editor_board_info.get('pascal_result', 'not recorded')}; focused runtime exit {editor_board_info.get('production_runtime_suite_exit_code', 'not recorded')}. E2-09-AC002 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
+            f"- Evidence: [`{editor_board_info.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md).",
+        ])
+    f08_followup = full_attempt.get("focused_followup", {})
+    if f08_followup:
+        lines.extend([
+            "",
+            "### Supplemental E2-10-F08 restore replay revalidation",
+            "",
+            f"- Focused direct-Pascal/production replay: {f08_followup.get('checkpoints_matched', 'not recorded')} checkpoints and {f08_followup.get('state_fields_matched', 'not recorded')} state fields; {f08_followup.get('logical_sound_events_matched', 'not recorded')} logical sounds / {f08_followup.get('sound_event_fields_matched', 'not recorded')} sound fields; {f08_followup.get('ordered_cell_writes_matched', 'not recorded')} ordered cell writes / {f08_followup.get('cell_event_fields_matched', 'not recorded')} event fields. Result: differential exit {f08_followup.get('focused_f08_differential_exit_code', 'not recorded')}; runtime suite exit {f08_followup.get('runtime_compatibility_suite_exit_code', 'not recorded')}; generated SAV {f08_followup.get('generated_save_stable_bytes_matched', 'not recorded')} stable bytes and round-trip {f08_followup.get('roundtrip_preserved_bytes_matched', 'not recorded')} preserved bytes matched.",
+        f"- Toolchain: Turbo Pascal {f08_followup.get('toolchain', {}).get('turbo_pascal', 'not recorded')}; DOSBox-X {f08_followup.get('toolchain', {}).get('dosbox_x', 'not recorded')}; Node {f08_followup.get('toolchain', {}).get('node', 'not recorded')}; NDK/Clang {f08_followup.get('toolchain', {}).get('ndk_clang', 'not recorded')}; Python {f08_followup.get('toolchain', {}).get('python', 'not recorded')}. Source revision: `{f08_followup.get('source_revision', 'not recorded')}`.",
+            f"- The failed full-run attempt stopped before F09 because its production test harness omitted the Pascal caller's ReturnBoardId assignment after WorldLoad. The focused harness now mirrors SAVEIN.PAS after both SAV and ZZT loads; the Pascal source and production gameplay routines were unchanged. The full clean runner remains required; this adds no new fixture-completion, acceptance-closure, or blocker-closure credit.",
+            f"- Evidence: [`{f08_followup.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md).",
+        ])
     star_tick_attempt = runner.get("star_tick_branch_cross_reference", {})
     colorname_alias = runner.get("e2_04_black_colorname_alias_differential", {})
     if star_tick_attempt:

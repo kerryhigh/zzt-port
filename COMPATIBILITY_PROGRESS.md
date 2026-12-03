@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-12-03 — `EditorTransferBoard Export branch through original EditorLoop`; source `c4e8c90ea136756e655dd124a0da086bb81a01b4 plus recorded worktree changes`  
+**Most recent focused verification:** 2026-12-03 — `E2-10-F08 SAV/ZZT restore replay after caller-order harness correction (focused D/DP)`; source `root 4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7 plus tested working-tree changes including the F08 harness correction`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -427,7 +427,20 @@ Total unclassified source inventory entries: **749**; explicitly excluded: **98*
 - Platform build toolchains: Windows: Visual Studio 2022 MSBuild 17.14.19, Release x64; zzt_core.lib, ZZT.exe, and test targets built; CTest 3/3 passed on the board-placement change; Android: Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a assembleDebug passed on the board-placement change.
 - Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `cf99d2632a33c0b287c00c994e3c6370201cda2d`; published GitHub mirror: [`6d3ff6492441e5d38464341b3da4b8673044c382`](https://github.com/kerryhigh/zzt-port/commit/6d3ff6492441e5d38464341b3da4b8673044c382).
 - Last completed full Pascal suite exit code: 0; command recorded: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0`.
+- Latest full-runner attempt (2026-12-03): failed_at_f08_restored_sav_harness_transition; The full run stopped at F08's restored SAV checkpoint before F09. The replay harness omitted the source fixture's ReturnBoardId assignment after WorldLoad; this test-only omission was corrected and the focused F08 rerun now passes.
 - Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).
+
+### Supplemental E2-09 board-info toggle differential
+
+- Direct compiled-Pascal/production comparison: 1/1 selected row-3 toggle route and 2/2 dark/dirty fields; title/input checks 2/2. Result: 1 1 2 0 (dark=1, dirty=1, key_count=2, wrong_title=0); focused runtime exit 0. E2-09-AC002 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.
+- Evidence: [`tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md`](tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md).
+
+### Supplemental E2-10-F08 restore replay revalidation
+
+- Focused direct-Pascal/production replay: 17 checkpoints and 58328 state fields; 1 logical sounds / 66 sound fields; 6006 ordered cell writes / 24024 event fields. Result: differential exit 0; runtime suite exit 0; generated SAV 896 stable bytes and round-trip 1562 preserved bytes matched.
+- Toolchain: Turbo Pascal 5.5; DOSBox-X 2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6; Node v22.19.0; NDK/Clang Android NDK 27.2.12479018 / Clang 18.0.3; Python 3.13.7. Source revision: `root 4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7 plus tested working-tree changes including the F08 harness correction`.
+- The failed full-run attempt stopped before F09 because its production test harness omitted the Pascal caller's ReturnBoardId assignment after WorldLoad. The focused harness now mirrors SAVEIN.PAS after both SAV and ZZT loads; the Pascal source and production gameplay routines were unchanged. The full clean runner remains required; this adds no new fixture-completion, acceptance-closure, or blocker-closure credit.
+- Evidence: [`tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md`](tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md).
 
 ### Current development attempt
 
@@ -537,14 +550,14 @@ Total unclassified source inventory entries: **749**; explicitly excluded: **98*
 
 ## Recent progress (latest 8 recorded entries)
 
-- Earlier record: 2026-12-03 E2-01: mapped three existing EditorFloodFill, EditorPlaceTile, and EditorPrepareModifyTile inventory rows to shared routes and saved evidence; no case IDs or direct Pascal sessions were added. EditorSetAndCopyTile remains pending until that Pascal procedure is directly exercised.
-- Earlier record: 2026-12-03 E2-01: moved board-info metadata and Pascal short-string assignment into shared LibZoo. Four production-only regression paths cover CP437 bytes, field boundaries, unchanged names, and invalid/NUL refusal; runtime compatibility and Android arm64-v8a/x86_64 builds pass. No direct Pascal board-info call was run, so EditorEditBoardInfo remains partial. No new acceptance cases or blocker closure. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.
 - Earlier record: 2026-12-03 E2-01: the source inventory audit passed 326/326 Pascal declaration sites against 223 records; 109 have scope decisions and 114 still require mapping or adapter exclusions. This is S-only enumeration evidence, not a Pascal run or production compatibility test. See COMPATIBILITY_PROGRESS.md.
 - Earlier record: E2-01 EditorAppendBoard mutation moved to shared LibZoo. Seven production-only cases passed; runtime and Android arm64-v8a/x86_64 build passed. Local source bca42227 tree 91f8deb0; published mirror 374cd502 has the same tree. No direct Pascal or D/DP evidence; E2-01-AC003 remains partial.
 - Earlier record: E2-01 reconstructed-Pascal routine audit passed: 326/326 declaration sites match; 110/223 routine rows now have a mapping or explicit scope decision, with 113 still pending. The source audit invoked neither Pascal nor gameplay.
 - 2026-12-03T01:33:07Z: EditorAppendBoard source order corrected to leave the new board active and un-serialized; direct Turbo Pascal and production comparison matched 28/28 fields, runtime suite and Android arm64-v8a/x86_64 build passed. No clean-suite, integrated-fixture, acceptance-closure, or blocker-closure credit. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md)
 - 2026-12-03T03:06:00Z: E2-09 EditorSetAndCopyTile: one direct Turbo Pascal session and one production differential matched 9/9 shared engine fields; copied preview coordinates were separately confirmed as (30,12). The focused runtime suite passed. AC001 remains pending; AC002/004/005 remain partial; no clean-suite, integrated-fixture, or blocker-closure credit. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-set-copy.md)
 - 2026-12-03T04:20:38Z: E2-09 EditorPlaceTile copied-stat paste: one fresh direct Turbo Pascal session and one production differential matched 24/24 copied-stat and script fields; the same run also revalidated the plain-tile case at 9/9. The focused runtime suite exited 0. Clipboard source state was controlled to the successful post-EditorEditStat result; EditStat UI/settings behavior is not covered. E2-09 remains open with no acceptance, clean-suite, integrated-fixture, or blocker-closure credit. See tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-copy.md. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-copy.md)
+- 2026-12-03: E2-09 EditorEditBoardInfo row-3 dark toggle: one direct compiled-Pascal session and production differential matched 2/2 dark/dirty fields (1 1 2 0); title and two-key tape checks passed; focused runtime suite passed. AC002 remains partial, frozen denominator unchanged. The latest full-run attempt stopped at stale DAMAGE expected rows before subsequent evidence-backed manifest corrections; a 87-entry staged-output manifest diagnostic now passes but no fresh full run has passed. Android assembleDebug passes arm64-v8a and x86_64. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md)
+- 2026-12-03T08:22:50Z: E2-10-F08 full-run attempt exposed a replay-harness omission: it failed to set ReturnBoardId from the loaded current board before the source-matching BoardChange after SAV/ZZT loads. After matching SAVEIN.PAS in both harness transitions, the focused runtime suite passed and F08 matched 17 checkpoints / 58,328 fields, 6,006 cell writes, 896 stable save bytes, and 1,562 round-trip bytes. This is test-harness correction evidence only; full clean rerun required. [evidence](tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md)
 
 ## Latest E2-04 focused follow-ups
 

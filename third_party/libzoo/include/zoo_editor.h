@@ -28,9 +28,10 @@ bool zoo_editor_context_was_modified(const zoo_editor_context *context);
 bool zoo_editor_context_has_clipboard(const zoo_editor_context *context);
 bool zoo_editor_context_clipboard_has_stat(const zoo_editor_context *context);
 
-int zoo_editor_update_board_info(zoo_state *state, const uint8_t *name,
-        int32_t name_length, int max_shots, int is_dark, int reenter_when_zapped,
-        int north, int south, int west, int east, int time_limit_sec);
+int zoo_editor_update_board_info(zoo_state *state, zoo_editor_context *context,
+        const uint8_t *name, int32_t name_length, int max_shots, int is_dark,
+        int reenter_when_zapped, int north, int south, int west, int east,
+        int time_limit_sec, bool mark_modified);
 int zoo_editor_append_board(zoo_state *state, const uint8_t *name,
         int32_t name_length, int16_t *out_board_id);
 int zoo_editor_prepare_tile(zoo_state *state, zoo_editor_context *context,

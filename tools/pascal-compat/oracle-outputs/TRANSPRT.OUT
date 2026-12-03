@@ -1,0 +1,5 @@
+transport-open player 12 10 delta 0 0 sound 3 16 48 1 66 1 52 1 70 1 56 1 74 1 64 1 82 1
+transport-reverse-chain player 13 10 delta 0 0 sound 3 16 48 1 66 1 52 1 70 1 56 1 74 1 64 1 82 1
+transport-wrong-way player 10 10 delta 0 0 sound -1 0
+transport-blocked player 10 10 delta 0 0 sound -1 0
+transport-same-way-chain player 10 10 delta 0 0 sound -1 0

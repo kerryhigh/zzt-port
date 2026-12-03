@@ -632,6 +632,7 @@ $editorFloodArgs = @(
     '-Wl,--export=run_editor_set_copy_checks', '-Wl,--export=editor_set_copy_output_ptr',
     '-Wl,--export=run_editor_stat_copy_checks', '-Wl,--export=editor_stat_copy_output_ptr',
     '-Wl,--export=run_editor_board_info_checks', '-Wl,--export=run_editor_append_board_checks',
+    '-Wl,--export=run_editor_board_info_action_probe', '-Wl,--export=editor_board_info_action_output_ptr',
     '-Wl,--export=editor_append_success_output_ptr',
     '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
@@ -660,6 +661,14 @@ if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill harness compil
 if ($LASTEXITCODE -ne 0) { throw "Game tick exit checks failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'editor-flood-fill-smoke.js') $editorFloodWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill self-check failed with exit code $LASTEXITCODE." }
+$editorBoardInfoOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBINFO.OUT'
+if (Test-Path -LiteralPath $editorBoardInfoOracle -PathType Leaf) {
+    & $node.Source (Join-Path $repoRoot 'tools\pascal-compat\compare-editor-board-info.js') `
+        $editorBoardInfoOracle $editorFloodWasm
+    if ($LASTEXITCODE -ne 0) { throw "Direct-Pascal/shared board-info comparison failed with exit code $LASTEXITCODE." }
+} else {
+    Write-Host 'Skipping the board-info differential because the direct Pascal EDBINFO.OUT oracle has not been generated yet.'
+}
 $javac = Get-Command javac -ErrorAction Stop
 $java = Get-Command java -ErrorAction Stop
 $videoAdapter = Join-Path $repoRoot 'app\src\main\java\com\kerry\zzt\VideoAttributes.java'
