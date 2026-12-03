@@ -8084,12 +8084,53 @@
       "kind": "acceptance_requirement",
       "requirement": "Inventory all state/file operations in `EDITOR.PAS`, excluding menu drawing, prompts, physical key handling, and editor cursor presentation. Cover board create/append/select/delete, board properties, tile/place/fill, object/stat add/remove, copy/paste/script aliasing, `.BRD` import/export, and save/dirty-state effects where present in the reconstructed source.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:208",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "partial",
+      "evidence_class": "S+D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_clear_board",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_place_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_copy_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_paste_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_prepare_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat_text",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill",
+        "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_transfer",
+        "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_parse",
+        "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_serialize",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_load",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_save",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_insert_at",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/EDAPPEND.PAS",
+        "tools/pascal-compat/EDCLEAR.PAS",
+        "tools/pascal-compat/EDBINFO.PAS",
+        "tools/pascal-compat/EDCOPY.PAS",
+        "tools/pascal-compat/EDPARM.PAS",
+        "tools/pascal-compat/EDDIR.PAS",
+        "tools/pascal-compat/EDBOARD.PAS",
+        "tools/pascal-compat/EDTEXT.PAS",
+        "tools/pascal-compat/BRDXFER.PAS",
+        "tools/pascal-compat/BRDIOPRB.PAS",
+        "tools/pascal-compat/HISAVPRB.PAS",
+        "tools/pascal-compat/HILOADPRB.PAS"
+      ],
+      "oracle_output": [
+        "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
+        "tools/pascal-compat/oracle-outputs/EDBINFO.OUT",
+        "tools/pascal-compat/oracle-outputs/EDCOPY.OUT",
+        "tools/pascal-compat/oracle-outputs/EDPARM.OUT",
+        "tools/pascal-compat/oracle-outputs/EDDIR.OUT",
+        "tools/pascal-compat/oracle-outputs/EDBOARD.OUT",
+        "tools/pascal-compat/oracle-outputs/EDTEXT.OUT",
+        "tools/pascal-compat/oracle-outputs/EXPRT.BRD",
+        "Existing .HI byte captures enumerated in E2-09-AC003; this source audit generated no new oracle output."
+      ],
+      "verification_result": "Partial: the source audit classified all 27 frozen EDITOR.PAS routine rows: eight presentation/input-adapter exclusions and 19 state/file/mixed routes. Reused D/DP evidence covers only captured paths listed per routine. EditorLoop increments BoardCount on append and clears the active board on Z; no deletion path or count decrement was found. The .HLP open/edit/save path, raw inactive-board name read, save-gate/name side effect, and remaining selector/dispatcher branches need shared mapping or direct evidence. No Pascal session, differential, or runtime test was run for this audit; no mismatch result is asserted. See tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -58240,9 +58281,9 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Yes/No display formatter only; board-info state is handled by the semantic update.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORAPPENDBOARD",
@@ -58289,8 +58330,8 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
+        "evidence_class": "S",
+        "verification_result": "Mixed prompt/save gate. Input prompt is adapter; source conditionally calls GameWorldSave and assigns World.Info.Name. The exact decision/name side effect lacks a routine-specific D/DP capture.",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
       {
@@ -58304,9 +58345,9 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Draws border/sidebar/title and transition only.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORDRAWSIDEBAR",
@@ -58319,9 +58360,9 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Writes editor labels, colors, patterns, and clipboard preview only.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORDRAWTILEANDNEIGHBORSAT",
@@ -58334,9 +58375,9 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Calls BoardDrawTile for one cell and in-bounds neighbors; presentation only.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITBOARDINFO",
@@ -58347,18 +58388,18 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:247"
         ],
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
-          "app/src/main/cpp/native-lib.c::Java_com_kerry_zzt_ZztNative_editorUpdateBoardInfo"
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info"
         ],
         "test_fixture": [
-          "tools/runtime-compat/editor_flood_fill.c::run_editor_board_info_checks",
-          "tools/runtime-compat/extract_pascal_string_helpers.py",
-          "tools/runtime-compat/verify.ps1"
+          "tools/pascal-compat/EDBINFO.PAS",
+          "tools/pascal-compat/compare-editor-board-info.js"
         ],
-        "oracle_output": null,
-        "evidence_class": "S+P",
-        "verification_result": "Source-derived EditorEditBoardInfo mutation path now routes through shared zoo_editor_update_board_info; Android JNI adapts bytes and redraws. Production-only checks passed CP437 bytes, Pascal signed field boundaries, same-name update, embedded-NUL refusal, and invalid-value atomicity. No direct compiled-Pascal board-info call was run; menu/prompt behavior remains unverified.",
-        "scope_status": "shared_mapping_present; callback verification remains partial"
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDBINFO.OUT"
+        ],
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Shared zoo_editor_update_board_info is mapped. Direct Pascal checks dark toggle and dirty state only; title, numeric fields, neighbors, append, and cancellation remain partial.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITHELPFILE",
@@ -58372,8 +58413,8 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
+        "evidence_class": "S",
+        "verification_result": "Opens, edits, and saves arbitrary .HLP text via TextWindowOpenFile/TextWindowSaveFile. AC001 includes file operations; shared text-file behavior and direct D/DP evidence remain missing (also inventoried under E2-06).",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
       {
@@ -58384,12 +58425,24 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:396"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDPARM.PAS",
+          "tools/pascal-compat/EDDIR.PAS",
+          "tools/pascal-compat/EDBOARD.PAS",
+          "tools/pascal-compat/EDTEXT.PAS"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDPARM.OUT",
+          "tools/pascal-compat/oracle-outputs/EDDIR.OUT",
+          "tools/pascal-compat/oracle-outputs/EDBOARD.OUT",
+          "tools/pascal-compat/oracle-outputs/EDTEXT.OUT"
+        ],
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Routes map to zoo_editor_update_stat; direct nested EditorLoop probes cover selected Tiger, Duplicator, Passage, and Scroll cases only.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITSTATSETTINGS",
@@ -58399,12 +58452,22 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:405"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDPARM.PAS",
+          "tools/pascal-compat/EDDIR.PAS",
+          "tools/pascal-compat/EDBOARD.PAS"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDPARM.OUT",
+          "tools/pascal-compat/oracle-outputs/EDDIR.OUT",
+          "tools/pascal-compat/oracle-outputs/EDBOARD.OUT"
+        ],
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Shared stat update is exercised for selected settings routes; other elements, parameter combinations, cancellation, and append branches remain partial.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITSTATTEXT",
@@ -58414,12 +58477,19 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:352"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat_text"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDTEXT.PAS",
+          "tools/pascal-compat/compare-editor-stat-text.js"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDTEXT.OUT"
+        ],
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Scroll replacement compares via zoo_editor_update_stat_text; editing variants and limits remain partial.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORFLOODFILL",
@@ -58460,8 +58530,8 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
+        "evidence_class": "S",
+        "verification_result": "Board 0 may return None; current board returns Board.Name; other boards copy 51 bytes from World.BoardData. UI display is excluded but the raw serialized-name read lacks a shared getter/direct comparator.",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
       {
@@ -58473,11 +58543,28 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:32",
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:71"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_clear_board",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat/update_stat_text",
+          "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_transfer"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDAPPEND.PAS",
+          "tools/pascal-compat/EDCLEAR.PAS",
+          "tools/pascal-compat/EDBINFO.PAS",
+          "tools/pascal-compat/EDPARM.PAS",
+          "tools/pascal-compat/EDDIR.PAS",
+          "tools/pascal-compat/EDBOARD.PAS",
+          "tools/pascal-compat/EDTEXT.PAS"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-clear-board.md",
+          "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md"
+        ],
+        "evidence_class": "S",
+        "verification_result": "Dispatcher mixes adapters with state routes. Source increments BoardCount on append; Z clears stats and recreates the current board. No decrement or board deletion path was found in EDITOR.PAS.",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
       {
@@ -58492,9 +58579,9 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Shows sidebar key instructions and calls TextWindowEdit. Legend/input adapter is excluded from E2-09; text-window editing remains inventoried under E2-06.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPLACETILE",
@@ -58595,12 +58682,21 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:40",
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1087"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDBOARD.PAS",
+          "tools/pascal-compat/EDAPPEND.PAS"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDBOARD.OUT",
+          "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT"
+        ],
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Selector/menu input is adapter. Direct evidence covers existing-board Passage P3 selection; board switch, Add new board, Escape, and boundary results remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORSETANDCOPYTILE",
@@ -58669,9 +58765,9 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Writes mode, color, and cursor markers in the sidebar only.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-HIGHSCORESADD",
@@ -58718,9 +58814,9 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "Explicitly excluded UI-only presentation routine under E2-09; menu drawing and interaction are frontend concerns and are not counted as engine evidence.",
-        "scope_status": "excluded_ui_presentation"
+        "evidence_class": "S",
+        "verification_result": "Displays the score table in a selectable text window; table behavior is covered by AC003.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-HIGHSCORESINITTEXTWINDOW",
@@ -58733,9 +58829,9 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "Explicitly excluded UI-only text-window content routine under E2-09; score-list presentation is not counted as engine evidence.",
-        "scope_status": "excluded_ui_presentation"
+        "evidence_class": "S",
+        "verification_result": "Formats score records into a display-only text window; record behavior is covered by AC003.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-HIGHSCORESLOAD",

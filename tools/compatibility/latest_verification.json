@@ -23947,6 +23947,11 @@
         "date": "2026-12-03",
         "summary": "E2-09 Scroll program-text replacement: two fresh compiled-Pascal sessions repeated the capture; one direct production comparison matched all five length/byte fields; the focused runtime suite passed. One edit route only; AC002/AC004 remain partial and no clean-suite, integrated-fixture, acceptance, or blocker closure is added.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md"
+      },
+      {
+        "date": "2026-12-03",
+        "summary": "E2-09 source-mapped all 27 frozen EDITOR.PAS routine rows; eight UI/input adapters are explicitly excluded and 19 state/file/mixed routes remain in scope. AC001 moved from pending to partial. No tests or mismatch counts were added; .HLP editing, raw board-name reads, save-gate/name effects, and uncovered dispatcher paths remain open.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -28875,6 +28880,27 @@
       "published_parent": "6a524c4a4227830cb6763e0f871eca3cef3e1505",
       "publication_method": "The connected GitHub integration created a commit with the same tree and mapped parent; main advanced by fast-forward.",
       "pascal_source_behavior": "TXTWindow.PAS:509 exits TextWindowEdit when InputKeyPressed is KEY_ESCAPE. EDITOR.PAS:373-388 serializes each returned text-window line after the editor call without a cancel/reject condition; this probe sends Escape after entering the replacement."
+    },
+    "e2_09_editor_source_scope_audit": {
+      "id": "2026-12-03-e2-09-editor-source-scope-audit",
+      "date": "2026-12-03",
+      "blocker": "E2-09",
+      "result": "partial_source_scope_inventory",
+      "evidence_class": "S",
+      "acceptance_case": "E2-09-AC001",
+      "acceptance_case_status_before": "pending",
+      "acceptance_case_status_after": "partial",
+      "routine_rows_total": 27,
+      "explicit_presentation_or_input_exclusions": 8,
+      "in_scope_state_file_or_mixed_rows": 19,
+      "new_direct_pascal_sessions": 0,
+      "new_direct_differential_comparisons": 0,
+      "new_production_only_regressions": 0,
+      "unexplained_mismatches": null,
+      "source_revision": "3623238848b0353a1f5e56a8ca906f6a203c491e",
+      "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md",
+      "notes": "Reused prior route evidence only. No tests ran; null mismatch count means untested, not zero."
     }
   }
 }

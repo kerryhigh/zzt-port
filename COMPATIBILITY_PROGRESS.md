@@ -21,7 +21,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | E2-06 | partial | 0/5 | 4 | 1 | 0.0% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
 | E2-08 | partial | 2/5 | 2 | 1 | 40.0% |
-| E2-09 | partial | 1/5 | 3 | 1 | 20.0% |
+| E2-09 | partial | 1/5 | 4 | 0 | 20.0% |
 | E2-10 | closed | 5/5 | 0 | 0 | 100.0% |
 | E2-11 | open | 0/5 | 0 | 5 | 0.0% |
 
@@ -29,11 +29,11 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **19**; partial: **23**; pending: **12**; failing: **0**.
+- Passing/complete: **19**; partial: **24**; pending: **11**; failing: **0**.
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **12**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC004, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **746**; explicitly excluded adapter/presentation entries: **98**.
+- Acceptance cases without an evidence classification: **11**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC004, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Unclassified source inventory entries: **732**; explicitly excluded adapter/presentation entries: **104**.
 - Frozen Pascal routine map: **116/223** records have a shared mapping or explicit scope decision; **107** still require one; **3** are partial. Latest source audit matched **326/326** declaration sites. This is source-inventory evidence, not behavioral verification.
 - Frozen serialized-field source map: **87/87** field rows mapped; **55** rows link to compiled-Pascal sample files and direct byte comparisons, while 31 runtime-only rows and 1 pointer-container row are explicitly classified. Sample mapping does not satisfy the per-field boundary matrix or close acceptance cases. See [`serialization_field_audit.json`](tools/compatibility/serialization_field_audit.json) and [field-map evidence](tools/compatibility/evidence/2026-12-02-e2-02-serialized-field-map.md).
 - Direct `.SAV` body-prefix WorldLoad matrix: **25,953/25,953** strict prefixes verified in non-overlapping consecutive shards (512–1023, 1024–1039, 1040–1055, 1056–1071, 1072–1199, 1200–1455, 1456–1967, 1968–2479, 2480–2991, 2992–3503, 3504–4015, 4016–4527, 4528–5039, 5040–5551, 5552–6063, 6064–6575, 6576–7087, 7088–7599, 7600–8111, 8112–8623, 8624–9135, 9136–9647, 9648–10159, 10160–10671, 10672–11183, 11184–11695, 11696–12207, 12208–12719, 12720–13231, 13232–13743, 13744–14255, 14256–14767, 14768–15279, 15280–15791, 15792–16303, 16304–16815, 16816–17327, 17328–17839, 17840–18351, 18352–18863, 18864–19375, 19376–19887, 19888–20399, 20400–20911, 20912–21423, 21424–21935, 21936–22447, 22448–22959, 22960–23471, 23472–23983, 23984–24495, 24496–25007, 25008–25519, 25520–26031, 26032–26464); **87,850,905/87,850,905** comparable state fields matched across 3301 DOSBox-X sessions, excluding the documented private board-buffer length; unexplained differences: 0; remaining prefixes: **0**. These are supplemental shard results, not clean-suite or acceptance-closure credit. See [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json).
@@ -104,10 +104,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 | OOP parser error paths | 9 | 9 | 0 | 0 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
-| Editor routines requiring scope/mutation mapping | 27 | 11 | 2 | 14 |
+| Editor routines requiring scope/mutation mapping | 27 | 19 | 8 | 0 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **746**; explicitly excluded: **98**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **732**; explicitly excluded: **104**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - E2-05 finite OOP token/error inventory: 122 token rows include 42 normalized element names, 12 explicit empty-name element exclusions, 7 colors, and 3 special #BIND selectors. All 9 OopError call sites are enumerated; 0 still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is S+D+DP+P; direct differential passed (1/1 SELF cases, 3/3 fields). This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).
 - E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): 122/122 token rows have both D and DP; 122/122 have S source mapping; 7/122 have P production-only regression evidence; 6/6 alias groups have both D and DP; 9/9 parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.
 - E2-05 OOP executable Pascal branch inventory: **178/178** source branch rows have direct-Pascal plus production-comparison evidence; 0 executable rows still lack D+DP mapping; 7 comment/string rows are excluded. A mapped row records exercised route evidence, not exhaustive truth-table coverage for every compound predicate.
@@ -568,7 +568,6 @@ Total unclassified source inventory entries: **746**; explicitly excluded: **98*
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-03: Evidence review moved existing E2-03-AC004 from pending to partial: the missing-current-board GameTitleLoop W/P/return route has D/DP comparison of 36/36 defined fields and passed in the clean runner. The requirement still covers every transition and schedule row; no new ID or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-03-ac004-partial-adjudication.md)
 - 2026-12-03: moved confirmed board clearing into shared zoo_editor_clear_board. The runtime suite passed using the extracted Android bridge plus production RemoveStat/BoardCreate; Android assembleDebug passed for arm64-v8a and x86_64. Evidence is S+P only, with no new Pascal differential, acceptance case, integrated fixture, or blocker closure. E2-01-AC003 remains partial. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-clear-board.md. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-clear-board.md)
 - 2026-12-03: E2-01 editor board switching now delegates to shared zoo_board_change, fixing player-tile restoration, same-board close/open, and positive invalid-ID fallback. Runtime suite passed with extracted Android adapter plus production BoardChange; Android arm64-v8a/x86_64 build passed. S+P for the adapter route; existing shared BoardChange D/DP reused without recounting. No editor-loop Pascal probe, new acceptance closure, fixture credit, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-board-change.md)
 - 2026-12-03: E2-01 source routine inventory now maps reconstructed BoardChange to shared zoo_board_change using reused D/DP comparisons and the focused S/P editor-adapter regression. The fresh source audit passed 326/326 declaration sites across 223 rows; 114 rows have a mapping/scope decision and 109 remain, with 3 partial mappings. No new Pascal/gameplay invocation, acceptance completion, integrated-fixture, clean-suite, or blocker-closure credit. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-boardchange-routine-mapping.md)
@@ -576,6 +575,7 @@ Total unclassified source inventory entries: **746**; explicitly excluded: **98*
 - 2026-12-03: Direct compiled-Pascal EditorLoop B/Down/Enter board selection now has a pinned 32-value trace. The subsequent clean suite passed 175 sessions, 84 pinned outputs, 89 configured comparisons, and all ten integrated fixtures. The probe is D-only; E2-01-AC003 remains partial and no case, fixture, or blocker closed. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-editor-board-select-direct.md)
 - 2026-12-03: E2-09 Passage P3 existing-board selection: four fresh compiled-Pascal sessions repeated the pinned capture; two direct comparisons matched 20/20 field observations; the shared production regression passed in four runtime-suite executions. One selected route only; AC002/AC004 remain partial and no clean-suite, integrated, acceptance, or blocker-closure credit is added. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md)
 - 2026-12-03: E2-09 Scroll program-text replacement: two fresh compiled-Pascal sessions repeated the capture; one direct production comparison matched all five length/byte fields; the focused runtime suite passed. One edit route only; AC002/AC004 remain partial and no clean-suite, integrated-fixture, acceptance, or blocker closure is added. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md)
+- 2026-12-03: E2-09 source-mapped all 27 frozen EDITOR.PAS routine rows; eight UI/input adapters are explicitly excluded and 19 state/file/mixed routes remain in scope. AC001 moved from pending to partial. No tests or mismatch counts were added; .HLP editing, raw board-name reads, save-gate/name effects, and uncovered dispatcher paths remain open. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md)
 
 ## Latest E2-04 focused follow-ups
 
