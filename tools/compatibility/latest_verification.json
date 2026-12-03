@@ -4,13 +4,13 @@
     "E2-10"
   ],
   "verification": {
-    "date": "2026-12-02",
-    "root_revision": "cf99d2632a33c0b287c00c994e3c6370201cda2d",
+    "date": "2026-12-03",
+    "root_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X verification passed on local source commit c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 167 direct Pascal sessions (64 standard, 103 standalone/fixture), 81/81 pinned direct outputs, 87/87 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical cycles). High-score byte/truncation matrix, serializer boundaries, runtime probes, and the expected divergence negative control passed. Zero unexplained comparable mismatches; full runner exit code 0.",
+    "pascal_suite_result": "Clean Turbo Pascal 5.5/DOSBox-X verification passed on local source commit 7564ee53b17fe227b0a32fda5d4466e6260b96bf (tree 34fce39323d900fd085e9bed1ba779ea309a8489): 173 direct Pascal sessions (68 standard, 105 standalone/fixture), 82/82 pinned direct outputs, 88/88 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle checkpoints; 587,560 per-cycle fields matched). High-score byte/truncation matrix, serializer boundaries, runtime probes, and the expected-divergence negative control passed. Zero unexplained comparable mismatches; full runner exit code 0.",
     "pascal_exit_code": 0,
-    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
+    "command": "tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
     "brd_short_read_probe": {
       "probe": "tools/pascal-compat/BRDIOPRB.PAS",
       "evidence_class": "D",
@@ -237,7 +237,7 @@
     },
     "toolchain": {
       "pascal": "Borland Turbo Pascal 5.5 (TPC.EXE and TURBO.TPL; excluded from repository)",
-      "dosbox_x": "DOSBox-X 2026.10.01; executable SHA-256 B8D6A5D0FB7C6C3BB4CE18BB3E306EED77F0865B898E262322AC94C7D11971D3; external tool, not redistributed",
+      "dosbox_x": "DOSBox-X 2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6; external tool, not redistributed",
       "node": "v22.19.0",
       "python": "3.13.7",
       "msbuild": "17.14.19+164abd434; Visual Studio 2022 v143 x64",
@@ -245,16 +245,16 @@
       "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a assembleDebug passed on the board-placement change"
     },
     "direct_pascal": {
-      "sessions": 167,
-      "standard_programs": 64,
-      "standalone_sessions": 103,
-      "session_result": "167 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f): 64 standard probes plus 103 standalone/fixture sessions."
+      "sessions": 173,
+      "standard_programs": 68,
+      "standalone_sessions": 105,
+      "session_result": "173 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 7564ee53b17fe227b0a32fda5d4466e6260b96bf (tree 34fce39323d900fd085e9bed1ba779ea309a8489): 68 standard probes plus 105 standalone/fixture sessions."
     },
     "direct_differential_comparisons": {
-      "configured": 87,
-      "passed": 87,
+      "configured": 88,
+      "passed": 88,
       "failed": 0,
-      "result": "87/87 configured direct Pascal-to-production comparison invocations passed on local source commit c785d2a46b359879cbfacc6fda45af4d128beb6d (tree 721abc67c9a72ab61b63a7417ff33090bd38416f); includes the ten E2-10 integrated fixtures at 238 checkpoints / 824,821 state fields / 169 logical cycles. Supplemental focused child runs are not double-counted. No unexplained comparable mismatch."
+      "result": "88/88 configured direct Pascal-to-production comparison invocations passed on local source commit 7564ee53b17fe227b0a32fda5d4466e6260b96bf (tree 34fce39323d900fd085e9bed1ba779ea309a8489); all ten E2-10 integrated fixtures passed. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2264,11 +2264,17 @@
         "fixture_corpus_completion_credit": 0
       },
       "fixture_manifest": "tools/compatibility/integrated_replay_fixture_manifest.json",
-      "verification_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
-      "verification_published_revision": "acb8863cbaad4f96151f04c69424553b1a64b1b5",
-      "verification_source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+      "verification_source_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+      "verification_published_revision": "ffb0168e2a5bd06b6db3e0299c8cfe126563dfee",
+      "verification_source_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
       "prototype_comparison_note": "The total includes the 36 ordered cell-event fields, which are also detailed separately and are not added again to any milestone total.",
-      "latest_clean_run_id": "2026-11-29-c785d2a-clean-suite"
+      "latest_clean_run_id": "2026-12-03-7564ee5-clean-suite",
+      "checkpoint_count": 238,
+      "state_fields_compared": 824821,
+      "logical_cycle_checkpoints": 169,
+      "logical_cycle_state_fields_compared": 587560,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-clean-suite-after-harness-fixes.md"
     },
     "other_suites": {
       "serializer": "Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open. Focused 2026-12-02 rerun of tools/serializer-compat/verify.ps1 also exited 0 after the zero-length BoardClose/BoardOpen alias change. The 2026-12-02 BoardChange zero-length alias differential ran the serializer suite successfully; production matched 35/35 fields.",
@@ -2444,12 +2450,12 @@
       ]
     },
     "latest_attempt": {
-      "date": "2026-11-29",
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<external DOSBox-X 2026.10.01 executable>'; exit 0",
-      "source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+      "date": "2026-12-03",
+      "command": "tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+      "source_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
       "full_pascal_runner_exit_code": 0,
-      "direct_pascal_sessions_passed": 167,
-      "configured_differentials_passed": 87,
+      "direct_pascal_sessions_passed": 173,
+      "configured_differentials_passed": 88,
       "configured_differentials_failed": 0,
       "failure": null,
       "staging_boundary_intervention": "BRDXFER uses original ZZT {$M 49152,163840,655360} memory limits. Staged EDITOR.PAS supplies prompt values and, only for SHORTHD, allocates a 60,000-byte sink before import then frees it just after BoardClose within the original EditorTransferBoard routine to control allocator reuse. Staged GAME.PAS substitutes only the post-Escape state at the TextWindowSelect acknowledgement boundary. The original file reads, IOResult behavior, DisplayIOError to acknowledgement, BoardOpen, and editor cleanup remain. The controlled short-header output is included among the 150 manifest-counted sessions (the runner printed 149 before its count formula was corrected). WORLDSAV additionally copies serialized board 0 into unique Pascal allocations for board IDs 1..100 before the WorldSave count-boundary cases, because the original save frees and replaces its current board buffer. WORLDSAV also writes ZZT files from the same raw Boolean Move values used by the SAV cases; production checks raw IsSave/Keys bytes and the reserved pattern without normalizing them. WORLDSAV additionally writes CP437.ZZT with raw 80/82/FF bytes in the world name, first flag, current board name, and message; the original WorldSave routine writes the file without gameplay hooks. WORLDSAV additionally writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true, each containing raw 80/82/FF bytes in the world name, first flag, current board name, and message; both are emitted by the original WorldSave routine. WORLDSAV writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true; both files contain embedded NUL and CP437 bytes 00/80/82/FF in the world name, all ten flags, current board name, and message, produced by the original WorldSave routine. TITLEIN mode T writes a 511-byte .SAV and runs the original GameTitleLoop R path; the staged TextWindow hook injects Escape only at the existing error-dialog acknowledgement. SHORTLEN.PAS initializes board 1 with prior length 0x0100 and an allocated buffer, then calls original WorldLoad with the generated one-byte-short length fixture. The production wrapper seeds equivalent state and receives the exact Pascal-generated PARTLEN.ZZT; only output capture is added. FULLLOAD.PAS initializes BoardData[1..MAX_BOARD] to nil, runs the unmodified original WorldLoad on the generated FULLFILE.ZZT, and captures deterministic state plus pointer-presence flags; no Pascal gameplay routine is patched. FULLLOAD.PAS additionally captures the full Pascal BoardClose board-0 record. The production comparator calls zoo_world_load then zoo_world_save and compares the external board-0 record from the saved world; LibZoo's private internal buffer is not treated as a DOS file record. REGMSG adds a staging-only WriteLn capture after the original GamePrintRegisterMessage Random(4) expression; the direct probe sets EntryCount=0 so no DOS resource-file/display/key-wait behavior is substituted or exercised. RANDTIM.PAS controls only the DOS guest clock using original Dos.SetTime, captures GetTime before and after compiled System.Randomize, and does not modify Randomize or gameplay semantics. The production side calls the shared DOS-time conversion helper. Clock quantization is observed and recorded; independently sampled host/guest instants are not compared.",
@@ -2458,7 +2464,7 @@
       "integrated_differential_exit_code": 0,
       "integrated_diagnostic_negative_control_exit_code": 0,
       "runtime_compatibility_exit_code": 0,
-      "status": "clean full Pascal/production suite passed",
+      "status": "passed",
       "command_redaction_note": "The actual invocation supplied an external DOSBox-X executable path. The public record omits the user-specific absolute path and records the observed tool version and executable SHA-256.",
       "integrated_checkpoint_count": 238,
       "integrated_state_fields_compared": 824821,
@@ -2537,14 +2543,23 @@
         "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-walls-pushers-duplicators.md"
       },
       "integrated_replay_summary": {
-        "fixture_id": "E2-10-F10",
-        "state_fields_compared": 24015,
-        "sound_events": 0,
-        "cell_writes": 29,
-        "generated_save_stable_bytes_matched": 610,
-        "generated_save_stable_bytes_total": 610,
-        "roundtrip_stable_bytes_matched": 858,
-        "roundtrip_stable_bytes_total": 858
+        "fixture_count": 10,
+        "fixture_ids": [
+          "E2-10-F01",
+          "E2-10-F02",
+          "E2-10-F03",
+          "E2-10-F04",
+          "E2-10-F05",
+          "E2-10-F06",
+          "E2-10-F07",
+          "E2-10-F08",
+          "E2-10-F09",
+          "E2-10-F10"
+        ],
+        "checkpoints": 238,
+        "state_fields_compared": 824821,
+        "logical_cycle_checkpoints": 169,
+        "result": "all ten required integrated gameplay fixtures passed"
       },
       "integrated_pascal_probe_note": "STATORD has no sound events; its generated-save pointer differences are classified process-specific Pascal data pointers, not stable-field mismatches.",
       "integrated_f04_fixture": {
@@ -3051,11 +3066,11 @@
       "accepted_abort_loop_fields_compared": 22,
       "accepted_abort_loop_differences": 0,
       "accepted_abort_loop_comparison_exit_code": 0,
-      "direct_pascal_standalone_sessions_passed": 103,
-      "direct_pascal_standard_programs_passed": 64,
+      "direct_pascal_standalone_sessions_passed": 105,
+      "direct_pascal_standard_programs_passed": 68,
       "title_refused_abort_return_comparison_exit_code": 0,
       "title_refused_abort_return_checkpoints": 3,
-      "title_refused_abort_return_state_fields_compared": 10242,
+      "title_refused_abort_return_state_fields_compared": 44,
       "title_refused_abort_return_state_field_differences": 0,
       "board_edge_differential": {
         "evidence_class": "D+DP",
@@ -3448,7 +3463,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-brd-boolean-reserved.md"
       },
-      "configured_comparator_invocations": 87,
+      "configured_comparator_invocations": 88,
       "integrated_fixtures_completed": 10,
       "integrated_checkpoint_total": 238,
       "integrated_state_field_total": 824821,
@@ -3502,7 +3517,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-cp437-strings.md"
       },
-      "verified_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
+      "verified_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
       "brd_transfer_cases_passed": 6,
       "integrated_fixture_ids_completed": [
         "E2-10-F01",
@@ -3519,8 +3534,8 @@
       "integrated_logical_cycles": 169,
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "The prior short-header run printed 149 because the former standalone count formula used +94. The formula is now +95, and this clean run printed the manifest-backed total of 150 (55 standard + 95 standalone); no test behavior or expected result changed.",
-      "local_source_revision": "8f49a26fa29135e6532aa3da42a21a9aaa2c0877",
-      "source_tree_sha": "d348f77c1cc7c0151cead10ab6c67b0761f02d6e",
+      "local_source_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+      "source_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -3624,8 +3639,8 @@
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
       "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
-      "published_revision": "acb8863cbaad4f96151f04c69424553b1a64b1b5",
-      "tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+      "published_revision": "ffb0168e2a5bd06b6db3e0299c8cfe126563dfee",
+      "tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
       "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (ANDROID_SDK_ROOT configured)",
       "draw_surroundings_rng_fields_matched": 77,
       "draw_surroundings_rng_fields_compared": 77,
@@ -3995,11 +4010,14 @@
         "published_revision": "d74c7199f1fbf2537f8de6e395e2de2ca94f6e58",
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
       },
-      "direct_output_pins_passed": 81,
-      "direct_output_pins_total": 81,
+      "direct_output_pins_passed": 82,
+      "direct_output_pins_total": 82,
       "integrated_fixtures_required": 10,
       "known_unexplained_comparable_mismatches": 0,
-      "clean_run_id": "2026-11-29-c785d2a-clean-suite"
+      "clean_run_id": "2026-12-03-7564ee5-clean-suite",
+      "published_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+      "publication_parent": "eb5b0cb40677e18aa5dc7c06fefab4b1c6de39bd",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-clean-suite-after-harness-fixes.md"
     },
     "command_redaction_note": "The verification used an external DOSBox-X executable; the public record omits the user-specific absolute path and records its version and SHA-256.",
     "integrated_f08_fixture": {
@@ -5724,7 +5742,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "414392f998d7a70433b4c969dc0089811bbe5ad2",
+    "source_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5783,8 +5801,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "3f03af82309d65fe421418caefc1bf7ecad05a9b",
-    "verified_tree_sha": "8231293e3d68f7a235711f260bf4b27a878847a3",
+    "local_source_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+    "verified_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -7239,7 +7257,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "6d3ff6492441e5d38464341b3da4b8673044c382",
+    "published_revision": "ffb0168e2a5bd06b6db3e0299c8cfe126563dfee",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -22941,6 +22959,32 @@
         "integrated_replay_credit": false,
         "blocker_closure_credit": false,
         "published_revision": "aac339d19387b7e73d64042e67bf70e549abf7b3"
+      },
+      {
+        "date": "2026-12-03T00:00:00Z",
+        "blocker": "E2-03",
+        "routine": "Accepted and refused PlayerAbort GamePlayLoop exit boundaries after Pascal caller-order correction",
+        "evidence_class": "D+DP",
+        "direct_pascal_sessions": 0,
+        "direct_pascal_sessions_passed": 0,
+        "direct_pascal_output_reused_from_clean_run": "ABORTLP/ABORTREF captures freshly generated by the same full clean run",
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 3,
+        "cases_total": 3,
+        "fields_matched": 66,
+        "fields_total": 66,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "source_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+        "toolchain": {
+          "turbo_pascal": "5.5",
+          "dosbox_x_file_version": "2022.09.0",
+          "android_ndk": "27.2.12479018",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md"
       }
     ],
     "e2_09_editor_set_copy": {
@@ -23129,6 +23173,133 @@
           "A missing-current-board title route exposed stale allocator-derived board-name bytes; this is an existing documented nondeterministic limitation and is excluded from defined-field equality.",
           "The expected injected-ammo negative control reported its known first divergence; the Pascal oracle output hash remained unchanged."
         ]
+      },
+      {
+        "id": "2026-12-03-7564ee5-clean-suite",
+        "date": "2026-12-03",
+        "result": "passed",
+        "source_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+        "source_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+        "published_source_revision": "ffb0168e2a5bd06b6db3e0299c8cfe126563dfee",
+        "command": "tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'; exit 0",
+        "exit_code": 0,
+        "staging_directory": "build/pascal-compat-verification",
+        "direct_pascal": {
+          "sessions": 173,
+          "standard": 68,
+          "standalone_and_fixture": 105
+        },
+        "direct_output_pins": {
+          "passed": 82,
+          "total": 82
+        },
+        "configured_pascal_production_comparisons": {
+          "passed": 88,
+          "total": 88,
+          "failed": 0
+        },
+        "integrated_replay": {
+          "fixtures_passed": 10,
+          "fixtures_required": 10,
+          "checkpoint_count": 238,
+          "state_fields_compared": 824821,
+          "logical_cycle_checkpoints": 169,
+          "logical_cycle_state_fields_compared": 587560,
+          "fixture_results": [
+            {
+              "id": "E2-10-F01",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 41604
+            },
+            {
+              "id": "E2-10-F02",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 42414
+            },
+            {
+              "id": "E2-10-F03",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 41158
+            },
+            {
+              "id": "E2-10-F04",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 41940
+            },
+            {
+              "id": "E2-10-F05",
+              "result": "passed",
+              "checkpoints": 15,
+              "state_fields_compared": 51562
+            },
+            {
+              "id": "E2-10-F06",
+              "result": "passed",
+              "checkpoints": 126,
+              "state_fields_compared": 438702
+            },
+            {
+              "id": "E2-10-F07",
+              "result": "passed",
+              "checkpoints": 13,
+              "state_fields_compared": 44226
+            },
+            {
+              "id": "E2-10-F08",
+              "result": "passed",
+              "checkpoints": 17,
+              "state_fields_compared": 58328
+            },
+            {
+              "id": "E2-10-F09",
+              "result": "passed",
+              "checkpoints": 12,
+              "state_fields_compared": 40872
+            },
+            {
+              "id": "E2-10-F10",
+              "result": "passed",
+              "checkpoints": 7,
+              "state_fields_compared": 24015
+            }
+          ]
+        },
+        "high_score": {
+          "comparison_cases": 1606,
+          "bytes_matched": 1590,
+          "byte_differences": 0,
+          "truncation_cases": 1590,
+          "truncation_matrix_bytes": 2528100
+        },
+        "randomize_clock_probe": {
+          "seed_cases_matched": 10,
+          "distinct_seeds": 6,
+          "SetTime_readback_drift_over_0_50_seconds": 6,
+          "comparison_basis": "captured DOS GetTime before/after each call, retaining elapsed-time and distinct-seed checks"
+        },
+        "unexplained_comparable_mismatches": 0,
+        "acceptance_inventory_status_changes": 0,
+        "release_blockers_closed_by_this_run": 0,
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5; proprietary, excluded from repository",
+          "pascal_tpc_sha256": "not recorded for this run",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "notes": [
+          "A fresh clean run completed after the F08 and E2-03 replay-harness caller-order corrections; the Pascal reference and shared gameplay semantics were not changed for those corrections.",
+          "The 88 configured comparison count is the latest full-runner count; focused comparisons retained outside the runner are not double-counted.",
+          "All ten frozen integrated fixtures passed; per-fixture comparison detail is retained in verification.integrated_replay.per_cycle_results."
+        ],
+        "published_source_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+        "remote_parent": "eb5b0cb40677e18aa5dc7c06fefab4b1c6de39bd",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-clean-suite-after-harness-fixes.md"
       }
     ],
     "recent_progress_entries": [
@@ -23176,6 +23347,11 @@
         "date": "2026-12-03T08:22:50Z",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md",
         "summary": "E2-10-F08 full-run attempt exposed a replay-harness omission: it failed to set ReturnBoardId from the loaded current board before the source-matching BoardChange after SAV/ZZT loads. After matching SAVEIN.PAS in both harness transitions, the focused runtime suite passed and F08 matched 17 checkpoints / 58,328 fields, 6,006 cell writes, 896 stable save bytes, and 1,562 round-trip bytes. This is test-harness correction evidence only; full clean rerun required."
+      },
+      {
+        "date": "2026-12-03",
+        "summary": "E2-03 accepted/refused abort lifecycle harness now follows Pascal ReturnBoardId caller order. Focused D/DP passed, then the fresh clean run passed 173 direct Pascal sessions, 88 configured differentials, and all ten integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles); no new acceptance or blocker closure.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -24739,8 +24915,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "c1b4eaca9bf21cf5cd523c29549cf47020394477",
-    "remote_parent": "c4e87d16ea4c0559174b042701faba4e383739e5",
+    "published_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+    "remote_parent": "eb5b0cb40677e18aa5dc7c06fefab4b1c6de39bd",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -24894,8 +25070,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "d243cbf40b094714a34c510780b7004c6a6d21a5",
-    "publication_method": "Connected GitHub integration only; exact local source tree mirrored and main advanced by fast-forward from the verified previous remote head.",
+    "published_local_source_commit": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+    "publication_method": "Connected GitHub integration only; the public main commit has the exact tested local source tree and mapped parent.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -26028,7 +26204,15 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "c1b4eaca9bf21cf5cd523c29549cf47020394477",
+    "published_local_source_tree": {
+      "local_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+      "local_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+      "published_revision": "ffb0168e2a5bd06b6db3e0299c8cfe126563dfee",
+      "published_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+      "parent_local_revision": "f55f838b8b643c75d90f4ebc44a72157726f541f",
+      "parent_published_revision": "eb5b0cb40677e18aa5dc7c06fefab4b1c6de39bd",
+      "verification": "GitHub integration confirmed public main points to the matching remote commit; remote and local trees match and the parent maps to the prior published checkpoint."
+    },
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -27559,74 +27743,178 @@
     },
     "latest_full_runner_attempt": {
       "date": "2026-12-03",
-      "status": "failed_at_f08_restored_sav_harness_transition",
-      "runner_exit_code": null,
-      "console_exit_code_captured": false,
-      "command": "tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<configured DOSBox-X executable>'",
-      "observed_failure": "The full run stopped at F08's restored SAV checkpoint before F09. The replay harness omitted the source fixture's ReturnBoardId assignment after WorldLoad; this test-only omission was corrected and the focused F08 rerun now passes.",
-      "focused_followup": {
-        "date": "2026-12-03T08:22:50Z",
-        "blocker": "E2-10",
-        "fixture_id": "E2-10-F08",
-        "evidence_class": "D+DP+I",
-        "pascal_fixture": "tools/pascal-compat/SAVEIN.PAS",
-        "production_harness": "tools/runtime-compat/oop_movement.c::integrated_gameplay_reload_f08_save_from_pascal, integrated_gameplay_reload_f08_world_from_pascal",
-        "comparison_tool": "tools/pascal-compat/compare-integrated-gameplay.js",
-        "initial_full_runner_differential_exit_code": 1,
-        "initial_divergence": "restored SAV state field count: Pascal 3438, production 3402; Pascal board/player/statCount=2/(23,17)/2, production=0/(1,5)/0",
-        "cause": "Replay harness omitted SAVEIN.PAS caller assignments ReturnBoardId := World.Info.CurrentBoard after both successful WorldLoad calls and before BoardChange.",
-        "correction": "Production replay harness now assigns state.return_board_id = state.world.info.current_board before BoardChange after the SAV and ZZT loads. No Pascal source or production engine gameplay routine changed.",
-        "runtime_compatibility_suite_exit_code": 0,
-        "focused_f08_differential_exit_code": 0,
-        "direct_pascal_fixture_capture": "Fresh Turbo Pascal 5.5 SAVEIN.PAS output from the current full-run attempt; the follow-up changed/rebuilt only the production replay harness.",
-        "checkpoints_matched": 17,
-        "state_fields_matched": 58328,
-        "logical_sound_events_matched": 1,
-        "sound_event_fields_matched": 66,
-        "ordered_cell_writes_matched": 6006,
-        "cell_event_fields_matched": 24024,
-        "pascal_idempotent_redraws": 834,
-        "production_idempotent_redraws": 835,
-        "generated_save_stable_bytes_matched": 896,
-        "generated_save_classified_positions": 684,
-        "generated_save_classified_differences": 0,
-        "roundtrip_preserved_bytes_matched": 1562,
-        "roundtrip_pointer_positions_classified": 24,
-        "world_loads_matched": 2,
-        "full_clean_suite_credit": false,
-        "acceptance_case_closure_credit": false,
-        "integrated_fixture_credit": false,
-        "blocker_closure_credit": false,
-        "full_runner_rerun_required": true,
-        "evidence": "tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md",
-        "source_revision": "root 4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7 plus tested working-tree changes including the F08 harness correction",
-        "toolchain": {
-          "turbo_pascal": "5.5",
-          "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-          "node": "v22.19.0",
-          "ndk_clang": "Android NDK 27.2.12479018 / Clang 18.0.3",
-          "python": "3.13.7"
-        }
+      "status": "passed",
+      "runner_exit_code": 0,
+      "console_exit_code_captured": true,
+      "command": "tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_pascal_sessions_passed": 173,
+      "configured_differentials_passed": 88,
+      "configured_differentials_failed": 0,
+      "direct_output_pins_passed": 82,
+      "direct_output_pins_total": 82,
+      "integrated_fixtures_completed": 10,
+      "integrated_checkpoint_total": 238,
+      "integrated_state_field_total": 824821,
+      "integrated_logical_cycle_total": 169,
+      "unexplained_comparable_mismatches": 0,
+      "clean_suite_credit": true,
+      "full_runner_rerun_required": false,
+      "source_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+      "source_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+      "published_revision": "ffb0168e2a5bd06b6db3e0299c8cfe126563dfee",
+      "publication_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
       },
-      "previous_attempt": {
-        "date": "2026-12-03",
-        "status": "failed_before_post_fix_output_manifest_diagnostic",
-        "runner_exit_code": 1,
-        "command": "Fresh full invocation of tools/pascal-compat/verify.ps1 with the configured Turbo Pascal 5.5 and DOSBox-X toolchain; the prior console attempt reached the output expectation gate.",
-        "observed_failure": "The runner stopped on stale DAMAGE expected rows. DAMAGE expectations and the other identified stale output pins were subsequently corrected from existing direct-Pascal evidence.",
-        "post_fix_output_manifest_diagnostic": {
-          "entries_compared": 87,
-          "missing": 0,
-          "mismatched": 0,
-          "result": "passed_manifest_only_diagnostic",
-          "setup_note": "Compared the updated expected-output manifest with staged outputs; the already validated isolated BOARDENT output was copied into this diagnostic stage. This did not rerun the Pascal oracle or full runner and earns no clean-suite credit.",
-          "full_runner_rerun_required": true
+      "previous_failed_attempts": [
+        {
+          "date": "2026-12-03",
+          "status": "failed_at_e2_03_accepted_abort_loop_boundary",
+          "runner_exit_code": 1,
+          "cause": "The production replay harness omitted ReturnBoardId := World.Info.CurrentBoard after WorldLoad in the accepted and refused abort fixtures.",
+          "correction": "The replay harness now mirrors ABORTLP.PAS and ABORTREF.PAS caller order. Shared gameplay and Pascal source were unchanged.",
+          "focused_runtime_suite_exit_code": 0,
+          "focused_abort_comparator_exit_code": 0,
+          "evidence": "tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md"
         },
-        "clean_suite_credit": false
+        {
+          "date": "2026-12-03",
+          "status": "failed_at_f08_restored_sav_harness_transition",
+          "runner_exit_code": null,
+          "console_exit_code_captured": false,
+          "command": "tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable '<configured DOSBox-X executable>'",
+          "observed_failure": "The full run stopped at F08's restored SAV checkpoint before F09. The replay harness omitted the source fixture's ReturnBoardId assignment after WorldLoad; this test-only omission was corrected and the focused F08 rerun now passes.",
+          "focused_followup": {
+            "date": "2026-12-03T08:22:50Z",
+            "blocker": "E2-10",
+            "fixture_id": "E2-10-F08",
+            "evidence_class": "D+DP+I",
+            "pascal_fixture": "tools/pascal-compat/SAVEIN.PAS",
+            "production_harness": "tools/runtime-compat/oop_movement.c::integrated_gameplay_reload_f08_save_from_pascal, integrated_gameplay_reload_f08_world_from_pascal",
+            "comparison_tool": "tools/pascal-compat/compare-integrated-gameplay.js",
+            "initial_full_runner_differential_exit_code": 1,
+            "initial_divergence": "restored SAV state field count: Pascal 3438, production 3402; Pascal board/player/statCount=2/(23,17)/2, production=0/(1,5)/0",
+            "cause": "Replay harness omitted SAVEIN.PAS caller assignments ReturnBoardId := World.Info.CurrentBoard after both successful WorldLoad calls and before BoardChange.",
+            "correction": "Production replay harness now assigns state.return_board_id = state.world.info.current_board before BoardChange after the SAV and ZZT loads. No Pascal source or production engine gameplay routine changed.",
+            "runtime_compatibility_suite_exit_code": 0,
+            "focused_f08_differential_exit_code": 0,
+            "direct_pascal_fixture_capture": "Fresh Turbo Pascal 5.5 SAVEIN.PAS output from the current full-run attempt; the follow-up changed/rebuilt only the production replay harness.",
+            "checkpoints_matched": 17,
+            "state_fields_matched": 58328,
+            "logical_sound_events_matched": 1,
+            "sound_event_fields_matched": 66,
+            "ordered_cell_writes_matched": 6006,
+            "cell_event_fields_matched": 24024,
+            "pascal_idempotent_redraws": 834,
+            "production_idempotent_redraws": 835,
+            "generated_save_stable_bytes_matched": 896,
+            "generated_save_classified_positions": 684,
+            "generated_save_classified_differences": 0,
+            "roundtrip_preserved_bytes_matched": 1562,
+            "roundtrip_pointer_positions_classified": 24,
+            "world_loads_matched": 2,
+            "full_clean_suite_credit": false,
+            "acceptance_case_closure_credit": false,
+            "integrated_fixture_credit": false,
+            "blocker_closure_credit": false,
+            "full_runner_rerun_required": true,
+            "evidence": "tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md",
+            "source_revision": "root 4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7 plus tested working-tree changes including the F08 harness correction",
+            "toolchain": {
+              "turbo_pascal": "5.5",
+              "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+              "node": "v22.19.0",
+              "ndk_clang": "Android NDK 27.2.12479018 / Clang 18.0.3",
+              "python": "3.13.7"
+            }
+          },
+          "previous_attempt": {
+            "date": "2026-12-03",
+            "status": "failed_before_post_fix_output_manifest_diagnostic",
+            "runner_exit_code": 1,
+            "command": "Fresh full invocation of tools/pascal-compat/verify.ps1 with the configured Turbo Pascal 5.5 and DOSBox-X toolchain; the prior console attempt reached the output expectation gate.",
+            "observed_failure": "The runner stopped on stale DAMAGE expected rows. DAMAGE expectations and the other identified stale output pins were subsequently corrected from existing direct-Pascal evidence.",
+            "post_fix_output_manifest_diagnostic": {
+              "entries_compared": 87,
+              "missing": 0,
+              "mismatched": 0,
+              "result": "passed_manifest_only_diagnostic",
+              "setup_note": "Compared the updated expected-output manifest with staged outputs; the already validated isolated BOARDENT output was copied into this diagnostic stage. This did not rerun the Pascal oracle or full runner and earns no clean-suite credit.",
+              "full_runner_rerun_required": true
+            },
+            "clean_suite_credit": false
+          },
+          "clean_suite_credit": false,
+          "full_runner_rerun_required": true,
+          "source_revision": "root 4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7 plus tested working-tree changes before the F08 harness correction"
+        }
+      ],
+      "observed_failure": null,
+      "publication_parent": "eb5b0cb40677e18aa5dc7c06fefab4b1c6de39bd",
+      "integrated_logical_cycle_fields_compared": 587560,
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-clean-suite-after-harness-fixes.md",
+      "focused_followup": {
+        "date": "2026-12-03",
+        "blocker": "E2-03",
+        "evidence_class": "D+DP",
+        "cases_matched": 3,
+        "cases_total": 3,
+        "fields_matched": 66,
+        "fields_total": 66,
+        "runtime_suite_exit_code": 0,
+        "focused_abort_comparator_exit_code": 0,
+        "full_runner_exit_code": 0,
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md"
       },
-      "clean_suite_credit": false,
+      "clean_run_id": "2026-12-03-7564ee5-clean-suite"
+    },
+    "e2_10_f08_followup": {
+      "date": "2026-12-03T08:22:50Z",
+      "blocker": "E2-10",
+      "fixture_id": "E2-10-F08",
+      "evidence_class": "D+DP+I",
+      "pascal_fixture": "tools/pascal-compat/SAVEIN.PAS",
+      "production_harness": "tools/runtime-compat/oop_movement.c::integrated_gameplay_reload_f08_save_from_pascal, integrated_gameplay_reload_f08_world_from_pascal",
+      "comparison_tool": "tools/pascal-compat/compare-integrated-gameplay.js",
+      "initial_full_runner_differential_exit_code": 1,
+      "initial_divergence": "restored SAV state field count: Pascal 3438, production 3402; Pascal board/player/statCount=2/(23,17)/2, production=0/(1,5)/0",
+      "cause": "Replay harness omitted SAVEIN.PAS caller assignments ReturnBoardId := World.Info.CurrentBoard after both successful WorldLoad calls and before BoardChange.",
+      "correction": "Production replay harness now assigns state.return_board_id = state.world.info.current_board before BoardChange after the SAV and ZZT loads. No Pascal source or production engine gameplay routine changed.",
+      "runtime_compatibility_suite_exit_code": 0,
+      "focused_f08_differential_exit_code": 0,
+      "direct_pascal_fixture_capture": "Fresh Turbo Pascal 5.5 SAVEIN.PAS output from the current full-run attempt; the follow-up changed/rebuilt only the production replay harness.",
+      "checkpoints_matched": 17,
+      "state_fields_matched": 58328,
+      "logical_sound_events_matched": 1,
+      "sound_event_fields_matched": 66,
+      "ordered_cell_writes_matched": 6006,
+      "cell_event_fields_matched": 24024,
+      "pascal_idempotent_redraws": 834,
+      "production_idempotent_redraws": 835,
+      "generated_save_stable_bytes_matched": 896,
+      "generated_save_classified_positions": 684,
+      "generated_save_classified_differences": 0,
+      "roundtrip_preserved_bytes_matched": 1562,
+      "roundtrip_pointer_positions_classified": 24,
+      "world_loads_matched": 2,
+      "full_clean_suite_credit": false,
+      "acceptance_case_closure_credit": false,
+      "integrated_fixture_credit": false,
+      "blocker_closure_credit": false,
       "full_runner_rerun_required": true,
-      "source_revision": "root 4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7 plus tested working-tree changes before the F08 harness correction"
-    }
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md",
+      "source_revision": "root 4f24dbe4815b8d367bc3fa1a2d44df8f3d7d1de7 plus tested working-tree changes including the F08 harness correction",
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "ndk_clang": "Android NDK 27.2.12479018 / Clang 18.0.3",
+        "python": "3.13.7"
+      }
+    },
+    "tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489"
   }
 }

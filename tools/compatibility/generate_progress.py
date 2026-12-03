@@ -835,7 +835,7 @@ def main() -> None:
         f"- Platform build toolchains: Windows: {runner.get('toolchain', {}).get('windows_build', 'not recorded').rstrip().rstrip('.')}; Android: {runner.get('toolchain', {}).get('android_gradle', 'not recorded').rstrip().rstrip('.')}.",
         f"- Source revision: LibZoo baseline `{inv['baseline']['libzoo_commit']}`; local LibZoo overlay `{runner.get('libzoo_local_commit', 'not recorded')}`; Pascal source hashes in the manifest; tested local root revision: `{runner.get('root_revision', 'not yet recorded')}`; published GitHub mirror: {published_revision_display}.",
         f"- Last completed full Pascal suite exit code: {runner.get('pascal_exit_code', 'not recorded')}; command recorded: `{runner.get('command', 'not recorded')}`.",
-        f"- Latest full-runner attempt ({runner.get('latest_full_runner_attempt', {}).get('date', 'date not recorded')}): {runner.get('latest_full_runner_attempt', {}).get('status', 'not recorded')}; {runner.get('latest_full_runner_attempt', {}).get('observed_failure', 'no failure detail recorded')}",
+        f"- Latest full-runner attempt ({runner.get('latest_full_runner_attempt', {}).get('date', 'date not recorded')}): {runner.get('latest_full_runner_attempt', {}).get('status', 'not recorded')}; {runner.get('latest_full_runner_attempt', {}).get('observed_failure') or 'no failure reported'}.",
         f"- Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).",
     ])
     full_attempt = runner.get("latest_full_runner_attempt", {})
@@ -853,7 +853,7 @@ def main() -> None:
             f"- Direct compiled-Pascal/production comparison: {editor_board_info.get('cases_matched', 'not recorded')}/{editor_board_info.get('cases_total', 'not recorded')} selected row-3 toggle route and {editor_board_info.get('fields_matched', 'not recorded')}/{editor_board_info.get('fields_total', 'not recorded')} dark/dirty fields; title/input checks {editor_board_info.get('title_and_input_tape_assertions_passed', 'not recorded')}/{editor_board_info.get('title_and_input_tape_assertions_total', 'not recorded')}. Result: {editor_board_info.get('pascal_result', 'not recorded')}; focused runtime exit {editor_board_info.get('production_runtime_suite_exit_code', 'not recorded')}. E2-09-AC002 remains partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
             f"- Evidence: [`{editor_board_info.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md).",
         ])
-    f08_followup = full_attempt.get("focused_followup", {})
+    f08_followup = runner.get("e2_10_f08_followup", {})
     if f08_followup:
         lines.extend([
             "",
@@ -861,8 +861,18 @@ def main() -> None:
             "",
             f"- Focused direct-Pascal/production replay: {f08_followup.get('checkpoints_matched', 'not recorded')} checkpoints and {f08_followup.get('state_fields_matched', 'not recorded')} state fields; {f08_followup.get('logical_sound_events_matched', 'not recorded')} logical sounds / {f08_followup.get('sound_event_fields_matched', 'not recorded')} sound fields; {f08_followup.get('ordered_cell_writes_matched', 'not recorded')} ordered cell writes / {f08_followup.get('cell_event_fields_matched', 'not recorded')} event fields. Result: differential exit {f08_followup.get('focused_f08_differential_exit_code', 'not recorded')}; runtime suite exit {f08_followup.get('runtime_compatibility_suite_exit_code', 'not recorded')}; generated SAV {f08_followup.get('generated_save_stable_bytes_matched', 'not recorded')} stable bytes and round-trip {f08_followup.get('roundtrip_preserved_bytes_matched', 'not recorded')} preserved bytes matched.",
         f"- Toolchain: Turbo Pascal {f08_followup.get('toolchain', {}).get('turbo_pascal', 'not recorded')}; DOSBox-X {f08_followup.get('toolchain', {}).get('dosbox_x', 'not recorded')}; Node {f08_followup.get('toolchain', {}).get('node', 'not recorded')}; NDK/Clang {f08_followup.get('toolchain', {}).get('ndk_clang', 'not recorded')}; Python {f08_followup.get('toolchain', {}).get('python', 'not recorded')}. Source revision: `{f08_followup.get('source_revision', 'not recorded')}`.",
-            f"- The failed full-run attempt stopped before F09 because its production test harness omitted the Pascal caller's ReturnBoardId assignment after WorldLoad. The focused harness now mirrors SAVEIN.PAS after both SAV and ZZT loads; the Pascal source and production gameplay routines were unchanged. The full clean runner remains required; this adds no new fixture-completion, acceptance-closure, or blocker-closure credit.",
+            f"- The earlier full-run attempt stopped before F09 because its production test harness omitted the Pascal caller's ReturnBoardId assignment after WorldLoad. The harness now mirrors SAVEIN.PAS after both SAV and ZZT loads; the Pascal source and production gameplay routines were unchanged. The later clean runner passed; this adds no extra fixture-completion, acceptance-closure, or blocker-closure credit.",
             f"- Evidence: [`{f08_followup.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md).",
+        ])
+    abort_followup = full_attempt.get("focused_followup", {})
+    if abort_followup.get("blocker") == "E2-03":
+        lines.extend([
+            "",
+            "### Supplemental E2-03 abort-loop caller-order revalidation",
+            "",
+            f"- Focused direct-Pascal/production comparison: {abort_followup.get('cases_matched', 'not recorded')}/{abort_followup.get('cases_total', 'not recorded')} accepted/refused loop paths and {abort_followup.get('fields_matched', 'not recorded')}/{abort_followup.get('fields_total', 'not recorded')} state fields matched; runtime suite exit {abort_followup.get('runtime_suite_exit_code', 'not recorded')}; full clean-runner exit {full_attempt.get('runner_exit_code', 'not recorded')}.",
+            f"- The earlier attempt failed because the C replay harness omitted the source callers' ReturnBoardId assignment after WorldLoad. Both ABORTLP and ABORTREF harness routes now mirror that ordering; no Pascal or shared gameplay semantics changed. No acceptance-case or blocker closure is claimed.",
+            f"- Evidence: [`{abort_followup.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md).",
         ])
     star_tick_attempt = runner.get("star_tick_branch_cross_reference", {})
     colorname_alias = runner.get("e2_04_black_colorname_alias_differential", {})
