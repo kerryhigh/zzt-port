@@ -38,6 +38,12 @@ def main() -> None:
     integrated_fixtures = integrated_fixture_manifest.get("fixtures", [])
     required_fixture_count = integrated_fixture_manifest.get("required_fixture_count", 0)
     runner = run.get("verification", {})
+    source_routine_rows = inv.get("source_inventory", {}).get("routines", [])
+    source_routine_pending = sum(
+        1 for item in source_routine_rows
+        if item.get("scope_status") == "requires_shared_mapping_or_adapter_exclusion"
+    )
+    routine_audit = runner.get("e2_01_routine_inventory_audit_latest", {})
     development_attempt = runner.get("current_development_attempt", {})
     integrated = runner.get("integrated_replay", {})
     current_fixture_results = {
@@ -689,6 +695,7 @@ def main() -> None:
         f"- Acceptance cases missing or invalid required evidence classes: **{len(unmapped_required_classes)}**; IDs: {', '.join(unmapped_required_classes) or 'none'}.",
         f"- Acceptance cases without an evidence classification: **{len(unclassified_acceptance)}**; IDs: {', '.join(item['id'] for item in unclassified_acceptance) or 'none'}.",
         f"- Unclassified source inventory entries: **{unclassified}**; explicitly excluded adapter/presentation entries: **{explicitly_excluded}**.",
+        f"- Frozen Pascal routine map: **{len(source_routine_rows) - source_routine_pending}/{len(source_routine_rows)}** records have a shared mapping or explicit scope decision; **{source_routine_pending}** still require one; **{routine_audit.get('partially_mapped_records', 'not recorded')}** are partial. Latest source audit matched **{routine_audit.get('matched_declaration_sites', 'not recorded')}/{routine_audit.get('pascal_declaration_sites', 'not recorded')}** declaration sites. This is source-inventory evidence, not behavioral verification.",
         f"- Frozen serialized-field source map: **{field_audit_summary.get('frozen_field_rows', 'not generated')}/{inv.get('summary', {}).get('serialized_fields', 'not recorded')}** field rows mapped; **{field_audit_summary.get('rows_with_valid_sample_file_fixture', 'not recorded')}** rows link to compiled-Pascal sample files and direct byte comparisons, while {field_audit_classes.get('runtime_only', 0)} runtime-only rows and {field_audit_classes.get('runtime_only_pointer_to_serialized_payload', 0)} pointer-container row are explicitly classified. Sample mapping does not satisfy the per-field boundary matrix or close acceptance cases. See [`serialization_field_audit.json`](tools/compatibility/serialization_field_audit.json) and [field-map evidence](tools/compatibility/evidence/2026-12-02-e2-02-serialized-field-map.md).",
         f"- Direct `.SAV` body-prefix WorldLoad matrix: **{body_prefix_cases_verified:,}/{body_prefix_cases_required:,}** strict prefixes verified in non-overlapping consecutive shards ({body_prefix_ranges_display}); **{body_prefix_fields_matched:,}/{body_prefix_fields_total:,}** comparable state fields matched across {body_prefix_sessions} DOSBox-X sessions, excluding the documented private board-buffer length; unexplained differences: {body_prefix_unexplained}; remaining prefixes: **{max(0, body_prefix_cases_required - body_prefix_cases_verified):,}**. These are supplemental shard results, not clean-suite or acceptance-closure credit. See [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json).",
         f"- Direct `.ZZT` file-prefix WorldLoad matrix: **{zzt_prefix_cases_verified:,}/{zzt_prefix_cases_required:,}** strict prefixes verified in non-overlapping consecutive shards ({zzt_prefix_ranges_display}); **{zzt_prefix_fields_matched:,}/{zzt_prefix_fields_total:,}** comparable state fields matched across {zzt_prefix_sessions} DOSBox-X sessions, excluding the documented private board-buffer length; unexplained differences: {zzt_prefix_unexplained}; remaining prefixes: **{max(0, zzt_prefix_cases_required - zzt_prefix_cases_verified):,}**. This is supplemental D/DP coverage with no clean-suite or acceptance-closure credit. See [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json).",
