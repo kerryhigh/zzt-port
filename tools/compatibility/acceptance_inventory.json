@@ -8085,39 +8085,42 @@
       "requirement": "Inventory all state/file operations in `EDITOR.PAS`, excluding menu drawing, prompts, physical key handling, and editor cursor presentation. Cover board create/append/select/delete, board properties, tile/place/fill, object/stat add/remove, copy/paste/script aliasing, `.BRD` import/export, and save/dirty-state effects where present in the reconstructed source.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:208",
       "status": "partial",
-      "evidence_class": "S+D+DP",
+      "evidence_class": "S+D+DP+P",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_clear_board",
-        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
-        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_place_tile",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_copy_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_get_board_name",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_paste_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_place_tile",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_prepare_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat_text",
-        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill",
-        "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_transfer",
         "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_parse",
         "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_serialize",
-        "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_load",
-        "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_save",
+        "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_transfer",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_insert_at",
-        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save"
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_load",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_save"
       ],
       "test_fixture": [
-        "tools/pascal-compat/EDAPPEND.PAS",
-        "tools/pascal-compat/EDCLEAR.PAS",
-        "tools/pascal-compat/EDBINFO.PAS",
-        "tools/pascal-compat/EDCOPY.PAS",
-        "tools/pascal-compat/EDPARM.PAS",
-        "tools/pascal-compat/EDDIR.PAS",
-        "tools/pascal-compat/EDBOARD.PAS",
-        "tools/pascal-compat/EDTEXT.PAS",
-        "tools/pascal-compat/BRDXFER.PAS",
         "tools/pascal-compat/BRDIOPRB.PAS",
+        "tools/pascal-compat/BRDXFER.PAS",
+        "tools/pascal-compat/EDAPPEND.PAS",
+        "tools/pascal-compat/EDBINFO.PAS",
+        "tools/pascal-compat/EDBOARD.PAS",
+        "tools/pascal-compat/EDCLEAR.PAS",
+        "tools/pascal-compat/EDCOPY.PAS",
+        "tools/pascal-compat/EDDIR.PAS",
+        "tools/pascal-compat/EDGNAME.PAS",
+        "tools/pascal-compat/EDPARM.PAS",
+        "tools/pascal-compat/EDTEXT.PAS",
+        "tools/pascal-compat/HILOADPRB.PAS",
         "tools/pascal-compat/HISAVPRB.PAS",
-        "tools/pascal-compat/HILOADPRB.PAS"
+        "tools/runtime-compat/editor_flood_fill.c::run_editor_get_board_name_checks"
       ],
       "oracle_output": [
         "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
@@ -8128,14 +8131,18 @@
         "tools/pascal-compat/oracle-outputs/EDBOARD.OUT",
         "tools/pascal-compat/oracle-outputs/EDTEXT.OUT",
         "tools/pascal-compat/oracle-outputs/EXPRT.BRD",
-        "Existing .HI byte captures enumerated in E2-09-AC003; this source audit generated no new oracle output."
+        "tools/pascal-compat/oracle-outputs/EDGNAME.OUT",
+        "Existing .HI byte captures are enumerated under E2-09-AC003."
       ],
-      "verification_result": "Partial: the source audit classified all 27 frozen EDITOR.PAS routine rows: eight presentation/input-adapter exclusions and 19 state/file/mixed routes. Reused D/DP evidence covers only captured paths listed per routine. EditorLoop increments BoardCount on append and clears the active board on Z; no deletion path or count decrement was found. The .HLP open/edit/save path, raw inactive-board name read, save-gate/name side effect, and remaining selector/dispatcher branches need shared mapping or direct evidence. No Pascal session, differential, or runtime test was run for this audit; no mismatch result is asserted. See tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md.",
+      "verification_result": "Partial: source inspection maps the original title-sentinel, active-board, and inactive-board routes to shared zoo_editor_get_board_name. Two fresh direct Turbo Pascal 5.5/DOSBox-X sessions repeated the pinned visible-string output; one direct comparison matched 26/26 deterministic length/content fields. The runtime suite and Windows/Android builds pass. Production-only checks cover full 51-byte inactive backing-record copies, source branch order, and invalid API-buffer rejection. Pascal short-string tails are excluded as allocator/stack-dependent. .HLP file editing, save-gate/name side effects, and remaining editor mutations/routes remain open; no acceptance case or blocker is closed.",
       "required_evidence_classes": [
         "D",
         "S",
         "DP"
-      ]
+      ],
+      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_get_board_name_checks",
+      "comparator": "tools/pascal-compat/compare-editor-board-name.js",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-name.md"
     },
     {
       "id": "E2-09-AC002",
@@ -58527,12 +58534,23 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:39",
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1071"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": "S",
-        "verification_result": "Board 0 may return None; current board returns Board.Name; other boards copy 51 bytes from World.BoardData. UI display is excluded but the raw serialized-name read lacks a shared getter/direct comparator.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/include/zoo_editor.h::zoo_editor_get_board_name",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_get_board_name"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDGNAME.PAS",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_get_board_name_checks"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDGNAME.OUT"
+        ],
+        "evidence_class": "D+S+DP+P",
+        "verification_result": "Mapped source title-sentinel, current-board, and inactive-board branches to the shared getter. Two fresh direct compiled-Pascal sessions repeat the pinned output; 26/26 deterministic visible-string fields match in one DP comparison. P-only runtime checks assert 51-byte backing-record copies, Pascal branch order, and safe rejection of invalid API inputs. Short-string tail bytes are excluded as nondeterministic; AC001 and E2-09 remain partial.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_paths; Pascal short-string tails excluded",
+        "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_get_board_name_checks",
+        "comparator": "tools/pascal-compat/compare-editor-board-name.js",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-name.md"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORLOOP",
