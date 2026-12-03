@@ -157,6 +157,7 @@ static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
 static int16_t text_window_edit_outputs[9];
+static int16_t text_window_edit_branch_outputs[9];
 static uint8_t editor_board_name_outputs[26];
 static uint8_t editor_board_name_record_zero[51];
 static uint8_t editor_board_name_record_two[51];
@@ -890,6 +891,7 @@ int32_t run_text_window_edit_checks(void) {
 	editor_allocation_pool_used = 0;
 	editor_free_count = 0;
 	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
+	memset(text_window_edit_outputs, 0, sizeof(text_window_edit_outputs));
 	editor_board_heap_alloc_count = 0;
 	editor_board_heap_release_count = 0;
 	game.board.data_heap = (char *) editor_board_data_heap;
@@ -941,8 +943,92 @@ int32_t run_text_window_edit_checks(void) {
 	return 0;
 }
 
+int32_t run_text_window_edit_branch_checks(void) {
+	static const char source_text[] = {'O', 'L', 'D', '\r'};
+	static const uint8_t keys[] = {
+		ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_INSERT, 'X', ZOO_WINDOW_KEY_INSERT,
+		ZOO_WINDOW_KEY_BACKSPACE, ZOO_WINDOW_KEY_DELETE, ZOO_WINDOW_KEY_LEFT,
+		ZOO_WINDOW_KEY_ENTER, ZOO_WINDOW_KEY_DOWN, ZOO_WINDOW_KEY_PAGE_DOWN,
+		ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_RIGHT, ZOO_WINDOW_KEY_UP, 'A',
+		ZOO_WINDOW_KEY_DOWN, ZOO_WINDOW_KEY_PAGE_UP, ZOO_WINDOW_KEY_PAGE_DOWN,
+		ZOO_WINDOW_KEY_LEFT, ZOO_WINDOW_KEY_ENTER, ZOO_WINDOW_KEY_UP, ZOO_WINDOW_KEY_BACKSPACE,
+		ZOO_WINDOW_KEY_CTRL_Y, ZOO_WINDOW_KEY_ESCAPE
+	};
+	static const uint8_t expected_text[] = {'O', '\r'};
+	zoo_text_window window = {0};
+	zoo_text_window_edit_state edit = {0};
+	uint8_t replacement[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
+	int32_t replacement_length = 0;
+	int result;
+	size_t heap_alloc_before, heap_release_before;
+
+	clear_state();
+	for (size_t i = 0; i < sizeof(editor_allocation_records) / sizeof(editor_allocation_records[0]); i++) {
+		editor_allocation_records[i].pointer = NULL;
+		editor_allocation_records[i].size = 0;
+		editor_allocation_records[i].active = false;
+	}
+	editor_allocation_pool_used = 0;
+	editor_free_count = 0;
+	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
+	memset(text_window_edit_branch_outputs, 0, sizeof(text_window_edit_branch_outputs));
+	editor_board_heap_alloc_count = 0;
+	editor_board_heap_release_count = 0;
+	game.board.data_heap = (char *) editor_board_data_heap;
+	game.board.data_heap_capacity = sizeof(editor_board_data_heap);
+	game.board.data_heap_used = 0;
+	set_tile(30, 12, ZOO_E_SCROLL, 0x0F);
+	zoo_stat source = {0};
+	source.data = (char *) source_text;
+	source.data_len = (int16_t) sizeof(source_text);
+	zoo_stat_add(&game, 30, 12, ZOO_E_SCROLL, 0x0F, 8, &source);
+	if (game.board.stat_count != 1 || game.board.stats[1].data == NULL) return 1;
+
+	heap_alloc_before = editor_board_heap_alloc_count;
+	heap_release_before = editor_board_heap_release_count;
+	zoo_window_append_pascal(&game, &window, "OLD");
+	if (window.line_count != 1 || !zoo_window_edit_begin(&game, &window, &edit, 50, 18)) return 2;
+	for (size_t i = 0; i < sizeof(keys); i++) {
+		bool active = zoo_window_edit_key(&game, &window, &edit, keys[i]);
+		if (active != (i + 1 < sizeof(keys))) return (int32_t) i + 3;
+	}
+	if (window.line_count != 1 || zoo_window_line_length_at(&window, 0) != 1
+			|| window.lines[0][0] != 'O') return 8;
+	for (int16_t line = 0; line < window.line_count; line++) {
+		uint8_t length = zoo_window_line_length_at(&window, line);
+		if ((size_t) replacement_length + length + 1 > sizeof(replacement)) return 9;
+		if (length > 0) {
+			memcpy(replacement + replacement_length, window.lines[line], length);
+			replacement_length += length;
+		}
+		replacement[replacement_length++] = '\r';
+	}
+	if (replacement_length != (int32_t) sizeof(expected_text)
+			|| memcmp(replacement, expected_text, sizeof(expected_text)) != 0) return 10;
+	zoo_window_close(&window);
+	if (window.line_count != 0) return 11;
+	int alloc_delta = (int) (editor_board_heap_alloc_count - heap_alloc_before);
+	int release_delta = (int) (editor_board_heap_release_count - heap_release_before);
+	result = zoo_editor_update_stat_text(&game, 30, 12, replacement, replacement_length);
+	text_window_edit_branch_outputs[0] = (int16_t) result;
+	text_window_edit_branch_outputs[1] = game.board.stats[1].data_len;
+	for (int i = 0; i < (int) sizeof(expected_text); i++) {
+		text_window_edit_branch_outputs[i + 2] = (uint8_t) game.board.stats[1].data[i];
+	}
+	text_window_edit_branch_outputs[6] = window.line_count;
+	text_window_edit_branch_outputs[7] = (int16_t) alloc_delta;
+	text_window_edit_branch_outputs[8] = (int16_t) release_delta;
+	if (result != 0 || game.board.stats[1].data_len != (int16_t) sizeof(expected_text)
+			|| alloc_delta != 3 || release_delta != 3) return 12;
+	return 0;
+}
+
 uint32_t text_window_edit_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_outputs;
+}
+
+uint32_t text_window_edit_branch_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_branch_outputs;
 }
 
 int32_t run_editor_get_board_name_checks(void) {

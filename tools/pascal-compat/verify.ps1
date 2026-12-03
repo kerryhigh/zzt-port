@@ -73,6 +73,7 @@ param(
     [switch]$EditorStatDirectionOnly,
     [switch]$EditorStatBoardOnly,
     [switch]$EditorStatTextOnly,
+    [switch]$EditorStatTextBranchesOnly,
     [switch]$EditorBoardNameOnly,
     [switch]$EditorSaveChangedOnly,
     [switch]$TextWindowFileOnly
@@ -146,6 +147,7 @@ if ($EditorStatSettingsOnly) { $stageName = 'pascal-compat-editor-stat-settings'
 if ($EditorStatDirectionOnly) { $stageName = 'pascal-compat-editor-stat-direction' }
 if ($EditorStatBoardOnly) { $stageName = 'pascal-compat-editor-stat-board' }
 if ($EditorStatTextOnly) { $stageName = 'pascal-compat-editor-stat-text' }
+if ($EditorStatTextBranchesOnly) { $stageName = 'pascal-compat-editor-stat-text-branches' }
 if ($EditorBoardNameOnly) { $stageName = 'pascal-compat-editor-board-name' }
 if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
@@ -1319,8 +1321,8 @@ function Invoke-EditorStatSettingsProbe {
     # Keep the oracle source untouched. The staged InputUpdate tape supplies
     # deterministic keys through the original EditorLoop and sidebar prompts;
     # capture and exit occur only after the original EditorEditStat returns.
-    $probeName = if ($EditorStatTextOnly) { 'EDTEXT' } elseif ($EditorStatDirectionOnly) { 'EDDIR' } elseif ($EditorStatBoardOnly) { 'EDBOARD' } else { 'EDPARM' }
-    $probeElement = if ($EditorStatTextOnly) { 'E_SCROLL' } elseif ($EditorStatDirectionOnly) { 'E_DUPLICATOR' } elseif ($EditorStatBoardOnly) { 'E_PASSAGE' } else { 'E_TIGER' }
+    $probeName = if ($EditorStatTextBranchesOnly) { 'EDTBRCH' } elseif ($EditorStatTextOnly) { 'EDTEXT' } elseif ($EditorStatDirectionOnly) { 'EDDIR' } elseif ($EditorStatBoardOnly) { 'EDBOARD' } else { 'EDPARM' }
+    $probeElement = if ($EditorStatTextOnly -or $EditorStatTextBranchesOnly) { 'E_SCROLL' } elseif ($EditorStatDirectionOnly) { 'E_DUPLICATOR' } elseif ($EditorStatBoardOnly) { 'E_PASSAGE' } else { 'E_TIGER' }
     $statStageRoot = Join-Path $stageRoot 'EDITORSTATSTAGE'
     $statStageSource = Join-Path $statStageRoot 'SRC'
     $statStageBin = Join-Path $statStageRoot 'BIN'
@@ -1377,7 +1379,7 @@ function Invoke-EditorStatSettingsProbe {
 		World.EditorStatSettings[E_TIGER].StepX := -1;
 		World.EditorStatSettings[E_TIGER].StepY := 0;
 '@
-    if ($EditorStatTextOnly) {
+    if ($EditorStatTextOnly -or $EditorStatTextBranchesOnly) {
         $statSetup = $statSetup.Replace('E_TIGER', $probeElement)
         $scrollTextSeedSetup = @'
 World.EditorStatSettings[E_SCROLL].StepY := 0;
@@ -1459,7 +1461,7 @@ World.EditorStatSettings[E_SCROLL].StepY := 0;
 										Close(editorStatProbeOutput);
 										Exit;
 '@
-    if ($EditorStatTextOnly) {
+    if ($EditorStatTextOnly -or $EditorStatTextBranchesOnly) {
         $statCapture = @'
 
 									Assign(editorStatProbeOutput, 'EDTEXT.OUT');
@@ -1475,6 +1477,7 @@ World.EditorStatSettings[E_SCROLL].StepY := 0;
 									Close(editorStatProbeOutput);
 									Exit;
 '@
+        $statCapture = $statCapture.Replace('EDTEXT.OUT', ($probeName + '.OUT'))
     } elseif ($EditorStatDirectionOnly) {
         $statCapture = $statCapture.Replace('EDPARM.OUT', 'EDDIR.OUT').Replace('E_TIGER', $probeElement)
     } elseif ($EditorStatBoardOnly) {
@@ -1785,13 +1788,13 @@ if ($TextWindowFileOnly) {
     return
 }
 
-if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnly -or $EditorStatTextOnly) {
+if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnly -or $EditorStatTextOnly -or $EditorStatTextBranchesOnly) {
     $statSettingsOutput = Invoke-EditorStatSettingsProbe
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
         if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
-        $statComparator = if ($EditorStatTextOnly) {
+        $statComparator = if ($EditorStatTextOnly -or $EditorStatTextBranchesOnly) {
             'tools/pascal-compat/compare-editor-stat-text.js'
         } elseif ($EditorStatDirectionOnly) {
             'tools/pascal-compat/compare-editor-stat-direction.js'
@@ -1802,7 +1805,8 @@ if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnl
         }
         & node $statComparator `
             $statSettingsOutput `
-            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm') `
+            $(if ($EditorStatTextBranchesOnly) { 'branches' } else { 'baseline' })
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditStat comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
