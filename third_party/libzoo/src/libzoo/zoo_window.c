@@ -287,6 +287,8 @@ bool zoo_window_edit_key(zoo_state *state, zoo_text_window *window,
 	if (pos < 0 || pos >= window->line_count) return false;
 	new_line_pos = pos;
 	length = zoo_window_line_length_at(window, pos);
+	/* TextWindowEdit clamps the cursor to the current line before reading each key. */
+	if (edit->char_pos >= (int16_t) length + 1) edit->char_pos = (int16_t) length + 1;
 	escape = key == ZOO_WINDOW_KEY_ESCAPE;
 
 	switch (key) {

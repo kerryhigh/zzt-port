@@ -163,6 +163,11 @@ static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
 static int16_t text_window_edit_outputs[9];
 static int16_t text_window_edit_branch_outputs[9];
+#define TEXT_WINDOW_EDIT_TRACE_STEPS 23
+#define TEXT_WINDOW_EDIT_TRACE_LINES 4
+#define TEXT_WINDOW_EDIT_TRACE_LINE_BYTES 50
+#define TEXT_WINDOW_EDIT_TRACE_FIELDS (5 + TEXT_WINDOW_EDIT_TRACE_LINES * (1 + TEXT_WINDOW_EDIT_TRACE_LINE_BYTES))
+static int16_t text_window_edit_branch_trace_outputs[TEXT_WINDOW_EDIT_TRACE_STEPS * TEXT_WINDOW_EDIT_TRACE_FIELDS];
 static int16_t text_window_edit_limit_outputs[14];
 static uint8_t editor_board_name_outputs[26];
 static uint8_t editor_board_name_record_zero[51];
@@ -978,6 +983,7 @@ int32_t run_text_window_edit_branch_checks(void) {
 	editor_free_count = 0;
 	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
 	memset(text_window_edit_branch_outputs, 0, sizeof(text_window_edit_branch_outputs));
+	memset(text_window_edit_branch_trace_outputs, 0, sizeof(text_window_edit_branch_trace_outputs));
 	editor_board_heap_alloc_count = 0;
 	editor_board_heap_release_count = 0;
 	game.board.data_heap = (char *) editor_board_data_heap;
@@ -997,6 +1003,24 @@ int32_t run_text_window_edit_branch_checks(void) {
 	for (size_t i = 0; i < sizeof(keys); i++) {
 		bool active = zoo_window_edit_key(&game, &window, &edit, keys[i]);
 		if (active != (i + 1 < sizeof(keys))) return (int32_t) i + 3;
+		int16_t *trace = text_window_edit_branch_trace_outputs
+			+ i * TEXT_WINDOW_EDIT_TRACE_FIELDS;
+		int16_t offset = 0;
+		trace[offset++] = keys[i];
+		trace[offset++] = (int16_t) (window.line_pos + 1);
+		trace[offset++] = edit.char_pos;
+		trace[offset++] = edit.insert_mode ? 1 : 0;
+		trace[offset++] = window.line_count;
+		for (int16_t line = 0; line < TEXT_WINDOW_EDIT_TRACE_LINES; line++) {
+			uint8_t length = line < window.line_count
+				? zoo_window_line_length_at(&window, line) : 0;
+			trace[offset++] = length;
+			for (int16_t column = 0; column < TEXT_WINDOW_EDIT_TRACE_LINE_BYTES; column++) {
+				trace[offset++] = line < window.line_count && column < length
+					? (uint8_t) window.lines[line][column] : 0;
+			}
+		}
+		if (offset != TEXT_WINDOW_EDIT_TRACE_FIELDS) return 40;
 	}
 	if (window.line_count != 1 || zoo_window_line_length_at(&window, 0) != 1
 			|| window.lines[0][0] != 'O') return 8;
@@ -1035,6 +1059,10 @@ uint32_t text_window_edit_output_ptr(void) {
 
 uint32_t text_window_edit_branch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_branch_outputs;
+}
+
+uint32_t text_window_edit_branch_trace_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_branch_trace_outputs;
 }
 
 static void reset_text_window_limit_allocator(void) {

@@ -106,6 +106,19 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (textWindowEditBranch.some((value, index) => value !== expectedTextWindowEditBranch[index])) {
     throw new Error('Shared TextWindowEdit branch state/heap result differs: ' + textWindowEditBranch.join(','));
   }
+  const textWindowEditTracePointer = instance.exports.text_window_edit_branch_trace_output_ptr();
+  const textWindowEditTraceFields = 5 + 4 * (1 + 50);
+  const textWindowEditTrace = Array.from(new Int16Array(
+    instance.exports.memory.buffer,
+    textWindowEditTracePointer,
+    23 * textWindowEditTraceFields
+  ));
+  const expectedTextWindowEditKeys = [205, 210, 88, 210, 8, 211, 203, 13, 208, 209, 205, 205, 200, 65, 208, 201, 209, 203, 13, 200, 8, 25, 27];
+  for (let step = 0; step < expectedTextWindowEditKeys.length; step++) {
+    if (textWindowEditTrace[step * textWindowEditTraceFields] !== expectedTextWindowEditKeys[step]) {
+      throw new Error(`Shared TextWindowEdit checkpoint ${step + 1} has unexpected input byte`);
+    }
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);

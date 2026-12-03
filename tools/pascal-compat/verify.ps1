@@ -1317,6 +1317,87 @@ end;
     }
 }
 
+function Set-TextWindowEditCheckpointHooks([string]$SourceDirectory) {
+    $stagedTxtWindPath = Join-Path $SourceDirectory 'TXTWIND.PAS'
+    $stagedTxtWind = [IO.File]::ReadAllText($stagedTxtWindPath)
+    $newline = if ($stagedTxtWind.Contains("`r`n")) { "`r`n" } else { "`n" }
+
+    $stateTypeAnchor = 'TTextWindowState = record'
+    $probeType = @'
+	TTextWindowEditProbeCheckpoint = record
+		Key: byte;
+		LinePos, CharPos, LineCount: integer;
+		InsertMode: boolean;
+		LineLength: array[1 .. 4] of byte;
+		LineByte: array[1 .. 4, 1 .. 50] of byte;
+	end;
+'@
+    if (-not $stagedTxtWind.Contains($stateTypeAnchor)) { throw 'Could not locate TTextWindowState for E2-09 key checkpoints.' }
+    $stagedTxtWind = $stagedTxtWind.Replace($stateTypeAnchor, $probeType + $newline + $stateTypeAnchor)
+
+    $probeVarAnchor = "`t`tTextWindowRejected: boolean;"
+    $probeVarAddition = $probeVarAnchor + $newline + "`t`tTextWindowEditProbeEnabled: boolean;" + $newline +
+        "`t`tTextWindowEditProbeCount: integer;" + $newline +
+        "`t`tTextWindowEditProbeData: array[1 .. 23] of TTextWindowEditProbeCheckpoint;"
+    if (-not $stagedTxtWind.Contains($probeVarAnchor)) { throw 'Could not locate text-window globals for E2-09 key checkpoints.' }
+    $stagedTxtWind = $stagedTxtWind.Replace($probeVarAnchor, $probeVarAddition)
+
+    $interfaceEditAnchor = "`tprocedure TextWindowEdit(var state: TTextWindowState);"
+    $interfaceEditIndex = $stagedTxtWind.IndexOf($interfaceEditAnchor, [StringComparison]::Ordinal)
+    if ($interfaceEditIndex -lt 0) { throw 'Could not locate the TextWindowEdit interface for E2-09 key checkpoints.' }
+    $stagedTxtWind = $stagedTxtWind.Insert($interfaceEditIndex + $interfaceEditAnchor.Length,
+        $newline + "`tprocedure TextWindowEditProbeReset;")
+
+    $implementationEditAnchor = 'procedure TextWindowEdit(var state: TTextWindowState);'
+    $implementationEditIndex = $stagedTxtWind.LastIndexOf($implementationEditAnchor, [StringComparison]::Ordinal)
+    if ($implementationEditIndex -lt 0) { throw 'Could not locate TextWindowEdit implementation for E2-09 key checkpoints.' }
+    $probeImplementation = @'
+procedure TextWindowEditProbeReset;
+begin
+	TextWindowEditProbeCount := 0;
+	TextWindowEditProbeEnabled := true;
+end;
+'@
+    $probeImplementation = $probeImplementation -replace '\r?\n', $newline
+    $stagedTxtWind = $stagedTxtWind.Insert($implementationEditIndex, $probeImplementation)
+    $implementationEditIndex = $stagedTxtWind.LastIndexOf($implementationEditAnchor, [StringComparison]::Ordinal)
+    $localCharPosAnchor = "`t`tcharPos: integer;"
+    $localCharPosIndex = $stagedTxtWind.IndexOf($localCharPosAnchor, $implementationEditIndex, [StringComparison]::Ordinal)
+    if ($localCharPosIndex -lt 0) { throw 'Could not locate TextWindowEdit local variables for E2-09 key checkpoints.' }
+    $stagedTxtWind = $stagedTxtWind.Insert($localCharPosIndex + $localCharPosAnchor.Length,
+        $newline + "`t`tprobeStep, probeLine, probeChar: integer;")
+    $implementationEditIndex = $stagedTxtWind.LastIndexOf($implementationEditAnchor, [StringComparison]::Ordinal)
+    $probeUntilAnchor = 'until InputKeyPressed = KEY_ESCAPE;'
+    $probeUntilIndex = $stagedTxtWind.IndexOf($probeUntilAnchor, $implementationEditIndex, [StringComparison]::Ordinal)
+    if ($probeUntilIndex -lt 0) { throw 'Could not locate TextWindowEdit loop end for E2-09 key checkpoints.' }
+    $probeUntilLineStart = $stagedTxtWind.LastIndexOf($newline, $probeUntilIndex, [StringComparison]::Ordinal) + $newline.Length
+    $capture = @'
+				if TextWindowEditProbeEnabled and (TextWindowEditProbeCount < 23) then begin
+					TextWindowEditProbeCount := TextWindowEditProbeCount + 1;
+					probeStep := TextWindowEditProbeCount;
+					TextWindowEditProbeData[probeStep].Key := Ord(InputKeyPressed);
+					TextWindowEditProbeData[probeStep].LinePos := state.LinePos;
+					TextWindowEditProbeData[probeStep].CharPos := charPos;
+					TextWindowEditProbeData[probeStep].LineCount := state.LineCount;
+					TextWindowEditProbeData[probeStep].InsertMode := insertMode;
+					for probeLine := 1 to 4 do begin
+						TextWindowEditProbeData[probeStep].LineLength[probeLine] := 0;
+						for probeChar := 1 to 50 do
+							TextWindowEditProbeData[probeStep].LineByte[probeLine, probeChar] := 0;
+						if probeLine <= state.LineCount then begin
+							TextWindowEditProbeData[probeStep].LineLength[probeLine] := Length(state.Lines[probeLine]^);
+						for probeChar := 1 to TextWindowEditProbeData[probeStep].LineLength[probeLine] do
+							TextWindowEditProbeData[probeStep].LineByte[probeLine, probeChar] := Ord(state.Lines[probeLine]^[probeChar]);
+						end;
+					end;
+				end;
+'@
+    $capture = $capture -replace '\r?\n', $newline
+    $stagedTxtWind = $stagedTxtWind.Insert($probeUntilLineStart,
+        $capture)
+    [IO.File]::WriteAllText($stagedTxtWindPath, $stagedTxtWind, [Text.UTF8Encoding]::new($false))
+}
+
 function Invoke-EditorStatSettingsProbe {
     # Keep the oracle source untouched. The staged InputUpdate tape supplies
     # deterministic keys through the original EditorLoop and sidebar prompts;
@@ -1545,6 +1626,7 @@ end;
     $stagedInput = $stagedInput.Insert($inputUpdateIndex + $inputEndOffset, $inputTapeHook)
     [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText($stagedInputPath, $stagedInput, [Text.UTF8Encoding]::new($false))
+    if ($EditorStatTextBranchesOnly) { Set-TextWindowEditCheckpointHooks $statStageSource }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot ($probeName + '.PAS')) -Destination (Join-Path $statStageRoot ($probeName + '.PAS'))
     Write-Host "Compiling the direct Turbo Pascal EditorLoop stat-settings probe: $probeName"
     Invoke-DosboxSession ($probeName + '-COMPILE') @("TPC.EXE /B /EBIN /ISRC /USRC $probeName.PAS > $probeName.LOG") '3000' $statStageRoot
@@ -1568,6 +1650,12 @@ end;
         }
         $limitFirstCopy = Join-Path $stageRoot 'EDTLMAX-A.OUT'
         Copy-Item -LiteralPath $limitFirstOutput -Destination $limitFirstCopy -Force
+        $traceFirstOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
+        if (-not (Test-Path -LiteralPath $traceFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowEdit key-checkpoint probe did not write EDTKEYS.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $traceFirstCopy = Join-Path $stageRoot 'EDTKEYS-A.OUT'
+        Copy-Item -LiteralPath $traceFirstOutput -Destination $traceFirstCopy -Force
     }
     Invoke-DosboxSession ($probeName + '-RUN-B') @("BIN\$probeName.EXE") 'max' $statStageRoot
     $secondOutput = Join-Path $statStageRoot ($probeName + '.OUT')
@@ -1598,6 +1686,25 @@ end;
         }
         Copy-Item -LiteralPath $limitSecondOutput -Destination (Join-Path $stageRoot 'EDTLMAX.OUT') -Force
         Write-Host "Direct Pascal TextWindowEdit line-limit captures repeated identically: SHA-256 $limitSecondHash."
+
+        $traceSecondOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
+        if (-not (Test-Path -LiteralPath $traceSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal TextWindowEdit key-checkpoint capture did not write EDTKEYS.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $traceFirstHash = (Get-FileHash -LiteralPath $traceFirstCopy -Algorithm SHA256).Hash
+        $traceSecondHash = (Get-FileHash -LiteralPath $traceSecondOutput -Algorithm SHA256).Hash
+        if ($traceFirstHash -ne $traceSecondHash) {
+            throw "Fresh DOSBox-X TextWindowEdit key-checkpoint captures differ: $traceFirstHash versus $traceSecondHash."
+        }
+        $traceOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDTKEYS.OUT'
+        if (Test-Path -LiteralPath $traceOracleOutput -PathType Leaf) {
+            $traceOracleHash = (Get-FileHash -LiteralPath $traceOracleOutput -Algorithm SHA256).Hash
+            if ($traceSecondHash -ne $traceOracleHash) {
+                throw "Direct Pascal TextWindowEdit key-checkpoint output differs from its pinned oracle: $traceSecondHash versus $traceOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $traceSecondOutput -Destination (Join-Path $stageRoot 'EDTKEYS.OUT') -Force
+        Write-Host "Direct Pascal TextWindowEdit per-key captures repeated identically: SHA-256 $traceSecondHash."
     }
     $stageOutput = Join-Path $stageRoot ($probeName + '.OUT')
     Copy-Item -LiteralPath $secondOutput -Destination $stageOutput -Force

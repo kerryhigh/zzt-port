@@ -7,6 +7,37 @@ procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
 end;
 {$F-}
+procedure CaptureTextWindowEditKeyCheckpoints;
+var
+	outputFile: text;
+	step, line, column: integer;
+begin
+	TextWindowInitState(textWindowLimitState);
+	TextWindowAppend(textWindowLimitState, 'OLD');
+	TextWindowEditProbeReset;
+	InputProbeSetEditorTape(KEY_RIGHT + KEY_INSERT + 'X' + KEY_INSERT +
+		KEY_BACKSPACE + KEY_DELETE + KEY_LEFT + KEY_ENTER + KEY_DOWN + KEY_PAGE_DOWN +
+		KEY_RIGHT + KEY_RIGHT + KEY_UP + 'A' + KEY_DOWN + KEY_PAGE_UP + KEY_PAGE_DOWN +
+		KEY_LEFT + KEY_ENTER + KEY_UP + KEY_BACKSPACE + KEY_CTRL_Y + KEY_ESCAPE);
+	TextWindowEdit(textWindowLimitState);
+	TextWindowEditProbeEnabled := false;
+	Assign(outputFile, 'EDTKEYS.OUT');
+	Rewrite(outputFile);
+	WriteLn(outputFile, TextWindowEditProbeCount);
+	for step := 1 to TextWindowEditProbeCount do begin
+		with TextWindowEditProbeData[step] do begin
+			Write(outputFile, Key, ' ', LinePos, ' ', CharPos, ' ', Ord(InsertMode), ' ', LineCount);
+			for line := 1 to 4 do begin
+				Write(outputFile, ' ', LineLength[line]);
+				for column := 1 to 50 do
+					Write(outputFile, ' ', LineByte[line, column]);
+			end;
+			WriteLn(outputFile);
+		end;
+	end;
+	Close(outputFile);
+	TextWindowFree(textWindowLimitState);
+end;
 procedure CaptureTextWindowLimitCase(initialLines: integer; var outputFile: text);
 var
 	i: integer;
@@ -43,6 +74,7 @@ begin
 end;
 begin
 	VideoWriteText := QuietWrite;
+	TextWindowEditProbeEnabled := false;
 	TextWindowInit(5, 3, 50, 18);
 	New(IoTmpBuf);
 	RandSeed := 0;
@@ -56,5 +88,6 @@ begin
 		KEY_RIGHT + KEY_RIGHT + KEY_UP + 'A' + KEY_DOWN + KEY_PAGE_UP + KEY_PAGE_DOWN +
 		KEY_LEFT + KEY_ENTER + KEY_UP + KEY_BACKSPACE + KEY_CTRL_Y + KEY_ESCAPE);
 	EditorLoop;
+	CaptureTextWindowEditKeyCheckpoints;
 	CaptureTextWindowEditLimits;
 end.

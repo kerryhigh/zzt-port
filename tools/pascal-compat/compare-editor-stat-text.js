@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const path = require('node:path');
 
 const [pascalPath, wasmPath, mode = 'baseline'] = process.argv.slice(2);
 if (!pascalPath || !wasmPath) {
@@ -44,6 +45,31 @@ if (pascal.length !== expectedPascal.length || pascal.some((value, index) => val
   }
   console.log('Direct Turbo Pascal EditorLoop versus shared LibZoo Scroll text update: 5/5 length/byte fields match.');
   console.log(`Direct Turbo Pascal EditorLoop versus shared TextWindowEdit ${branchRoute ? 'branch tape' : 'baseline tape'}: ${expectedPascal.length}/${expectedPascal.length} final length/byte fields match; production line-record allocation/release regression: ${allocationCount}/${allocationCount} each.`);
+  if (branchRoute) {
+    const tracePath = path.join(path.dirname(pascalPath), 'EDTKEYS.OUT');
+    const traceLines = fs.readFileSync(tracePath, 'ascii').trim().split(/\r?\n/);
+    const checkpointCount = Number(traceLines[0]);
+    const traceFields = 5 + 4 * (1 + 50);
+    if (!Number.isInteger(checkpointCount) || checkpointCount !== 23 || traceLines.length !== checkpointCount + 1) {
+      throw new Error(`Direct Pascal TextWindowEdit key trace has unexpected checkpoint count or rows: ${traceLines.length - 1}`);
+    }
+    const directTrace = traceLines.slice(1).flatMap((line, step) => {
+      const row = line.trim().split(/\s+/).map(Number);
+      if (row.length !== traceFields || row.some((value) => !Number.isInteger(value))) {
+        throw new Error(`Direct Pascal key checkpoint ${step + 1} has ${row.length} fields; expected ${traceFields}`);
+      }
+      return row;
+    });
+    const tracePointer = exports.text_window_edit_branch_trace_output_ptr();
+    const productionTrace = Array.from(new Int16Array(exports.memory.buffer, tracePointer, checkpointCount * traceFields));
+    const firstDifference = directTrace.findIndex((value, index) => value !== productionTrace[index]);
+    if (firstDifference >= 0) {
+      const step = Math.floor(firstDifference / traceFields) + 1;
+      const field = firstDifference % traceFields;
+      throw new Error(`Pascal/shared TextWindowEdit first divergence at key checkpoint ${step}, state field ${field}: Pascal ${directTrace[firstDifference]}, production ${productionTrace[firstDifference]}`);
+    }
+    console.log(`Direct Turbo Pascal/shared TextWindowEdit branch trace: ${checkpointCount}/${checkpointCount} per-key checkpoints and ${directTrace.length}/${directTrace.length} cursor/mode/document fields match.`);
+  }
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
