@@ -66,7 +66,8 @@ param(
     [switch]$BoardPrepareOnly,
     [switch]$BoardZeroAliasOnly,
     [switch]$EditorAppendOnly,
-    [switch]$EditorSetCopyOnly
+    [switch]$EditorSetCopyOnly,
+    [switch]$EditorClearBoardOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -128,6 +129,7 @@ if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
 if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
+if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -649,7 +651,11 @@ foreach ($case in @(
     [IO.File]::WriteAllBytes((Join-Path $stageRoot ($case.Name + '.HI')), $bytes)
 }
 
-function New-DosboxConfig([string]$Name, [string[]]$Commands, [string]$Cycles = '3000') {
+function New-DosboxConfig([string]$Name, [string[]]$Commands, [string]$Cycles = '3000', [string]$MountRoot = $stageRoot) {
+    $mountPath = [IO.Path]::GetFullPath($MountRoot)
+    if (-not $mountPath.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+        throw "Refusing to mount a DOSBox-X directory outside the workspace build folder: $mountPath"
+    }
     $lines = [Collections.Generic.List[string]]::new()
     $lines.Add('[sdl]')
     $lines.Add('output=surface')
@@ -660,7 +666,7 @@ function New-DosboxConfig([string]$Name, [string[]]$Commands, [string]$Cycles = 
     $lines.Add('core=normal')
     $lines.Add(('cycles=' + $Cycles))
     $lines.Add('[autoexec]')
-    $lines.Add(('mount c ' + [char]34 + $stageRoot + [char]34))
+    $lines.Add(('mount c ' + [char]34 + $mountPath + [char]34))
     $lines.Add('C:')
     $lines.Add('CD \')
     foreach ($command in $Commands) { $lines.Add($command) }
@@ -670,8 +676,8 @@ function New-DosboxConfig([string]$Name, [string[]]$Commands, [string]$Cycles = 
     return (Resolve-Path -LiteralPath $configPath).Path
 }
 
-function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycles = '3000') {
-    $configPath = New-DosboxConfig $Name $Commands $Cycles
+function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycles = '3000', [string]$MountRoot = $stageRoot) {
+    $configPath = New-DosboxConfig $Name $Commands $Cycles $MountRoot
     $process = Start-Process -FilePath $DosboxExecutable -ArgumentList @('-conf', ('"{0}"' -f $configPath)) -WindowStyle Hidden -PassThru
     if (-not $process.WaitForExit(30000)) {
         Stop-Process -Id $process.Id -Force
@@ -755,6 +761,89 @@ function Invoke-EditorSetCopyProbe {
         return $probeOutput
     } finally {
         [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
+    }
+}
+
+function Invoke-EditorClearBoardProbe {
+    # Run the original EditorLoop Z command once. Only the two external key
+    # reads are deterministic: inject Z for the editor command and Y inside the
+    # actual SidebarPromptYesNo routine. Board removal, BoardCreate, and draw
+    # refresh remain the reconstructed Pascal implementation.
+    $clearStageRoot = Join-Path $stageRoot 'EDCLRCLEAN'
+    $clearStageSource = Join-Path $clearStageRoot 'SRC'
+    $clearStageBin = Join-Path $clearStageRoot 'BIN'
+    if (Test-Path -LiteralPath $clearStageRoot) {
+        $resolvedClearStage = (Resolve-Path -LiteralPath $clearStageRoot).Path
+        if (-not $resolvedClearStage.StartsWith(($stageRoot.TrimEnd('\') + '\'), [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Refusing to replace a clear-board staging directory outside the verification stage: $resolvedClearStage"
+        }
+        Remove-Item -LiteralPath $resolvedClearStage -Recurse -Force
+    }
+    New-Item -ItemType Directory -Force -Path $clearStageSource, $clearStageBin | Out-Null
+    Copy-Item -Path (Join-Path $sourceRoot 'SRC\*') -Destination $clearStageSource -Recurse -Force
+    Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE') -Destination $clearStageRoot
+    Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL') -Destination $clearStageRoot
+    $stagedEditorPath = Join-Path $clearStageSource 'EDITOR.PAS'
+    $stagedGamePath = Join-Path $clearStageSource 'GAME.PAS'
+    $editorSourceOriginal = [IO.File]::ReadAllText($stagedEditorPath)
+    $gameSourceOriginal = [IO.File]::ReadAllText($stagedGamePath)
+    $editorLoopIndex = $editorSourceOriginal.LastIndexOf('procedure EditorLoop;', [StringComparison]::Ordinal)
+    if ($editorLoopIndex -lt 0) { throw 'Could not locate the staged EditorLoop procedure for EDCLR.' }
+    $editorLoop = $editorSourceOriginal.Substring($editorLoopIndex)
+    $localAnchor = "`t`twasModified: boolean;"
+    $inputAnchor = "`t`t`tInputUpdate;"
+    $exitAnchor = "`t`tuntil editorExitRequested;"
+    if (-not $editorLoop.Contains($localAnchor) -or
+        -not $editorLoop.Contains($inputAnchor) -or
+        -not $editorLoop.Contains($exitAnchor)) {
+        throw 'Could not locate the EditorLoop variable, input, or exit anchors for EDCLR.'
+    }
+    $editorLoop = $editorLoop.Replace($localAnchor,
+        $localAnchor + "`r`n`t`teditorClearBoardProbeExit: boolean;")
+    $editorLoop = $editorLoop.Replace("`t`teditorExitRequested := false;",
+        "`t`teditorExitRequested := false;`r`n`t`teditorClearBoardProbeExit := false;")
+    $editorLoop = $editorLoop.Replace($inputAnchor,
+        $inputAnchor + "`r`n`t`t`tif not editorClearBoardProbeExit then begin`r`n`t`t`t`tInputKeyPressed := 'Z';`r`n`t`t`t`teditorClearBoardProbeExit := true;`r`n`t`t`tend;")
+    $editorLoop = $editorLoop.Replace($exitAnchor,
+        "`t`tuntil editorExitRequested or editorClearBoardProbeExit;")
+    $stagedEditor = $editorSourceOriginal.Substring(0, $editorLoopIndex) + $editorLoop
+
+    $yesNoIndex = $gameSourceOriginal.LastIndexOf('function SidebarPromptYesNo(', [StringComparison]::Ordinal)
+    if ($yesNoIndex -lt 0) { throw 'Could not locate SidebarPromptYesNo for deterministic EDCLR input.' }
+    $gameHead = $gameSourceOriginal.Substring(0, $yesNoIndex)
+    $gameTail = $gameSourceOriginal.Substring($yesNoIndex)
+    $waitAnchor = "`t`t`tInputReadWaitKey;"
+    if (-not $gameTail.Contains($waitAnchor)) { throw 'Could not locate the SidebarPromptYesNo key wait for EDCLR.' }
+    $gameTail = $gameTail.Replace($waitAnchor, "`t`t`tInputKeyPressed := 'Y';")
+    $stagedGame = $gameHead + $gameTail
+
+    [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
+    try {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDCLEAR.PAS') -Destination (Join-Path $clearStageRoot 'EDCLEAR.PAS')
+        Remove-Item -LiteralPath (Join-Path $clearStageRoot 'EDCLR.OUT') -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath (Join-Path $clearStageBin 'EDCLEAR.EXE') -Force -ErrorAction SilentlyContinue
+        Write-Host 'Compiling and running direct Turbo Pascal EditorLoop clear-board probe: EDCLEAR'
+        Invoke-DosboxSession 'EDCLEAR' @(
+            'TPC.EXE /B /EBIN /ISRC /USRC EDCLEAR.PAS > EDCLEAR.LOG',
+            'BIN\EDCLEAR.EXE'
+        ) '3000' $clearStageRoot
+        $probeExe = Join-Path $clearStageBin 'EDCLEAR.EXE'
+        $compileLog = Join-Path $clearStageRoot 'EDCLEAR.LOG'
+        $probeOutput = Join-Path $clearStageRoot 'EDCLR.OUT'
+        if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+            [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal EditorLoop clear-board probe compilation failed. See $compileLog."
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal EditorLoop clear-board probe did not write EDCLR.OUT. See $clearStageRoot\EDCLEAR.LOG."
+        }
+        $stageOutput = Join-Path $stageRoot 'EDCLR.OUT'
+        Copy-Item -LiteralPath $probeOutput -Destination $stageOutput -Force
+        return $stageOutput
+    } finally {
+        [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText($stagedGamePath, $gameSourceOriginal, [Text.UTF8Encoding]::new($false))
     }
 }
 
@@ -868,6 +957,25 @@ if ($EditorSetCopyOnly) {
         Pop-Location
     }
     Write-Host "Focused direct-Pascal/production EditorSetAndCopyTile comparison passed. Output: $copyOutput"
+    return
+}
+
+if ($EditorClearBoardOnly) {
+    $clearOutput = Invoke-EditorClearBoardProbe
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-editor-clear-board.js' `
+            $clearOutput `
+            (Join-Path $PSScriptRoot 'oracle-outputs\EDCLR.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorClearBoard comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host "Focused direct-Pascal EditorLoop clear-board output: $clearOutput"
+    Write-Host (Get-Content -LiteralPath $clearOutput -Raw).Trim()
     return
 }
 
@@ -5301,6 +5409,8 @@ if ([IO.File]::ReadAllText($stagedEditorPath) -cne $editorSourceOriginal) {
     throw 'EDBINFO staging failed to restore the clean Editor.PAS source before later fixtures.'
 }
 
+$editorClearBoardOutputPath = Invoke-EditorClearBoardProbe
+
 $editorWrapExpected = [Collections.Generic.List[string]]::new()
 $editorWrapExpected.Add('queue-wrap filled 792 empty 0')
 for ($y = 1; $y -le 25; $y++) {
@@ -5337,6 +5447,7 @@ $expectedOutputs = [ordered]@{
     'EDFLDQ17.OUT' = $editorDenseExpected.ToArray()
     'EDFLDFUL.OUT' = $editorFullExpected.ToArray()
     'EDBINFO.OUT' = @('1 1 2 0')
+    'EDCLR.OUT' = @('0 1 4321 0 0 30 12 1 4 31 0 0 0 0 0 0 22 14 255 0 0 0 0 0 0 0 0 0 11 101 201 45 12 102 202 46 13 103 203 47')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')
     'EDCOPY.OUT' = @(
         'S 22 255 1 22 255 0 22 255 0',
@@ -6089,6 +6200,11 @@ try {
         (Join-Path $stageRoot 'EDBINFO.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditBoardInfo comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-editor-clear-board.js' `
+        (Join-Path $stageRoot 'EDCLR.OUT') `
+        (Join-Path $PSScriptRoot 'oracle-outputs\EDCLR.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorClearBoard comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-element-defs.js' `
         (Join-Path $stageRoot 'ELDEFPRB.OUT') `
         (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_element_defs.inc')
@@ -7076,6 +7192,6 @@ if ($stageName -eq 'pascal-compat-verification') {
 	$playerMoveSoundProbeCount = 1
 }
 
-$directProbeCount = $probeFiles.Count + 104 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus the BRDALI alias session, controlled short-header BRDXFER session, EDBINFO board-info action, fresh BINDTAIL N0 allocation session, six-case OOPRND session, TRNTBL GenerateTransitionTable session, refused-abort return-to-title replay, MISSLOAD-COMPILE/RUN, title-P backing-world reload, title-W selection followed by P play, missing-trailing-board W/P play and return, missing-current-board W/P play and return, empty- and short-header-SAV title-R refusals, ABORTLP-COMPILE/RUN, ABORTREF compile plus No/Escape sessions, BIOS/PIT handoff, and the TIMLIM compile/run sessions.
+$directProbeCount = $probeFiles.Count + 105 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus BRDALI alias; controlled short-header BRDXFER; EDBINFO, EDCLR, fresh BINDTAIL N0, six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including PLAYERMS, TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"

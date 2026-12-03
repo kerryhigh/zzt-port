@@ -85,6 +85,7 @@ static zoo_editor_context editor_context;
 static uint8_t editor_placement_outputs[68];
 static uint8_t editor_set_copy_outputs[9];
 static int16_t editor_stat_copy_outputs[24];
+static int32_t editor_clear_board_output[40];
 static uint8_t editor_board_info_action_outputs[2];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
 static uint8_t editor_fill_snapshot[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
@@ -858,6 +859,98 @@ int32_t run_editor_clear_board_checks(void) {
 			|| game.board.stat_count != 1 || editor_clear_remove_count != 0
 			|| editor_clear_draw_count != 0) return 4;
 	return 0;
+}
+
+int32_t run_editor_clear_board_differential(void) {
+	clear_state();
+	game.world.board_count = 1;
+	game.world.info.current_board = 0;
+	game.world.info.score = 4321;
+	game.board.name[0] = 'O';
+	game.board.name[1] = 'L';
+	game.board.name[2] = 'D';
+	game.board.name[3] = '\0';
+	game.board.io_name_length = 3;
+	game.board.io_name_data[0] = 'O';
+	game.board.io_name_data[1] = 'L';
+	game.board.io_name_data[2] = 'D';
+	game.board.io_name_valid = true;
+	game.board.info.max_shots = 12;
+	game.board.info.is_dark = true;
+	game.board.info.reenter_when_zapped = true;
+	game.board.info.time_limit_sec = 77;
+	game.board.info.neighbor_boards[0] = 1;
+	game.board.info.neighbor_boards[1] = 2;
+	game.board.info.neighbor_boards[2] = 3;
+	game.board.info.neighbor_boards[3] = 4;
+	game.board.info.message[0] = 'O';
+	game.board.info.message[1] = 'L';
+	game.board.info.message[2] = 'D';
+	game.board.info.message[3] = '\0';
+	game.board.info.io_message_length = 3;
+	game.board.info.io_message_data[0] = 'O';
+	game.board.info.io_message_data[1] = 'L';
+	game.board.info.io_message_data[2] = 'D';
+	game.board.info.io_message_valid = true;
+	game.board.stats[0].x = ZOO_BOARD_WIDTH / 2;
+	game.board.stats[0].y = ZOO_BOARD_HEIGHT / 2;
+	game.board.stats[0].cycle = 1;
+	game.board.stat_count = 3;
+	game.current_stat_tick = 0;
+	set_tile(ZOO_BOARD_WIDTH / 2, ZOO_BOARD_HEIGHT / 2, ZOO_E_PLAYER,
+			zoo_element_defs[ZOO_E_PLAYER].color);
+	for (int16_t stat_id = 1; stat_id <= 3; stat_id++) {
+		zoo_stat *stat = &game.board.stats[stat_id];
+		stat->x = (int16_t) (10 + stat_id);
+		stat->y = 10;
+		stat->cycle = (int16_t) (10 + stat_id);
+		stat->p1 = (int16_t) (100 + stat_id);
+		stat->p2 = (int16_t) (200 + stat_id);
+		stat->p3 = (int16_t) (300 + stat_id);
+		stat->under.element = ZOO_E_EMPTY;
+		stat->under.color = (uint8_t) stat_id;
+		stat->data_len = 0;
+		set_tile(stat->x, stat->y, ZOO_E_OBJECT, (uint8_t) (0x20 + stat_id));
+	}
+
+	int result = zoo_editor_clear_board(&game);
+	if (result != 0) return result;
+	editor_clear_board_output[0] = game.world.info.current_board;
+	editor_clear_board_output[1] = game.world.board_count;
+	editor_clear_board_output[2] = game.world.info.score;
+	editor_clear_board_output[3] = game.board.stat_count;
+	editor_clear_board_output[4] = game.current_stat_tick;
+	editor_clear_board_output[5] = game.board.stats[0].x;
+	editor_clear_board_output[6] = game.board.stats[0].y;
+	editor_clear_board_output[7] = game.board.stats[0].cycle;
+	editor_clear_board_output[8] = game.board.tiles[ZOO_BOARD_WIDTH / 2][ZOO_BOARD_HEIGHT / 2].element;
+	editor_clear_board_output[9] = game.board.tiles[ZOO_BOARD_WIDTH / 2][ZOO_BOARD_HEIGHT / 2].color;
+	for (int16_t stat_id = 1; stat_id <= 3; stat_id++) {
+		int offset = 10 + (stat_id - 1) * 2;
+		editor_clear_board_output[offset] = game.board.tiles[10 + stat_id][10].element;
+		editor_clear_board_output[offset + 1] = game.board.tiles[10 + stat_id][10].color;
+	}
+	editor_clear_board_output[16] = game.board.tiles[1][1].element;
+	editor_clear_board_output[17] = game.board.tiles[1][1].color;
+	editor_clear_board_output[18] = game.board.info.max_shots;
+	editor_clear_board_output[19] = game.board.info.is_dark;
+	editor_clear_board_output[20] = game.board.info.reenter_when_zapped;
+	editor_clear_board_output[21] = game.board.info.time_limit_sec;
+	for (int i = 0; i < 4; i++) editor_clear_board_output[22 + i] = game.board.info.neighbor_boards[i];
+	editor_clear_board_output[26] = (int32_t) strnlen(game.board.name, sizeof(game.board.name));
+	editor_clear_board_output[27] = game.board.info.io_message_length;
+	for (int16_t stat_id = 1; stat_id <= 3; stat_id++) {
+		int offset = 28 + (stat_id - 1) * 4;
+		editor_clear_board_output[offset] = game.board.stats[stat_id].cycle;
+		editor_clear_board_output[offset + 1] = game.board.stats[stat_id].p1;
+		editor_clear_board_output[offset + 2] = game.board.stats[stat_id].p2;
+		editor_clear_board_output[offset + 3] = game.board.stats[stat_id].p3;
+	}
+	return 0;
+}
+
+int32_t editor_clear_board_output_ptr(void) {
+	return (int32_t) (uintptr_t) editor_clear_board_output;
 }
 
 int32_t run_editor_switch_board_checks(void) {
