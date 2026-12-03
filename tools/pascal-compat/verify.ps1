@@ -1662,6 +1662,12 @@ end;
         }
         $emptyEscapeFirstCopy = Join-Path $stageRoot 'EDTEMPT-A.OUT'
         Copy-Item -LiteralPath $emptyEscapeFirstOutput -Destination $emptyEscapeFirstCopy -Force
+        $cp437FirstOutput = Join-Path $statStageRoot 'EDTCP437.OUT'
+        if (-not (Test-Path -LiteralPath $cp437FirstOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowEdit CP437 probe did not write EDTCP437.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $cp437FirstCopy = Join-Path $stageRoot 'EDTCP437-A.OUT'
+        Copy-Item -LiteralPath $cp437FirstOutput -Destination $cp437FirstCopy -Force
         $traceFirstOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
         if (-not (Test-Path -LiteralPath $traceFirstOutput -PathType Leaf)) {
             throw "Direct Pascal TextWindowEdit key-checkpoint probe did not write EDTKEYS.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
@@ -1736,6 +1742,25 @@ end;
         }
         Copy-Item -LiteralPath $emptyEscapeSecondOutput -Destination (Join-Path $stageRoot 'EDTEMPT.OUT') -Force
         Write-Host "Direct Pascal TextWindowEdit empty-window Escape captures repeated identically: SHA-256 $emptyEscapeSecondHash."
+
+        $cp437SecondOutput = Join-Path $statStageRoot 'EDTCP437.OUT'
+        if (-not (Test-Path -LiteralPath $cp437SecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal TextWindowEdit CP437 capture did not write EDTCP437.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $cp437FirstHash = (Get-FileHash -LiteralPath $cp437FirstCopy -Algorithm SHA256).Hash
+        $cp437SecondHash = (Get-FileHash -LiteralPath $cp437SecondOutput -Algorithm SHA256).Hash
+        if ($cp437FirstHash -ne $cp437SecondHash) {
+            throw "Fresh DOSBox-X TextWindowEdit CP437 captures differ: $cp437FirstHash versus $cp437SecondHash."
+        }
+        $cp437OracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDTCP437.OUT'
+        if (Test-Path -LiteralPath $cp437OracleOutput -PathType Leaf) {
+            $cp437OracleHash = (Get-FileHash -LiteralPath $cp437OracleOutput -Algorithm SHA256).Hash
+            if ($cp437SecondHash -ne $cp437OracleHash) {
+                throw "Direct Pascal TextWindowEdit CP437 output differs from its pinned oracle: $cp437SecondHash versus $cp437OracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $cp437SecondOutput -Destination (Join-Path $stageRoot 'EDTCP437.OUT') -Force
+        Write-Host "Direct Pascal TextWindowEdit CP437 captures repeated identically: SHA-256 $cp437SecondHash."
 
         $traceSecondOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
         if (-not (Test-Path -LiteralPath $traceSecondOutput -PathType Leaf)) {
@@ -1998,7 +2023,8 @@ if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnl
                 (Join-Path $stageRoot 'EDTLMAX.OUT') `
                 (Join-Path $repoRoot 'build\runtime-compatibility\text_window_edit_limits.wasm') `
                 (Join-Path $stageRoot 'EDTLEN.OUT') `
-                (Join-Path $stageRoot 'EDTEMPT.OUT')
+                (Join-Path $stageRoot 'EDTEMPT.OUT') `
+                (Join-Path $stageRoot 'EDTCP437.OUT')
             if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo TextWindowEdit line-limit comparison failed with exit code $LASTEXITCODE." }
         }
     } finally {

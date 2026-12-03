@@ -128,6 +128,25 @@ begin
 	Close(outputFile);
 	TextWindowFree(textWindowLimitState);
 end;
+procedure CaptureTextWindowCp437;
+var
+	outputFile: text;
+	i: integer;
+begin
+	TextWindowInitState(textWindowLimitState);
+	TextWindowAppend(textWindowLimitState, chr(128) + chr(130) + chr(255));
+	InputProbeSetEditorTape(KEY_RIGHT + chr(255) + KEY_ESCAPE);
+	TextWindowEdit(textWindowLimitState);
+	Assign(outputFile, 'EDTCP437.OUT');
+	Rewrite(outputFile);
+	Write(outputFile, textWindowLimitState.LineCount, ' ',
+		Length(textWindowLimitState.Lines[1]^));
+	for i := 1 to Length(textWindowLimitState.Lines[1]^) do
+		Write(outputFile, ' ', Ord(textWindowLimitState.Lines[1]^[i]));
+	WriteLn(outputFile);
+	Close(outputFile);
+	TextWindowFree(textWindowLimitState);
+end;
 begin
 	VideoWriteText := QuietWrite;
 	TextWindowEditProbeEnabled := false;
@@ -148,4 +167,5 @@ begin
 	CaptureTextWindowEditLimits;
 	CaptureTextWindowCharLimits;
 	CaptureTextWindowEmptyEscape;
+	CaptureTextWindowCp437;
 end.

@@ -171,6 +171,7 @@ static int16_t text_window_edit_branch_trace_outputs[TEXT_WINDOW_EDIT_TRACE_STEP
 static int16_t text_window_edit_limit_outputs[14];
 static int16_t text_window_edit_char_limit_outputs[3 * 45];
 static int16_t text_window_edit_empty_escape_outputs[3];
+static int16_t text_window_edit_cp437_outputs[6];
 static uint8_t editor_board_name_outputs[26];
 static uint8_t editor_board_name_record_zero[51];
 static uint8_t editor_board_name_record_two[51];
@@ -1186,6 +1187,35 @@ int32_t run_text_window_edit_empty_escape_checks(void) {
 
 uint32_t text_window_edit_empty_escape_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_empty_escape_outputs;
+}
+
+int32_t run_text_window_edit_cp437_checks(void) {
+	static const char initial[] = {(char) 0x80, (char) 0x82, (char) 0xFF, '\0'};
+	static const int16_t expected[6] = {1, 4, 0x80, 0xFF, 0x82, 0xFF};
+	zoo_text_window window = {0};
+	zoo_text_window_edit_state edit = {0};
+	int16_t length;
+	memset(text_window_edit_cp437_outputs, 0, sizeof(text_window_edit_cp437_outputs));
+	zoo_window_append(&window, initial);
+	if (window.line_count != 1 || !zoo_window_edit_begin(NULL, &window, &edit, 50, 18)) return 1;
+	if (!zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_RIGHT)) return 2;
+	if (!zoo_window_edit_key(NULL, &window, &edit, 0xFF)) return 3;
+	if (zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_ESCAPE)) return 4;
+	length = zoo_window_line_length_at(&window, 0);
+	text_window_edit_cp437_outputs[0] = window.line_count;
+	text_window_edit_cp437_outputs[1] = length;
+	for (int16_t i = 0; i < 4; i++) {
+		text_window_edit_cp437_outputs[i + 2] = (uint8_t) window.lines[0][i];
+	}
+	zoo_window_close(&window);
+	for (int16_t i = 0; i < 6; i++) {
+		if (text_window_edit_cp437_outputs[i] != expected[i]) return i + 5;
+	}
+	return 0;
+}
+
+uint32_t text_window_edit_cp437_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_cp437_outputs;
 }
 
 int32_t run_editor_get_board_name_checks(void) {

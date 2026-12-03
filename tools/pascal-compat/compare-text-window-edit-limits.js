@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 
-const [pascalPath, wasmPath, charLimitPath, emptyEscapePath] = process.argv.slice(2);
+const [pascalPath, wasmPath, charLimitPath, emptyEscapePath, cp437Path] = process.argv.slice(2);
 if (!pascalPath || !wasmPath) {
   throw new Error('Usage: node compare-text-window-edit-limits.js EDTLMAX.OUT text_window_edit_limits.wasm');
 }
@@ -70,6 +70,24 @@ if (rows.length !== expectedRows.length || rows.some((row, i) =>
       throw new Error(`Direct Pascal/shared TextWindowEdit empty-window final line count differs: Pascal ${direct[7]}, production ${production[1]}`);
     }
     console.log('Direct Turbo Pascal/shared LibZoo TextWindowEdit empty-window Escape: 1/1 final line-count field matches; production begin/Escape lifecycle is [1,0,inactive].');
+  }
+  if (cp437Path) {
+    const cp437Rows = fs.readFileSync(cp437Path, 'ascii').trim().split(/\r?\n/);
+    if (cp437Rows.length !== 1) throw new Error(`Expected one direct Pascal CP437 text-edit row, found ${cp437Rows.length}`);
+    const direct = cp437Rows[0].trim().split(/\s+/).map(Number);
+    const expected = [1, 4, 0x80, 0xFF, 0x82, 0xFF];
+    if (direct.length !== expected.length || direct.some((value, index) => value !== expected[index])) {
+      throw new Error(`Direct Pascal TextWindowEdit CP437 bytes differ from the selected source route: ${direct.join(',')}`);
+    }
+    const cp437Result = exports.run_text_window_edit_cp437_checks();
+    if (cp437Result !== 0) throw new Error(`Shared CP437 text-edit check returned ${cp437Result}`);
+    const cp437Pointer = exports.text_window_edit_cp437_output_ptr();
+    const production = Array.from(new Int16Array(exports.memory.buffer, cp437Pointer, 6));
+    const mismatch = direct.findIndex((value, index) => value !== production[index]);
+    if (mismatch >= 0) {
+      throw new Error(`Direct Turbo Pascal/shared LibZoo TextWindowEdit CP437 first divergence at field ${mismatch + 1}: Pascal ${direct[mismatch]}, production ${production[mismatch]}`);
+    }
+    console.log('Direct Turbo Pascal/shared LibZoo TextWindowEdit CP437 route: 6/6 line-count, length, and byte values match.');
   }
 })().catch((error) => {
   console.error(error);

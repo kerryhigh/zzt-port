@@ -40,6 +40,15 @@ if (!wasmPath) throw new Error('Usage: node text-window-edit-limits-smoke.js tex
     throw new Error(`Shared TextWindowEdit empty-window Escape state differs: ${emptyEscape.join(',')}`);
   }
   console.log('Shared TextWindowEdit: empty-window Escape creates the edit line, then returns with no lines and an inactive editor.');
+  const cp437Result = exports.run_text_window_edit_cp437_checks();
+  if (cp437Result !== 0) throw new Error(`Shared CP437 text-edit check returned ${cp437Result}`);
+  const cp437Pointer = exports.text_window_edit_cp437_output_ptr();
+  const cp437 = Array.from(new Int16Array(exports.memory.buffer, cp437Pointer, 6));
+  const expectedCp437 = [1, 4, 0x80, 0xFF, 0x82, 0xFF];
+  if (cp437.some((value, index) => value !== expectedCp437[index])) {
+    throw new Error(`Shared TextWindowEdit CP437 bytes differ: ${cp437.join(',')}`);
+  }
+  console.log('Shared TextWindowEdit: CP437 bytes 0x80, 0x82, and 0xFF remain byte-exact through insertion and Escape.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
