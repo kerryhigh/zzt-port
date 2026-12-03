@@ -28853,7 +28853,7 @@
       "production_smoke_sha256": "7e1bb0da65ab1b5b2f178d1d681c2f4a02de3e5a3dfd79d3c242e30619a63ab8",
       "production_runtime_verifier_sha256": "faa6861d50ec756d812f152cc9269bb35674fead8c6d90a0b5d4c69d372e8feb",
       "direct_only_interventions": "A temporary verification staging copy supplies the deterministic editor key tape, controlled Scroll board/stat setup, TextWindowInit dimensions matching normal ZZT bootstrap, and output capture after the original EditorEditStat returns. The compiled Pascal gameplay routines and editor mutation semantics are unchanged.",
-      "verification_limit": "One Scroll text replacement route only. Cursor/edit variants, escape/cancel preservation, longer text and limits, malformed states, other stat types, remaining editor mutations, and integrated editor/gameplay remain unverified. No acceptance closure, clean-suite, E2-10 fixture, or blocker closure.",
+      "verification_limit": "One Scroll text replacement followed by Escape exit. Does not separately cover immediate Escape with unchanged text, cursor/edit variants, longer text and limits, malformed states, other stat types, remaining editor mutations, or integrated editor/gameplay. No acceptance closure, clean-suite, E2-10 fixture, or blocker closure.",
       "source_revision": "69c79673b782b7d3f081eb2f6c05961a0dbd9e25",
       "source_tree_sha": "d503698553b63b54bc7725059d0fa80cdd028b77",
       "source_revision_note": "The focused command ran with the same probe, comparator, production regression, and runner contents committed in the local source checkpoint. The evidence and progress text were added after the test and do not change its inputs. Reconstructed Pascal gameplay source and shared LibZoo engine source were unchanged.",
@@ -28873,7 +28873,8 @@
       "published_revision": "29ee70946aa30b494ea9a46186c648fdf3429c1c",
       "published_tree_sha": "d503698553b63b54bc7725059d0fa80cdd028b77",
       "published_parent": "6a524c4a4227830cb6763e0f871eca3cef3e1505",
-      "publication_method": "The connected GitHub integration created a commit with the same tree and mapped parent; main advanced by fast-forward."
+      "publication_method": "The connected GitHub integration created a commit with the same tree and mapped parent; main advanced by fast-forward.",
+      "pascal_source_behavior": "TXTWindow.PAS:509 exits TextWindowEdit when InputKeyPressed is KEY_ESCAPE. EDITOR.PAS:373-388 serializes each returned text-window line after the editor call without a cancel/reject condition; this probe sends Escape after entering the replacement."
     }
   }
 }
