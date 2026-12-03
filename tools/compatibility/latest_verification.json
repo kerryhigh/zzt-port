@@ -22696,6 +22696,55 @@
         "blocker_closure_credit": false,
         "source_inventory_routine_mappings": 3,
         "production_only_flood_fill_map_rechecks": 4
+      },
+      {
+        "id": "e2-01-editor-board-info-shared-api",
+        "date": "2026-12-03T00:43:58Z",
+        "blocker": "E2-01",
+        "routine": "EditorEditBoardInfo metadata mutation through the shared production API",
+        "evidence_class": "S+P",
+        "acceptance_case_status": "partial",
+        "related_acceptance_cases": [
+          "E2-01-AC001",
+          "E2-01-AC003"
+        ],
+        "direct_pascal_sessions": 0,
+        "direct_differential_comparisons": 0,
+        "production_regression_cases_passed": 4,
+        "production_regression_cases_total": 4,
+        "runtime_compatibility_exit_code": 0,
+        "android_build_exit_code": 0,
+        "android_build_abis": [
+          "arm64-v8a",
+          "x86_64"
+        ],
+        "android_emulator_or_device_run": false,
+        "source_revision": "f6dc837d4f7b48fd3adf7ef2804c7401cf5f22dd",
+        "worktree_changes_included_in_checkpoint": true,
+        "production_capture_sha256": "887D9A70B98FE9FC8868A1BFB9690BBC9FF8E6F7FBF3CEAF460C31027A6EEFCD",
+        "toolchain": {
+          "node": "v22.19.0",
+          "android_ndk": "27.2.12479018",
+          "gradle": "8.11.1",
+          "pascal": "not invoked for this P-only check",
+          "dosbox_x": "not invoked"
+        },
+        "production_runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "android_build_command": ".\\gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug",
+        "production_checks": [
+          "CP437 0x82/0xFF board-name bytes",
+          "0/255 neighbor and max-shot fields",
+          "signed 16-bit time-limit endpoints",
+          "same-name update",
+          "embedded-NUL changed-name refusal without partial writes",
+          "invalid numeric field refusal without partial writes"
+        ],
+        "source_inventory_partial_mappings": 1,
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md",
+        "acceptance_case_closure_credit": false,
+        "clean_suite_credit": false,
+        "integrated_replay_credit": false,
+        "blocker_closure_credit": false
       }
     ],
     "clean_verification_runs": [
@@ -22917,7 +22966,9 @@
       "2026-12-02 E2-02: D+DP matched 96/96 source-generated .SAV record-boundary and sampled payload-interior prefixes across 16 board records; 324,960/324,960 comparable state fields and 1,219,833 prefix bytes matched with zero unexplained differences. Two aggregate Pascal captures were byte-identical across 12 fresh DOSBox-X sessions (six 16-cut groups per capture). Two earlier monolithic captures stopped at 61/96 and 78/96 rows without producing comparisons; cause unresolved and recorded. E2-02 remains partial; no acceptance closure, clean-suite, E2-10, or blocker-closure credit. Local verifier commit 6357136 is mirrored at kerryhigh/zzt-port commit 6d3ff649.",
       "2026-12-02 E2-01: mapped 21 OOP routine records to shared production call paths and existing D/DP fixtures. Runtime verification exited 0; ten saved Pascal-output differential comparisons passed against a fresh production build. E2-01-AC001 and E2-05-AC002/AC003 remain partial; no acceptance IDs or blocker closures were added. See [evidence](tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md).",
       "2026-12-03 E2-01: moved tile, stat, and clipboard mutation rules from Android JNI into shared LibZoo. Existing .HI load/rank/insert/save routes retain their verified shared APIs; this checkpoint reused their prior D/DP evidence. Runtime verification passed, EDPLACE/EDSTAT matched 65/65 fields using preserved Pascal outputs, and Android built for arm64-v8a and x86_64. E2-01-AC003 remains partial; board clear, append, board-info, and other editor mutations remain open. No acceptance case or blocker was closed. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
-      "2026-12-03 E2-01: mapped three existing EditorFloodFill, EditorPlaceTile, and EditorPrepareModifyTile inventory rows to shared routes and saved evidence; no case IDs or direct Pascal sessions were added. EditorSetAndCopyTile remains pending until that Pascal procedure is directly exercised."
+      "2026-12-03 E2-01: mapped three existing EditorFloodFill, EditorPlaceTile, and EditorPrepareModifyTile inventory rows to shared routes and saved evidence; no case IDs or direct Pascal sessions were added. EditorSetAndCopyTile remains pending until that Pascal procedure is directly exercised.",
+      "2026-12-03 E2-01: moved board-info metadata and Pascal short-string assignment into shared LibZoo. Four production-only regression paths cover CP437 bytes, field boundaries, unchanged names, and invalid/NUL refusal; runtime compatibility and Android arm64-v8a/x86_64 builds pass. No direct Pascal board-info call was run, so EditorEditBoardInfo remains partial. No new acceptance cases or blocker closure. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
+      "2026-12-03 E2-01: the source inventory audit passed 326/326 Pascal declaration sites against 223 records; 109 have scope decisions and 114 still require mapping or adapter exclusions. This is S-only enumeration evidence, not a Pascal run or production compatibility test. See COMPATIBILITY_PROGRESS.md."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -27010,6 +27061,31 @@
       "blocker_closure_credit": false,
       "published_revision": "6d3ff6492441e5d38464341b3da4b8673044c382",
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-body-boundaries.md"
+    },
+    "e2_01_routine_inventory_audit_latest": {
+      "id": "2026-12-03-e2-01-routine-inventory-audit",
+      "date": "2026-12-03T00:43:58Z",
+      "blocker": "E2-01",
+      "acceptance_case": "E2-01-AC001",
+      "evidence_class": "S",
+      "result": "passed_for_enumeration_and_record_scope_status",
+      "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
+      "exit_code": 0,
+      "source_revision": "f6dc837d4f7b48fd3adf7ef2804c7401cf5f22dd",
+      "worktree_inventory_changes_included": true,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-1",
+      "source_units": 11,
+      "inventory_routine_records": 223,
+      "pascal_declaration_sites": 326,
+      "matched_declaration_sites": 326,
+      "records_with_scope_decision": 109,
+      "scope_mapping_still_required": 114,
+      "partially_mapped_records": 2,
+      "missing_inventory_declarations": 0,
+      "stale_inventory_locations": 0,
+      "pascal_oracle_invoked": false,
+      "production_gameplay_invoked": false,
+      "evidence": "COMPATIBILITY_PROGRESS.md"
     }
   }
 }

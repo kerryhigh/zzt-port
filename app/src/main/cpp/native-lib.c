@@ -602,12 +602,7 @@ Java_com_kerry_zzt_ZztNative_editorUpdateBoardInfo(JNIEnv *env, jclass clazz, jb
         jint max_shots, jint is_dark, jint reenter_when_zapped, jint north, jint south,
         jint west, jint east, jint time_limit_sec) {
     (void) clazz;
-    if (!ready || !editor_active || name == NULL || max_shots < 0 || max_shots > 255
-            || (is_dark != 0 && is_dark != 1)
-            || (reenter_when_zapped != 0 && reenter_when_zapped != 1)
-            || north < 0 || north > 255 || south < 0 || south > 255
-            || west < 0 || west > 255 || east < 0 || east > 255
-            || time_limit_sec < -32768 || time_limit_sec > 32767) {
+    if (!ready || !editor_active || name == NULL) {
         return ZOO_ERROR_INVAL;
     }
     jsize name_length = (*env)->GetArrayLength(env, name);
@@ -618,28 +613,11 @@ Java_com_kerry_zzt_ZztNative_editorUpdateBoardInfo(JNIEnv *env, jclass clazz, jb
         if ((*env)->ExceptionCheck(env)) return ZOO_ERROR_INVAL;
     }
 
-    zoo_board *board = &game.board;
-    bool same_name = zoo_io_pstring_matches_pascal(board->name, sizeof(board->name) - 1,
-            board->io_name_data, board->io_name_length, board->io_name_valid,
-            new_name, (size_t) name_length);
-    if (!same_name) {
-        for (jsize i = 0; i < name_length; i++) {
-            if (new_name[i] == '\0') return ZOO_ERROR_INVAL;
-        }
-        zoo_io_pstring_assign_pascal(board->name, sizeof(board->name) - 1,
-                board->io_name_data, &board->io_name_length, &board->io_name_valid,
-                new_name, (size_t) name_length);
-    }
-    board->info.max_shots = (uint8_t) max_shots;
-    board->info.is_dark = is_dark != 0;
-    board->info.reenter_when_zapped = reenter_when_zapped != 0;
-    board->info.neighbor_boards[0] = (uint8_t) north;
-    board->info.neighbor_boards[1] = (uint8_t) south;
-    board->info.neighbor_boards[2] = (uint8_t) west;
-    board->info.neighbor_boards[3] = (uint8_t) east;
-    board->info.time_limit_sec = (int16_t) time_limit_sec;
-    zoo_board_draw_ordered(&game);
-    return 0;
+    int result = zoo_editor_update_board_info(&game, (const uint8_t *) new_name,
+            (int32_t) name_length, max_shots, is_dark, reenter_when_zapped,
+            north, south, west, east, time_limit_sec);
+    if (result == 0) zoo_board_draw_ordered(&game);
+    return result;
 }
 
 JNIEXPORT jint JNICALL

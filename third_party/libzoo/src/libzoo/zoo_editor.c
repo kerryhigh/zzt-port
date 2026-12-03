@@ -55,6 +55,41 @@ bool zoo_editor_context_clipboard_has_stat(const zoo_editor_context *context) {
     return context != NULL && context->clipboard_has_stat;
 }
 
+int zoo_editor_update_board_info(zoo_state *state, const uint8_t *name,
+        int32_t name_length, int max_shots, int is_dark, int reenter_when_zapped,
+        int north, int south, int west, int east, int time_limit_sec) {
+    if (state == NULL || name == NULL || name_length < 0 || name_length > 50
+            || max_shots < 0 || max_shots > 255
+            || (is_dark != 0 && is_dark != 1)
+            || (reenter_when_zapped != 0 && reenter_when_zapped != 1)
+            || north < 0 || north > 255 || south < 0 || south > 255
+            || west < 0 || west > 255 || east < 0 || east > 255
+            || time_limit_sec < -32768 || time_limit_sec > 32767) {
+        return ZOO_ERROR_INVAL;
+    }
+    zoo_board *board = &state->board;
+    bool same_name = zoo_io_pstring_matches_pascal(board->name,
+            sizeof(board->name) - 1, board->io_name_data, board->io_name_length,
+            board->io_name_valid, (const char *) name, (size_t) name_length);
+    if (!same_name) {
+        for (int32_t i = 0; i < name_length; i++) {
+            if (name[i] == '\0') return ZOO_ERROR_INVAL;
+        }
+        zoo_io_pstring_assign_pascal(board->name, sizeof(board->name) - 1,
+                board->io_name_data, &board->io_name_length, &board->io_name_valid,
+                (const char *) name, (size_t) name_length);
+    }
+    board->info.max_shots = (uint8_t) max_shots;
+    board->info.is_dark = is_dark != 0;
+    board->info.reenter_when_zapped = reenter_when_zapped != 0;
+    board->info.neighbor_boards[0] = (uint8_t) north;
+    board->info.neighbor_boards[1] = (uint8_t) south;
+    board->info.neighbor_boards[2] = (uint8_t) west;
+    board->info.neighbor_boards[3] = (uint8_t) east;
+    board->info.time_limit_sec = (int16_t) time_limit_sec;
+    return 0;
+}
+
 static uint8_t zoo_editor_element_color(uint8_t element, uint8_t cursor_color) {
     uint8_t base = zoo_element_defs[element].color;
     if (base == ZOO_COLOR_CHOICE_ON_BLACK) return cursor_color;

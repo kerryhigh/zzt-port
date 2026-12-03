@@ -56,6 +56,23 @@ void *memset(void *destination, int value, size_t count) {
 	return destination;
 }
 
+size_t strnlen(const char *text, size_t max_length) {
+	size_t length = 0;
+	while (length < max_length && text[length] != '\0') length++;
+	return length;
+}
+
+int memcmp(const void *left, const void *right, size_t count) {
+	const unsigned char *a = (const unsigned char *) left;
+	const unsigned char *b = (const unsigned char *) right;
+	for (size_t i = 0; i < count; i++) {
+		if (a[i] != b[i]) return a[i] < b[i] ? -1 : 1;
+	}
+	return 0;
+}
+
+#include "zoo_pascal_string_helpers.inc"
+
 static zoo_state game;
 static bool ready;
 static bool editor_active;
@@ -426,6 +443,52 @@ uint32_t editor_placement_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_placement_outputs;
 }
 
+int32_t run_editor_board_info_checks(void) {
+	static const uint8_t cp437_name[5] = {'B', 'R', 'D', 0x82, 0xFF};
+	static const uint8_t embedded_nul_name[3] = {'X', 0, 'Y'};
+	static const uint8_t replacement_name[1] = {'N'};
+	clear_state();
+
+	int result = zoo_editor_update_board_info(&game, cp437_name, 5, 255, 1, 0,
+			1, 2, 254, 255, -32768);
+	if (result != 0) return 1;
+	for (int i = 0; i < 5; i++) {
+		if ((uint8_t) game.board.name[i] != cp437_name[i]
+				|| game.board.io_name_data[i] != cp437_name[i]) return 2;
+	}
+	if (game.board.name[5] != '\0' || game.board.io_name_length != 5
+			|| !game.board.io_name_valid) return 3;
+	if (game.board.info.max_shots != 255 || !game.board.info.is_dark
+			|| game.board.info.reenter_when_zapped
+			|| game.board.info.neighbor_boards[0] != 1
+			|| game.board.info.neighbor_boards[1] != 2
+			|| game.board.info.neighbor_boards[2] != 254
+			|| game.board.info.neighbor_boards[3] != 255
+			|| game.board.info.time_limit_sec != -32768) return 4;
+
+	result = zoo_editor_update_board_info(&game, cp437_name, 5, 0, 0, 1,
+			0, 255, 17, 18, 32767);
+	if (result != 0 || game.board.info.max_shots != 0 || game.board.info.is_dark
+			|| !game.board.info.reenter_when_zapped
+			|| game.board.info.neighbor_boards[0] != 0
+			|| game.board.info.neighbor_boards[1] != 255
+			|| game.board.info.neighbor_boards[2] != 17
+			|| game.board.info.neighbor_boards[3] != 18
+			|| game.board.info.time_limit_sec != 32767) return 5;
+
+	result = zoo_editor_update_board_info(&game, embedded_nul_name, 3, 7, 1, 0,
+			3, 4, 5, 6, 7);
+	if (result != ZOO_ERROR_INVAL || game.board.name[0] != 'B'
+			|| game.board.info.max_shots != 0
+			|| !game.board.info.reenter_when_zapped
+			|| game.board.info.time_limit_sec != 32767) return 6;
+
+	result = zoo_editor_update_board_info(&game, replacement_name, 1, 256, 1, 0,
+			3, 4, 5, 6, 7);
+	if (result != ZOO_ERROR_INVAL || game.board.name[0] != 'B'
+			|| game.board.io_name_length != 5 || game.board.info.max_shots != 0) return 7;
+	return 0;
+}
 
 int32_t run_editor_fill_self_checks(void) {
 	if (run_editor_fill_case(0) != 9) return 1;

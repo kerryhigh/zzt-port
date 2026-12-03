@@ -25,7 +25,11 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (placement.some((value, index) => value !== expectedPlacement[index])) {
     throw new Error(`Editor placement production state differs: ${placement.join(',')}`);
   }
-  console.log('Shared LibZoo flood-fill with the production Android placement adapter: four map checks plus pattern/player/tile paste, MAX_STAT refusal, and shallow script-bearing Bomb copy/paste pass.');
+  const boardInfoResult = instance.exports.run_editor_board_info_checks();
+  if (boardInfoResult !== 0) {
+    throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);
+  }
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, MAX_STAT refusal, shallow script aliasing, and CP437 board-info updates with range and embedded-NUL refusal.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

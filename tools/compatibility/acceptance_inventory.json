@@ -80,6 +80,7 @@
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_flood_fill",
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_stat",
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_stat_text",
+        "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_board_info",
         "app/src/main/cpp/native-lib.c:editor JNI adapters",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_table_load",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_insertion_position",
@@ -91,6 +92,7 @@
         "tools/pascal-compat/EDPLACE.PAS",
         "tools/pascal-compat/EDSTAT.PAS",
         "tools/runtime-compat/editor_flood_fill.c",
+        "tools/runtime-compat/extract_pascal_string_helpers.py",
         "tools/runtime-compat/verify.ps1",
         "tools/pascal-compat/compare-editor-placement.js",
         "tools/pascal-compat/HILOADPRB.PAS",
@@ -103,7 +105,7 @@
         "build/pascal-compat-investigation/EDSTAT.OUT (reused D output)",
         "Direct Pascal high-score load/rank/insert/save outputs documented in existing E2-09 source inventory and latest_verification.json"
       ],
-      "verification_result": "Partial P/DP evidence: .HI load/reset, ranking/insertion, and record save semantics already use shared LibZoo APIs with direct-Pascal differential evidence; physical files remain frontend adapters. This checkpoint moved tile, stat, and clipboard mutation rules into shared LibZoo; production runtime verification passed, and EDPLACE/EDSTAT matched 65/65 fields against preserved direct-Pascal outputs. Board clear, append, board-info, and remaining editor mutation paths still need shared APIs and full verification. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
+      "verification_result": "Partial P/DP evidence: .HI load/reset, ranking/insertion, and record save semantics already use shared LibZoo APIs with prior direct-Pascal differential evidence; physical files remain frontend adapters. Tile, stat, clipboard, and board-info mutations now route through shared LibZoo APIs. EDPLACE/EDSTAT matched 65/65 fields using preserved direct-Pascal outputs. A production-only board-info regression passed CP437 name-byte, field-boundary, same-name, embedded-NUL refusal, and invalid-value/no-partial-write checks; no direct Pascal board-info probe ran. Board clear, append, copy-routine, remaining stat/UI mutation paths, and menu behavior still need sharing or full verification. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
       "required_evidence_classes": [
         "P",
         "DP"
@@ -13409,7 +13411,7 @@
         "verification_result": "unclassified",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-      {
+            {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITBOARDINFO",
         "blocker": "E2-09",
         "kind": "source_routine",
@@ -13417,12 +13419,19 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:247"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
+          "app/src/main/cpp/native-lib.c::Java_com_kerry_zzt_ZztNative_editorUpdateBoardInfo"
+        ],
+        "test_fixture": [
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_board_info_checks",
+          "tools/runtime-compat/extract_pascal_string_helpers.py",
+          "tools/runtime-compat/verify.ps1"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S+P",
+        "verification_result": "Source-derived EditorEditBoardInfo mutation path now routes through shared zoo_editor_update_board_info; Android JNI adapts bytes and redraws. Production-only checks passed CP437 bytes, Pascal signed field boundaries, same-name update, embedded-NUL refusal, and invalid-value atomicity. No direct compiled-Pascal board-info call was run; menu/prompt behavior remains unverified.",
+        "scope_status": "shared_mapping_present; callback verification remains partial"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITHELPFILE",
@@ -58062,7 +58071,7 @@
         "verification_result": "requires_mutation_or_ui_scope_review",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-      {
+            {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITBOARDINFO",
         "blocker": "E2-09",
         "kind": "editor_routine_scope_case",
@@ -58070,12 +58079,19 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:247"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
+          "app/src/main/cpp/native-lib.c::Java_com_kerry_zzt_ZztNative_editorUpdateBoardInfo"
+        ],
+        "test_fixture": [
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_board_info_checks",
+          "tools/runtime-compat/extract_pascal_string_helpers.py",
+          "tools/runtime-compat/verify.ps1"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S+P",
+        "verification_result": "Source-derived EditorEditBoardInfo mutation path now routes through shared zoo_editor_update_board_info; Android JNI adapts bytes and redraws. Production-only checks passed CP437 bytes, Pascal signed field boundaries, same-name update, embedded-NUL refusal, and invalid-value atomicity. No direct compiled-Pascal board-info call was run; menu/prompt behavior remains unverified.",
+        "scope_status": "shared_mapping_present; callback verification remains partial"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITHELPFILE",
