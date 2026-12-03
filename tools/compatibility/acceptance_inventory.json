@@ -14835,27 +14835,27 @@
           "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:75",
           "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:600"
         ],
-      "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_save_file",
-        "third_party/libzoo/include/zoo.h::zoo_io_handle.opened",
-        "third_party/libzoo/src/libzoo/zoo_io.c::zoo_io_open_file_empty",
-        "third_party/libzoo/src/drivers/zoo_io_posix.c::zoo_io_open_file_posix",
-        "windows/win32_io.c::open_absolute"
-      ],
-      "test_fixture": [
-        "tools/pascal-compat/TWSAVE.PAS",
-        "tools/pascal-compat/compare-text-window-save-file.js",
-        "tools/pascal-compat/verify.ps1 -TextWindowFileOnly",
-        "tools/runtime-compat/window_file.c",
-        "tools/runtime-compat/window-file-smoke.js"
-      ],
-      "oracle_output": [
-        "tools/pascal-compat/oracle-outputs/TWSAVE.OUT (95 bytes; SHA-256 F181CBAD25F349B09FE317B9C41E2F460529892E336AA7FFA95ACABD177AFD08; original six success cases retained)",
-        "tools/pascal-compat/oracle-outputs/TWSAVF.OUT (99 bytes; SHA-256 DC2F831D13A328F65AE9E6D4C899AE10E5663DBA33C33A1413364F0841EF0225; seven cases including failed Rewrite)"
-      ],
-      "evidence_class": "D+S+DP+P",
-      "verification_result": "Partial D/S/DP/P: two fresh direct Pascal sessions produced byte-identical seven-case output. Production matches 7/7 cases, all 71 ordinary saved-file bytes, all seven supplied paths and MODE_WRITE routes, and the failed-open result for a zero-line state. Runtime suite passes. Numeric IOResult, direct write/flush/close failures, editor dispatch/editing, .HLP round trips, and ResourceDataHeader fallback remain open.",
-      "scope_status": "shared_mapping_present; successful_save_bytes_and_failed_open_D_DP_verified; write_error_and_editor_workflow_pending"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_save_file",
+          "third_party/libzoo/include/zoo.h::zoo_io_handle.opened",
+          "third_party/libzoo/src/libzoo/zoo_io.c::zoo_io_open_file_empty",
+          "third_party/libzoo/src/drivers/zoo_io_posix.c::zoo_io_open_file_posix",
+          "windows/win32_io.c::open_absolute"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TWSAVE.PAS",
+          "tools/pascal-compat/compare-text-window-save-file.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowFileOnly",
+          "tools/runtime-compat/window_file.c",
+          "tools/runtime-compat/window-file-smoke.js"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/TWSAVE.OUT (95 bytes; SHA-256 F181CBAD25F349B09FE317B9C41E2F460529892E336AA7FFA95ACABD177AFD08; original six success cases retained)",
+          "tools/pascal-compat/oracle-outputs/TWSAVF.OUT (99 bytes; SHA-256 DC2F831D13A328F65AE9E6D4C899AE10E5663DBA33C33A1413364F0841EF0225; seven cases including failed Rewrite)"
+        ],
+        "evidence_class": "D+S+DP+P",
+        "verification_result": "Partial D/S/DP/P: two fresh direct Pascal sessions produced byte-identical seven-case output. Production matches 7/7 cases, all 71 ordinary saved-file bytes, all seven supplied paths and MODE_WRITE routes, and the failed-open result for a zero-line state. Runtime suite passes. Numeric IOResult, direct write/flush/close failures, editor dispatch/editing, .HLP round trips, and ResourceDataHeader fallback remain open.",
+        "scope_status": "shared_mapping_present; successful_save_bytes_and_failed_open_D_DP_verified; write_error_and_editor_workflow_pending"
       },
       {
         "id": "E2-06-ROUTINE-TXTWIND-TEXTWINDOWSELECT",

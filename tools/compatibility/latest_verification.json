@@ -23398,9 +23398,12 @@
           "node": "v22.19.0",
           "python": "3.13.7",
           "android_ndk": "27.2.12479018; Clang 18.0.3",
-          "windows_toolchain": "Visual Studio 2022; MSBuild 17.14.19; MSVC 19.44.35215"
+          "windows_toolchain": "Visual Studio 2022; MSBuild 17.14.19; MSVC 19.44.35215",
+          "dosbox_x_file_version": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6"
         },
-        "evidence": "tools/compatibility/evidence/2026-12-03-e2-06-text-window-save-file.md"
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-06-text-window-save-file.md",
+        "runtime_suite_exit_code": 0,
+        "published_revision": "4a5acf708ea44052e59cbb812cdd74bb5bef7cfb"
       }
     ],
     "e2_09_editor_set_copy": {
@@ -29001,7 +29004,8 @@
         "node": "v22.19.0",
         "python": "3.13.7",
         "android_ndk": "27.2.12479018; Clang 18.0.3",
-        "windows_toolchain": "Visual Studio 2022; MSBuild 17.14.19; MSVC 19.44.35215"
+        "windows_toolchain": "Visual Studio 2022; MSBuild 17.14.19; MSVC 19.44.35215",
+        "dosbox_x_file_version": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6"
       },
       "production_differential": {
         "cases": "7/7",
