@@ -72,6 +72,44 @@ begin
 	CaptureTextWindowLimitCase(1024, outputFile);
 	Close(outputFile);
 end;
+procedure CaptureTextWindowCharLimitCase(caseId, initialLength: integer; overwriteMode: boolean; var outputFile: text);
+var
+	i: integer;
+	tape: string;
+	lineText: string;
+begin
+	TextWindowInitState(textWindowLimitState);
+	lineText := '';
+	for i := 1 to initialLength do lineText := lineText + 'A';
+	TextWindowAppend(textWindowLimitState, lineText);
+	tape := '';
+	if overwriteMode then tape := tape + KEY_INSERT;
+	for i := 1 to 41 do tape := tape + KEY_RIGHT;
+	tape := tape + 'B' + KEY_ESCAPE;
+	InputProbeSetEditorTape(tape);
+	TextWindowEdit(textWindowLimitState);
+	Write(outputFile, caseId, ' ', textWindowLimitState.LineCount, ' ',
+		Length(textWindowLimitState.Lines[1]^));
+	for i := 1 to 42 do begin
+		if i <= Length(textWindowLimitState.Lines[1]^) then
+			Write(outputFile, ' ', Ord(textWindowLimitState.Lines[1]^[i]))
+		else
+			Write(outputFile, ' 0');
+	end;
+	WriteLn(outputFile);
+	TextWindowFree(textWindowLimitState);
+end;
+procedure CaptureTextWindowCharLimits;
+var
+	outputFile: text;
+begin
+	Assign(outputFile, 'EDTLEN.OUT');
+	Rewrite(outputFile);
+	CaptureTextWindowCharLimitCase(1, 41, false, outputFile);
+	CaptureTextWindowCharLimitCase(2, 42, false, outputFile);
+	CaptureTextWindowCharLimitCase(3, 42, true, outputFile);
+	Close(outputFile);
+end;
 begin
 	VideoWriteText := QuietWrite;
 	TextWindowEditProbeEnabled := false;
@@ -90,4 +128,5 @@ begin
 	EditorLoop;
 	CaptureTextWindowEditKeyCheckpoints;
 	CaptureTextWindowEditLimits;
+	CaptureTextWindowCharLimits;
 end.

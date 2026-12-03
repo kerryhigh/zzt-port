@@ -169,6 +169,7 @@ static int16_t text_window_edit_branch_outputs[9];
 #define TEXT_WINDOW_EDIT_TRACE_FIELDS (5 + TEXT_WINDOW_EDIT_TRACE_LINES * (1 + TEXT_WINDOW_EDIT_TRACE_LINE_BYTES))
 static int16_t text_window_edit_branch_trace_outputs[TEXT_WINDOW_EDIT_TRACE_STEPS * TEXT_WINDOW_EDIT_TRACE_FIELDS];
 static int16_t text_window_edit_limit_outputs[14];
+static int16_t text_window_edit_char_limit_outputs[3 * 45];
 static uint8_t editor_board_name_outputs[26];
 static uint8_t editor_board_name_record_zero[51];
 static uint8_t editor_board_name_record_two[51];
@@ -1120,6 +1121,50 @@ int32_t run_text_window_edit_limit_checks(void) {
 
 uint32_t text_window_edit_limit_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_limit_outputs;
+}
+
+static int32_t run_text_window_edit_char_limit_case(int16_t case_id,
+		int16_t initial_length, bool overwrite_mode, int16_t *output) {
+	zoo_text_window window = {0};
+	zoo_text_window_edit_state edit = {0};
+	char initial[43];
+	int16_t length;
+	for (int16_t i = 0; i < initial_length; i++) initial[i] = 'A';
+	initial[initial_length] = '\0';
+	zoo_window_append(&window, initial);
+	if (window.line_count != 1 || !zoo_window_edit_begin(NULL, &window, &edit, 50, 18)) return 1;
+	if (overwrite_mode && !zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_INSERT)) return 2;
+	for (int16_t i = 0; i < 41; i++) {
+		if (!zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_RIGHT)) return 3;
+	}
+	if (!zoo_window_edit_key(NULL, &window, &edit, 'B')) return 4;
+	if (zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_ESCAPE)) return 5;
+	if (window.line_count != 1) return 6;
+	length = zoo_window_line_length_at(&window, 0);
+	output[0] = case_id;
+	output[1] = window.line_count;
+	output[2] = length;
+	for (int16_t i = 0; i < 42; i++) {
+		output[i + 3] = i < length ? (uint8_t) window.lines[0][i] : 0;
+	}
+	zoo_window_close(&window);
+	return 0;
+}
+
+int32_t run_text_window_edit_char_limit_checks(void) {
+	int32_t result;
+	memset(text_window_edit_char_limit_outputs, 0, sizeof(text_window_edit_char_limit_outputs));
+	result = run_text_window_edit_char_limit_case(1, 41, false, text_window_edit_char_limit_outputs);
+	if (result != 0) return result;
+	result = run_text_window_edit_char_limit_case(2, 42, false, text_window_edit_char_limit_outputs + 45);
+	if (result != 0) return result + 10;
+	result = run_text_window_edit_char_limit_case(3, 42, true, text_window_edit_char_limit_outputs + 90);
+	if (result != 0) return result + 20;
+	return 0;
+}
+
+uint32_t text_window_edit_char_limit_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_char_limit_outputs;
 }
 
 int32_t run_editor_get_board_name_checks(void) {
