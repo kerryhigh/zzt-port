@@ -15,3 +15,7 @@ The following editor mutations remain in the Android frontend and keep E2-01-AC0
 - The corresponding Pascal fixture sources are unchanged: EDPLACE.PAS SHA-256 F0D836A9A148DB70BD38673628A9FF7688E1D842675F33E25EDDD009DE5C5713; EDSTAT.PAS SHA-256 70CD4E29E12F1A46E05FBB243F8D22057FC7E1A8865F4AA427CE1071906627F0.
 
 The DP comparison runs the actual shared production editor API compiled into the WASM harness. Extracted JNI functions are thin production wrappers. Pascal draw/removal callbacks are not part of this comparison. This evidence adds no new acceptance case and closes no Engine 2.0 blocker. Android device behavior remains unverified.
+
+The frozen source inventory now maps its existing EditorFloodFill, EditorPlaceTile, and EditorPrepareModifyTile rows to the shared routines and fixtures above. The EditorSetAndCopyTile row remains unresolved because EDSTAT sets up its Pascal stat copy directly instead of calling that editor routine.
+
+The existing .HI load, ranking/insertion, and record-save paths already use shared LibZoo APIs with D/DP evidence listed in the inventory. This checkpoint reused those records and did not run a new Pascal high-score session; file-system and prompt adapters remain frontend work.

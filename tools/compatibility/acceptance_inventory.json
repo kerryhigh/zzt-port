@@ -80,20 +80,30 @@
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_flood_fill",
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_stat",
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_stat_text",
-        "app/src/main/cpp/native-lib.c:editor JNI adapters"
+        "app/src/main/cpp/native-lib.c:editor JNI adapters",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_table_load",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_insertion_position",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_insert_at",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_table_save",
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c:zoo_high_score_table_reset_after_io_error"
       ],
       "test_fixture": [
         "tools/pascal-compat/EDPLACE.PAS",
         "tools/pascal-compat/EDSTAT.PAS",
         "tools/runtime-compat/editor_flood_fill.c",
         "tools/runtime-compat/verify.ps1",
-        "tools/pascal-compat/compare-editor-placement.js"
+        "tools/pascal-compat/compare-editor-placement.js",
+        "tools/pascal-compat/HILOADPRB.PAS",
+        "tools/pascal-compat/HISAVPRB.PAS",
+        "tools/highscore-compat/high_scores_wasm.c",
+        "tools/highscore-compat/verify.js"
       ],
       "oracle_output": [
         "build/pascal-compat-investigation/EDPLACE.OUT (reused D output)",
-        "build/pascal-compat-investigation/EDSTAT.OUT (reused D output)"
+        "build/pascal-compat-investigation/EDSTAT.OUT (reused D output)",
+        "Direct Pascal high-score load/rank/insert/save outputs documented in existing E2-09 source inventory and latest_verification.json"
       ],
-      "verification_result": "Partial P/DP evidence: shared editor mutation APIs now own tile/stat/clipboard operations previously implemented in Android JNI. Production runtime verification passed; EDPLACE/EDSTAT matched 65/65 fields against preserved direct-Pascal outputs. Board clear, append, and board-info mutations remain platform-owned; required .HI behavior and complete editor mutation evidence remain outstanding. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
+      "verification_result": "Partial P/DP evidence: .HI load/reset, ranking/insertion, and record save semantics already use shared LibZoo APIs with direct-Pascal differential evidence; physical files remain frontend adapters. This checkpoint moved tile, stat, and clipboard mutation rules into shared LibZoo; production runtime verification passed, and EDPLACE/EDSTAT matched 65/65 fields against preserved direct-Pascal outputs. Board clear, append, board-info, and remaining editor mutation paths still need shared APIs and full verification. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
       "required_evidence_classes": [
         "P",
         "DP"
@@ -13475,7 +13485,7 @@
         "verification_result": "unclassified",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-      {
+            {
         "id": "E2-09-ROUTINE-EDITOR-EDITORFLOODFILL",
         "blocker": "E2-09",
         "kind": "source_routine",
@@ -13483,12 +13493,24 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:588"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill",
+          "app/src/main/cpp/native-lib.c::editor_flood_fill_apply"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDITORFL.PAS",
+          "tools/pascal-compat/EDFLDOVR.PAS",
+          "tools/pascal-compat/EDFLDQ17.PAS",
+          "tools/pascal-compat/EDFLDFUL.PAS",
+          "tools/runtime-compat/editor_flood_fill.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": [
+          "Four Pascal map captures recorded in tools/compatibility/evidence/2026-11-24-editor-flood-fill-libzoo.md"
+        ],
+        "evidence_class": "D+DP+P",
+        "verification_result": "Four direct compiled-Pascal flood-fill map comparisons are recorded in the linked evidence; the current production runtime suite rechecked all four map fixtures successfully. Direct Pascal outputs were reused for this checkpoint.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORGETBOARDNAME",
@@ -13538,7 +13560,7 @@
         "verification_result": "unclassified",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-      {
+            {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPLACETILE",
         "blocker": "E2-09",
         "kind": "source_routine",
@@ -13546,12 +13568,23 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:225"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_place_tile",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_prepare_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDPLACE.PAS",
+          "tools/pascal-compat/EDSTAT.PAS",
+          "tools/pascal-compat/compare-editor-placement.js",
+          "tools/runtime-compat/editor_flood_fill.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": [
+          "EDPLACE.OUT and EDSTAT.OUT preserved direct-Pascal captures; SHA-256 values in tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md"
+        ],
+        "evidence_class": "D+DP+P",
+        "verification_result": "The direct Pascal placement/paste outputs matched the shared LibZoo API in 65/65 compared fields across six cases; production runtime verification passed. Saved Pascal captures were reused, not recompiled in this checkpoint.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPREPAREMODIFYSTATATCURSOR",
@@ -13568,7 +13601,7 @@
         "verification_result": "unclassified",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-      {
+            {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPREPAREMODIFYTILE",
         "blocker": "E2-09",
         "kind": "source_routine",
@@ -13576,12 +13609,22 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:210"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_prepare_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDPLACE.PAS",
+          "tools/pascal-compat/EDSTAT.PAS",
+          "tools/pascal-compat/compare-editor-placement.js",
+          "tools/runtime-compat/editor_flood_fill.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": [
+          "EDPLACE.OUT and EDSTAT.OUT preserved direct-Pascal captures; SHA-256 values in tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md"
+        ],
+        "evidence_class": "D+DP+P",
+        "verification_result": "The direct Pascal placement/paste outputs matched the shared LibZoo API in 65/65 compared fields across six cases; production runtime verification passed. Saved Pascal captures were reused, not recompiled in this checkpoint.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORSELECTBOARD",
@@ -58095,7 +58138,7 @@
         "verification_result": "requires_mutation_or_ui_scope_review",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-      {
+            {
         "id": "E2-09-ROUTINE-EDITOR-EDITORFLOODFILL",
         "blocker": "E2-09",
         "kind": "editor_routine_scope_case",
@@ -58103,12 +58146,24 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:588"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill",
+          "app/src/main/cpp/native-lib.c::editor_flood_fill_apply"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDPLACE.PAS",
+          "tools/pascal-compat/EDSTAT.PAS",
+          "tools/pascal-compat/compare-editor-placement.js",
+          "tools/runtime-compat/editor_flood_fill.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": [
+          "EDPLACE.OUT / EDSTAT.OUT saved direct-Pascal outputs; hashes recorded in tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md",
+          "Four direct Pascal flood-fill map outputs documented in tools/compatibility/evidence/2026-11-24-editor-flood-fill-libzoo.md"
+        ],
+        "evidence_class": "D+DP+P",
+        "verification_result": "Existing direct Pascal differentials map this captured routine to shared production behavior; current production runtime verification passed. Saved Pascal outputs were reused, not recompiled in this checkpoint.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORGETBOARDNAME",
@@ -58158,7 +58213,7 @@
         "verification_result": "requires_mutation_or_ui_scope_review",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-      {
+            {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPLACETILE",
         "blocker": "E2-09",
         "kind": "editor_routine_scope_case",
@@ -58166,12 +58221,24 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:225"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_place_tile",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_prepare_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDPLACE.PAS",
+          "tools/pascal-compat/EDSTAT.PAS",
+          "tools/pascal-compat/compare-editor-placement.js",
+          "tools/runtime-compat/editor_flood_fill.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": [
+          "EDPLACE.OUT / EDSTAT.OUT saved direct-Pascal outputs; hashes recorded in tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md",
+          "Four direct Pascal flood-fill map outputs documented in tools/compatibility/evidence/2026-11-24-editor-flood-fill-libzoo.md"
+        ],
+        "evidence_class": "D+DP+P",
+        "verification_result": "Existing direct Pascal differentials map this captured routine to shared production behavior; current production runtime verification passed. Saved Pascal outputs were reused, not recompiled in this checkpoint.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPREPAREMODIFYSTATATCURSOR",
@@ -58188,7 +58255,7 @@
         "verification_result": "requires_mutation_or_ui_scope_review",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
-      {
+            {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPREPAREMODIFYTILE",
         "blocker": "E2-09",
         "kind": "editor_routine_scope_case",
@@ -58196,12 +58263,23 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:210"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_prepare_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDPLACE.PAS",
+          "tools/pascal-compat/EDSTAT.PAS",
+          "tools/pascal-compat/compare-editor-placement.js",
+          "tools/runtime-compat/editor_flood_fill.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": [
+          "EDPLACE.OUT / EDSTAT.OUT saved direct-Pascal outputs; hashes recorded in tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md",
+          "Four direct Pascal flood-fill map outputs documented in tools/compatibility/evidence/2026-11-24-editor-flood-fill-libzoo.md"
+        ],
+        "evidence_class": "D+DP+P",
+        "verification_result": "Existing direct Pascal differentials map this captured routine to shared production behavior; current production runtime verification passed. Saved Pascal outputs were reused, not recompiled in this checkpoint.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORSELECTBOARD",

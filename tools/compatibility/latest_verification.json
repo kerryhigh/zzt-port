@@ -22653,7 +22653,7 @@
         "integrated_replay_credit": false,
         "blocker_closure_credit": false
       },
-      {
+            {
         "id": "e2-01-shared-editor-api-recheck",
         "date": "2026-12-03T00:19:46Z",
         "blocker": "E2-01",
@@ -22693,7 +22693,9 @@
         "acceptance_case_closure_credit": false,
         "clean_suite_credit": false,
         "integrated_replay_credit": false,
-        "blocker_closure_credit": false
+        "blocker_closure_credit": false,
+        "source_inventory_routine_mappings": 3,
+        "production_only_flood_fill_map_rechecks": 4
       }
     ],
     "clean_verification_runs": [
@@ -22914,7 +22916,8 @@
       "2026-12-02 E2-02: D+DP matched 96/96 source-generated .SAV record-boundary and sampled payload-interior prefixes across 16 board records; 324,960/324,960 comparable state fields and 1,219,833 prefix bytes matched with zero unexplained differences. Two aggregate Pascal captures were byte-identical across 12 fresh DOSBox-X sessions (six 16-cut groups per capture). Two earlier monolithic captures stopped at 61/96 and 78/96 rows without producing comparisons; cause unresolved and recorded. E2-02 remains partial; no acceptance closure, clean-suite, E2-10, or blocker-closure credit. Local verifier commit 6357136 is mirrored at kerryhigh/zzt-port commit 6d3ff649.",
       "2026-12-02 E2-02: D+DP matched 96/96 source-generated .SAV record-boundary and sampled payload-interior prefixes across 16 board records; 324,960/324,960 comparable state fields and 1,219,833 prefix bytes matched with zero unexplained differences. Two aggregate Pascal captures were byte-identical across 12 fresh DOSBox-X sessions (six 16-cut groups per capture). Two earlier monolithic captures stopped at 61/96 and 78/96 rows without producing comparisons; cause unresolved and recorded. E2-02 remains partial; no acceptance closure, clean-suite, E2-10, or blocker-closure credit. Local verifier commit 6357136 is mirrored at kerryhigh/zzt-port commit 6d3ff649.",
       "2026-12-02 E2-01: mapped 21 OOP routine records to shared production call paths and existing D/DP fixtures. Runtime verification exited 0; ten saved Pascal-output differential comparisons passed against a fresh production build. E2-01-AC001 and E2-05-AC002/AC003 remain partial; no acceptance IDs or blocker closures were added. See [evidence](tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md).",
-      "2026-12-03 E2-01: moved tile, stat, and clipboard mutation rules from Android JNI into the shared LibZoo editor API. Production runtime verification passed, the EDPLACE/EDSTAT comparison matched 65/65 fields using two preserved direct-Pascal outputs, and the Android build passed for arm64-v8a and x86_64. E2-01-AC003 is partial; no acceptance case or blocker was closed. Board clear, append, board-info mutations, and remaining .HI semantics are still open. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md."
+      "2026-12-03 E2-01: moved tile, stat, and clipboard mutation rules from Android JNI into shared LibZoo. Existing .HI load/rank/insert/save routes retain their verified shared APIs; this checkpoint reused their prior D/DP evidence. Runtime verification passed, EDPLACE/EDSTAT matched 65/65 fields using preserved Pascal outputs, and Android built for arm64-v8a and x86_64. E2-01-AC003 remains partial; board clear, append, board-info, and other editor mutations remain open. No acceptance case or blocker was closed. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
+      "2026-12-03 E2-01: mapped three existing EditorFloodFill, EditorPlaceTile, and EditorPrepareModifyTile inventory rows to shared routes and saved evidence; no case IDs or direct Pascal sessions were added. EditorSetAndCopyTile remains pending until that Pascal procedure is directly exercised."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
