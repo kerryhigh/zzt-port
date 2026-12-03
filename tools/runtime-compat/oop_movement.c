@@ -10310,6 +10310,8 @@ int32_t run_integrated_end_play_loop_check(int32_t world_length) {
 	result = zoo_world_load(&state, &world_handle, false);
 	if (world_handle.func_close != NULL) world_handle.func_close(&world_handle);
 	if (result != 0 || state.error_value != 0) return 51 - (result != 0 ? result : state.error_value);
+	/* ABORTLP.PAS selects the loaded world's current board before BoardChange. */
+	state.return_board_id = state.world.info.current_board;
 	result = zoo_world_play(&state);
 	if (result != 0 || state.error_value != 0) return 52 - (result != 0 ? result : state.error_value);
 	/* ABORTLP.PAS resets this sound state after BoardEnter and before the
@@ -10386,6 +10388,8 @@ int32_t run_integrated_refused_end_play_loop_checks(int32_t world_length) {
 		result = zoo_world_load(&state, &world_handle, false);
 		if (world_handle.func_close != NULL) world_handle.func_close(&world_handle);
 		if (result != 0 || state.error_value != 0) return 61 - (result != 0 ? result : state.error_value);
+		/* ABORTREF.PAS selects the loaded world's current board before BoardChange. */
+		state.return_board_id = state.world.info.current_board;
 		result = zoo_world_play(&state);
 		if (result != 0 || state.error_value != 0) return 62 - (result != 0 ? result : state.error_value);
 		/* ABORTREF.PAS resets this sound state after BoardEnter and before the
