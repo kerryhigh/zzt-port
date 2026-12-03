@@ -642,12 +642,15 @@ def main() -> None:
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
+    latest_focused_source = latest_focused_run.get("source_revision", "not recorded")
+    if latest_focused_run.get("worktree_changes_included_in_checkpoint"):
+        latest_focused_source += " plus recorded worktree changes"
     lines = [
         "# Engine 2.0 compatibility progress",
         "",
         f"**Milestone status:** {'complete' if closed == 11 and not remaining else 'in progress'}  ",
         f"**Mandatory blockers closed:** {closed}/11  ",
-        f"**Most recent focused verification:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`; source `{latest_focused_run.get('source_revision', 'not recorded')}`  ",
+        f"**Most recent focused verification:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`; source `{latest_focused_source}`  ",
         f"**Last full clean-suite verification:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}`  ",
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-row correction {inventory_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
@@ -1065,7 +1068,14 @@ def main() -> None:
         # accidentally render its final characters as separate progress items.
         recent_progress = []
     for item in recent_progress[-8:]:
-        lines.append(f"- {item}")
+        if isinstance(item, dict):
+            entry_date = item.get("date", "date not recorded")
+            summary = item.get("summary", "summary not recorded")
+            evidence = item.get("evidence")
+            evidence_link = f" [evidence]({evidence})" if evidence else ""
+            lines.append(f"- {entry_date}: {summary}{evidence_link}")
+        else:
+            lines.append(f"- Earlier record: {item}")
     if not recent_progress:
         if isinstance(runner.get("recent_progress"), str) and runner["recent_progress"]:
             lines.append("- Earlier unstructured progress history remains in `latest_verification.json`; no structured recent entries are recorded.")
@@ -1164,6 +1174,9 @@ def main() -> None:
                 field_summary = f"{item['fields_matched']}/{item['fields_total']} fields matched"
             else:
                 field_summary = "field-level totals not emitted by this comparator"
+            source_revision = item.get("source_revision", "not recorded")
+            if item.get("worktree_changes_included_in_checkpoint"):
+                source_revision += " plus recorded worktree changes"
             lines.append(
                 f"- {item.get('date', 'date not recorded')} {item.get('blocker', 'blocker not recorded')} `[{item.get('routine', 'routine not recorded')}]`: "
                 f"{item.get('evidence_class', 'unclassified')}; {pascal_summary}; "
@@ -1171,7 +1184,7 @@ def main() -> None:
                 f"{item.get('direct_differential_comparisons', 'not recorded')} passed; "
                 f"{item.get('cases_matched', 'not recorded')}/{item.get('cases_total', 'not recorded')} cases and "
                 f"{field_summary}; "
-                f"runtime suite {runtime_suite_summary}; source `{item.get('source_revision', 'not recorded')}`{published_suffix}; "
+                f"runtime suite {runtime_suite_summary}; source `{source_revision}`{published_suffix}; "
                 f"toolchain: {toolchain_summary}; no new acceptance case, integrated fixture, or blocker closure. "
                 f"[evidence]({item.get('evidence', 'not recorded')})."
             )

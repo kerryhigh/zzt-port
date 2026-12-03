@@ -35,6 +35,17 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (setCopy.some((value, index) => value !== expectedSetCopy[index])) {
     throw new Error(`Editor set/copy/paste production state differs: ${setCopy.join(',')}`);
   }
+  const statCopyResult = instance.exports.run_editor_stat_copy_checks();
+  if (statCopyResult !== 0) {
+    throw new Error(`Shared LibZoo editor stat-copy self-check failed: ${statCopyResult}`);
+  }
+  const statCopyPointer = instance.exports.editor_stat_copy_output_ptr();
+  const statCopy = Array.from(new Int16Array(instance.exports.memory.buffer, statCopyPointer, 24));
+  const expectedStatCopyTail = [0, 4, 65, 204, 13, 0, 90];
+  if (statCopy[0] !== 2 || statCopy[5] !== 34 || statCopy[6] !== 12
+      || expectedStatCopyTail.some((value, index) => statCopy[17 + index] !== value)) {
+    throw new Error(`Editor stat-copy data/position state differs: ${statCopy.join(',')}`);
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);
@@ -43,7 +54,7 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (appendBoardResult !== 0) {
     throw new Error('Shared editor append-board production checks failed: ' + appendBoardResult);
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, MAX_STAT refusal, shallow script aliasing, CP437 board-info updates, and appended-board source-order/validation paths.');
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, and appended-board source-order/validation paths.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

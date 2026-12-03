@@ -84,6 +84,7 @@ static zoo_editor_context editor_context;
 #define editor_clipboard_stat (editor_context.clipboard_stat)
 static uint8_t editor_placement_outputs[68];
 static uint8_t editor_set_copy_outputs[9];
+static int16_t editor_stat_copy_outputs[24];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
 static uint8_t editor_fill_snapshot[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
 
@@ -479,6 +480,83 @@ int32_t run_editor_set_copy_checks(void) {
 
 uint32_t editor_set_copy_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_set_copy_outputs;
+}
+
+int32_t run_editor_stat_copy_checks(void) {
+	static const char source_code[4] = {'A', '\r', '\0', 'Z'};
+	clear_state();
+	memset(editor_allocation_pool, 0, sizeof(editor_allocation_pool));
+	editor_allocation_pool_used = 0;
+	editor_free_count = 0;
+	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
+	game.board.data_heap = (char *) editor_board_data_heap;
+	game.board.data_heap_capacity = sizeof(editor_board_data_heap);
+	game.board.data_heap_used = 0;
+	game.board.stats[0].x = 31;
+	game.board.stats[0].y = 12;
+	set_tile(30, 12, ZOO_E_SOLID, 0x0F);
+	set_tile(31, 12, ZOO_E_PLAYER, 0x0F);
+	set_tile(34, 12, ZOO_E_SOLID, 0x0F);
+	zoo_stat source_template = {0};
+	source_template.step_x = -2;
+	source_template.step_y = 3;
+	source_template.cycle = 5;
+	source_template.p1 = 17;
+	source_template.p2 = 34;
+	source_template.p3 = 51;
+	source_template.follower = -4;
+	source_template.leader = 8;
+	source_template.data = (char *) source_code;
+	source_template.data_len = 4;
+	zoo_stat_add(&game, 30, 12, ZOO_E_OBJECT, 0x1E, 5, &source_template);
+	if (game.board.stat_count != 1 || game.board.stats[1].data == NULL) return 1;
+	game.board.stats[1].data_pos = 3;
+	int result = zoo_editor_copy_tile(&game, &editor_context, 30, 12);
+	if (result != 0 || !editor_context.clipboard_valid
+		|| !editor_context.clipboard_has_stat) return 2;
+	result = zoo_editor_paste_tile(&game, &editor_context, 34, 12);
+	if (result != 0 || game.board.stat_count != 2) return 3;
+	zoo_stat *source = &game.board.stats[1];
+	zoo_stat *pasted = &game.board.stats[2];
+	if (pasted->data == NULL || pasted->data_len != 4 || pasted->data_pos != 0
+		|| source->data == pasted->data) return 4;
+	pasted->data[0] = (char) 0xCC;
+	if ((uint8_t) source->data[0] != 0x41
+		|| (uint8_t) pasted->data[0] != 0xCC) return 5;
+	int offset = 0;
+	editor_stat_copy_outputs[offset++] = game.board.stat_count;
+	editor_stat_copy_outputs[offset++] = game.board.tiles[30][12].element;
+	editor_stat_copy_outputs[offset++] = game.board.tiles[30][12].color;
+	editor_stat_copy_outputs[offset++] = game.board.tiles[34][12].element;
+	editor_stat_copy_outputs[offset++] = game.board.tiles[34][12].color;
+	editor_stat_copy_outputs[offset++] = pasted->x;
+	editor_stat_copy_outputs[offset++] = pasted->y;
+	editor_stat_copy_outputs[offset++] = pasted->step_x;
+	editor_stat_copy_outputs[offset++] = pasted->step_y;
+	editor_stat_copy_outputs[offset++] = pasted->cycle;
+	editor_stat_copy_outputs[offset++] = pasted->p1;
+	editor_stat_copy_outputs[offset++] = pasted->p2;
+	editor_stat_copy_outputs[offset++] = pasted->p3;
+	editor_stat_copy_outputs[offset++] = pasted->follower;
+	editor_stat_copy_outputs[offset++] = pasted->leader;
+	editor_stat_copy_outputs[offset++] = pasted->under.element;
+	editor_stat_copy_outputs[offset++] = pasted->under.color;
+	editor_stat_copy_outputs[offset++] = pasted->data_pos;
+	editor_stat_copy_outputs[offset++] = pasted->data_len;
+	editor_stat_copy_outputs[offset++] = (uint8_t) source->data[0];
+	for (int i = 0; i < 4; i++) {
+		editor_stat_copy_outputs[offset++] = (uint8_t) pasted->data[i];
+	}
+	if (offset != 24 || game.board.tiles[34][12].element != ZOO_E_OBJECT
+		|| pasted->x != 34 || pasted->y != 12 || pasted->step_x != -2
+		|| pasted->step_y != 3 || pasted->cycle != 5 || pasted->p1 != 17
+		|| pasted->p2 != 34 || pasted->p3 != 51 || pasted->follower != -4
+		|| pasted->leader != 8 || pasted->data_len != 4 || pasted->data_pos != 0) return 6;
+	return 0;
+}
+
+uint32_t editor_stat_copy_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_stat_copy_outputs;
 }
 
 uint32_t editor_placement_output_ptr(void) {

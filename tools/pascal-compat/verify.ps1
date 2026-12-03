@@ -691,6 +691,7 @@ function Invoke-EditorSetCopyProbe {
         throw 'Could not locate EditorLoop local initialization for the EditorSetAndCopyTile direct probe.'
     }
     $hook = @'
+		if Board.StatCount = 0 then begin
 		cursorPattern := EditorPatternCount + 1;
 		if not EditorPrepareModifyTile(30, 12) then RunError(253);
 		EditorSetAndCopyTile(30, 12, E_NORMAL, $FF);
@@ -704,6 +705,25 @@ function Invoke-EditorSetCopyProbe {
 		Board.Stats[0].Follower := Board.Tiles[32][12].Element;
 		Board.Stats[0].Leader := Board.Tiles[32][12].Color;
 		Exit;
+		end;
+
+		if Board.StatCount = 1 then begin
+			cursorPattern := EditorPatternCount + 1;
+			copiedTile := Board.Tiles[30][12];
+			copiedStat := Board.Stats[1];
+			copiedHasStat := true;
+			copiedX := 30;
+			copiedY := 12;
+			cursorX := 34;
+			cursorY := 12;
+			EditorPlaceTile(34, 12);
+			if Board.Stats[2].Data = nil then RunError(254);
+			Board.Stats[0].P3 := 204;
+			Move(Board.Stats[0].P3, Board.Stats[2].Data^, 1);
+			Exit;
+		end;
+
+		RunError(255);
 
 '@
     $stagedEditor = $editorSourceOriginal.Insert($anchorIndex, $hook)
@@ -730,7 +750,7 @@ function Invoke-EditorSetCopyProbe {
         $actualLines = [IO.File]::ReadAllLines($probeOutput)
         $pinnedLines = [IO.File]::ReadAllLines($pinnedOracle)
         if (($actualLines -join "`n") -cne ($pinnedLines -join "`n")) {
-            throw "Direct Turbo Pascal EDCOPY.OUT differs from its pinned oracle: $pinnedOracle."
+            throw "Direct Turbo Pascal EDCOPY.OUT differs from its pinned oracle: $pinnedOracle. Actual rows: $($actualLines -join ' | ')"
         }
         return $probeOutput
     } finally {

@@ -2,7 +2,7 @@
 
 ## Result
 
-The direct compiled-Pascal `EditorSetAndCopyTile` routine and the shared LibZoo placement/copy/paste route match on all nine compared engine fields. The probe also confirms the Pascal clipboard preview coordinates remain `(30,12)`; those coordinates and neighbor redraws are presentation state and are excluded from shared engine semantics. No top-level acceptance case, clean-suite credit, integrated replay credit, or blocker closure is claimed. E2-09 remains open.
+The direct compiled-Pascal `EditorSetAndCopyTile` routine and the shared LibZoo placement/copy/paste route match on all nine compared engine fields. The probe also confirms the Pascal clipboard preview coordinates remain `(30,12)`; those coordinates and neighbor redraws are presentation state and are excluded from shared engine semantics. No top-level acceptance case, clean-suite credit, integrated replay credit, or blocker closure is claimed. E2-09-AC001 remains pending; AC002, AC004, and AC005 remain partial. E2-09 remains open.
 
 ## Direct Pascal probe
 
