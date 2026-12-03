@@ -7560,7 +7560,8 @@
         "E2-02-AC001",
         "E2-02-AC003",
         "E2-02-AC004",
-        "E2-03-AC001"
+        "E2-03-AC001",
+        "E2-03-AC004"
       ],
       "evidence_class": "supplemental D+DP; not an E2-10 I fixture or acceptance closure",
       "result": "passed for the 36 defined compared fields; allocator-dependent record-tail data is explicitly excluded",
@@ -7645,7 +7646,11 @@
       "local_harness_tree": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
       "published_harness_revision": "4c60433311ee02491cf53be02a6b019f3b4f6e2c",
       "verification_date": "2026-11-28",
-      "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md"
+      "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md",
+      "revalidated_in_clean_run_id": "2026-12-03-7564ee5-clean-suite",
+      "clean_run_source_revision": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+      "clean_run_source_tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+      "adjudication": "After the successful 2026-12-03 runner, this existing D/DP transition row was mapped to E2-03-AC004 as partial evidence; the all-rows requirement remains open."
     },
     "player_tick_draw_differential": {
       "acceptance_case": "E2-08-AC004",
@@ -23352,6 +23357,11 @@
         "date": "2026-12-03",
         "summary": "E2-03 accepted/refused abort lifecycle harness now follows Pascal ReturnBoardId caller order. Focused D/DP passed, then the fresh clean run passed 173 direct Pascal sessions, 88 configured differentials, and all ten integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles); no new acceptance or blocker closure.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md"
+      },
+      {
+        "date": "2026-12-03",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-03-ac004-partial-adjudication.md",
+        "summary": "Evidence review moved existing E2-03-AC004 from pending to partial: the missing-current-board GameTitleLoop W/P/return route has D/DP comparison of 36/36 defined fields and passed in the clean runner. The requirement still covers every transition and schedule row; no new ID or blocker closure."
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -27925,6 +27935,25 @@
         "local_parent": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
         "published_parent": "ffb0168e2a5bd06b6db3e0299c8cfe126563dfee",
         "verification": "Connected GitHub integration confirmed main points to the published commit; tree matches local and parent maps to the prior checkpoint."
+      }
+    ],
+    "acceptance_inventory_adjudications": [
+      {
+        "date": "2026-12-03",
+        "acceptance_case": "E2-03-AC004",
+        "from_status": "pending",
+        "to_status": "partial",
+        "evidence_class": "D+DP",
+        "source_run_id": "2026-12-03-7564ee5-clean-suite",
+        "basis": "The frozen inventory requirement already covers the full transition/schedule matrix. The existing missing-current-board GameTitleLoop W/P/return route produced a direct Pascal capture and matched 36/36 defined fields in production; the route comparator was rerun in the clean suite.",
+        "coverage_limit": "One transition row only; allocator-dependent out-of-record values excluded; every other required transition/schedule row remains subject to D/DP.",
+        "new_acceptance_cases": 0,
+        "blocker_closed": false,
+        "evidence": [
+          "tools/compatibility/evidence/2026-12-03-e2-03-ac004-partial-adjudication.md",
+          "tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md",
+          "tools/compatibility/evidence/2026-12-03-e2-clean-suite-after-harness-fixes.md"
+        ]
       }
     ]
   }

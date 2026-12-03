@@ -15,7 +15,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 |---|---:|---:|---:|---:|---:|
 | E2-01 | partial | 1/5 | 2 | 2 | 20.0% |
 | E2-02 | partial | 0/5 | 5 | 0 | 0.0% |
-| E2-03 | partial | 2/4 | 1 | 1 | 50.0% |
+| E2-03 | partial | 2/4 | 2 | 0 | 50.0% |
 | E2-04 | partial | 0/5 | 3 | 2 | 0.0% |
 | E2-05 | partial | 3/5 | 2 | 0 | 60.0% |
 | E2-06 | partial | 0/5 | 4 | 1 | 0.0% |
@@ -29,10 +29,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **19**; partial: **22**; pending: **13**; failing: **0**.
+- Passing/complete: **19**; partial: **23**; pending: **12**; failing: **0**.
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **13**; IDs: E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Acceptance cases without an evidence classification: **12**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC004, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **749**; explicitly excluded adapter/presentation entries: **98**.
 - Frozen serialized-field source map: **87/87** field rows mapped; **55** rows link to compiled-Pascal sample files and direct byte comparisons, while 31 runtime-only rows and 1 pointer-container row are explicitly classified. Sample mapping does not satisfy the per-field boundary matrix or close acceptance cases. See [`serialization_field_audit.json`](tools/compatibility/serialization_field_audit.json) and [field-map evidence](tools/compatibility/evidence/2026-12-02-e2-02-serialized-field-map.md).
 - Direct `.SAV` body-prefix WorldLoad matrix: **25,953/25,953** strict prefixes verified in non-overlapping consecutive shards (512–1023, 1024–1039, 1040–1055, 1056–1071, 1072–1199, 1200–1455, 1456–1967, 1968–2479, 2480–2991, 2992–3503, 3504–4015, 4016–4527, 4528–5039, 5040–5551, 5552–6063, 6064–6575, 6576–7087, 7088–7599, 7600–8111, 8112–8623, 8624–9135, 9136–9647, 9648–10159, 10160–10671, 10672–11183, 11184–11695, 11696–12207, 12208–12719, 12720–13231, 13232–13743, 13744–14255, 14256–14767, 14768–15279, 15280–15791, 15792–16303, 16304–16815, 16816–17327, 17328–17839, 17840–18351, 18352–18863, 18864–19375, 19376–19887, 19888–20399, 20400–20911, 20912–21423, 21424–21935, 21936–22447, 22448–22959, 22960–23471, 23472–23983, 23984–24495, 24496–25007, 25008–25519, 25520–26031, 26032–26464); **87,850,905/87,850,905** comparable state fields matched across 3301 DOSBox-X sessions, excluding the documented private board-buffer length; unexplained differences: 0; remaining prefixes: **0**. These are supplemental shard results, not clean-suite or acceptance-closure credit. See [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json).
@@ -556,7 +556,6 @@ Total unclassified source inventory entries: **749**; explicitly excluded: **98*
 
 ## Recent progress (latest 8 recorded entries)
 
-- Earlier record: E2-01 EditorAppendBoard mutation moved to shared LibZoo. Seven production-only cases passed; runtime and Android arm64-v8a/x86_64 build passed. Local source bca42227 tree 91f8deb0; published mirror 374cd502 has the same tree. No direct Pascal or D/DP evidence; E2-01-AC003 remains partial.
 - Earlier record: E2-01 reconstructed-Pascal routine audit passed: 326/326 declaration sites match; 110/223 routine rows now have a mapping or explicit scope decision, with 113 still pending. The source audit invoked neither Pascal nor gameplay.
 - 2026-12-03T01:33:07Z: EditorAppendBoard source order corrected to leave the new board active and un-serialized; direct Turbo Pascal and production comparison matched 28/28 fields, runtime suite and Android arm64-v8a/x86_64 build passed. No clean-suite, integrated-fixture, acceptance-closure, or blocker-closure credit. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md)
 - 2026-12-03T03:06:00Z: E2-09 EditorSetAndCopyTile: one direct Turbo Pascal session and one production differential matched 9/9 shared engine fields; copied preview coordinates were separately confirmed as (30,12). The focused runtime suite passed. AC001 remains pending; AC002/004/005 remain partial; no clean-suite, integrated-fixture, or blocker-closure credit. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-set-copy.md)
@@ -564,6 +563,7 @@ Total unclassified source inventory entries: **749**; explicitly excluded: **98*
 - 2026-12-03: E2-09 EditorEditBoardInfo row-3 dark toggle: one direct compiled-Pascal session and production differential matched 2/2 dark/dirty fields (1 1 2 0); title and two-key tape checks passed; focused runtime suite passed. AC002 remains partial, frozen denominator unchanged. The latest full-run attempt stopped at stale DAMAGE expected rows before subsequent evidence-backed manifest corrections; a 87-entry staged-output manifest diagnostic now passes but no fresh full run has passed. Android assembleDebug passes arm64-v8a and x86_64. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md)
 - 2026-12-03T08:22:50Z: E2-10-F08 full-run attempt exposed a replay-harness omission: it failed to set ReturnBoardId from the loaded current board before the source-matching BoardChange after SAV/ZZT loads. After matching SAVEIN.PAS in both harness transitions, the focused runtime suite passed and F08 matched 17 checkpoints / 58,328 fields, 6,006 cell writes, 896 stable save bytes, and 1,562 round-trip bytes. This is test-harness correction evidence only; full clean rerun required. [evidence](tools/compatibility/evidence/2026-12-03-e2-10-f08-replay-harness-return-board.md)
 - 2026-12-03: E2-03 accepted/refused abort lifecycle harness now follows Pascal ReturnBoardId caller order. Focused D/DP passed, then the fresh clean run passed 173 direct Pascal sessions, 88 configured differentials, and all ten integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles); no new acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md)
+- 2026-12-03: Evidence review moved existing E2-03-AC004 from pending to partial: the missing-current-board GameTitleLoop W/P/return route has D/DP comparison of 36/36 defined fields and passed in the clean runner. The requirement still covers every transition and schedule row; no new ID or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-03-ac004-partial-adjudication.md)
 
 ## Latest E2-04 focused follow-ups
 

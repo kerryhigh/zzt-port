@@ -899,17 +899,26 @@
       "kind": "acceptance_requirement",
       "requirement": "every transition/schedule row has direct **D**/**DP** evidence; exact state/order matches at each checkpoint; no duplicate or skipped logical tick against the scripted clock.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:164",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
+      "status": "partial",
+      "evidence_class": "D+DP",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load/zoo_board_open",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_world_play",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change/zoo_board_enter/zoo_tick",
+        "tools/runtime-compat/oop_movement.c::run_integrated_title_world_select_play_empty_start_checks"
+      ],
       "test_fixture": [
         "tools/pascal-compat/MISSOPEN.PAS",
         "tools/pascal-compat/inspect-missing-board-open.ps1",
         "tools/compatibility/evidence/2026-11-28-e2-02-missing-board-open-heap.md",
-        "tools/serializer-compat/run.js (--pascal-missing-trailing-open; 2 defined control outcomes; out-of-record values excluded)"
+        "tools/serializer-compat/run.js (--pascal-missing-trailing-open; 2 defined control outcomes; out-of-record values excluded)",
+        "tools/pascal-compat/TITLEIN.PAS mode N and tools/pascal-compat/verify.ps1 (original GameTitleLoop W selection, missing CurrentBoard=1 board, P play, one actual paused cycle, return-to-title)",
+        "tools/pascal-compat/compare-title-lifecycle.js --world-select-play-empty and tools/runtime-compat/oop_movement.c::run_integrated_title_world_select_play_empty_start_checks (three P/C/T checkpoints; 36 defined fields)",
+        "tools/compatibility/evidence/2026-12-03-e2-03-ac004-partial-adjudication.md",
+        "tools/compatibility/evidence/2026-12-03-e2-clean-suite-after-harness-fixes.md"
       ],
-      "oracle_output": "D-only output: build/missing-board-open-diagnostic/results.json (2,944 bytes, SHA-256 3eebfcc541f9da2d80e7fd048f65245c624280c5e8880531de0604e4e7e207fb; generated/ignored). Separate direct Pascal/production comparator: tools/serializer-compat/run.js --pascal-missing-trailing-open; 2/2 control outcomes matched (Pascal procedure completed/CurrentBoard=1; production returned 0/CurrentBoard=1). No bytes beyond the zero-length record compared; no acceptance closure.",
-      "verification_result": "pending Supplemental missing-board BoardOpen evidence: 5/5 controlled direct Pascal runs returned; the sampled out-of-record zeros remain D-only and receive no equality credit. A separate D/DP control comparison matched 2/2 outcomes (Pascal procedure completion/CurrentBoard=1; production success/CurrentBoard=1). No full GameTitleLoop/BoardChange route or acceptance closure is claimed.",
+      "oracle_output": "Direct Pascal output build/pascal-compat-verification/TITLBRD1/INTEGPR.OUT: 75,846 bytes, SHA-256 C041514D6706466041EEC6E43CEA14223951B5B8C03D3BD47F2A19C4DA44D3AB. Production comparator --world-select-play-empty matched 36/36 defined fields over P/C/T. Allocator-dependent values sourced beyond the zero-length board record are excluded. The comparator was included in the 2026-12-03 clean runner (88/88 configured comparisons passed); the full-run evidence does not assert this route is one of the ten E2-10 fixtures.",
+      "verification_result": "Partial D/DP coverage recorded 2026-12-03 for one existing transition row: the original GameTitleLoop W selection -> WorldLoad of absent CurrentBoard=1 -> BoardOpen -> P play -> one real paused cycle -> return-to-title route matched 36/36 defined fields at three P/C/T checkpoints. The same comparator passed in the clean 2026-12-03 runner. Pascal values read beyond the zero-length serialized record, including allocator-dependent board name/stat/tile/script data, receive no equality credit. AC004 remains partial: the finite requirement still demands direct D/DP evidence and exact ordering for every listed transition and schedule row. No new acceptance ID was added and E2-03 was not closed.",
       "required_evidence_classes": [
         "D",
         "DP"
