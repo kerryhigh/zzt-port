@@ -211,6 +211,7 @@ typedef struct s_zoo_io_handle {
 	size_t (*func_skip)(struct s_zoo_io_handle *h, size_t len);
 	size_t (*func_tell)(struct s_zoo_io_handle *h);
 	void (*func_close)(struct s_zoo_io_handle *h);
+	bool opened;
 } zoo_io_handle;
 
 typedef struct s_zoo_io_driver {
@@ -220,7 +221,7 @@ typedef struct s_zoo_io_driver {
 	zoo_io_handle (*func_open_file)(struct s_zoo_io_driver *drv, const char *filename, zoo_io_mode mode);
 } zoo_io_driver;
 
-#define zoo_io_open_file_empty() zoo_io_open_file_mem(NULL, 0, MODE_READ)
+zoo_io_handle zoo_io_open_file_empty(void);
 zoo_io_handle zoo_io_open_file_mem(uint8_t *ptr, size_t len, zoo_io_mode mode);
 
 // game
@@ -678,6 +679,7 @@ void zoo_window_close(zoo_text_window *window);
 
 void zoo_window_append_file(zoo_text_window *window, zoo_io_handle *h);
 bool zoo_window_open_file(zoo_io_driver *io, zoo_text_window *window, const char *filename);
+bool zoo_window_save_file(zoo_io_driver *io, zoo_text_window *window, const char *filename);
 
 // zoo_window_classic.c
 

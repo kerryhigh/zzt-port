@@ -219,3 +219,33 @@ bool zoo_window_open_file(zoo_io_driver *io, zoo_text_window *window, const char
 
 	return window->line_count > 0;
 }
+
+bool zoo_window_save_file(zoo_io_driver *io, zoo_text_window *window, const char *filename) {
+	static const uint8_t newline[] = { '\r', '\n' };
+	zoo_io_handle h;
+	bool success = true;
+	int i;
+
+	if (io == NULL || io->read_only || io->func_open_file == NULL || window == NULL || filename == NULL) return false;
+	if (window->line_count > 0 && window->lines == NULL) return false;
+
+	h = io->func_open_file(io, filename, MODE_WRITE);
+	if (!h.opened || h.func_write == NULL) success = false;
+	for (i = 0; success && i < window->line_count; i++) {
+		uint8_t length = zoo_window_line_length_at(window, i);
+		if (length > ZOO_WINDOW_LINE_MAX || window->lines[i] == NULL) {
+			success = false;
+			break;
+		}
+		if (length > 0 && h.func_write(&h, (const uint8_t *) window->lines[i], length) != length) {
+			success = false;
+			break;
+		}
+		if (h.func_write(&h, newline, sizeof(newline)) != sizeof(newline)) {
+			success = false;
+			break;
+		}
+	}
+	if (h.func_close != NULL) h.func_close(&h);
+	return success;
+}

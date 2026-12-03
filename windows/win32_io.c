@@ -53,6 +53,7 @@ static zoo_io_handle open_absolute(zoo_io_path_driver *driver, const char *name,
 	handle.func_skip = file_skip;
 	handle.func_tell = file_tell;
 	handle.func_close = file_close;
+	handle.opened = true;
 	return handle;
 }
 

@@ -79,6 +79,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+function Convert-BytesToHexString([byte[]]$Bytes) {
+    return [BitConverter]::ToString($Bytes).Replace('-', '')
+}
 $expectedSoundTickRows = @(
     'single 1 1 0 0 1 0',
     'odd-first 1 3 1 1 3 64', 'odd-end 2 3 0 0 3 64',
@@ -839,6 +842,51 @@ function Invoke-TextWindowMissingFileProbe {
         }
     } else {
         Write-Host "Pinned missing-file oracle not created yet; fresh direct output is at $probeOutput"
+    }
+    return $probeOutput
+}
+
+function Invoke-TextWindowSaveFileProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWSAVE.PAS') -Destination (Join-Path $stageRoot 'TWSAVE.PAS')
+    Invoke-DosboxSession 'TWSAVE-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC TWSAVE.PAS > TWSAVE.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'TWSAVE.EXE'
+    $compileLog = Join-Path $stageRoot 'TWSAVE.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal TextWindowSaveFile probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'TWSAVF.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('TWSAVE-RUN-A', 'TWSAVE-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\TWSAVE.EXE > TWSRUN.LOG') 'max'
+        $runLog = Join-Path $stageRoot 'TWSRUN.LOG'
+        if ((Test-Path -LiteralPath $runLog -PathType Leaf) -and
+            ([IO.File]::ReadAllText($runLog) -match 'Runtime error\s+\d+')) {
+            throw "Direct Pascal TextWindowSaveFile probe halted in ${runName}: $([IO.File]::ReadAllText($runLog).Trim())"
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowSaveFile probe did not write TWSAVF.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'TextWindowSaveFile output differed across two fresh DOSBox-X sessions.'
+        }
+    }
+
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWSAVF.OUT'
+    if (Test-Path -LiteralPath $pinnedOutput -PathType Leaf) {
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput))) {
+            throw 'Direct Pascal TextWindowSaveFile output differs from the pinned oracle capture.'
+        }
+    } else {
+        Write-Host "Pinned oracle not created yet; fresh direct output is at $probeOutput"
     }
     return $probeOutput
 }
@@ -1711,10 +1759,29 @@ if ($EditorSaveChangedOnly) {
 if ($TextWindowFileOnly) {
     $textWindowFileOutput = Invoke-TextWindowFileProbe
     $textWindowMissingOutput = Invoke-TextWindowMissingFileProbe
+    $textWindowSaveOutput = Invoke-TextWindowSaveFileProbe
     Write-Host "Focused direct-Pascal TextWindowOpenFile output: $textWindowFileOutput"
-    Write-Host ([Convert]::ToHexString([IO.File]::ReadAllBytes($textWindowFileOutput)))
+    Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowFileOutput)))
     Write-Host "Focused direct-Pascal missing-file IOResult output: $textWindowMissingOutput"
-    Write-Host ([Convert]::ToHexString([IO.File]::ReadAllBytes($textWindowMissingOutput)))
+    Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowMissingOutput)))
+    Write-Host "Focused direct-Pascal TextWindowSaveFile output: $textWindowSaveOutput"
+    Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowSaveOutput)))
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        $pinnedSaveOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWSAVF.OUT'
+        if (Test-Path -LiteralPath $pinnedSaveOutput -PathType Leaf) {
+            & node 'tools/pascal-compat/compare-text-window-save-file.js' `
+                $textWindowSaveOutput `
+                (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
+            if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo TextWindowSaveFile comparison failed with exit code $LASTEXITCODE." }
+        } else {
+            Write-Host 'Skipping the TextWindowSaveFile differential because its direct Pascal oracle has not been pinned.'
+        }
+    } finally {
+        Pop-Location
+    }
     return
 }
 

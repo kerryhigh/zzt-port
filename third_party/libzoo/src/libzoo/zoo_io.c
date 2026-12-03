@@ -100,5 +100,12 @@ zoo_io_handle zoo_io_open_file_mem(uint8_t *ptr, size_t len, zoo_io_mode mode) {
 	h.func_skip = zoo_io_mem_skip;
 	h.func_tell = zoo_io_mem_tell;
 	h.func_close = zoo_io_mem_close;
+	h.opened = true;
+	return h;
+}
+
+zoo_io_handle zoo_io_open_file_empty(void) {
+	zoo_io_handle h = zoo_io_open_file_mem(NULL, 0, MODE_READ);
+	h.opened = false;
 	return h;
 }

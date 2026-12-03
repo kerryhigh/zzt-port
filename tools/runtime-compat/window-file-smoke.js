@@ -35,5 +35,31 @@ const fs = require('node:fs');
     cases++;
   }
   if (cases !== 11) throw new Error(`Captured ${cases} window-file routes; expected 11`);
-  console.log(`Shared LibZoo text-file smoke: ${cases} path and line captures completed`);
+
+  const saveResult = instance.exports.run_window_save_file_checks();
+  if (saveResult !== 0) throw new Error(`Window-save capture returned ${saveResult}`);
+  if (instance.exports.window_save_file_path_failures() !== 0 ||
+      instance.exports.window_save_file_mode_failures() !== 0) {
+    throw new Error('Window-save capture used an unexpected path or file mode');
+  }
+  const saveLength = instance.exports.window_save_file_output_len();
+  const saveOutput = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.window_save_file_output_ptr(), saveLength);
+  let saveOffset = 0;
+  let saveCases = 0;
+  while (saveOffset < saveOutput.length) {
+    if (saveOffset + 4 > saveOutput.length) throw new Error('Truncated window-save case header');
+    const caseId = saveOutput[saveOffset++];
+    const success = saveOutput[saveOffset++];
+    const fileLength = saveOutput[saveOffset] | (saveOutput[saveOffset + 1] << 8);
+    saveOffset += 2;
+    const expectedSuccess = caseId === 6 ? 0 : 1;
+    if (caseId !== saveCases || success !== expectedSuccess || saveOffset + fileLength > saveOutput.length) {
+      throw new Error(`Window-save case ${caseId} returned success=${success} or malformed output`);
+    }
+    saveOffset += fileLength;
+    saveCases++;
+  }
+  if (saveCases !== 7) throw new Error(`Captured ${saveCases} window-save cases; expected 7`);
+  console.log(`Shared LibZoo text-file smoke: ${cases} load paths/line captures and ${saveCases} save routes completed`);
 })().catch(error => { console.error(error); process.exitCode = 99; });

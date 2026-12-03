@@ -8,6 +8,9 @@
 #define FILE_ALLOCATION_CAPACITY 128
 #define FILE_OUTPUT_CAPACITY 4096
 #define FILE_CASES 11
+#define SAVE_CASES 7
+#define SAVE_OUTPUT_CAPACITY 2048
+#define SAVE_FILE_CAPACITY 256
 
 typedef union {
     uint64_t alignment;
@@ -27,6 +30,17 @@ typedef struct {
     int path_match;
 } file_driver;
 
+typedef struct {
+    uint8_t bytes[SAVE_FILE_CAPACITY];
+    int length;
+    int overflow;
+} save_file_capture;
+
+typedef struct {
+    zoo_io_driver base;
+    int case_index;
+} save_file_driver;
+
 static file_arena arena;
 static file_allocation allocations[FILE_ALLOCATION_CAPACITY];
 static size_t arena_used;
@@ -36,6 +50,16 @@ static int file_output_length;
 static int file_path_failures;
 static int file_open_results[FILE_CASES];
 static uint8_t empty_file_data;
+static save_file_capture save_files[SAVE_CASES];
+static uint8_t save_output[SAVE_OUTPUT_CAPACITY];
+static int save_output_length;
+static int save_path_failures;
+static int save_mode_failures;
+static int save_results[SAVE_CASES];
+static const char *const save_paths[SAVE_CASES] = {
+    "TWSAV0.HLP", "TWSAV1.HLP", "TWSAV2.HLP",
+    "TWSAV3.HLP", "TWSAV4.HLP", "TWSAV5.HLP", "NOPE\\EMPTY.HLP"
+};
 
 static const char *const input_names[FILE_CASES] = {
     "*TW0.HLP", "*TW1.HLP", "*TW2.HLP", "*TW3.HLP",
@@ -175,6 +199,108 @@ static int append_output_byte(uint8_t value) {
     return 1;
 }
 
+static int append_save_output_byte(uint8_t value) {
+    if (save_output_length >= SAVE_OUTPUT_CAPACITY) return 0;
+    save_output[save_output_length++] = value;
+    return 1;
+}
+
+static size_t save_file_write(zoo_io_handle *handle, const uint8_t *data, size_t length) {
+    save_file_capture *capture = (save_file_capture *) handle->p;
+    size_t available = (size_t) (SAVE_FILE_CAPACITY - capture->length);
+    size_t written = length > available ? available : length;
+    if (written > 0) memcpy(capture->bytes + capture->length, data, written);
+    capture->length += (int) written;
+    if (written != length) capture->overflow = 1;
+    return written;
+}
+
+static void save_file_close(zoo_io_handle *handle) {
+    (void) handle;
+}
+
+static zoo_io_handle open_save_file(zoo_io_driver *base, const char *filename, zoo_io_mode mode) {
+    save_file_driver *driver = (save_file_driver *) base;
+    zoo_io_handle handle;
+    save_file_capture *capture = &save_files[driver->case_index];
+    if (strcmp(filename, save_paths[driver->case_index]) != 0) save_path_failures++;
+    if (mode != MODE_WRITE) save_mode_failures++;
+    memset(capture, 0, sizeof(*capture));
+    if (driver->case_index == 6) return zoo_io_open_file_empty();
+    memset(&handle, 0, sizeof(handle));
+    handle.p = capture;
+    handle.func_write = save_file_write;
+    handle.func_close = save_file_close;
+    handle.opened = true;
+    return handle;
+}
+
+static void append_save_line(zoo_text_window *window, const uint8_t *bytes, uint8_t length) {
+    zoo_window_append_bytes(window, bytes, length);
+}
+
+static int capture_save_case(int case_index) {
+    static const uint8_t ascii_a[] = { 'A' };
+    static const uint8_t ascii_b[] = { 'B' };
+    static const uint8_t binary_line[] = { 0x80, 0x00, 0xFF };
+    static const uint8_t embedded_newlines[] = { 'A', '\r', '\n', 'B' };
+    uint8_t max_line[50];
+    zoo_text_window window;
+    save_file_driver driver;
+    save_file_capture *capture = &save_files[case_index];
+    int i, result;
+
+    memset(&window, 0, sizeof(window));
+    memset(&driver, 0, sizeof(driver));
+    memset(max_line, 'X', sizeof(max_line));
+    arena_used = 0;
+    allocation_count = 0;
+    driver.case_index = case_index;
+    driver.base.func_open_file = open_save_file;
+
+    switch (case_index) {
+    case 1:
+        append_save_line(&window, ascii_a, sizeof(ascii_a));
+        break;
+    case 2:
+        append_save_line(&window, NULL, 0);
+        append_save_line(&window, ascii_b, sizeof(ascii_b));
+        break;
+    case 3:
+        append_save_line(&window, binary_line, sizeof(binary_line));
+        break;
+    case 4:
+        append_save_line(&window, max_line, sizeof(max_line));
+        break;
+    case 5:
+        append_save_line(&window, embedded_newlines, sizeof(embedded_newlines));
+        break;
+    case 6:
+        break;
+    default:
+        break;
+    }
+
+    result = zoo_window_save_file((zoo_io_driver *) &driver, &window, save_paths[case_index]);
+    save_results[case_index] = result;
+    if (!append_save_output_byte((uint8_t) case_index) ||
+        !append_save_output_byte((uint8_t) (result ? 1 : 0)) ||
+        !append_save_output_byte((uint8_t) (capture->length & 0xFF)) ||
+        !append_save_output_byte((uint8_t) ((capture->length >> 8) & 0xFF))) {
+        zoo_window_close(&window);
+        return 1;
+    }
+    for (i = 0; i < capture->length; i++) {
+        if (!append_save_output_byte(capture->bytes[i])) {
+            zoo_window_close(&window);
+            return 2;
+        }
+    }
+    zoo_window_close(&window);
+    if (capture->overflow) return 3;
+    return 0;
+}
+
 static zoo_io_handle open_file(zoo_io_driver *base, const char *filename, zoo_io_mode mode) {
     file_driver *driver = (file_driver *) base;
     uint8_t *bytes = NULL;
@@ -239,7 +365,26 @@ int run_window_file_checks(void) {
     return 0;
 }
 
+int run_window_save_file_checks(void) {
+    int i;
+    save_output_length = 0;
+    save_path_failures = 0;
+    save_mode_failures = 0;
+    memset(save_results, 0, sizeof(save_results));
+    memset(save_files, 0, sizeof(save_files));
+    for (i = 0; i < SAVE_CASES; i++) {
+        int result = capture_save_case(i);
+        if (result != 0) return result;
+    }
+    return 0;
+}
+
 uint8_t *window_file_output_ptr(void) { return file_output; }
 int window_file_output_len(void) { return file_output_length; }
 int window_file_path_failures(void) { return file_path_failures; }
 int *window_file_open_results_ptr(void) { return file_open_results; }
+uint8_t *window_save_file_output_ptr(void) { return save_output; }
+int window_save_file_output_len(void) { return save_output_length; }
+int window_save_file_path_failures(void) { return save_path_failures; }
+int window_save_file_mode_failures(void) { return save_mode_failures; }
+int *window_save_file_results_ptr(void) { return save_results; }

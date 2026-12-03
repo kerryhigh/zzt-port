@@ -62,6 +62,7 @@ static zoo_io_handle zoo_io_open_file_posix(zoo_io_path_driver *drv, const char 
 	h.func_skip = zoo_io_file_skip;
 	h.func_tell = zoo_io_file_tell;
 	h.func_close = zoo_io_file_close;
+	h.opened = true;
 	return h;
 }
 
