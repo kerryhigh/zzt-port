@@ -27915,6 +27915,17 @@
         "python": "3.13.7"
       }
     },
-    "tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489"
+    "tree_sha": "34fce39323d900fd085e9bed1ba779ea309a8489",
+    "published_checkpoints": [
+      {
+        "local_commit": "b54e0ff9f0884a5a690526f7b3c591b8260d43b5",
+        "local_tree_sha": "4c2d3687853f99e25779ab0745578c76eb8e5904",
+        "published_commit": "fd57e318ee61cb05aa8831488a662d8c0fbfce78",
+        "published_tree_sha": "4c2d3687853f99e25779ab0745578c76eb8e5904",
+        "local_parent": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
+        "published_parent": "ffb0168e2a5bd06b6db3e0299c8cfe126563dfee",
+        "verification": "Connected GitHub integration confirmed main points to the published commit; tree matches local and parent maps to the prior checkpoint."
+      }
+    ]
   }
 }
