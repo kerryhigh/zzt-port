@@ -65,7 +65,8 @@ param(
     [switch]$BoardEdgeOnly,
     [switch]$BoardPrepareOnly,
     [switch]$BoardZeroAliasOnly,
-    [switch]$EditorAppendOnly
+    [switch]$EditorAppendOnly,
+    [switch]$EditorSetCopyOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -681,6 +682,62 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycle
     }
 }
 
+function Invoke-EditorSetCopyProbe {
+    $stagedEditorPath = Join-Path $stageSource 'EDITOR.PAS'
+    $editorSourceOriginal = [IO.File]::ReadAllText($stagedEditorPath)
+    $anchor = "`t`tEditorDrawRefresh;`r`n`t	if World.BoardCount = 0 then"
+    $anchorIndex = $editorSourceOriginal.IndexOf($anchor, [StringComparison]::Ordinal)
+    if ($anchorIndex -lt 0) {
+        throw 'Could not locate EditorLoop local initialization for the EditorSetAndCopyTile direct probe.'
+    }
+    $hook = @'
+		cursorPattern := EditorPatternCount + 1;
+		if not EditorPrepareModifyTile(30, 12) then RunError(253);
+		EditorSetAndCopyTile(30, 12, E_NORMAL, $FF);
+		Board.Stats[0].Cycle := Ord(wasModified);
+		Board.Stats[0].P1 := copiedTile.Element;
+		Board.Stats[0].P2 := copiedTile.Color;
+		Board.Stats[0].P3 := Ord(copiedHasStat);
+		Board.Stats[0].StepX := copiedX;
+		Board.Stats[0].StepY := copiedY;
+		EditorPlaceTile(32, 12);
+		Board.Stats[0].Follower := Board.Tiles[32][12].Element;
+		Board.Stats[0].Leader := Board.Tiles[32][12].Color;
+		Exit;
+
+'@
+    $stagedEditor = $editorSourceOriginal.Insert($anchorIndex, $hook)
+    [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
+    try {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDCOPY.PAS') -Destination (Join-Path $stageRoot 'EDCOPY.PAS')
+        Remove-Item -LiteralPath (Join-Path $stageRoot 'EDCOPY.OUT') -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath (Join-Path $stageBin 'EDCOPY.EXE') -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession 'EDCOPY-COMPILE' @(
+            'TPC.EXE /B /EBIN /ISRC /USRC EDCOPY.PAS > EDCOPYCM.LOG'
+        )
+        $probeExe = Join-Path $stageBin 'EDCOPY.EXE'
+        $compileLog = Join-Path $stageRoot 'EDCOPYCM.LOG'
+        if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+            [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal EditorSetAndCopyTile probe compilation failed. See $compileLog."
+        }
+        Invoke-DosboxSession 'EDCOPY-RUN' @('BIN\EDCOPY.EXE')
+        $probeOutput = Join-Path $stageRoot 'EDCOPY.OUT'
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal EditorSetAndCopyTile probe did not write EDCOPY.OUT. See $stageRoot\EDCOPY-RUN.LOG."
+        }
+        $pinnedOracle = Join-Path $PSScriptRoot 'oracle-outputs\EDCOPY.OUT'
+        $actualLines = [IO.File]::ReadAllLines($probeOutput)
+        $pinnedLines = [IO.File]::ReadAllLines($pinnedOracle)
+        if (($actualLines -join "`n") -cne ($pinnedLines -join "`n")) {
+            throw "Direct Turbo Pascal EDCOPY.OUT differs from its pinned oracle: $pinnedOracle."
+        }
+        return $probeOutput
+    } finally {
+        [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
+    }
+}
+
 if ($EditorAppendOnly) {
     # Preserve EditorAppendBoard and the real EditorLoop branch. The staged copy
     # supplies the title prompt result and exits after the original call returns.
@@ -774,6 +831,23 @@ if ($EditorAppendOnly) {
         Pop-Location
     }
     Write-Host "Focused direct-Pascal/production EditorAppendBoard comparison passed. Output: $appendOutput"
+    return
+}
+
+if ($EditorSetCopyOnly) {
+    $copyOutput = Invoke-EditorSetCopyProbe
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-editor-set-copy.js' `
+            $copyOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorSetAndCopyTile comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host "Focused direct-Pascal/production EditorSetAndCopyTile comparison passed. Output: $copyOutput"
     return
 }
 
@@ -5029,6 +5103,7 @@ Invoke-DosboxSession 'EDSTAT' @(
     'BIN\EDSTAT.EXE'
 )
 [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
+$editorSetCopyOutputPath = Invoke-EditorSetCopyProbe
 
 # Exercise the original nested EditorTransferBoard routine through the real
 # Pascal EditorLoop. The staging copy supplies menu/filename choices, releases
@@ -5153,6 +5228,7 @@ $expectedOutputs = [ordered]@{
     'EDFLDQ17.OUT' = $editorDenseExpected.ToArray()
     'EDFLDFUL.OUT' = $editorFullExpected.ToArray()
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')
+    'EDCOPY.OUT' = @('S 22 255 1 22 255 0 22 255 0', 'U 30 12')
     'EDSTAT.OUT' = @(
         'S 13 23 1 1 35 12 9 2 3 77 88 99 255 255 0 47 0 0 0 0 0 0 0',
         'D 13 23 1 2 36 12 9 2 3 77 88 99 255 255 0 47 4 0 66 13 0 90 1'
@@ -5864,6 +5940,10 @@ try {
         (Join-Path $stageRoot 'EDSTAT.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/Android editor placement-adapter comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-editor-set-copy.js' `
+        $editorSetCopyOutputPath `
+        (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorSetAndCopyTile comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-element-defs.js' `
         (Join-Path $stageRoot 'ELDEFPRB.OUT') `
         (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_element_defs.inc')

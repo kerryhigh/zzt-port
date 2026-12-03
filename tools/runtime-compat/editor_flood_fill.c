@@ -83,6 +83,7 @@ static zoo_editor_context editor_context;
 #define editor_clipboard_tile (editor_context.clipboard_tile)
 #define editor_clipboard_stat (editor_context.clipboard_stat)
 static uint8_t editor_placement_outputs[68];
+static uint8_t editor_set_copy_outputs[9];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
 static uint8_t editor_fill_snapshot[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
 
@@ -438,6 +439,46 @@ int32_t run_editor_placement_checks(void) {
 		|| pasted->data[1] != '\r' || pasted->data[2] != '\0'
 		|| pasted->data[3] != 'Z') return 10;
 	return 0;
+}
+
+int32_t run_editor_set_copy_checks(void) {
+	clear_state();
+	game.board.stats[0].x = 31;
+	game.board.stats[0].y = 12;
+	set_tile(30, 12, ZOO_E_SOLID, 0x0F);
+	set_tile(31, 12, ZOO_E_PLAYER, 0x0F);
+	set_tile(32, 12, ZOO_E_SOLID, 0x0F);
+
+	int result = editor_place_pattern_element(30, 12, ZOO_E_NORMAL, 0xFF);
+	if (result != 0) return 1;
+	result = Java_com_kerry_zzt_ZztNative_editorCopyTile(NULL, NULL, 30, 12);
+	if (result != 0) return 2;
+	result = editor_paste_tile(32, 12);
+	if (result != 0) return 3;
+
+	editor_set_copy_outputs[0] = game.board.tiles[30][12].element;
+	editor_set_copy_outputs[1] = game.board.tiles[30][12].color;
+	editor_set_copy_outputs[2] = editor_was_modified ? 1 : 0;
+	editor_set_copy_outputs[3] = editor_clipboard_tile.element;
+	editor_set_copy_outputs[4] = editor_clipboard_tile.color;
+	editor_set_copy_outputs[5] = editor_clipboard_has_stat ? 1 : 0;
+	editor_set_copy_outputs[6] = game.board.tiles[32][12].element;
+	editor_set_copy_outputs[7] = game.board.tiles[32][12].color;
+	editor_set_copy_outputs[8] = (uint8_t) game.board.stat_count;
+
+	if (!editor_clipboard_valid || editor_clipboard_has_stat
+		|| editor_clipboard_tile.element != ZOO_E_NORMAL
+		|| editor_clipboard_tile.color != 0xFF
+		|| game.board.tiles[30][12].element != ZOO_E_NORMAL
+		|| game.board.tiles[30][12].color != 0xFF
+		|| game.board.tiles[32][12].element != ZOO_E_NORMAL
+		|| game.board.tiles[32][12].color != 0xFF
+		|| !editor_was_modified || game.board.stat_count != 0) return 4;
+	return 0;
+}
+
+uint32_t editor_set_copy_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_set_copy_outputs;
 }
 
 uint32_t editor_placement_output_ptr(void) {

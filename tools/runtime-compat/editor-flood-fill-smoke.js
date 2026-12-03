@@ -25,6 +25,16 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (placement.some((value, index) => value !== expectedPlacement[index])) {
     throw new Error(`Editor placement production state differs: ${placement.join(',')}`);
   }
+  const setCopyResult = instance.exports.run_editor_set_copy_checks();
+  if (setCopyResult !== 0) {
+    throw new Error(`Editor set/copy/paste production self-check failed: ${setCopyResult}`);
+  }
+  const setCopyPointer = instance.exports.editor_set_copy_output_ptr();
+  const setCopy = Array.from(new Uint8Array(instance.exports.memory.buffer, setCopyPointer, 9));
+  const expectedSetCopy = [22, 255, 1, 22, 255, 0, 22, 255, 0];
+  if (setCopy.some((value, index) => value !== expectedSetCopy[index])) {
+    throw new Error(`Editor set/copy/paste production state differs: ${setCopy.join(',')}`);
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);
@@ -33,7 +43,7 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (appendBoardResult !== 0) {
     throw new Error('Shared editor append-board production checks failed: ' + appendBoardResult);
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, MAX_STAT refusal, shallow script aliasing, CP437 board-info updates, and appended-board source-order/validation paths.');
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, MAX_STAT refusal, shallow script aliasing, CP437 board-info updates, and appended-board source-order/validation paths.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

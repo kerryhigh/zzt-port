@@ -13696,12 +13696,20 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:187"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_place_tile",
+          "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_copy_tile",
+          "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_paste_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDCOPY.PAS",
+          "tools/runtime-compat/editor_flood_fill.c:run_editor_set_copy_checks",
+          "tools/pascal-compat/compare-editor-set-copy.js"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/EDCOPY.OUT",
+        "evidence_class": "D+DP+P",
+        "verification_result": "verified",
+        "scope_status": "shared_semantics_verified_ui_preview_excluded"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORTRANSFERBOARD",
@@ -58391,12 +58399,20 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:187"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_place_tile",
+          "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_copy_tile",
+          "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_paste_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDCOPY.PAS",
+          "tools/runtime-compat/editor_flood_fill.c:run_editor_set_copy_checks",
+          "tools/pascal-compat/compare-editor-set-copy.js"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/EDCOPY.OUT",
+        "evidence_class": "D+DP+P",
+        "verification_result": "verified",
+        "scope_status": "shared_semantics_verified_ui_preview_excluded"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORTRANSFERBOARD",
