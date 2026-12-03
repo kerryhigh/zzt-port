@@ -42,6 +42,7 @@ $boardEdgeFunction = Join-Path $buildDir 'board_edge_production.inc'
 $editorFloodWasm = Join-Path $buildDir 'editor_flood_fill.wasm'
 $editorFloodFunction = Join-Path $buildDir 'editor_flood_fill_production.inc'
 $editorPlacementFunction = Join-Path $buildDir 'editor_placement_production.inc'
+$boardCreateFunction = Join-Path $buildDir 'zoo_board_create_production.inc'
 $pascalStringHelpersFunction = Join-Path $buildDir 'zoo_pascal_string_helpers.inc'
 $statAddFunction = Join-Path $buildDir 'zoo_stat_add_production.inc'
 $transporterWasm = Join-Path $buildDir 'transporter.wasm'
@@ -82,6 +83,7 @@ $editorFloodExtractor = Join-Path $PSScriptRoot 'extract_editor_flood_fill.py'
 $editorPlacementExtractor = Join-Path $PSScriptRoot 'extract_editor_placement.py'
 $pascalStringHelpersExtractor = Join-Path $PSScriptRoot 'extract_pascal_string_helpers.py'
 $statAddExtractor = Join-Path $PSScriptRoot 'extract_stat_add.py'
+$boardCreateExtractor = Join-Path $PSScriptRoot 'extract_board_create.py'
 $boardPrepareExtractor = Join-Path $PSScriptRoot 'extract_board_prepare.py'
 $transporterExtractor = Join-Path $PSScriptRoot 'extract_transporter.py'
 $clangArgs = @(
@@ -627,7 +629,7 @@ $editorFloodArgs = @(
     '-Wl,--export=run_editor_fill_case', '-Wl,--export=editor_fill_snapshot_ptr',
     '-Wl,--export=editor_fill_tile_element', '-Wl,--export=editor_fill_tile_color',
     '-Wl,--export=run_editor_placement_checks', '-Wl,--export=editor_placement_output_ptr',
-    '-Wl,--export=run_editor_board_info_checks',
+    '-Wl,--export=run_editor_board_info_checks', '-Wl,--export=run_editor_append_board_checks',
     '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     (Join-Path $PSScriptRoot 'editor_flood_fill.c'),
@@ -646,6 +648,9 @@ if ($LASTEXITCODE -ne 0) { throw "Pascal-compatible string helper extraction fai
 & $python.Source $statAddExtractor `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $statAddFunction
 if ($LASTEXITCODE -ne 0) { throw "Production stat-add extraction failed with exit code $LASTEXITCODE." }
+& $python.Source $boardCreateExtractor `
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $boardCreateFunction
+if ($LASTEXITCODE -ne 0) { throw "Production board-create extraction failed with exit code $LASTEXITCODE." }
 & $clang @editorFloodArgs
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill harness compilation failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'run.js') $wasm $windowWasm $reloadWasm $soundWasm $oopWasm $rngWasm $playerInputWasm $spinningGunWasm $blinkWallWasm $directionSeekWasm $boardEdgeWasm $transporterWasm $soundPcmWasm $playerGlyphWasm $windowFileHintsWasm $monitorWasm $boardShootWasm $oopMovementWasm $soundTickWasm $gameClockWasm $integratedGameplayWasm

@@ -29,7 +29,11 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, MAX_STAT refusal, shallow script aliasing, and CP437 board-info updates with range and embedded-NUL refusal.');
+  const appendBoardResult = instance.exports.run_editor_append_board_checks();
+  if (appendBoardResult !== 0) {
+    throw new Error('Shared editor append-board production checks failed: ' + appendBoardResult);
+  }
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, MAX_STAT refusal, shallow script aliasing, CP437 board-info updates, and appended-board create/rollback paths.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

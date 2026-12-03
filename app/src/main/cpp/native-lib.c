@@ -505,47 +505,14 @@ Java_com_kerry_zzt_ZztNative_editorAppendBoard(JNIEnv *env, jclass clazz, jbyteA
     (void) clazz;
     if (!ready || !editor_active || board_name == NULL) return ZOO_ERROR_INVAL;
     jsize name_length = (*env)->GetArrayLength(env, board_name);
-    if (name_length < 1 || name_length > 50 || game.world.board_count >= ZOO_MAX_BOARD) {
-        return ZOO_ERROR_INVAL;
-    }
+    if (name_length < 1 || name_length > 50) return ZOO_ERROR_INVAL;
     char name[51] = {0};
     (*env)->GetByteArrayRegion(env, board_name, 0, name_length, (jbyte *) name);
     if ((*env)->ExceptionCheck(env)) return ZOO_ERROR_INVAL;
-    for (jsize i = 0; i < name_length; i++) {
-        if (name[i] == '\0') return ZOO_ERROR_INVAL;
-    }
-
-    int16_t previous_board = game.world.info.current_board;
-    int16_t previous_count = game.world.board_count;
-    int result = zoo_board_close(&game);
+    int16_t new_board = -1;
+    int result = zoo_editor_append_board(&game, (const uint8_t *) name, name_length,
+            &new_board);
     if (result != 0) return result;
-
-    int16_t new_board = (int16_t) (previous_count + 1);
-    game.world.board_count = new_board;
-    game.world.info.current_board = new_board;
-    game.world.board_data[new_board] = NULL;
-    game.world.board_len[new_board] = 0;
-    game.world.board_external[new_board] = false;
-    zoo_board_create(&game);
-    zoo_io_pstring_assign_pascal(game.board.name, sizeof(game.board.name) - 1,
-            game.board.io_name_data, &game.board.io_name_length,
-            &game.board.io_name_valid, name, (size_t) name_length);
-
-    result = zoo_board_close(&game);
-    if (result != 0) {
-        game.world.board_count = previous_count;
-        game.world.info.current_board = previous_board;
-        zoo_board_open(&game, previous_board);
-        return result;
-    }
-    result = zoo_board_open(&game, new_board);
-    if (result != 0) {
-        game.world.board_count = previous_count;
-        game.world.info.current_board = previous_board;
-        zoo_board_open(&game, previous_board);
-        return result;
-    }
-    game.error_value = 0;
     zoo_board_draw_ordered(&game);
     return new_board;
 }

@@ -90,6 +90,52 @@ int zoo_editor_update_board_info(zoo_state *state, const uint8_t *name,
     return 0;
 }
 
+int zoo_editor_append_board(zoo_state *state, const uint8_t *name,
+        int32_t name_length, int16_t *out_board_id) {
+    if (state == NULL || name == NULL || out_board_id == NULL
+            || name_length < 1 || name_length > 50
+            || state->world.board_count >= ZOO_MAX_BOARD) {
+        return ZOO_ERROR_INVAL;
+    }
+    for (int32_t i = 0; i < name_length; i++) {
+        if (name[i] == '\0') return ZOO_ERROR_INVAL;
+    }
+
+    int16_t previous_board = state->world.info.current_board;
+    int16_t previous_count = state->world.board_count;
+    int result = zoo_board_close(state);
+    if (result != 0) return result;
+
+    int16_t new_board = (int16_t) (previous_count + 1);
+    state->world.board_count = new_board;
+    state->world.info.current_board = new_board;
+    state->world.board_data[new_board] = NULL;
+    state->world.board_len[new_board] = 0;
+    state->world.board_external[new_board] = false;
+    zoo_board_create(state);
+    zoo_io_pstring_assign_pascal(state->board.name, sizeof(state->board.name) - 1,
+            state->board.io_name_data, &state->board.io_name_length,
+            &state->board.io_name_valid, (const char *) name, (size_t) name_length);
+
+    result = zoo_board_close(state);
+    if (result != 0) {
+        state->world.board_count = previous_count;
+        state->world.info.current_board = previous_board;
+        zoo_board_open(state, previous_board);
+        return result;
+    }
+    result = zoo_board_open(state, new_board);
+    if (result != 0) {
+        state->world.board_count = previous_count;
+        state->world.info.current_board = previous_board;
+        zoo_board_open(state, previous_board);
+        return result;
+    }
+    state->error_value = 0;
+    *out_board_id = new_board;
+    return 0;
+}
+
 static uint8_t zoo_editor_element_color(uint8_t element, uint8_t cursor_color) {
     uint8_t base = zoo_element_defs[element].color;
     if (base == ZOO_COLOR_CHOICE_ON_BLACK) return cursor_color;
