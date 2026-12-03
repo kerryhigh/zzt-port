@@ -55,6 +55,45 @@ bool zoo_editor_context_clipboard_has_stat(const zoo_editor_context *context) {
     return context != NULL && context->clipboard_has_stat;
 }
 
+int zoo_editor_get_board_name(const zoo_state *state, int16_t board_id,
+        bool title_screen_is_none, uint8_t out_name[51]) {
+    if (state == NULL || out_name == NULL) return ZOO_ERROR_INVAL;
+
+    if (board_id == 0 && title_screen_is_none) {
+        memset(out_name, 0, 51);
+        out_name[0] = 4;
+        memcpy(out_name + 1, "None", 4);
+        return 0;
+    }
+    if (board_id == state->world.info.current_board) {
+        const zoo_board *board = &state->board;
+        if (board->io_name_valid) {
+            out_name[0] = board->io_name_length;
+            memcpy(out_name + 1, board->io_name_data, 50);
+        } else {
+            size_t length = 0;
+            while (length < sizeof(board->name) - 1
+                    && board->name[length] != '\0') length++;
+            memset(out_name, 0, 51);
+            out_name[0] = (uint8_t) length;
+            memcpy(out_name + 1, board->name, length);
+        }
+        return 0;
+    }
+
+    if (board_id < 0 || board_id > state->world.board_count
+            || board_id > ZOO_MAX_BOARD) {
+        return ZOO_ERROR_INVAL;
+    }
+
+    if (state->world.board_data[board_id] == NULL
+            || state->world.board_len[board_id] < 51) {
+        return ZOO_ERROR_INVAL;
+    }
+    memcpy(out_name, state->world.board_data[board_id], 51);
+    return 0;
+}
+
 int zoo_editor_update_board_info(zoo_state *state, zoo_editor_context *context,
         const uint8_t *name, int32_t name_length, int max_shots, int is_dark,
         int reenter_when_zapped, int north, int south, int west, int east,

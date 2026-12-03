@@ -102,7 +102,22 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (switchBoardResult !== 0) {
     throw new Error('Shared editor switch-board production checks failed: ' + switchBoardResult);
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, Tiger parameter/default updates, Duplicator parameter/direction caching, Passage board-parameter/default caching, Scroll program-text replacement, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, and shared BoardChange same/other/invalid-positive routes.');
+  const boardNameResult = instance.exports.run_editor_get_board_name_checks();
+  if (boardNameResult !== 0) {
+    throw new Error('Shared editor board-name production checks failed: ' + boardNameResult);
+  }
+  const boardNamePointer = instance.exports.editor_board_name_output_ptr();
+  const boardName = Array.from(new Uint8Array(instance.exports.memory.buffer, boardNamePointer, 26));
+  const expectedBoardName = [
+    4, 78, 111, 110, 101,
+    6, 65, 67, 84, 73, 86, 69,
+    5, 66, 79, 65, 82, 68,
+    7, 83, 69, 86, 69, 78, 33, 33,
+  ];
+  if (boardName.some((value, index) => value !== expectedBoardName[index])) {
+    throw new Error('Shared editor board-name bytes differ: ' + boardName.join(','));
+  }
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, Tiger parameter/default updates, Duplicator parameter/direction caching, Passage board-parameter/default caching, Scroll program-text replacement, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, shared BoardChange same/other/invalid-positive routes, and board-name lookups.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

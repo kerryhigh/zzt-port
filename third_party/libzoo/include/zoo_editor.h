@@ -34,6 +34,10 @@ int zoo_editor_update_board_info(zoo_state *state, zoo_editor_context *context,
         int time_limit_sec, bool mark_modified);
 int zoo_editor_append_board(zoo_state *state, const uint8_t *name,
         int32_t name_length, int16_t *out_board_id);
+/* Return EditorGetBoardName as a Pascal short-string record: length byte plus
+   50 payload bytes. Inactive board records are copied byte-for-byte. */
+int zoo_editor_get_board_name(const zoo_state *state, int16_t board_id,
+        bool title_screen_is_none, uint8_t out_name[51]);
 int zoo_editor_clear_board(zoo_state *state);
 int zoo_editor_prepare_tile(zoo_state *state, zoo_editor_context *context,
         int16_t x, int16_t y);

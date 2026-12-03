@@ -91,6 +91,9 @@ static uint8_t editor_board_info_action_outputs[2];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
+static uint8_t editor_board_name_outputs[26];
+static uint8_t editor_board_name_record_zero[51];
+static uint8_t editor_board_name_record_two[51];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
 static uint8_t editor_fill_snapshot[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
 static bool editor_clear_capture_enabled;
@@ -796,6 +799,74 @@ int32_t run_editor_update_stat_text_checks(void) {
 
 uint32_t editor_update_stat_text_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_update_stat_text_outputs;
+}
+
+int32_t run_editor_get_board_name_checks(void) {
+	memset(&game, 0, sizeof(game));
+	memset(editor_board_name_outputs, 0, sizeof(editor_board_name_outputs));
+	game.world.board_count = 2;
+	game.world.info.current_board = 1;
+
+	game.board.io_name_valid = true;
+	game.board.io_name_length = 6;
+	memset(game.board.io_name_data, 0xC0, sizeof(game.board.io_name_data));
+	memcpy(game.board.io_name_data, "ACTIVE", 6);
+	memcpy(game.board.name, "ACTIVE", 6);
+	game.board.name[6] = '\0';
+
+	memset(editor_board_name_record_zero, 0xA0, sizeof(editor_board_name_record_zero));
+	editor_board_name_record_zero[0] = 5;
+	memcpy(editor_board_name_record_zero + 1, "BOARD", 5);
+	memset(editor_board_name_record_two, 0xD0, sizeof(editor_board_name_record_two));
+	editor_board_name_record_two[0] = 7;
+	memcpy(editor_board_name_record_two + 1, "SEVEN!!", 7);
+	game.world.board_data[0] = editor_board_name_record_zero;
+	game.world.board_len[0] = sizeof(editor_board_name_record_zero);
+	game.world.board_data[2] = editor_board_name_record_two;
+	game.world.board_len[2] = sizeof(editor_board_name_record_two);
+
+	uint8_t result_name[51];
+	size_t offset = 0;
+	int result = zoo_editor_get_board_name(&game, 0, true, result_name);
+	if (result != 0 || result_name[0] != 4
+			|| memcmp(result_name + 1, "None", 4) != 0) return 1;
+	memcpy(editor_board_name_outputs + offset, result_name, 5);
+	offset += 5;
+
+	result = zoo_editor_get_board_name(&game, 1, false, result_name);
+	if (result != 0 || result_name[0] != 6
+			|| memcmp(result_name + 1, "ACTIVE", 6) != 0) return 2;
+	memcpy(editor_board_name_outputs + offset, result_name, 7);
+	offset += 7;
+
+	result = zoo_editor_get_board_name(&game, 0, false, result_name);
+	if (result != 0 || memcmp(result_name, editor_board_name_record_zero, 51) != 0) return 3;
+	memcpy(editor_board_name_outputs + offset, result_name, result_name[0] + 1);
+	offset += result_name[0] + 1;
+
+	result = zoo_editor_get_board_name(&game, 2, false, result_name);
+	if (result != 0 || memcmp(result_name, editor_board_name_record_two, 51) != 0) return 4;
+	memcpy(editor_board_name_outputs + offset, result_name, result_name[0] + 1);
+	offset += result_name[0] + 1;
+	if (offset != sizeof(editor_board_name_outputs)) return 5;
+
+	if (zoo_editor_get_board_name(NULL, 0, false, result_name) != ZOO_ERROR_INVAL) return 6;
+	if (zoo_editor_get_board_name(&game, 0, false, NULL) != ZOO_ERROR_INVAL) return 7;
+	if (zoo_editor_get_board_name(&game, -1, false, result_name) != ZOO_ERROR_INVAL) return 8;
+	if (zoo_editor_get_board_name(&game, 3, false, result_name) != ZOO_ERROR_INVAL) return 9;
+	game.world.board_len[2] = 50;
+	if (zoo_editor_get_board_name(&game, 2, false, result_name) != ZOO_ERROR_INVAL) return 10;
+	game.world.board_len[2] = sizeof(editor_board_name_record_two);
+	game.world.board_data[2] = NULL;
+	if (zoo_editor_get_board_name(&game, 2, false, result_name) != ZOO_ERROR_INVAL) return 11;
+	game.world.info.current_board = -1;
+	if (zoo_editor_get_board_name(&game, -1, false, result_name) != 0
+			|| result_name[0] != 6 || memcmp(result_name + 1, "ACTIVE", 6) != 0) return 12;
+	return 0;
+}
+
+uint32_t editor_board_name_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_board_name_outputs;
 }
 
 uint32_t editor_placement_output_ptr(void) {

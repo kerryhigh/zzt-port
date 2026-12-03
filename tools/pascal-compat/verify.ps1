@@ -72,7 +72,8 @@ param(
     [switch]$EditorStatSettingsOnly,
     [switch]$EditorStatDirectionOnly,
     [switch]$EditorStatBoardOnly,
-    [switch]$EditorStatTextOnly
+    [switch]$EditorStatTextOnly,
+    [switch]$EditorBoardNameOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -140,6 +141,7 @@ if ($EditorStatSettingsOnly) { $stageName = 'pascal-compat-editor-stat-settings'
 if ($EditorStatDirectionOnly) { $stageName = 'pascal-compat-editor-stat-direction' }
 if ($EditorStatBoardOnly) { $stageName = 'pascal-compat-editor-stat-board' }
 if ($EditorStatTextOnly) { $stageName = 'pascal-compat-editor-stat-text' }
+if ($EditorBoardNameOnly) { $stageName = 'pascal-compat-editor-board-name' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -696,6 +698,43 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycle
     if ($process.ExitCode -ne 0) {
         throw "DOSBox-X exited with code $($process.ExitCode) in the $Name session. Review $stageRoot\$Name.LOG."
     }
+}
+
+function Invoke-EditorBoardNameProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDGNAME.PAS') -Destination (Join-Path $stageRoot 'EDGNAME.PAS')
+    Invoke-DosboxSession 'EDGNAME-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC EDGNAME.PAS > EDGNAME.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'EDGNAME.EXE'
+    $compileLog = Join-Path $stageRoot 'EDGNAME.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal EditorGetBoardName probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'EDGNAME.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('EDGNAME-RUN-A', 'EDGNAME-RUN-B')) {
+        if (Test-Path -LiteralPath $probeOutput) { Remove-Item -LiteralPath $probeOutput -Force }
+        Invoke-DosboxSession $runName @('BIN\EDGNAME.EXE') 'max'
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal EditorGetBoardName probe did not write EDGNAME.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Direct Pascal EditorGetBoardName deterministic fields changed across two fresh DOSBox-X sessions.'
+        }
+    }
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDGNAME.OUT'
+    if (-not (Test-Path -LiteralPath $pinnedOutput -PathType Leaf)) {
+        throw "Pinned direct Pascal EditorGetBoardName output is missing: $pinnedOutput"
+    }
+    if ([IO.File]::ReadAllText($probeOutput).Trim() -cne [IO.File]::ReadAllText($pinnedOutput).Trim()) {
+        throw 'Direct Pascal EditorGetBoardName output differs from the pinned oracle capture.'
+    }
+    return $probeOutput
 }
 
 function Invoke-EditorSetCopyProbe {
@@ -1385,6 +1424,24 @@ if ($EditorBoardSelectOnly) {
     $boardSelectOutput = Invoke-EditorBoardSelectProbe
     Write-Host "Focused direct-Pascal EditorLoop board-selection output: $boardSelectOutput"
     Write-Host (Get-Content -LiteralPath $boardSelectOutput -Raw).Trim()
+    return
+}
+
+if ($EditorBoardNameOnly) {
+    $boardNameOutput = Invoke-EditorBoardNameProbe
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-editor-board-name.js' `
+            $boardNameOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorGetBoardName comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host "Focused direct-Pascal EditorGetBoardName output: $boardNameOutput"
+    Write-Host (Get-Content -LiteralPath $boardNameOutput -Raw).Trim()
     return
 }
 
