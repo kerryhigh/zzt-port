@@ -32,6 +32,14 @@ if (!wasmPath) throw new Error('Usage: node text-window-edit-limits-smoke.js tex
     throw new Error(`Shared TextWindowEdit character-limit result differs: ${charLimit.join(',')}`);
   }
   console.log('Shared TextWindowEdit: 42-character insert cap and last-character overwrite behavior match the source-derived cases.');
+  const emptyEscapeResult = exports.run_text_window_edit_empty_escape_checks();
+  if (emptyEscapeResult !== 0) throw new Error(`Shared empty-window Escape check returned ${emptyEscapeResult}`);
+  const emptyEscapePointer = exports.text_window_edit_empty_escape_output_ptr();
+  const emptyEscape = Array.from(new Int16Array(exports.memory.buffer, emptyEscapePointer, 3));
+  if (emptyEscape.some((value, index) => value !== [1, 0, 0][index])) {
+    throw new Error(`Shared TextWindowEdit empty-window Escape state differs: ${emptyEscape.join(',')}`);
+  }
+  console.log('Shared TextWindowEdit: empty-window Escape creates the edit line, then returns with no lines and an inactive editor.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

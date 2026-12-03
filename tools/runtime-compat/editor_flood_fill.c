@@ -170,6 +170,7 @@ static int16_t text_window_edit_branch_outputs[9];
 static int16_t text_window_edit_branch_trace_outputs[TEXT_WINDOW_EDIT_TRACE_STEPS * TEXT_WINDOW_EDIT_TRACE_FIELDS];
 static int16_t text_window_edit_limit_outputs[14];
 static int16_t text_window_edit_char_limit_outputs[3 * 45];
+static int16_t text_window_edit_empty_escape_outputs[3];
 static uint8_t editor_board_name_outputs[26];
 static uint8_t editor_board_name_record_zero[51];
 static uint8_t editor_board_name_record_two[51];
@@ -1165,6 +1166,26 @@ int32_t run_text_window_edit_char_limit_checks(void) {
 
 uint32_t text_window_edit_char_limit_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_char_limit_outputs;
+}
+
+int32_t run_text_window_edit_empty_escape_checks(void) {
+	zoo_text_window window = {0};
+	zoo_text_window_edit_state edit = {0};
+	memset(text_window_edit_empty_escape_outputs, 0, sizeof(text_window_edit_empty_escape_outputs));
+	if (!zoo_window_edit_begin(NULL, &window, &edit, 50, 18)) return 1;
+	text_window_edit_empty_escape_outputs[0] = window.line_count;
+	if (zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_ESCAPE)) return 2;
+	text_window_edit_empty_escape_outputs[1] = window.line_count;
+	text_window_edit_empty_escape_outputs[2] = edit.active ? 1 : 0;
+	zoo_window_close(&window);
+	if (text_window_edit_empty_escape_outputs[0] != 1
+			|| text_window_edit_empty_escape_outputs[1] != 0
+			|| text_window_edit_empty_escape_outputs[2] != 0) return 3;
+	return 0;
+}
+
+uint32_t text_window_edit_empty_escape_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_empty_escape_outputs;
 }
 
 int32_t run_editor_get_board_name_checks(void) {

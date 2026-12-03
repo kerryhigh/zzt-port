@@ -110,6 +110,24 @@ begin
 	CaptureTextWindowCharLimitCase(3, 42, true, outputFile);
 	Close(outputFile);
 end;
+procedure CaptureTextWindowEmptyEscape;
+var
+	outputFile: text;
+begin
+	TextWindowInitState(textWindowLimitState);
+	TextWindowEditProbeReset;
+	InputProbeSetEditorTape(KEY_ESCAPE);
+	TextWindowEdit(textWindowLimitState);
+	TextWindowEditProbeEnabled := false;
+	Assign(outputFile, 'EDTEMPT.OUT');
+	Rewrite(outputFile);
+	with TextWindowEditProbeData[1] do
+		WriteLn(outputFile, TextWindowEditProbeCount, ' ', Key, ' ', LinePos, ' ',
+			CharPos, ' ', Ord(InsertMode), ' ', LineCount, ' ', LineLength[1], ' ',
+			textWindowLimitState.LineCount);
+	Close(outputFile);
+	TextWindowFree(textWindowLimitState);
+end;
 begin
 	VideoWriteText := QuietWrite;
 	TextWindowEditProbeEnabled := false;
@@ -129,4 +147,5 @@ begin
 	CaptureTextWindowEditKeyCheckpoints;
 	CaptureTextWindowEditLimits;
 	CaptureTextWindowCharLimits;
+	CaptureTextWindowEmptyEscape;
 end.

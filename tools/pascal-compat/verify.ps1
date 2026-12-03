@@ -1656,6 +1656,12 @@ end;
         }
         $charLimitFirstCopy = Join-Path $stageRoot 'EDTLEN-A.OUT'
         Copy-Item -LiteralPath $charLimitFirstOutput -Destination $charLimitFirstCopy -Force
+        $emptyEscapeFirstOutput = Join-Path $statStageRoot 'EDTEMPT.OUT'
+        if (-not (Test-Path -LiteralPath $emptyEscapeFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowEdit empty-window Escape probe did not write EDTEMPT.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $emptyEscapeFirstCopy = Join-Path $stageRoot 'EDTEMPT-A.OUT'
+        Copy-Item -LiteralPath $emptyEscapeFirstOutput -Destination $emptyEscapeFirstCopy -Force
         $traceFirstOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
         if (-not (Test-Path -LiteralPath $traceFirstOutput -PathType Leaf)) {
             throw "Direct Pascal TextWindowEdit key-checkpoint probe did not write EDTKEYS.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
@@ -1711,6 +1717,25 @@ end;
         }
         Copy-Item -LiteralPath $charLimitSecondOutput -Destination (Join-Path $stageRoot 'EDTLEN.OUT') -Force
         Write-Host "Direct Pascal TextWindowEdit character-limit captures repeated identically: SHA-256 $charLimitSecondHash."
+
+        $emptyEscapeSecondOutput = Join-Path $statStageRoot 'EDTEMPT.OUT'
+        if (-not (Test-Path -LiteralPath $emptyEscapeSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal TextWindowEdit empty-window Escape capture did not write EDTEMPT.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $emptyEscapeFirstHash = (Get-FileHash -LiteralPath $emptyEscapeFirstCopy -Algorithm SHA256).Hash
+        $emptyEscapeSecondHash = (Get-FileHash -LiteralPath $emptyEscapeSecondOutput -Algorithm SHA256).Hash
+        if ($emptyEscapeFirstHash -ne $emptyEscapeSecondHash) {
+            throw "Fresh DOSBox-X TextWindowEdit empty-window Escape captures differ: $emptyEscapeFirstHash versus $emptyEscapeSecondHash."
+        }
+        $emptyEscapeOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDTEMPT.OUT'
+        if (Test-Path -LiteralPath $emptyEscapeOracleOutput -PathType Leaf) {
+            $emptyEscapeOracleHash = (Get-FileHash -LiteralPath $emptyEscapeOracleOutput -Algorithm SHA256).Hash
+            if ($emptyEscapeSecondHash -ne $emptyEscapeOracleHash) {
+                throw "Direct Pascal TextWindowEdit empty-window Escape output differs from its pinned oracle: $emptyEscapeSecondHash versus $emptyEscapeOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $emptyEscapeSecondOutput -Destination (Join-Path $stageRoot 'EDTEMPT.OUT') -Force
+        Write-Host "Direct Pascal TextWindowEdit empty-window Escape captures repeated identically: SHA-256 $emptyEscapeSecondHash."
 
         $traceSecondOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
         if (-not (Test-Path -LiteralPath $traceSecondOutput -PathType Leaf)) {
@@ -1972,7 +1997,8 @@ if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnl
             & node 'tools/pascal-compat/compare-text-window-edit-limits.js' `
                 (Join-Path $stageRoot 'EDTLMAX.OUT') `
                 (Join-Path $repoRoot 'build\runtime-compatibility\text_window_edit_limits.wasm') `
-                (Join-Path $stageRoot 'EDTLEN.OUT')
+                (Join-Path $stageRoot 'EDTLEN.OUT') `
+                (Join-Path $stageRoot 'EDTEMPT.OUT')
             if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo TextWindowEdit line-limit comparison failed with exit code $LASTEXITCODE." }
         }
     } finally {

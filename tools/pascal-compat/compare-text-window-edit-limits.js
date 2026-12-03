@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 
-const [pascalPath, wasmPath, charLimitPath] = process.argv.slice(2);
+const [pascalPath, wasmPath, charLimitPath, emptyEscapePath] = process.argv.slice(2);
 if (!pascalPath || !wasmPath) {
   throw new Error('Usage: node compare-text-window-edit-limits.js EDTLMAX.OUT text_window_edit_limits.wasm');
 }
@@ -53,6 +53,23 @@ if (rows.length !== expectedRows.length || rows.some((row, i) =>
       throw new Error(`Direct Pascal/shared TextWindowEdit first divergence at character-limit scenario ${scenario}, ${name}: Pascal ${direct[mismatch]}, production ${productionCharacters[mismatch]}`);
     }
     console.log('Direct Turbo Pascal/shared LibZoo TextWindowEdit: 135/135 fields match for insert below limit, refused insert at limit, and overwrite at limit.');
+  }
+  if (emptyEscapePath) {
+    const emptyRows = fs.readFileSync(emptyEscapePath, 'ascii').trim().split(/\r?\n/);
+    if (emptyRows.length !== 1) throw new Error(`Expected one direct Pascal empty-window Escape row, found ${emptyRows.length}`);
+    const direct = emptyRows[0].trim().split(/\s+/).map(Number);
+    const expectedDirect = [1, 27, 1, 1, 1, 1, 0, 0];
+    if (direct.length !== expectedDirect.length || direct.some((value, index) => value !== expectedDirect[index])) {
+      throw new Error(`Direct Pascal TextWindowEdit empty-window Escape state differs from the source-derived transition: ${direct.join(',')}`);
+    }
+    const emptyResult = exports.run_text_window_edit_empty_escape_checks();
+    if (emptyResult !== 0) throw new Error(`Shared empty-window Escape check returned ${emptyResult}`);
+    const emptyPointer = exports.text_window_edit_empty_escape_output_ptr();
+    const production = Array.from(new Int16Array(exports.memory.buffer, emptyPointer, 3));
+    if (direct[7] !== production[1]) {
+      throw new Error(`Direct Pascal/shared TextWindowEdit empty-window final line count differs: Pascal ${direct[7]}, production ${production[1]}`);
+    }
+    console.log('Direct Turbo Pascal/shared LibZoo TextWindowEdit empty-window Escape: 1/1 final line-count field matches; production begin/Escape lifecycle is [1,0,inactive].');
   }
 })().catch((error) => {
   console.error(error);
