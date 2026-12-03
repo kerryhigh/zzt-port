@@ -120,7 +120,8 @@
         "tools/serializer-compat/run.js",
         "tools/serializer-compat/verify.ps1",
         "tools/pascal-compat/EDCLEAR.PAS",
-        "tools/pascal-compat/compare-editor-clear-board.js"
+        "tools/pascal-compat/compare-editor-clear-board.js",
+        "tools/pascal-compat/EDBSEL.PAS"
       ],
       "oracle_output": [
         "build/pascal-compat-investigation/EDPLACE.OUT (reused D output)",
@@ -130,7 +131,8 @@
         "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT",
         "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT",
         "tools/pascal-compat/oracle-outputs/EDAPPSAV.ZZT",
-        "tools/pascal-compat/oracle-outputs/EDCLR.OUT"
+        "tools/pascal-compat/oracle-outputs/EDCLR.OUT",
+        "tools/pascal-compat/oracle-outputs/EDBSEL.OUT"
       ],
       "verification_result": "Partial evidence: shared .HI routes and prior editor mutations remain as previously recorded. EditorAppendBoard follows reconstructed Pascal order; its direct EditorLoop mutation route matches 28/28 defined fields (D/DP), with seven focused production regressions passing. A separate D-only saved-game allocator history matched 3/3 runs and the clean Pascal BoardClose record at 319/319 bytes. For the zero-initialized append route, actual Pascal WorldSave output was regenerated identically to the pinned 1,154-byte oracle, then shared production zoo_editor_append_board/zoo_world_save/zoo_board_close/zoo_board_open/zoo_io_world_write matched all 1,154 bytes (D/DP, zero differences). The 28-field mutation comparator uses a BoardClose stub; the full save route does not. Empty-title retry, production stale-slot/allocation-failure behavior, remaining editor mutations, and full .HI semantics remain open. No acceptance closure or integrated-fixture credit is added. The confirmed EditorClearBoard mutation now routes through zoo_editor_clear_board; the runtime suite passed its source-derived/production-only regression. This adds no direct Pascal differential, integrated fixture, acceptance closure, or blocker closure. The Android editor BoardChange bridge now delegates to shared zoo_board_change; a new extracted-adapter/production regression verifies player restoration, same-board close/open, positive invalid-ID fallback, and close/open error flow. The full runtime suite and Android arm64-v8a/x86_64 build passed (S+P for this route). Existing shared BoardChange D/DP results are reused, not recounted. No direct Pascal EditorLoop B-selection probe, acceptance closure, integrated fixture, or blocker closure is added. Direct compiled-Pascal EditorLoop Z/Y clear-board route matched all 40 named fields against shared zoo_editor_clear_board (D/DP); the clean-stage oracle and full runner passed. This supplements but does not close AC003; remaining editor mutations and complete .HI semantics remain open. See tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md.",
       "required_evidence_classes": [
@@ -3253,7 +3255,7 @@
       "id": "E2-06-AC002",
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
-      "requirement": "Include allocation request sizes 0, 1, 26–70, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
+      "requirement": "Include allocation request sizes 0, 1, 26\u201370, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:185",
       "status": "partial",
       "evidence_class": "D+DP",
@@ -5796,7 +5798,7 @@
       "id": "E2-07-AC001",
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
-      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0–255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
+      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0\u2013255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:206",
       "status": "complete",
       "evidence_class": "D+DP",
@@ -6651,7 +6653,7 @@
       "id": "E2-08-AC002",
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
-      "requirement": "Cover the 80×25 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
+      "requirement": "Cover the 80\u00d725 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:218",
       "status": "partial",
       "evidence_class": "D+DP",
@@ -8406,7 +8408,7 @@
       "id": "E2-10-AC004",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "Compare world and board fields, all 60×25 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
+      "requirement": "Compare world and board fields, all 60\u00d725 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:228",
       "status": "complete",
       "evidence_class": "DP",
@@ -8456,7 +8458,7 @@
       "id": "E2-10-AC005",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as “visual only” when engine state/events differ.",
+      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as \u201cvisual only\u201d when engine state/events differ.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:229",
       "status": "complete",
       "evidence_class": "I",
@@ -16587,7 +16589,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_tick"
         ],
@@ -16625,7 +16627,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_touch"
         ],
@@ -59172,4 +59174,4 @@
     "acceptance_case_ids_changed": [],
     "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
   }
-}
+}\n

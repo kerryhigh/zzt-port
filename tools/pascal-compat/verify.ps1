@@ -67,7 +67,8 @@ param(
     [switch]$BoardZeroAliasOnly,
     [switch]$EditorAppendOnly,
     [switch]$EditorSetCopyOnly,
-    [switch]$EditorClearBoardOnly
+    [switch]$EditorClearBoardOnly,
+    [switch]$EditorBoardSelectOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -130,6 +131,7 @@ if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
 if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
 if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
+if ($EditorBoardSelectOnly) { $stageName = 'pascal-compat-editor-board-select' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -847,6 +849,132 @@ function Invoke-EditorClearBoardProbe {
     }
 }
 
+function Invoke-EditorBoardSelectProbe {
+    # Keep the reference source untouched. A staged key tape supplies B, DOWN,
+    # ENTER through the real InputUpdate/TextWindowSelect path, and a one-shot
+    # exit is added only after the real EditorLoop board-switch branch returns.
+    $boardStageRoot = Join-Path $stageRoot 'EDBSCLEAN'
+    $boardStageSource = Join-Path $boardStageRoot 'SRC'
+    $boardStageBin = Join-Path $boardStageRoot 'BIN'
+    if (Test-Path -LiteralPath $boardStageRoot) {
+        $resolvedBoardStage = (Resolve-Path -LiteralPath $boardStageRoot).Path
+        if (-not $resolvedBoardStage.StartsWith(($stageRoot.TrimEnd([char]92) + [string][char]92), [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Refusing to replace a board-select staging directory outside the verification stage: $resolvedBoardStage"
+        }
+        Remove-Item -LiteralPath $resolvedBoardStage -Recurse -Force
+    }
+    New-Item -ItemType Directory -Force -Path $boardStageSource, $boardStageBin | Out-Null
+    Copy-Item -Path (Join-Path (Join-Path $sourceRoot 'SRC') '*') -Destination $boardStageSource -Recurse -Force
+    Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE') -Destination $boardStageRoot
+    Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL') -Destination $boardStageRoot
+
+    $stagedEditorPath = Join-Path $boardStageSource 'EDITOR.PAS'
+    $stagedInputPath = Join-Path $boardStageSource 'INPUT.PAS'
+    $editorOriginal = [IO.File]::ReadAllText($stagedEditorPath)
+    $inputOriginal = [IO.File]::ReadAllText($stagedInputPath)
+    $editorLoopIndex = $editorOriginal.LastIndexOf('procedure EditorLoop;', [StringComparison]::Ordinal)
+    if ($editorLoopIndex -lt 0) { throw 'Could not locate staged EditorLoop for EDBSEL.' }
+    $editorHead = $editorOriginal.Substring(0, $editorLoopIndex)
+    $editorLoop = $editorOriginal.Substring($editorLoopIndex)
+    $tab = [string][char]9
+    $newline = [string][char]13 + [char]10
+    $dirtyAnchor = ($tab * 2) + 'wasModified: boolean;'
+    $exitAnchor = ($tab * 2) + 'editorExitRequested := false;'
+    $boardChangeAnchor = 'BoardChange(i);'
+    $loopExitAnchor = ($tab * 2) + 'until editorExitRequested;'
+    if (-not $editorLoop.Contains($dirtyAnchor) -or -not $editorLoop.Contains($exitAnchor) -or
+        -not $editorLoop.Contains($boardChangeAnchor) -or -not $editorLoop.Contains($loopExitAnchor)) {
+        throw 'Could not locate the EditorLoop variable, initialization, B branch, or exit anchors for EDBSEL.'
+    }
+    $editorLoop = $editorLoop.Replace($dirtyAnchor, $dirtyAnchor + $newline + ($tab * 2) + 'editorBoardSelectProbeExit: boolean;')
+    $exitIndex = $editorLoop.IndexOf($exitAnchor, [StringComparison]::Ordinal)
+    $editorLoop = $editorLoop.Insert($exitIndex + $exitAnchor.Length, $newline + ($tab * 2) + 'editorBoardSelectProbeExit := false;')
+    $boardChangeIndex = $editorLoop.IndexOf($boardChangeAnchor, [StringComparison]::Ordinal)
+    $editorLoop = $editorLoop.Insert($boardChangeIndex + $boardChangeAnchor.Length, $newline + ($tab * 7) + 'editorBoardSelectProbeExit := true;')
+    $editorLoop = $editorLoop.Replace($loopExitAnchor, ($tab * 2) + 'until editorExitRequested or editorBoardSelectProbeExit;')
+    $stagedEditor = $editorHead + $editorLoop
+
+    $interfaceAnchor = "`tprocedure InputUpdate;"
+    if (-not $inputOriginal.Contains($interfaceAnchor)) { throw 'Could not locate INPUT.PAS interface for EDBSEL key tape.' }
+    $stagedInput = $inputOriginal.Replace($interfaceAnchor,
+        $interfaceAnchor + "`r`n`tprocedure InputProbeSetEditorTape(tape: string);`r`n`tfunction InputProbeGetEditorTape: string;")
+    $bufferAnchor = "`tInputKeyBuffer: string;"
+    if (-not $stagedInput.Contains($bufferAnchor)) { throw 'Could not locate INPUT.PAS key buffer for EDBSEL.' }
+    $stagedInput = $stagedInput.Replace($bufferAnchor,
+        $bufferAnchor + "`r`n`tInputProbeEditorTape: string;`r`n`tInputProbeEditorTapeEnabled: boolean;")
+    $inputUpdateAnchor = 'procedure InputUpdate;'
+    $inputUpdateIndex = $stagedInput.LastIndexOf($inputUpdateAnchor, [StringComparison]::Ordinal)
+    if ($inputUpdateIndex -lt 0) { throw 'Could not locate implementation InputUpdate for EDBSEL.' }
+    $inputHelpers = @'
+procedure InputProbeSetEditorTape(tape: string);
+begin
+	InputProbeEditorTape := tape;
+	InputProbeEditorTapeEnabled := true;
+end;
+
+function InputProbeGetEditorTape: string;
+begin
+	InputProbeGetEditorTape := InputProbeEditorTape;
+end;
+
+'@
+    $stagedInput = $stagedInput.Insert($inputUpdateIndex, $inputHelpers)
+    $inputUpdateIndex = $stagedInput.LastIndexOf($inputUpdateAnchor, [StringComparison]::Ordinal)
+    $inputInitIndex = $stagedInput.IndexOf('function InputInitMouse: boolean;', $inputUpdateIndex, [StringComparison]::Ordinal)
+    if ($inputUpdateIndex -lt 0 -or $inputInitIndex -lt 0) { throw 'Could not bound INPUT.PAS InputUpdate for EDBSEL.' }
+    $inputUpdateText = $stagedInput.Substring($inputUpdateIndex, $inputInitIndex - $inputUpdateIndex)
+    $inputEndOffset = $inputUpdateText.LastIndexOf('end;', [StringComparison]::Ordinal)
+    if ($inputEndOffset -lt 0) { throw 'Could not locate INPUT.PAS InputUpdate end for EDBSEL.' }
+    $inputTapeHook = @'
+		if InputProbeEditorTapeEnabled then begin
+			InputDeltaX := 0;
+			InputDeltaY := 0;
+			InputShiftPressed := false;
+			if Length(InputProbeEditorTape) <> 0 then begin
+				InputKeyPressed := InputProbeEditorTape[1];
+				if Length(InputProbeEditorTape) = 1 then
+					InputProbeEditorTape := ''
+				else
+					InputProbeEditorTape := Copy(InputProbeEditorTape, 2, Length(InputProbeEditorTape) - 1);
+				case InputKeyPressed of
+					KEY_UP: InputDeltaY := -1;
+					KEY_DOWN: InputDeltaY := 1;
+					KEY_LEFT: InputDeltaX := -1;
+					KEY_RIGHT: InputDeltaX := 1;
+				end;
+			end else
+				InputKeyPressed := #0;
+		end;
+'@
+    $stagedInput = $stagedInput.Insert($inputUpdateIndex + $inputEndOffset, $inputTapeHook)
+
+    [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($stagedInputPath, $stagedInput, [Text.UTF8Encoding]::new($false))
+    try {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDBSEL.PAS') -Destination (Join-Path $boardStageRoot 'EDBSEL.PAS')
+        Write-Host 'Compiling and running direct Pascal EditorLoop board-selection probe: EDBSEL'
+        Invoke-DosboxSession 'EDBSEL' @(
+            'TPC.EXE /B /EBIN /ISRC /USRC EDBSEL.PAS > EDBSEL.LOG',
+            ('BIN' + [char]92 + 'EDBSEL.EXE')
+        ) '3000' $boardStageRoot
+        $probeExe = Join-Path $boardStageBin 'EDBSEL.EXE'
+        $compileLog = Join-Path $boardStageRoot 'EDBSEL.LOG'
+        $probeOutput = Join-Path $boardStageRoot 'EDBSEL.OUT'
+        if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal EditorLoop board-selection probe compilation failed. See $compileLog."
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal EditorLoop board-selection probe did not write EDBSEL.OUT. See $boardStageRoot\EDBSEL.LOG."
+        }
+        $stageOutput = Join-Path $stageRoot 'EDBSEL.OUT'
+        Copy-Item -LiteralPath $probeOutput -Destination $stageOutput -Force
+        return $stageOutput
+    } finally {
+        [IO.File]::WriteAllText($stagedEditorPath, $editorOriginal, [Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText($stagedInputPath, $inputOriginal, [Text.UTF8Encoding]::new($false))
+    }
+}
+
 if ($EditorAppendOnly) {
     # Preserve EditorAppendBoard and the real EditorLoop branch. The staged copy
     # supplies the title prompt result and exits after the original call returns.
@@ -976,6 +1104,13 @@ if ($EditorClearBoardOnly) {
     }
     Write-Host "Focused direct-Pascal EditorLoop clear-board output: $clearOutput"
     Write-Host (Get-Content -LiteralPath $clearOutput -Raw).Trim()
+    return
+}
+
+if ($EditorBoardSelectOnly) {
+    $boardSelectOutput = Invoke-EditorBoardSelectProbe
+    Write-Host "Focused direct-Pascal EditorLoop board-selection output: $boardSelectOutput"
+    Write-Host (Get-Content -LiteralPath $boardSelectOutput -Raw).Trim()
     return
 }
 
@@ -5410,6 +5545,7 @@ if ([IO.File]::ReadAllText($stagedEditorPath) -cne $editorSourceOriginal) {
 }
 
 $editorClearBoardOutputPath = Invoke-EditorClearBoardProbe
+$editorBoardSelectOutputPath = Invoke-EditorBoardSelectProbe
 
 $editorWrapExpected = [Collections.Generic.List[string]]::new()
 $editorWrapExpected.Add('queue-wrap filled 792 empty 0')
@@ -5448,6 +5584,7 @@ $expectedOutputs = [ordered]@{
     'EDFLDFUL.OUT' = $editorFullExpected.ToArray()
     'EDBINFO.OUT' = @('1 1 2 0')
     'EDCLR.OUT' = @('0 1 4321 0 0 30 12 1 4 31 0 0 0 0 0 0 22 14 255 0 0 0 0 0 0 0 0 0 11 101 201 45 12 102 202 46 13 103 203 47')
+    'EDBSEL.OUT' = @('1 1 4321 1 0 30 12 1 4 31 36 46 19 23 17 1 1 99 0 2 3 4 6 11 7 101 202 203 0 0 0 0')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')
     'EDCOPY.OUT' = @(
         'S 22 255 1 22 255 0 22 255 0',
@@ -7192,6 +7329,6 @@ if ($stageName -eq 'pascal-compat-verification') {
 	$playerMoveSoundProbeCount = 1
 }
 
-$directProbeCount = $probeFiles.Count + 105 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus BRDALI alias; controlled short-header BRDXFER; EDBINFO, EDCLR, fresh BINDTAIL N0, six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
+$directProbeCount = $probeFiles.Count + 106 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus BRDALI alias; controlled short-header BRDXFER; EDBINFO, EDCLR, EDBSEL, fresh BINDTAIL N0, six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including PLAYERMS, TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"
