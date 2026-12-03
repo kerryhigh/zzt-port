@@ -74,7 +74,8 @@ param(
     [switch]$EditorStatBoardOnly,
     [switch]$EditorStatTextOnly,
     [switch]$EditorBoardNameOnly,
-    [switch]$EditorSaveChangedOnly
+    [switch]$EditorSaveChangedOnly,
+    [switch]$TextWindowFileOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -143,6 +144,7 @@ if ($EditorStatDirectionOnly) { $stageName = 'pascal-compat-editor-stat-directio
 if ($EditorStatBoardOnly) { $stageName = 'pascal-compat-editor-stat-board' }
 if ($EditorStatTextOnly) { $stageName = 'pascal-compat-editor-stat-text' }
 if ($EditorBoardNameOnly) { $stageName = 'pascal-compat-editor-board-name' }
+if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -734,6 +736,109 @@ function Invoke-EditorBoardNameProbe {
     }
     if ([IO.File]::ReadAllText($probeOutput).Trim() -cne [IO.File]::ReadAllText($pinnedOutput).Trim()) {
         throw 'Direct Pascal EditorGetBoardName output differs from the pinned oracle capture.'
+    }
+    return $probeOutput
+}
+
+function Invoke-TextWindowFileProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWFILE.PAS') -Destination (Join-Path $stageRoot 'TWFILE.PAS')
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW0.HLP'), [byte[]]@())
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW1.HLP'), [Text.Encoding]::ASCII.GetBytes("A`r`n`r`nB`r`n"))
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW2.HLP'), [Text.Encoding]::ASCII.GetBytes("A`r`nB"))
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW3.HLP'), [Text.Encoding]::ASCII.GetBytes("A`nB`n"))
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW4.HLP'), [Text.Encoding]::ASCII.GetBytes(('X' * 60) + "`r`nY`r`n"))
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW5.HLP'), [byte[]]@(0x80, 0xFF, 0, 0x5A, 0x0D, 0x0A))
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW8.HLP'), [Text.Encoding]::ASCII.GetBytes("A`rB`r"))
+    [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW9.HLP'), [byte[]]@(0x58, 0x1A, 0x59, 0x0D, 0x0A))
+
+    Invoke-DosboxSession 'TWFILE-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC TWFILE.PAS > TWFILE.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'TWFILE.EXE'
+    $compileLog = Join-Path $stageRoot 'TWFILE.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal TextWindowOpenFile probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'TWFILE.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('TWFILE-RUN-A', 'TWFILE-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\TWFILE.EXE > TWRUN.LOG') 'max'
+        $runLog = Join-Path $stageRoot 'TWRUN.LOG'
+        if ((Test-Path -LiteralPath $runLog -PathType Leaf) -and
+            ([IO.File]::ReadAllText($runLog) -match 'Runtime error\s+\d+')) {
+            throw "Direct Pascal TextWindowOpenFile probe halted in ${runName}: $([IO.File]::ReadAllText($runLog).Trim())"
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowOpenFile probe did not write TWFILE.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'TextWindowOpenFile output differed across two fresh DOSBox-X sessions.'
+        }
+    }
+
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWFILE.OUT'
+    if (Test-Path -LiteralPath $pinnedOutput -PathType Leaf) {
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput))) {
+            throw 'Direct Pascal TextWindowOpenFile output differs from the pinned oracle capture.'
+        }
+    } else {
+        Write-Host "Pinned oracle not created yet; fresh direct output is at $probeOutput"
+    }
+    return $probeOutput
+}
+
+function Invoke-TextWindowMissingFileProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWMISS.PAS') -Destination (Join-Path $stageRoot 'TWMISS.PAS')
+    Invoke-DosboxSession 'TWMISS-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC TWMISS.PAS > TMCP.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'TWMISS.EXE'
+    $compileLog = Join-Path $stageRoot 'TMCP.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal missing text-file probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'TWMISS.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('TWMISS-RUN-A', 'TWMISS-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\TWMISS.EXE > TMRUN.LOG') 'max'
+        $runLog = Join-Path $stageRoot 'TMRUN.LOG'
+        if ((Test-Path -LiteralPath $runLog -PathType Leaf) -and
+            ([IO.File]::ReadAllText($runLog) -match 'Runtime error\s+\d+')) {
+            throw "Direct Pascal missing-file probe halted in ${runName}: $([IO.File]::ReadAllText($runLog).Trim())"
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal missing-file probe did not write TWMISS.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($capture.Length -ne 4 -or $capture[0] -ne 0 -or $capture[1] -ne 0 -or
+            $capture[2] -ne 103 -or $capture[3] -ne 0) {
+            throw "Missing-file Pascal state was unexpected in ${runName}: $([Convert]::ToHexString($capture))"
+        }
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Missing-file TextWindowOpenFile state differed across two fresh DOSBox-X sessions.'
+        }
+    }
+
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWMISS.OUT'
+    if (Test-Path -LiteralPath $pinnedOutput -PathType Leaf) {
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput))) {
+            throw 'Direct Pascal missing-file state differs from its pinned output.'
+        }
+    } else {
+        Write-Host "Pinned missing-file oracle not created yet; fresh direct output is at $probeOutput"
     }
     return $probeOutput
 }
@@ -1600,6 +1705,16 @@ if ($EditorSaveChangedOnly) {
     }
     Write-Host "Focused direct-Pascal EditorAskSaveChanged output: $saveChangedOutput"
     Write-Host (Get-Content -LiteralPath $saveChangedOutput -Raw).Trim()
+    return
+}
+
+if ($TextWindowFileOnly) {
+    $textWindowFileOutput = Invoke-TextWindowFileProbe
+    $textWindowMissingOutput = Invoke-TextWindowMissingFileProbe
+    Write-Host "Focused direct-Pascal TextWindowOpenFile output: $textWindowFileOutput"
+    Write-Host ([Convert]::ToHexString([IO.File]::ReadAllBytes($textWindowFileOutput)))
+    Write-Host "Focused direct-Pascal missing-file IOResult output: $textWindowMissingOutput"
+    Write-Host ([Convert]::ToHexString([IO.File]::ReadAllBytes($textWindowMissingOutput)))
     return
 }
 

@@ -34,25 +34,60 @@ char *zoo_window_line_at(zoo_text_window *window, int pos) {
 	}
 }
 
+uint8_t zoo_window_line_length_at(zoo_text_window *window, int pos) {
+	if (pos < 0 || pos >= window->line_count) return 0;
+	if (window->line_lengths != NULL) return window->line_lengths[pos];
+	return (uint8_t) strlen(window->lines[pos]);
+}
+
 char *zoo_window_line_selected(zoo_text_window *window) {
 	return zoo_window_line_at(window, window->line_pos);
 }
 
-void zoo_window_append(zoo_text_window *window, const char *text) {
+void zoo_window_append_bytes(zoo_text_window *window, const uint8_t *text, uint8_t length) {
 	char *buffer;
-	int16_t buflen = strlen(text);
-	if (buflen > ZOO_WINDOW_LINE_MAX) buflen = ZOO_WINDOW_LINE_MAX;
+	char **new_lines;
+	uint8_t *new_lengths;
+	int16_t old_count = window->line_count;
+	int16_t i;
+	if (old_count < 0) old_count = 0;
+	if (length > ZOO_WINDOW_LINE_MAX) length = ZOO_WINDOW_LINE_MAX;
+	if (text == NULL) length = 0;
+	buffer = malloc((size_t) length + 1);
+	if (buffer == NULL) return;
+	if (length > 0 && text != NULL) memcpy(buffer, text, length);
+	buffer[length] = '\0';
 
-	buffer = malloc(sizeof(char) * (buflen + 1));
-	memcpy(buffer, text, buflen);
-	buffer[buflen] = '\0';
-
-	if (window->line_count > 0) {
-		window->lines = realloc(window->lines, sizeof(char*) * (window->line_count + 1));
+	if (old_count > 0) {
+		new_lines = realloc(window->lines, sizeof(char*) * (old_count + 1));
 	} else {
-		window->lines = malloc(sizeof(char*));
+		new_lines = malloc(sizeof(char*));
 	}
-	window->lines[(window->line_count)++] = buffer;
+	if (new_lines == NULL) { free(buffer); return; }
+	window->lines = new_lines;
+	if (window->line_lengths == NULL && old_count > 0) {
+		new_lengths = malloc(sizeof(uint8_t) * old_count);
+		if (new_lengths == NULL) { free(buffer); return; }
+		for (i = 0; i < old_count; i++) {
+			new_lengths[i] = (uint8_t) strlen(window->lines[i]);
+		}
+	} else if (old_count > 0) {
+		new_lengths = realloc(window->line_lengths, sizeof(uint8_t) * (old_count + 1));
+		if (new_lengths == NULL) { free(buffer); return; }
+	} else {
+		new_lengths = malloc(sizeof(uint8_t));
+		if (new_lengths == NULL) { free(buffer); return; }
+	}
+	window->line_lengths = new_lengths;
+	window->lines[old_count] = buffer;
+	window->line_lengths[old_count] = length;
+	window->line_count = old_count + 1;
+}
+
+void zoo_window_append(zoo_text_window *window, const char *text) {
+	size_t length = strlen(text);
+	if (length > ZOO_WINDOW_LINE_MAX) length = ZOO_WINDOW_LINE_MAX;
+	zoo_window_append_bytes(window, (const uint8_t *) text, (uint8_t) length);
 }
 
 void zoo_window_append_pascal(zoo_state *state, zoo_text_window *window, const char *text) {
@@ -101,6 +136,7 @@ void zoo_window_close(zoo_text_window *window) {
 		free(window->lines[i]);
 	}
 	free(window->lines);
+	free(window->line_lengths);
 	if (window->pascal_heap_board != NULL && window->pascal_heap_line_records != NULL) {
 		for (i = window->line_count - 1; i >= 0; i--) {
 			if (i < window->pascal_heap_line_capacity
@@ -114,42 +150,72 @@ void zoo_window_close(zoo_text_window *window) {
 
 	window->line_pos = 0;
 	window->line_count = 0;
+	window->lines = NULL;
+	window->line_lengths = NULL;
 	window->pascal_heap_line_records = NULL;
 	window->pascal_heap_line_capacity = 0;
 	window->pascal_heap_board = NULL;
 }
 
 void zoo_window_append_file(zoo_text_window *window, zoo_io_handle *h) {
-	char str[ZOO_WINDOW_LINE_MAX + 1];
-	char c;
+	uint8_t str[ZOO_WINDOW_LINE_MAX];
+	uint8_t c;
 	int16_t i = 0;
+	bool line_started = false;
+	bool previous_was_cr = false;
 
 	while (h->func_read(h, (uint8_t*) &c, 1) > 0) {
-		if (c == '\x0D') {
-			str[i++] = '\0';
-			zoo_window_append(window, str);
+		if (c == '\x1A') {
+			break;
+		} else if (c == '\x0D') {
+			zoo_window_append_bytes(window, str, (uint8_t) i);
 			i = 0;
-		} else if (c != '\x0A' && i < ZOO_WINDOW_LINE_MAX) {
-			str[i++] = c;
+			line_started = false;
+			previous_was_cr = true;
+		} else if (c == '\x0A' && previous_was_cr) {
+			previous_was_cr = false;
+		} else {
+			previous_was_cr = false;
+			if (i < ZOO_WINDOW_LINE_MAX) str[i++] = c;
+			line_started = true;
 		}
 	}
 
-	str[i++] = '\0';
-	zoo_window_append(window, str);
+	if (line_started) {
+		zoo_window_append_bytes(window, str, (uint8_t) i);
+	}
 }
 
 bool zoo_window_open_file(zoo_io_driver *io, zoo_text_window *window, const char *filename) {
-	char path[ZOO_WINDOW_LINE_MAX];
+	char path[ZOO_WINDOW_LINE_MAX + 1];
 	zoo_io_handle h;
+	size_t path_len = 0;
+	bool has_extension = false;
+	size_t i;
 
-	strncpy(path, filename, sizeof(path));
-	if (strchr(filename, '.') == NULL) {
-		strncat(path, ".HLP", sizeof(path) - 1);
+	while (path_len < ZOO_WINDOW_LINE_MAX && filename[path_len] != '\0') {
+		path[path_len] = filename[path_len];
+		if (filename[path_len] == '.') has_extension = true;
+		path_len++;
 	}
+	if (!has_extension) {
+		static const char extension[] = ".HLP";
+		for (i = 0; extension[i] != '\0' && path_len < ZOO_WINDOW_LINE_MAX; i++) {
+			path[path_len++] = extension[i];
+		}
+	}
+	if (path_len > 0 && path[0] == '*') {
+		for (i = 1; i < path_len; i++) path[i - 1] = path[i];
+		path_len--;
+	}
+	for (i = 0; i < path_len; i++) {
+		if (path[i] >= 'a' && path[i] <= 'z') path[i] = (char) (path[i] - 'a' + 'A');
+	}
+	path[path_len] = '\0';
 
 	h = io->func_open_file(io, path, MODE_READ);
 	zoo_window_append_file(window, &h);
 	h.func_close(&h);
 
-	return true;
+	return window->line_count > 0;
 }

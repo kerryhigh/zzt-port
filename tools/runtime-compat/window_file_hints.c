@@ -21,6 +21,12 @@ char *zoo_window_line_at(zoo_text_window *window, int pos) {
 	return NULL;
 }
 
+uint8_t zoo_window_line_length_at(zoo_text_window *window, int pos) {
+	(void) window;
+	(void) pos;
+	return 0;
+}
+
 size_t strlen(const char *str) {
 	size_t length = 0;
 	while (str[length] != '\0') length++;

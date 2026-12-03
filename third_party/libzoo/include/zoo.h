@@ -437,6 +437,7 @@ typedef struct s_zoo_text_window {
 	int16_t line_count;
 	int16_t line_pos;
 	char **lines;
+	uint8_t *line_lengths;
 	char **pascal_heap_line_records;
 	int16_t pascal_heap_line_capacity;
 	zoo_board *pascal_heap_board;
@@ -668,8 +669,10 @@ void zoo_oop_execute(zoo_state *state, int16_t stat_id, int16_t *position, const
 // zoo_window.c
 
 char *zoo_window_line_at(zoo_text_window *window, int pos);
+uint8_t zoo_window_line_length_at(zoo_text_window *window, int pos);
 char *zoo_window_line_selected(zoo_text_window *window);
 void zoo_window_append(zoo_text_window *window, const char *text);
+void zoo_window_append_bytes(zoo_text_window *window, const uint8_t *text, uint8_t length);
 void zoo_window_append_pascal(zoo_state *state, zoo_text_window *window, const char *text);
 void zoo_window_close(zoo_text_window *window);
 

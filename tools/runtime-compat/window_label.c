@@ -65,6 +65,12 @@ char *zoo_window_line_at(zoo_text_window *window, int pos) {
     return NULL;
 }
 
+uint8_t zoo_window_line_length_at(zoo_text_window *window, int pos) {
+    if (pos < 0 || pos >= window->line_count) return 0;
+    if (window->line_lengths != NULL) return window->line_lengths[pos];
+    return (uint8_t) strlen(window->lines[pos]);
+}
+
 #define LABEL_CASES 2
 #define LABEL_EVENT_CAPACITY 8192
 static zoo_video_driver label_video;

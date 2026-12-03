@@ -18,6 +18,7 @@ New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
 $wasm = Join-Path $buildDir 'tick_exit.wasm'
 $windowWasm = Join-Path $buildDir 'window_label.wasm'
 $windowAppendWasm = Join-Path $buildDir 'window_append.wasm'
+$windowFileWasm = Join-Path $buildDir 'window_file.wasm'
 $windowCloseWasm = Join-Path $buildDir 'window_close.wasm'
 $reloadWasm = Join-Path $buildDir 'world_reload.wasm'
 $soundWasm = Join-Path $buildDir 'sound_parse.wasm'
@@ -55,6 +56,7 @@ $boardPrepareAdapterFunction = Join-Path $buildDir 'zoo_board_prepare_adapter.in
 $source = Join-Path $PSScriptRoot 'tick_exit.c'
 $windowSource = Join-Path $PSScriptRoot 'window_label.c'
 $windowAppendSource = Join-Path $PSScriptRoot 'window_append.c'
+$windowFileSource = Join-Path $PSScriptRoot 'window_file.c'
 $windowCloseSource = Join-Path $PSScriptRoot 'window_close.c'
 $windowDisplayFunction = Join-Path $buildDir 'window_display_production.inc'
 $windowDisplayExtractor = Join-Path $PSScriptRoot 'extract_window_display.py'
@@ -132,6 +134,24 @@ $windowAppendArgs = @(
 )
 & $clang @windowAppendArgs
 if ($LASTEXITCODE -ne 0) { throw "WASM window-append harness compilation failed with exit code $LASTEXITCODE." }
+$windowFileArgs = @(
+    '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+    '-ffunction-sections', '-fdata-sections',
+    '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
+    '-Wl,--no-entry', '-Wl,--export=run_window_file_checks', '-Wl,--export=window_file_output_ptr',
+    '-Wl,--export=window_file_output_len', '-Wl,--export=window_file_path_failures',
+    '-Wl,--export=window_file_open_results_ptr',
+    '-Wl,--export-memory', '-Wl,--gc-sections',
+    '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
+    $windowFileSource,
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_window.c'),
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_io.c'),
+    '-o', $windowFileWasm
+)
+& $clang @windowFileArgs
+if ($LASTEXITCODE -ne 0) { throw "WASM window-file harness compilation failed with exit code $LASTEXITCODE." }
 & python $windowDisplayExtractor $zooCoreSource $windowDisplayFunction
 if ($LASTEXITCODE -ne 0) { throw "Could not extract the production display store/restore routines (exit $LASTEXITCODE)." }
 $windowCloseArgs = @(
@@ -674,6 +694,8 @@ if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill harness compil
 if ($LASTEXITCODE -ne 0) { throw "Game tick exit checks failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'editor-flood-fill-smoke.js') $editorFloodWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill self-check failed with exit code $LASTEXITCODE." }
+& $node.Source (Join-Path $PSScriptRoot 'window-file-smoke.js') $windowFileWasm
+if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo window-file self-check failed with exit code $LASTEXITCODE." }
 $editorBoardInfoOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBINFO.OUT'
 if (Test-Path -LiteralPath $editorBoardInfoOracle -PathType Leaf) {
     & $node.Source (Join-Path $repoRoot 'tools\pascal-compat\compare-editor-board-info.js') `

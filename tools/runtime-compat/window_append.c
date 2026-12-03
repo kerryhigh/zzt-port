@@ -115,6 +115,34 @@ char *strchr(const char *text, int value) {
     }
 }
 
+int strcasecmp(const char *left, const char *right) {
+    unsigned char a, b;
+    while (*left != '\0' && *right != '\0') {
+        a = (unsigned char) *left++;
+        b = (unsigned char) *right++;
+        if (a >= 'A' && a <= 'Z') a = (unsigned char) (a - 'A' + 'a');
+        if (b >= 'A' && b <= 'Z') b = (unsigned char) (b - 'A' + 'a');
+        if (a != b) return (int) a - (int) b;
+    }
+    return (unsigned char) *left - (unsigned char) *right;
+}
+
+void qsort(void *base, size_t count, size_t size, int (*compare)(const void *, const void *)) {
+    uint8_t item[sizeof(void *)];
+    uint8_t *bytes = (uint8_t *) base;
+    size_t i, j;
+    if (size > sizeof(item)) return;
+    for (i = 1; i < count; i++) {
+        memcpy(item, bytes + i * size, size);
+        j = i;
+        while (j > 0 && compare(bytes + (j - 1) * size, item) > 0) {
+            memcpy(bytes + j * size, bytes + (j - 1) * size, size);
+            j--;
+        }
+        memcpy(bytes + j * size, item, size);
+    }
+}
+
 #include "../../third_party/libzoo/src/libzoo/zoo_window_classic.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_window.c"
 
@@ -213,6 +241,30 @@ static int run_append_case(int case_index, const char *case_name) {
     return 0;
 }
 
+static int run_append_sort_metadata_check(void) {
+    zoo_text_window window;
+    static const char *expected_lines[3] = {"A", "Middle", "Zulu"};
+    static const uint8_t expected_lengths[3] = {1, 6, 4};
+    int i, j;
+    memset(&window, 0, sizeof(window));
+    zoo_window_append(&window, "Zulu");
+    zoo_window_append(&window, "A");
+    zoo_window_append(&window, "Middle");
+    zoo_window_sort(NULL, &window);
+    for (i = 0; i < 3; i++) {
+        bool differs = zoo_window_line_length_at(&window, i) != expected_lengths[i];
+        for (j = 0; j < expected_lengths[i] && !differs; j++) {
+            if (window.lines[i][j] != expected_lines[i][j]) differs = true;
+        }
+        if (window.lines[i][expected_lengths[i]] != '\0' || differs) {
+            zoo_window_close(&window);
+            return i + 1;
+        }
+    }
+    zoo_window_close(&window);
+    return 0;
+}
+
 int run_window_append_checks(void) {
     static const char *case_names[APPEND_CASES] = {"empty", "full50", "over50", "multiple"};
     int i;
@@ -220,7 +272,7 @@ int run_window_append_checks(void) {
         int status = run_append_case(i, case_names[i]);
         if (status != 0) return status;
     }
-    return 0;
+    return run_append_sort_metadata_check();
 }
 
 int16_t *window_append_results_ptr(void) { return append_results; }

@@ -123,6 +123,7 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 	int text_x;
 	int text_color;
 	int i;
+	size_t line_length = 0;
 	bool same_line;
 	bool is_boundary, draw_arrow = false, draw_view_hint = false;
 	char *str = NULL;
@@ -142,27 +143,37 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 	text_x = 0;
 
 	str = zoo_window_line_at(window, line_pos);
+	if (str != NULL) line_length = zoo_window_line_length_at(window, line_pos);
 	if (str != NULL && !no_formatting) {
-		switch (str[0]) {
+		if (line_length > 0) switch ((uint8_t) str[0]) {
 			case '!':
-				tmp = strchr(str, ';');
-				if (tmp != NULL) str = tmp + 1;
+				for (tmp = str; (size_t) (tmp - str) < line_length && *tmp != ';'; tmp++);
+				if ((size_t) (tmp - str) >= line_length) tmp = NULL;
+				if (tmp != NULL) {
+					line_length -= (size_t) (tmp + 1 - str);
+					str = tmp + 1;
+				}
 				draw_arrow = true;
 				text_x += 5;
 				text_color = 0x1F;
 				break;
 			case ':':
-				tmp = strchr(str, ';');
-				if (tmp != NULL) str = tmp + 1;
+				for (tmp = str; (size_t) (tmp - str) < line_length && *tmp != ';'; tmp++);
+				if ((size_t) (tmp - str) >= line_length) tmp = NULL;
+				if (tmp != NULL) {
+					line_length -= (size_t) (tmp + 1 - str);
+					str = tmp + 1;
+				}
 				text_color = 0x1F;
 				break;
 			case '$':
 				str++;
+				line_length--;
 				text_color = 0x1F;
 				/* Pascal centers from the window's left edge using the full
 				 * source line length (including '$'). The common +4 inset is
 				 * already applied below, so compensate it here. */
-				text_x = ((window_width - 1 - (int) strlen(str)) / 2) - 4;
+				text_x = ((window_width - 1 - (int) line_length) / 2) - 4;
 				break;
 		}
 	} else if (str != NULL) {
@@ -180,7 +191,7 @@ static void zoo_window_draw_line(zoo_text_window *window, zoo_state *state, int1
 	if (str != NULL) {
 		if (draw_arrow)
 			state->d_video->func_write(state->d_video, window_x + 6, line_y, 0x1D, '\x10');
-		for (i = 0; i < (int) strlen(str); i++)
+		for (i = 0; i < (int) line_length; i++)
 			state->d_video->func_write(state->d_video, window_x + 4 + text_x + i,
 				line_y, text_color, (uint8_t) str[i]);
 	} else if (!draw_view_hint) {
@@ -395,7 +406,13 @@ static int zw_sort_compare(const void *line_a, const void *line_b) {
 }
 
 void zoo_window_sort(zoo_state *state, zoo_text_window *window) {
-	return qsort(window->lines, window->line_count, sizeof(char*), zw_sort_compare);
+	int16_t i;
+	qsort(window->lines, window->line_count, sizeof(char*), zw_sort_compare);
+	if (window->line_lengths != NULL) {
+		for (i = 0; i < window->line_count; i++) {
+			window->line_lengths[i] = (uint8_t) strlen(window->lines[i]);
+		}
+	}
 }
 
 void zoo_window_open(zoo_state *state, zoo_text_window *window) {
