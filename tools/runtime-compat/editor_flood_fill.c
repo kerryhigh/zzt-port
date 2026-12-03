@@ -90,6 +90,7 @@ static int32_t editor_clear_board_output[40];
 static uint8_t editor_board_info_action_outputs[2];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
+static int16_t editor_update_stat_text_outputs[6];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
 static uint8_t editor_fill_snapshot[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
 static bool editor_clear_capture_enabled;
@@ -129,6 +130,9 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 	},
 	[ZOO_E_PASSAGE] = {
 		.param_board_name = "Room thru passage?",
+	},
+	[ZOO_E_SCROLL] = {
+		.param_text_name = "Edit text of scroll",
 	},
 };
 
@@ -756,6 +760,42 @@ int32_t run_editor_update_stat_board_checks(void) {
 
 uint32_t editor_update_stat_board_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_update_stat_board_outputs;
+}
+
+int32_t run_editor_update_stat_text_checks(void) {
+	static const char source_text[] = {'O', 'L', 'D', '\r'};
+	static const uint8_t replacement[] = {'X', '\r', 'Y', '\r'};
+	static const int16_t expected[] = {0, 4, 'X', '\r', 'Y', '\r'};
+	clear_state();
+	set_tile(30, 12, ZOO_E_SCROLL, 0x0F);
+	zoo_stat source = {0};
+	source.data = (char *) source_text;
+	source.data_len = (int16_t) sizeof(source_text);
+	zoo_stat_add(&game, 30, 12, ZOO_E_SCROLL, 0x0F, 8, &source);
+	if (game.board.stat_count != 1 || game.board.stats[1].data == NULL
+			|| game.board.stats[1].data_len != (int16_t) sizeof(source_text)) return 1;
+
+	int result = zoo_editor_update_stat_text(&game, 30, 12,
+		replacement, (int32_t) sizeof(replacement));
+	int offset = 0;
+	editor_update_stat_text_outputs[offset++] = (int16_t) result;
+	editor_update_stat_text_outputs[offset++] = game.board.stats[1].data_len;
+	if (result != 0 || game.board.stats[1].data == NULL
+			|| game.board.stats[1].data_len != (int16_t) sizeof(replacement)) return 2;
+	for (int i = 0; i < (int) sizeof(replacement); i++) {
+		uint8_t value = (uint8_t) game.board.stats[1].data[i];
+		editor_update_stat_text_outputs[offset++] = value;
+		if (value != replacement[i]) return i + 3;
+	}
+	if (offset != 6) return 7;
+	for (int i = 0; i < 6; i++) {
+		if (editor_update_stat_text_outputs[i] != expected[i]) return i + 8;
+	}
+	return 0;
+}
+
+uint32_t editor_update_stat_text_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_update_stat_text_outputs;
 }
 
 uint32_t editor_placement_output_ptr(void) {

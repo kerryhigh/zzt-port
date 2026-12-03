@@ -28792,6 +28792,79 @@
       "source_tree_sha": "f46f387522b9b688f713fd4555ff90e895aa3b6c",
       "published_source_commit": "7c89c4a05115e210c33b56a7e50570d13e0ae7e5",
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md"
+    },
+    "e2_09_editor_stat_text": {
+      "id": "2026-12-03-e2-09-scroll-program-text-replacement",
+      "date": "2026-12-03",
+      "blocker": "E2-09",
+      "routine": "EditorLoop -> EditorEditStat -> EditorEditStatText -> EditorOpenEditTextWindow -> TextWindowEdit",
+      "evidence_class": "D+S+DP+P",
+      "acceptance_case_status": "partial",
+      "related_acceptance_cases": [
+        "E2-09-AC002",
+        "E2-09-AC004"
+      ],
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_codes": [
+        0
+      ],
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "production_runtime_suite_exit_code": 0,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "production_only_regression_cases": 1,
+      "unexplained_mismatches": 0,
+      "pascal_result": "4 88 13 89 13",
+      "direct_pascal_probe": "tools/pascal-compat/EDTEXT.PAS",
+      "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+      "pascal_source_hashes": {
+        "EDITOR.PAS": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+        "TXTWIND.PAS": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a",
+        "INPUT.PAS": "7b36ff4a6c3f607db86bef210a7ed8a924b25fafa3acb13c5553702ce933bcea",
+        "ELEMENTS.PAS": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71"
+      },
+      "pascal_probe_sha256": "59261b01693d384c288741a21dcba7b5f4f445488d5036ea1e6f5f3d37931fdd",
+      "pascal_staging_verifier": "tools/pascal-compat/verify.ps1",
+      "pascal_staging_verifier_sha256": "d5c24a421b3878e81ed6cb0822e25b6cb05d8d7aef9118b6c410c35abeebb9ab",
+      "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDTEXT.OUT",
+      "oracle_output_bytes": 15,
+      "oracle_output_sha256": "84ef23c40b8d3dacda23ca3ac6d842794ea9908fd4df34cb095b9b239715a439",
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat_text",
+      "production_comparator": "tools/pascal-compat/compare-editor-stat-text.js",
+      "production_comparator_sha256": "14ab22c6bedf414a762b965da4485872209d2a19f3705adf6f3e319dbb61d398",
+      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_update_stat_text_checks",
+      "production_runtime_suite": "tools/runtime-compat/verify.ps1",
+      "production_capture_sha256": "cb31334dbc90e3998101f006f2c7e04f7272ace7d1ed0f1d940538504e70ebc9",
+      "production_smoke_sha256": "7e1bb0da65ab1b5b2f178d1d681c2f4a02de3e5a3dfd79d3c242e30619a63ab8",
+      "production_runtime_verifier_sha256": "faa6861d50ec756d812f152cc9269bb35674fead8c6d90a0b5d4c69d372e8feb",
+      "direct_only_interventions": "A temporary verification staging copy supplies the deterministic editor key tape, controlled Scroll board/stat setup, TextWindowInit dimensions matching normal ZZT bootstrap, and output capture after the original EditorEditStat returns. The compiled Pascal gameplay routines and editor mutation semantics are unchanged.",
+      "verification_limit": "One Scroll text replacement route only. Cursor/edit variants, escape/cancel preservation, longer text and limits, malformed states, other stat types, remaining editor mutations, and integrated editor/gameplay remain unverified. No acceptance closure, clean-suite, E2-10 fixture, or blocker closure.",
+      "source_revision": "9dcc34724fdf75c2366176928bda4475c66ba513",
+      "source_tree_sha": "f7efb91a21e8ecc43ebe498b751499d99736d2be",
+      "source_revision_note": "Focused probe, comparator, production regression and runner changes were present in the working tree when tested; they are captured by this checkpoint. The recorded revision/tree identify the clean base immediately before those focused changes. The reference Pascal gameplay source and shared production engine implementation were not modified.",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_file_version": "2022.09.0; executable SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md",
+      "acceptance_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "source_revision_note_after_publish": "Publication metadata will be linked in a later documentation checkpoint after GitHub integration verification."
     }
   }
 }

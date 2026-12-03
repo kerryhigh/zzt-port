@@ -442,6 +442,13 @@ Total unclassified source inventory entries: **746**; explicitly excluded: **98*
 - Scope: one existing-board selection route only. Selector drawing and physical key handling are excluded; the selected state mutation maps to shared `zoo_editor_update_stat`. E2-09-AC002 and AC004 remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.
 - Tested source `703531702649ab9105466166021bf0dfd19f8093` (tree `f46f387522b9b688f713fd4555ff90e895aa3b6c`); published code checkpoint [`7c89c4a05115e210c33b56a7e50570d13e0ae7e5`](https://github.com/kerryhigh/zzt-port/commit/7c89c4a05115e210c33b56a7e50570d13e0ae7e5). Evidence: [`tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md`](tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md).
 
+### Supplemental E2-09 Scroll program-text differential
+
+- Direct compiled-Pascal output repeated identically in 2/2 fresh sessions; 1/1 production comparison matched 5/5 length/byte fields. Captured Pascal row: `4 88 13 89 13`. Focused runtime suite exit: 0.
+- Scope: one Scroll text-replacement path through the original nested editor routines and shared `zoo_editor_update_stat_text`. E2-09-AC002 and AC004 remain partial; no clean-suite, integrated-fixture, acceptance-closure, or blocker-closure credit.
+- Tested from local revision `9dcc34724fdf75c2366176928bda4475c66ba513` (tree `f7efb91a21e8ecc43ebe498b751499d99736d2be`). Evidence: [`tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md`](tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md).
+- The focused checkpoint is pending publication through the connected GitHub integration.
+
 ### Supplemental E2-10-F08 restore replay revalidation
 
 - Focused direct-Pascal/production replay: 17 checkpoints and 58328 state fields; 1 logical sounds / 66 sound fields; 6006 ordered cell writes / 24024 event fields. Result: differential exit 0; runtime suite exit 0; generated SAV 896 stable bytes and round-trip 1562 preserved bytes matched.

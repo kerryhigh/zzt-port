@@ -76,6 +76,16 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (boardStat.some((value, index) => value !== expectedBoardStat[index])) {
     throw new Error('Editor Passage stat/default state differs: ' + boardStat.join(','));
   }
+  const statTextResult = instance.exports.run_editor_update_stat_text_checks();
+  if (statTextResult !== 0) {
+    throw new Error('Shared LibZoo Scroll program-text update checks failed: ' + statTextResult);
+  }
+  const statTextPointer = instance.exports.editor_update_stat_text_output_ptr();
+  const statText = Array.from(new Int16Array(instance.exports.memory.buffer, statTextPointer, 6));
+  const expectedStatText = [0, 4, 88, 13, 89, 13];
+  if (statText.some((value, index) => value !== expectedStatText[index])) {
+    throw new Error('Editor Scroll program-text bytes differ: ' + statText.join(','));
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);
@@ -92,7 +102,7 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (switchBoardResult !== 0) {
     throw new Error('Shared editor switch-board production checks failed: ' + switchBoardResult);
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, Tiger parameter/default updates, Duplicator parameter/direction caching, Passage board-parameter/default caching, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, and shared BoardChange same/other/invalid-positive routes.');
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, Tiger parameter/default updates, Duplicator parameter/direction caching, Passage board-parameter/default caching, Scroll program-text replacement, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, and shared BoardChange same/other/invalid-positive routes.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

@@ -878,6 +878,21 @@ def main() -> None:
             f"- Scope: one existing-board selection route only. Selector drawing and physical key handling are excluded; the selected state mutation maps to shared `zoo_editor_update_stat`. E2-09-AC002 and AC004 remain partial; no clean-suite, integrated-fixture, or blocker-closure credit.",
             f"- Tested source `{editor_stat_board.get('source_revision', 'not recorded')}` (tree `{editor_stat_board.get('source_tree_sha', 'not recorded')}`); published code checkpoint [`{editor_stat_board.get('published_source_commit', editor_stat_board.get('published_revision', 'not recorded'))}`](https://github.com/kerryhigh/zzt-port/commit/{editor_stat_board.get('published_source_commit', editor_stat_board.get('published_revision', 'not recorded'))}). Evidence: [`{editor_stat_board.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md).",
         ])
+    editor_stat_text = runner.get("e2_09_editor_stat_text", {})
+    if editor_stat_text:
+        lines.extend([
+            "",
+            "### Supplemental E2-09 Scroll program-text differential",
+            "",
+            f"- Direct compiled-Pascal output repeated identically in {editor_stat_text.get('direct_pascal_sessions_passed', 'not recorded')}/{editor_stat_text.get('direct_pascal_sessions', 'not recorded')} fresh sessions; {editor_stat_text.get('differential_comparisons_passed', 'not recorded')}/{editor_stat_text.get('direct_differential_comparisons', 'not recorded')} production comparison matched {editor_stat_text.get('fields_matched', 'not recorded')}/{editor_stat_text.get('fields_total', 'not recorded')} length/byte fields. Captured Pascal row: `{editor_stat_text.get('pascal_result', 'not recorded')}`. Focused runtime suite exit: {editor_stat_text.get('production_runtime_suite_exit_code', 'not recorded')}.",
+            f"- Scope: one Scroll text-replacement path through the original nested editor routines and shared `zoo_editor_update_stat_text`. E2-09-AC002 and AC004 remain partial; no clean-suite, integrated-fixture, acceptance-closure, or blocker-closure credit.",
+            f"- Tested from local revision `{editor_stat_text.get('source_revision', 'not recorded')}` (tree `{editor_stat_text.get('source_tree_sha', 'not recorded')}`). Evidence: [`{editor_stat_text.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md).",
+        ])
+        published_stat_text = editor_stat_text.get("published_source_commit", editor_stat_text.get("published_revision"))
+        if published_stat_text:
+            lines.append(f"- Published code checkpoint: [`{published_stat_text}`](https://github.com/kerryhigh/zzt-port/commit/{published_stat_text}).")
+        else:
+            lines.append("- The focused checkpoint is pending publication through the connected GitHub integration.")
     f08_followup = runner.get("e2_10_f08_followup", {})
     if f08_followup:
         lines.extend([
