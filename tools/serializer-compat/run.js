@@ -13,6 +13,9 @@ const pascalMissingTrailingBoardOutputPath = missingTrailingOption >= 0 ? proces
 const missingTrailingOpenOption = process.argv.indexOf('--pascal-missing-trailing-open');
 const pascalMissingTrailingOpenOutputPath = missingTrailingOpenOption >= 0 ? process.argv[missingTrailingOpenOption + 1] : null;
 const pascalMissingTrailingOpenFixturePath = missingTrailingOpenOption >= 0 ? process.argv[missingTrailingOpenOption + 2] : null;
+const editorAppendSaveOption = process.argv.indexOf('--pascal-editor-append-save');
+const pascalEditorAppendSaveOutputPath = editorAppendSaveOption >= 0 ? process.argv[editorAppendSaveOption + 1] : null;
+const pascalEditorAppendSaveFixturePath = editorAppendSaveOption >= 0 ? process.argv[editorAppendSaveOption + 2] : null;
 if (shortLengthOption >= 0 && (!pascalShortLengthOutputPath || !pascalShortLengthFixturePath)) {
   throw new Error('Usage: run.js <world_roundtrip.wasm> [--pascal-short-length SHORTLEN.OUT PARTLEN.ZZT] [--pascal-short-payload SHORTRD.OUT PARTIAL.ZZT] [--pascal-missing-trailing FULLLOAD.OUT FULLFILE.ZZT FULLBORD.BIN]');
 }
@@ -24,6 +27,9 @@ if (missingTrailingOption >= 0 && (!pascalMissingTrailingOutputPath || !pascalMi
 }
 if (missingTrailingOpenOption >= 0 && (!pascalMissingTrailingOpenOutputPath || !pascalMissingTrailingOpenFixturePath)) {
   throw new Error('Usage: run.js <world_roundtrip.wasm> [--pascal-missing-trailing-open OPEN.DON FULLFILE.ZZT]');
+}
+if (editorAppendSaveOption >= 0 && (!pascalEditorAppendSaveOutputPath || !pascalEditorAppendSaveFixturePath)) {
+  throw new Error('Usage: run.js <world_roundtrip.wasm> [--pascal-editor-append-save EDAPPSAV.ZZT PINNED_EDAPPSAV.ZZT]');
 }
 function parseBoard(bytes, start) {
   let p = start + 51, cells = 0;
@@ -41,7 +47,7 @@ function parseBoard(bytes, start) {
   const { memory, input_ptr, output_ptr, output_len, run_roundtrip, run_signed_serialization_codec, run_game_save_roundtrip, run_world_read, run_world_read_preserves_tail, run_world_read_title_only, run_world_load_missing_trailing, run_world_load_partial_length, run_world_load_short_payload, run_world_load_unsigned_board_length, run_flag_save_roundtrip, run_repeated_pstring_assignment_roundtrip, run_pstring_matches_pascal_checks, run_world_reset_string_roundtrip,
     run_world_load_missing_trailing_open, run_board_roundtrip, run_zero_count_rle, run_final_rle_overrun, run_board_rle_writer_boundary,
     run_editor_brd_roundtrip, run_editor_brd_record_roundtrip, run_editor_brd_zero_count_rle,
-    run_editor_brd_reject_truncated, run_shared_stat_data_alias } = instance.exports;
+    run_editor_brd_reject_truncated, run_shared_stat_data_alias, run_editor_append_worldsave } = instance.exports;
   function roundTrip(input, expected, label, log = true) {
     new Uint8Array(memory.buffer, input_ptr(), input.length).set(input);
     const rc = run_roundtrip(input.length);
@@ -52,6 +58,29 @@ function parseBoard(bytes, start) {
       throw new Error(`${label}: mismatch at ${at}; input=${input.length} expected=${expected.length} output=${output.length}`);
     }
     if (log) console.log(`${label}: ${output.length} bytes match`);
+  }
+  if (pascalEditorAppendSaveOutputPath) {
+    const pascalSave = fs.readFileSync(path.resolve(pascalEditorAppendSaveOutputPath));
+    const pinnedPascalSave = fs.readFileSync(path.resolve(pascalEditorAppendSaveFixturePath));
+    if (!pascalSave.equals(pinnedPascalSave)) {
+      let at = 0;
+      while (at < Math.min(pascalSave.length, pinnedPascalSave.length)
+          && pascalSave[at] === pinnedPascalSave[at]) at++;
+      throw new Error(`Regenerated Pascal EditorAppendBoard .ZZT differs from the pinned oracle at byte ${at}; regenerated=${pascalSave.length}, pinned=${pinnedPascalSave.length}.`);
+    }
+    console.log(`Regenerated Pascal EditorAppendBoard .ZZT matches the pinned direct-oracle fixture (${pascalSave.length} bytes).`);
+    const saveResult = run_editor_append_worldsave();
+    if (saveResult !== 0) throw new Error(`Production EditorAppendBoard/WorldSave returned ${saveResult}`);
+    const productionSave = Buffer.from(new Uint8Array(memory.buffer, output_ptr(), output_len()).slice());
+    let firstDifference = 0;
+    while (firstDifference < Math.min(pascalSave.length, productionSave.length)
+        && pascalSave[firstDifference] === productionSave[firstDifference]) firstDifference++;
+    if (pascalSave.length !== productionSave.length || firstDifference !== pascalSave.length) {
+      const start = Math.max(0, firstDifference - 8);
+      const end = Math.min(Math.max(pascalSave.length, productionSave.length), firstDifference + 9);
+      throw new Error(`Direct Pascal/production EditorAppendBoard .ZZT save mismatch at byte ${firstDifference}; lengths Pascal=${pascalSave.length}, production=${productionSave.length}; context Pascal=${pascalSave.subarray(start, end).toString('hex')}, production=${productionSave.subarray(start, end).toString('hex')}.`);
+    }
+    console.log(`Direct Pascal/production EditorAppendBoard/BoardClose/WorldSave .ZZT bytes match exactly (${pascalSave.length} bytes).`);
   }
   const signedCodecResult = run_signed_serialization_codec();
   if (signedCodecResult !== 0) throw new Error(`Signed Pascal serialization codec returned ${signedCodecResult}`);

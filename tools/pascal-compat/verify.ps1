@@ -720,6 +720,11 @@ if ($EditorAppendOnly) {
         (Get-Item -LiteralPath $cleanCloseOutput).Length -eq 0) {
         throw "Direct Pascal clean append BoardClose control did not write EDAPCLOS.OUT. See $stageRoot\EDAPPEND-RUN.LOG."
     }
+    $appendSaveOutput = Join-Path $stageRoot 'EDAPPSAV.ZZT'
+    if (-not (Test-Path -LiteralPath $appendSaveOutput -PathType Leaf) -or
+        (Get-Item -LiteralPath $appendSaveOutput).Length -lt 514) {
+        throw "Direct Pascal EditorAppendBoard WorldSave did not write a complete EDAPPSAV.ZZT file. See $stageRoot\EDAPPEND-RUN.LOG."
+    }
 
     # Reuse the real EditorLoop and BoardClose routines after WorldUnload ->
     # WorldCreate leaves a freed higher-board descriptor in Pascal's array.
@@ -763,6 +768,8 @@ if ($EditorAppendOnly) {
             (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPHIST.OUT') `
             (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPCLOS.OUT')
         if ($LASTEXITCODE -ne 0) { throw "Direct Pascal append allocator-history comparison failed with exit code $LASTEXITCODE." }
+        & (Join-Path $repoRoot 'tools\serializer-compat\verify.ps1') -PascalEditorAppendSaveOutput $appendSaveOutput
+        if ($LASTEXITCODE -ne 0) { throw "Pascal/production EditorAppendBoard full .ZZT save comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }

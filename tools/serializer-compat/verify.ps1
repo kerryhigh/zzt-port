@@ -7,7 +7,8 @@ param(
     [string]$PascalMissingTrailingFixture,
     [string]$PascalMissingTrailingBoardOutput,
     [string]$PascalMissingTrailingOpenOutput,
-    [string]$PascalMissingTrailingOpenFixture
+    [string]$PascalMissingTrailingOpenFixture,
+    [string]$PascalEditorAppendSaveOutput
 )
 
 $ErrorActionPreference = 'Stop'
@@ -46,13 +47,14 @@ $wasm = Join-Path $buildDir 'world_roundtrip.wasm'
 $source = Join-Path $PSScriptRoot 'world_roundtrip.c'
 $clangArgs = @(
     '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+    '-DZOO_CONFIG_ENABLE_EDITOR_CONSTANTS',
     '-ffunction-sections', '-fdata-sections',
     '-I', (Join-Path $PSScriptRoot 'include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-I', $buildDir,
     '-Wl,--no-entry', '-Wl,--export=input_ptr', '-Wl,--export=output_ptr', '-Wl,--export=output_len',
-    '-Wl,--export=run_roundtrip', '-Wl,--export=run_zero_length_board_reopen_alias', '-Wl,--export=run_signed_serialization_codec', '-Wl,--export=run_pascal_boardclose_worldsave', '-Wl,--export=run_game_save_roundtrip', '-Wl,--export=run_world_signed_field_read', '-Wl,--export=run_game_signed_world_save', '-Wl,--export=run_world_read', '-Wl,--export=run_world_load_sav_header_prefix', '-Wl,--export=run_world_read_preserves_tail', '-Wl,--export=run_world_read_title_only', '-Wl,--export=run_world_load_missing_trailing', '-Wl,--export=run_world_load_missing_trailing_open', '-Wl,--export=run_world_load_partial_length', '-Wl,--export=run_world_load_short_payload', '-Wl,--export=run_world_load_unsigned_board_length', '-Wl,--export=run_flag_save_roundtrip', '-Wl,--export=run_repeated_pstring_assignment_roundtrip', '-Wl,--export=run_pstring_matches_pascal_checks', '-Wl,--export=run_world_reset_string_roundtrip', '-Wl,--export=run_board_roundtrip',
+    '-Wl,--export=run_roundtrip', '-Wl,--export=run_zero_length_board_reopen_alias', '-Wl,--export=run_signed_serialization_codec', '-Wl,--export=run_pascal_boardclose_worldsave', '-Wl,--export=run_game_save_roundtrip', '-Wl,--export=run_editor_append_worldsave', '-Wl,--export=run_world_signed_field_read', '-Wl,--export=run_game_signed_world_save', '-Wl,--export=run_world_read', '-Wl,--export=run_world_load_sav_header_prefix', '-Wl,--export=run_world_read_preserves_tail', '-Wl,--export=run_world_read_title_only', '-Wl,--export=run_world_load_missing_trailing', '-Wl,--export=run_world_load_missing_trailing_open', '-Wl,--export=run_world_load_partial_length', '-Wl,--export=run_world_load_short_payload', '-Wl,--export=run_world_load_unsigned_board_length', '-Wl,--export=run_flag_save_roundtrip', '-Wl,--export=run_repeated_pstring_assignment_roundtrip', '-Wl,--export=run_pstring_matches_pascal_checks', '-Wl,--export=run_world_reset_string_roundtrip', '-Wl,--export=run_board_roundtrip',
     '-Wl,--export=run_zero_count_rle', '-Wl,--export=run_final_rle_overrun', '-Wl,--export=run_board_rle_count',
     '-Wl,--export=run_board_rle_writer_boundary',
     '-Wl,--export=run_editor_brd_roundtrip', '-Wl,--export=run_editor_brd_record_roundtrip', '-Wl,--export=run_editor_brd_chained_alias_topology',
@@ -108,6 +110,16 @@ if ($PascalMissingTrailingOpenOutput -or $PascalMissingTrailingOpenFixture) {
         }
     }
     $runArgs += @('--pascal-missing-trailing-open', $PascalMissingTrailingOpenOutput, $PascalMissingTrailingOpenFixture)
+}
+if ($PascalEditorAppendSaveOutput) {
+    if (-not (Test-Path -LiteralPath $PascalEditorAppendSaveOutput -PathType Leaf)) {
+        throw "Pascal EditorAppendBoard .ZZT save output is missing: $PascalEditorAppendSaveOutput"
+    }
+    $pinnedPascalEditorAppendSave = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPPSAV.ZZT'
+    if (-not (Test-Path -LiteralPath $pinnedPascalEditorAppendSave -PathType Leaf)) {
+        throw "Pinned Pascal EditorAppendBoard .ZZT oracle fixture is missing: $pinnedPascalEditorAppendSave"
+    }
+    $runArgs += @('--pascal-editor-append-save', $PascalEditorAppendSaveOutput, $pinnedPascalEditorAppendSave)
 }
 & $node.Source (Join-Path $PSScriptRoot 'run.js') @runArgs
 if ($LASTEXITCODE -ne 0) { throw "Serializer compatibility checks failed with exit code $LASTEXITCODE." }

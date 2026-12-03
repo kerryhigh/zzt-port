@@ -5,6 +5,7 @@
 #include "../../third_party/libzoo/src/libzoo/zoo_io.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_oop.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_editor_brd.c"
+#include "../../third_party/libzoo/src/libzoo/zoo_editor.c"
 #define FIXTURE_CAP 131072
 #define HEAP_CAP 2097152
 static uint8_t input_data[FIXTURE_CAP];
@@ -228,6 +229,31 @@ int run_game_save_roundtrip(uint32_t input_len) {
     ret = zoo_world_save(&state, &out_handle);
     if (ret != 0) return ret;
     output_size = (size_t)out_handle.func_tell(&out_handle);
+    return 0;
+}
+
+int run_editor_append_worldsave(void) {
+    static const uint8_t board_name[3] = {'N', 'E', 'W'};
+    zoo_io_handle out_handle;
+    int16_t new_board = -1;
+    int ret;
+
+    heap_used = 0;
+    output_size = 0;
+    memset(&state, 0, sizeof(state));
+    memset(output_data, 0, sizeof(output_data));
+
+    zoo_world_create(&state);
+    ret = zoo_editor_append_board(&state, board_name, sizeof(board_name), &new_board);
+    if (ret != 0) return ret;
+    if (new_board != 1 || state.world.board_count != 1
+            || state.world.info.current_board != 1 || state.world.board_len[1] != 0
+            || state.world.board_data[1] != NULL) return -110;
+
+    out_handle = zoo_io_open_file_mem(output_data, FIXTURE_CAP, true);
+    ret = zoo_world_save(&state, &out_handle);
+    if (ret != 0) return ret;
+    output_size = (size_t) out_handle.func_tell(&out_handle);
     return 0;
 }
 

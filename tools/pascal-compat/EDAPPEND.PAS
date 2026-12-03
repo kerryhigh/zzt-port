@@ -39,7 +39,10 @@ begin
 		Length(Board.Info.Message), ' ', Board.Tiles[0][0].Element);
 	Close(output);
 
-	{ Clean descriptor control: serialize the freshly-appended board too. }
+	{ Exercise the real Pascal BoardClose/WorldSave/BoardOpen save path. }
+	WorldSave('EDAPPSAV', '.ZZT');
+
+	{ Clean descriptor control after WorldSave has reopened the active board. }
 	BoardClose;
 	Assign(output, 'EDAPCLOS.OUT');
 	Rewrite(output);
@@ -55,4 +58,5 @@ begin
 	end;
 	WriteLn(output);
 	Close(output);
+
 end.
