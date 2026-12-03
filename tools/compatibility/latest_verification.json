@@ -23942,6 +23942,11 @@
         "date": "2026-12-03",
         "summary": "E2-09 Passage P3 existing-board selection: four fresh compiled-Pascal sessions repeated the pinned capture; two direct comparisons matched 20/20 field observations; the shared production regression passed in four runtime-suite executions. One selected route only; AC002/AC004 remain partial and no clean-suite, integrated, acceptance, or blocker-closure credit is added.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md"
+      },
+      {
+        "date": "2026-12-03",
+        "summary": "E2-09 Scroll program-text replacement: two fresh compiled-Pascal sessions repeated the capture; one direct production comparison matched all five length/byte fields; the focused runtime suite passed. One edit route only; AC002/AC004 remain partial and no clean-suite, integrated-fixture, acceptance, or blocker closure is added.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -28774,24 +28779,24 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-03-e2-09-passage-existing-board-selection",
+      "id": "2026-12-03-e2-09-scroll-program-text-replacement",
       "date": "2026-12-03",
       "blocker": "E2-09",
       "cases_matched": 1,
       "cases_total": 1,
-      "fields_matched": 20,
-      "fields_total": 20,
-      "direct_pascal_sessions": 4,
-      "direct_pascal_sessions_passed": 4,
-      "direct_differential_comparisons": 2,
-      "differential_comparisons_passed": 2,
-      "runtime_suite_runs": 4,
-      "runtime_suite_runs_passed": 4,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
       "unexplained_mismatches": 0,
-      "source_revision": "703531702649ab9105466166021bf0dfd19f8093",
-      "source_tree_sha": "f46f387522b9b688f713fd4555ff90e895aa3b6c",
-      "published_source_commit": "7c89c4a05115e210c33b56a7e50570d13e0ae7e5",
-      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md"
+      "source_revision": "69c79673b782b7d3f081eb2f6c05961a0dbd9e25",
+      "source_tree_sha": "d503698553b63b54bc7725059d0fa80cdd028b77",
+      "published_source_commit": "29ee70946aa30b494ea9a46186c648fdf3429c1c",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md"
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -28849,9 +28854,9 @@
       "production_runtime_verifier_sha256": "faa6861d50ec756d812f152cc9269bb35674fead8c6d90a0b5d4c69d372e8feb",
       "direct_only_interventions": "A temporary verification staging copy supplies the deterministic editor key tape, controlled Scroll board/stat setup, TextWindowInit dimensions matching normal ZZT bootstrap, and output capture after the original EditorEditStat returns. The compiled Pascal gameplay routines and editor mutation semantics are unchanged.",
       "verification_limit": "One Scroll text replacement route only. Cursor/edit variants, escape/cancel preservation, longer text and limits, malformed states, other stat types, remaining editor mutations, and integrated editor/gameplay remain unverified. No acceptance closure, clean-suite, E2-10 fixture, or blocker closure.",
-      "source_revision": "9dcc34724fdf75c2366176928bda4475c66ba513",
-      "source_tree_sha": "f7efb91a21e8ecc43ebe498b751499d99736d2be",
-      "source_revision_note": "Focused probe, comparator, production regression and runner changes were present in the working tree when tested; they are captured by this checkpoint. The recorded revision/tree identify the clean base immediately before those focused changes. The reference Pascal gameplay source and shared production engine implementation were not modified.",
+      "source_revision": "69c79673b782b7d3f081eb2f6c05961a0dbd9e25",
+      "source_tree_sha": "d503698553b63b54bc7725059d0fa80cdd028b77",
+      "source_revision_note": "The focused command ran with the same probe, comparator, production regression, and runner contents committed in the local source checkpoint. The evidence and progress text were added after the test and do not change its inputs. Reconstructed Pascal gameplay source and shared LibZoo engine source were unchanged.",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
       "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
       "toolchain": {
@@ -28864,7 +28869,11 @@
       "acceptance_ids_changed": [],
       "integrated_fixture_credit": 0,
       "release_blockers_closed": 0,
-      "source_revision_note_after_publish": "Publication metadata will be linked in a later documentation checkpoint after GitHub integration verification."
+      "source_parent": "9dcc34724fdf75c2366176928bda4475c66ba513",
+      "published_revision": "29ee70946aa30b494ea9a46186c648fdf3429c1c",
+      "published_tree_sha": "d503698553b63b54bc7725059d0fa80cdd028b77",
+      "published_parent": "6a524c4a4227830cb6763e0f871eca3cef3e1505",
+      "publication_method": "The connected GitHub integration created a commit with the same tree and mapped parent; main advanced by fast-forward."
     }
   }
 }

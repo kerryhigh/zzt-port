@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused differential:** 2026-12-03 — `EditorEditStatSettings Passage P3 existing-board selection (focused D/DP)`; source `703531702649ab9105466166021bf0dfd19f8093`  
+**Most recent focused differential:** 2026-12-03 — `EditorLoop Scroll program-text replacement (focused D/DP)`; source `69c79673b782b7d3f081eb2f6c05961a0dbd9e25`  
 **Last full clean-suite verification:** 2026-12-03 — source `92c0b3c415a58c3044d309afa315c600bd228b6b`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -446,8 +446,8 @@ Total unclassified source inventory entries: **746**; explicitly excluded: **98*
 
 - Direct compiled-Pascal output repeated identically in 2/2 fresh sessions; 1/1 production comparison matched 5/5 length/byte fields. Captured Pascal row: `4 88 13 89 13`. Focused runtime suite exit: 0.
 - Scope: one Scroll text-replacement path through the original nested editor routines and shared `zoo_editor_update_stat_text`. E2-09-AC002 and AC004 remain partial; no clean-suite, integrated-fixture, acceptance-closure, or blocker-closure credit.
-- Tested from local revision `9dcc34724fdf75c2366176928bda4475c66ba513` (tree `f7efb91a21e8ecc43ebe498b751499d99736d2be`). Evidence: [`tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md`](tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md).
-- The focused checkpoint is pending publication through the connected GitHub integration.
+- Tested from local revision `69c79673b782b7d3f081eb2f6c05961a0dbd9e25` (tree `d503698553b63b54bc7725059d0fa80cdd028b77`). Evidence: [`tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md`](tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md).
+- Published code checkpoint: [`29ee70946aa30b494ea9a46186c648fdf3429c1c`](https://github.com/kerryhigh/zzt-port/commit/29ee70946aa30b494ea9a46186c648fdf3429c1c).
 
 ### Supplemental E2-10-F08 restore replay revalidation
 
@@ -464,9 +464,9 @@ Total unclassified source inventory entries: **746**; explicitly excluded: **98*
 
 ### Current development attempt
 
-- Focused E2-09 case `2026-12-03-e2-09-passage-existing-board-selection`: 1/1 selected route; 20/20 fields matched. Direct Pascal sessions: 4/4; differential invocations: 2/2; runtime-suite executions: 4/4; unexplained mismatches: 0.
-- Source `703531702649ab9105466166021bf0dfd19f8093` (tree `f46f387522b9b688f713fd4555ff90e895aa3b6c`); published source checkpoint [`7c89c4a05115e210c33b56a7e50570d13e0ae7e5`](https://github.com/kerryhigh/zzt-port/commit/7c89c4a05115e210c33b56a7e50570d13e0ae7e5). This supplemental route does not alter clean-suite totals or close an acceptance case.
-- Evidence: [`tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md`](tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md).
+- Focused E2-09 case `2026-12-03-e2-09-scroll-program-text-replacement`: 1/1 selected route; 5/5 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
+- Source `69c79673b782b7d3f081eb2f6c05961a0dbd9e25` (tree `d503698553b63b54bc7725059d0fa80cdd028b77`); published source checkpoint [`29ee70946aa30b494ea9a46186c648fdf3429c1c`](https://github.com/kerryhigh/zzt-port/commit/29ee70946aa30b494ea9a46186c648fdf3429c1c). This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Evidence: [`tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md`](tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md).
 
 ### E2-04 focused callback refresh
 
@@ -568,7 +568,6 @@ Total unclassified source inventory entries: **746**; explicitly excluded: **98*
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-03: E2-03 accepted/refused abort lifecycle harness now follows Pascal ReturnBoardId caller order. Focused D/DP passed, then the fresh clean run passed 173 direct Pascal sessions, 88 configured differentials, and all ten integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles); no new acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md)
 - 2026-12-03: Evidence review moved existing E2-03-AC004 from pending to partial: the missing-current-board GameTitleLoop W/P/return route has D/DP comparison of 36/36 defined fields and passed in the clean runner. The requirement still covers every transition and schedule row; no new ID or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-03-ac004-partial-adjudication.md)
 - 2026-12-03: moved confirmed board clearing into shared zoo_editor_clear_board. The runtime suite passed using the extracted Android bridge plus production RemoveStat/BoardCreate; Android assembleDebug passed for arm64-v8a and x86_64. Evidence is S+P only, with no new Pascal differential, acceptance case, integrated fixture, or blocker closure. E2-01-AC003 remains partial. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-clear-board.md. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-clear-board.md)
 - 2026-12-03: E2-01 editor board switching now delegates to shared zoo_board_change, fixing player-tile restoration, same-board close/open, and positive invalid-ID fallback. Runtime suite passed with extracted Android adapter plus production BoardChange; Android arm64-v8a/x86_64 build passed. S+P for the adapter route; existing shared BoardChange D/DP reused without recounting. No editor-loop Pascal probe, new acceptance closure, fixture credit, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-board-change.md)
@@ -576,6 +575,7 @@ Total unclassified source inventory entries: **746**; explicitly excluded: **98*
 - 2026-12-03: Direct compiled Turbo Pascal EditorLoop Z/Y clear-board route matched all 40 captured fields against shared zoo_editor_clear_board (D+DP). An isolated clean reference stage fixed an earlier staging-contamination timeout; the subsequent full runner passed 174 direct sessions, 83 output pins, 89 configured comparisons, and all ten integrated fixtures. E2-01-AC003 remains partial; no case, fixture, or blocker closed. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md)
 - 2026-12-03: Direct compiled-Pascal EditorLoop B/Down/Enter board selection now has a pinned 32-value trace. The subsequent clean suite passed 175 sessions, 84 pinned outputs, 89 configured comparisons, and all ten integrated fixtures. The probe is D-only; E2-01-AC003 remains partial and no case, fixture, or blocker closed. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-editor-board-select-direct.md)
 - 2026-12-03: E2-09 Passage P3 existing-board selection: four fresh compiled-Pascal sessions repeated the pinned capture; two direct comparisons matched 20/20 field observations; the shared production regression passed in four runtime-suite executions. One selected route only; AC002/AC004 remain partial and no clean-suite, integrated, acceptance, or blocker-closure credit is added. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md)
+- 2026-12-03: E2-09 Scroll program-text replacement: two fresh compiled-Pascal sessions repeated the capture; one direct production comparison matched all five length/byte fields; the focused runtime suite passed. One edit route only; AC002/AC004 remain partial and no clean-suite, integrated-fixture, acceptance, or blocker closure is added. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md)
 
 ## Latest E2-04 focused follow-ups
 

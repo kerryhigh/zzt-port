@@ -670,6 +670,14 @@ def main() -> None:
             "source_revision": editor_stat_board_run.get("source_revision"),
         }
 
+    editor_stat_text_run = runner.get("e2_09_editor_stat_text", {})
+    if editor_stat_text_run and editor_stat_text_run.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": editor_stat_text_run.get("date"),
+            "routine": "EditorLoop Scroll program-text replacement (focused D/DP)",
+            "source_revision": editor_stat_text_run.get("source_revision"),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
