@@ -22652,6 +22652,48 @@
         "clean_suite_credit": false,
         "integrated_replay_credit": false,
         "blocker_closure_credit": false
+      },
+      {
+        "id": "e2-01-shared-editor-api-recheck",
+        "date": "2026-12-03T00:19:46Z",
+        "blocker": "E2-01",
+        "routine": "Shared LibZoo editor mutation API: EDPLACE/EDSTAT differential and platform build recheck",
+        "evidence_class": "D (preserved direct outputs reused) + DP + P",
+        "acceptance_case_status": "partial",
+        "related_acceptance_cases": [
+          "E2-01-AC003"
+        ],
+        "direct_pascal_sessions": 0,
+        "saved_direct_pascal_outputs_reused": 2,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_fields_compared": 65,
+        "differential_fields_matched": 65,
+        "runtime_compatibility_exit_code": 0,
+        "android_build_exit_code": 0,
+        "android_build_abis": [
+          "arm64-v8a",
+          "x86_64"
+        ],
+        "android_emulator_or_device_run": false,
+        "source_revision": "da4aa99a4ab2c55ff5643236c8c641c2b679bb15",
+        "worktree_changes_included_in_checkpoint": true,
+        "production_capture_sha256": "251D6444920B621FB3C54FAE56CD90D00F5C5B8FA70728F26DFB8F499213674A",
+        "toolchain": {
+          "node": "v22.19.0",
+          "android_ndk": "27.2.12479018",
+          "gradle": "8.11.1",
+          "pascal": "not invoked; EDPLACE.OUT and EDSTAT.OUT preserved D captures reused",
+          "dosbox_x": "not invoked"
+        },
+        "production_runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "android_build_command": ".\\gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug",
+        "editor_differential_command": "node tools/pascal-compat/compare-editor-placement.js build/pascal-compat-investigation/EDPLACE.OUT build/pascal-compat-investigation/EDSTAT.OUT build/runtime-compatibility/editor_flood_fill.wasm",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md",
+        "acceptance_case_closure_credit": false,
+        "clean_suite_credit": false,
+        "integrated_replay_credit": false,
+        "blocker_closure_credit": false
       }
     ],
     "clean_verification_runs": [
@@ -22871,7 +22913,8 @@
       "2026-12-02 E2-02: direct compiled-Pascal/production comparisons passed for all 289 .BRD strict prefixes, one valid record with DE AD 00 FF trailing bytes, and one .ZZT save/reopen route. All 2,312 prefix fields, 92,191 BoardClose bytes, trailing-data state/raw bytes, and saved first-board record bytes match across two fresh DOSBox-X sessions. Fixed production retaining the prior 321-byte BoardData buffer instead of Pascal's imported 289-byte record. Serializer suite passed. Local fix d243cbf is published as 7de4561 in kerryhigh/zzt-port. Supplemental only; E2-02 and both acceptance cases remain partial.",
       "2026-12-02 E2-02: D+DP matched 96/96 source-generated .SAV record-boundary and sampled payload-interior prefixes across 16 board records; 324,960/324,960 comparable state fields and 1,219,833 prefix bytes matched with zero unexplained differences. Two aggregate Pascal captures were byte-identical across 12 fresh DOSBox-X sessions (six 16-cut groups per capture). Two earlier monolithic captures stopped at 61/96 and 78/96 rows without producing comparisons; cause unresolved and recorded. E2-02 remains partial; no acceptance closure, clean-suite, E2-10, or blocker-closure credit. Local verifier commit 6357136 is mirrored at kerryhigh/zzt-port commit 6d3ff649.",
       "2026-12-02 E2-02: D+DP matched 96/96 source-generated .SAV record-boundary and sampled payload-interior prefixes across 16 board records; 324,960/324,960 comparable state fields and 1,219,833 prefix bytes matched with zero unexplained differences. Two aggregate Pascal captures were byte-identical across 12 fresh DOSBox-X sessions (six 16-cut groups per capture). Two earlier monolithic captures stopped at 61/96 and 78/96 rows without producing comparisons; cause unresolved and recorded. E2-02 remains partial; no acceptance closure, clean-suite, E2-10, or blocker-closure credit. Local verifier commit 6357136 is mirrored at kerryhigh/zzt-port commit 6d3ff649.",
-      "2026-12-02 E2-01: mapped 21 OOP routine records to shared production call paths and existing D/DP fixtures. Runtime verification exited 0; ten saved Pascal-output differential comparisons passed against a fresh production build. E2-01-AC001 and E2-05-AC002/AC003 remain partial; no acceptance IDs or blocker closures were added. See [evidence](tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md)."
+      "2026-12-02 E2-01: mapped 21 OOP routine records to shared production call paths and existing D/DP fixtures. Runtime verification exited 0; ten saved Pascal-output differential comparisons passed against a fresh production build. E2-01-AC001 and E2-05-AC002/AC003 remain partial; no acceptance IDs or blocker closures were added. See [evidence](tools/compatibility/evidence/2026-12-02-e2-01-oop-routine-mapping.md).",
+      "2026-12-03 E2-01: moved tile, stat, and clipboard mutation rules from Android JNI into the shared LibZoo editor API. Production runtime verification passed, the EDPLACE/EDSTAT comparison matched 65/65 fields using two preserved direct-Pascal outputs, and the Android build passed for arm64-v8a and x86_64. E2-01-AC003 is partial; no acceptance case or blocker was closed. Board clear, append, board-info mutations, and remaining .HI semantics are still open. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md."
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",

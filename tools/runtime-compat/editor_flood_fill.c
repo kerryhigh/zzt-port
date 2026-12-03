@@ -59,20 +59,18 @@ void *memset(void *destination, int value, size_t count) {
 static zoo_state game;
 static bool ready;
 static bool editor_active;
-static bool editor_was_modified;
-static bool editor_clipboard_valid;
-static bool editor_clipboard_has_stat;
-static zoo_tile editor_clipboard_tile;
-static zoo_stat editor_clipboard_stat;
+static zoo_editor_context editor_context;
+#define editor_was_modified (editor_context.was_modified)
+#define editor_clipboard_valid (editor_context.clipboard_valid)
+#define editor_clipboard_has_stat (editor_context.clipboard_has_stat)
+#define editor_clipboard_tile (editor_context.clipboard_tile)
+#define editor_clipboard_stat (editor_context.clipboard_stat)
 static uint8_t editor_placement_outputs[68];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
 static uint8_t editor_fill_snapshot[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
 
-typedef struct {
-	uint8_t p1, p2, p3;
-	int16_t step_x, step_y;
-} editor_stat_setting;
-static editor_stat_setting editor_stat_settings[ZOO_MAX_ELEMENT + 1];
+typedef zoo_editor_stat_setting editor_stat_setting;
+#define editor_stat_settings (editor_context.stat_settings)
 
 const zoo_stat zoo_stat_template_default = {0};
 const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
@@ -123,9 +121,7 @@ static void clear_state(void) {
 	for (size_t i = 0; i < sizeof(game); i++) bytes[i] = 0;
 	ready = true;
 	editor_active = true;
-	editor_was_modified = false;
-	editor_clipboard_valid = false;
-	editor_clipboard_has_stat = false;
+	zoo_editor_context_init(&editor_context);
 	for (int16_t x = 0; x <= ZOO_BOARD_WIDTH + 1; x++) {
 		for (int16_t y = 0; y <= ZOO_BOARD_HEIGHT + 1; y++) {
 			zoo_tile tile = {ZOO_E_BOARD_EDGE, 0};
@@ -278,6 +274,7 @@ int32_t run_editor_placement_checks(void) {
 	game.board.stats[0].x = 1;
 	game.board.stats[0].y = 1;
 	set_tile(32, 12, ZOO_E_SOLID, 0x0F);
+	editor_clipboard_valid = true;
 	editor_clipboard_has_stat = false;
 	editor_clipboard_tile.element = ZOO_E_WATER;
 	editor_clipboard_tile.color = 0x7F;
@@ -290,6 +287,7 @@ int32_t run_editor_placement_checks(void) {
 	clear_state();
 	game.board.stat_count = ZOO_MAX_STAT;
 	set_tile(34, 12, ZOO_E_SOLID, 0x0F);
+	editor_clipboard_valid = true;
 	editor_clipboard_has_stat = true;
 	editor_clipboard_tile.element = ZOO_E_WATER;
 	editor_clipboard_tile.color = 0x17;
@@ -307,6 +305,7 @@ int32_t run_editor_placement_checks(void) {
 	game.board.data_heap = (char *) editor_board_data_heap;
 	game.board.data_heap_capacity = sizeof(editor_board_data_heap);
 	set_tile(35, 12, ZOO_E_SOLID, 0x2F);
+	editor_clipboard_valid = true;
 	editor_clipboard_has_stat = true;
 	editor_clipboard_tile.element = ZOO_E_BOMB;
 	editor_clipboard_tile.color = 0x17;

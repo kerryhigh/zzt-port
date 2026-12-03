@@ -41,8 +41,10 @@ const pascalStat = readRows(pascalStatPath, statLayouts, 'stat-paste');
   if (result !== 0) throw new Error(`Production editor-placement self-check returned ${result}`);
   const pointer = exports.editor_placement_output_ptr();
   const production = Array.from(new Uint8Array(exports.memory.buffer, pointer, 68));
+  let comparedFields = 0;
   for (let row = 0; row < placementLayouts.length; row++) {
     for (let field = 0; field < pascalPlacement[row].length; field++) {
+      comparedFields++;
       const actual = production[row * 5 + field];
       if (actual !== pascalPlacement[row][field]) {
         throw new Error(`Editor ${placementLayouts[row].label} row field ${field + 1} differs: Pascal ${pascalPlacement[row][field]}, production ${actual}`);
@@ -51,13 +53,17 @@ const pascalStat = readRows(pascalStatPath, statLayouts, 'stat-paste');
   }
   for (let row = 0; row < statLayouts.length; row++) {
     for (let field = 0; field < pascalStat[row].length; field++) {
+      comparedFields++;
       const actual = production[20 + row * 24 + field];
       if (actual !== pascalStat[row][field]) {
         throw new Error(`Editor ${statLayouts[row].label} row field ${field + 1} differs: Pascal ${pascalStat[row][field]}, production ${actual}`);
       }
     }
   }
-  console.log('Turbo Pascal versus extracted Android editor placement adapters: pattern placement, protected player, plain tile paste, MAX_STAT refusal, and script-bearing Bomb copy/paste including Pascal shallow-data aliasing match; production no-script paste self-check also passes.');
+  console.log('Turbo Pascal versus shared LibZoo editor API through extracted Android JNI wrappers: '
+    + comparedFields + '/' + comparedFields + ' fields match across '
+    + (placementLayouts.length + statLayouts.length)
+    + ' cases; production no-script paste self-check also passes.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

@@ -5,6 +5,53 @@
 #include <stdint.h>
 #include "zoo.h"
 
+typedef struct {
+    uint8_t p1, p2, p3;
+    int16_t step_x, step_y;
+} zoo_editor_stat_setting;
+
+/* Per-editor-session state shared by every frontend. */
+typedef struct {
+    bool was_modified;
+    bool clipboard_valid;
+    bool clipboard_has_stat;
+    zoo_tile clipboard_tile;
+    zoo_stat clipboard_stat;
+    zoo_editor_stat_setting stat_settings[ZOO_MAX_ELEMENT + 1];
+} zoo_editor_context;
+
+void zoo_editor_context_init(zoo_editor_context *context);
+void zoo_editor_stat_settings_init(zoo_editor_context *context);
+void zoo_editor_context_clear_clipboard(zoo_editor_context *context);
+void zoo_editor_context_reset_modified(zoo_editor_context *context);
+bool zoo_editor_context_was_modified(const zoo_editor_context *context);
+bool zoo_editor_context_has_clipboard(const zoo_editor_context *context);
+bool zoo_editor_context_clipboard_has_stat(const zoo_editor_context *context);
+
+int zoo_editor_prepare_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y);
+int zoo_editor_place_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, uint8_t element, uint8_t cursor_color,
+        bool pattern_color);
+int zoo_editor_plot_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, uint8_t element, uint8_t cursor_color,
+        bool pattern_color);
+int zoo_editor_copy_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y);
+int zoo_editor_paste_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y);
+int zoo_editor_place_clipboard_pattern(zoo_state *state,
+        zoo_editor_context *context, int16_t x, int16_t y);
+int zoo_editor_plot_clipboard_pattern(zoo_state *state,
+        zoo_editor_context *context, int16_t x, int16_t y);
+int zoo_editor_place_text(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, uint8_t character, uint8_t cursor_color);
+int zoo_editor_update_stat(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, int p1, int p2, int p3,
+        int step_x, int step_y);
+int zoo_editor_update_stat_text(zoo_state *state, int16_t x, int16_t y,
+        const uint8_t *replacement, int32_t length);
+
 /*
  * Apply the platform-specific editor placement operation to one cell.
  * Return zero when applied, a positive value when the operation refuses the

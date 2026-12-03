@@ -8,7 +8,6 @@ if len(sys.argv) != 3:
 source = Path(sys.argv[1]).read_text(encoding="utf-8")
 signatures = (
     "static void editor_clipboard_clear(",
-    "static uint8_t editor_element_color(",
     "static bool editor_prepare_tile(",
     "static void editor_draw_tile_and_neighbors(",
     "static int editor_place_element(",

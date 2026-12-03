@@ -1,6 +1,301 @@
 #include <stdint.h>
+#include <stddef.h>
 
+#include "zoo_internal.h"
 #include "zoo_editor.h"
+
+extern void *malloc(size_t size);
+extern void *memcpy(void *destination, const void *source, size_t count);
+extern void *memset(void *destination, int value, size_t count);
+
+static bool zoo_editor_valid_cell(int16_t x, int16_t y) {
+    return x >= 1 && x <= ZOO_BOARD_WIDTH && y >= 1 && y <= ZOO_BOARD_HEIGHT;
+}
+
+void zoo_editor_context_clear_clipboard(zoo_editor_context *context) {
+    if (context == NULL) return;
+    memset(&context->clipboard_stat, 0, sizeof(context->clipboard_stat));
+    memset(&context->clipboard_tile, 0, sizeof(context->clipboard_tile));
+    context->clipboard_valid = false;
+    context->clipboard_has_stat = false;
+}
+
+void zoo_editor_context_init(zoo_editor_context *context) {
+    if (context == NULL) return;
+    memset(context, 0, sizeof(*context));
+    zoo_editor_stat_settings_init(context);
+}
+
+void zoo_editor_stat_settings_init(zoo_editor_context *context) {
+    if (context == NULL) return;
+    for (int i = 0; i <= ZOO_MAX_ELEMENT; i++) {
+        context->stat_settings[i].p1 = 4;
+        context->stat_settings[i].p2 = 4;
+        context->stat_settings[i].p3 = 0;
+        context->stat_settings[i].step_x = 0;
+        context->stat_settings[i].step_y = -1;
+    }
+    context->stat_settings[ZOO_E_OBJECT].p1 = 1;
+    context->stat_settings[ZOO_E_BEAR].p1 = 8;
+}
+
+void zoo_editor_context_reset_modified(zoo_editor_context *context) {
+    if (context != NULL) context->was_modified = false;
+}
+
+bool zoo_editor_context_was_modified(const zoo_editor_context *context) {
+    return context != NULL && context->was_modified;
+}
+
+bool zoo_editor_context_has_clipboard(const zoo_editor_context *context) {
+    return context != NULL && context->clipboard_valid;
+}
+
+bool zoo_editor_context_clipboard_has_stat(const zoo_editor_context *context) {
+    return context != NULL && context->clipboard_has_stat;
+}
+
+static uint8_t zoo_editor_element_color(uint8_t element, uint8_t cursor_color) {
+    uint8_t base = zoo_element_defs[element].color;
+    if (base == ZOO_COLOR_CHOICE_ON_BLACK) return cursor_color;
+    if (base == ZOO_COLOR_WHITE_ON_CHOICE) return (uint8_t) ((cursor_color * 0x10) - 0x71);
+    if (base == ZOO_COLOR_CHOICE_ON_CHOICE) return (uint8_t) (((cursor_color - 8) * 0x11) + 8);
+    return base;
+}
+
+int zoo_editor_prepare_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y) {
+    if (state == NULL || context == NULL || !zoo_editor_valid_cell(x, y)) {
+        return ZOO_ERROR_INVAL;
+    }
+    /* Pascal sets wasModified before BoardPrepareTileForPlacement, including
+       attempts to overwrite the player tile that placement then rejects. */
+    context->was_modified = true;
+    return zoo_board_prepare_tile_for_placement(state, x, y) ? 0 : 1;
+}
+
+static int zoo_editor_place_normal(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, uint8_t element, uint8_t cursor_color) {
+    if (element != ZOO_E_PLAYER && zoo_element_defs[element].cycle != -1
+            && state->board.stat_count >= ZOO_MAX_STAT) return 1;
+    int result = zoo_editor_prepare_tile(state, context, x, y);
+    if (result != 0) return result;
+
+    if (element == ZOO_E_PLAYER) {
+        zoo_stat_move(state, 0, x, y);
+    } else if (zoo_element_defs[element].cycle == -1) {
+        state->board.tiles[x][y].element = element;
+        state->board.tiles[x][y].color = zoo_editor_element_color(element, cursor_color);
+    } else {
+        zoo_stat defaults = zoo_stat_template_default;
+        const zoo_element_def *definition = &zoo_element_defs[element];
+        if (definition->param1_name[0] != '\0') defaults.p1 = context->stat_settings[element].p1;
+        if (definition->param2_name[0] != '\0' || definition->param_bullet_type_name[0] != '\0') {
+            defaults.p2 = context->stat_settings[element].p2;
+        }
+        if (definition->param_board_name[0] != '\0') defaults.p3 = context->stat_settings[element].p3;
+        if (definition->param_dir_name[0] != '\0') {
+            defaults.step_x = context->stat_settings[element].step_x;
+            defaults.step_y = context->stat_settings[element].step_y;
+        }
+        zoo_stat_add(state, x, y, element, zoo_editor_element_color(element, cursor_color),
+                zoo_element_defs[element].cycle, &defaults);
+    }
+    return 0;
+}
+
+int zoo_editor_place_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, uint8_t element, uint8_t cursor_color,
+        bool pattern_color) {
+    if (state == NULL || context == NULL || !zoo_editor_valid_cell(x, y)
+            || element > ZOO_MAX_ELEMENT) return ZOO_ERROR_INVAL;
+    if (!pattern_color || zoo_element_defs[element].cycle != -1) {
+        return zoo_editor_place_normal(state, context, x, y, element, cursor_color);
+    }
+    int result = zoo_editor_prepare_tile(state, context, x, y);
+    if (result != 0) return result;
+    state->board.tiles[x][y].element = element;
+    state->board.tiles[x][y].color = cursor_color;
+    return 0;
+}
+
+int zoo_editor_plot_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, uint8_t element, uint8_t cursor_color,
+        bool pattern_color) {
+    if (state == NULL || context == NULL || !zoo_editor_valid_cell(x, y)
+            || element > ZOO_MAX_ELEMENT) return ZOO_ERROR_INVAL;
+    if (state->board.tiles[x][y].element == ZOO_E_EMPTY) {
+        return zoo_editor_place_tile(state, context, x, y, element, cursor_color,
+                pattern_color);
+    }
+    int result = zoo_editor_prepare_tile(state, context, x, y);
+    if (result != 0) return result;
+    state->board.tiles[x][y].element = ZOO_E_EMPTY;
+    return 0;
+}
+
+int zoo_editor_copy_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y) {
+    if (state == NULL || context == NULL || !zoo_editor_valid_cell(x, y)) {
+        return ZOO_ERROR_INVAL;
+    }
+    zoo_tile copied_tile = state->board.tiles[x][y];
+    zoo_stat copied_stat;
+    memset(&copied_stat, 0, sizeof(copied_stat));
+    bool copied_has_stat = false;
+    int16_t stat_id = zoo_stat_get_id(state, x, y);
+    if (stat_id >= 0) {
+        const zoo_stat *source = &state->board.stats[stat_id];
+        if (source->data_len < 0 || (source->data_len > 0 && source->data == NULL)) {
+            return ZOO_ERROR_INVAL;
+        }
+        copied_stat = *source;
+#ifdef ZOO_USE_LABEL_CACHE
+        copied_stat.label_cache = NULL;
+        copied_stat.label_cache_size = 0;
+#ifdef ZOO_NO_OBJECT_CODE_WRITES
+        copied_stat.label_cache_chr2 = 0;
+#endif
+#endif
+        copied_has_stat = true;
+    }
+    zoo_editor_context_clear_clipboard(context);
+    context->clipboard_tile = copied_tile;
+    context->clipboard_stat = copied_stat;
+    context->clipboard_valid = true;
+    context->clipboard_has_stat = copied_has_stat;
+    return 0;
+}
+
+int zoo_editor_paste_tile(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y) {
+    if (state == NULL || context == NULL || !zoo_editor_valid_cell(x, y)) {
+        return ZOO_ERROR_INVAL;
+    }
+    if (!context->clipboard_valid) return 2;
+    if (context->clipboard_has_stat && state->board.stat_count >= ZOO_MAX_STAT) return 1;
+    int result = zoo_editor_prepare_tile(state, context, x, y);
+    if (result != 0) return result;
+    if (context->clipboard_has_stat) {
+        zoo_stat_add(state, x, y, context->clipboard_tile.element,
+                context->clipboard_tile.color, context->clipboard_stat.cycle,
+                &context->clipboard_stat);
+    } else {
+        state->board.tiles[x][y] = context->clipboard_tile;
+    }
+    return 0;
+}
+
+int zoo_editor_place_clipboard_pattern(zoo_state *state,
+        zoo_editor_context *context, int16_t x, int16_t y) {
+    if (state == NULL || context == NULL || !zoo_editor_valid_cell(x, y)) {
+        return ZOO_ERROR_INVAL;
+    }
+    if (context->clipboard_valid) return zoo_editor_paste_tile(state, context, x, y);
+    int result = zoo_editor_prepare_tile(state, context, x, y);
+    if (result != 0) return result;
+    state->board.tiles[x][y].element = ZOO_E_EMPTY;
+    state->board.tiles[x][y].color = 0x0f;
+    return 0;
+}
+
+int zoo_editor_plot_clipboard_pattern(zoo_state *state,
+        zoo_editor_context *context, int16_t x, int16_t y) {
+    if (state == NULL || context == NULL || !zoo_editor_valid_cell(x, y)) {
+        return ZOO_ERROR_INVAL;
+    }
+    uint8_t element = state->board.tiles[x][y].element;
+    if (element == ZOO_E_EMPTY
+            || (zoo_element_defs[element].placeable_on_top && context->clipboard_has_stat)) {
+        return zoo_editor_place_clipboard_pattern(state, context, x, y);
+    }
+    int result = zoo_editor_prepare_tile(state, context, x, y);
+    if (result != 0) return result;
+    state->board.tiles[x][y].element = ZOO_E_EMPTY;
+    return 0;
+}
+
+int zoo_editor_place_text(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, uint8_t character, uint8_t cursor_color) {
+    if (state == NULL || context == NULL || !zoo_editor_valid_cell(x, y)
+            || character < 32 || character >= 128 || cursor_color < 9 || cursor_color > 15) {
+        return ZOO_ERROR_INVAL;
+    }
+    int result = zoo_editor_prepare_tile(state, context, x, y);
+    if (result != 0) return result;
+    state->board.tiles[x][y].element = (uint8_t) (ZOO_E_TEXT_MIN + cursor_color - 9);
+    state->board.tiles[x][y].color = character;
+    return 0;
+}
+
+int zoo_editor_update_stat(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, int p1, int p2, int p3, int step_x, int step_y) {
+    if (state == NULL || context == NULL || !zoo_editor_valid_cell(x, y)
+            || p1 < 0 || p1 > 255 || p2 < 0 || p2 > 255 || p3 < 0 || p3 > 255
+            || step_x < -1 || step_x > 1 || step_y < -1 || step_y > 1
+            || (step_x != 0 && step_y != 0)) return ZOO_ERROR_INVAL;
+    int16_t stat_id = zoo_stat_get_id(state, x, y);
+    if (stat_id <= 0) return ZOO_ERROR_INVAL;
+    uint8_t element_id = state->board.tiles[x][y].element;
+    const zoo_element_def *element = &zoo_element_defs[element_id];
+    zoo_stat *stat = &state->board.stats[stat_id];
+    stat->p1 = (uint8_t) p1;
+    stat->p2 = (uint8_t) p2;
+    stat->p3 = (uint8_t) p3;
+    stat->step_x = (int16_t) step_x;
+    stat->step_y = (int16_t) step_y;
+    if (element->param1_name[0] != '\0') context->stat_settings[element_id].p1 = stat->p1;
+    if (element->param2_name[0] != '\0' || element->param_bullet_type_name[0] != '\0') {
+        context->stat_settings[element_id].p2 = stat->p2;
+    }
+    if (element->param_board_name[0] != '\0') context->stat_settings[element_id].p3 = stat->p3;
+    if (element->param_dir_name[0] != '\0') {
+        context->stat_settings[element_id].step_x = stat->step_x;
+        context->stat_settings[element_id].step_y = stat->step_y;
+    }
+    return 0;
+}
+
+int zoo_editor_update_stat_text(zoo_state *state, int16_t x, int16_t y,
+        const uint8_t *replacement, int32_t length) {
+    if (state == NULL || !zoo_editor_valid_cell(x, y) || length < 0 || length > 32767
+            || (length > 0 && replacement == NULL)) return ZOO_ERROR_INVAL;
+    int16_t stat_id = zoo_stat_get_id(state, x, y);
+    if (stat_id <= 0) return ZOO_ERROR_INVAL;
+    uint8_t element_id = state->board.tiles[x][y].element;
+    if (zoo_element_defs[element_id].param_text_name[0] == '\0') return ZOO_ERROR_INVAL;
+
+    char *replacement_copy = NULL;
+    if (length > 0) {
+        replacement_copy = (char *) malloc((size_t) length);
+        if (replacement_copy == NULL) return ZOO_ERROR_NOMEM;
+        memcpy(replacement_copy, replacement, (size_t) length);
+    }
+
+    zoo_stat *stat = &state->board.stats[stat_id];
+    char *old_data = stat->data;
+    bool shared = false;
+    if (old_data != NULL) {
+        for (int i = 1; i <= state->board.stat_count; i++) {
+            if (i != stat_id && state->board.stats[i].data == old_data) {
+                shared = true;
+                break;
+            }
+        }
+    }
+    if (!shared && stat->data_in_heap) {
+        zoo_board_data_heap_release(&state->board, old_data, 0);
+    }
+    if (shared) stat->data = NULL;
+    zoo_stat_free(stat);
+    stat->data = replacement_copy;
+    stat->data_len = (int16_t) length;
+    stat->data_in_heap = false;
+    stat->data_heap_offset = 0;
+    stat->data_reuse_pending = false;
+    stat->data_reuse_order = 0;
+    return 0;
+}
 
 int zoo_editor_flood_fill(zoo_state *state, int16_t x, int16_t y,
         zoo_editor_flood_fill_apply_fn apply, void *context) {

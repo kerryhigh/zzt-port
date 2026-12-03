@@ -71,12 +71,29 @@
       "kind": "acceptance_requirement",
       "requirement": "Move editor board mutations and `.HI` load/rank/insert/save semantics through platform-neutral APIs; frontend code may only adapt files, controls, prompts, and display. There must be one implementation of each shared semantic operation, with no frontend-specific duplicate game rules.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:147",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "status": "partial",
+      "evidence_class": "D+DP+P",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_place_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_copy_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_paste_tile",
+        "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_flood_fill",
+        "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_stat",
+        "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_update_stat_text",
+        "app/src/main/cpp/native-lib.c:editor JNI adapters"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/EDPLACE.PAS",
+        "tools/pascal-compat/EDSTAT.PAS",
+        "tools/runtime-compat/editor_flood_fill.c",
+        "tools/runtime-compat/verify.ps1",
+        "tools/pascal-compat/compare-editor-placement.js"
+      ],
+      "oracle_output": [
+        "build/pascal-compat-investigation/EDPLACE.OUT (reused D output)",
+        "build/pascal-compat-investigation/EDSTAT.OUT (reused D output)"
+      ],
+      "verification_result": "Partial P/DP evidence: shared editor mutation APIs now own tile/stat/clipboard operations previously implemented in Android JNI. Production runtime verification passed; EDPLACE/EDSTAT matched 65/65 fields against preserved direct-Pascal outputs. Board clear, append, and board-info mutations remain platform-owned; required .HI behavior and complete editor mutation evidence remain outstanding. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
       "required_evidence_classes": [
         "P",
         "DP"

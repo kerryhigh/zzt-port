@@ -45,53 +45,15 @@ static unsigned transition_read_index;
 static unsigned transition_count;
 static int transition_capture_index = -1;
 static bool editor_active;
-static bool editor_was_modified;
 static zoo_game_state editor_previous_game_state;
-static bool editor_clipboard_valid;
-static bool editor_clipboard_has_stat;
-static zoo_tile editor_clipboard_tile;
-static zoo_stat editor_clipboard_stat;
+static zoo_editor_context editor_context;
 
 static void editor_clipboard_clear(void) {
-    // Pascal's copiedStat is a shallow TStat copy, so Data is borrowed from a board stat.
-    memset(&editor_clipboard_stat, 0, sizeof(editor_clipboard_stat));
-    memset(&editor_clipboard_tile, 0, sizeof(editor_clipboard_tile));
-    editor_clipboard_valid = false;
-    editor_clipboard_has_stat = false;
-}
-
-typedef struct {
-    uint8_t p1, p2, p3;
-    int16_t step_x, step_y;
-} editor_stat_setting;
-
-static editor_stat_setting editor_stat_settings[ZOO_MAX_ELEMENT + 1];
-
-static void editor_stat_settings_init(void) {
-    for (int i = 0; i <= ZOO_MAX_ELEMENT; i++) {
-        editor_stat_settings[i].p1 = 4;
-        editor_stat_settings[i].p2 = 4;
-        editor_stat_settings[i].p3 = 0;
-        editor_stat_settings[i].step_x = 0;
-        editor_stat_settings[i].step_y = -1;
-    }
-    editor_stat_settings[ZOO_E_OBJECT].p1 = 1;
-    editor_stat_settings[ZOO_E_BEAR].p1 = 8;
-}
-
-static uint8_t editor_element_color(uint8_t element, uint8_t cursor_color) {
-    uint8_t base = zoo_element_defs[element].color;
-    if (base == ZOO_COLOR_CHOICE_ON_BLACK) return cursor_color;
-    if (base == ZOO_COLOR_WHITE_ON_CHOICE) return (uint8_t) ((cursor_color * 0x10) - 0x71);
-    if (base == ZOO_COLOR_CHOICE_ON_CHOICE) return (uint8_t) (((cursor_color - 8) * 0x11) + 8);
-    return base;
+    zoo_editor_context_clear_clipboard(&editor_context);
 }
 
 static bool editor_prepare_tile(int16_t x, int16_t y) {
-    // Pascal sets wasModified before BoardPrepareTileForPlacement, including
-    // attempts to overwrite the player tile that the placement then rejects.
-    editor_was_modified = true;
-    return zoo_board_prepare_tile_for_placement(&game, x, y);
+    return zoo_editor_prepare_tile(&game, &editor_context, x, y) == 0;
 }
 
 static void editor_draw_tile_and_neighbors(int16_t x, int16_t y) {
@@ -291,7 +253,7 @@ Java_com_kerry_zzt_ZztNative_init(JNIEnv *env, jclass clazz,
     transition_capture_index = -1;
     zoo_state_init(&game);
     modal_prompt_blocked = false;
-    editor_stat_settings_init();
+    zoo_editor_context_init(&editor_context);
     memset(&sound_pcm, 0, sizeof(sound_pcm));
     sound_pcm.frequency = 22050;
     sound_pcm.channels = 1;
@@ -407,13 +369,13 @@ Java_com_kerry_zzt_ZztNative_editorBegin(JNIEnv *env, jclass clazz) {
         int result = zoo_world_close(&game);
         if (result != 0) return result;
         zoo_world_create(&game);
-        editor_stat_settings_init();
+        zoo_editor_stat_settings_init(&editor_context);
     }
 
     editor_previous_game_state = game.game_state;
     editor_clipboard_clear();
     editor_active = true;
-    editor_was_modified = false;
+    zoo_editor_context_reset_modified(&editor_context);
     game.game_state = GS_NONE;
     game.force_darkness_off = true;
     zoo_board_draw_ordered(&game);
@@ -441,7 +403,7 @@ Java_com_kerry_zzt_ZztNative_editorLoadWorldFile(JNIEnv *env, jclass clazz, jstr
     if (file.func_close != NULL) file.func_close(&file);
     last_error = result;
     if (result != 0) return result;
-    editor_was_modified = false;
+    zoo_editor_context_reset_modified(&editor_context);
 
     bool reset_world = (game.world.info.is_save || zoo_flag_get_id(&game, "SECRET") >= 0)
             && !game.debug_enabled;
@@ -461,12 +423,12 @@ Java_com_kerry_zzt_ZztNative_editorResetLoadedWorld(JNIEnv *env, jclass clazz) {
     game.error_value = 0;
     zoo_world_create(&game);
     if (game.error_value != 0) return game.error_value;
-    editor_stat_settings_init();
+    zoo_editor_stat_settings_init(&editor_context);
     game.current_stat_tick = game.board.stat_count + 1;
     game.game_paused = false;
     game.game_title_exit_requested = false;
     game.game_play_exit_requested = false;
-    editor_was_modified = false;
+    zoo_editor_context_reset_modified(&editor_context);
     zoo_board_draw_ordered(&game);
     return 0;
 }
@@ -482,14 +444,14 @@ Java_com_kerry_zzt_ZztNative_editorNewWorld(JNIEnv *env, jclass clazz) {
     zoo_world_create(&game);
     if (game.error_value != 0) return game.error_value;
 
-    editor_stat_settings_init();
+    zoo_editor_stat_settings_init(&editor_context);
     game.current_tick = 0;
     game.current_stat_tick = game.board.stat_count + 1;
     game.game_tick_state = 0;
     game.game_paused = false;
     game.game_title_exit_requested = false;
     game.game_play_exit_requested = false;
-    editor_was_modified = false;
+    zoo_editor_context_reset_modified(&editor_context);
     zoo_board_draw_ordered(&game);
     return 0;
 }
@@ -819,27 +781,10 @@ Java_com_kerry_zzt_ZztNative_editorUpdateStat(JNIEnv *env, jclass clazz, jint x,
             || (step_x != 0 && step_y != 0)) {
         return ZOO_ERROR_INVAL;
     }
-    int16_t stat_id = zoo_stat_get_id(&game, (int16_t) x, (int16_t) y);
-    if (stat_id <= 0) return ZOO_ERROR_INVAL;
-    uint8_t element_id = game.board.tiles[x][y].element;
-    const zoo_element_def *element = &zoo_element_defs[element_id];
-    zoo_stat *stat = &game.board.stats[stat_id];
-    stat->p1 = (uint8_t) p1;
-    stat->p2 = (uint8_t) p2;
-    stat->p3 = (uint8_t) p3;
-    stat->step_x = (int16_t) step_x;
-    stat->step_y = (int16_t) step_y;
-    if (element->param1_name[0] != '\0') editor_stat_settings[element_id].p1 = stat->p1;
-    if (element->param2_name[0] != '\0' || element->param_bullet_type_name[0] != '\0') {
-        editor_stat_settings[element_id].p2 = stat->p2;
-    }
-    if (element->param_board_name[0] != '\0') editor_stat_settings[element_id].p3 = stat->p3;
-    if (element->param_dir_name[0] != '\0') {
-        editor_stat_settings[element_id].step_x = stat->step_x;
-        editor_stat_settings[element_id].step_y = stat->step_y;
-    }
-    editor_draw_tile_and_neighbors((int16_t) x, (int16_t) y);
-    return 0;
+    int result = zoo_editor_update_stat(&game, &editor_context, (int16_t) x, (int16_t) y,
+            p1, p2, p3, step_x, step_y);
+    if (result == 0) editor_draw_tile_and_neighbors((int16_t) x, (int16_t) y);
+    return result;
 }
 
 JNIEXPORT jbyteArray JNICALL
@@ -871,45 +816,13 @@ Java_com_kerry_zzt_ZztNative_editorUpdateStatText(JNIEnv *env, jclass clazz, jin
     }
     jsize length = (*env)->GetArrayLength(env, text);
     if (length < 0 || length > 32767) return ZOO_ERROR_INVAL;
-    int16_t stat_id = zoo_stat_get_id(&game, (int16_t) x, (int16_t) y);
-    if (stat_id <= 0) return ZOO_ERROR_INVAL;
-    uint8_t element_id = game.board.tiles[x][y].element;
-    if (zoo_element_defs[element_id].param_text_name[0] == '\0') return ZOO_ERROR_INVAL;
-
-    char *replacement = NULL;
-    if (length > 0) {
-        replacement = (char *) malloc((size_t) length);
-        if (replacement == NULL) return ZOO_ERROR_NOMEM;
-        (*env)->GetByteArrayRegion(env, text, 0, length, (jbyte *) replacement);
-        if ((*env)->ExceptionCheck(env)) {
-            free(replacement);
-            return ZOO_ERROR_INVAL;
-        }
-    }
-
-    zoo_stat *stat = &game.board.stats[stat_id];
-    char *old_data = stat->data;
-    bool shared = false;
-    if (old_data != NULL) {
-        for (int i = 1; i <= game.board.stat_count; i++) {
-            if (i != stat_id && game.board.stats[i].data == old_data) {
-                shared = true;
-                break;
-            }
-        }
-    }
-    if (!shared && stat->data_in_heap) {
-        zoo_board_data_heap_release(&game.board, old_data, 0);
-    }
-    if (shared) stat->data = NULL;
-    zoo_stat_free(stat);
-    stat->data = replacement;
-    stat->data_len = (int16_t) length;
-    stat->data_in_heap = false;
-    stat->data_heap_offset = 0;
-    stat->data_reuse_pending = false;
-    stat->data_reuse_order = 0;
-    return 0;
+    jbyte *bytes = length > 0 ? (*env)->GetByteArrayElements(env, text, NULL) : NULL;
+    if (length > 0 && bytes == NULL) return ZOO_ERROR_NOMEM;
+    int result = zoo_editor_update_stat_text(&game, (int16_t) x, (int16_t) y,
+            (const uint8_t *) bytes, length);
+    if (bytes != NULL) (*env)->ReleaseByteArrayElements(env, text, bytes, JNI_ABORT);
+    if ((*env)->ExceptionCheck(env)) return ZOO_ERROR_INVAL;
+    return result;
 }
 
 JNIEXPORT jint JNICALL
@@ -926,45 +839,25 @@ Java_com_kerry_zzt_ZztNative_editorRemoveStat(JNIEnv *env, jclass clazz, jint x,
 }
 
 static int editor_place_element(int16_t x, int16_t y, uint8_t element, uint8_t cursor_color) {
-    if (element != ZOO_E_PLAYER && zoo_element_defs[element].cycle != -1
-            && game.board.stat_count >= ZOO_MAX_STAT) return 1;
-    if (!editor_prepare_tile(x, y)) return 1;
-
-    if (element == ZOO_E_PLAYER) {
-        zoo_stat_move(&game, 0, x, y);
-    } else if (zoo_element_defs[element].cycle == -1) {
-        game.board.tiles[x][y].element = (uint8_t) element;
-        game.board.tiles[x][y].color = editor_element_color(element, cursor_color);
-        zoo_board_draw_tile(&game, x, y);
-    } else {
-        zoo_stat defaults = zoo_stat_template_default;
-        const zoo_element_def *definition = &zoo_element_defs[element];
-        if (definition->param1_name[0] != '\0') defaults.p1 = editor_stat_settings[element].p1;
-        if (definition->param2_name[0] != '\0' || definition->param_bullet_type_name[0] != '\0') {
-            defaults.p2 = editor_stat_settings[element].p2;
+    int result = zoo_editor_place_tile(&game, &editor_context, x, y,
+            element, cursor_color, false);
+    if (result == 0) {
+        if (element != ZOO_E_PLAYER && zoo_element_defs[element].cycle == -1) {
+            zoo_board_draw_tile(&game, x, y);
         }
-        if (definition->param_board_name[0] != '\0') defaults.p3 = editor_stat_settings[element].p3;
-        if (definition->param_dir_name[0] != '\0') {
-            defaults.step_x = editor_stat_settings[element].step_x;
-            defaults.step_y = editor_stat_settings[element].step_y;
-        }
-        zoo_stat_add(&game, x, y, element, editor_element_color(element, cursor_color),
-                zoo_element_defs[element].cycle, &defaults);
+        editor_draw_tile_and_neighbors(x, y);
     }
-    editor_draw_tile_and_neighbors(x, y);
-    return 0;
+    return result;
 }
 
 static int editor_place_pattern_element(int16_t x, int16_t y, uint8_t element,
                                         uint8_t cursor_color) {
-    if (zoo_element_defs[element].cycle != -1) {
-        return editor_place_element(x, y, element, cursor_color);
+    int result = zoo_editor_place_tile(&game, &editor_context, x, y,
+            element, cursor_color, true);
+    if (result == 0) {
+        editor_draw_tile_and_neighbors(x, y);
     }
-    if (!editor_prepare_tile(x, y)) return 1;
-    game.board.tiles[x][y].element = element;
-    game.board.tiles[x][y].color = cursor_color;
-    editor_draw_tile_and_neighbors(x, y);
-    return 0;
+    return result;
 }
 
 JNIEXPORT jint JNICALL
@@ -994,17 +887,18 @@ Java_com_kerry_zzt_ZztNative_editorPlot(JNIEnv *env, jclass clazz,
 
     int16_t cell_x = (int16_t) x;
     int16_t cell_y = (int16_t) y;
-    if (game.board.tiles[cell_x][cell_y].element == ZOO_E_EMPTY) {
-        if (use_pattern_color == JNI_TRUE) {
-            return editor_place_pattern_element(cell_x, cell_y,
-                    (uint8_t) element, (uint8_t) cursor_color);
+    bool was_empty = game.board.tiles[cell_x][cell_y].element == ZOO_E_EMPTY;
+    bool pattern_color = use_pattern_color == JNI_TRUE;
+    int result = zoo_editor_plot_tile(&game, &editor_context, cell_x, cell_y,
+            (uint8_t) element, (uint8_t) cursor_color, pattern_color);
+    if (result == 0) {
+        if (was_empty && !pattern_color && element != ZOO_E_PLAYER
+                && zoo_element_defs[element].cycle == -1) {
+            zoo_board_draw_tile(&game, cell_x, cell_y);
         }
-        return editor_place_element(cell_x, cell_y, (uint8_t) element, (uint8_t) cursor_color);
+        editor_draw_tile_and_neighbors(cell_x, cell_y);
     }
-    if (!editor_prepare_tile(cell_x, cell_y)) return 1;
-    game.board.tiles[cell_x][cell_y].element = ZOO_E_EMPTY;
-    editor_draw_tile_and_neighbors(cell_x, cell_y);
-    return 0;
+    return result;
 }
 
 JNIEXPORT jint JNICALL
@@ -1025,48 +919,13 @@ Java_com_kerry_zzt_ZztNative_editorCopyTile(JNIEnv *env, jclass clazz, jint x, j
         return ZOO_ERROR_INVAL;
     }
 
-    zoo_tile copied_tile = game.board.tiles[x][y];
-    zoo_stat copied_stat;
-    memset(&copied_stat, 0, sizeof(copied_stat));
-    bool copied_has_stat = false;
-    int16_t stat_id = zoo_stat_get_id(&game, (int16_t) x, (int16_t) y);
-    if (stat_id >= 0) {
-        const zoo_stat *source = &game.board.stats[stat_id];
-        if (source->data_len < 0 || (source->data_len > 0 && source->data == NULL)) {
-            return ZOO_ERROR_INVAL;
-        }
-        // Keep Pascal's shallow copiedStat.Data alias; AddStat copies bytes on paste.
-        copied_stat = *source;
-#ifdef ZOO_USE_LABEL_CACHE
-        copied_stat.label_cache = NULL;
-        copied_stat.label_cache_size = 0;
-#ifdef ZOO_NO_OBJECT_CODE_WRITES
-        copied_stat.label_cache_chr2 = 0;
-#endif
-#endif
-        copied_has_stat = true;
-    }
-
-    editor_clipboard_clear();
-    editor_clipboard_tile = copied_tile;
-    editor_clipboard_stat = copied_stat;
-    editor_clipboard_valid = true;
-    editor_clipboard_has_stat = copied_has_stat;
-    return 0;
+    return zoo_editor_copy_tile(&game, &editor_context, (int16_t) x, (int16_t) y);
 }
 
 static int editor_paste_tile(int16_t x, int16_t y) {
-    if (editor_clipboard_has_stat && game.board.stat_count >= ZOO_MAX_STAT) return 1;
-    if (!editor_prepare_tile(x, y)) return 1;
-
-    if (editor_clipboard_has_stat) {
-        zoo_stat_add(&game, x, y, editor_clipboard_tile.element,
-                editor_clipboard_tile.color, editor_clipboard_stat.cycle, &editor_clipboard_stat);
-    } else {
-        game.board.tiles[x][y] = editor_clipboard_tile;
-    }
-    editor_draw_tile_and_neighbors(x, y);
-    return 0;
+    int result = zoo_editor_paste_tile(&game, &editor_context, x, y);
+    if (result == 0) editor_draw_tile_and_neighbors(x, y);
+    return result;
 }
 
 JNIEXPORT jint JNICALL
@@ -1076,7 +935,7 @@ Java_com_kerry_zzt_ZztNative_editorPasteTile(JNIEnv *env, jclass clazz, jint x, 
             || y < 1 || y > ZOO_BOARD_HEIGHT) {
         return ZOO_ERROR_INVAL;
     }
-    if (!editor_clipboard_valid) return 2;
+    if (!zoo_editor_context_has_clipboard(&editor_context)) return 2;
     return editor_paste_tile((int16_t) x, (int16_t) y);
 }
 
@@ -1088,12 +947,10 @@ Java_com_kerry_zzt_ZztNative_editorPlaceClipboardPattern(JNIEnv *env, jclass cla
             || y < 1 || y > ZOO_BOARD_HEIGHT) {
         return ZOO_ERROR_INVAL;
     }
-    if (editor_clipboard_valid) return editor_paste_tile((int16_t) x, (int16_t) y);
-    if (!editor_prepare_tile((int16_t) x, (int16_t) y)) return 1;
-    game.board.tiles[x][y].element = ZOO_E_EMPTY;
-    game.board.tiles[x][y].color = 0x0f;
-    editor_draw_tile_and_neighbors((int16_t) x, (int16_t) y);
-    return 0;
+    int result = zoo_editor_place_clipboard_pattern(&game, &editor_context,
+            (int16_t) x, (int16_t) y);
+    if (result == 0) editor_draw_tile_and_neighbors((int16_t) x, (int16_t) y);
+    return result;
 }
 
 JNIEXPORT jint JNICALL
@@ -1104,15 +961,10 @@ Java_com_kerry_zzt_ZztNative_editorPlotClipboardPattern(JNIEnv *env, jclass claz
             || y < 1 || y > ZOO_BOARD_HEIGHT) {
         return ZOO_ERROR_INVAL;
     }
-    uint8_t element = game.board.tiles[x][y].element;
-    if (element == ZOO_E_EMPTY
-            || (zoo_element_defs[element].placeable_on_top && editor_clipboard_has_stat)) {
-        return Java_com_kerry_zzt_ZztNative_editorPlaceClipboardPattern(env, clazz, x, y);
-    }
-    if (!editor_prepare_tile((int16_t) x, (int16_t) y)) return 1;
-    game.board.tiles[x][y].element = ZOO_E_EMPTY;
-    editor_draw_tile_and_neighbors((int16_t) x, (int16_t) y);
-    return 0;
+    int result = zoo_editor_plot_clipboard_pattern(&game, &editor_context,
+            (int16_t) x, (int16_t) y);
+    if (result == 0) editor_draw_tile_and_neighbors((int16_t) x, (int16_t) y);
+    return result;
 }
 
 JNIEXPORT jint JNICALL
@@ -1123,11 +975,10 @@ Java_com_kerry_zzt_ZztNative_editorPlaceText(JNIEnv *env, jclass clazz, jint x, 
             || character < 32 || character >= 128 || cursor_color < 9 || cursor_color > 15) {
         return ZOO_ERROR_INVAL;
     }
-    if (!editor_prepare_tile((int16_t) x, (int16_t) y)) return 1;
-    game.board.tiles[x][y].element = (uint8_t) (ZOO_E_TEXT_MIN + cursor_color - 9);
-    game.board.tiles[x][y].color = (uint8_t) character;
-    editor_draw_tile_and_neighbors((int16_t) x, (int16_t) y);
-    return 0;
+    int result = zoo_editor_place_text(&game, &editor_context, (int16_t) x,
+            (int16_t) y, (uint8_t) character, (uint8_t) cursor_color);
+    if (result == 0) editor_draw_tile_and_neighbors((int16_t) x, (int16_t) y);
+    return result;
 }
 
 typedef struct editor_flood_fill_context {
@@ -1155,7 +1006,7 @@ Java_com_kerry_zzt_ZztNative_editorFloodFill(JNIEnv *env, jclass clazz, jint x, 
     if (!ready || !editor_active || x < 1 || x > ZOO_BOARD_WIDTH || y < 1 || y > ZOO_BOARD_HEIGHT
             || element < 0 || element > ZOO_MAX_ELEMENT || cursor_color < 0 || cursor_color > 255
             || (!use_clipboard && element == ZOO_E_PLAYER)
-            || (use_clipboard && !editor_clipboard_valid)) {
+            || (use_clipboard && !zoo_editor_context_has_clipboard(&editor_context))) {
         return ZOO_ERROR_INVAL;
     }
 
@@ -1328,7 +1179,7 @@ Java_com_kerry_zzt_ZztNative_saveWorld(JNIEnv *env, jclass clazz, jstring filena
     int result = zoo_world_save(&game, &file);
     if (file.func_close != NULL) file.func_close(&file);
     last_error = result;
-    if (result == 0 && editor_active) editor_was_modified = false;
+    if (result == 0 && editor_active) zoo_editor_context_reset_modified(&editor_context);
     redraw();
     return result;
 }
@@ -1336,7 +1187,7 @@ Java_com_kerry_zzt_ZztNative_saveWorld(JNIEnv *env, jclass clazz, jstring filena
 JNIEXPORT jboolean JNICALL
 Java_com_kerry_zzt_ZztNative_editorWasModified(JNIEnv *env, jclass clazz) {
     (void) env; (void) clazz;
-    return editor_active && editor_was_modified ? JNI_TRUE : JNI_FALSE;
+    return editor_active && zoo_editor_context_was_modified(&editor_context) ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT void JNICALL
