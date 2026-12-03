@@ -85,6 +85,7 @@ static zoo_editor_context editor_context;
 static uint8_t editor_placement_outputs[68];
 static uint8_t editor_set_copy_outputs[9];
 static int16_t editor_stat_copy_outputs[24];
+static int16_t editor_update_stat_outputs[11];
 static int32_t editor_clear_board_output[40];
 static uint8_t editor_board_info_action_outputs[2];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
@@ -115,6 +116,11 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 	[ZOO_E_NORMAL] = {.color = 0x07, .cycle = -1},
 	[ZOO_E_BREAKABLE] = {.color = 0x0F, .cycle = -1},
 	[ZOO_E_LINE] = {.color = 0x0F, .cycle = -1},
+	[ZOO_E_TIGER] = {
+		.param1_name = "Intelligence?",
+		.param2_name = "Firing rate?",
+		.param_bullet_type_name = "Firing type?",
+	},
 };
 
 void zoo_board_draw_tile(zoo_state *state, int16_t x, int16_t y) {
@@ -600,6 +606,53 @@ int32_t run_editor_stat_copy_checks(void) {
 
 uint32_t editor_stat_copy_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_stat_copy_outputs;
+}
+
+int32_t run_editor_update_stat_checks(void) {
+	clear_state();
+	game.board.stat_count = 1;
+	game.board.stats[0].x = 0;
+	game.board.stats[0].y = 0;
+	game.board.stats[1].x = 30;
+	game.board.stats[1].y = 12;
+	game.board.stats[1].p1 = 0;
+	game.board.stats[1].p2 = 0;
+	game.board.stats[1].p3 = 77;
+	game.board.stats[1].step_x = 1;
+	game.board.stats[1].step_y = 0;
+	set_tile(30, 12, ZOO_E_TIGER, 0x0E);
+	editor_context.stat_settings[ZOO_E_TIGER] = (editor_stat_setting) {
+		.p1 = 6,
+		.p2 = 8,
+		.p3 = 99,
+		.step_x = -1,
+		.step_y = 0,
+	};
+
+	int result = zoo_editor_update_stat(&game, &editor_context, 30, 12,
+		2, 130, 77, 1, 0);
+	int offset = 0;
+	editor_update_stat_outputs[offset++] = (int16_t) result;
+	editor_update_stat_outputs[offset++] = game.board.stats[1].p1;
+	editor_update_stat_outputs[offset++] = game.board.stats[1].p2;
+	editor_update_stat_outputs[offset++] = game.board.stats[1].p3;
+	editor_update_stat_outputs[offset++] = game.board.stats[1].step_x;
+	editor_update_stat_outputs[offset++] = game.board.stats[1].step_y;
+	editor_update_stat_outputs[offset++] = editor_context.stat_settings[ZOO_E_TIGER].p1;
+	editor_update_stat_outputs[offset++] = editor_context.stat_settings[ZOO_E_TIGER].p2;
+	editor_update_stat_outputs[offset++] = editor_context.stat_settings[ZOO_E_TIGER].p3;
+	editor_update_stat_outputs[offset++] = editor_context.stat_settings[ZOO_E_TIGER].step_x;
+	editor_update_stat_outputs[offset++] = editor_context.stat_settings[ZOO_E_TIGER].step_y;
+	static const int16_t expected[11] = {0, 2, 130, 77, 1, 0, 2, 130, 99, -1, 0};
+	if (offset != 11) return 1;
+	for (int i = 0; i < 11; i++) {
+		if (editor_update_stat_outputs[i] != expected[i]) return i + 2;
+	}
+	return 0;
+}
+
+uint32_t editor_update_stat_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_update_stat_outputs;
 }
 
 uint32_t editor_placement_output_ptr(void) {

@@ -68,7 +68,8 @@ param(
     [switch]$EditorAppendOnly,
     [switch]$EditorSetCopyOnly,
     [switch]$EditorClearBoardOnly,
-    [switch]$EditorBoardSelectOnly
+    [switch]$EditorBoardSelectOnly,
+    [switch]$EditorStatSettingsOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -132,6 +133,7 @@ if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
 if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
 if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
 if ($EditorBoardSelectOnly) { $stageName = 'pascal-compat-editor-board-select' }
+if ($EditorStatSettingsOnly) { $stageName = 'pascal-compat-editor-stat-settings' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -975,6 +977,177 @@ end;
     }
 }
 
+function Invoke-EditorStatSettingsProbe {
+    # Keep the oracle source untouched. The staged InputUpdate tape supplies
+    # Enter/Right inputs through the original EditorLoop and sidebar prompts;
+    # capture and exit occur only after the original EditorEditStat returns.
+    $statStageRoot = Join-Path $stageRoot 'EDPARMSTAGE'
+    $statStageSource = Join-Path $statStageRoot 'SRC'
+    $statStageBin = Join-Path $statStageRoot 'BIN'
+    if (Test-Path -LiteralPath $statStageRoot) {
+        $resolvedStatStage = (Resolve-Path -LiteralPath $statStageRoot).Path
+        if (-not $resolvedStatStage.StartsWith(($stageRoot.TrimEnd([char]92) + [string][char]92), [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Refusing to replace an editor-stat staging directory outside the verification stage: $resolvedStatStage"
+        }
+        Remove-Item -LiteralPath $resolvedStatStage -Recurse -Force
+    }
+    New-Item -ItemType Directory -Force -Path $statStageSource, $statStageBin | Out-Null
+    Copy-Item -Path (Join-Path (Join-Path $sourceRoot 'SRC') '*') -Destination $statStageSource -Recurse -Force
+    Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE') -Destination $statStageRoot
+    Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL') -Destination $statStageRoot
+
+    $stagedEditorPath = Join-Path $statStageSource 'EDITOR.PAS'
+    $stagedInputPath = Join-Path $statStageSource 'INPUT.PAS'
+    $stagedEditor = [IO.File]::ReadAllText($stagedEditorPath)
+    $stagedInput = [IO.File]::ReadAllText($stagedInputPath)
+    $editorLoopIndex = $stagedEditor.LastIndexOf('procedure EditorLoop;', [StringComparison]::Ordinal)
+    $dirtyAnchor = "`t`twasModified: boolean;"
+    $elementInitAnchor = 'InitElementsEditor;'
+    $statEditAnchor = 'EditorEditStat(GetStatIdAt(cursorX, cursorY));'
+    if ($editorLoopIndex -lt 0 -or -not $stagedEditor.Contains($dirtyAnchor)) {
+        throw 'Could not locate EditorLoop local state for EDPARM capture.'
+    }
+    $newline = "`r`n"
+    $stagedEditor = $stagedEditor.Replace($dirtyAnchor,
+        $dirtyAnchor + $newline + "`t`teditorStatProbeOutput: text;")
+    $elementInitIndex = $stagedEditor.IndexOf($elementInitAnchor, $editorLoopIndex, [StringComparison]::Ordinal)
+    if ($elementInitIndex -lt 0) { throw 'Could not locate EditorLoop element initialization for EDPARM.' }
+    $statSetup = @'
+
+		Board.StatCount := 0;
+		Board.Stats[0].X := 29;
+		Board.Stats[0].Y := 12;
+		Board.Tiles[29][12].Element := E_PLAYER;
+		Board.Tiles[29][12].Color := ElementDefs[E_PLAYER].Color;
+		Board.Tiles[30][12].Element := E_EMPTY;
+		Board.Tiles[30][12].Color := $0F;
+		AddStat(30, 12, E_TIGER, ElementDefs[E_TIGER].Color, 8, StatTemplateDefault);
+		Board.Stats[1].P1 := 0;
+		Board.Stats[1].P2 := 0;
+		Board.Stats[1].P3 := 77;
+		Board.Stats[1].StepX := 1;
+		Board.Stats[1].StepY := 0;
+		World.EditorStatSettings[E_TIGER].P1 := 6;
+		World.EditorStatSettings[E_TIGER].P2 := 8;
+		World.EditorStatSettings[E_TIGER].P3 := 99;
+		World.EditorStatSettings[E_TIGER].StepX := -1;
+		World.EditorStatSettings[E_TIGER].StepY := 0;
+'@
+    $statSetup = $statSetup.Replace('`t', "`t").TrimEnd("`r", "`n")
+    $stagedEditor = $stagedEditor.Insert($elementInitIndex + $elementInitAnchor.Length, $statSetup)
+    $statEditIndex = $stagedEditor.IndexOf($statEditAnchor, $editorLoopIndex, [StringComparison]::Ordinal)
+    if ($statEditIndex -lt 0) { throw 'Could not locate the EditorLoop stat-edit call for EDPARM.' }
+    $statCapture = @'
+
+										Assign(editorStatProbeOutput, 'EDPARM.OUT');
+										Rewrite(editorStatProbeOutput);
+										WriteLn(editorStatProbeOutput,
+											Board.Stats[1].P1, ' ', Board.Stats[1].P2, ' ',
+											Board.Stats[1].P3, ' ', Board.Stats[1].StepX, ' ', Board.Stats[1].StepY, ' ',
+											World.EditorStatSettings[E_TIGER].P1, ' ',
+											World.EditorStatSettings[E_TIGER].P2, ' ',
+											World.EditorStatSettings[E_TIGER].P3, ' ',
+											World.EditorStatSettings[E_TIGER].StepX, ' ',
+											World.EditorStatSettings[E_TIGER].StepY);
+										Close(editorStatProbeOutput);
+										Exit;
+'@
+    $statCapture = $statCapture.Replace('`t', "`t").TrimEnd("`r", "`n")
+    $stagedEditor = $stagedEditor.Insert($statEditIndex + $statEditAnchor.Length, $statCapture)
+
+    $inputInterfaceAnchor = "`tprocedure InputUpdate;"
+    $inputBufferAnchor = "`tInputKeyBuffer: string;"
+    $inputUpdateAnchor = 'procedure InputUpdate;'
+    $inputInitAnchor = 'function InputInitMouse: boolean;'
+    if (-not $stagedInput.Contains($inputInterfaceAnchor) -or -not $stagedInput.Contains($inputBufferAnchor)) {
+        throw 'Could not locate Input unit declarations for EDPARM input tape.'
+    }
+    $stagedInput = $stagedInput.Replace($inputInterfaceAnchor,
+        $inputInterfaceAnchor + $newline + "`tprocedure InputProbeSetEditorTape(tape: string);")
+    $stagedInput = $stagedInput.Replace($inputBufferAnchor,
+        $inputBufferAnchor + $newline + "`tInputProbeEditorTape: string;`r`n`tInputProbeEditorTapeEnabled: boolean;")
+    $inputUpdateIndex = $stagedInput.LastIndexOf($inputUpdateAnchor, [StringComparison]::Ordinal)
+    if ($inputUpdateIndex -lt 0) { throw 'Could not locate InputUpdate for EDPARM tape helper.' }
+    $inputProbeHelper = @'
+procedure InputProbeSetEditorTape(tape: string);
+begin
+	InputProbeEditorTape := tape;
+	InputProbeEditorTapeEnabled := true;
+end;
+
+'@
+    $stagedInput = $stagedInput.Insert($inputUpdateIndex, $inputProbeHelper)
+    $inputUpdateIndex = $stagedInput.LastIndexOf($inputUpdateAnchor, [StringComparison]::Ordinal)
+    $inputInitIndex = $stagedInput.IndexOf($inputInitAnchor, $inputUpdateIndex, [StringComparison]::Ordinal)
+    if ($inputInitIndex -lt 0) { throw 'Could not bound InputUpdate for EDPARM tape injection.' }
+    $inputUpdateText = $stagedInput.Substring($inputUpdateIndex, $inputInitIndex - $inputUpdateIndex)
+    $inputEndOffset = $inputUpdateText.LastIndexOf('end;', [StringComparison]::Ordinal)
+    if ($inputEndOffset -lt 0) { throw 'Could not locate InputUpdate end for EDPARM tape injection.' }
+    $inputTapeHook = @'
+
+		if InputProbeEditorTapeEnabled then begin
+			InputKeyBuffer := '';
+			InputDeltaX := 0;
+			InputDeltaY := 0;
+			InputShiftPressed := false;
+			if Length(InputProbeEditorTape) <> 0 then begin
+				InputKeyPressed := InputProbeEditorTape[1];
+				if Length(InputProbeEditorTape) = 1 then
+					InputProbeEditorTape := ''
+				else
+					InputProbeEditorTape := Copy(InputProbeEditorTape, 2, Length(InputProbeEditorTape) - 1);
+				case InputKeyPressed of
+					KEY_UP: InputDeltaY := -1;
+					KEY_DOWN: InputDeltaY := 1;
+					KEY_LEFT: InputDeltaX := -1;
+					KEY_RIGHT: InputDeltaX := 1;
+				end;
+			end else
+				InputKeyPressed := #0;
+		end;
+'@
+    $stagedInput = $stagedInput.Insert($inputUpdateIndex + $inputEndOffset, $inputTapeHook)
+    [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($stagedInputPath, $stagedInput, [Text.UTF8Encoding]::new($false))
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDPARM.PAS') -Destination (Join-Path $statStageRoot 'EDPARM.PAS')
+    Write-Host 'Compiling the direct Turbo Pascal EditorLoop stat-settings probe: EDPARM'
+    Invoke-DosboxSession 'EDPARM-COMPILE' @('TPC.EXE /B /EBIN /ISRC /USRC EDPARM.PAS > EDPARM.LOG') '3000' $statStageRoot
+    $probeExe = Join-Path $statStageBin 'EDPARM.EXE'
+    $compileLog = Join-Path $statStageRoot 'EDPARM.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal EditorLoop stat-settings probe compilation failed. See $compileLog."
+    }
+    Invoke-DosboxSession 'EDPARM-RUN-A' @('BIN\EDPARM.EXE') 'max' $statStageRoot
+    $firstOutput = Join-Path $statStageRoot 'EDPARM.OUT'
+    if (-not (Test-Path -LiteralPath $firstOutput -PathType Leaf)) {
+        throw "Direct Pascal EditorLoop stat-settings probe did not write EDPARM.OUT. See $statStageRoot\EDPARM-RUN-A.LOG."
+    }
+    $firstCopy = Join-Path $stageRoot 'EDPARM-A.OUT'
+    Copy-Item -LiteralPath $firstOutput -Destination $firstCopy -Force
+    Invoke-DosboxSession 'EDPARM-RUN-B' @('BIN\EDPARM.EXE') 'max' $statStageRoot
+    $secondOutput = Join-Path $statStageRoot 'EDPARM.OUT'
+    if (-not (Test-Path -LiteralPath $secondOutput -PathType Leaf)) {
+        throw "Second direct Pascal stat-settings capture did not write EDPARM.OUT. See $statStageRoot\EDPARM-RUN-B.LOG."
+    }
+    $firstHash = (Get-FileHash -LiteralPath $firstCopy -Algorithm SHA256).Hash
+    $secondHash = (Get-FileHash -LiteralPath $secondOutput -Algorithm SHA256).Hash
+    if ($firstHash -ne $secondHash) {
+        throw "Fresh DOSBox-X stat-settings captures differ: $firstHash versus $secondHash."
+    }
+    $stageOutput = Join-Path $stageRoot 'EDPARM.OUT'
+    Copy-Item -LiteralPath $secondOutput -Destination $stageOutput -Force
+    $oracleOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDPARM.OUT'
+    if (Test-Path -LiteralPath $oracleOutput -PathType Leaf) {
+        $oracleHash = (Get-FileHash -LiteralPath $oracleOutput -Algorithm SHA256).Hash
+        if ($secondHash -ne $oracleHash) {
+            throw "Direct Pascal EDPARM output differs from its pinned oracle: $secondHash versus $oracleHash."
+        }
+    }
+    Write-Host "Direct Pascal EditorLoop stat-settings captures repeated identically: SHA-256 $secondHash."
+    return $stageOutput
+}
+
 if ($EditorAppendOnly) {
     # Preserve EditorAppendBoard and the real EditorLoop branch. The staged copy
     # supplies the title prompt result and exits after the original call returns.
@@ -1111,6 +1284,24 @@ if ($EditorBoardSelectOnly) {
     $boardSelectOutput = Invoke-EditorBoardSelectProbe
     Write-Host "Focused direct-Pascal EditorLoop board-selection output: $boardSelectOutput"
     Write-Host (Get-Content -LiteralPath $boardSelectOutput -Raw).Trim()
+    return
+}
+
+if ($EditorStatSettingsOnly) {
+    $statSettingsOutput = Invoke-EditorStatSettingsProbe
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-editor-stat-settings.js' `
+            $statSettingsOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditStat comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host "Focused direct-Pascal EditorEditStat output: $statSettingsOutput"
+    Write-Host (Get-Content -LiteralPath $statSettingsOutput -Raw).Trim()
     return
 }
 

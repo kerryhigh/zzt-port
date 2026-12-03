@@ -46,6 +46,16 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
       || expectedStatCopyTail.some((value, index) => statCopy[17 + index] !== value)) {
     throw new Error(`Editor stat-copy data/position state differs: ${statCopy.join(',')}`);
   }
+  const updateStatResult = instance.exports.run_editor_update_stat_checks();
+  if (updateStatResult !== 0) {
+    throw new Error(`Shared LibZoo editor stat-update self-check failed: ${updateStatResult}`);
+  }
+  const updateStatPointer = instance.exports.editor_update_stat_output_ptr();
+  const updateStat = Array.from(new Int16Array(instance.exports.memory.buffer, updateStatPointer, 11));
+  const expectedUpdateStat = [0, 2, 130, 77, 1, 0, 2, 130, 99, -1, 0];
+  if (updateStat.some((value, index) => value !== expectedUpdateStat[index])) {
+    throw new Error(`Editor stat-update production state differs: ${updateStat.join(',')}`);
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);
@@ -62,7 +72,7 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (switchBoardResult !== 0) {
     throw new Error('Shared editor switch-board production checks failed: ' + switchBoardResult);
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, and shared BoardChange same/other/invalid-positive routes.');
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, stat parameter/default updates, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, and shared BoardChange same/other/invalid-positive routes.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
