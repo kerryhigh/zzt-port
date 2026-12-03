@@ -1561,6 +1561,14 @@ end;
     }
     $firstCopy = Join-Path $stageRoot ($probeName + '-A.OUT')
     Copy-Item -LiteralPath $firstOutput -Destination $firstCopy -Force
+    if ($EditorStatTextBranchesOnly) {
+        $limitFirstOutput = Join-Path $statStageRoot 'EDTLMAX.OUT'
+        if (-not (Test-Path -LiteralPath $limitFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindowEdit line-limit probe did not write EDTLMAX.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $limitFirstCopy = Join-Path $stageRoot 'EDTLMAX-A.OUT'
+        Copy-Item -LiteralPath $limitFirstOutput -Destination $limitFirstCopy -Force
+    }
     Invoke-DosboxSession ($probeName + '-RUN-B') @("BIN\$probeName.EXE") 'max' $statStageRoot
     $secondOutput = Join-Path $statStageRoot ($probeName + '.OUT')
     if (-not (Test-Path -LiteralPath $secondOutput -PathType Leaf)) {
@@ -1570,6 +1578,26 @@ end;
     $secondHash = (Get-FileHash -LiteralPath $secondOutput -Algorithm SHA256).Hash
     if ($firstHash -ne $secondHash) {
         throw "Fresh DOSBox-X stat-settings captures differ: $firstHash versus $secondHash."
+    }
+    if ($EditorStatTextBranchesOnly) {
+        $limitSecondOutput = Join-Path $statStageRoot 'EDTLMAX.OUT'
+        if (-not (Test-Path -LiteralPath $limitSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal TextWindowEdit line-limit capture did not write EDTLMAX.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $limitFirstHash = (Get-FileHash -LiteralPath $limitFirstCopy -Algorithm SHA256).Hash
+        $limitSecondHash = (Get-FileHash -LiteralPath $limitSecondOutput -Algorithm SHA256).Hash
+        if ($limitFirstHash -ne $limitSecondHash) {
+            throw "Fresh DOSBox-X TextWindowEdit line-limit captures differ: $limitFirstHash versus $limitSecondHash."
+        }
+        $limitOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDTLMAX.OUT'
+        if (Test-Path -LiteralPath $limitOracleOutput -PathType Leaf) {
+            $limitOracleHash = (Get-FileHash -LiteralPath $limitOracleOutput -Algorithm SHA256).Hash
+            if ($limitSecondHash -ne $limitOracleHash) {
+                throw "Direct Pascal TextWindowEdit line-limit output differs from its pinned oracle: $limitSecondHash versus $limitOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $limitSecondOutput -Destination (Join-Path $stageRoot 'EDTLMAX.OUT') -Force
+        Write-Host "Direct Pascal TextWindowEdit line-limit captures repeated identically: SHA-256 $limitSecondHash."
     }
     $stageOutput = Join-Path $stageRoot ($probeName + '.OUT')
     Copy-Item -LiteralPath $secondOutput -Destination $stageOutput -Force
@@ -1808,6 +1836,12 @@ if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnl
             (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm') `
             $(if ($EditorStatTextBranchesOnly) { 'branches' } else { 'baseline' })
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditStat comparison failed with exit code $LASTEXITCODE." }
+        if ($EditorStatTextBranchesOnly) {
+            & node 'tools/pascal-compat/compare-text-window-edit-limits.js' `
+                (Join-Path $stageRoot 'EDTLMAX.OUT') `
+                (Join-Path $repoRoot 'build\runtime-compatibility\text_window_edit_limits.wasm')
+            if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo TextWindowEdit line-limit comparison failed with exit code $LASTEXITCODE." }
+        }
     } finally {
         Pop-Location
     }

@@ -41,6 +41,7 @@ $integratedGameplayWasm = Join-Path $buildDir 'integrated_gameplay.wasm'
 $boardEdgeWasm = Join-Path $buildDir 'board_edge.wasm'
 $boardEdgeFunction = Join-Path $buildDir 'board_edge_production.inc'
 $editorFloodWasm = Join-Path $buildDir 'editor_flood_fill.wasm'
+$editorWindowLimitsWasm = Join-Path $buildDir 'text_window_edit_limits.wasm'
 $editorFloodFunction = Join-Path $buildDir 'editor_flood_fill_production.inc'
 $editorPlacementFunction = Join-Path $buildDir 'editor_placement_production.inc'
 $boardCreateFunction = Join-Path $buildDir 'zoo_board_create_production.inc'
@@ -697,6 +698,24 @@ if ($LASTEXITCODE -ne 0) { throw "Production board-create extraction failed with
 if ($LASTEXITCODE -ne 0) { throw "Production board-change extraction failed with exit code $LASTEXITCODE." }
 & $clang @editorFloodArgs
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill harness compilation failed with exit code $LASTEXITCODE." }
+$editorWindowLimitsArgs = @(
+	'--target=wasm32-unknown-unknown', '-std=c99', '-DZOO_CONFIG_ENABLE_EDITOR_CONSTANTS',
+	'-DEDITOR_ALLOCATION_POOL_SIZE=4194304', '-DEDITOR_ALLOCATION_RECORDS=4096',
+	'-O1', '-nostdlib', '-ffreestanding', '-fno-builtin', '-ffunction-sections', '-fdata-sections',
+	'-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
+	'-I', $buildDir,
+	'-Wl,--no-entry', '-Wl,--export=run_text_window_edit_limit_checks',
+	'-Wl,--export=text_window_edit_limit_output_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
+	'-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
+	(Join-Path $PSScriptRoot 'editor_flood_fill.c'),
+	(Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_window.c'),
+	'-o', $editorWindowLimitsWasm
+)
+& $clang @editorWindowLimitsArgs
+if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo text-window line-limit harness compilation failed with exit code $LASTEXITCODE." }
+& $node.Source (Join-Path $PSScriptRoot 'text-window-edit-limits-smoke.js') $editorWindowLimitsWasm
+if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo text-window line-limit check failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'run.js') $wasm $windowWasm $reloadWasm $soundWasm $oopWasm $rngWasm $playerInputWasm $spinningGunWasm $blinkWallWasm $directionSeekWasm $boardEdgeWasm $transporterWasm $soundPcmWasm $playerGlyphWasm $windowFileHintsWasm $monitorWasm $boardShootWasm $oopMovementWasm $soundTickWasm $gameClockWasm $integratedGameplayWasm
 if ($LASTEXITCODE -ne 0) { throw "Game tick exit checks failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'editor-flood-fill-smoke.js') $editorFloodWasm

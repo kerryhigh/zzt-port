@@ -13,14 +13,19 @@ typedef uint8_t jboolean;
 typedef void JNIEnv;
 typedef void *jclass;
 
+#ifndef EDITOR_ALLOCATION_POOL_SIZE
+#define EDITOR_ALLOCATION_POOL_SIZE 1024
+#endif
+#ifndef EDITOR_ALLOCATION_RECORDS
+#define EDITOR_ALLOCATION_RECORDS 256
+#endif
 static union {
 	void *pointer_alignment;
-	uint8_t bytes[1024];
+	uint8_t bytes[EDITOR_ALLOCATION_POOL_SIZE];
 } editor_allocation_pool_storage;
 #define editor_allocation_pool (editor_allocation_pool_storage.bytes)
 static size_t editor_allocation_pool_used;
 static size_t editor_free_count;
-#define EDITOR_ALLOCATION_RECORDS 256
 typedef struct {
 	void *pointer;
 	size_t size;
@@ -158,6 +163,7 @@ static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
 static int16_t text_window_edit_outputs[9];
 static int16_t text_window_edit_branch_outputs[9];
+static int16_t text_window_edit_limit_outputs[14];
 static uint8_t editor_board_name_outputs[26];
 static uint8_t editor_board_name_record_zero[51];
 static uint8_t editor_board_name_record_two[51];
@@ -1029,6 +1035,63 @@ uint32_t text_window_edit_output_ptr(void) {
 
 uint32_t text_window_edit_branch_output_ptr(void) {
 	return (uint32_t) (uintptr_t) text_window_edit_branch_outputs;
+}
+
+static void reset_text_window_limit_allocator(void) {
+	for (size_t i = 0; i < EDITOR_ALLOCATION_RECORDS; i++) {
+		editor_allocation_records[i].pointer = NULL;
+		editor_allocation_records[i].size = 0;
+		editor_allocation_records[i].active = false;
+	}
+	editor_allocation_pool_used = 0;
+	editor_free_count = 0;
+}
+
+static int16_t text_window_limit_byte(zoo_text_window *window, int16_t line) {
+	return zoo_window_line_length_at(window, line) > 0
+		? (uint8_t) window->lines[line][0] : 0;
+}
+
+static int32_t run_text_window_edit_limit_case(int16_t initial_lines, int16_t *output) {
+	zoo_text_window window = {0};
+	zoo_text_window_edit_state edit = {0};
+	for (int16_t i = 0; i < initial_lines; i++) zoo_window_append(&window, "A");
+	if (window.line_count != initial_lines
+			|| !zoo_window_edit_begin(NULL, &window, &edit, 50, 18)) return 1;
+	if (!zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_ENTER)) return 2;
+	if (zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_ESCAPE)) return 3;
+	output[0] = window.line_count;
+	output[1] = zoo_window_line_length_at(&window, 0);
+	output[2] = text_window_limit_byte(&window, 0);
+	output[3] = zoo_window_line_length_at(&window, 1);
+	output[4] = text_window_limit_byte(&window, 1);
+	output[5] = zoo_window_line_length_at(&window, (int16_t) (window.line_count - 1));
+	output[6] = text_window_limit_byte(&window, (int16_t) (window.line_count - 1));
+	zoo_window_close(&window);
+	return 0;
+}
+
+int32_t run_text_window_edit_limit_checks(void) {
+	static const int16_t expected[14] = {
+		1024, 0, 0, 1, 'A', 1, 'A',
+		1024, 1, 'A', 1, 'A', 1, 'A'
+	};
+	int32_t result;
+	memset(text_window_edit_limit_outputs, 0, sizeof(text_window_edit_limit_outputs));
+	reset_text_window_limit_allocator();
+	result = run_text_window_edit_limit_case(1023, text_window_edit_limit_outputs);
+	if (result != 0) return result;
+	reset_text_window_limit_allocator();
+	result = run_text_window_edit_limit_case(1024, text_window_edit_limit_outputs + 7);
+	if (result != 0) return result + 3;
+	for (int i = 0; i < 14; i++) {
+		if (text_window_edit_limit_outputs[i] != expected[i]) return i + 10;
+	}
+	return 0;
+}
+
+uint32_t text_window_edit_limit_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_limit_outputs;
 }
 
 int32_t run_editor_get_board_name_checks(void) {
