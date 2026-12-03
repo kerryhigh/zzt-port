@@ -71,3 +71,5 @@ tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.out -t
 tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-release-reuse.md -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-alias-retain.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-alias-retain.md -text whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/EDTLMAX.OUT -text -eol whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/EDTKEYS.OUT -text -eol whitespace=cr-at-eol
