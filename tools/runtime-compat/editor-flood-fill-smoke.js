@@ -66,6 +66,16 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (directionStat.some((value, index) => value !== expectedDirectionStat[index])) {
     throw new Error(`Editor Duplicator stat-direction state differs: ${directionStat.join(',')}`);
   }
+  const boardStatResult = instance.exports.run_editor_update_stat_board_checks();
+  if (boardStatResult !== 0) {
+    throw new Error('Shared LibZoo Passage stat-update checks failed: ' + boardStatResult);
+  }
+  const boardStatPointer = instance.exports.editor_update_stat_board_output_ptr();
+  const boardStat = Array.from(new Int16Array(instance.exports.memory.buffer, boardStatPointer, 11));
+  const expectedBoardStat = [0, 31, 42, 2, 0, 1, 11, 22, 2, -1, 0];
+  if (boardStat.some((value, index) => value !== expectedBoardStat[index])) {
+    throw new Error('Editor Passage stat/default state differs: ' + boardStat.join(','));
+  }
   const boardInfoResult = instance.exports.run_editor_board_info_checks();
   if (boardInfoResult !== 0) {
     throw new Error('Shared editor board-info production checks failed: ' + boardInfoResult);
@@ -82,7 +92,7 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (switchBoardResult !== 0) {
     throw new Error('Shared editor switch-board production checks failed: ' + switchBoardResult);
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, Tiger parameter/default updates, Duplicator parameter/direction caching, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, and shared BoardChange same/other/invalid-positive routes.');
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, Tiger parameter/default updates, Duplicator parameter/direction caching, Passage board-parameter/default caching, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, and shared BoardChange same/other/invalid-positive routes.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

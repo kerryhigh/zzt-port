@@ -70,7 +70,8 @@ param(
     [switch]$EditorClearBoardOnly,
     [switch]$EditorBoardSelectOnly,
     [switch]$EditorStatSettingsOnly,
-    [switch]$EditorStatDirectionOnly
+    [switch]$EditorStatDirectionOnly,
+    [switch]$EditorStatBoardOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -136,6 +137,7 @@ if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
 if ($EditorBoardSelectOnly) { $stageName = 'pascal-compat-editor-board-select' }
 if ($EditorStatSettingsOnly) { $stageName = 'pascal-compat-editor-stat-settings' }
 if ($EditorStatDirectionOnly) { $stageName = 'pascal-compat-editor-stat-direction' }
+if ($EditorStatBoardOnly) { $stageName = 'pascal-compat-editor-stat-board' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -983,8 +985,8 @@ function Invoke-EditorStatSettingsProbe {
     # Keep the oracle source untouched. The staged InputUpdate tape supplies
     # deterministic keys through the original EditorLoop and sidebar prompts;
     # capture and exit occur only after the original EditorEditStat returns.
-    $probeName = if ($EditorStatDirectionOnly) { 'EDDIR' } else { 'EDPARM' }
-    $probeElement = if ($EditorStatDirectionOnly) { 'E_DUPLICATOR' } else { 'E_TIGER' }
+    $probeName = if ($EditorStatDirectionOnly) { 'EDDIR' } elseif ($EditorStatBoardOnly) { 'EDBOARD' } else { 'EDPARM' }
+    $probeElement = if ($EditorStatDirectionOnly) { 'E_DUPLICATOR' } elseif ($EditorStatBoardOnly) { 'E_PASSAGE' } else { 'E_TIGER' }
     $statStageRoot = Join-Path $stageRoot 'EDITORSTATSTAGE'
     $statStageSource = Join-Path $statStageRoot 'SRC'
     $statStageBin = Join-Path $statStageRoot 'BIN'
@@ -1037,7 +1039,47 @@ function Invoke-EditorStatSettingsProbe {
 		World.EditorStatSettings[E_TIGER].StepX := -1;
 		World.EditorStatSettings[E_TIGER].StepY := 0;
 '@
-    if ($EditorStatDirectionOnly) {
+    if ($EditorStatBoardOnly) {
+        $statSetup = @'
+
+		{ Save the title board, then prepare two valid named boards. }
+		BoardClose;
+		World.BoardCount := 2;
+		World.Info.CurrentBoard := 1;
+		World.BoardLen[1] := 0;
+		World.BoardData[1] := nil;
+		BoardCreate;
+		Board.Name := 'FIRST';
+		Board.Stats[0].X := 29;
+		Board.Stats[0].Y := 12;
+		Board.Tiles[29][12].Element := E_PLAYER;
+		Board.Tiles[29][12].Color := ElementDefs[E_PLAYER].Color;
+		Board.Tiles[30][12].Element := E_EMPTY;
+		Board.Tiles[30][12].Color := $0F;
+		AddStat(30, 12, E_PASSAGE, ElementDefs[E_PASSAGE].Color, 8, StatTemplateDefault);
+		Board.Stats[1].P1 := 31;
+		Board.Stats[1].P2 := 42;
+		Board.Stats[1].P3 := 1;
+		Board.Stats[1].StepX := 0;
+		Board.Stats[1].StepY := 1;
+		World.EditorStatSettings[E_PASSAGE].P1 := 11;
+		World.EditorStatSettings[E_PASSAGE].P2 := 22;
+		World.EditorStatSettings[E_PASSAGE].P3 := 1;
+		World.EditorStatSettings[E_PASSAGE].StepX := -1;
+		World.EditorStatSettings[E_PASSAGE].StepY := 0;
+		BoardClose;
+
+		World.Info.CurrentBoard := 2;
+		World.BoardLen[2] := 0;
+		World.BoardData[2] := nil;
+		BoardCreate;
+		Board.Name := 'SECOND';
+		BoardClose;
+
+		World.Info.CurrentBoard := 1;
+		BoardOpen(1);
+'@
+    } elseif ($EditorStatDirectionOnly) {
         $statSetup = $statSetup.Replace('E_TIGER', $probeElement)
         $statSetup = $statSetup.Replace('Board.Stats[1].P1 := 0;', 'Board.Stats[1].P1 := 45;')
         $statSetup = $statSetup.Replace('Board.Stats[1].P2 := 0;', 'Board.Stats[1].P2 := 5;')
@@ -1066,6 +1108,13 @@ function Invoke-EditorStatSettingsProbe {
 '@
     if ($EditorStatDirectionOnly) {
         $statCapture = $statCapture.Replace('EDPARM.OUT', 'EDDIR.OUT').Replace('E_TIGER', $probeElement)
+    } elseif ($EditorStatBoardOnly) {
+        $statCapture = $statCapture.Replace('EDPARM.OUT', 'EDBOARD.OUT').Replace('E_TIGER', $probeElement)
+        $statCapture = $statCapture.Replace(
+            'World.EditorStatSettings[E_PASSAGE].StepY);',
+            'World.EditorStatSettings[E_PASSAGE].StepY, '' '', World.BoardCount, '' '', World.Info.CurrentBoard);')
+    } else {
+        $statCapture = $statCapture.Replace('E_TIGER', $probeElement)
     }
     $statCapture = $statCapture.Replace('`t', "`t").TrimEnd("`r", "`n")
     $stagedEditor = $stagedEditor.Insert($statEditIndex + $statEditAnchor.Length, $statCapture)
@@ -1302,13 +1351,19 @@ if ($EditorBoardSelectOnly) {
     return
 }
 
-if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly) {
+if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnly) {
     $statSettingsOutput = Invoke-EditorStatSettingsProbe
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
         if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
-        $statComparator = if ($EditorStatDirectionOnly) { 'tools/pascal-compat/compare-editor-stat-direction.js' } else { 'tools/pascal-compat/compare-editor-stat-settings.js' }
+        $statComparator = if ($EditorStatDirectionOnly) {
+            'tools/pascal-compat/compare-editor-stat-direction.js'
+        } elseif ($EditorStatBoardOnly) {
+            'tools/pascal-compat/compare-editor-stat-board.js'
+        } else {
+            'tools/pascal-compat/compare-editor-stat-settings.js'
+        }
         & node $statComparator `
             $statSettingsOutput `
             (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
