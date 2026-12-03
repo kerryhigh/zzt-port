@@ -1172,6 +1172,10 @@ def main() -> None:
                 )
             if "fields_matched" in item and "fields_total" in item:
                 field_summary = f"{item['fields_matched']}/{item['fields_total']} fields matched"
+            elif "serialized_bytes_matched" in item and "serialized_bytes_total" in item:
+                field_summary = (
+                    f"{item['serialized_bytes_matched']}/{item['serialized_bytes_total']} serialized bytes matched"
+                )
             else:
                 field_summary = "field-level totals not emitted by this comparator"
             source_revision = item.get("source_revision", "not recorded")

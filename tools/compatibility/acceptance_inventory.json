@@ -13774,12 +13774,30 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:528"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_transfer",
+          "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_parse",
+          "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_serialize"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BRDXFER.PAS",
+          "tools/pascal-compat/BRDIOPRB.PAS",
+          "tools/pascal-compat/compare-editor-brd-transfer.js",
+          "tools/pascal-compat/compare-editor-brd-truncation.js",
+          "tools/pascal-compat/compare-editor-brd-export.js",
+          "tools/pascal-compat/verify-brd-truncation.ps1"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EXPRT.BRD (321 direct-Pascal export bytes)",
+          "tools/pascal-compat/oracle-outputs/EXPRT.OUT (direct-Pascal editor return state)",
+          "tools/compatibility/evidence/2026-11-27-e2-02-pascal-brd-truncation-matrix.md (six direct EditorTransferBoard import boundary cases)",
+          "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-every-byte-truncation.md (289/289 strict-prefix direct Pascal comparisons)",
+          "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-trailing-save-reopen.md (trailing-data import and .ZZT save/reload)",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-transfer-export.md (original Export route; 321-byte file and 319-byte shared serializer body match)"
+        ],
+        "evidence_class": "D+DP+P",
+        "verification_result": "The original EditorTransferBoard import and export routes are mapped to shared .BRD transfer/parse/serialize semantics. Six selected import boundaries match defined state fields; all 289 strict prefixes of one 291-byte fixture match 2,312/2,312 defined fields and 92,191/92,191 BoardClose bytes; the valid trailing-data import and one .ZZT save/reload subcase match. A direct EditorLoop export of an initialized board writes a 321-byte .BRD identical to the subsequent Pascal BoardClose record, and the shared parser/serializer matches all 319 body bytes. Production-only parser rejection is recorded separately. Other editor mutations and failure/allocator histories remain open.",
+        "scope_status": "shared_import_export_codec_mapped; direct_Pascal_D_DP_verified_for_captured_routes; editor_edge_cases_pending"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORUPDATESIDEBAR",
@@ -58499,12 +58517,30 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:528"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "requires_mutation_or_ui_scope_review",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_transfer",
+          "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_parse",
+          "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_serialize"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BRDXFER.PAS",
+          "tools/pascal-compat/BRDIOPRB.PAS",
+          "tools/pascal-compat/compare-editor-brd-transfer.js",
+          "tools/pascal-compat/compare-editor-brd-truncation.js",
+          "tools/pascal-compat/compare-editor-brd-export.js",
+          "tools/pascal-compat/verify-brd-truncation.ps1"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EXPRT.BRD (321 direct-Pascal export bytes)",
+          "tools/pascal-compat/oracle-outputs/EXPRT.OUT (direct-Pascal editor return state)",
+          "tools/compatibility/evidence/2026-11-27-e2-02-pascal-brd-truncation-matrix.md (six direct EditorTransferBoard import boundary cases)",
+          "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-every-byte-truncation.md (289/289 strict-prefix direct Pascal comparisons)",
+          "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-trailing-save-reopen.md (trailing-data import and .ZZT save/reload)",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-transfer-export.md (original Export route; 321-byte file and 319-byte shared serializer body match)"
+        ],
+        "evidence_class": "D+DP+P",
+        "verification_result": "The original EditorTransferBoard import and export routes are mapped to shared .BRD transfer/parse/serialize semantics. Six selected import boundaries match defined state fields; all 289 strict prefixes of one 291-byte fixture match 2,312/2,312 defined fields and 92,191/92,191 BoardClose bytes; the valid trailing-data import and one .ZZT save/reload subcase match. A direct EditorLoop export of an initialized board writes a 321-byte .BRD identical to the subsequent Pascal BoardClose record, and the shared parser/serializer matches all 319 body bytes. Production-only parser rejection is recorded separately. Other editor mutations and failure/allocator histories remain open.",
+        "scope_status": "shared_import_export_codec_mapped; direct_Pascal_D_DP_verified_for_captured_routes; editor_edge_cases_pending"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORUPDATESIDEBAR",

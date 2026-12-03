@@ -248,6 +248,62 @@ if ($summary.save_reopen.production_raw_board_data_sha256 -ne $firstRoundtripPro
 $summary | Add-Member -NotePropertyName fresh_dosbox_sessions -NotePropertyValue 2
 $summary | Add-Member -NotePropertyName identical_direct_pascal_capture_hash_across_sessions -NotePropertyValue $true
 
+# The existing boundary matrix selects Import. Reuse the real EditorLoop and
+# EditorTransferBoard again with only the menu choice changed to Export, then
+# compare the file produced by that original route with BoardClose and the
+# shared LibZoo .BRD parser/serializer.
+$exportEditor = [IO.File]::ReadAllText($editorPath)
+$exportTransferStart = $exportEditor.IndexOf('procedure EditorTransferBoard;', [StringComparison]::Ordinal)
+if ($exportTransferStart -lt 0) {
+    throw 'Could not locate EditorTransferBoard in the staged Pascal source for export verification.'
+}
+$exportChoiceAt = $exportEditor.IndexOf('i := 0;', $exportTransferStart, [StringComparison]::Ordinal)
+if ($exportChoiceAt -lt 0) {
+    throw 'Could not locate the controlled Import choice in the staged EditorTransferBoard source.'
+}
+$exportEditor = $exportEditor.Remove($exportChoiceAt, 'i := 0;'.Length).Insert($exportChoiceAt, 'i := 1;')
+$exportFilenameAnchor = "SidebarPromptString('Export board', '.BRD', SavedBoardFileName, PROMPT_ALPHANUM);"
+if (-not $exportEditor.Contains($exportFilenameAnchor)) {
+    throw 'Could not locate the Export filename prompt boundary in the staged EditorTransferBoard source.'
+}
+$exportEditor = $exportEditor.Replace($exportFilenameAnchor, 'SavedBoardFileName := World.Info.Name;')
+[IO.File]::WriteAllText($editorPath, $exportEditor, [Text.UTF8Encoding]::new($false))
+Remove-Item -LiteralPath (Join-Path $stageBin 'BRDXFER.EXE') -Force -ErrorAction SilentlyContinue
+Invoke-DosboxSession 'EXPORT-ENGINE-COMPILE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > EXPCOMP.LOG')
+if ([IO.File]::ReadAllText((Join-Path $stageRoot 'EXPCOMP.LOG')) -match 'Error\s+\d+:') {
+    throw 'Turbo Pascal reported an error while compiling the export-route engine units.'
+}
+Invoke-DosboxSession 'EXPORT-PROBE-COMPILE' @('TPC.EXE /B /EBIN /ISRC /USRC BRDXFER.PAS > EXPPROBE.LOG')
+if ([IO.File]::ReadAllText((Join-Path $stageRoot 'EXPPROBE.LOG')) -match 'Error\s+\d+:') {
+    throw 'Turbo Pascal reported an error while compiling the export-route probe.'
+}
+if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'BRDXFER.EXE') -PathType Leaf)) {
+    throw 'Turbo Pascal did not produce the export-route BRDXFER.EXE.'
+}
+Invoke-DosboxSession 'EXPORT-RUN' @('BIN\BRDXFER.EXE EXPRT EXPRT.OUT') 'max'
+foreach ($exportFile in @('EXPRT.BRD', 'EXPRT.DAT', 'EXPRT.OUT')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $exportFile) -PathType Leaf)) {
+        throw "Original EditorTransferBoard Export route did not write $exportFile."
+    }
+}
+$exportComparatorOutput = & $node.Source (Join-Path $PSScriptRoot 'compare-editor-brd-export.js') `
+    $stageRoot $wasm `
+    (Join-Path $PSScriptRoot 'oracle-outputs\EXPRT.BRD') `
+    (Join-Path $PSScriptRoot 'oracle-outputs\EXPRT.OUT')
+if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/shared .BRD export differential failed with exit code $LASTEXITCODE." }
+$exportCapture = Get-Content -LiteralPath (Join-Path $stageRoot 'EXPRT.OUT') -Raw
+if ($exportCapture -notmatch '^board 6 41 0 21 47 30 12 ') {
+    throw "EditorTransferBoard Export did not return the expected initialized board state: $exportCapture"
+}
+$exportFileHash = (Get-FileHash -LiteralPath (Join-Path $stageRoot 'EXPRT.BRD') -Algorithm SHA256).Hash.ToLowerInvariant()
+$summary | Add-Member -NotePropertyName editor_export -NotePropertyValue ([ordered]@{
+    original_editor_transfer_board_export_route = 'passed'
+    exported_file_sha256 = $exportFileHash
+    pascal_boardclose_bytes_match = $true
+    shared_libzoo_parse_serialize_match = $true
+    comparator_output = ($exportComparatorOutput -join ' ')
+})
+
 $dosboxVersion = (Get-Item -LiteralPath $DosboxExecutable).VersionInfo.FileVersion
 $dosboxSha = (Get-FileHash -LiteralPath $DosboxExecutable -Algorithm SHA256).Hash.ToLowerInvariant()
 $tpHashes = @{}
@@ -267,7 +323,9 @@ if ($LASTEXITCODE -ne 0 -or -not $engineSourceTreeSha) {
 $enginePaths = @(
     'third_party/libzoo/src/libzoo/zoo_editor_brd.c',
     'tools/pascal-compat/BRDXFER.PAS',
+    'tools/pascal-compat/compare-editor-brd-export.js',
     'tools/pascal-compat/compare-editor-brd-truncation.js',
+    'tools/pascal-compat/verify-brd-truncation.ps1',
     'tools/serializer-compat/world_roundtrip.c'
 )
 $engineDirtyPaths = @(& $git.Source -C $repoRoot status --short -- $enginePaths)
@@ -288,4 +346,4 @@ $summary | Add-Member -NotePropertyName toolchain -NotePropertyValue ([ordered]@
     engine_source_dirty = ($engineDirtyPaths.Count -ne 0)
 })
 [IO.File]::WriteAllText($summaryPath, ($summary | ConvertTo-Json -Depth 8) + "`n", [Text.UTF8Encoding]::new($false))
-Write-Host "Direct Pascal/production prefix matrix passed; summary: $summaryPath"
+Write-Host "Direct Pascal/production .BRD import matrix and EditorTransferBoard Export route passed; summary: $summaryPath"

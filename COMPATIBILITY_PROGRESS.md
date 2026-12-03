@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused verification:** 2026-12-03 — `EditorPlaceTile copied-stat paste branch through shared LibZoo`; source `89b19e6863046c69638735681f90f3506612c672 plus recorded worktree changes`  
+**Most recent focused verification:** 2026-12-03 — `EditorTransferBoard Export branch through original EditorLoop`; source `c4e8c90ea136756e655dd124a0da086bb81a01b4 plus recorded worktree changes`  
 **Last full clean-suite verification:** 2026-11-29 — source `c785d2a46b359879cbfacc6fda45af4d128beb6d`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -33,11 +33,11 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Required evidence classes mapped: **54/54**; D: 42, S: 15, P: 11, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **13**; IDs: E2-01-AC004, E2-01-AC005, E2-03-AC004, E2-04-AC004, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-09-AC001, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
-- Unclassified source inventory entries: **751**; explicitly excluded adapter/presentation entries: **98**.
+- Unclassified source inventory entries: **749**; explicitly excluded adapter/presentation entries: **98**.
 - Frozen serialized-field source map: **87/87** field rows mapped; **55** rows link to compiled-Pascal sample files and direct byte comparisons, while 31 runtime-only rows and 1 pointer-container row are explicitly classified. Sample mapping does not satisfy the per-field boundary matrix or close acceptance cases. See [`serialization_field_audit.json`](tools/compatibility/serialization_field_audit.json) and [field-map evidence](tools/compatibility/evidence/2026-12-02-e2-02-serialized-field-map.md).
 - Direct `.SAV` body-prefix WorldLoad matrix: **25,953/25,953** strict prefixes verified in non-overlapping consecutive shards (512–1023, 1024–1039, 1040–1055, 1056–1071, 1072–1199, 1200–1455, 1456–1967, 1968–2479, 2480–2991, 2992–3503, 3504–4015, 4016–4527, 4528–5039, 5040–5551, 5552–6063, 6064–6575, 6576–7087, 7088–7599, 7600–8111, 8112–8623, 8624–9135, 9136–9647, 9648–10159, 10160–10671, 10672–11183, 11184–11695, 11696–12207, 12208–12719, 12720–13231, 13232–13743, 13744–14255, 14256–14767, 14768–15279, 15280–15791, 15792–16303, 16304–16815, 16816–17327, 17328–17839, 17840–18351, 18352–18863, 18864–19375, 19376–19887, 19888–20399, 20400–20911, 20912–21423, 21424–21935, 21936–22447, 22448–22959, 22960–23471, 23472–23983, 23984–24495, 24496–25007, 25008–25519, 25520–26031, 26032–26464); **87,850,905/87,850,905** comparable state fields matched across 3301 DOSBox-X sessions, excluding the documented private board-buffer length; unexplained differences: 0; remaining prefixes: **0**. These are supplemental shard results, not clean-suite or acceptance-closure credit. See [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json).
 - Direct `.ZZT` file-prefix WorldLoad matrix: **3,584/26,465** strict prefixes verified in non-overlapping consecutive shards (0–511, 512–1023, 1024–1535, 1536–2047, 2048–2559, 2560–3071, 3072–3583); **12,131,840/12,131,840** comparable state fields matched across 462 DOSBox-X sessions, excluding the documented private board-buffer length; unexplained differences: 0; remaining prefixes: **22,881**. This is supplemental D/DP coverage with no clean-suite or acceptance-closure credit. See [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json).
-- Pascal routine scope review: **112/223** records have a scope decision; **111** still require a shared mapping or explicit adapter exclusion. Current recorded subsets: **12** VIDEO presentation adapters, **10** platform input adapters, and **1** captured shared `InputUpdate` mapping; E2-01-AC001 remains open.
+- Pascal routine scope review: **113/223** records have a scope decision; **110** still require a shared mapping or explicit adapter exclusion. Current recorded subsets: **12** VIDEO presentation adapters, **10** platform input adapters, and **1** captured shared `InputUpdate` mapping; E2-01-AC001 remains open.
 - Evidence totals remain separate: D counts compiled-Pascal sessions; DP counts configured direct comparisons; S counts source-derived model rows; P counts recorded production-only regressions; I counts only completed full integrated fixtures.
 
 ## Evidence inventory
@@ -96,17 +96,17 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 | Inventory | Cases | Classified with D/S/P/DP/I | Explicitly excluded | Unclassified |
 |---|---:|---:|---:|---:|
-| Pascal routines | 223 | 94 | 27 | 102 |
+| Pascal routines | 223 | 95 | 27 | 101 |
 | Element callback routines | 58 | 58 | 0 | 0 |
 | Pascal branch sites | 991 | 397 | 47 | 547 |
 | OOP words and aliases | 122 | 110 | 12 | 0 |
 | OOP parser error paths | 9 | 9 | 0 | 0 |
 | Serialized fields | 87 | 0 | 0 | 87 |
 | RNG call sites | 29 | 29 | 0 | 0 |
-| Editor routines requiring scope/mutation mapping | 27 | 10 | 2 | 15 |
+| Editor routines requiring scope/mutation mapping | 27 | 11 | 2 | 14 |
 | Input paths requiring core/adapter mapping | 11 | 1 | 10 | 0 |
 
-Total unclassified source inventory entries: **751**; explicitly excluded: **98**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
+Total unclassified source inventory entries: **749**; explicitly excluded: **98**. Source locations, routine-to-production candidates, callback branches, parser words, serialized fields, RNG sites, editor procedures, and input routines are kept as explicit acceptance records; an empty test mapping is not treated as coverage.
 - E2-05 finite OOP token/error inventory: 122 token rows include 42 normalized element names, 12 explicit empty-name element exclusions, 7 colors, and 3 special #BIND selectors. All 9 OopError call sites are enumerated; 0 still lack both direct Pascal and direct production-comparison evidence. #BIND SELF is S+D+DP+P; direct differential passed (1/1 SELF cases, 3/3 fields). This correction adds no acceptance case or blocker. See [inventory evidence](tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md).
 - E2-05 OOP subinventory evidence (overlapping D/S/P/DP/I classes): 122/122 token rows have both D and DP; 122/122 have S source mapping; 7/122 have P production-only regression evidence; 6/6 alias groups have both D and DP; 9/9 parser error paths have both D and DP. These source-inventory rows are subinventory counts, not top-level checklist acceptance closures.
 - E2-05 OOP executable Pascal branch inventory: **178/178** source branch rows have direct-Pascal plus production-comparison evidence; 0 executable rows still lack D+DP mapping; 7 comment/string rows are excluded. A mapped row records exercised route evidence, not exhaustive truth-table coverage for every compound predicate.
@@ -699,5 +699,6 @@ Total unclassified source inventory entries: **751**; explicitly excluded: **98*
 - 2026-12-03T00:43:58Z E2-01 `[EditorEditBoardInfo metadata mutation through the shared production API]`: S+P; no new session; prior oracle use not recorded; direct differential invocations not recorded/0 passed; not recorded/not recorded cases and field-level totals not emitted by this comparator; runtime suite not run for this focused matrix; source `f6dc837d4f7b48fd3adf7ef2804c7401cf5f22dd plus recorded worktree changes`; toolchain: TP not recorded; DOSBox-X not recorded; NDK/Clang 27.2.12479018; Node v22.19.0; Python not recorded; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md).
 - 2026-12-03T03:06:00Z E2-09 `[EditorSetAndCopyTile set/copy/paste semantics through shared LibZoo]`: D+DP+P; 1/1 sessions passed; direct differential invocations 1/1 passed; 1/1 cases and 9/9 fields matched; runtime suite exit 0; source `c428711d285245d2e8718eb58320986a1379092d plus recorded worktree changes`; toolchain: TP 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-set-copy.md).
 - 2026-12-03T04:20:38Z E2-09 `[EditorPlaceTile copied-stat paste branch through shared LibZoo]`: D+DP+P; 1/1 sessions passed; direct differential invocations 1/1 passed; 1/1 cases and 24/24 fields matched; runtime suite exit 0; source `89b19e6863046c69638735681f90f3506612c672 plus recorded worktree changes`; toolchain: TP 5.5; DOSBox-X 2022.09.0; NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-copy.md).
+- 2026-12-03T05:07:59Z E2-09 `[EditorTransferBoard Export branch through original EditorLoop]`: D+DP; 3/3 sessions passed; direct differential invocations 3/3 passed; 1/1 cases and 319/319 serialized bytes matched; runtime suite not run for this focused matrix; source `c4e8c90ea136756e655dd124a0da086bb81a01b4 plus recorded worktree changes`; toolchain: TP 5.5; DOSBox-X 2022.09.0; NDK/Clang not recorded; Node v22.19.0; Python 3.13.7; no new acceptance case, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-transfer-export.md).
 
 Generated by `python tools/compatibility/generate_progress.py`. Do not edit this report manually.
