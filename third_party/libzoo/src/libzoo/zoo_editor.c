@@ -94,6 +94,27 @@ int zoo_editor_get_board_name(const zoo_state *state, int16_t board_id,
     return 0;
 }
 
+bool zoo_editor_should_save_changed(const zoo_editor_context *context,
+        bool prompt_accepted, bool escape_after_prompt) {
+    return context != NULL && context->was_modified
+            && prompt_accepted && !escape_after_prompt;
+}
+
+int zoo_editor_set_world_name(zoo_state *state, const uint8_t *file_name,
+        int32_t file_name_length) {
+    if (state == NULL || file_name_length < 0 || file_name_length > 50
+            || (file_name_length > 0 && file_name == NULL)) {
+        return ZOO_ERROR_INVAL;
+    }
+
+    const char *value = file_name_length == 0 ? "" : (const char *) file_name;
+    zoo_io_pstring_assign_pascal(state->world.info.name,
+            sizeof(state->world.info.name) - 1,
+            state->world.info.io_name_data, &state->world.info.io_name_length,
+            &state->world.info.io_name_valid, value, (size_t) file_name_length);
+    return 0;
+}
+
 int zoo_editor_update_board_info(zoo_state *state, zoo_editor_context *context,
         const uint8_t *name, int32_t name_length, int max_shots, int is_dark,
         int reenter_when_zapped, int north, int south, int west, int east,

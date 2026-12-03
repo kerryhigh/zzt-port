@@ -94,6 +94,7 @@ static int16_t editor_update_stat_text_outputs[6];
 static uint8_t editor_board_name_outputs[26];
 static uint8_t editor_board_name_record_zero[51];
 static uint8_t editor_board_name_record_two[51];
+static int16_t editor_save_changed_outputs[5 * 33];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
 static uint8_t editor_fill_snapshot[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
 static bool editor_clear_capture_enabled;
@@ -867,6 +868,99 @@ int32_t run_editor_get_board_name_checks(void) {
 
 uint32_t editor_board_name_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_board_name_outputs;
+}
+
+int32_t run_editor_save_changed_checks(void) {
+    static const uint8_t initial_name[20] = {
+        'A','B','C','D','E','F','G','H','I','J',
+        'K','L','M','N','O','P','Q','R','S','T'
+    };
+    static const uint8_t original_file_name[8] = {
+        'O','R','I','G','I','N','A','L'
+    };
+    static const uint8_t saved_file_name[5] = {'S','A','V','E','D'};
+    size_t offset = 0;
+
+    for (int mode = 0; mode < 5; mode++) {
+        clear_state();
+        if (zoo_editor_set_world_name(&game, initial_name,
+                (int32_t) sizeof(initial_name)) != 0) return 1;
+
+        editor_context.was_modified = mode != 0;
+        bool prompt_accepted = mode == 2 || mode == 3 || mode == 4;
+        bool escape_after_prompt = mode == 3;
+        bool save_called = zoo_editor_should_save_changed(&editor_context,
+                prompt_accepted, escape_after_prompt);
+        const uint8_t *final_file_name = original_file_name;
+        int32_t final_file_name_length = (int32_t) sizeof(original_file_name);
+        if (save_called && mode == 2) {
+            final_file_name = saved_file_name;
+            final_file_name_length = (int32_t) sizeof(saved_file_name);
+        }
+
+        if (zoo_editor_set_world_name(&game, final_file_name,
+                final_file_name_length) != 0) return 2;
+
+        editor_save_changed_outputs[offset++] = (int16_t) mode;
+        editor_save_changed_outputs[offset++] = mode == 0 ? 0 : 1; /* prompt calls */
+        editor_save_changed_outputs[offset++] = save_called ? 1 : 0;
+        editor_save_changed_outputs[offset++] = game.world.info.io_name_length;
+        for (int i = 0; i < 20; i++) {
+            editor_save_changed_outputs[offset++] = game.world.info.io_name_data[i];
+        }
+        editor_save_changed_outputs[offset++] = (int16_t) final_file_name_length;
+        for (int i = 0; i < 8; i++) {
+            editor_save_changed_outputs[offset++] = i < final_file_name_length
+                    ? final_file_name[i] : 0;
+        }
+    }
+    if (offset != sizeof(editor_save_changed_outputs) / sizeof(editor_save_changed_outputs[0])) return 3;
+
+    for (int modified = 0; modified <= 1; modified++) {
+        for (int accepted = 0; accepted <= 1; accepted++) {
+            for (int escape = 0; escape <= 1; escape++) {
+                bool expected = modified && accepted && !escape;
+                editor_context.was_modified = modified != 0;
+                if (zoo_editor_should_save_changed(NULL, accepted, escape)) return 4;
+                if (zoo_editor_should_save_changed(&editor_context, accepted, escape)
+                        != expected) return 5;
+            }
+        }
+    }
+
+    clear_state();
+    uint8_t seed[20];
+    uint8_t value[50];
+    for (int i = 0; i < 20; i++) seed[i] = (uint8_t) ('a' + i);
+    for (int i = 0; i < 50; i++) value[i] = (uint8_t) (0x80 + i);
+    if (zoo_editor_set_world_name(&game, seed, 20) != 0) return 6;
+    if (zoo_editor_set_world_name(&game, value, 50) != 0
+            || game.world.info.io_name_length != 20
+            || memcmp(game.world.info.io_name_data, value, 20) != 0) return 7;
+    value[0] = 'X'; value[1] = 0; value[2] = 'Y';
+    if (zoo_editor_set_world_name(&game, value, 3) != 0
+            || game.world.info.io_name_length != 3
+            || memcmp(game.world.info.io_name_data, value, 3) != 0) return 8;
+    uint8_t old_name[21];
+    memcpy(old_name, game.world.info.name, sizeof(old_name));
+    uint8_t old_raw_name[20];
+    memcpy(old_raw_name, game.world.info.io_name_data, sizeof(old_raw_name));
+    uint8_t old_length = game.world.info.io_name_length;
+    if (zoo_editor_set_world_name(NULL, value, 3) != ZOO_ERROR_INVAL
+            || zoo_editor_set_world_name(&game, NULL, 1) != ZOO_ERROR_INVAL
+            || zoo_editor_set_world_name(&game, value, -1) != ZOO_ERROR_INVAL
+            || zoo_editor_set_world_name(&game, value, 51) != ZOO_ERROR_INVAL) return 9;
+    if (memcmp(old_name, game.world.info.name, sizeof(old_name)) != 0
+            || memcmp(old_raw_name, game.world.info.io_name_data, sizeof(old_raw_name)) != 0
+            || old_length != game.world.info.io_name_length) return 10;
+    if (zoo_editor_set_world_name(&game, NULL, 0) != 0
+            || game.world.info.io_name_length != 0
+            || memcmp(game.world.info.io_name_data, value, 3) != 0) return 11;
+    return 0;
+}
+
+uint32_t editor_save_changed_output_ptr(void) {
+    return (uint32_t) (uintptr_t) editor_save_changed_outputs;
 }
 
 uint32_t editor_placement_output_ptr(void) {

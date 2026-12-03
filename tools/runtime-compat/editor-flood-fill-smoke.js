@@ -117,7 +117,27 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (boardName.some((value, index) => value !== expectedBoardName[index])) {
     throw new Error('Shared editor board-name bytes differ: ' + boardName.join(','));
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, Tiger parameter/default updates, Duplicator parameter/direction caching, Passage board-parameter/default caching, Scroll program-text replacement, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, shared BoardChange same/other/invalid-positive routes, and board-name lookups.');
+  const saveChangedResult = instance.exports.run_editor_save_changed_checks();
+  if (saveChangedResult !== 0) {
+    throw new Error('Shared editor save-changed gate/name checks failed: ' + saveChangedResult);
+  }
+  const saveChangedPointer = instance.exports.editor_save_changed_output_ptr();
+  const saveChanged = Array.from(new Int16Array(instance.exports.memory.buffer, saveChangedPointer, 165));
+  const expectedSaveChanged = [];
+  const initialName = Array.from(Buffer.from('ABCDEFGHIJKLMNOPQRST'));
+  const originalName = Array.from(Buffer.from('ORIGINAL'));
+  const savedName = Array.from(Buffer.from('SAVED'));
+  for (let mode = 0; mode < 5; mode++) {
+    const saveCalled = mode === 2 || mode === 4;
+    const finalName = mode === 2 ? savedName : originalName;
+    const worldBytes = [...(mode === 2 ? savedName : originalName), ...initialName.slice(finalName.length)];
+    expectedSaveChanged.push(mode, mode === 0 ? 0 : 1, saveCalled ? 1 : 0,
+      finalName.length, ...worldBytes, finalName.length, ...finalName, ...new Array(8 - finalName.length).fill(0));
+  }
+  if (saveChanged.some((value, index) => value !== expectedSaveChanged[index])) {
+    throw new Error('Shared editor save-changed state differs: ' + saveChanged.join(','));
+  }
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, direct set/copy/paste, copied-stat script deep-copy behavior, Tiger parameter/default updates, Duplicator parameter/direction caching, Passage board-parameter/default caching, Scroll program-text replacement, MAX_STAT refusal, shallow legacy clipboard aliasing, CP437 board-info updates, append/clear mutation paths, shared BoardChange same/other/invalid-positive routes, board-name lookups, and EditorAskSaveChanged save-gate/world-name semantics.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

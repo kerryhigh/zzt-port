@@ -38,6 +38,12 @@ int zoo_editor_append_board(zoo_state *state, const uint8_t *name,
    50 payload bytes. Inactive board records are copied byte-for-byte. */
 int zoo_editor_get_board_name(const zoo_state *state, int16_t board_id,
         bool title_screen_is_none, uint8_t out_name[51]);
+/* EditorAskSaveChanged's nested save gate. The prompt itself is frontend I/O. */
+bool zoo_editor_should_save_changed(const zoo_editor_context *context,
+        bool prompt_accepted, bool escape_after_prompt);
+/* Assign LoadedGameFileName (Pascal string[50]) to World.Info.Name (string[20]). */
+int zoo_editor_set_world_name(zoo_state *state, const uint8_t *file_name,
+        int32_t file_name_length);
 int zoo_editor_clear_board(zoo_state *state);
 int zoo_editor_prepare_tile(zoo_state *state, zoo_editor_context *context,
         int16_t x, int16_t y);

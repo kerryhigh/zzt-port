@@ -73,7 +73,8 @@ param(
     [switch]$EditorStatDirectionOnly,
     [switch]$EditorStatBoardOnly,
     [switch]$EditorStatTextOnly,
-    [switch]$EditorBoardNameOnly
+    [switch]$EditorBoardNameOnly,
+    [switch]$EditorSaveChangedOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -896,6 +897,145 @@ function Invoke-EditorClearBoardProbe {
     }
 }
 
+function Invoke-EditorSaveChangedProbe {
+    # Keep the reference source untouched. InputUpdate is fixed to Q, the
+    # SidebarPromptYesNo adapter supplies a deterministic result/key pair, and
+    # GameWorldSave is replaced only by a call/name-result capture stub. The
+    # original EditorAskSaveChanged body remains compiled and unchanged.
+    $saveStageRoot = Join-Path $stageRoot 'EDSAVECLEAN'
+    $saveStageSource = Join-Path $saveStageRoot 'SRC'
+    $saveStageBin = Join-Path $saveStageRoot 'BIN'
+    if (Test-Path -LiteralPath $saveStageRoot) {
+        $resolvedSaveStage = (Resolve-Path -LiteralPath $saveStageRoot).Path
+        if (-not $resolvedSaveStage.StartsWith(($stageRoot.TrimEnd([char]92) + [string][char]92), [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Refusing to replace an editor-save staging directory outside the verification stage: $resolvedSaveStage"
+        }
+        Remove-Item -LiteralPath $resolvedSaveStage -Recurse -Force
+    }
+    New-Item -ItemType Directory -Force -Path $saveStageSource, $saveStageBin | Out-Null
+    Copy-Item -Path (Join-Path (Join-Path $sourceRoot 'SRC') '*') -Destination $saveStageSource -Recurse -Force
+    Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TPC.EXE') -Destination $saveStageRoot
+    Copy-Item -LiteralPath (Join-Path $PascalToolchain 'TURBO.TPL') -Destination $saveStageRoot
+
+    $stagedEditorPath = Join-Path $saveStageSource 'EDITOR.PAS'
+    $stagedGamePath = Join-Path $saveStageSource 'GAME.PAS'
+    $stagedVarsPath = Join-Path $saveStageSource 'GAMEVARS.PAS'
+    $editorOriginal = [IO.File]::ReadAllText($stagedEditorPath)
+    $gameOriginal = [IO.File]::ReadAllText($stagedGamePath)
+    $varsOriginal = [IO.File]::ReadAllText($stagedVarsPath)
+
+    $varsAnchor = "`t`tLoadedGameFileName: TString50;"
+    if (-not $varsOriginal.Contains($varsAnchor)) { throw 'Could not locate LoadedGameFileName for EDSAVE controlled setup.' }
+    $stagedVars = $varsOriginal.Replace($varsAnchor,
+        $varsAnchor + "`r`n`t`tEditorSaveProbeMode: integer;`r`n`t`tEditorSaveProbePromptCalls: integer;`r`n`t`tEditorSaveProbeSaveCalls: integer;")
+
+    $editorLoopIndex = $editorOriginal.LastIndexOf('procedure EditorLoop;', [StringComparison]::Ordinal)
+    if ($editorLoopIndex -lt 0) { throw 'Could not locate EditorLoop for EDSAVE.' }
+    $editorLoop = $editorOriginal.Substring($editorLoopIndex)
+    $modifiedAnchor = "`t`twasModified := false;"
+    $inputAnchor = "`t`t`tInputUpdate;"
+    $exitAnchor = "`t`t`tif editorExitRequested then begin"
+    if (-not $editorLoop.Contains($modifiedAnchor) -or -not $editorLoop.Contains($inputAnchor) -or -not $editorLoop.Contains($exitAnchor)) {
+        throw 'Could not locate EditorLoop setup/input/exit anchors for EDSAVE.'
+    }
+    $editorLoop = $editorLoop.Replace($modifiedAnchor, "`t`twasModified := EditorSaveProbeMode <> 0;")
+    $editorLoop = $editorLoop.Replace($inputAnchor, $inputAnchor + "`r`n`t`t`tInputKeyPressed := 'Q';")
+    $exitIndex = $editorLoop.IndexOf($exitAnchor, [StringComparison]::Ordinal)
+    $askIndex = $editorLoop.IndexOf('EditorAskSaveChanged;', $exitIndex, [StringComparison]::Ordinal)
+    if ($askIndex -lt 0) { throw 'Could not locate the exit save gate for EDSAVE capture.' }
+    $askEnd = $askIndex + 'EditorAskSaveChanged;'.Length
+    $editorLoop = $editorLoop.Insert($askEnd, "`r`n`t`t`t`tExit;")
+    $stagedEditor = $editorOriginal.Substring(0, $editorLoopIndex) + $editorLoop
+
+    $yesNoIndex = $gameOriginal.LastIndexOf('function SidebarPromptYesNo(', [StringComparison]::Ordinal)
+    $yesNoEnd = if ($yesNoIndex -ge 0) { $gameOriginal.IndexOf('procedure SidebarPromptString(', $yesNoIndex, [StringComparison]::Ordinal) } else { -1 }
+    if ($yesNoIndex -lt 0 -or $yesNoEnd -lt 0) { throw 'Could not bound SidebarPromptYesNo for EDSAVE scripted prompt input.' }
+    $yesNoStub = @'
+function SidebarPromptYesNo(message: string; defaultReturn: boolean): boolean;
+begin
+	Inc(EditorSaveProbePromptCalls);
+	case EditorSaveProbeMode of
+		1: begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
+		2, 4: begin InputKeyPressed := 'Y'; SidebarPromptYesNo := true; end;
+		3: begin InputKeyPressed := KEY_ESCAPE; SidebarPromptYesNo := true; end;
+		else begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
+	end;
+end;
+
+'@
+    $stagedGame = $gameOriginal.Substring(0, $yesNoIndex) + $yesNoStub + $gameOriginal.Substring($yesNoEnd)
+
+    $saveRoutineIndex = $stagedGame.LastIndexOf('procedure GameWorldSave(', [StringComparison]::Ordinal)
+    $saveRoutineEnd = if ($saveRoutineIndex -ge 0) { $stagedGame.IndexOf('function GameWorldLoad(', $saveRoutineIndex, [StringComparison]::Ordinal) } else { -1 }
+    if ($saveRoutineIndex -lt 0 -or $saveRoutineEnd -lt 0) { throw 'Could not bound GameWorldSave for EDSAVE call capture.' }
+    $saveStub = @'
+procedure GameWorldSave(prompt: TString50; var filename: TString50; extension: TString50);
+begin
+	Inc(EditorSaveProbeSaveCalls);
+	if EditorSaveProbeMode = 2 then begin
+		filename := 'SAVED';
+		InputKeyPressed := #0;
+	end else begin
+		InputKeyPressed := KEY_ESCAPE;
+	end;
+end;
+
+'@
+    $stagedGame = $stagedGame.Substring(0, $saveRoutineIndex) + $saveStub + $stagedGame.Substring($saveRoutineEnd)
+
+    [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($stagedVarsPath, $stagedVars, [Text.UTF8Encoding]::new($false))
+    try {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDSAVE.PAS') -Destination (Join-Path $saveStageRoot 'EDSAVE.PAS')
+        $probeExe = Join-Path $saveStageBin 'EDSAVE.EXE'
+        $compileLog = Join-Path $saveStageRoot 'EDSAVE.LOG'
+        $probeOutput = Join-Path $saveStageRoot 'EDSAVE.OUT'
+        $firstOutput = Join-Path $stageRoot 'EDSAVE.FIRST.OUT'
+        $sessionNames = @('EDSAVEA', 'EDSAVEB')
+        foreach ($sessionName in $sessionNames) {
+            Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $probeExe -Force -ErrorAction SilentlyContinue
+            Write-Host "Compiling and running direct Turbo Pascal EditorAskSaveChanged probe: $sessionName"
+            Invoke-DosboxSession $sessionName @(
+                'TPC.EXE /B /EBIN /ISRC /USRC EDSAVE.PAS > EDSAVE.LOG',
+                ('BIN' + [char]92 + 'EDSAVE.EXE')
+            ) '3000' $saveStageRoot
+            if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+                [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+                throw "Turbo Pascal EditorAskSaveChanged probe compilation failed. See $compileLog."
+            }
+            if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+                throw "Direct Pascal EditorAskSaveChanged probe did not write EDSAVE.OUT. See $saveStageRoot\EDSAVE.LOG."
+            }
+            if ($sessionName -eq 'EDSAVEA') {
+                Copy-Item -LiteralPath $probeOutput -Destination $firstOutput -Force
+            } else {
+                $first = [IO.File]::ReadAllBytes($firstOutput)
+                $second = [IO.File]::ReadAllBytes($probeOutput)
+                if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$first, [byte[]]$second)) {
+                    throw 'EditorAskSaveChanged output differed across two fresh DOSBox-X sessions.'
+                }
+            }
+        }
+        $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDSAVE.OUT'
+        if (-not (Test-Path -LiteralPath $pinnedOutput -PathType Leaf)) {
+            throw "Pinned direct-Pascal EditorAskSaveChanged output is missing: $pinnedOutput"
+        }
+        $actualText = [IO.File]::ReadAllText($probeOutput)
+        $pinnedText = [IO.File]::ReadAllText($pinnedOutput)
+        if ($actualText -cne $pinnedText) {
+            throw 'Direct Pascal EditorAskSaveChanged output differs from the pinned oracle capture.'
+        }
+        Copy-Item -LiteralPath $probeOutput -Destination (Join-Path $stageRoot 'EDSAVE.OUT') -Force
+        return (Join-Path $stageRoot 'EDSAVE.OUT')
+    } finally {
+        [IO.File]::WriteAllText($stagedEditorPath, $editorOriginal, [Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText($stagedGamePath, $gameOriginal, [Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText($stagedVarsPath, $varsOriginal, [Text.UTF8Encoding]::new($false))
+    }
+}
+
 function Invoke-EditorBoardSelectProbe {
     # Keep the reference source untouched. A staged key tape supplies B, DOWN,
     # ENTER through the real InputUpdate/TextWindowSelect path, and a one-shot
@@ -1442,6 +1582,24 @@ if ($EditorBoardNameOnly) {
     }
     Write-Host "Focused direct-Pascal EditorGetBoardName output: $boardNameOutput"
     Write-Host (Get-Content -LiteralPath $boardNameOutput -Raw).Trim()
+    return
+}
+
+if ($EditorSaveChangedOnly) {
+    $saveChangedOutput = Invoke-EditorSaveChangedProbe
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-editor-save-changed.js' `
+            $saveChangedOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorAskSaveChanged comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host "Focused direct-Pascal EditorAskSaveChanged output: $saveChangedOutput"
+    Write-Host (Get-Content -LiteralPath $saveChangedOutput -Raw).Trim()
     return
 }
 
