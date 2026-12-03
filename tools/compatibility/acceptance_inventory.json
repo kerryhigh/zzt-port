@@ -8104,7 +8104,9 @@
         "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_insert_at",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_load",
-        "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_save"
+        "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_save",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_should_save_changed",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_set_world_name"
       ],
       "test_fixture": [
         "tools/pascal-compat/BRDIOPRB.PAS",
@@ -8120,7 +8122,10 @@
         "tools/pascal-compat/EDTEXT.PAS",
         "tools/pascal-compat/HILOADPRB.PAS",
         "tools/pascal-compat/HISAVPRB.PAS",
-        "tools/runtime-compat/editor_flood_fill.c::run_editor_get_board_name_checks"
+        "tools/runtime-compat/editor_flood_fill.c::run_editor_get_board_name_checks",
+        "tools/pascal-compat/EDSAVE.PAS",
+        "tools/pascal-compat/compare-editor-save-changed.js",
+        "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
       ],
       "oracle_output": [
         "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
@@ -8132,9 +8137,11 @@
         "tools/pascal-compat/oracle-outputs/EDTEXT.OUT",
         "tools/pascal-compat/oracle-outputs/EXPRT.BRD",
         "tools/pascal-compat/oracle-outputs/EDGNAME.OUT",
-        "Existing .HI byte captures are enumerated under E2-09-AC003."
+        "Existing .HI byte captures are enumerated under E2-09-AC003.",
+        "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+        "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-changed.md"
       ],
-      "verification_result": "Partial: source inspection maps the original title-sentinel, active-board, and inactive-board routes to shared zoo_editor_get_board_name. Two fresh direct Turbo Pascal 5.5/DOSBox-X sessions repeated the pinned visible-string output; one direct comparison matched 26/26 deterministic length/content fields. The runtime suite and Windows/Android builds pass. Production-only checks cover full 51-byte inactive backing-record copies, source branch order, and invalid API-buffer rejection. Pascal short-string tails are excluded as allocator/stack-dependent. .HLP file editing, save-gate/name side effects, and remaining editor mutations/routes remain open; no acceptance case or blocker is closed.",
+      "verification_result": "Partial: EditorGetBoardName title/current/inactive routes match 26/26 deterministic fields through the shared getter. The EditorAskSaveChanged save gate and Pascal-compatible World.Info.Name assignment now match five controlled routes and 165/165 fields using zoo_editor_should_save_changed and zoo_editor_set_world_name; two fresh compiled-Pascal sessions repeated identical output. Production-only checks cover the decision truth table, short-string truncation/tail semantics, embedded NUL, and invalid-input non-mutation. The Pascal probe stubs GameWorldSave, so actual .ZZT save bytes, save errors, and file I/O remain unverified. .HLP editing, other editor mutations, malformed/tail edges, and remaining dispatcher routes stay open; no acceptance case, integrated fixture, clean suite, or blocker is closed.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -13568,12 +13575,19 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:200"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_should_save_changed",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_set_world_name"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDSAVE.PAS",
+          "tools/pascal-compat/compare-editor-save-changed.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+        "evidence_class": "D+S+DP+P",
+        "verification_result": "Five controlled original-routine routes and 165/165 captured fields matched shared APIs. GameWorldSave is stubbed; no save-byte or filesystem verification credit. See tools/compatibility/evidence/2026-12-03-e2-09-editor-save-changed.md.",
+        "scope_status": "shared_save_gate_and_world_name_mapping_direct_Pascal_diff; actual_save_integration_pending"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORDRAWREFRESH",
@@ -43905,9 +43919,13 @@
         "routine": "EditorAskSaveChanged",
         "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:203",
         "source_text": "if wasModified then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+S+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/EDSAVE.PAS",
+          "tools/pascal-compat/compare-editor-save-changed.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+        ],
+        "verification_result": "Covered in five controlled EditorAskSaveChanged routes (165 captured fields); yes+Escape guard is injected at the prompt adapter. The GameWorldSave callback is stubbed, so file writes remain unverified."
       },
       {
         "id": "E2-09-BR-EDITOR-0204",
@@ -43919,9 +43937,13 @@
         "routine": "EditorAskSaveChanged",
         "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:204",
         "source_text": "if SidebarPromptYesNo('Save first? ', true) then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+S+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/EDSAVE.PAS",
+          "tools/pascal-compat/compare-editor-save-changed.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+        ],
+        "verification_result": "Covered in five controlled EditorAskSaveChanged routes (165 captured fields); yes+Escape guard is injected at the prompt adapter. The GameWorldSave callback is stubbed, so file writes remain unverified."
       },
       {
         "id": "E2-09-BR-EDITOR-0205",
@@ -43933,9 +43955,13 @@
         "routine": "EditorAskSaveChanged",
         "source_location": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:205",
         "source_text": "if InputKeyPressed <> KEY_ESCAPE then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+S+DP+P",
+        "test_fixture": [
+          "tools/pascal-compat/EDSAVE.PAS",
+          "tools/pascal-compat/compare-editor-save-changed.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+        ],
+        "verification_result": "Covered in five controlled EditorAskSaveChanged routes (165 captured fields); yes+Escape guard is injected at the prompt adapter. The GameWorldSave callback is stubbed, so file writes remain unverified."
       },
       {
         "id": "E2-09-BR-EDITOR-0219",
@@ -58334,12 +58360,19 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:200"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": "S",
-        "verification_result": "Mixed prompt/save gate. Input prompt is adapter; source conditionally calls GameWorldSave and assigns World.Info.Name. The exact decision/name side effect lacks a routine-specific D/DP capture.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_should_save_changed",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_set_world_name"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDSAVE.PAS",
+          "tools/pascal-compat/compare-editor-save-changed.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+        "evidence_class": "D+S+DP+P",
+        "verification_result": "Five controlled original-routine routes and 165/165 captured fields matched shared APIs. GameWorldSave is stubbed; no save-byte or filesystem verification credit. See tools/compatibility/evidence/2026-12-03-e2-09-editor-save-changed.md.",
+        "scope_status": "shared_save_gate_and_world_name_mapping_direct_Pascal_diff; actual_save_integration_pending"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORDRAWREFRESH",

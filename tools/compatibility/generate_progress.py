@@ -678,6 +678,14 @@ def main() -> None:
             "source_revision": editor_stat_text_run.get("source_revision"),
         }
 
+    engine_attempt = runner.get("latest_focused_engine_attempt", {})
+    if engine_attempt and engine_attempt.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": engine_attempt.get("date"),
+            "routine": f"{engine_attempt.get('routine', 'engine behavior')} (focused D/DP)",
+            "source_revision": engine_attempt.get("source_revision"),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]

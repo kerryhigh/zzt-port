@@ -258,7 +258,7 @@
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
-      "production_only_regressions": 6
+      "production_only_regressions": 7
     },
     "integrated_replay": {
       "required_fixtures": 10,
@@ -2312,7 +2312,7 @@
       "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.",
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
-    "recent_progress": "E2-09 EditorGetBoardName now maps to a shared API with 26/26 deterministic direct Pascal/production fields matched. Runtime, Windows CTest, and Android build checks passed. E2-09 remains open; .HLP editing, save-gate/name effects, and remaining editor mutation routes require verification.",
+    "recent_progress": "E2-09 EditorAskSaveChanged now maps the shared save gate and Pascal world-name assignment; two fresh Pascal sessions produced identical output and the 5/5 route, 165/165 field differential passed. Runtime, Windows CTest 3/3, and Android builds passed. GameWorldSave is stubbed, so actual save bytes/errors, .HLP editing, and remaining editor routes are open; no acceptance case or blocker closed.",
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -2350,10 +2350,10 @@
       "Does an authentic shipped DOS ZZT.EXE produce the same Black key/door ColorNames[0] message bytes observed in the direct Turbo Pascal 5.5 build? The reconstructed-source probe repeated exactly in two fresh DOSBox-X sessions and shared production matches it, but no original release executable has been run; keep E2-04-AC003 open."
     ],
     "production_only_regression_results": {
-      "configured_targeted_cases": 6,
-      "passed": 6,
+      "configured_targeted_cases": 7,
+      "passed": 7,
       "failed": 0,
-      "case": "Six production-only regression groups: seeded .BRD safe-reopen, signed serialization codec, OOP #ZAP/#RESTORE, #THROWSTAR, #BIND SELF pointer retention, and EditorGetBoardName backing-record copy and safe API-boundary checks. The last group is source-derived and remains separate from direct Pascal comparisons.",
+      "case": "Seven production-only regression groups: seeded .BRD safe-reopen, signed serialization codec, OOP #ZAP/#RESTORE, #THROWSTAR, #BIND SELF pointer retention, EditorGetBoardName backing-record copy/API checks, and EditorAskSaveChanged save-gate/string-assignment checks. The two editor groups use S-derived expected behavior and remain separate from direct Pascal comparisons.",
       "classification": "P with source-derived expected behavior; these remain separate from direct Pascal probes.",
       "source_revision": "e2bbf2d45f535c03b532b309ae6f2eaefd30d6d8",
       "cases": [
@@ -2434,6 +2434,22 @@
             ]
           },
           "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-name.md"
+        },
+        {
+          "case": "EditorAskSaveChanged save decision and Pascal world-name assignment edge checks",
+          "result": "passed",
+          "classification": "P with S-derived expectations; distinct from direct D/DP routes",
+          "source_revision": "deb7ee66e0aad3ece3f6e4e0bd2558ee49052fed",
+          "coverage": {
+            "assertions": [
+              "8-row save-decision truth table",
+              "50-byte to 20-byte truncation",
+              "embedded NUL payload",
+              "preserved bytes beyond assigned short-string length",
+              "invalid input rejection without mutation"
+            ]
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-changed.md"
         }
       ],
       "reclassified_as_direct_differentials": [
@@ -7273,7 +7289,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "0bb8988ed1f25aa0092c15b983ddfba79422b368",
+    "published_revision": "aa3a252c8f395b0c176bda670e24a8bd4a529146",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -23301,6 +23317,47 @@
         "integrated_fixture_credit": 0,
         "release_blockers_closed": 0,
         "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
+      },
+      {
+        "id": "2026-12-03-e2-09-editor-save-changed",
+        "date": "2026-12-03",
+        "blocker": "E2-09",
+        "routine": "EditorAskSaveChanged save gate and World.Info.Name assignment",
+        "evidence_class": "D+S+DP+P",
+        "result": "passed",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_differential_comparisons": 1,
+        "direct_differential_comparisons_passed": 1,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 165,
+        "fields_total": 165,
+        "runtime_suite_exit_code": 0,
+        "differential_exit_code": 0,
+        "source_revision": "deb7ee66e0aad3ece3f6e4e0bd2558ee49052fed",
+        "source_tree_sha": "331790b59cbb5961b36a5361a204c2ed23f2ddaa",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+          "generated_bytes": 472,
+          "generated_sha256": "446196a98a97cc53479ac59098f90d5e8b098f8da4720f945b266d0853ab3c63",
+          "stable_across_fresh_sessions": true,
+          "fresh_sessions": 2
+        },
+        "command": "tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-changed.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "note": "GameWorldSave uses a controlled stub; no file save differential credit.",
+        "differential_comparisons_passed": 1,
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "android_ndk": "not used by this focused differential",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        }
       }
     ],
     "e2_09_editor_set_copy": {
@@ -25536,8 +25593,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "dae5fd80020666131838b3eca32e7651bcfe049b",
-    "remote_parent": "73d31a43d0d318db01f64041f0fbc0caf1fe39dc",
+    "published_tree_sha": "331790b59cbb5961b36a5361a204c2ed23f2ddaa",
+    "remote_parent": "6a166d659af27843b4d111f90223a1ef88d0ad1c",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -25691,8 +25748,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "d7a814bae02b7f5639a5cda7e81dc62606b152b2",
-    "publication_method": "The connected GitHub integration created the matching nine-file tree and commit with the mapped prior remote parent, advanced main using the expected previous head, then read back the published Pascal fixture and verified every uploaded blob ID and the matching tree.",
+    "published_local_source_commit": "deb7ee66e0aad3ece3f6e4e0bd2558ee49052fed",
+    "publication_method": "Connected GitHub integration created the matching nine-file tree and commit with the mapped prior remote parent, advanced main without force using the expected previous head, and verified the commit through recent-commit lookup and fetched source blob.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -26826,13 +26883,13 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
     "published_local_source_tree": {
-      "local_revision": "d7a814bae02b7f5639a5cda7e81dc62606b152b2",
-      "local_tree_sha": "dae5fd80020666131838b3eca32e7651bcfe049b",
-      "published_revision": "0bb8988ed1f25aa0092c15b983ddfba79422b368",
-      "published_tree_sha": "dae5fd80020666131838b3eca32e7651bcfe049b",
-      "parent_local_revision": "3407375c9009f5cd67061ab7a349bb14abed46b6",
-      "parent_published_revision": "73d31a43d0d318db01f64041f0fbc0caf1fe39dc",
-      "verification": "Connected GitHub integration confirmed kerryhigh/zzt-port/main at the published checkpoint, fetched the published EDGNAME.PAS blob, matched all nine uploaded blob IDs, and confirmed the remote/local tree match with the parent mapped to the prior checkpoint."
+      "local_revision": "deb7ee66e0aad3ece3f6e4e0bd2558ee49052fed",
+      "local_tree_sha": "331790b59cbb5961b36a5361a204c2ed23f2ddaa",
+      "published_revision": "aa3a252c8f395b0c176bda670e24a8bd4a529146",
+      "published_tree_sha": "331790b59cbb5961b36a5361a204c2ed23f2ddaa",
+      "parent_local_revision": "fa495643499047670970c75e83d3877bb97827cf",
+      "parent_published_revision": "6a166d659af27843b4d111f90223a1ef88d0ad1c",
+      "verification": "GitHub integration confirmed main advanced using the expected prior head; remote tree equals local tested tree, all nine blob IDs match, and source file fetched from the new published commit."
     },
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
@@ -28613,6 +28670,15 @@
         "local_parent": "3407375c9009f5cd67061ab7a349bb14abed46b6",
         "published_parent": "73d31a43d0d318db01f64041f0fbc0caf1fe39dc",
         "verification": "Connected GitHub integration confirmed kerryhigh/zzt-port/main at the published checkpoint, fetched the published EDGNAME.PAS blob, matched all nine uploaded blob IDs, and confirmed the remote/local tree match with the parent mapped to the prior checkpoint."
+      },
+      {
+        "local_commit": "deb7ee66e0aad3ece3f6e4e0bd2558ee49052fed",
+        "local_tree_sha": "331790b59cbb5961b36a5361a204c2ed23f2ddaa",
+        "published_commit": "aa3a252c8f395b0c176bda670e24a8bd4a529146",
+        "published_tree_sha": "331790b59cbb5961b36a5361a204c2ed23f2ddaa",
+        "local_parent": "fa495643499047670970c75e83d3877bb97827cf",
+        "published_parent": "6a166d659af27843b4d111f90223a1ef88d0ad1c",
+        "verification": "Connected GitHub integration confirmed the public main checkpoint; local and published trees match, and the local parent maps to the prior published checkpoint."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -28699,7 +28765,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "73d31a43d0d318db01f64041f0fbc0caf1fe39dc",
+    "published_parent": "6a166d659af27843b4d111f90223a1ef88d0ad1c",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
@@ -28814,42 +28880,62 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-03-e2-09-editor-board-name",
+      "id": "2026-12-03-e2-09-editor-save-changed",
       "date": "2026-12-03",
       "blocker": "E2-09",
-      "routine": "EditorGetBoardName",
+      "routine": "EditorAskSaveChanged save gate and World.Info.Name assignment",
       "evidence_class": "D+S+DP+P",
-      "cases_matched": 1,
-      "cases_total": 1,
-      "fields_matched": 26,
-      "fields_total": 26,
+      "result": "passed_focused_differential_with_GameWorldSave_stub",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
-      "compile_sessions": 1,
+      "compile_sessions": 2,
+      "repeat_capture_identical": true,
+      "cases_matched": 5,
+      "cases_total": 5,
+      "fields_matched": 165,
+      "fields_total": 165,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
       "runtime_suite_runs": 1,
       "runtime_suite_runs_passed": 1,
       "production_only_regression_groups": 1,
       "unexplained_mismatches": 0,
-      "source_revision": "d7a814bae02b7f5639a5cda7e81dc62606b152b2",
-      "source_tree_sha": "dae5fd80020666131838b3eca32e7651bcfe049b",
-      "published_source_commit": "0bb8988ed1f25aa0092c15b983ddfba79422b368",
-      "published_tree_sha": "dae5fd80020666131838b3eca32e7651bcfe049b",
+      "source_revision": "deb7ee66e0aad3ece3f6e4e0bd2558ee49052fed",
+      "source_tree_sha": "331790b59cbb5961b36a5361a204c2ed23f2ddaa",
       "oracle_output": {
-        "path": "tools/pascal-compat/oracle-outputs/EDGNAME.OUT",
-        "generated_bytes": 78,
-        "generated_sha256": "12D1C5F10C9B3FA86A82FA1C433DD3B2D6FA1C59A145D9CB873D06ACDCC3B577",
+        "path": "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+        "generated_bytes": 472,
+        "generated_sha256": "446196a98a97cc53479ac59098f90d5e8b098f8da4720f945b266d0853ab3c63",
         "stable_across_fresh_sessions": true,
         "fresh_sessions": 2
       },
+      "command": "tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_regression": {
+        "classification": "P with S-derived expectations; separate from D/DP",
+        "coverage": [
+          "8-row save-decision truth table",
+          "50-byte to 20-byte Pascal string truncation",
+          "embedded NUL payload",
+          "stale bytes beyond the assigned short-string length",
+          "invalid pointer/length rejection without mutation"
+        ],
+        "exit_code": 0
+      },
       "platform_builds": {
         "windows": {
-          "command": "windows/build.ps1 -BuildDirectory build/windows-e2-09-editor-name",
+          "command": "windows/build.ps1 -BuildDirectory build/windows-e2-09-save-changed",
           "exit_code": 0,
           "ctest_passed": 3,
           "ctest_total": 3,
-          "source_revision": "d7a814bae02b7f5639a5cda7e81dc62606b152b2"
+          "compiler": "MSVC 19.44.35215; MSBuild 17.14.19; Windows SDK 10.0.26100",
+          "artifact_bytes": 140800,
+          "artifact_sha256": "e774adeea3563c6dc2d11b478456975b57327b1f11c65bb7a119038ab647e450"
         },
         "android": {
           "command": "GRADLE_USER_HOME=build/gradle-home gradlew.bat :app:assembleDebug --offline",
@@ -28858,14 +28944,25 @@
             "arm64-v8a",
             "x86_64"
           ],
-          "source_revision": "d7a814bae02b7f5639a5cda7e81dc62606b152b2"
+          "gradle": "8.11.1",
+          "ndk": "27.2.12479018",
+          "artifact_bytes": 825838,
+          "artifact_sha256": "e6a3d21c994f9ec45434c7cf5b06887d1e4973c294f188e75c1370b1383e761b",
+          "device_tested": false
         }
       },
-      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-name.md",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-changed.md",
+      "limitations": [
+        "GameWorldSave is stubbed in the Pascal probe; no .ZZT bytes, save error, or filesystem behavior was compared.",
+        ".HLP editing, other editor mutations, clean-suite rerun, and E2-10 fixture credit remain open."
+      ],
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
       "acceptance_case_closed": false,
-      "blocker_closed": false
+      "blocker_closed": false,
+      "published_source_commit": "aa3a252c8f395b0c176bda670e24a8bd4a529146",
+      "published_tree_sha": "331790b59cbb5961b36a5361a204c2ed23f2ddaa",
+      "published_parent": "6a166d659af27843b4d111f90223a1ef88d0ad1c"
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -29020,6 +29117,6 @@
       "acceptance_case_closed": false,
       "blocker_closed": false
     },
-    "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-name.md"
+    "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-changed.md"
   }
 }
