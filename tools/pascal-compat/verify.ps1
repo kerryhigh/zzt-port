@@ -64,7 +64,8 @@ param(
     [switch]$StatBoardChangeOnly,
     [switch]$BoardEdgeOnly,
     [switch]$BoardPrepareOnly,
-    [switch]$BoardZeroAliasOnly
+    [switch]$BoardZeroAliasOnly,
+    [switch]$EditorAppendOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -110,7 +111,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } else { 'pascal-compat-verification' }
+$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
 if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
 if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
@@ -678,6 +679,57 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycle
     if ($process.ExitCode -ne 0) {
         throw "DOSBox-X exited with code $($process.ExitCode) in the $Name session. Review $stageRoot\$Name.LOG."
     }
+}
+
+if ($EditorAppendOnly) {
+    # Preserve EditorAppendBoard and the real EditorLoop branch. The staged copy
+    # supplies the title prompt result and exits after the original call returns.
+    $stagedEditorPath = Join-Path $stageSource 'EDITOR.PAS'
+    $stagedEditor = [IO.File]::ReadAllText($stagedEditorPath)
+    $promptAnchor = "PopupPromptString('Room'#39's Title:', Board.Name);"
+    $appendBranchPattern = '(?m)^\t\tif World\.BoardCount = 0 then\r?\n\t\t\tEditorAppendBoard;'
+    if (-not $stagedEditor.Contains($promptAnchor)) {
+        throw 'Could not locate the staged EditorAppendBoard title prompt.'
+    }
+    if (-not [regex]::IsMatch($stagedEditor, $appendBranchPattern)) {
+        throw 'Could not locate the EditorLoop automatic append branch.'
+    }
+    $stagedEditor = $stagedEditor.Replace($promptAnchor, "Board.Name := 'NEW';")
+    $replacement = "`t`tif World.BoardCount = 0 then begin`r`n`t`t`tEditorAppendBoard;`r`n`t`t`tExit;`r`n`t`tend;"
+    $stagedEditor = [regex]::Replace($stagedEditor, $appendBranchPattern, $replacement, 1)
+    [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDAPPEND.PAS') -Destination (Join-Path $stageRoot 'EDAPPEND.PAS')
+
+    Write-Host 'Compiling the direct Turbo Pascal EditorAppendBoard probe: EDAPPEND'
+    Invoke-DosboxSession 'EDAPPEND-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC EDAPPEND.PAS > EDAPPCMP.LOG'
+    )
+    $appendExe = Join-Path $stageBin 'EDAPPEND.EXE'
+    $appendCompileLog = Join-Path $stageRoot 'EDAPPCMP.LOG'
+    if (-not (Test-Path -LiteralPath $appendExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($appendCompileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal EditorAppendBoard probe compilation failed. See $appendCompileLog."
+    }
+    Invoke-DosboxSession 'EDAPPEND-RUN' @('BIN\EDAPPEND.EXE')
+    $appendOutput = Join-Path $stageRoot 'EDAPPEND.OUT'
+    if (-not (Test-Path -LiteralPath $appendOutput -PathType Leaf)) {
+        throw "Direct Pascal EditorAppendBoard probe did not write EDAPPEND.OUT. See $stageRoot\EDAPPEND-RUN.LOG."
+    }
+
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-editor-append.js' `
+            $appendOutput `
+            (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPPEND.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorAppendBoard comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host "Focused direct-Pascal/production EditorAppendBoard comparison passed. Output: $appendOutput"
+    return
 }
 
 if ($SoundTickOnly) {

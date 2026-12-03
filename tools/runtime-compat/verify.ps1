@@ -630,6 +630,7 @@ $editorFloodArgs = @(
     '-Wl,--export=editor_fill_tile_element', '-Wl,--export=editor_fill_tile_color',
     '-Wl,--export=run_editor_placement_checks', '-Wl,--export=editor_placement_output_ptr',
     '-Wl,--export=run_editor_board_info_checks', '-Wl,--export=run_editor_append_board_checks',
+    '-Wl,--export=editor_append_success_output_ptr',
     '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     (Join-Path $PSScriptRoot 'editor_flood_fill.c'),

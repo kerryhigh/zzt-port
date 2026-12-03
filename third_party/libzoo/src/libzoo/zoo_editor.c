@@ -101,12 +101,13 @@ int zoo_editor_append_board(zoo_state *state, const uint8_t *name,
         if (name[i] == '\0') return ZOO_ERROR_INVAL;
     }
 
-    int16_t previous_board = state->world.info.current_board;
-    int16_t previous_count = state->world.board_count;
     int result = zoo_board_close(state);
     if (result != 0) return result;
 
-    int16_t new_board = (int16_t) (previous_count + 1);
+    /* Pascal EditorAppendBoard leaves the freshly-created board active. It
+       does not serialize and reopen it here; BoardClose/WorldSave do that
+       when the board is later left or the world is saved. */
+    int16_t new_board = (int16_t) (state->world.board_count + 1);
     state->world.board_count = new_board;
     state->world.info.current_board = new_board;
     state->world.board_data[new_board] = NULL;
@@ -117,20 +118,6 @@ int zoo_editor_append_board(zoo_state *state, const uint8_t *name,
             state->board.io_name_data, &state->board.io_name_length,
             &state->board.io_name_valid, (const char *) name, (size_t) name_length);
 
-    result = zoo_board_close(state);
-    if (result != 0) {
-        state->world.board_count = previous_count;
-        state->world.info.current_board = previous_board;
-        zoo_board_open(state, previous_board);
-        return result;
-    }
-    result = zoo_board_open(state, new_board);
-    if (result != 0) {
-        state->world.board_count = previous_count;
-        state->world.info.current_board = previous_board;
-        zoo_board_open(state, previous_board);
-        return result;
-    }
     state->error_value = 0;
     *out_board_id = new_board;
     return 0;

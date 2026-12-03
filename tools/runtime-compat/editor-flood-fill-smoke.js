@@ -33,7 +33,7 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (appendBoardResult !== 0) {
     throw new Error('Shared editor append-board production checks failed: ' + appendBoardResult);
   }
-  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, MAX_STAT refusal, shallow script aliasing, CP437 board-info updates, and appended-board create/rollback paths.');
+  console.log('Shared LibZoo editor checks pass: four flood-fill maps, pattern/player/tile paste, MAX_STAT refusal, shallow script aliasing, CP437 board-info updates, and appended-board source-order/validation paths.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
