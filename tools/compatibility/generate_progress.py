@@ -680,9 +680,10 @@ def main() -> None:
 
     engine_attempt = runner.get("latest_focused_engine_attempt", {})
     if engine_attempt and engine_attempt.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        evidence_classes = engine_attempt.get("evidence_class", "D+DP")
         latest_focused_run = {
             "date": engine_attempt.get("date"),
-            "routine": f"{engine_attempt.get('routine', 'engine behavior')} (focused D/DP)",
+            "routine": f"{engine_attempt.get('routine', 'engine behavior')} (focused {evidence_classes})",
             "source_revision": engine_attempt.get("source_revision"),
         }
 

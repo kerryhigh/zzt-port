@@ -3312,7 +3312,7 @@
         "repeat_output_identical": true,
         "line_endings": "DOS CRLF"
       },
-      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size history is now directly verified: two fresh Pascal sessions capture N0 1 1 7, the production comparisons match those three fields in both sessions, and the full 49-scenario matrix matches 294/294 fields. Other free/allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and additional board cleanup/change histories remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. One three-line append/reverse-free/AddStat alias lifetime now matches 98/98 fields after correcting production first-fit selection; alternate append/free patterns, allocator histories, alias patterns, and board cleanup/change remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: inactive zero-length slot removal and upper-bound coverage are also recorded. Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0. This verifies one controlled one-byte free/reuse history only; the case remains partial. Supplemental D/DP: Two fresh direct Pascal sessions were byte-identical. At StatCount=1, RemoveStat(151) was exercised with a one-byte script both without an active alias and with stat 1 sharing the block. The unaliased route freed the block and the next AddStat reused it; the aliased route retained Q (81) and the next AddStat received a distinct block containing R (82). The combined production differential matched 990/990 fields across thirteen scenarios and 176 ordered cell writes; the focused runtime suite exited 0. This is one controlled one-byte inactive-slot alias/free history; the case remains partial.",
+      "verification_result": "Partial D/DP: the repeated BINDTAIL trace covers request sizes 0, 1, 26-70, and 255 under one controlled free-block history. Two fresh Turbo Pascal sessions produced byte-identical 48-row captures; two separate production comparisons matched 48/48 sizes and 288/288 relationship fields total. Direct Pascal reports T0=1/1/0, T1=1/1/0, and T255=0/0/0 for small-block reuse, requested-tail relationship, and large-block reuse. The first run exposed a zero-size alias mismatch (Pascal 1, production 0); the shared engine now models the observed unconsumed free-block alias and the final differential passes. The no-free-block zero-size history is now directly verified: two fresh Pascal sessions capture N0 1 1 7, the production comparisons match those three fields in both sessions, and the full 49-scenario matrix matches 294/294 fields. Other free/allocation histories, remaining script/text-window boundaries, repeated binds, alias-byte observations, source/recipient removal, and additional board cleanup/change histories remain open. A two-target repeated bind with a live alias and later AddStat overwrite is directly compared for one controlled allocation history (269/269 fields; two identical Pascal sessions). The 50/51-byte #BIND/TextWindowAppend boundary is directly compared in 2/2 cases and 14/14 fields across two byte-identical Pascal sessions. TTextWindowLine is fixed string[50], so TextWindowAppend requests 51 bytes for every line. One three-line append/reverse-free/AddStat alias lifetime now matches 98/98 fields after correcting production first-fit selection; alternate append/free patterns, allocator histories, alias patterns, and board cleanup/change remain open. Supplemental D/DP for actual #BIND aliasing through original WorldLoad -> WorldUnload -> valid reload: two fresh Pascal sessions were identical and production matched 42/42 live-alias and reloaded-state fields. This verifies one controlled one-board cleanup history only; other allocation histories and remaining matrix routes stay open. Supplemental D/DP: inactive zero-length slot removal and upper-bound coverage are also recorded. Two fresh direct Pascal sessions were byte-identical. The controlled inactive slot 151, with DataLen=1, was removed at StatCount=1; the original RemoveStat freed its script block, and the next AddStat reused that block, retained the byte R (82), and produced the same tile/draw results in production. The combined differential matched 962/962 fields across twelve scenarios and 174 ordered cell writes; the focused runtime suite exited 0. This verifies one controlled one-byte free/reuse history only; the case remains partial. Supplemental D/DP: Two fresh direct Pascal sessions were byte-identical. At StatCount=1, RemoveStat(151) was exercised with a one-byte script both without an active alias and with stat 1 sharing the block. The unaliased route freed the block and the next AddStat reused it; the aliased route retained Q (81) and the next AddStat received a distinct block containing R (82). The combined production differential matched 990/990 fields across thirteen scenarios and 176 ordered cell writes; the focused runtime suite exited 0. This is one controlled one-byte inactive-slot alias/free history; the case remains partial. Supplemental external TextWindowOpenFile evidence covers 10/10 file routes and 15/15 line records, but forces the external-file branch and does not close the required allocation-history boundaries, so AC002 remains partial. tools/compatibility/evidence/2026-12-03-e2-06-text-window-open-file.md.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -14787,12 +14787,29 @@
           "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:74",
           "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS:518"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_open_file",
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_append_bytes",
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_line_length_at",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_sort",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/TWFILE.PAS",
+          "tools/pascal-compat/TWMISS.PAS",
+          "tools/pascal-compat/compare-text-window-files.js",
+          "tools/runtime-compat/window_file.c",
+          "tools/runtime-compat/window-file-smoke.js",
+          "tools/runtime-compat/window_append.c",
+          "tools/runtime-compat/verify.ps1"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/TWFILE.OUT (113 bytes; SHA-256 C012FAA60108B563852B2C13120370A5CE697F8F3649E002BFCE035059A1B411)",
+          "tools/pascal-compat/oracle-outputs/TWMISS.OUT (4 bytes; SHA-256 B7979B30C698FA3B1AFA487737A18CABCA0978EEFF039C9812B4C5447D993A2B; zero lines, IOResult=103)"
+        ],
+        "evidence_class": "D+S+DP+P",
+        "verification_result": "Partial D/S/DP/P: the external-file route has two byte-identical fresh Pascal sessions per probe; production matches 10/10 populated-file routes and 15/15 line records, 11/11 normalized paths, plus 1/1 missing-file line-count check. A P-only sort regression verifies explicit line lengths remain associated with sorted lines. Pascal IOResult=103 is not represented in the shared I/O API; ResourceDataHeader fallback, TextWindowSaveFile, editor dispatch/edit/save, and remaining allocation histories are open. No acceptance, E2-10, clean-suite, or blocker closure.",
+        "scope_status": "shared_mapping_present; external_file_route_D_DP_verified; IOResult_and_resource_routes_pending"
       },
       {
         "id": "E2-06-ROUTINE-TXTWIND-TEXTWINDOWPRINT",
@@ -58454,7 +58471,7 @@
         "test_fixture": [],
         "oracle_output": null,
         "evidence_class": "S",
-        "verification_result": "Opens, edits, and saves arbitrary .HLP text via TextWindowOpenFile/TextWindowSaveFile. AC001 includes file operations; shared text-file behavior and direct D/DP evidence remain missing (also inventoried under E2-06).",
+        "verification_result": "S scope decision remains open for the complete EditorEditHelpFile workflow. A separate E2-06 direct probe now verifies the external-file TextWindowOpenFile route only; it does not exercise editor dispatch, text editing, TextWindowSaveFile, write failures, or .HLP round-trip behavior. Pascal IOResult=103 for a missing external file is not represented by the shared file API. See tools/compatibility/evidence/2026-12-03-e2-06-text-window-open-file.md.",
         "scope_status": "requires_shared_mapping_or_adapter_exclusion"
       },
       {
