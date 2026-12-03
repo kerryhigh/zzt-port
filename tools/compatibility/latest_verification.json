@@ -22893,7 +22893,12 @@
       "2026-12-03 E2-01: moved board-info metadata and Pascal short-string assignment into shared LibZoo. Four production-only regression paths cover CP437 bytes, field boundaries, unchanged names, and invalid/NUL refusal; runtime compatibility and Android arm64-v8a/x86_64 builds pass. No direct Pascal board-info call was run, so EditorEditBoardInfo remains partial. No new acceptance cases or blocker closure. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-api.md.",
       "2026-12-03 E2-01: the source inventory audit passed 326/326 Pascal declaration sites against 223 records; 109 have scope decisions and 114 still require mapping or adapter exclusions. This is S-only enumeration evidence, not a Pascal run or production compatibility test. See COMPATIBILITY_PROGRESS.md.",
       "E2-01 EditorAppendBoard mutation moved to shared LibZoo. Seven production-only cases passed; runtime and Android arm64-v8a/x86_64 build passed. Local source bca42227 tree 91f8deb0; published mirror 374cd502 has the same tree. No direct Pascal or D/DP evidence; E2-01-AC003 remains partial.",
-      "E2-01 reconstructed-Pascal routine audit passed: 326/326 declaration sites match; 110/223 routine rows now have a mapping or explicit scope decision, with 113 still pending. The source audit invoked neither Pascal nor gameplay."
+      "E2-01 reconstructed-Pascal routine audit passed: 326/326 declaration sites match; 110/223 routine rows now have a mapping or explicit scope decision, with 113 still pending. The source audit invoked neither Pascal nor gameplay.",
+      {
+        "date": "2026-12-03T01:33:07Z",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md",
+        "summary": "EditorAppendBoard source order corrected to leave the new board active and un-serialized; direct Turbo Pascal and production comparison matched 28/28 fields, runtime suite and Android arm64-v8a/x86_64 build passed. No clean-suite, integrated-fixture, acceptance-closure, or blocker-closure credit."
+      }
     ],
     "e2_01_routine_inventory_audit": {
       "id": "2026-11-30-e2-01-routine-inventory-audit",
@@ -27015,24 +27020,22 @@
     },
     "e2_01_editor_append_board": {
       "id": "2026-12-03-e2-01-shared-editor-append-board",
-      "date": "2026-12-03T01:11:03Z",
+      "date": "2026-12-03T01:33:07Z",
       "blocker": "E2-01",
       "acceptance_case": "E2-01-AC003",
       "routine": "EditorAppendBoard shared mutation path",
-      "evidence_class": "S+P",
-      "result": "passed_focused_production_regression",
+      "evidence_class": "S+D+DP+P",
+      "result": "passed_focused_pascal_production_differential",
       "cases_passed": 7,
       "cases_total": 7,
       "runtime_suite_exit_code": 0,
-      "direct_pascal_sessions": 0,
-      "direct_differential_comparisons": 0,
+      "direct_pascal_sessions": 1,
+      "direct_differential_comparisons": 1,
       "test_scope": [
-        "successful append with CP437 title and Pascal BoardCreate defaults",
-        "maximum board-count refusal",
-        "empty and embedded-NUL title refusal",
-        "initial BoardClose failure propagation",
-        "second BoardClose failure and world count/current-board rollback",
-        "new BoardOpen failure and prior-board reopen"
+        "direct EditorLoop automatic-append route with nonempty title NEW",
+        "28 defined world/board fields including active board ID and zero saved length compared D/DP",
+        "production validation assertions for maximum count, empty and embedded-NUL title, and initial close error",
+        "production assertions that append performs no extra BoardClose or BoardOpen after BoardCreate"
       ],
       "production_sources_exercised": [
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board",
@@ -27040,10 +27043,11 @@
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_create"
       ],
       "controlled_stubs": [
-        "zoo_board_close: deterministic call-count failure injection",
-        "zoo_board_open: deterministic call-count failure injection and current-board selection"
+        "production differential: zoo_board_close returns deterministic success; serializer effects are not compared",
+        "production regression suite: zoo_board_close call-count failure injection",
+        "zoo_board_open stub is available in the harness but the source-ordered append path does not call it"
       ],
-      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (invoked by the focused EditorAppendOnly verification)",
       "android_build_command": ".\\gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug",
       "android_build_exit_code": 0,
       "android_abis": [
@@ -27051,22 +27055,33 @@
         "x86_64"
       ],
       "toolchain": {
+        "turbo_pascal": "5.5",
+        "dosbox_x": "2026.10.01",
         "node": "v22.19.0",
         "python": "3.13.7",
         "android_ndk": "27.2.12479018",
         "android_ndk_clang": "18.0.3",
         "gradle": "8.11.1"
       },
-      "tested_source_revision": "bca42227db7c0f06acabd0ce641cccd67ab1dd8f",
-      "tested_source_tree_sha": "91f8deb0c831bc0044355ed387c27bf320bfdd31",
-      "published_source_revision": "374cd502aa033d0c78cce95bb9eaf8c7cb48d03b",
-      "published_source_tree_sha": "91f8deb0c831bc0044355ed387c27bf320bfdd31",
+      "tested_source_revision": "6cc53ad39e142eedd449673fc8aad14a8f174ef5",
+      "tested_source_tree_sha": "b9ba90eba137c524d6ac17bb944babe7791c4ee1",
+      "published_source_revision": "41e950ccae617d16969b7042ebe152b8c15377ff",
+      "published_source_tree_sha": "b9ba90eba137c524d6ac17bb944babe7791c4ee1",
       "acceptance_case_closure_credit": false,
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
       "blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md",
-      "remaining_limitations": "No direct compiled-Pascal EditorAppendBoard call or D/DP comparison; BoardClose/BoardOpen use test stubs, and prompt retry behavior plus complete serializer/loader effects remain unverified."
+      "remaining_limitations": "Empty-title prompt retry is not exercised. The zero-initialized fixture does not cover stale World.BoardData[newBoard] slots retained by Pascal after prior unload/load histories; the shared helper currently clears that descriptor. Production BoardClose/save bytes and allocation/failure effects are not included in this DP comparator. Other editor mutations and full .HI semantics remain outstanding.",
+      "production_regression_cases": 7,
+      "direct_fields_matched": 28,
+      "direct_fields_total": 28,
+      "unexplained_differences": 0,
+      "direct_pascal_probe": "tools/pascal-compat/EDAPPEND.PAS via actual EditorLoop automatic append route",
+      "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
+      "oracle_output_sha256": "18ffb7c9fc73bc827f9249580d38f4437d07d68b0033f16e459346341aa081db",
+      "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+      "pascal_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorAppendOnly -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe"
     }
   }
 }

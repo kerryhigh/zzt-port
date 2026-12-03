@@ -619,9 +619,15 @@ def main() -> None:
 
     editor_append_board_run = runner.get("e2_01_editor_append_board", {})
     if editor_append_board_run and editor_append_board_run.get("date", "") > latest_focused_run.get("date", ""):
+        append_evidence_classes = set(editor_append_board_run.get("evidence_class", "").split("+"))
+        append_evidence_label = (
+            "D/DP focused differential"
+            if {"D", "DP"}.issubset(append_evidence_classes)
+            else "production-only regression"
+        )
         latest_focused_run = {
             "date": editor_append_board_run.get("date"),
-            "routine": "EditorAppendBoard shared mutation (production-only regression)",
+            "routine": f"EditorAppendBoard shared mutation ({append_evidence_label})",
             "source_revision": editor_append_board_run.get("tested_source_revision"),
         }
 
@@ -664,6 +670,7 @@ def main() -> None:
         "## Evidence inventory",
         "",
         f"- Direct compiled-Pascal probe sessions in the last completed full suite: **{probes.get('sessions', 'not recorded')}** ({probes.get('standard_programs', 'not recorded')} standard programs; {probes.get('standalone_sessions', 'not recorded')} standalone sessions).",
+        f"- Supplemental EditorAppendBoard evidence: **{editor_append_board_run.get('direct_pascal_sessions', 0)}** direct Pascal probe; **{editor_append_board_run.get('direct_differential_comparisons', 0)}** D/DP comparison, **{editor_append_board_run.get('direct_fields_matched', 'not recorded')}/{editor_append_board_run.get('direct_fields_total', 'not recorded')}** captured fields, plus {editor_append_board_run.get('production_regression_cases', 0)} P-only regression assertions. This focused evidence is separate from the last clean-suite totals and adds no acceptance closure.",
         f"- Supplemental missing-board `BoardOpen` evidence: **{missing_board_open.get('board_open_returned_sessions', 'not recorded')}/{missing_board_open.get('configured_run_only_sessions', 'not recorded')}** direct Pascal runs returned under controlled heap fills; the separate Pascal/production control comparison matched **{missing_board_open_control.get('control_outcomes_matched', 'not recorded')}/{missing_board_open_control.get('control_outcomes_compared', 'not recorded')}** defined outcomes. Both are outside clean-suite totals; out-of-record heap bytes are excluded, with no acceptance closure.",
         f"- Supplemental missing-trailing-board title route: **{missing_trailing_title_route.get('state_fields_matched', 'not recorded')}/{missing_trailing_title_route.get('state_fields_compared', 'not recorded')}** state fields matched across {missing_trailing_title_route.get('checkpoints', 'not recorded')} title/play/return checkpoints; {missing_trailing_title_route.get('state_field_differences', 'not recorded')} differences. This route starts on complete board 0. The earlier focused capture used DOSBox-X file version {missing_trailing_title_route.get('toolchain', {}).get('dosbox_x_file_version', 'not recorded')}; the same route is included in the latest clean suite as one direct session and one comparison. It adds no E2-10 fixture or acceptance closure. See [`2026-11-28-e2-02-missing-trailing-title-route.md`](tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md).",
         f"- Supplemental missing-current-board title route: **{missing_current_board_title_route.get('state_fields_matched', 'not recorded')}/{missing_current_board_title_route.get('state_fields_compared', 'not recorded')}** defined fields matched across {missing_current_board_title_route.get('checkpoints', 'not recorded')} P/C/T checkpoints; {missing_current_board_title_route.get('state_field_differences', 'not recorded')} differences. It selects absent CurrentBoard=1, opens the zero-length record, plays one paused cycle, and returns to title. The clean suite includes one direct session and one comparison. Pascal's stale board-name bytes and all out-of-record state are excluded as allocator-dependent. No E2-10 fixture or acceptance status is closed. See [`2026-11-28-e2-02-missing-current-board-title-route.md`](tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md).",
