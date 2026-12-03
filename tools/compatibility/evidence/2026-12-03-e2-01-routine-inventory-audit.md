@@ -21,3 +21,7 @@ This is source-inventory evidence only. The audit does not invoke Turbo Pascal, 
 - Pascal oracle invoked: no
 - Production gameplay invoked: no
 - Source revision: `c428711d285245d2e8718eb58320986a1379092d`; the current editor inventory row updates are in the worktree and included in this audit.
+
+## Subsequent audit
+
+This file preserves the earlier source-revision snapshot. Its 112-row pending count was superseded by the 2026-12-03 BoardChange source mapping and re-audit in [the current mapping record](2026-12-03-e2-01-boardchange-routine-mapping.md), which reports 114 rows with a mapping/scope decision and 109 still requiring one.

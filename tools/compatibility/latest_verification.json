@@ -2312,7 +2312,7 @@
       "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.",
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
-    "recent_progress": "E2-09 EditorTransferBoard Export: one fresh original Pascal Export route matched the pinned 321-byte .BRD and following BoardClose file; shared LibZoo parse/serialize matched 319/319 body bytes. Two fresh import-matrix sessions also passed 289 strict prefixes and trailing-data/save-reload comparisons identically. The focused DOSBox-X runner exited 0. E2-09 remains open with no acceptance, clean-suite, integrated-fixture, or blocker-closure credit. See tools/compatibility/evidence/2026-12-03-e2-09-editor-transfer-export.md.",
+    "recent_progress": "E2-01 source routine inventory now maps reconstructed BoardChange to shared zoo_board_change using reused D/DP comparisons and the focused S/P editor-adapter regression. The fresh source audit passed 326/326 declaration sites across 223 rows; 114 rows have a mapping/scope decision and 109 remain, with 3 partial mappings. No new Pascal/gameplay invocation, acceptance completion, integrated-fixture, clean-suite, or blocker-closure credit.",
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -23372,6 +23372,11 @@
         "date": "2026-12-03",
         "summary": "E2-01 editor board switching now delegates to shared zoo_board_change, fixing player-tile restoration, same-board close/open, and positive invalid-ID fallback. Runtime suite passed with extracted Android adapter plus production BoardChange; Android arm64-v8a/x86_64 build passed. S+P for the adapter route; existing shared BoardChange D/DP reused without recounting. No editor-loop Pascal probe, new acceptance closure, fixture credit, or blocker closure.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-board-change.md"
+      },
+      {
+        "date": "2026-12-03",
+        "summary": "E2-01 source routine inventory now maps reconstructed BoardChange to shared zoo_board_change using reused D/DP comparisons and the focused S/P editor-adapter regression. The fresh source audit passed 326/326 declaration sites across 223 rows; 114 rows have a mapping/scope decision and 109 remain, with 3 partial mappings. No new Pascal/gameplay invocation, acceptance completion, integrated-fixture, clean-suite, or blocker-closure credit.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-boardchange-routine-mapping.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -27475,29 +27480,29 @@
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-body-boundaries.md"
     },
     "e2_01_routine_inventory_audit_latest": {
-      "id": "2026-12-03-e2-01-routine-inventory-audit-2",
-      "date": "2026-12-03T03:19:00Z",
+      "id": "2026-12-03-e2-01-routine-inventory-audit-boardchange",
+      "date": "2026-12-03T10:55:17Z",
       "blocker": "E2-01",
       "acceptance_case": "E2-01-AC001",
       "evidence_class": "S",
       "result": "passed_for_enumeration_and_record_scope_status",
       "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
       "exit_code": 0,
-      "source_revision": "c428711d285245d2e8718eb58320986a1379092d",
+      "source_revision": "ae3f1777e5989f15126de75722add53dab013d77",
       "worktree_inventory_changes_included": true,
       "inventory_revision": "engine-2.0-initial-freeze-correction-1",
       "source_units": 11,
       "inventory_routine_records": 223,
       "pascal_declaration_sites": 326,
       "matched_declaration_sites": 326,
-      "records_with_scope_decision": 111,
-      "scope_mapping_still_required": 112,
+      "records_with_scope_decision": 114,
+      "scope_mapping_still_required": 109,
       "partially_mapped_records": 3,
       "missing_inventory_declarations": 0,
       "stale_inventory_locations": 0,
       "pascal_oracle_invoked": false,
       "production_gameplay_invoked": false,
-      "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-routine-inventory-audit.md"
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-boardchange-routine-mapping.md"
     },
     "e2_01_editor_append_board": {
       "id": "2026-12-03-e2-01-shared-editor-append-board-save",
@@ -27945,6 +27950,24 @@
         "local_parent": "7564ee53b17fe227b0a32fda5d4466e6260b96bf",
         "published_parent": "ffb0168e2a5bd06b6db3e0299c8cfe126563dfee",
         "verification": "Connected GitHub integration confirmed main points to the published commit; tree matches local and parent maps to the prior checkpoint."
+      },
+      {
+        "local_commit": "dd53df3e39f549721d9f2bfd4abb1130d315f4a9",
+        "local_tree_sha": "d6ffb083d286ee79190d9ebd3f646888d1d1dcf6",
+        "published_commit": "642cb55f76edf1025caff30a988f5019c0194ba1",
+        "published_tree_sha": "d6ffb083d286ee79190d9ebd3f646888d1d1dcf6",
+        "local_parent": "dac318dafc4114df6141f1593a8c5ba844b011d5",
+        "published_parent": "2feb8de2eaaad245e0c0b1068ccb4ae9e358f09f",
+        "verification": "Connected GitHub integration confirmed the public main checkpoint; local and published trees match, and the parent maps to the prior published checkpoint."
+      },
+      {
+        "local_commit": "ae3f1777e5989f15126de75722add53dab013d77",
+        "local_tree_sha": "274224b9515d46f87c2ea159ac71092bf3bb938d",
+        "published_commit": "5a2c4564dd585d077c59acd584200e097c7ec501",
+        "published_tree_sha": "274224b9515d46f87c2ea159ac71092bf3bb938d",
+        "local_parent": "dd53df3e39f549721d9f2bfd4abb1130d315f4a9",
+        "published_parent": "642cb55f76edf1025caff30a988f5019c0194ba1",
+        "verification": "Connected GitHub integration confirmed public main advanced by one commit; local and published trees match, and the parent maps to the prior published checkpoint."
       }
     ],
     "acceptance_inventory_adjudications": [

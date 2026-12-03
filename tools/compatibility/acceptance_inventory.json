@@ -39,10 +39,11 @@
       "production_implementation": [],
       "test_fixture": [
         "tools/compatibility/audit_pascal_routine_inventory.py",
-        "tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md"
+        "tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md",
+        "tools/compatibility/evidence/2026-12-03-e2-01-boardchange-routine-mapping.md"
       ],
       "oracle_output": null,
-      "verification_result": "Partial S/D/DP inventory work. The declaration audit matches 326/326 source locations to 223 routine records. On 2026-12-02, 21 OOP routine rows and two TextWindow lifetime routine rows were mapped to shared production routes and existing direct-Pascal fixtures; ten OOP output comparisons and the reused BINDWLF comparison are documented in their evidence records. 105/223 routine records now have a mapping or explicit scope decision; 118 still require mapping or adapter/out-of-engine decisions. E2-01-AC001 remains partial.",
+      "verification_result": "Partial source inventory evidence. The declaration audit matches 326/326 source locations across 223 routine records. Current routine audit: 114/223 records have a production mapping or explicit scope decision; 109 still require a mapping or adapter/out-of-engine decision; 3 mappings remain partial. The BoardChange routine is now mapped to shared zoo_board_change/BoardClose/BoardOpen using reused D/DP comparisons and the current S/P adapter regression. This mapping adds no direct Pascal session, differential invocation, acceptance closure, integrated fixture, clean-suite credit, or blocker closure. E2-01-AC001 remains partial.",
       "required_evidence_classes": [
         "S",
         "P"
@@ -8683,12 +8684,32 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:42",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:270"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c:zoo_board_change",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c:zoo_board_close",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c:zoo_board_open"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/STATBRD.PAS",
+          "tools/pascal-compat/compare-stat-board-change.js",
+          "tools/runtime-compat/oop_movement.c",
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/editor_flood_fill.c",
+          "tools/runtime-compat/extract_board_change.py",
+          "tools/runtime-compat/editor-flood-fill-smoke.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-02-e2-06-board-change.md",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-board-change.md",
+          "tools/compatibility/evidence/2026-12-03-e2-01-boardchange-routine-mapping.md"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-02-e2-06-board-change.out"
+        ],
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Shared zoo_board_change maps reconstructed BoardChange. Reused direct Pascal/production two-board script/save comparison matched 2,740/2,740 captured fields and normalized saved bytes; six board-edge routes matched 60/60 fields (D/DP). A separate extracted Android editor adapter regression checks the shared production route with controlled BoardClose/Open stubs (S/P). The EditorSelectBoard menu and full caller/transition matrix remain unverified; this mapping adds no acceptance, integrated-fixture, clean-suite, or blocker-closure credit.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDCLOSE",
