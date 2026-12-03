@@ -456,6 +456,29 @@ typedef struct s_zoo_text_window {
 	int8_t counter;
 } zoo_text_window;
 
+typedef struct s_zoo_text_window_edit_state {
+	int16_t char_pos;
+	int16_t width;
+	int16_t height;
+	bool insert_mode;
+	bool active;
+} zoo_text_window_edit_state;
+
+enum {
+	ZOO_WINDOW_KEY_BACKSPACE = 8,
+	ZOO_WINDOW_KEY_ENTER = 13,
+	ZOO_WINDOW_KEY_CTRL_Y = 25,
+	ZOO_WINDOW_KEY_ESCAPE = 27,
+	ZOO_WINDOW_KEY_UP = 200,
+	ZOO_WINDOW_KEY_PAGE_UP = 201,
+	ZOO_WINDOW_KEY_LEFT = 203,
+	ZOO_WINDOW_KEY_RIGHT = 205,
+	ZOO_WINDOW_KEY_DOWN = 208,
+	ZOO_WINDOW_KEY_PAGE_DOWN = 209,
+	ZOO_WINDOW_KEY_INSERT = 210,
+	ZOO_WINDOW_KEY_DELETE = 211
+};
+
 typedef enum {
 	GS_NONE,
 	GS_TITLE,
@@ -680,6 +703,10 @@ void zoo_window_close(zoo_text_window *window);
 void zoo_window_append_file(zoo_text_window *window, zoo_io_handle *h);
 bool zoo_window_open_file(zoo_io_driver *io, zoo_text_window *window, const char *filename);
 bool zoo_window_save_file(zoo_io_driver *io, zoo_text_window *window, const char *filename);
+bool zoo_window_edit_begin(zoo_state *state, zoo_text_window *window,
+		zoo_text_window_edit_state *edit, int16_t width, int16_t height);
+bool zoo_window_edit_key(zoo_state *state, zoo_text_window *window,
+		zoo_text_window_edit_state *edit, uint8_t key);
 
 // zoo_window_classic.c
 

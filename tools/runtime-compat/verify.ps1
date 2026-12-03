@@ -646,6 +646,7 @@ if ($LASTEXITCODE -ne 0) { throw "Production game-clock compatibility harness co
 $editorFloodArgs = @(
     '--target=wasm32-unknown-unknown', '-std=c99', '-DZOO_CONFIG_ENABLE_EDITOR_CONSTANTS', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
     '-ffunction-sections', '-fdata-sections',
+    '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
     '-I', $buildDir,
     '-Wl,--no-entry', '-Wl,--export=run_editor_fill_self_checks',
@@ -658,6 +659,7 @@ $editorFloodArgs = @(
     '-Wl,--export=run_editor_update_stat_direction_checks', '-Wl,--export=editor_update_stat_direction_output_ptr',
     '-Wl,--export=run_editor_update_stat_board_checks', '-Wl,--export=editor_update_stat_board_output_ptr',
     '-Wl,--export=run_editor_update_stat_text_checks', '-Wl,--export=editor_update_stat_text_output_ptr',
+    '-Wl,--export=run_text_window_edit_checks', '-Wl,--export=text_window_edit_output_ptr',
     '-Wl,--export=run_editor_board_info_checks', '-Wl,--export=run_editor_append_board_checks',
     '-Wl,--export=run_editor_clear_board_checks',
     '-Wl,--export=run_editor_clear_board_differential', '-Wl,--export=editor_clear_board_output_ptr',
@@ -670,6 +672,7 @@ $editorFloodArgs = @(
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     (Join-Path $PSScriptRoot 'editor_flood_fill.c'),
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_editor.c'),
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_window.c'),
     '-o', $editorFloodWasm
 )
 & $python.Source $editorFloodExtractor `

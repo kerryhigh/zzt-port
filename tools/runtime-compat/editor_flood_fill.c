@@ -13,10 +13,23 @@ typedef uint8_t jboolean;
 typedef void JNIEnv;
 typedef void *jclass;
 
-static uint8_t editor_allocation_pool[1024];
+static union {
+	void *pointer_alignment;
+	uint8_t bytes[1024];
+} editor_allocation_pool_storage;
+#define editor_allocation_pool (editor_allocation_pool_storage.bytes)
 static size_t editor_allocation_pool_used;
 static size_t editor_free_count;
+#define EDITOR_ALLOCATION_RECORDS 256
+typedef struct {
+	void *pointer;
+	size_t size;
+	bool active;
+} editor_allocation_record;
+static editor_allocation_record editor_allocation_records[EDITOR_ALLOCATION_RECORDS];
 static uint8_t editor_board_data_heap[1024];
+static size_t editor_board_heap_alloc_count;
+static size_t editor_board_heap_release_count;
 
 void *memcpy(void *destination, const void *source, size_t count) {
 	unsigned char *to = (unsigned char *) destination;
@@ -26,14 +39,58 @@ void *memcpy(void *destination, const void *source, size_t count) {
 }
 
 void *malloc(size_t size) {
-	if (size > sizeof(editor_allocation_pool) - editor_allocation_pool_used) return NULL;
-	void *result = editor_allocation_pool + editor_allocation_pool_used;
-	editor_allocation_pool_used += size;
+	size_t slot;
+	size_t alignment = sizeof(void *);
+	size_t offset = (editor_allocation_pool_used + alignment - 1) & ~(alignment - 1);
+	if (size == 0) size = 1;
+	if (size > sizeof(editor_allocation_pool) - offset) return NULL;
+	for (slot = 0; slot < EDITOR_ALLOCATION_RECORDS; slot++) {
+		if (!editor_allocation_records[slot].active) break;
+	}
+	if (slot == EDITOR_ALLOCATION_RECORDS) return NULL;
+	void *result = editor_allocation_pool + offset;
+	editor_allocation_pool_used = offset + size;
+	editor_allocation_records[slot].pointer = result;
+	editor_allocation_records[slot].size = size;
+	editor_allocation_records[slot].active = true;
 	return result;
 }
 
 void free(void *pointer) {
-	if (pointer != NULL) editor_free_count++;
+	if (pointer != NULL) {
+		editor_free_count++;
+		for (size_t i = 0; i < EDITOR_ALLOCATION_RECORDS; i++) {
+			if (editor_allocation_records[i].active
+					&& editor_allocation_records[i].pointer == pointer) {
+				editor_allocation_records[i].active = false;
+				return;
+			}
+		}
+	}
+}
+
+void *realloc(void *pointer, size_t size) {
+	size_t old_size = 0;
+	if (pointer == NULL) return malloc(size);
+	if (size == 0) {
+		free(pointer);
+		return NULL;
+	}
+	for (size_t i = 0; i < EDITOR_ALLOCATION_RECORDS; i++) {
+		if (editor_allocation_records[i].active
+				&& editor_allocation_records[i].pointer == pointer) {
+			old_size = editor_allocation_records[i].size;
+			break;
+		}
+	}
+	void *replacement = malloc(size);
+	if (replacement == NULL) return NULL;
+	unsigned char *from = (unsigned char *) pointer;
+	unsigned char *to = (unsigned char *) replacement;
+	size_t copy_size = old_size < size ? old_size : size;
+	for (size_t i = 0; i < copy_size; i++) to[i] = from[i];
+	free(pointer);
+	return replacement;
 }
 
 char *zoo_board_data_heap_alloc(zoo_board *board, uint32_t size, uint32_t *offset) {
@@ -41,6 +98,7 @@ char *zoo_board_data_heap_alloc(zoo_board *board, uint32_t size, uint32_t *offse
 	*offset = board->data_heap_used;
 	char *result = board->data_heap + board->data_heap_used;
 	board->data_heap_used += size;
+	editor_board_heap_alloc_count++;
 	return result;
 }
 
@@ -48,6 +106,7 @@ void zoo_board_data_heap_release(zoo_board *board, char *data, uint32_t reuse_or
 	(void) board;
 	(void) data;
 	(void) reuse_order;
+	editor_board_heap_release_count++;
 }
 
 void *memset(void *destination, int value, size_t count) {
@@ -59,6 +118,12 @@ void *memset(void *destination, int value, size_t count) {
 size_t strnlen(const char *text, size_t max_length) {
 	size_t length = 0;
 	while (length < max_length && text[length] != '\0') length++;
+	return length;
+}
+
+size_t strlen(const char *text) {
+	size_t length = 0;
+	while (text[length] != '\0') length++;
 	return length;
 }
 
@@ -91,6 +156,7 @@ static uint8_t editor_board_info_action_outputs[2];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
+static int16_t text_window_edit_outputs[9];
 static uint8_t editor_board_name_outputs[26];
 static uint8_t editor_board_name_record_zero[51];
 static uint8_t editor_board_name_record_two[51];
@@ -800,6 +866,83 @@ int32_t run_editor_update_stat_text_checks(void) {
 
 uint32_t editor_update_stat_text_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_update_stat_text_outputs;
+}
+
+int32_t run_text_window_edit_checks(void) {
+	static const char source_text[] = {'O', 'L', 'D', '\r'};
+	static const uint8_t keys[] = {
+		ZOO_WINDOW_KEY_CTRL_Y, 'X', ZOO_WINDOW_KEY_ENTER, 'Y', ZOO_WINDOW_KEY_ESCAPE
+	};
+	static const uint8_t expected_text[] = {'X', '\r', 'Y', '\r'};
+	zoo_text_window window = {0};
+	zoo_text_window_edit_state edit = {0};
+	uint8_t replacement[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
+	int32_t replacement_length = 0;
+	int result;
+	size_t heap_alloc_before, heap_release_before;
+
+	clear_state();
+	for (size_t i = 0; i < sizeof(editor_allocation_records) / sizeof(editor_allocation_records[0]); i++) {
+		editor_allocation_records[i].pointer = NULL;
+		editor_allocation_records[i].size = 0;
+		editor_allocation_records[i].active = false;
+	}
+	editor_allocation_pool_used = 0;
+	editor_free_count = 0;
+	memset(editor_board_data_heap, 0, sizeof(editor_board_data_heap));
+	editor_board_heap_alloc_count = 0;
+	editor_board_heap_release_count = 0;
+	game.board.data_heap = (char *) editor_board_data_heap;
+	game.board.data_heap_capacity = sizeof(editor_board_data_heap);
+	game.board.data_heap_used = 0;
+	set_tile(30, 12, ZOO_E_SCROLL, 0x0F);
+	zoo_stat source = {0};
+	source.data = (char *) source_text;
+	source.data_len = (int16_t) sizeof(source_text);
+	zoo_stat_add(&game, 30, 12, ZOO_E_SCROLL, 0x0F, 8, &source);
+	if (game.board.stat_count != 1 || game.board.stats[1].data == NULL) return 1;
+
+	heap_alloc_before = editor_board_heap_alloc_count;
+	heap_release_before = editor_board_heap_release_count;
+	zoo_window_append_pascal(&game, &window, "OLD");
+	if (window.line_count != 1 || !zoo_window_edit_begin(&game, &window, &edit, 50, 18)) return 2;
+	for (size_t i = 0; i < sizeof(keys); i++) {
+		bool active = zoo_window_edit_key(&game, &window, &edit, keys[i]);
+		if (active != (i + 1 < sizeof(keys))) return (int32_t) i + 3;
+	}
+	if (window.line_count != 2 || zoo_window_line_length_at(&window, 0) != 1
+			|| zoo_window_line_length_at(&window, 1) != 1
+			|| window.lines[0][0] != 'X' || window.lines[1][0] != 'Y') return 8;
+	for (int16_t line = 0; line < window.line_count; line++) {
+		uint8_t length = zoo_window_line_length_at(&window, line);
+		if ((size_t) replacement_length + length + 1 > sizeof(replacement)) return 9;
+		if (length > 0) {
+			memcpy(replacement + replacement_length, window.lines[line], length);
+			replacement_length += length;
+		}
+		replacement[replacement_length++] = '\r';
+	}
+	if (replacement_length != (int32_t) sizeof(expected_text)
+			|| memcmp(replacement, expected_text, sizeof(expected_text)) != 0) return 10;
+	zoo_window_close(&window);
+	if (window.line_count != 0) return 11;
+	int alloc_delta = (int) (editor_board_heap_alloc_count - heap_alloc_before);
+	int release_delta = (int) (editor_board_heap_release_count - heap_release_before);
+	result = zoo_editor_update_stat_text(&game, 30, 12, replacement, replacement_length);
+	text_window_edit_outputs[0] = (int16_t) result;
+	text_window_edit_outputs[1] = game.board.stats[1].data_len;
+	for (int i = 0; i < (int) sizeof(expected_text); i++) {
+		text_window_edit_outputs[i + 2] = (uint8_t) game.board.stats[1].data[i];
+	}
+	text_window_edit_outputs[6] = window.line_count;
+	text_window_edit_outputs[7] = (int16_t) alloc_delta;
+	text_window_edit_outputs[8] = (int16_t) release_delta;
+	if (result != 0 || game.board.stats[1].data_len != (int16_t) sizeof(expected_text)) return 12;
+	return 0;
+}
+
+uint32_t text_window_edit_output_ptr(void) {
+	return (uint32_t) (uintptr_t) text_window_edit_outputs;
 }
 
 int32_t run_editor_get_board_name_checks(void) {
