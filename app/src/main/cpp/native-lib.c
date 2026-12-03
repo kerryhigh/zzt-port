@@ -474,12 +474,8 @@ JNIEXPORT jint JNICALL
 Java_com_kerry_zzt_ZztNative_editorClearBoard(JNIEnv *env, jclass clazz) {
     (void) env; (void) clazz;
     if (!ready || !editor_active) return ZOO_ERROR_INVAL;
-
-    while (game.board.stat_count > 0) {
-        zoo_stat_remove(&game, game.board.stat_count);
-    }
-    zoo_board_create(&game);
-    game.error_value = 0;
+    int result = zoo_editor_clear_board(&game);
+    if (result != 0) return result;
     zoo_board_draw_ordered(&game);
     return 0;
 }

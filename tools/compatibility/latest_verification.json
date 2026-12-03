@@ -23362,6 +23362,11 @@
         "date": "2026-12-03",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-03-ac004-partial-adjudication.md",
         "summary": "Evidence review moved existing E2-03-AC004 from pending to partial: the missing-current-board GameTitleLoop W/P/return route has D/DP comparison of 36/36 defined fields and passed in the clean runner. The requirement still covers every transition and schedule row; no new ID or blocker closure."
+      },
+      {
+        "date": "2026-12-03",
+        "summary": "moved confirmed board clearing into shared zoo_editor_clear_board. The runtime suite passed using the extracted Android bridge plus production RemoveStat/BoardCreate; Android assembleDebug passed for arm64-v8a and x86_64. Evidence is S+P only, with no new Pascal differential, acceptance case, integrated fixture, or blocker closure. E2-01-AC003 remains partial. See tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-clear-board.md.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-clear-board.md"
       }
     ],
     "e2_01_routine_inventory_audit": {

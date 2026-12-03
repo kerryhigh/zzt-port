@@ -41,6 +41,7 @@ Path(sys.argv[2]).write_text(
     "\n\n".join((
         extract_context_type(),
         extract_function("editor_flood_fill_apply("),
+        extract_function("Java_com_kerry_zzt_ZztNative_editorClearBoard("),
         extract_function("Java_com_kerry_zzt_ZztNative_editorFloodFill("),
     )) + "\n",
     encoding="utf-8",

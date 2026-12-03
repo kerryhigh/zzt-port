@@ -126,6 +126,20 @@ int zoo_editor_append_board(zoo_state *state, const uint8_t *name,
     return 0;
 }
 
+int zoo_editor_clear_board(zoo_state *state) {
+    if (state == NULL) return ZOO_ERROR_INVAL;
+
+    /* EditorLoop's 'Z' command removes stats in descending Pascal array order,
+       then creates a fresh board. Keep this order because RemoveStat mutates
+       the live stat array and cursor state. */
+    for (int16_t i = state->board.stat_count; i >= 1; i--) {
+        zoo_stat_remove(state, i);
+    }
+    zoo_board_create(state);
+    state->error_value = 0;
+    return 0;
+}
+
 static uint8_t zoo_editor_element_color(uint8_t element, uint8_t cursor_color) {
     uint8_t base = zoo_element_defs[element].color;
     if (base == ZOO_COLOR_CHOICE_ON_BLACK) return cursor_color;

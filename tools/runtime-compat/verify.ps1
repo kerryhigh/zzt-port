@@ -632,6 +632,7 @@ $editorFloodArgs = @(
     '-Wl,--export=run_editor_set_copy_checks', '-Wl,--export=editor_set_copy_output_ptr',
     '-Wl,--export=run_editor_stat_copy_checks', '-Wl,--export=editor_stat_copy_output_ptr',
     '-Wl,--export=run_editor_board_info_checks', '-Wl,--export=run_editor_append_board_checks',
+    '-Wl,--export=run_editor_clear_board_checks',
     '-Wl,--export=run_editor_board_info_action_probe', '-Wl,--export=editor_board_info_action_output_ptr',
     '-Wl,--export=editor_append_success_output_ptr',
     '-Wl,--export-memory', '-Wl,--gc-sections',
