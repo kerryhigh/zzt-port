@@ -2313,7 +2313,7 @@
       "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.",
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
-    "recent_progress": "E2-09 shared TextWindowEdit now runs the Scroll edit tape through shared LibZoo: two fresh Pascal sessions repeated; the new production route matched 5/5 text fields. Runtime compatibility passed; Windows Release/CTest passed 3/3; Android assembled for arm64-v8a/x86_64. AC002 and AC004 remain partial; cursor/edit variants and boundaries remain unverified. No acceptance case, integrated fixture, or blocker closed.",
+    "recent_progress": "E2-09 shared TextWindowEdit now has a second direct Pascal/production tape covering selected navigation, overwrite, deletion, and split routes: two Pascal sessions repeated; 3/3 final length/byte fields matched; runtime suite passed. Original EDTEXT baseline still repeats and matches 5/5. Final-state only; no acceptance case, integrated fixture, or blocker closed.",
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -23510,6 +23510,33 @@
             "device_tested": false
           }
         }
+      },
+      {
+        "date": "2026-12-03",
+        "blocker": "E2-09",
+        "routine": "EditorLoop -> EditorEditStat -> EditorEditStatText -> EditorOpenEditTextWindow -> TextWindowEdit -> shared zoo_window_edit_begin/zoo_window_edit_key -> zoo_editor_update_stat_text",
+        "evidence_class": "D+S+DP+P",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 3,
+        "fields_total": 3,
+        "runtime_suite_exit_code": 0,
+        "source_revision": "678186b0b9a7a1acb8d0734d811e953022dea66c",
+        "published_source_commit": "e958c3e0943b730f10f7aa7504f8a210f266c412",
+        "published_revision": "e958c3e0943b730f10f7aa7504f8a210f266c412",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-branches.md",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018; Clang 18.0.3 (shared WASM harness)",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "acceptance_case_status": "partial"
       }
     ],
     "e2_09_editor_set_copy": {
@@ -24188,6 +24215,11 @@
         "date": "2026-12-03",
         "summary": "E2-06 TextWindowSaveFile matched 7/7 Pascal cases, including 71/71 ordinary saved-file bytes and failed empty-file open; two fresh Pascal sessions repeated identically. Runtime compatibility passed; Windows CTest passed 3/3 and Android assembled for arm64-v8a/x86_64. Numeric IOResult, write/flush/close failures, editor workflow, .HLP round trips, and resource fallback remain open; no acceptance case or blocker closed.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-06-text-window-save-file.md"
+      },
+      {
+        "date": "2026-12-03",
+        "summary": "E2-09 shared TextWindowEdit now has a second direct Pascal/production tape covering selected navigation, overwrite, deletion, and split routes: two Pascal sessions repeated; 3/3 final length/byte fields matched; runtime suite passed. Original EDTEXT baseline still repeats and matches 5/5. Final-state only; no acceptance case, integrated fixture, or blocker closed.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-branches.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -29047,44 +29079,44 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-03-e2-09-shared-text-window-edit",
-      "date": "2026-12-03T21:10:30Z",
+      "id": "2026-12-03-e2-09-text-window-edit-branches",
+      "date": "2026-12-03T21:36:44Z",
       "blocker": "E2-09",
       "acceptance_case": "E2-09-AC002",
       "related_acceptance_cases": [
         "E2-09-AC002",
         "E2-09-AC004"
       ],
-      "routine": "EditorLoop -> EditorEditStat -> EditorEditStatText -> TextWindowEdit -> shared zoo_window_edit_begin/zoo_window_edit_key -> zoo_editor_update_stat_text",
+      "routine": "EditorLoop -> EditorEditStat -> EditorEditStatText -> EditorOpenEditTextWindow -> TextWindowEdit -> shared zoo_window_edit_begin/zoo_window_edit_key -> zoo_editor_update_stat_text",
       "evidence_class": "D+S+DP+P",
       "result": "passed_focused_pascal_production_differential",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
-      "direct_pascal_probes_added": 0,
+      "direct_pascal_probes_added": 1,
       "direct_pascal_output_repeated_identically": true,
-      "direct_pascal_output_reused_from": "tools/pascal-compat/oracle-outputs/EDTEXT.OUT; existing probe rerun in two fresh sessions",
+      "direct_pascal_output_reused_from": null,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
       "differential_exit_code": 0,
       "cases_matched": 1,
       "cases_total": 1,
-      "fields_matched": 5,
-      "fields_total": 5,
+      "fields_matched": 3,
+      "fields_total": 3,
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
       "production_regression_cases_passed": 1,
       "production_regression_cases_total": 1,
-      "production_allocator_line_record_allocations": 2,
-      "production_allocator_line_record_releases": 2,
+      "production_allocator_line_record_allocations": 3,
+      "production_allocator_line_record_releases": 3,
       "production_allocator_line_count_after_close": 0,
       "unexplained_mismatches": 0,
-      "pascal_result": "4 88 13 89 13",
-      "direct_pascal_probe": "tools/pascal-compat/EDTEXT.PAS",
+      "pascal_result": "2 79 13",
+      "direct_pascal_probe": "tools/pascal-compat/EDTBRCH.PAS",
       "oracle_output": {
-        "path": "tools/pascal-compat/oracle-outputs/EDTEXT.OUT",
-        "bytes": 15,
-        "sha256": "84ef23c40b8d3dacda23ca3ac6d842794ea9908fd4df34cb095b9b239715a439",
+        "path": "tools/pascal-compat/oracle-outputs/EDTBRCH.OUT",
+        "bytes": 8,
+        "sha256": "553F44FE26314BB60AEBB11E32BD19D8D7CDF2788709C785109824DFB1A23E6E",
         "fresh_sessions": 2,
         "stable_across_sessions": true
       },
@@ -29093,85 +29125,58 @@
         "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat_text"
       ],
-      "production_comparator": "tools/pascal-compat/compare-editor-stat-text.js",
-      "production_comparator_sha256": "D70D1F7096848B5E03A53548AB19C64CFBC04B34928FF014874BDB21E4DEF871",
-      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_text_window_edit_checks",
-      "production_capture_sha256": "90284BA40CEA13CF4F23CE10D8F3A925EEBD43DE3B26A3FBF1979615E89C737A",
+      "production_comparator": "tools/pascal-compat/compare-editor-stat-text.js (branches mode)",
+      "production_comparator_sha256": "862002A4AF94806EC4242CF7E24F705D4A05357E75BAE9169A599203276B2496",
+      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_text_window_edit_branch_checks",
+      "production_capture_sha256": "C26AF4C5405940FE797ED31AC9820A2BE4E9DFA681C05DCD1EF051FDD835D813",
       "production_smoke": "tools/runtime-compat/editor-flood-fill-smoke.js",
-      "production_smoke_sha256": "017BA19BFF00760E70FC24F6AE3A43EAEAACD0C8AB49A51A566E009864398358",
+      "production_smoke_sha256": "AEC9278DFB53CC3C0BB3CE41F8CEA7D207AEB1611931D279CC809DA46A03B0F9",
       "production_runtime_verifier": "tools/runtime-compat/verify.ps1",
-      "production_runtime_verifier_sha256": "E783E94843FD9F6DACB61900841E0B0B442FC718E3A8AA77F9F9CB598A1B3CE6",
+      "production_runtime_verifier_sha256": "4976AAA09757C18B16C6D349A0B6020136AB6A9C800B23D6661BF0B57F3EB20F",
       "production_wasm": {
         "path": "build/runtime-compatibility/editor_flood_fill.wasm",
-        "bytes": 53157,
-        "sha256": "4AFAFB2FA7D85F709ABCAB01641C26DA3DBC70061DA4ACC3521D1DDA7E42A158"
+        "bytes": 54802,
+        "sha256": "5C9097EA688B973190F4E4CDC82649A86C73A9B647629EA8B3D58A0AB5BC6325"
       },
       "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
-      "direct_only_interventions": "A clean verification staging copy supplies the deterministic key tape and controlled Scroll state, then captures output after the original EditorEditStatText returns. The original compiled Pascal editor routines are unchanged.",
-      "production_only_observations": "The WASM harness checked the final serialized bytes, zero remaining window lines, two 51-byte line-record allocations, and two releases through controlled production allocator hooks. Those counters do not compare numeric pointers, board-heap reuse history, or Pascal's native allocator.",
-      "source_derived_expectations": "TXTWIND.PAS TextWindowEdit branch order, one-based cursor calculations, 1,024-line limit, Enter split, Ctrl-Y empty-row behavior, and final empty-line trim; the direct tape reaches only Ctrl-Y, insertion, split, and Escape.",
-      "verification_limit": "Only one Scroll edit key tape is D/DP verified. Cursor/page navigation, insert toggle and overwrite, backspace, Delete, multiple-line deletion, empty-window Escape, maximum line/text limits, malformed states, and allocation failures remain unverified. E2-09-AC002/AC004 remain partial.",
-      "source_revision": "200feb6f5dc26b0f81ec1fa398cf81efc48e12f9",
-      "source_tree_sha": "1a92ade37ada0e9089144e8c77bec7b90bfba5a4",
-      "source_parent": "3b31584674058a7931d05bb6c1220c86110585b0",
-      "published_revision": "c9d3c04628d3c88a4d0162d532b0d6b9f35684ff",
-      "published_tree_sha": "1a92ade37ada0e9089144e8c77bec7b90bfba5a4",
-      "published_parent": "4a4556c941f6bcc1a490552cf7e1053c98af1078",
-      "publication_method": "The connected GitHub integration created a commit with the exact local tree and mapped remote parent; main advanced by fast-forward. The remote head, parent, tree, and code files were verified.",
-      "platform_builds": {
-        "windows": {
-          "configure_command": "& 'C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe' -S windows -B build/windows-x64 -G \"Visual Studio 17 2022\" -A x64",
-          "configure_exit_code": 0,
-          "build_command": "& 'C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe' --build build/windows-x64 --config Release",
-          "build_exit_code": 0,
-          "ctest_command": "& 'C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe' --test-dir build/windows-x64 -C Release --output-on-failure",
-          "ctest_exit_code": 0,
-          "ctest_passed": 3,
-          "ctest_total": 3,
-          "cmake": "3.31.6",
-          "generator": "Visual Studio 17 2022, x64",
-          "compiler": "Visual Studio 2022 MSBuild 17.14.19; MSVC 19.44.35215",
-          "artifact": "build/windows-x64/Release/ZZT.exe",
-          "artifact_bytes": 142848,
-          "artifact_sha256": "A54E07458B0681EFD5F66F3B5265713EA9D2143B322594EAF75A3E2C8DB645B5"
-        },
-        "android": {
-          "command": "$env:GRADLE_USER_HOME = Join-Path $PWD 'build/gradle-home'; & .\\gradlew.bat :app:assembleDebug",
-          "exit_code": 0,
-          "abis": [
-            "arm64-v8a",
-            "x86_64"
-          ],
-          "gradle": "8.11.1",
-          "ndk": "27.2.12479018; Clang 18.0.3",
-          "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-          "artifact_bytes": 1097838,
-          "artifact_sha256": "35401B0D66E36F4CEA681FA15AD505887E45B5F5CDF63BB15FD702330D2AB30D",
-          "device_tested": false
-        }
-      },
-      "toolchain": {
-        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
-        "dosbox_x_file_version": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-        "android_ndk": "27.2.12479018; Clang 18.0.3",
-        "gradle": "8.11.1",
-        "cmake": "3.31.6",
-        "windows_toolchain": "Visual Studio 2022; MSBuild 17.14.19; MSVC 19.44.35215",
-        "node": "v22.19.0",
-        "python": "3.13.7"
-      },
-      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-shared.md",
-      "acceptance_ids_changed": [],
-      "integrated_fixture_credit": 0,
-      "release_blockers_closed": 0,
       "runtime_suite_runs": 1,
       "runtime_suite_runs_passed": 1,
       "runtime_suite_exit_codes": [
         0
       ],
-      "published_source_commit": "c9d3c04628d3c88a4d0162d532b0d6b9f35684ff",
-      "published_source_tree_sha": "1a92ade37ada0e9089144e8c77bec7b90bfba5a4"
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_only_interventions": "The clean verification staging copy supplies the deterministic 24-key tape and controlled Scroll state, then captures Board.Stats[1].Data after the original EditorEditStatText returns. The reconstructed Pascal gameplay and editor routines are unchanged.",
+      "production_only_observations": "The production harness asserts the final one-line O/CR document, zero lines after window cleanup, and three Pascal-shaped record allocations and releases. These controlled counters do not compare numeric pointers, allocator reuse history, or Pascal native allocator behavior.",
+      "source_derived_expectations": "TXTWIND.PAS::TextWindowEdit branch order and the 24-key tape cover cursor movement/page clamps, insert toggle, overwrite, character Backspace/Delete, Enter splits, blank-line Backspace deletion, Ctrl-Y deletion, and Escape. Only the final serialized text is captured; no per-key cursor or mode trace is emitted.",
+      "verification_limit": "This tape exercises selected cursor/edit branches but compares final state only. Page movement within long documents, 1,024-line and line-length limits, empty-window Escape, malformed state, allocation failure, CP437 edge edits, and remaining editor mutations remain unverified. AC002 and AC004 remain partial.",
+      "source_revision": "678186b0b9a7a1acb8d0734d811e953022dea66c",
+      "source_tree_sha": "f19ef9a5a63fdfb27c79881d826591bd1d834c7b",
+      "source_parent": "1bcadd64e6bc4ce0a760a6ec14332ce6c54584e6",
+      "published_revision": "e958c3e0943b730f10f7aa7504f8a210f266c412",
+      "published_tree_sha": "f19ef9a5a63fdfb27c79881d826591bd1d834c7b",
+      "published_parent": "c8fd4fb91323b8fa84e65283281878782f86f591",
+      "published_source_commit": "e958c3e0943b730f10f7aa7504f8a210f266c412",
+      "published_source_tree_sha": "f19ef9a5a63fdfb27c79881d826591bd1d834c7b",
+      "publication_method": "The connected GitHub integration created the exact local tree with the mapped remote parent; main advanced by fast-forward. Remote main head, tree, parent, and branch-probe files were checked.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018; Clang 18.0.3 (shared WASM harness)",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-branches.md",
+      "acceptance_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "baseline_preservation_check": {
+        "oracle": "EDTEXT.OUT",
+        "direct_pascal_sessions": 2,
+        "direct_differential_comparisons": 1,
+        "fields_matched": 5,
+        "fields_total": 5,
+        "runtime_suite_exit_code": 0
+      }
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -29680,6 +29685,106 @@
       ],
       "published_source_commit": "c9d3c04628d3c88a4d0162d532b0d6b9f35684ff",
       "published_source_tree_sha": "1a92ade37ada0e9089144e8c77bec7b90bfba5a4"
+    },
+    "e2_09_text_window_edit_branches": {
+      "id": "2026-12-03-e2-09-text-window-edit-branches",
+      "date": "2026-12-03T21:36:44Z",
+      "blocker": "E2-09",
+      "acceptance_case": "E2-09-AC002",
+      "related_acceptance_cases": [
+        "E2-09-AC002",
+        "E2-09-AC004"
+      ],
+      "routine": "EditorLoop -> EditorEditStat -> EditorEditStatText -> EditorOpenEditTextWindow -> TextWindowEdit -> shared zoo_window_edit_begin/zoo_window_edit_key -> zoo_editor_update_stat_text",
+      "evidence_class": "D+S+DP+P",
+      "result": "passed_focused_pascal_production_differential",
+      "acceptance_case_status": "partial",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_probes_added": 1,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_output_reused_from": null,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 3,
+      "fields_total": 3,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_rerun_for_this_record": true,
+      "production_regression_cases_passed": 1,
+      "production_regression_cases_total": 1,
+      "production_allocator_line_record_allocations": 3,
+      "production_allocator_line_record_releases": 3,
+      "production_allocator_line_count_after_close": 0,
+      "unexplained_mismatches": 0,
+      "pascal_result": "2 79 13",
+      "direct_pascal_probe": "tools/pascal-compat/EDTBRCH.PAS",
+      "oracle_output": {
+        "path": "tools/pascal-compat/oracle-outputs/EDTBRCH.OUT",
+        "bytes": 8,
+        "sha256": "553F44FE26314BB60AEBB11E32BD19D8D7CDF2788709C785109824DFB1A23E6E",
+        "fresh_sessions": 2,
+        "stable_across_sessions": true
+      },
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_begin",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat_text"
+      ],
+      "production_comparator": "tools/pascal-compat/compare-editor-stat-text.js (branches mode)",
+      "production_comparator_sha256": "862002A4AF94806EC4242CF7E24F705D4A05357E75BAE9169A599203276B2496",
+      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_text_window_edit_branch_checks",
+      "production_capture_sha256": "C26AF4C5405940FE797ED31AC9820A2BE4E9DFA681C05DCD1EF051FDD835D813",
+      "production_smoke": "tools/runtime-compat/editor-flood-fill-smoke.js",
+      "production_smoke_sha256": "AEC9278DFB53CC3C0BB3CE41F8CEA7D207AEB1611931D279CC809DA46A03B0F9",
+      "production_runtime_verifier": "tools/runtime-compat/verify.ps1",
+      "production_runtime_verifier_sha256": "4976AAA09757C18B16C6D349A0B6020136AB6A9C800B23D6661BF0B57F3EB20F",
+      "production_wasm": {
+        "path": "build/runtime-compatibility/editor_flood_fill.wasm",
+        "bytes": 54802,
+        "sha256": "5C9097EA688B973190F4E4CDC82649A86C73A9B647629EA8B3D58A0AB5BC6325"
+      },
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "direct_only_interventions": "The clean verification staging copy supplies the deterministic 24-key tape and controlled Scroll state, then captures Board.Stats[1].Data after the original EditorEditStatText returns. The reconstructed Pascal gameplay and editor routines are unchanged.",
+      "production_only_observations": "The production harness asserts the final one-line O/CR document, zero lines after window cleanup, and three Pascal-shaped record allocations and releases. These controlled counters do not compare numeric pointers, allocator reuse history, or Pascal native allocator behavior.",
+      "source_derived_expectations": "TXTWIND.PAS::TextWindowEdit branch order and the 24-key tape cover cursor movement/page clamps, insert toggle, overwrite, character Backspace/Delete, Enter splits, blank-line Backspace deletion, Ctrl-Y deletion, and Escape. Only the final serialized text is captured; no per-key cursor or mode trace is emitted.",
+      "verification_limit": "This tape exercises selected cursor/edit branches but compares final state only. Page movement within long documents, 1,024-line and line-length limits, empty-window Escape, malformed state, allocation failure, CP437 edge edits, and remaining editor mutations remain unverified. AC002 and AC004 remain partial.",
+      "source_revision": "678186b0b9a7a1acb8d0734d811e953022dea66c",
+      "source_tree_sha": "f19ef9a5a63fdfb27c79881d826591bd1d834c7b",
+      "source_parent": "1bcadd64e6bc4ce0a760a6ec14332ce6c54584e6",
+      "published_revision": "e958c3e0943b730f10f7aa7504f8a210f266c412",
+      "published_tree_sha": "f19ef9a5a63fdfb27c79881d826591bd1d834c7b",
+      "published_parent": "c8fd4fb91323b8fa84e65283281878782f86f591",
+      "published_source_commit": "e958c3e0943b730f10f7aa7504f8a210f266c412",
+      "published_source_tree_sha": "f19ef9a5a63fdfb27c79881d826591bd1d834c7b",
+      "publication_method": "The connected GitHub integration created the exact local tree with the mapped remote parent; main advanced by fast-forward. Remote main head, tree, parent, and branch-probe files were checked.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018; Clang 18.0.3 (shared WASM harness)",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-branches.md",
+      "acceptance_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "baseline_preservation_check": {
+        "oracle": "EDTEXT.OUT",
+        "direct_pascal_sessions": 2,
+        "direct_differential_comparisons": 1,
+        "fields_matched": 5,
+        "fields_total": 5,
+        "runtime_suite_exit_code": 0
+      }
     }
   }
 }
