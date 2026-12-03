@@ -7,6 +7,9 @@ end;
 {$F-}
 var
 	output: text;
+	dataPtr: pointer;
+	dataByte: byte;
+	i: integer;
 begin
 	VideoWriteText := QuietWrite;
 	FillChar(World.BoardData, SizeOf(World.BoardData), 0);
@@ -34,5 +37,22 @@ begin
 		Board.Info.NeighborBoards[0], ' ', Board.Info.NeighborBoards[1], ' ',
 		Board.Info.NeighborBoards[2], ' ', Board.Info.NeighborBoards[3], ' ',
 		Length(Board.Info.Message), ' ', Board.Tiles[0][0].Element);
+	Close(output);
+
+	{ Clean descriptor control: serialize the freshly-appended board too. }
+	BoardClose;
+	Assign(output, 'EDAPCLOS.OUT');
+	Rewrite(output);
+	Write(output, 'post ', World.Info.CurrentBoard, ' ', World.BoardCount, ' ',
+		World.BoardLen[0], ' ', Ord(World.BoardData[0] <> nil), ' ',
+		World.BoardLen[1], ' ', Ord(World.BoardData[1] <> nil), ' ',
+		Ord(World.BoardData[0] = World.BoardData[1]));
+	dataPtr := World.BoardData[1];
+	for i := 1 to World.BoardLen[1] do begin
+		Move(dataPtr^, dataByte, SizeOf(dataByte));
+		Write(output, ' ', dataByte);
+		dataPtr := Ptr(Seg(dataPtr^), Ofs(dataPtr^) + SizeOf(dataByte));
+	end;
+	WriteLn(output);
 	Close(output);
 end.

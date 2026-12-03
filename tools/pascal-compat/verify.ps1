@@ -715,6 +715,36 @@ if ($EditorAppendOnly) {
     if (-not (Test-Path -LiteralPath $appendOutput -PathType Leaf)) {
         throw "Direct Pascal EditorAppendBoard probe did not write EDAPPEND.OUT. See $stageRoot\EDAPPEND-RUN.LOG."
     }
+    $cleanCloseOutput = Join-Path $stageRoot 'EDAPCLOS.OUT'
+    if (-not (Test-Path -LiteralPath $cleanCloseOutput -PathType Leaf) -or
+        (Get-Item -LiteralPath $cleanCloseOutput).Length -eq 0) {
+        throw "Direct Pascal clean append BoardClose control did not write EDAPCLOS.OUT. See $stageRoot\EDAPPEND-RUN.LOG."
+    }
+
+    # Reuse the real EditorLoop and BoardClose routines after WorldUnload ->
+    # WorldCreate leaves a freed higher-board descriptor in Pascal's array.
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDAPHIST.PAS') -Destination (Join-Path $stageRoot 'EDAPHIST.PAS')
+    Write-Host 'Compiling the direct Turbo Pascal append allocator-history probe: EDAPHIST'
+    Invoke-DosboxSession 'EDAPHIST-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC EDAPHIST.PAS > EDAPHCMP.LOG'
+    )
+    $historyExe = Join-Path $stageBin 'EDAPHIST.EXE'
+    $historyCompileLog = Join-Path $stageRoot 'EDAPHCMP.LOG'
+    if (-not (Test-Path -LiteralPath $historyExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($historyCompileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal append allocator-history probe compilation failed. See $historyCompileLog."
+    }
+    $historyCopies = @('EDAHISTA.OUT', 'EDAHISTB.OUT', 'EDAHISTC.OUT')
+    for ($historyIndex = 0; $historyIndex -lt $historyCopies.Count; $historyIndex++) {
+        $historyRun = $historyIndex + 1
+        Invoke-DosboxSession "EDAPHIST-RUN-$historyRun" @('BIN\EDAPHIST.EXE')
+        $historyOutput = Join-Path $stageRoot 'EDAHIST.OUT'
+        if (-not (Test-Path -LiteralPath $historyOutput -PathType Leaf) -or
+            (Get-Item -LiteralPath $historyOutput).Length -eq 0) {
+            throw "Direct Pascal append allocator-history run $historyRun did not write EDAHIST.OUT. See $stageRoot\EDAPHIST-RUN-$historyRun.LOG."
+        }
+        Copy-Item -LiteralPath $historyOutput -Destination (Join-Path $stageRoot $historyCopies[$historyIndex]) -Force
+    }
 
     Push-Location $repoRoot
     try {
@@ -725,6 +755,14 @@ if ($EditorAppendOnly) {
             (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPPEND.OUT') `
             (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorAppendBoard comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-editor-append-history.js' `
+            $cleanCloseOutput `
+            (Join-Path $stageRoot 'EDAHISTA.OUT') `
+            (Join-Path $stageRoot 'EDAHISTB.OUT') `
+            (Join-Path $stageRoot 'EDAHISTC.OUT') `
+            (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPHIST.OUT') `
+            (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPCLOS.OUT')
+        if ($LASTEXITCODE -ne 0) { throw "Direct Pascal append allocator-history comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }
