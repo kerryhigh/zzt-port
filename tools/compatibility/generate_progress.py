@@ -958,12 +958,27 @@ def main() -> None:
             ])
         overflow_route = editor_board_info.get("overflow_route", {})
         if overflow_route:
+            overflow_route_results = []
+            for route in overflow_route.get("routes", []):
+                route_result = f"`{route.get('field', 'field')}={route.get('input', 'input')}` -> `{route.get('result', 'result')}`"
+                if route.get("preserved_fields"):
+                    preserved = ", ".join(f"`{field}={value}`" for field, value in route["preserved_fields"].items())
+                    route_result += f" (preserves {preserved})"
+                overflow_route_results.append(route_result)
+            prompt_boundary = overflow_route.get("normal_prompt_boundary", {})
+            prompt_boundary_text = (
+                f"Source-derived normal input is width {prompt_boundary.get('width', 'not recorded')} and accepts `{prompt_boundary.get('accepted_characters', 'not recorded')}` only ({prompt_boundary.get('source_location', 'source location not recorded')}); "
+                f"negative strings in the width-wrap matrix are injected at the prompt boundary, not ordinary keyboard input."
+                if prompt_boundary else "Normal keyboard reachability was not recorded."
+            )
             lines.extend([
                 "",
                 "### Supplemental E2-09 board-info integer-width wrap",
                 "",
                 f"- Direct compiled-Pascal output repeated identically in {overflow_route.get('direct_pascal_sessions_passed', 'not recorded')}/{overflow_route.get('direct_pascal_sessions', 'not recorded')} fresh DOSBox-X sessions; {overflow_route.get('differential_comparisons_passed', 'not recorded')}/{overflow_route.get('direct_differential_comparisons', 'not recorded')} production comparison matched {overflow_route.get('cases_matched', 'not recorded')}/{overflow_route.get('cases_total', 'not recorded')} routes and {overflow_route.get('fields_matched', 'not recorded')}/{overflow_route.get('fields_total', 'not recorded')} state fields. Prompt/title assertions: {overflow_route.get('direct_only_assertions_passed', 'not recorded')}/{overflow_route.get('direct_only_assertions_total', 'not recorded')}; focused runtime exit {overflow_route.get('runtime_suite_exit_code', 'not recorded')}.",
-                f"- Observed Pascal width wrap: `MaxShots=256/-1` becomes `0/255`; `TimeLimitSec=32768/-32769` becomes `-32768/32767`. The full reused-stage runner passed with {overflow_route.get('full_runner_direct_pascal_sessions', 'not recorded')} direct Pascal sessions, {overflow_route.get('full_runner_configured_differentials_passed', 'not recorded')}/{overflow_route.get('full_runner_configured_differentials_passed', 0) + overflow_route.get('full_runner_configured_differentials_failed', 0)} configured comparisons, {overflow_route.get('integrated_fixtures_completed', 'not recorded')}/10 existing fixtures ({overflow_route.get('integrated_checkpoint_total', 'not recorded')} checkpoints / {overflow_route.get('integrated_state_field_total', 'not recorded')} fields / {overflow_route.get('integrated_logical_cycle_total', 'not recorded')} cycles), and {overflow_route.get('unexplained_mismatches', 'not recorded')} unexplained comparable mismatches. Malformed `Val` strings and broader editor integration remain open; AC002 stays partial, with no acceptance, integrated-fixture, clean-suite, or blocker closure credit.",
+                f"- Observed compiled-Pascal routes: {'; '.join(overflow_route_results) if overflow_route_results else 'no route details recorded'}. {prompt_boundary_text}",
+                f"- Production-only runtime assertion (not a Pascal differential): {overflow_route.get('production_only_observations', 'not recorded')}",
+                f"- The full reused-stage runner passed with {overflow_route.get('full_runner_direct_pascal_sessions', 'not recorded')} direct Pascal sessions, {overflow_route.get('full_runner_configured_differentials_passed', 'not recorded')}/{overflow_route.get('full_runner_configured_differentials_passed', 0) + overflow_route.get('full_runner_configured_differentials_failed', 0)} configured comparisons, {overflow_route.get('integrated_fixtures_completed', 'not recorded')}/10 existing fixtures ({overflow_route.get('integrated_checkpoint_total', 'not recorded')} checkpoints / {overflow_route.get('integrated_state_field_total', 'not recorded')} fields / {overflow_route.get('integrated_logical_cycle_total', 'not recorded')} cycles), and {overflow_route.get('unexplained_mismatches', 'not recorded')} unexplained comparable mismatches. Malformed `Val` strings and broader editor integration remain open; AC002 stays partial, with no acceptance, integrated-fixture, clean-suite, or blocker closure credit.",
                 f"- Pinned raw DOS capture: {overflow_route.get('oracle_output_size_bytes', 'not recorded')} bytes, SHA-256 `{overflow_route.get('oracle_output_sha256', 'not recorded')}`. Evidence: [`{overflow_route.get('evidence', 'evidence path not recorded')}`]({overflow_route.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-integer-wrap.md')}).",
             ])
     editor_stat_board = runner.get("e2_09_editor_stat_board", {})
