@@ -64,7 +64,10 @@ static int16_t oop_become_die_outputs[2 * 7];
 #define OOP_ZAP_RESTORE_SOURCE "#ZAP FOO\r#IDLE\r:FOO\r:FOO\r'FOO\r#RESTORE FOO\r#IDLE\r#END\r"
 static int16_t oop_zap_restore_outputs[2 * (1 + 3 + sizeof(OOP_ZAP_RESTORE_SOURCE) - 1)];
 static uint8_t oop_any_outputs[(ZOO_MAX_ELEMENT + 1) * 2];
-static uint8_t oop_bind_selector_outputs[5 * 5];
+#define OOP_BIND_SELECTOR_CASES 5
+#define OOP_BIND_SELECTOR_SCRIPT_CAPTURE 96
+#define OOP_BIND_SELECTOR_OUTPUT_STRIDE (1 + 3 + 1 + 1 + 3 * 2 + 3 + OOP_BIND_SELECTOR_SCRIPT_CAPTURE)
+static int16_t oop_bind_selector_outputs[OOP_BIND_SELECTOR_CASES * OOP_BIND_SELECTOR_OUTPUT_STRIDE];
 static uint8_t oop_bind_self_outputs[4 + 25 + 4 + 22];
 static int16_t oop_counter_outputs[24 * 3];
 static int16_t oop_char_outputs[8 * 4];
@@ -1111,20 +1114,23 @@ static int32_t run_oop_bind_selector_case(int32_t case_id) {
 	char *third_target = NULL;
 	int16_t source_stat;
 	int16_t stat_count;
+	int16_t target_stat;
 	int16_t position = 0;
 	int16_t expected_cycles[3] = {0, 0, 0};
 	int16_t expected_length;
 	int expected_free_count;
-	int i;
+	int i, j, output_index;
 	size_t source_length;
-	uint8_t *output = &oop_bind_selector_outputs[(case_id - 1) * 5];
+	int16_t *output = &oop_bind_selector_outputs[(case_id - 1) * OOP_BIND_SELECTOR_OUTPUT_STRIDE];
 
 	memset(&test_state, 0, sizeof(test_state));
+	target_stat = 0;
 	if (case_id == 1) {
 		source = bind_others;
 		expected_target = others_target;
 		source_stat = 1;
 		stat_count = 2;
+		target_stat = 2;
 		expected_cycles[0] = 9;
 		expected_length = (int16_t) (sizeof(others_target) - 1);
 		expected_free_count = 1;
@@ -1134,6 +1140,7 @@ static int32_t run_oop_bind_selector_case(int32_t case_id) {
 		expected_target = all_target;
 		source_stat = 2;
 		stat_count = 2;
+		target_stat = 1;
 		expected_cycles[1] = 7;
 		expected_length = (int16_t) (sizeof(all_target) - 1);
 		expected_free_count = 1;
@@ -1143,6 +1150,7 @@ static int32_t run_oop_bind_selector_case(int32_t case_id) {
 		expected_target = named_target_first;
 		source_stat = 1;
 		stat_count = 3;
+		target_stat = 2;
 		expected_cycles[0] = 9;
 		expected_length = (int16_t) (sizeof(named_target_first) - 1);
 		expected_free_count = 1;
@@ -1161,6 +1169,7 @@ static int32_t run_oop_bind_selector_case(int32_t case_id) {
 		expected_target = others_second_target;
 		source_stat = 2;
 		stat_count = 2;
+		target_stat = 1;
 		expected_cycles[1] = 13;
 		expected_length = (int16_t) (sizeof(others_second_target) - 1);
 		expected_free_count = 1;
@@ -1197,6 +1206,26 @@ static int32_t run_oop_bind_selector_case(int32_t case_id) {
 	output[2] = (uint8_t) test_state.board.stats[2].cycle;
 	output[3] = (uint8_t) test_state.board.stats[3].cycle;
 	output[4] = (uint8_t) test_state.board.stats[source_stat].data_len;
+	output[5] = target_stat;
+	output_index = 6;
+	for (i = 1; i <= 3; i++) {
+		output[output_index++] = test_state.board.stats[i].data_len;
+		output[output_index++] = test_state.board.stats[i].data_pos;
+	}
+	for (i = 1; i <= 2; i++) {
+		for (j = i + 1; j <= 3; j++) {
+			output[output_index++] = test_state.board.stats[i].data != NULL &&
+				test_state.board.stats[i].data == test_state.board.stats[j].data;
+		}
+	}
+	if (test_state.board.stats[source_stat].data_len < 0 ||
+		test_state.board.stats[source_stat].data_len > OOP_BIND_SELECTOR_SCRIPT_CAPTURE) return 20;
+	for (i = 0; i < OOP_BIND_SELECTOR_SCRIPT_CAPTURE; i++) {
+		output[output_index++] = i < test_state.board.stats[source_stat].data_len &&
+			test_state.board.stats[source_stat].data != NULL ?
+			(uint8_t) test_state.board.stats[source_stat].data[i] : 0;
+	}
+	if (output_index != OOP_BIND_SELECTOR_OUTPUT_STRIDE) return 21;
 	if (test_state.board.stats[source_stat].data != expected_target) return 2;
 	if (test_state.board.stats[source_stat].data_len != expected_length) return 3;
 	if (test_state.board.stats[source_stat].cycle != expected_cycles[source_stat - 1]) return 4;
@@ -1210,7 +1239,7 @@ static int32_t run_oop_bind_selector_case(int32_t case_id) {
 int32_t run_oop_bind_selector_checks(void) {
 	int32_t case_id;
 	int32_t result;
-	for (case_id = 1; case_id <= 5; case_id++) {
+	for (case_id = 1; case_id <= OOP_BIND_SELECTOR_CASES; case_id++) {
 		result = run_oop_bind_selector_case(case_id);
 		if (result != 0) return case_id * 100 + result;
 	}

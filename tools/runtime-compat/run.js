@@ -271,7 +271,7 @@ function pascalSoundParse(input) {
 
   const oopBindSelectorResult = oopInstance.exports.run_oop_bind_selector_checks();
   if (oopBindSelectorResult !== 0) throw new Error(`OOP BIND selector check returned ${oopBindSelectorResult}`);
-  console.log('ZZT-OOP BIND selectors: OTHERS from first and later stats, ALL, first case-insensitive named match, and missing-target continuation match direct Pascal traces');
+  console.log('ZZT-OOP BIND selectors: OTHERS, ALL, named, and missing-target cases retain their expected cycles, data lengths/positions, logical alias pairs, and visible script bytes');
 
   const oopFlowControlResult = oopInstance.exports.run_oop_flow_control_checks();
   if (oopFlowControlResult !== 0) throw new Error(`OOP flow-control check returned ${oopFlowControlResult}`);

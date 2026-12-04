@@ -59,6 +59,7 @@ param(
     [switch]$BindWindowLifetimeOnly,
     [switch]$BindWorldUnloadOnly,
     [switch]$BindWorldUnloadMultiOnly,
+    [switch]$BindSelectorAliasOnly,
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
     [switch]$StatBoardChangeOnly,
@@ -137,6 +138,7 @@ if ($BindWindowOnly) { $stageName = 'pascal-compat-bind-window' }
 if ($BindWindowLifetimeOnly) { $stageName = 'pascal-compat-bind-window-lifetime' }
 if ($BindWorldUnloadOnly) { $stageName = 'pascal-compat-bind-world-unload' }
 if ($BindWorldUnloadMultiOnly) { $stageName = 'pascal-compat-bind-world-unload-multi' }
+if ($BindSelectorAliasOnly) { $stageName = 'pascal-compat-bind-selector-alias' }
 if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
@@ -4099,6 +4101,79 @@ if ($TerrainTouchOnly) {
 	return
 }
 
+if ($BindSelectorAliasOnly) {
+    Write-Host 'Compiling the reconstructed Pascal engine units for repeatable #BIND selector alias and script-byte captures.'
+    Invoke-DosboxSession 'BINDSEL-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    $engineLogText = [IO.File]::ReadAllText($engineLogPath)
+    if ($engineLogText -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+
+    $bindSelectorExpected = @(
+        '1 9 0 0 21',
+        '2 0 7 0 21',
+        '3 9 0 0 22',
+        '4 5 0 0 28',
+        '5 0 13 0 22'
+    )
+    $bindSelectorTargets = @(2, 1, 2, 0, 1)
+    foreach ($sessionIndex in 1..2) {
+        Write-Host "Running fresh direct Pascal #BIND selector capture $sessionIndex/2."
+        Invoke-DosboxSession "BINDSEL-DP-$sessionIndex" @(
+            'TPC.EXE /EBIN /UBIN BINDSEL.PAS > BINDSEL.LOG',
+            'BIN\BINDSEL.EXE 1',
+            'BIN\BINDSEL.EXE 2',
+            'BIN\BINDSEL.EXE 3',
+            'BIN\BINDSEL.EXE 4',
+            'BIN\BINDSEL.EXE 5'
+        )
+        $rows = [Collections.Generic.List[string]]::new()
+        for ($caseId = 1; $caseId -le $bindSelectorExpected.Count; $caseId++) {
+            $caseOutputPath = Join-Path $stageRoot ('BINDSE{0}.OUT' -f $caseId)
+            if (-not (Test-Path -LiteralPath $caseOutputPath -PathType Leaf)) {
+                throw "Turbo Pascal BIND selector case $caseId did not create its output file."
+            }
+            $caseOutput = [IO.File]::ReadAllLines($caseOutputPath)
+            if ($caseOutput.Count -ne 1) {
+                throw "Unexpected Turbo Pascal BIND selector case $caseId row count: $($caseOutput.Count)."
+            }
+            $line = $caseOutput[0].Trim()
+            $fields = [regex]::Split($line, '\s+')
+            if ($fields.Count -ne 111 -or
+                -not $line.StartsWith($bindSelectorExpected[$caseId - 1] + ' ', [StringComparison]::Ordinal) -or
+                [int]$fields[5] -ne $bindSelectorTargets[$caseId - 1]) {
+                throw "Unexpected direct Pascal selector capture for case ${caseId}: $line"
+            }
+            $rows.Add($line)
+        }
+        [IO.File]::WriteAllLines((Join-Path $stageRoot "BINDSEL$sessionIndex.OUT"), $rows, [Text.Encoding]::ASCII)
+    }
+
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDSEL1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINDSEL2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal BIND selector captures were not byte-identical.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        foreach ($sessionIndex in 1..2) {
+            & node 'tools/pascal-compat/compare-oop-bind.js' `
+                (Join-Path $stageRoot "BINDSEL$sessionIndex.OUT") `
+                (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+            if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production #BIND selector comparison $sessionIndex failed with exit code $LASTEXITCODE." }
+        }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'All five #BIND selectors passed repeated direct Pascal captures, alias/script-byte differentials, and the production runtime suite.'
+    return
+}
+
 if ($BindReuseOnly) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDREUS.PAS') -Destination (Join-Path $stageRoot 'BINDREUS.PAS')
     Write-Host 'Compiling the reconstructed Pascal engine units for the focused #BIND alias/AddStat trace.'
@@ -5446,6 +5521,7 @@ $bindSelectorExpected = @(
     '4 5 0 0 28',
     '5 0 13 0 22'
 )
+$bindSelectorTargets = @(2, 1, 2, 0, 1)
 $bindSelectorRows = [Collections.Generic.List[string]]::new()
 for ($caseId = 1; $caseId -le $bindSelectorExpected.Count; $caseId++) {
     $caseOutputPath = Join-Path $stageRoot ('BINDSE{0}.OUT' -f $caseId)
@@ -5453,10 +5529,17 @@ for ($caseId = 1; $caseId -le $bindSelectorExpected.Count; $caseId++) {
         throw "Turbo Pascal BIND selector case $caseId did not create its output file."
     }
     $caseOutput = [IO.File]::ReadAllLines($caseOutputPath)
-    if ($caseOutput.Count -ne 1 -or $caseOutput[0] -cne $bindSelectorExpected[$caseId - 1]) {
-        throw "Unexpected Turbo Pascal BIND selector case $caseId output: $([string]::Join('; ', $caseOutput))"
+    if ($caseOutput.Count -ne 1) {
+        throw "Unexpected Turbo Pascal BIND selector case $caseId row count: $($caseOutput.Count)."
     }
-    $bindSelectorRows.Add($caseOutput[0])
+    $line = $caseOutput[0].Trim()
+    $fields = [regex]::Split($line, '\s+')
+    if ($fields.Count -ne 111 -or
+        -not $line.StartsWith($bindSelectorExpected[$caseId - 1] + ' ', [StringComparison]::Ordinal) -or
+        [int]$fields[5] -ne $bindSelectorTargets[$caseId - 1]) {
+        throw "Unexpected Turbo Pascal BIND selector case $caseId output: $line"
+    }
+    $bindSelectorRows.Add($line)
 }
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'BINDSEL.OUT'), $bindSelectorRows, [Text.Encoding]::ASCII)
 Write-Host 'Compiling and running direct Turbo Pascal #BIND/TextWindow allocation boundary cases...'
