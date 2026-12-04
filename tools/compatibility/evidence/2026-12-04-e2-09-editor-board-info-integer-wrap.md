@@ -1,0 +1,30 @@
+# E2-09: EditorEditBoardInfo integer-width wrap
+
+**Result:** Direct compiled Pascal confirms that numeric board-info values wrap to their declared field widths. The shared engine now matches all four routes and all 12 compared state fields. This is supplemental D/DP/P/S evidence for E2-09-AC002; the frozen inventory remains 54 cases, AC002 remains partial, and no acceptance case or blocker closes.
+
+## Direct Pascal routes
+
+The probe enters the original nested `EditorEditBoardInfo` routine through `EditorLoop` and supplies each numeric string at the existing `SidebarPromptString` boundary:
+
+| Field and input | Pascal result | Dirty flag |
+|---|---:|---:|
+| `MaxShots = 256` | `0` (low byte) | true |
+| `MaxShots = -1` | `255` (low byte) | true |
+| `TimeLimitSec = 32768` | `-32768` (signed low word) | false |
+| `TimeLimitSec = -32769` | `32767` (signed low word) | false |
+
+The row-2 routes each require the correct prompt title and two input steps. The row-9 routes preserve the source's false dirty flag. All four title/step assertions passed. Two fresh Turbo Pascal 5.5 / DOSBox-X sessions produced byte-identical output.
+
+Pinned `EDBOOR.OUT` is 56 raw DOS CRLF bytes, SHA-256 `885CBDA46C955AEF1D0AEA599345AFBBDA7DE2C5FE19F0FF8C0FC18900594EAC`:
+
+```text
+0 0 1 2 0 255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0
+```
+
+## Production behavior and verification
+
+`zoo_editor_update_board_info` now uses defined low-byte and signed-low-word conversions. The conversion avoids implementation-defined signed narrowing and does not rely on C undefined behavior. The focused Pascal/shared-engine comparator matched 12/12 fields; the post-pin runtime compatibility suite passed. The full Pascal/DOSBox-X runner exited 0 with 178 direct Pascal sessions, 89/89 configured direct differentials, all ten existing E2-10 fixtures (238 checkpoints, 824,821 state fields, 169 logical cycles), and zero unexplained comparable mismatches. The integrated fixture corpus was reused without expansion.
+
+The verifier used deterministic menu and numeric-prompt input at existing staging boundaries and omitted only TextWindow open/close animation delays. The reconstructed Pascal mutation and operation order were not changed. `EDITOR.PAS` SHA-256 is `12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D4B1D37F4D4C16D1`; `GAMEVARS.PAS` SHA-256 is `95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0`; probe `EDBINFO.PAS` SHA-256 is `FEB07747A8D037A39B2461A28DF0A72F9B07F25B16547B1F0318FC6FC6134E57`.
+
+The full run reused existing build and staging directories, so it is not E2-11 clean fresh-staging credit. Malformed numeric strings, `Val` error-code behavior, other editor mutations, save/reload effects, and integrated editor/gameplay behavior remain open. This evidence adds no clean-suite or integrated-fixture credit and does not close AC002.

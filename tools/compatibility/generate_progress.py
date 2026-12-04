@@ -705,6 +705,14 @@ def main() -> None:
             "source_revision": engine_attempt.get("source_revision"),
         }
 
+    editor_board_info_overflow = runner.get("e2_09_editor_board_info", {}).get("overflow_route", {})
+    if editor_board_info_overflow and editor_board_info_overflow.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": editor_board_info_overflow.get("date"),
+            "routine": "EditorEditBoardInfo MaxShots/TimeLimitSec declared-width overflow (focused D/DP differential)",
+            "source_revision": editor_board_info_overflow.get("source_revision"),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
@@ -945,8 +953,18 @@ def main() -> None:
                 "### Supplemental E2-09 board-info legal numeric limits",
                 "",
                 f"- Direct compiled-Pascal output repeated identically in {limits_route.get('direct_pascal_sessions_passed', 'not recorded')}/{limits_route.get('direct_pascal_sessions', 'not recorded')} fresh DOSBox-X sessions; {limits_route.get('differential_comparisons_passed', 'not recorded')}/{limits_route.get('direct_differential_comparisons', 'not recorded')} production comparisons matched {limits_route.get('cases_matched', 'not recorded')}/{limits_route.get('cases_total', 'not recorded')} routes and {limits_route.get('fields_matched', 'not recorded')}/{limits_route.get('fields_total', 'not recorded')} state fields.",
-                f"- Verified legal endpoints: `MaxShots={limits_route.get('max_shots_max', 'not recorded')}`, `TimeLimitSec={limits_route.get('time_limit_min', 'not recorded')}/{limits_route.get('time_limit_max', 'not recorded')}`. Input-step/title assertions: {limits_route.get('direct_only_assertions_passed', 'not recorded')}/{limits_route.get('direct_only_assertions_total', 'not recorded')}; focused runtime exit {limits_route.get('runtime_suite_exit_code', 'not recorded')}; full regression exit {limits_route.get('full_runner_exit_code', 'not recorded')}. Invalid/out-of-range inputs and broader editor integration remain open. E2-09-AC002 remains partial; no acceptance, new integrated-fixture, clean-suite, or blocker closure credit.",
+                f"- Verified legal endpoints: `MaxShots={limits_route.get('max_shots_max', 'not recorded')}`, `TimeLimitSec={limits_route.get('time_limit_min', 'not recorded')}/{limits_route.get('time_limit_max', 'not recorded')}`. Input-step/title assertions: {limits_route.get('direct_only_assertions_passed', 'not recorded')}/{limits_route.get('direct_only_assertions_total', 'not recorded')}; focused runtime exit {limits_route.get('runtime_suite_exit_code', 'not recorded')}; full regression exit {limits_route.get('full_runner_exit_code', 'not recorded')}. Malformed numeric strings and broader editor integration remain open. E2-09-AC002 remains partial; no acceptance, new integrated-fixture, clean-suite, or blocker closure credit.",
                 f"- Raw DOS capture: {limits_route.get('oracle_output_size_bytes', 'not recorded')} bytes, SHA-256 `{limits_route.get('oracle_output_sha256', 'not recorded')}`. Evidence: [`{limits_route.get('evidence', 'evidence path not recorded')}`]({limits_route.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-numeric-limits.md')}).",
+            ])
+        overflow_route = editor_board_info.get("overflow_route", {})
+        if overflow_route:
+            lines.extend([
+                "",
+                "### Supplemental E2-09 board-info integer-width wrap",
+                "",
+                f"- Direct compiled-Pascal output repeated identically in {overflow_route.get('direct_pascal_sessions_passed', 'not recorded')}/{overflow_route.get('direct_pascal_sessions', 'not recorded')} fresh DOSBox-X sessions; {overflow_route.get('differential_comparisons_passed', 'not recorded')}/{overflow_route.get('direct_differential_comparisons', 'not recorded')} production comparison matched {overflow_route.get('cases_matched', 'not recorded')}/{overflow_route.get('cases_total', 'not recorded')} routes and {overflow_route.get('fields_matched', 'not recorded')}/{overflow_route.get('fields_total', 'not recorded')} state fields. Prompt/title assertions: {overflow_route.get('direct_only_assertions_passed', 'not recorded')}/{overflow_route.get('direct_only_assertions_total', 'not recorded')}; focused runtime exit {overflow_route.get('runtime_suite_exit_code', 'not recorded')}.",
+                f"- Observed Pascal width wrap: `MaxShots=256/-1` becomes `0/255`; `TimeLimitSec=32768/-32769` becomes `-32768/32767`. The full reused-stage runner passed with {overflow_route.get('full_runner_direct_pascal_sessions', 'not recorded')} direct Pascal sessions, {overflow_route.get('full_runner_configured_differentials_passed', 'not recorded')}/{overflow_route.get('full_runner_configured_differentials_passed', 0) + overflow_route.get('full_runner_configured_differentials_failed', 0)} configured comparisons, {overflow_route.get('integrated_fixtures_completed', 'not recorded')}/10 existing fixtures ({overflow_route.get('integrated_checkpoint_total', 'not recorded')} checkpoints / {overflow_route.get('integrated_state_field_total', 'not recorded')} fields / {overflow_route.get('integrated_logical_cycle_total', 'not recorded')} cycles), and {overflow_route.get('unexplained_mismatches', 'not recorded')} unexplained comparable mismatches. Malformed `Val` strings and broader editor integration remain open; AC002 stays partial, with no acceptance, integrated-fixture, clean-suite, or blocker closure credit.",
+                f"- Pinned raw DOS capture: {overflow_route.get('oracle_output_size_bytes', 'not recorded')} bytes, SHA-256 `{overflow_route.get('oracle_output_sha256', 'not recorded')}`. Evidence: [`{overflow_route.get('evidence', 'evidence path not recorded')}`]({overflow_route.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-integer-wrap.md')}).",
             ])
     editor_stat_board = runner.get("e2_09_editor_stat_board", {})
     if editor_stat_board:
