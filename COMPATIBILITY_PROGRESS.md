@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused differential:** 2026-12-04 — `EditorAppendBoard empty-title retry through the original repeat loop (focused D/DP)`; source `3805d9b58eb9e071e44a49993b2513bc93858c79`  
+**Most recent focused differential:** 2026-12-04 — `TextWindowOpenFile missing-file IOResult (focused D/DP/P; AC002 remains partial)`; Pascal lines 0, IOResult=103; production lines 0, IOResult=103, next read IOResult=0; D 4/4 sessions, DP 1/1 comparison, P 1/1 runtime suite; unexplained mismatches 0; source `668ac8c2ad79b4f42fe56f5c534745a29c6cf5cf`; [evidence](tools/compatibility/evidence/2026-12-04-e2-06-text-window-missing-ioresult.md)  
 **Last full clean-suite verification:** 2026-12-04 — source `0d7a61b99b62e4de0f59b292298e9726ba446519`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-2` (acceptance scope frozen 2026-12-04; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)

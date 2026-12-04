@@ -722,18 +722,43 @@ def main() -> None:
             "source_revision": editor_append_title_retry.get("source_revision"),
         }
 
+    e2_06_text_window_open_file = runner.get("e2_06_text_window_open_file", {})
+    if e2_06_text_window_open_file and e2_06_text_window_open_file.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        missing_file = e2_06_text_window_open_file.get("missing_file_outcome", {})
+        latest_focused_run = {
+            "date": e2_06_text_window_open_file.get("date"),
+            "routine": "TextWindowOpenFile missing-file IOResult (focused D/DP/P; AC002 remains partial)",
+            "source_revision": e2_06_text_window_open_file.get("source_revision"),
+            "evidence": e2_06_text_window_open_file.get("evidence"),
+            "detail": (
+                f"Pascal lines {missing_file.get('pascal_line_count', 'not recorded')}, IOResult={missing_file.get('pascal_ioresult', 'not recorded')}; "
+                f"production lines {missing_file.get('production_line_count', 'not recorded')}, IOResult={missing_file.get('production_ioresult', 'not recorded')}, "
+                f"next read IOResult={missing_file.get('production_next_ioresult', 'not recorded')}; "
+                f"D {e2_06_text_window_open_file.get('direct_pascal_sessions_passed', 'not recorded')}/{e2_06_text_window_open_file.get('direct_pascal_sessions', 'not recorded')} sessions, "
+                f"DP {e2_06_text_window_open_file.get('differential_comparisons_passed', 'not recorded')}/{e2_06_text_window_open_file.get('direct_differential_comparisons', 'not recorded')} comparison, "
+                f"P {e2_06_text_window_open_file.get('runtime_suite_runs_passed', 'not recorded')}/{e2_06_text_window_open_file.get('runtime_suite_runs', 'not recorded')} runtime suite; "
+                f"unexplained mismatches {e2_06_text_window_open_file.get('unexplained_mismatches', 'not recorded')}"
+            ),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
     latest_focused_source = latest_focused_run.get("source_revision", "not recorded")
     if latest_focused_run.get("worktree_changes_included_in_checkpoint"):
         latest_focused_source += " plus recorded worktree changes"
+    latest_focused_detail = latest_focused_run.get("detail", "")
+    latest_focused_detail_suffix = f"; {latest_focused_detail}" if latest_focused_detail else ""
+    latest_focused_evidence = latest_focused_run.get("evidence")
+    latest_focused_evidence_suffix = (
+        f"; [evidence]({latest_focused_evidence})" if latest_focused_evidence else ""
+    )
     lines = [
         "# Engine 2.0 compatibility progress",
         "",
         f"**Milestone status:** {'complete' if closed == 11 and not remaining else 'in progress'}  ",
         f"**Mandatory blockers closed:** {closed}/11  ",
-        f"**Most recent focused differential:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`; source `{latest_focused_source}`  ",
+        f"**Most recent focused differential:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`{latest_focused_detail_suffix}; source `{latest_focused_source}`{latest_focused_evidence_suffix}  ",
         f"**Last full clean-suite verification:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}`  ",
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-row correction {inventory_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",

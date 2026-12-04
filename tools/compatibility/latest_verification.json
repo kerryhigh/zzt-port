@@ -31608,6 +31608,13 @@
       "publication_method": "Connected GitHub integration created the matching 15-path tree with the mapped parent and advanced main by a non-forced expected-SHA update; commit and changed Pascal fixture were read back through the integration.",
       "additional_missing_file_ioresult_cases_matched": 1,
       "additional_missing_file_ioresult_cases_total": 1,
+      "missing_file_outcome": {
+        "pascal_line_count": 0,
+        "pascal_ioresult": 103,
+        "production_line_count": 0,
+        "production_ioresult": 103,
+        "production_next_ioresult": 0
+      },
       "test_harness_sha256": "9618F1FF6E998C2D497C0F2017C2000754A21153CB02D10C180347BE1E1C1C9D",
       "production_harness_sha256": "91E4E73A1CCCAFB821D6BF10C0ECA705CC160B3148314358180BE38E919A83C2"
     },
