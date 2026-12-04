@@ -27,7 +27,7 @@ if (oracle.length !== 5 || oracle.some((row) => row.length !== 33 || row.some((n
     const column = mismatch % 33;
     throw new Error(`Pascal/shared EditorAskSaveChanged differs at mode ${row}, field ${column}: Pascal=${expected[mismatch]}, production=${actual[mismatch]}`);
   }
-  console.log('Direct Pascal EditorAskSaveChanged gate/name comparison passed: 5/5 controlled routes, 165/165 captured fields; UI prompt and GameWorldSave were deterministic adapters/stubs, so no file-save compatibility credit is claimed.');
+  console.log('Direct Pascal EditorAskSaveChanged gate/name comparison passed: 5/5 controlled routes, 165/165 captured fields; deterministic prompt adapters were used, and the accepted route also exercises the original GameWorldSave/WorldSave path.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

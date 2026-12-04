@@ -8,7 +8,8 @@ param(
     [string]$PascalMissingTrailingBoardOutput,
     [string]$PascalMissingTrailingOpenOutput,
     [string]$PascalMissingTrailingOpenFixture,
-    [string]$PascalEditorAppendSaveOutput
+    [string]$PascalEditorAppendSaveOutput,
+    [string]$PascalEditorSaveGateOutput
 )
 
 $ErrorActionPreference = 'Stop'
@@ -60,7 +61,7 @@ $clangArgs = @(
     '-Wl,--export=run_editor_brd_roundtrip', '-Wl,--export=run_editor_brd_record_roundtrip', '-Wl,--export=run_editor_brd_chained_alias_topology',
     '-Wl,--export=run_editor_brd_signed_field_roundtrip',
     '-Wl,--export=run_editor_brd_zero_count_rle', '-Wl,--export=run_editor_brd_reject_truncated', '-Wl,--export=run_editor_brd_transfer', '-Wl,--export=run_editor_brd_transfer_save_reopen',
-    '-Wl,--export=run_shared_stat_data_alias',
+    '-Wl,--export=run_shared_stat_data_alias', '-Wl,--export=run_editor_save_gate_worldsave',
     '-Wl,--export-memory', '-Wl,--gc-sections', '-Wl,--initial-memory=16777216',
     '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576', $source, '-o', $wasm
 )
@@ -120,6 +121,21 @@ if ($PascalEditorAppendSaveOutput) {
         throw "Pinned Pascal EditorAppendBoard .ZZT oracle fixture is missing: $pinnedPascalEditorAppendSave"
     }
     $runArgs += @('--pascal-editor-append-save', $PascalEditorAppendSaveOutput, $pinnedPascalEditorAppendSave)
+}
+if ($PascalEditorSaveGateOutput) {
+    if (-not (Test-Path -LiteralPath $PascalEditorSaveGateOutput -PathType Leaf)) {
+        throw "Pascal EditorAskSaveChanged save output is missing: $PascalEditorSaveGateOutput"
+    }
+    $pinnedPascalEditorSaveGate = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDSAVESAV.ZZT'
+    if (-not (Test-Path -LiteralPath $pinnedPascalEditorSaveGate -PathType Leaf)) {
+        throw "Pinned Pascal EditorAskSaveChanged .ZZT oracle fixture is missing: $pinnedPascalEditorSaveGate"
+    }
+    $pascalSave = [IO.File]::ReadAllBytes($PascalEditorSaveGateOutput)
+    $pinnedSave = [IO.File]::ReadAllBytes($pinnedPascalEditorSaveGate)
+    if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$pascalSave, [byte[]]$pinnedSave)) {
+        throw 'Direct Pascal EditorAskSaveChanged .ZZT output differs from the pinned oracle fixture.'
+    }
+    $runArgs += @('--pascal-editor-save-gate', $PascalEditorSaveGateOutput)
 }
 & $node.Source (Join-Path $PSScriptRoot 'run.js') @runArgs
 if ($LASTEXITCODE -ne 0) { throw "Serializer compatibility checks failed with exit code $LASTEXITCODE." }

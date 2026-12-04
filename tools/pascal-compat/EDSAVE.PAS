@@ -11,12 +11,19 @@ var
 begin
 	VideoWriteText := QuietWrite;
 	New(IoTmpBuf);
+	{ Match production's defined zeroed startup state before source initialization. }
+	FillChar(World, SizeOf(World), 0);
+	FillChar(Board, SizeOf(Board), 0);
 	RandSeed := 0;
 	GenerateTransitionTable;
 	WorldCreate;
 	BoardCreate;
 	World.BoardCount := 1;
 	World.Info.CurrentBoard := 0;
+	{ Keep the noncurrent board record and unused WorldInfo bytes defined. }
+	World.BoardLen[1] := 0;
+	World.BoardData[1] := nil;
+	World.Info.unk1 := 0;
 	Assign(output, 'EDSAVE.OUT');
 	Rewrite(output);
 	for mode := 0 to 4 do begin

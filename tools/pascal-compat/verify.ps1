@@ -1098,10 +1098,9 @@ function Invoke-EditorClearBoardProbe {
 }
 
 function Invoke-EditorSaveChangedProbe {
-    # Keep the reference source untouched. InputUpdate is fixed to Q, the
-    # SidebarPromptYesNo adapter supplies a deterministic result/key pair, and
-    # GameWorldSave is replaced only by a call/name-result capture stub. The
-    # original EditorAskSaveChanged body remains compiled and unchanged.
+    # Keep the reference source untouched. InputUpdate is fixed to Q, prompt
+    # adapters supply deterministic outcomes, and the original
+    # EditorAskSaveChanged -> GameWorldSave -> WorldSave path remains compiled.
     $saveStageRoot = Join-Path $stageRoot 'EDSAVECLEAN'
     $saveStageSource = Join-Path $saveStageRoot 'SRC'
     $saveStageBin = Join-Path $saveStageRoot 'BIN'
@@ -1165,23 +1164,25 @@ end;
 '@
     $stagedGame = $gameOriginal.Substring(0, $yesNoIndex) + $yesNoStub + $gameOriginal.Substring($yesNoEnd)
 
-    $saveRoutineIndex = $stagedGame.LastIndexOf('procedure GameWorldSave(', [StringComparison]::Ordinal)
-    $saveRoutineEnd = if ($saveRoutineIndex -ge 0) { $stagedGame.IndexOf('function GameWorldLoad(', $saveRoutineIndex, [StringComparison]::Ordinal) } else { -1 }
-    if ($saveRoutineIndex -lt 0 -or $saveRoutineEnd -lt 0) { throw 'Could not bound GameWorldSave for EDSAVE call capture.' }
-    $saveStub = @'
-procedure GameWorldSave(prompt: TString50; var filename: TString50; extension: TString50);
+    $promptStringIndex = $stagedGame.LastIndexOf('procedure SidebarPromptString(', [StringComparison]::Ordinal)
+    $promptStringEnd = if ($promptStringIndex -ge 0) { $stagedGame.IndexOf('procedure PauseOnError;', $promptStringIndex, [StringComparison]::Ordinal) } else { -1 }
+    if ($promptStringIndex -lt 0 -or $promptStringEnd -lt 0) { throw 'Could not bound SidebarPromptString for EDSAVE deterministic filename input.' }
+    $promptStringStub = @'
+procedure SidebarPromptString(prompt: string; extension: TString50; var filename: string; promptMode: byte);
 begin
-	Inc(EditorSaveProbeSaveCalls);
 	if EditorSaveProbeMode = 2 then begin
 		filename := 'SAVED';
 		InputKeyPressed := #0;
-	end else begin
+	end else
 		InputKeyPressed := KEY_ESCAPE;
-	end;
 end;
 
 '@
-    $stagedGame = $stagedGame.Substring(0, $saveRoutineIndex) + $saveStub + $stagedGame.Substring($saveRoutineEnd)
+    $stagedGame = $stagedGame.Substring(0, $promptStringIndex) + $promptStringStub + $stagedGame.Substring($promptStringEnd)
+    $saveRoutineIndex = $stagedGame.LastIndexOf('procedure GameWorldSave(', [StringComparison]::Ordinal)
+    $saveBeginIndex = if ($saveRoutineIndex -ge 0) { $stagedGame.IndexOf('begin', $saveRoutineIndex, [StringComparison]::Ordinal) } else { -1 }
+    if ($saveRoutineIndex -lt 0 -or $saveBeginIndex -lt 0) { throw 'Could not locate original GameWorldSave body for call-count instrumentation.' }
+    $stagedGame = $stagedGame.Insert($saveBeginIndex + 'begin'.Length, "`r`n`t`tInc(EditorSaveProbeSaveCalls);")
 
     [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
@@ -1192,9 +1193,13 @@ end;
         $compileLog = Join-Path $saveStageRoot 'EDSAVE.LOG'
         $probeOutput = Join-Path $saveStageRoot 'EDSAVE.OUT'
         $firstOutput = Join-Path $stageRoot 'EDSAVE.FIRST.OUT'
+        $savedWorldPath = Join-Path $saveStageRoot 'SAVED.ZZT'
+        $firstSavedWorldPath = Join-Path $stageRoot 'EDSAVESAV.FIRST.ZZT'
+        $finalSavedWorldPath = Join-Path $stageRoot 'EDSAVESAV.ZZT'
         $sessionNames = @('EDSAVEA', 'EDSAVEB')
         foreach ($sessionName in $sessionNames) {
             Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $savedWorldPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $probeExe -Force -ErrorAction SilentlyContinue
             Write-Host "Compiling and running direct Turbo Pascal EditorAskSaveChanged probe: $sessionName"
             Invoke-DosboxSession $sessionName @(
@@ -1208,13 +1213,23 @@ end;
             if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
                 throw "Direct Pascal EditorAskSaveChanged probe did not write EDSAVE.OUT. See $saveStageRoot\EDSAVE.LOG."
             }
+            if (-not (Test-Path -LiteralPath $savedWorldPath -PathType Leaf) -or
+                (Get-Item -LiteralPath $savedWorldPath).Length -le 514) {
+                throw "Original GameWorldSave did not produce the accepted-mode SAVED.ZZT file. See $saveStageRoot\EDSAVE.LOG."
+            }
             if ($sessionName -eq 'EDSAVEA') {
                 Copy-Item -LiteralPath $probeOutput -Destination $firstOutput -Force
+                Copy-Item -LiteralPath $savedWorldPath -Destination $firstSavedWorldPath -Force
             } else {
                 $first = [IO.File]::ReadAllBytes($firstOutput)
                 $second = [IO.File]::ReadAllBytes($probeOutput)
                 if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$first, [byte[]]$second)) {
                     throw 'EditorAskSaveChanged output differed across two fresh DOSBox-X sessions.'
+                }
+                $firstSave = [IO.File]::ReadAllBytes($firstSavedWorldPath)
+                $secondSave = [IO.File]::ReadAllBytes($savedWorldPath)
+                if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstSave, [byte[]]$secondSave)) {
+                    throw 'Original EditorAskSaveChanged .ZZT save bytes differed across two fresh DOSBox-X sessions.'
                 }
             }
         }
@@ -1228,6 +1243,8 @@ end;
             throw 'Direct Pascal EditorAskSaveChanged output differs from the pinned oracle capture.'
         }
         Copy-Item -LiteralPath $probeOutput -Destination (Join-Path $stageRoot 'EDSAVE.OUT') -Force
+        Copy-Item -LiteralPath $savedWorldPath -Destination $finalSavedWorldPath -Force
+        $script:editorSaveChangedWorldOutput = $finalSavedWorldPath
         return (Join-Path $stageRoot 'EDSAVE.OUT')
     } finally {
         [IO.File]::WriteAllText($stagedEditorPath, $editorOriginal, [Text.UTF8Encoding]::new($false))
@@ -2101,6 +2118,9 @@ if ($EditorSaveChangedOnly) {
             $saveChangedOutput `
             (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorAskSaveChanged comparison failed with exit code $LASTEXITCODE." }
+        & (Join-Path $repoRoot 'tools\serializer-compat\verify.ps1') `
+            -PascalEditorSaveGateOutput $script:editorSaveChangedWorldOutput
+        if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production EditorAskSaveChanged save comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }

@@ -257,6 +257,45 @@ int run_editor_append_worldsave(void) {
     return 0;
 }
 
+int run_editor_save_gate_worldsave(void) {
+    static const uint8_t initial_name[20] = {
+        'A','B','C','D','E','F','G','H','I','J',
+        'K','L','M','N','O','P','Q','R','S','T'
+    };
+    static const uint8_t saved_name[5] = {'S', 'A', 'V', 'E', 'D'};
+    zoo_io_handle out_handle;
+    zoo_editor_context context;
+    int ret;
+
+    heap_used = 0;
+    output_size = 0;
+    memset(&state, 0, sizeof(state));
+    memset(output_data, 0, sizeof(output_data));
+
+    /* Match EDSAVE.PAS: WorldCreate followed by a second BoardCreate, with
+       board zero active and one empty, zero-length board record in the world. */
+    zoo_world_create(&state);
+    zoo_board_create(&state);
+    state.world.board_count = 1;
+    state.world.info.current_board = 0;
+    state.world.board_external[1] = true;
+
+    if (zoo_editor_set_world_name(&state, initial_name,
+            (int32_t) sizeof(initial_name)) != 0) return -111;
+
+    memset(&context, 0, sizeof(context));
+    context.was_modified = true;
+    if (!zoo_editor_should_save_changed(&context, true, false)) return -112;
+    if (zoo_editor_set_world_name(&state, saved_name,
+            (int32_t) sizeof(saved_name)) != 0) return -113;
+
+    out_handle = zoo_io_open_file_mem(output_data, FIXTURE_CAP, MODE_WRITE);
+    ret = zoo_world_save(&state, &out_handle);
+    if (ret != 0) return ret;
+    output_size = (size_t) out_handle.func_tell(&out_handle);
+    return 0;
+}
+
 static int signed_world_fields_match(const zoo_world_info *info, int16_t expected) {
     return info->ammo == expected
         && info->gems == expected
