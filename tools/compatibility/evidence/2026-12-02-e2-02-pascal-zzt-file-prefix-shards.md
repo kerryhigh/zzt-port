@@ -48,6 +48,10 @@ The ninth consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512
 
 The tenth consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **2,490,112** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. Source and harness revision: `ebb3445cb1f228bc9b32860fb3e3d69ba48f4c10`.
 
+## Shard 11: prefixes 5120-5631
+
+The eleventh consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **2,752,256** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. Source and harness revision: `65640d6940b3b2dc2c0e847ce8a7d5922b19cfe4`.
+
 ## Oracle and environment controls
 
 The only oracle source intervention was the existing staged `GAME.PAS` DisplayIOError acknowledgement hook, which lets unattended malformed-file probes return. `WorldLoad`, `WorldUnload`, `BlockRead`, and serialization semantics were compiled from the untouched reconstructed source. The probe seeded the eight `Board.Stats[0]` fields left uninitialized by `BoardCreate` to match the production harness's controlled allocation. Numeric pointers and out-of-record allocator contents are not compared.
@@ -65,4 +69,4 @@ python tools\compatibility\generate_progress.py
 
 ## Remaining work
 
-The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first ten shards verify **5,120/26,465**; **21,345** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
+The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first eleven shards verify **5,632/26,465**; **20,833** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
