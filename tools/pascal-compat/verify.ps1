@@ -1245,8 +1245,10 @@ end;
         if (-not (Test-Path -LiteralPath $pinnedOutput -PathType Leaf)) {
             throw "Pinned direct-Pascal EditorAskSaveChanged output is missing: $pinnedOutput"
         }
-        $actualText = [IO.File]::ReadAllText($probeOutput)
-        $pinnedText = [IO.File]::ReadAllText($pinnedOutput)
+        # Git normalizes text fixtures to LF while DOSBox writes CRLF. Compare
+        # the captured rows independent of checkout line-ending conversion.
+        $actualText = [IO.File]::ReadAllText($probeOutput) -replace "`r`n", "`n"
+        $pinnedText = [IO.File]::ReadAllText($pinnedOutput) -replace "`r`n", "`n"
         if ($actualText -cne $pinnedText) {
             throw 'Direct Pascal EditorAskSaveChanged output differs from the pinned oracle capture.'
         }
