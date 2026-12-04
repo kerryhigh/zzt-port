@@ -1126,7 +1126,7 @@ function Invoke-EditorSaveChangedProbe {
     $varsAnchor = "`t`tLoadedGameFileName: TString50;"
     if (-not $varsOriginal.Contains($varsAnchor)) { throw 'Could not locate LoadedGameFileName for EDSAVE controlled setup.' }
     $stagedVars = $varsOriginal.Replace($varsAnchor,
-        $varsAnchor + "`r`n`t`tEditorSaveProbeMode: integer;`r`n`t`tEditorSaveProbePromptCalls: integer;`r`n`t`tEditorSaveProbeSaveCalls: integer;")
+        $varsAnchor + "`r`n`t`tEditorSaveProbeMode: integer;`r`n`t`tEditorSaveProbePromptCalls: integer;`r`n`t`tEditorSaveProbeSaveCalls: integer;`r`n`t`tEditorSaveProbeWorldSaveCalls: integer;")
 
     $editorLoopIndex = $editorOriginal.LastIndexOf('procedure EditorLoop;', [StringComparison]::Ordinal)
     if ($editorLoopIndex -lt 0) { throw 'Could not locate EditorLoop for EDSAVE.' }
@@ -1155,7 +1155,7 @@ begin
 	Inc(EditorSaveProbePromptCalls);
 	case EditorSaveProbeMode of
 		1: begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
-		2, 4: begin InputKeyPressed := 'Y'; SidebarPromptYesNo := true; end;
+		2, 4, 5: begin InputKeyPressed := 'Y'; SidebarPromptYesNo := true; end;
 		3: begin InputKeyPressed := KEY_ESCAPE; SidebarPromptYesNo := true; end;
 		else begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
 	end;
@@ -1173,6 +1173,9 @@ begin
 	if EditorSaveProbeMode = 2 then begin
 		filename := 'SAVED';
 		InputKeyPressed := #0;
+	end else if EditorSaveProbeMode = 5 then begin
+		filename := '';
+		InputKeyPressed := #0;
 	end else
 		InputKeyPressed := KEY_ESCAPE;
 end;
@@ -1183,6 +1186,11 @@ end;
     $saveBeginIndex = if ($saveRoutineIndex -ge 0) { $stagedGame.IndexOf('begin', $saveRoutineIndex, [StringComparison]::Ordinal) } else { -1 }
     if ($saveRoutineIndex -lt 0 -or $saveBeginIndex -lt 0) { throw 'Could not locate original GameWorldSave body for call-count instrumentation.' }
     $stagedGame = $stagedGame.Insert($saveBeginIndex + 'begin'.Length, "`r`n`t`tInc(EditorSaveProbeSaveCalls);")
+
+    $worldSaveRoutineIndex = $stagedGame.LastIndexOf('procedure WorldSave(', [StringComparison]::Ordinal)
+    $worldSaveBeginIndex = if ($worldSaveRoutineIndex -ge 0) { $stagedGame.IndexOf('begin', $worldSaveRoutineIndex, [StringComparison]::Ordinal) } else { -1 }
+    if ($worldSaveRoutineIndex -lt 0 -or $worldSaveBeginIndex -lt 0) { throw 'Could not locate original WorldSave body for call-count instrumentation.' }
+    $stagedGame = $stagedGame.Insert($worldSaveBeginIndex + 'begin'.Length, "`r`n`t`tInc(EditorSaveProbeWorldSaveCalls);")
 
     [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))

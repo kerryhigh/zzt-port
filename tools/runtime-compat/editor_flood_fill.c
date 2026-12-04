@@ -175,7 +175,7 @@ static int16_t text_window_edit_cp437_outputs[6];
 static uint8_t editor_board_name_outputs[26];
 static uint8_t editor_board_name_record_zero[51];
 static uint8_t editor_board_name_record_two[51];
-static int16_t editor_save_changed_outputs[5 * 33];
+static int16_t editor_save_changed_outputs[6 * 34];
 static char editor_paste_script_data[4] = {'A', '\r', '\0', 'Z'};
 static uint8_t editor_fill_snapshot[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
 static bool editor_clear_capture_enabled;
@@ -1297,13 +1297,13 @@ int32_t run_editor_save_changed_checks(void) {
     static const uint8_t saved_file_name[5] = {'S','A','V','E','D'};
     size_t offset = 0;
 
-    for (int mode = 0; mode < 5; mode++) {
+    for (int mode = 0; mode < 6; mode++) {
         clear_state();
         if (zoo_editor_set_world_name(&game, initial_name,
                 (int32_t) sizeof(initial_name)) != 0) return 1;
 
         editor_context.was_modified = mode != 0;
-        bool prompt_accepted = mode == 2 || mode == 3 || mode == 4;
+        bool prompt_accepted = mode == 2 || mode == 3 || mode == 4 || mode == 5;
         bool escape_after_prompt = mode == 3;
         bool save_called = zoo_editor_should_save_changed(&editor_context,
                 prompt_accepted, escape_after_prompt);
@@ -1320,6 +1320,7 @@ int32_t run_editor_save_changed_checks(void) {
         editor_save_changed_outputs[offset++] = (int16_t) mode;
         editor_save_changed_outputs[offset++] = mode == 0 ? 0 : 1; /* prompt calls */
         editor_save_changed_outputs[offset++] = save_called ? 1 : 0;
+        editor_save_changed_outputs[offset++] = mode == 2 ? 1 : 0; /* WorldSave entries */
         editor_save_changed_outputs[offset++] = game.world.info.io_name_length;
         for (int i = 0; i < 20; i++) {
             editor_save_changed_outputs[offset++] = game.world.info.io_name_data[i];

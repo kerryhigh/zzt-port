@@ -26,16 +26,19 @@ begin
 	World.Info.unk1 := 0;
 	Assign(output, 'EDSAVE.OUT');
 	Rewrite(output);
-	for mode := 0 to 4 do begin
+	{ Exercise the accepted save prompt with both a real name and an empty name. }
+	for mode := 0 to 5 do begin
 		EditorSaveProbeMode := mode;
 		EditorSaveProbePromptCalls := 0;
 		EditorSaveProbeSaveCalls := 0;
+		EditorSaveProbeWorldSaveCalls := 0;
 		World.Info.Name := 'ABCDEFGHIJKLMNOPQRST';
 		LoadedGameFileName := 'ORIGINAL';
 		EditorLoop;
 		fileNameLength := Length(LoadedGameFileName);
 		Write(output, mode, ' ', EditorSaveProbePromptCalls, ' ',
-			EditorSaveProbeSaveCalls, ' ', Length(World.Info.Name));
+			EditorSaveProbeSaveCalls, ' ', EditorSaveProbeWorldSaveCalls,
+			' ', Length(World.Info.Name));
 		for i := 1 to 20 do
 			Write(output, ' ', Ord(World.Info.Name[i]));
 		Write(output, ' ', fileNameLength);
