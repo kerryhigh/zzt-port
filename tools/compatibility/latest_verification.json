@@ -25697,6 +25697,12 @@
         "date": "2026-12-04",
         "summary": "E2-09 row-9 TimeLimitSec route now matches compiled Pascal and shared LibZoo on 5/5 fields while preserving the original false dirty flag. The full clean runner passed 176 direct sessions, 89/89 configured differentials, all ten integrated fixtures (238 checkpoints / 824,821 fields / 169 logical cycles / 587,560 cycle fields), and zero unexplained mismatches. After the run, EDBTIME.OUT was pinned; the focused runtime suite and explicit comparator then passed. E2-09-AC002 remains partial; no acceptance case or blocker closed.",
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-time-limit-dirty-flag.md"
+    },
+    {
+      "id": "2026-12-04-e2-09-editor-board-info-neighbor-routes",
+      "date": "2026-12-04",
+      "summary": "Direct compiled Pascal and shared LibZoo matched all four EditorEditBoardInfo neighbor routes plus the dirty flag (5/5 production fields); six controlled selector/setup assertions matched the pinned output. The focused runtime suite exited 0. E2-09-AC002 remains partial; no new clean-suite, integrated-fixture, or acceptance closure credit.",
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-board-neighbor-routes.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -30101,6 +30107,58 @@
         "counted_as_passing": false,
         "counted_as_compatibility_mismatch": false,
         "note": "A runtime-only repeat attempt did not exit within the watchdog and receives no capture, pass, or session-count credit; no differential ran in that attempt."
+      },
+      "neighbor_routes": {
+        "id": "2026-12-04-e2-09-editor-board-info-neighbor-routes",
+        "date": "2026-12-04T07:32:22Z",
+        "blocker": "E2-09",
+        "related_acceptance_cases": [
+          "E2-09-AC002"
+        ],
+        "acceptance_case_status": "partial",
+        "evidence_class": "D+DP+P+S",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "production_fields_matched": 5,
+        "production_fields_total": 5,
+        "controlled_oracle_assertions_matched": 6,
+        "controlled_oracle_assertions_total": 6,
+        "runtime_suite_runs": 1,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "oracle_result": "1 2 3 0 1 3 0 5 4 0 0",
+        "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDBNEI.OUT",
+        "oracle_output_bytes": 23,
+        "oracle_output_sha256": "36B34A9DB1073465CF8A426A3B56DF84D00992B7066E426F5BD719E5F26FA636",
+        "pascal_probe_file": "tools/pascal-compat/EDBINFO.PAS",
+        "pascal_probe_sha256": "FEB07747A8D037A39B2461A28DF0A72F9B07F25B16547B1F0318FC6FC6134E57",
+        "reference_source_hashes": {
+          "EDITOR.PAS": "12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D4B1D37F4D4C16D1",
+          "GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+          "GAMEVARS.PAS": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0",
+          "TXTWIND.PAS": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A"
+        },
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
+        "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_board_info_neighbors_probe",
+        "production_comparator": "tools/pascal-compat/compare-editor-board-info.js",
+        "direct_pascal_interventions": "The test program uses the original ZZT stack/heap limits from ZZT.PAS. Staging hooks zero and set up the board/world records, allocate short-string names in World.BoardData[1..3], inject the four selector choices and final Escape, and capture the original EditorEditBoardInfo output. The reconstructed gameplay routines are not changed.",
+        "source_derived_expectations": "EditorEditBoardInfo returns after each chosen neighbor selector, so the direct tape re-enters the routine for North, South, West, and East, then Escape. The selector titles use the original CP437 arrow glyphs and the four numbered board entries map to neighbor IDs 1, 2, 3, and 0.",
+        "scope_limit": "The production differential compares only the four neighbor fields and wasModified flag (5/5). The pinned Pascal record additionally asserts World.BoardCount, CurrentBoard, selector step counts, and title checks (6/6). This does not compare serialized board/world bytes and does not verify the remaining board-info fields or malformed/limit routes.",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'; powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "source_revision": "a774c94b99e551d968d99d0495a53d7ea6976433",
+        "source_tree_sha": "745cdb45c9076c4ae1cd4d065bd3282fe9c482de",
+        "published_source_commit": "79479910598e24833c011cab392a096453063f8d",
+        "published_source_tree_sha": "745cdb45c9076c4ae1cd4d065bd3282fe9c482de",
+        "publication_parent": "fc7e0124499c1f326ff917a0b730b44deef46d52",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-board-neighbor-routes.md",
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": false,
+        "acceptance_case_closure_credit": false,
+        "blocker_closure_credit": false
       }
     },
     "latest_full_runner_attempt": {
@@ -30450,6 +30508,15 @@
         "published_parent": "c280b7a5fcda70aefdfa52b8e26baa6f5d24dde7",
         "published_tree_sha": "ee0fc8409abef65ee17577ac6dd172f6f4887cc0",
         "verification": "GitHub integration confirmed main points to this mapped commit, the commit tree matches the local source checkpoint, the mapped parent is the prior published progress checkpoint, and the oracle/evidence files are accessible."
+      },
+      {
+        "local_commit": "a774c94b99e551d968d99d0495a53d7ea6976433",
+        "local_tree_sha": "745cdb45c9076c4ae1cd4d065bd3282fe9c482de",
+        "published_commit": "79479910598e24833c011cab392a096453063f8d",
+        "published_tree_sha": "745cdb45c9076c4ae1cd4d065bd3282fe9c482de",
+        "local_parent": "1affc4116392898de5a6d567cc7446814901f07d",
+        "published_parent": "fc7e0124499c1f326ff917a0b730b44deef46d52",
+        "verification": "Connected GitHub integration confirmed main at the mapped checkpoint; each uploaded blob SHA and the complete local/published tree matched, the parent mapped to the prior checkpoint, and EDBINFO.PAS plus EDBNEI.OUT were fetched back successfully."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -30651,39 +30718,38 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-04-e2-09-editor-time-limit-dirty-flag",
+      "id": "2026-12-04-e2-09-editor-board-info-neighbor-routes",
       "date": "2026-12-04",
       "blocker": "E2-09",
       "acceptance_case": "E2-09-AC002",
       "related_acceptance_cases": [
         "E2-09-AC002"
       ],
-      "routine": "EditorEditBoardInfo row-9 Time limit numeric update and historical dirty-flag omission",
-      "evidence_class": "D+DP+P",
-      "result": "selected route passed; acceptance case remains partial",
+      "routine": "EditorEditBoardInfo North/South/West/East selector routes",
+      "evidence_class": "D+DP+P+S",
+      "result": "four selector routes passed; acceptance case remains partial",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 1,
       "direct_pascal_sessions_passed": 1,
       "direct_pascal_output_repeated_identically": false,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
-      "cases_matched": 1,
-      "cases_total": 1,
+      "cases_matched": 4,
+      "cases_total": 4,
       "fields_matched": 5,
       "fields_total": 5,
       "runtime_suite_runs": 1,
       "runtime_suite_runs_passed": 1,
       "runtime_suite_exit_code": 0,
-      "full_runner_exit_code": 0,
       "unexplained_mismatches": 0,
-      "source_revision": "0d7a61b99b62e4de0f59b292298e9726ba446519",
-      "source_tree_sha": "ee0fc8409abef65ee17577ac6dd172f6f4887cc0",
-      "published_source_commit": "6998955d658a5553eb4de070c5df385c36558166",
-      "published_source_tree_sha": "ee0fc8409abef65ee17577ac6dd172f6f4887cc0",
-      "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-time-limit-dirty-flag.md",
-      "oracle_output_sha256": "8C217D7EE919C8390442CFEE2CEAC1811E6FC16ACC79F08130EF47A146781E79",
-      "oracle_output_size_bytes": 18,
-      "verification_limit": "One deterministic row-9 edit; no fresh-session repeat. Full-runner output comparison passed; the full-run runtime substep preceded pinning and skipped EDBTIME, then the focused runtime suite and explicit comparator passed after pinning. No acceptance or integrated-fixture credit."
+      "source_revision": "a774c94b99e551d968d99d0495a53d7ea6976433",
+      "source_tree_sha": "745cdb45c9076c4ae1cd4d065bd3282fe9c482de",
+      "published_source_commit": "79479910598e24833c011cab392a096453063f8d",
+      "published_source_tree_sha": "745cdb45c9076c4ae1cd4d065bd3282fe9c482de",
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-board-neighbor-routes.md",
+      "oracle_output_sha256": "36B34A9DB1073465CF8A426A3B56DF84D00992B7066E426F5BD719E5F26FA636",
+      "oracle_output_size_bytes": 23,
+      "verification_limit": "One deterministic four-direction selector tape with no fresh-session repeat. The production differential compares four neighbor fields and the dirty flag only; board bytes, other board-info fields, malformed/limit cases, and broader editor mutations remain open. No acceptance or integrated-fixture credit."
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",

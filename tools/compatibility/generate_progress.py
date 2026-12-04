@@ -654,6 +654,15 @@ def main() -> None:
             "worktree_changes_included_in_checkpoint": editor_board_info_run.get("worktree_changes_included_in_checkpoint", False),
         }
 
+    editor_board_info_neighbors = editor_board_info_run.get("neighbor_routes", {})
+    if editor_board_info_neighbors and editor_board_info_neighbors.get("date", "") > latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": editor_board_info_neighbors.get("date"),
+            "routine": "EditorEditBoardInfo North/South/West/East selector routes (focused D/DP differential)",
+            "source_revision": editor_board_info_neighbors.get("source_revision"),
+            "worktree_changes_included_in_checkpoint": True,
+        }
+
     f08_followup = runner.get("latest_full_runner_attempt", {}).get("focused_followup", {})
     if f08_followup and f08_followup.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
@@ -885,6 +894,16 @@ def main() -> None:
             f"- Direct compiled-Pascal/production comparison: {editor_board_info.get('cases_matched', 'not recorded')}/{editor_board_info.get('cases_total', 'not recorded')} selected board-info routes and {editor_board_info.get('fields_matched', 'not recorded')}/{editor_board_info.get('fields_total', 'not recorded')} max-shots/dark/dirty/re-enter fields; title/input checks {editor_board_info.get('title_and_input_tape_assertions_passed', 'not recorded')}/{editor_board_info.get('title_and_input_tape_assertions_total', 'not recorded')}. Result: {editor_board_info.get('pascal_result', 'not recorded')}; focused runtime exit {editor_board_info.get('production_runtime_suite_exit_code', 'not recorded')}. E2-09-AC002 remains partial; no acceptance-case, integrated-fixture, or blocker-closure credit.",
             f"- Evidence: [`{editor_board_info.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md).",
         ])
+        neighbor_routes = editor_board_info.get("neighbor_routes", {})
+        if neighbor_routes:
+            lines.extend([
+                "",
+                "### Supplemental E2-09 board-neighbor selector differential",
+                "",
+                f"- Direct compiled-Pascal sessions: {neighbor_routes.get('direct_pascal_sessions_passed', 'not recorded')}/{neighbor_routes.get('direct_pascal_sessions', 'not recorded')}; direct differential comparisons: {neighbor_routes.get('differential_comparisons_passed', 'not recorded')}/{neighbor_routes.get('direct_differential_comparisons', 'not recorded')}; production state fields: {neighbor_routes.get('production_fields_matched', 'not recorded')}/{neighbor_routes.get('production_fields_total', 'not recorded')} (four neighbors plus dirty flag). The pinned oracle record also verifies the controlled board count, current board, selector steps, and expected titles. Runtime compatibility suite exit: {neighbor_routes.get('runtime_suite_exit_code', 'not recorded')}.",
+                f"- Result: `{neighbor_routes.get('oracle_result', 'not recorded')}`. Evidence class D/DP/S plus a production-only runtime regression run; no acceptance-case, integrated-fixture, clean-suite, or blocker-closure credit. E2-09-AC002 remains partial.",
+                f"- Evidence: [`{neighbor_routes.get('evidence', 'evidence path not recorded')}`]({neighbor_routes.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-neighbor-routes.md')}).",
+            ])
     editor_stat_board = runner.get("e2_09_editor_stat_board", {})
     if editor_stat_board:
         lines.extend([
