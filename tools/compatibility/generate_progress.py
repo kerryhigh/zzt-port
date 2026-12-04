@@ -804,7 +804,7 @@ def main() -> None:
     if e2_03_in_game_save and e2_03_in_game_save.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": e2_03_in_game_save.get("date"),
-            "routine": "GameWorldSave → WorldSave in-game .SAV route (focused D/DP)",
+            "routine": f"GameWorldSave → WorldSave in-game .SAV route (focused {str(e2_03_in_game_save.get('evidence_class', 'D+DP')).replace('+', '/')})",
             "source_revision": e2_03_in_game_save.get("source_revision"),
             "worktree_changes_included_in_checkpoint": e2_03_in_game_save.get("worktree_changes_included_in_checkpoint", False),
             "evidence": e2_03_in_game_save.get("evidence"),
