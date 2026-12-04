@@ -1257,12 +1257,20 @@ def main() -> None:
         lines.extend(["", "## Supplemental focused direct runs", ""])
         for item in focused_differentials:
             toolchain = item.get("toolchain", {})
-            if item.get("runtime_suite_exit_code") is None:
+            runtime_suite_runs = item.get("runtime_suite_runs")
+            if runtime_suite_runs:
+                runtime_suite_summary = (
+                    f"{item.get('runtime_suite_runs_passed', 'not recorded')}/"
+                    f"{runtime_suite_runs} runs passed"
+                )
+                if item.get("runtime_suite_exit_code") is not None:
+                    runtime_suite_summary += f" (last exit {item['runtime_suite_exit_code']})"
+            elif item.get("runtime_suite_exit_code") is None:
                 runtime_suite_summary = "not run for this focused matrix"
             else:
                 runtime_suite_summary = f"exit {item.get('runtime_suite_exit_code')}"
-                if item.get("runtime_suite_rerun_for_this_record") is False:
-                    runtime_suite_summary += " (not rerun)"
+            if item.get("runtime_suite_rerun_for_this_record") is False:
+                runtime_suite_summary += " (not rerun)"
             published_revision = item.get("published_revision")
             published_suffix = (
                 f"; published [`{published_revision}`](https://github.com/kerryhigh/zzt-port/commit/{published_revision})"

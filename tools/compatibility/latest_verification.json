@@ -24121,6 +24121,134 @@
         "integrated_fixture_credit": 0,
         "clean_suite_credit": false,
         "release_blockers_closed": 0
+      },
+      {
+        "id": "2026-12-03-e2-09-editor-help-file-workflow",
+        "date": "2026-12-03",
+        "blocker": "E2-09",
+        "acceptance_case": "E2-09-AC001",
+        "related_acceptance_cases": [
+          "E2-09-AC001",
+          "E2-09-AC002",
+          "E2-09-AC004",
+          "E2-09-AC005"
+        ],
+        "routine": "EDITOR.PAS::EditorEditHelpFile -> shared external .HLP load/edit/save APIs",
+        "evidence_class": "D+S+DP+P",
+        "result": "passed_focused_direct_pascal_shared_engine_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 4,
+        "direct_pascal_sessions_passed": 4,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_pascal_output_reused_from": null,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 10,
+        "fields_total": 10,
+        "fields_matched_each_comparison": [
+          5,
+          5
+        ],
+        "saved_bytes_matched_each_comparison": [
+          5,
+          5
+        ],
+        "read_open_assertions_passed": 2,
+        "write_open_assertions_passed": 2,
+        "path_and_mode_assertions_passed": 2,
+        "runtime_suite_runs": 3,
+        "runtime_suite_runs_passed": 3,
+        "runtime_suite_exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "runtime_suite_run_breakdown": "One separate run after the harness link fix, followed by one run in each of the two focused Pascal verifier invocations.",
+        "production_regression_cases_passed": 1,
+        "production_regression_cases_total": 1,
+        "production_regression_runs": 3,
+        "unexplained_mismatches": 0,
+        "pascal_result": "five bytes: 58 41 5A 0D 0A (XAZ plus DOS CRLF)",
+        "direct_pascal_probe": "tools/pascal-compat/EDTBRCH.PAS::CaptureEditorHelpFileWorkflow -> untouched reconstructed EDITOR.PAS::EditorEditHelpFile and TXTWIND.PAS routines",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/EDHLP.OUT",
+          "bytes": 5,
+          "sha256": "01C9191B91257CC84C2E95E122849E534675E865FA35B17E964353D68B0FB248",
+          "git_blob_sha": "239ebd7272509f30db442831a83b25796f25cd89",
+          "fresh_sessions": 4,
+          "stable_across_sessions": true,
+          "raw_dos_crlf_preserved": true
+        },
+        "reference_sources": [
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS",
+            "sha256": "12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D1B4D1D37F4D4C16D1"
+          },
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS",
+            "sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A"
+          }
+        ],
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_open_file",
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_begin",
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key",
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_save_file"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-editor-help-file.js",
+        "production_capture": "tools/runtime-compat/window_file.c::run_editor_help_file_workflow_checks",
+        "production_smoke": "tools/runtime-compat/window-file-smoke.js",
+        "production_runtime_verifier": "tools/runtime-compat/verify.ps1",
+        "pascal_verifier": "tools/pascal-compat/verify.ps1",
+        "source_hashes": {
+          "pascal_probe": "F905B2F59C6FA7A458B075C286916730BFCCACCD92DDB31DAD35AB51EF4E8A18",
+          "pascal_verifier": "6DAA62DE57C6E95C8BDB5830F92AE37FAB32259020B4568880EAA9119B5A2781",
+          "production_comparator": "A1A493755ACEBC2A5009C221A59D903446C344898562C73BAA022C57F6158834",
+          "production_capture": "5BECBCE7D0A04D54F54DDA86C667B74A52EFA71E2657D2022B3306A9A85052C7",
+          "production_smoke": "824DEB6A03A90389EA31501083A652854F9EA6CEE7F80DD5250219A1E69B4415",
+          "production_runtime_verifier": "C25385B02CB80E27AB563F4B961C5F0C253CC0D6B55A685C9741BC245BBFBF07"
+        },
+        "production_wasm": {
+          "path": "build/runtime-compatibility/window_file.wasm",
+          "bytes": 15406,
+          "sha256": "71D5EB9A640BFAB7E7214CC1D77D31A753CB5F309608B08514F3AF698B204641"
+        },
+        "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "direct_only_interventions": "The staged EDTBRCH program creates TEST.HLP with one AZ line, sets ResourceDataHeader.EntryCount=-1 to select external-file loading, injects TEST/Enter/X/Escape at the existing input boundary, and captures saved bytes. QuietWrite suppresses screen output. No reconstructed editor or text-window behavior was changed.",
+        "source_derived_expectations": "EditorEditHelpFile asks for a base filename, uses the leading-asterisk external TextWindowOpenFile route, edits the loaded text, and saves filename.HLP. The direct output confirms the inserted X precedes AZ and DOS Text WriteLn emits CRLF.",
+        "production_only_observations": "One production smoke route, repeated in three runtime-suite runs, checks the five fixed bytes, one read open, one write open, and the TEST.HLP path/modes. This P check is reported separately from the two DP comparisons.",
+        "verification_limit": "One successful single-line edit path. Cancellation, empty names, missing/unreadable files, packaged resource help, write failures, multiline and filename edge cases, all edit keys, and the complete EditorLoop dispatcher remain unverified. No clean suite or integrated replay fixture was run.",
+        "source_revision": "46012e3d4aa5ceb6a3f53488dccd33c38bda27d8",
+        "source_tree_sha": "e560ee2794e2d4d34ab00a1973e54e22417b89cc",
+        "source_parent": "66286e683fb317fb989fc5ce0cc06994a798d975",
+        "published_revision": "513f3b35a3bdf8f12a27be0e454ff7f7c11f0f7c",
+        "published_source_commit": "513f3b35a3bdf8f12a27be0e454ff7f7c11f0f7c",
+        "published_tree_sha": "e560ee2794e2d4d34ab00a1973e54e22417b89cc",
+        "published_parent": "3078838f5b143639d0305c86013aa2c0d7f61aea",
+        "publication_followup_revision": "76dc88363d4eb41d6c9a018bc3568916885b72ce",
+        "publication_method": "The connected GitHub integration created blobs matching the local Git blob SHA values, created the identical tree, advanced main by two fast-forward commits with the mapped ancestry, and verified the final branch head. No native Git remote push was used.",
+        "toolchain": {
+          "turbo_pascal": "5.5",
+          "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_ndk": "27.2.12479018; Clang 18.0.3 (shared WASM harness)",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-workflow.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "release_blockers_closed": 0
       }
     ],
     "e2_09_editor_set_copy": {
@@ -24845,6 +24973,12 @@
         "date": "2026-12-03",
         "summary": "E2-09 TextWindowEdit CP437 insertion: one route repeated in four fresh Pascal sessions across two focused runs; shared production matched 6/6 line/count/byte fields each time, and both runtime-suite executions passed. Existing bytes 0x80/0x82/0xFF remain exact after inserting 0xFF. E2-09 remains open.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-cp437.md"
+      },
+      {
+        "id": "e2-09-editor-help-file-workflow",
+        "date": "2026-12-03",
+        "summary": "One successful external .HLP edit/save path: four fresh Pascal sessions across two focused runs; two shared-engine comparisons match 5/5 saved bytes each; one read and write path is asserted; all three relevant runtime-suite runs pass. E2-09 remains open.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-workflow.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -29704,16 +29838,17 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-03-e2-09-text-window-edit-cp437-bytes",
+      "id": "2026-12-03-e2-09-editor-help-file-workflow",
       "date": "2026-12-03",
       "blocker": "E2-09",
-      "acceptance_case": "E2-09-AC002",
+      "acceptance_case": "E2-09-AC001",
       "related_acceptance_cases": [
+        "E2-09-AC001",
         "E2-09-AC002",
         "E2-09-AC004",
         "E2-09-AC005"
       ],
-      "routine": "TXTWIND.PAS::TextWindowEdit CP437 byte insertion -> shared zoo_window_edit_key",
+      "routine": "EDITOR.PAS::EditorEditHelpFile -> shared external .HLP load/edit/save APIs",
       "evidence_class": "D+S+DP+P",
       "result": "passed_focused_direct_pascal_shared_engine_differential",
       "acceptance_case_status": "partial",
@@ -29728,68 +29863,93 @@
       "differential_exit_code": 0,
       "cases_matched": 1,
       "cases_total": 1,
-      "fields_matched": 12,
-      "fields_total": 12,
+      "fields_matched": 10,
+      "fields_total": 10,
       "fields_matched_each_comparison": [
-        6,
-        6
+        5,
+        5
       ],
-      "runtime_suite_exit_code": 0,
-      "runtime_suite_rerun_for_this_record": true,
-      "runtime_suite_runs": 2,
-      "runtime_suite_runs_passed": 2,
+      "saved_bytes_matched_each_comparison": [
+        5,
+        5
+      ],
+      "read_open_assertions_passed": 2,
+      "write_open_assertions_passed": 2,
+      "path_and_mode_assertions_passed": 2,
+      "runtime_suite_runs": 3,
+      "runtime_suite_runs_passed": 3,
       "runtime_suite_exit_codes": [
+        0,
         0,
         0
       ],
-      "production_regression_cases_passed": 6,
-      "production_regression_cases_total": 6,
-      "production_regression_runs": 2,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_rerun_for_this_record": true,
+      "runtime_suite_run_breakdown": "One separate run after the harness link fix, followed by one run in each of the two focused Pascal verifier invocations.",
+      "production_regression_cases_passed": 1,
+      "production_regression_cases_total": 1,
+      "production_regression_runs": 3,
       "unexplained_mismatches": 0,
-      "direct_pascal_probe": "tools/pascal-compat/EDTBRCH.PAS::CaptureTextWindowCp437 -> untouched reconstructed TXTWIND.PAS::TextWindowEdit",
-      "pascal_result": "1 4 128 255 130 255",
+      "pascal_result": "five bytes: 58 41 5A 0D 0A (XAZ plus DOS CRLF)",
+      "direct_pascal_probe": "tools/pascal-compat/EDTBRCH.PAS::CaptureEditorHelpFileWorkflow -> untouched reconstructed EDITOR.PAS::EditorEditHelpFile and TXTWIND.PAS routines",
       "oracle_output": {
-        "path": "tools/pascal-compat/oracle-outputs/EDTCP437.OUT",
-        "bytes": 21,
-        "sha256": "3685F84426CF0E502189BB06AF3687D815BE63873273029645DE8658A6C88BAC",
+        "path": "tools/pascal-compat/oracle-outputs/EDHLP.OUT",
+        "bytes": 5,
+        "sha256": "01C9191B91257CC84C2E95E122849E534675E865FA35B17E964353D68B0FB248",
+        "git_blob_sha": "239ebd7272509f30db442831a83b25796f25cd89",
         "fresh_sessions": 4,
         "stable_across_sessions": true,
-        "git_blob_sha": "dd38d814b71e7bf77884766de24167e9e18a16a3",
-        "raw_crlf_preserved": true
+        "raw_dos_crlf_preserved": true
       },
-      "reference_source": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS",
-      "reference_source_sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A",
-      "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_begin",
-        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key"
+      "reference_sources": [
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS",
+          "sha256": "12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D1B4D1D37F4D4C16D1"
+        },
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS",
+          "sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A"
+        }
       ],
-      "production_comparator": "tools/pascal-compat/compare-text-window-edit-limits.js",
-      "production_comparator_sha256": "52F14030C46BD3823238E172C454A032E7D262B103E8ED120EEC3C258D04CE0C",
-      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_text_window_edit_cp437_checks",
-      "production_capture_sha256": "E59AF8BDB897CF7F008A822D8FEDF8EBDED763CF39DDE8D50C1FC977D1E8CD59",
-      "production_smoke": "tools/runtime-compat/text-window-edit-limits-smoke.js",
-      "production_smoke_sha256": "7CA043A40140323D9598A8B6F9AEDA107B8AC0D7B57C360DC92FBF51AEFB3617",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_open_file",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_begin",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_save_file"
+      ],
+      "production_comparator": "tools/pascal-compat/compare-editor-help-file.js",
+      "production_capture": "tools/runtime-compat/window_file.c::run_editor_help_file_workflow_checks",
+      "production_smoke": "tools/runtime-compat/window-file-smoke.js",
       "production_runtime_verifier": "tools/runtime-compat/verify.ps1",
-      "production_runtime_verifier_sha256": "CA0D0FD66611DAD5EE4548DC4AE5DA59B9A5FEAA2C4E7CCE92B8C92195F7A786",
+      "pascal_verifier": "tools/pascal-compat/verify.ps1",
+      "source_hashes": {
+        "pascal_probe": "F905B2F59C6FA7A458B075C286916730BFCCACCD92DDB31DAD35AB51EF4E8A18",
+        "pascal_verifier": "6DAA62DE57C6E95C8BDB5830F92AE37FAB32259020B4568880EAA9119B5A2781",
+        "production_comparator": "A1A493755ACEBC2A5009C221A59D903446C344898562C73BAA022C57F6158834",
+        "production_capture": "5BECBCE7D0A04D54F54DDA86C667B74A52EFA71E2657D2022B3306A9A85052C7",
+        "production_smoke": "824DEB6A03A90389EA31501083A652854F9EA6CEE7F80DD5250219A1E69B4415",
+        "production_runtime_verifier": "C25385B02CB80E27AB563F4B961C5F0C253CC0D6B55A685C9741BC245BBFBF07"
+      },
       "production_wasm": {
-        "path": "build/runtime-compatibility/text_window_edit_limits.wasm",
-        "bytes": 10514,
-        "sha256": "A85A791179BEE0DB0B0613229655B61F356339EFB8AC5DA018D88932EC7D3E12"
+        "path": "build/runtime-compatibility/window_file.wasm",
+        "bytes": 15406,
+        "sha256": "71D5EB9A640BFAB7E7214CC1D77D31A753CB5F309608B08514F3AF698B204641"
       },
       "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
       "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
-      "direct_only_interventions": "A clean verification staging copy initializes a real TextWindowState with bytes 0x80, 0x82, 0xFF, supplies KEY_RIGHT + byte 0xFF + KEY_ESCAPE through the staged InputUpdate hook, and captures final byte ordinals. QuietWrite suppresses screen output; original Pascal TextWindowEdit semantics are not modified.",
-      "source_derived_expectations": "Pascal starts at charPos 1; KEY_RIGHT advances to position 2; byte 0xFF satisfies the original printable-byte test and insert mode adds it before the original 0x82 byte; Escape leaves one line with bytes 0x80, 0xFF, 0x82, 0xFF.",
-      "production_only_observations": "The shared runtime smoke asserts line count, line length, and each of the four output bytes. No numeric pointer identity or allocator history is compared.",
-      "verification_limit": "One insertion position and three high-bit byte values only. All CP437 bytes, other cursor positions, overwrite/delete, malformed editor states, allocation failures, other editor operations, and integrated editor/gameplay remain open. No clean suite, integrated fixture, or platform frontend build was run.",
-      "source_revision": "3dba00bd4e436d3c3ce52600b237548fcd8f7a98",
-      "source_tree_sha": "97557bd9e883ff6ab1b6f5328eda44d7861a6fdf",
-      "source_parent": "404eceea014da78d66cce224f3bce7588768cdc5",
-      "published_revision": "33675a1182b731c3cba98e2097b93768bc916ff3",
-      "published_source_commit": "33675a1182b731c3cba98e2097b93768bc916ff3",
-      "published_tree_sha": "97557bd9e883ff6ab1b6f5328eda44d7861a6fdf",
-      "published_parent": "a4e03f31dc69c47e5e5b6be17c3aa23737e5c02e",
-      "publication_method": "The connected GitHub integration created blobs with exact local Git SHAs, created the matching local tree, and advanced main by fast-forward. The published head and oracle output were verified through the integration.",
+      "direct_only_interventions": "The staged EDTBRCH program creates TEST.HLP with one AZ line, sets ResourceDataHeader.EntryCount=-1 to select external-file loading, injects TEST/Enter/X/Escape at the existing input boundary, and captures saved bytes. QuietWrite suppresses screen output. No reconstructed editor or text-window behavior was changed.",
+      "source_derived_expectations": "EditorEditHelpFile asks for a base filename, uses the leading-asterisk external TextWindowOpenFile route, edits the loaded text, and saves filename.HLP. The direct output confirms the inserted X precedes AZ and DOS Text WriteLn emits CRLF.",
+      "production_only_observations": "One production smoke route, repeated in three runtime-suite runs, checks the five fixed bytes, one read open, one write open, and the TEST.HLP path/modes. This P check is reported separately from the two DP comparisons.",
+      "verification_limit": "One successful single-line edit path. Cancellation, empty names, missing/unreadable files, packaged resource help, write failures, multiline and filename edge cases, all edit keys, and the complete EditorLoop dispatcher remain unverified. No clean suite or integrated replay fixture was run.",
+      "source_revision": "46012e3d4aa5ceb6a3f53488dccd33c38bda27d8",
+      "source_tree_sha": "e560ee2794e2d4d34ab00a1973e54e22417b89cc",
+      "source_parent": "66286e683fb317fb989fc5ce0cc06994a798d975",
+      "published_revision": "513f3b35a3bdf8f12a27be0e454ff7f7c11f0f7c",
+      "published_source_commit": "513f3b35a3bdf8f12a27be0e454ff7f7c11f0f7c",
+      "published_tree_sha": "e560ee2794e2d4d34ab00a1973e54e22417b89cc",
+      "published_parent": "3078838f5b143639d0305c86013aa2c0d7f61aea",
+      "publication_followup_revision": "76dc88363d4eb41d6c9a018bc3568916885b72ce",
+      "publication_method": "The connected GitHub integration created blobs matching the local Git blob SHA values, created the identical tree, advanced main by two fast-forward commits with the mapped ancestry, and verified the final branch head. No native Git remote push was used.",
       "toolchain": {
         "turbo_pascal": "5.5",
         "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
@@ -29799,7 +29959,7 @@
         "node": "v22.19.0",
         "python": "3.13.7"
       },
-      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-cp437.md",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-workflow.md",
       "acceptance_ids_changed": [],
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
@@ -30811,6 +30971,134 @@
         "python": "3.13.7"
       },
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-cp437.md",
+      "acceptance_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "release_blockers_closed": 0
+    },
+    "e2_09_editor_help_file_workflow": {
+      "id": "2026-12-03-e2-09-editor-help-file-workflow",
+      "date": "2026-12-03",
+      "blocker": "E2-09",
+      "acceptance_case": "E2-09-AC001",
+      "related_acceptance_cases": [
+        "E2-09-AC001",
+        "E2-09-AC002",
+        "E2-09-AC004",
+        "E2-09-AC005"
+      ],
+      "routine": "EDITOR.PAS::EditorEditHelpFile -> shared external .HLP load/edit/save APIs",
+      "evidence_class": "D+S+DP+P",
+      "result": "passed_focused_direct_pascal_shared_engine_differential",
+      "acceptance_case_status": "partial",
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "direct_pascal_probes_added": 1,
+      "direct_pascal_probe_programs": 1,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_output_reused_from": null,
+      "direct_differential_comparisons": 2,
+      "differential_comparisons_passed": 2,
+      "differential_exit_code": 0,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 10,
+      "fields_total": 10,
+      "fields_matched_each_comparison": [
+        5,
+        5
+      ],
+      "saved_bytes_matched_each_comparison": [
+        5,
+        5
+      ],
+      "read_open_assertions_passed": 2,
+      "write_open_assertions_passed": 2,
+      "path_and_mode_assertions_passed": 2,
+      "runtime_suite_runs": 3,
+      "runtime_suite_runs_passed": 3,
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_rerun_for_this_record": true,
+      "runtime_suite_run_breakdown": "One separate run after the harness link fix, followed by one run in each of the two focused Pascal verifier invocations.",
+      "production_regression_cases_passed": 1,
+      "production_regression_cases_total": 1,
+      "production_regression_runs": 3,
+      "unexplained_mismatches": 0,
+      "pascal_result": "five bytes: 58 41 5A 0D 0A (XAZ plus DOS CRLF)",
+      "direct_pascal_probe": "tools/pascal-compat/EDTBRCH.PAS::CaptureEditorHelpFileWorkflow -> untouched reconstructed EDITOR.PAS::EditorEditHelpFile and TXTWIND.PAS routines",
+      "oracle_output": {
+        "path": "tools/pascal-compat/oracle-outputs/EDHLP.OUT",
+        "bytes": 5,
+        "sha256": "01C9191B91257CC84C2E95E122849E534675E865FA35B17E964353D68B0FB248",
+        "git_blob_sha": "239ebd7272509f30db442831a83b25796f25cd89",
+        "fresh_sessions": 4,
+        "stable_across_sessions": true,
+        "raw_dos_crlf_preserved": true
+      },
+      "reference_sources": [
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS",
+          "sha256": "12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D1B4D1D37F4D4C16D1"
+        },
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS",
+          "sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A"
+        }
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_open_file",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_begin",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_save_file"
+      ],
+      "production_comparator": "tools/pascal-compat/compare-editor-help-file.js",
+      "production_capture": "tools/runtime-compat/window_file.c::run_editor_help_file_workflow_checks",
+      "production_smoke": "tools/runtime-compat/window-file-smoke.js",
+      "production_runtime_verifier": "tools/runtime-compat/verify.ps1",
+      "pascal_verifier": "tools/pascal-compat/verify.ps1",
+      "source_hashes": {
+        "pascal_probe": "F905B2F59C6FA7A458B075C286916730BFCCACCD92DDB31DAD35AB51EF4E8A18",
+        "pascal_verifier": "6DAA62DE57C6E95C8BDB5830F92AE37FAB32259020B4568880EAA9119B5A2781",
+        "production_comparator": "A1A493755ACEBC2A5009C221A59D903446C344898562C73BAA022C57F6158834",
+        "production_capture": "5BECBCE7D0A04D54F54DDA86C667B74A52EFA71E2657D2022B3306A9A85052C7",
+        "production_smoke": "824DEB6A03A90389EA31501083A652854F9EA6CEE7F80DD5250219A1E69B4415",
+        "production_runtime_verifier": "C25385B02CB80E27AB563F4B961C5F0C253CC0D6B55A685C9741BC245BBFBF07"
+      },
+      "production_wasm": {
+        "path": "build/runtime-compatibility/window_file.wasm",
+        "bytes": 15406,
+        "sha256": "71D5EB9A640BFAB7E7214CC1D77D31A753CB5F309608B08514F3AF698B204641"
+      },
+      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "direct_only_interventions": "The staged EDTBRCH program creates TEST.HLP with one AZ line, sets ResourceDataHeader.EntryCount=-1 to select external-file loading, injects TEST/Enter/X/Escape at the existing input boundary, and captures saved bytes. QuietWrite suppresses screen output. No reconstructed editor or text-window behavior was changed.",
+      "source_derived_expectations": "EditorEditHelpFile asks for a base filename, uses the leading-asterisk external TextWindowOpenFile route, edits the loaded text, and saves filename.HLP. The direct output confirms the inserted X precedes AZ and DOS Text WriteLn emits CRLF.",
+      "production_only_observations": "One production smoke route, repeated in three runtime-suite runs, checks the five fixed bytes, one read open, one write open, and the TEST.HLP path/modes. This P check is reported separately from the two DP comparisons.",
+      "verification_limit": "One successful single-line edit path. Cancellation, empty names, missing/unreadable files, packaged resource help, write failures, multiline and filename edge cases, all edit keys, and the complete EditorLoop dispatcher remain unverified. No clean suite or integrated replay fixture was run.",
+      "source_revision": "46012e3d4aa5ceb6a3f53488dccd33c38bda27d8",
+      "source_tree_sha": "e560ee2794e2d4d34ab00a1973e54e22417b89cc",
+      "source_parent": "66286e683fb317fb989fc5ce0cc06994a798d975",
+      "published_revision": "513f3b35a3bdf8f12a27be0e454ff7f7c11f0f7c",
+      "published_source_commit": "513f3b35a3bdf8f12a27be0e454ff7f7c11f0f7c",
+      "published_tree_sha": "e560ee2794e2d4d34ab00a1973e54e22417b89cc",
+      "published_parent": "3078838f5b143639d0305c86013aa2c0d7f61aea",
+      "publication_followup_revision": "76dc88363d4eb41d6c9a018bc3568916885b72ce",
+      "publication_method": "The connected GitHub integration created blobs matching the local Git blob SHA values, created the identical tree, advanced main by two fast-forward commits with the mapped ancestry, and verified the final branch head. No native Git remote push was used.",
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0",
+        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018; Clang 18.0.3 (shared WASM harness)",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-workflow.md",
       "acceptance_ids_changed": [],
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
