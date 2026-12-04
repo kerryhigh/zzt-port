@@ -147,6 +147,35 @@ begin
 	Close(outputFile);
 	TextWindowFree(textWindowLimitState);
 end;
+procedure CaptureEditorHelpFileWorkflow;
+var
+	helpText: text;
+	savedFile, outputFile: file;
+	bytes: array[0..127] of byte;
+	fileLength, bytesRead, ioError: integer;
+begin
+	Assign(helpText, 'TEST.HLP');
+	Rewrite(helpText);
+	WriteLn(helpText, 'AZ');
+	Close(helpText);
+	ResourceDataHeader.EntryCount := -1;
+	InputProbeSetEditorTape('TEST' + KEY_ENTER + 'X' + KEY_ESCAPE);
+	EditorEditHelpFile;
+	Assign(savedFile, 'TEST.HLP');
+	Reset(savedFile, 1);
+	ioError := IOResult;
+	fileLength := 0;
+	if ioError = 0 then fileLength := FileSize(savedFile);
+	if (ioError = 0) and (fileLength > 0) then begin
+		BlockRead(savedFile, bytes, fileLength, bytesRead);
+		if bytesRead <> fileLength then fileLength := 0;
+	end;
+	if ioError = 0 then Close(savedFile);
+	Assign(outputFile, 'EDHLP.OUT');
+	Rewrite(outputFile, 1);
+	if fileLength > 0 then BlockWrite(outputFile, bytes, fileLength);
+	Close(outputFile);
+end;
 begin
 	VideoWriteText := QuietWrite;
 	TextWindowEditProbeEnabled := false;
@@ -168,4 +197,5 @@ begin
 	CaptureTextWindowCharLimits;
 	CaptureTextWindowEmptyEscape;
 	CaptureTextWindowCp437;
+	CaptureEditorHelpFileWorkflow;
 end.

@@ -76,3 +76,4 @@ tools/pascal-compat/oracle-outputs/EDTKEYS.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDTLEN.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDTEMPT.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDTCP437.OUT -text -eol whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/EDHLP.OUT -text

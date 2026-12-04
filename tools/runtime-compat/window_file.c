@@ -11,6 +11,7 @@
 #define SAVE_CASES 7
 #define SAVE_OUTPUT_CAPACITY 2048
 #define SAVE_FILE_CAPACITY 256
+#define EDITOR_HELP_OUTPUT_CAPACITY 256
 
 typedef union {
     uint64_t alignment;
@@ -41,6 +42,16 @@ typedef struct {
     int case_index;
 } save_file_driver;
 
+typedef struct {
+    zoo_io_driver base;
+    uint8_t input[4];
+    save_file_capture output;
+    int read_opens;
+    int write_opens;
+    int path_failures;
+    int mode_failures;
+} editor_help_file_driver;
+
 static file_arena arena;
 static file_allocation allocations[FILE_ALLOCATION_CAPACITY];
 static size_t arena_used;
@@ -56,6 +67,12 @@ static int save_output_length;
 static int save_path_failures;
 static int save_mode_failures;
 static int save_results[SAVE_CASES];
+static uint8_t editor_help_file_output[EDITOR_HELP_OUTPUT_CAPACITY];
+static int editor_help_file_output_length;
+static int editor_help_file_read_opens;
+static int editor_help_file_write_opens;
+static int editor_help_file_path_failures;
+static int editor_help_file_mode_failures;
 static const char *const save_paths[SAVE_CASES] = {
     "TWSAV0.HLP", "TWSAV1.HLP", "TWSAV2.HLP",
     "TWSAV3.HLP", "TWSAV4.HLP", "TWSAV5.HLP", "NOPE\\EMPTY.HLP"
@@ -193,6 +210,19 @@ void zoo_board_data_heap_release(zoo_board *board, char *data, uint32_t reuse_or
     (void) reuse_order;
 }
 
+char *zoo_board_data_heap_alloc(zoo_board *board, uint32_t size, uint32_t *offset) {
+    (void) board;
+    (void) size;
+    if (offset != NULL) *offset = 0;
+    return NULL;
+}
+
+void zoo_board_data_heap_mark_allocated(zoo_board *board, uint32_t offset, uint32_t size) {
+    (void) board;
+    (void) offset;
+    (void) size;
+}
+
 static int append_output_byte(uint8_t value) {
     if (file_output_length >= FILE_OUTPUT_CAPACITY) return 0;
     file_output[file_output_length++] = value;
@@ -217,6 +247,25 @@ static size_t save_file_write(zoo_io_handle *handle, const uint8_t *data, size_t
 
 static void save_file_close(zoo_io_handle *handle) {
     (void) handle;
+}
+
+static zoo_io_handle open_editor_help_file(zoo_io_driver *base, const char *filename, zoo_io_mode mode) {
+    editor_help_file_driver *driver = (editor_help_file_driver *) base;
+    zoo_io_handle handle;
+    if (strcmp(filename, "TEST.HLP") != 0) driver->path_failures++;
+    if (mode == MODE_READ) {
+        driver->read_opens++;
+        return zoo_io_open_file_mem(driver->input, sizeof(driver->input), MODE_READ);
+    }
+    if (mode != MODE_WRITE) driver->mode_failures++;
+    driver->write_opens++;
+    memset(&driver->output, 0, sizeof(driver->output));
+    memset(&handle, 0, sizeof(handle));
+    handle.p = &driver->output;
+    handle.func_write = save_file_write;
+    handle.func_close = save_file_close;
+    handle.opened = true;
+    return handle;
 }
 
 static zoo_io_handle open_save_file(zoo_io_driver *base, const char *filename, zoo_io_mode mode) {
@@ -379,6 +428,52 @@ int run_window_save_file_checks(void) {
     return 0;
 }
 
+int run_editor_help_file_workflow_checks(void) {
+    static const uint8_t expected[] = {'X', 'A', 'Z', '\r', '\n'};
+    zoo_text_window window;
+    zoo_text_window_edit_state edit;
+    editor_help_file_driver driver;
+    int i;
+
+    memset(&window, 0, sizeof(window));
+    memset(&edit, 0, sizeof(edit));
+    memset(&driver, 0, sizeof(driver));
+    driver.input[0] = 'A';
+    driver.input[1] = 'Z';
+    driver.input[2] = '\r';
+    driver.input[3] = '\n';
+    driver.base.func_open_file = open_editor_help_file;
+    arena_used = 0;
+    allocation_count = 0;
+    editor_help_file_output_length = 0;
+    editor_help_file_read_opens = 0;
+    editor_help_file_write_opens = 0;
+    editor_help_file_path_failures = 0;
+    editor_help_file_mode_failures = 0;
+
+    if (!zoo_window_open_file(&driver.base, &window, "*TEST.HLP")) return 1;
+    if (window.line_count != 1 || zoo_window_line_length_at(&window, 0) != 2
+            || window.lines[0][0] != 'A' || window.lines[0][1] != 'Z') return 2;
+    if (!zoo_window_edit_begin(NULL, &window, &edit, 50, 18)) return 3;
+    if (!zoo_window_edit_key(NULL, &window, &edit, 'X')) return 4;
+    if (zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_ESCAPE)) return 5;
+    if (!zoo_window_save_file(&driver.base, &window, "TEST.HLP")) return 6;
+    if (driver.read_opens != 1 || driver.write_opens != 1
+            || driver.path_failures != 0 || driver.mode_failures != 0) return 7;
+    if (driver.output.length != (int) sizeof(expected)) return 8;
+    for (i = 0; i < (int) sizeof(expected); i++) {
+        if (driver.output.bytes[i] != expected[i]) return 9 + i;
+        editor_help_file_output[i] = driver.output.bytes[i];
+    }
+    editor_help_file_output_length = driver.output.length;
+    editor_help_file_read_opens = driver.read_opens;
+    editor_help_file_write_opens = driver.write_opens;
+    editor_help_file_path_failures = driver.path_failures;
+    editor_help_file_mode_failures = driver.mode_failures;
+    zoo_window_close(&window);
+    return 0;
+}
+
 uint8_t *window_file_output_ptr(void) { return file_output; }
 int window_file_output_len(void) { return file_output_length; }
 int window_file_path_failures(void) { return file_path_failures; }
@@ -388,3 +483,9 @@ int window_save_file_output_len(void) { return save_output_length; }
 int window_save_file_path_failures(void) { return save_path_failures; }
 int window_save_file_mode_failures(void) { return save_mode_failures; }
 int *window_save_file_results_ptr(void) { return save_results; }
+uint8_t *editor_help_file_workflow_output_ptr(void) { return editor_help_file_output; }
+int editor_help_file_workflow_output_len(void) { return editor_help_file_output_length; }
+int editor_help_file_workflow_read_opens(void) { return editor_help_file_read_opens; }
+int editor_help_file_workflow_write_opens(void) { return editor_help_file_write_opens; }
+int editor_help_file_workflow_path_failures(void) { return editor_help_file_path_failures; }
+int editor_help_file_workflow_mode_failures(void) { return editor_help_file_mode_failures; }

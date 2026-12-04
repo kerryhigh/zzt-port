@@ -1668,6 +1668,12 @@ end;
         }
         $cp437FirstCopy = Join-Path $stageRoot 'EDTCP437-A.OUT'
         Copy-Item -LiteralPath $cp437FirstOutput -Destination $cp437FirstCopy -Force
+        $helpWorkflowFirstOutput = Join-Path $statStageRoot 'EDHLP.OUT'
+        if (-not (Test-Path -LiteralPath $helpWorkflowFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal EditorEditHelpFile probe did not write EDHLP.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $helpWorkflowFirstCopy = Join-Path $stageRoot 'EDHLP-A.OUT'
+        Copy-Item -LiteralPath $helpWorkflowFirstOutput -Destination $helpWorkflowFirstCopy -Force
         $traceFirstOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
         if (-not (Test-Path -LiteralPath $traceFirstOutput -PathType Leaf)) {
             throw "Direct Pascal TextWindowEdit key-checkpoint probe did not write EDTKEYS.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
@@ -1761,6 +1767,25 @@ end;
         }
         Copy-Item -LiteralPath $cp437SecondOutput -Destination (Join-Path $stageRoot 'EDTCP437.OUT') -Force
         Write-Host "Direct Pascal TextWindowEdit CP437 captures repeated identically: SHA-256 $cp437SecondHash."
+
+        $helpWorkflowSecondOutput = Join-Path $statStageRoot 'EDHLP.OUT'
+        if (-not (Test-Path -LiteralPath $helpWorkflowSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal EditorEditHelpFile capture did not write EDHLP.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $helpWorkflowFirstHash = (Get-FileHash -LiteralPath $helpWorkflowFirstCopy -Algorithm SHA256).Hash
+        $helpWorkflowSecondHash = (Get-FileHash -LiteralPath $helpWorkflowSecondOutput -Algorithm SHA256).Hash
+        if ($helpWorkflowFirstHash -ne $helpWorkflowSecondHash) {
+            throw "Fresh DOSBox-X EditorEditHelpFile captures differ: $helpWorkflowFirstHash versus $helpWorkflowSecondHash."
+        }
+        $helpWorkflowOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDHLP.OUT'
+        if (Test-Path -LiteralPath $helpWorkflowOracleOutput -PathType Leaf) {
+            $helpWorkflowOracleHash = (Get-FileHash -LiteralPath $helpWorkflowOracleOutput -Algorithm SHA256).Hash
+            if ($helpWorkflowSecondHash -ne $helpWorkflowOracleHash) {
+                throw "Direct Pascal EditorEditHelpFile output differs from its pinned oracle: $helpWorkflowSecondHash versus $helpWorkflowOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $helpWorkflowSecondOutput -Destination (Join-Path $stageRoot 'EDHLP.OUT') -Force
+        Write-Host "Direct Pascal EditorEditHelpFile captures repeated identically: SHA-256 $helpWorkflowSecondHash."
 
         $traceSecondOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
         if (-not (Test-Path -LiteralPath $traceSecondOutput -PathType Leaf)) {
@@ -2026,6 +2051,10 @@ if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnl
                 (Join-Path $stageRoot 'EDTEMPT.OUT') `
                 (Join-Path $stageRoot 'EDTCP437.OUT')
             if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo TextWindowEdit line-limit comparison failed with exit code $LASTEXITCODE." }
+            & node 'tools/pascal-compat/compare-editor-help-file.js' `
+                (Join-Path $stageRoot 'EDHLP.OUT') `
+                (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
+            if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditHelpFile comparison failed with exit code $LASTEXITCODE." }
         }
     } finally {
         Pop-Location

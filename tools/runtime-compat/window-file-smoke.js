@@ -61,5 +61,21 @@ const fs = require('node:fs');
     saveCases++;
   }
   if (saveCases !== 7) throw new Error(`Captured ${saveCases} window-save cases; expected 7`);
+  const helpWorkflowResult = instance.exports.run_editor_help_file_workflow_checks();
+  if (helpWorkflowResult !== 0) throw new Error(`Editor help-file workflow returned ${helpWorkflowResult}`);
+  const helpLength = instance.exports.editor_help_file_workflow_output_len();
+  const helpBytes = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.editor_help_file_workflow_output_ptr(), helpLength);
+  const expectedHelp = [0x58, 0x41, 0x5A, 0x0D, 0x0A];
+  if (helpLength !== expectedHelp.length || helpBytes.some((value, index) => value !== expectedHelp[index])) {
+    throw new Error(`Shared editor help-file edit/save bytes differ: ${Array.from(helpBytes).join(',')}`);
+  }
+  if (instance.exports.editor_help_file_workflow_read_opens() !== 1 ||
+      instance.exports.editor_help_file_workflow_write_opens() !== 1 ||
+      instance.exports.editor_help_file_workflow_path_failures() !== 0 ||
+      instance.exports.editor_help_file_workflow_mode_failures() !== 0) {
+    throw new Error('Shared editor help-file workflow used an unexpected path, open count, or mode');
+  }
+  console.log('Shared EditorEditHelpFile semantics: external HLP load, text insertion, and CRLF save match the selected path.');
   console.log(`Shared LibZoo text-file smoke: ${cases} load paths/line captures and ${saveCases} save routes completed`);
 })().catch(error => { console.error(error); process.exitCode = 99; });
