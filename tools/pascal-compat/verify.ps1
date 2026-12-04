@@ -844,6 +844,51 @@ function Invoke-TextWindowResourceProbe {
     return $probeOutput
 }
 
+function Invoke-TextWindowResourcePrecedenceProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWPRES.PAS') -Destination (Join-Path $stageRoot 'TWPRES.PAS')
+    Invoke-DosboxSession 'TWPRES-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC TWPRES.PAS > TWPRES.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'TWPRES.EXE'
+    $compileLog = Join-Path $stageRoot 'TWPRES.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal TextWindow resource-precedence probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'TWPRES.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('TWPRES-RUN-A', 'TWPRES-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\TWPRES.EXE > TWRUN.LOG') 'max'
+        $runLog = Join-Path $stageRoot 'TWRUN.LOG'
+        if ((Test-Path -LiteralPath $runLog -PathType Leaf) -and
+            ([IO.File]::ReadAllText($runLog) -match 'Runtime error\s+\d+')) {
+            throw "Direct Pascal TextWindow resource-precedence probe halted in ${runName}: $([IO.File]::ReadAllText($runLog).Trim())"
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindow resource-precedence probe did not write TWPRES.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'TextWindow resource-precedence output differed across two fresh DOSBox-X sessions.'
+        }
+    }
+
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWPRES.OUT'
+    if (Test-Path -LiteralPath $pinnedOutput -PathType Leaf) {
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput))) {
+            throw 'Direct Pascal TextWindow resource-precedence output differs from the pinned oracle capture.'
+        }
+    } else {
+        Write-Host "Pinned oracle not created yet; fresh direct output is at $probeOutput"
+    }
+    return $probeOutput
+}
+
 function Invoke-TextWindowMissingFileProbe {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWMISS.PAS') -Destination (Join-Path $stageRoot 'TWMISS.PAS')
     Invoke-DosboxSession 'TWMISS-COMPILE' @(
@@ -2156,6 +2201,7 @@ if ($TextWindowFileOnly) {
     $textWindowMissingOutput = Invoke-TextWindowMissingFileProbe
     $textWindowSaveOutput = Invoke-TextWindowSaveFileProbe
     $textWindowResourceOutput = Invoke-TextWindowResourceProbe
+    $textWindowResourcePrecedenceOutput = Invoke-TextWindowResourcePrecedenceProbe
     Write-Host "Focused direct-Pascal TextWindowOpenFile output: $textWindowFileOutput"
     Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowFileOutput)))
     Write-Host "Focused direct-Pascal missing-file IOResult output: $textWindowMissingOutput"
@@ -2164,6 +2210,8 @@ if ($TextWindowFileOnly) {
     Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowSaveOutput)))
     Write-Host "Focused direct-Pascal resource-data output: $textWindowResourceOutput"
     Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowResourceOutput)))
+    Write-Host "Focused direct-Pascal resource-precedence output: $textWindowResourcePrecedenceOutput"
+    Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowResourcePrecedenceOutput)))
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
@@ -2172,6 +2220,10 @@ if ($TextWindowFileOnly) {
             $textWindowResourceOutput `
             (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo TextWindow resource-data comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-text-window-resource-precedence.js' `
+            $textWindowResourcePrecedenceOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo TextWindow resource-precedence comparison failed with exit code $LASTEXITCODE." }
         $pinnedSaveOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWSAVF.OUT'
         if (Test-Path -LiteralPath $pinnedSaveOutput -PathType Leaf) {
             & node 'tools/pascal-compat/compare-text-window-save-file.js' `

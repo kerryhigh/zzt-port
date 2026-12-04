@@ -30,6 +30,30 @@ const fs = require('node:fs');
   }
   console.log('Shared TextWindowOpenFile: ZZT.DAT header, case-insensitive lookup, last duplicate entry, blank line, and retained @ terminator match the captured route.');
 
+  const precedenceResult = instance.exports.run_window_resource_precedence_checks();
+  if (precedenceResult !== 0) throw new Error(`Resource-data precedence capture returned ${precedenceResult}`);
+  const precedenceLength = instance.exports.window_resource_precedence_output_len();
+  const precedenceOutput = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.window_resource_precedence_output_ptr(), precedenceLength);
+  const expectedPrecedenceOutput = Uint8Array.from([
+    0, 3, 0, 2, 0, 6, 83, 69, 67, 79, 78, 68, 0, 0,
+    1, 1, 0, 2, 0, 8, 69, 88, 84, 69, 82, 78, 65, 76,
+    2, 1, 0, 2, 0, 8, 70, 65, 76, 76, 66, 65, 67, 75
+  ]);
+  if (precedenceLength !== expectedPrecedenceOutput.length ||
+      precedenceOutput.some((byte, index) => byte !== expectedPrecedenceOutput[index])) {
+    throw new Error(`Resource-data precedence output differs: ${Array.from(precedenceOutput).join(',')}`);
+  }
+  if (instance.exports.window_resource_precedence_resource_open_count() !== 2 ||
+      instance.exports.window_resource_precedence_external_open_count() !== 2 ||
+      instance.exports.window_resource_precedence_path_failures() !== 0 ||
+      instance.exports.window_resource_precedence_open_result() !== 1 ||
+      instance.exports.window_resource_precedence_io_result() !== 0 ||
+      instance.exports.window_resource_precedence_entry_count() !== 2) {
+    throw new Error('Resource-data precedence routes opened unexpected files or left an IOResult');
+  }
+  console.log('Shared TextWindowOpenFile: last embedded duplicate wins; * forces the matching external file; an unmatched resource name falls back to an external file.');
+
   const length = instance.exports.window_file_output_len();
   if (length <= 0) throw new Error('Window-file capture produced no bytes');
   const output = new Uint8Array(instance.exports.memory.buffer,

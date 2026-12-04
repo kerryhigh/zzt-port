@@ -47,6 +47,7 @@ typedef struct {
 typedef struct {
     zoo_io_driver base;
     int open_count;
+    int external_open_count;
     int path_failures;
 } resource_data_driver;
 
@@ -99,10 +100,13 @@ static uint8_t resource_data_file[RESOURCE_DATA_FILE_SIZE];
 static uint8_t resource_data_output[128];
 static int resource_data_output_length;
 static int resource_data_open_count;
+static int resource_data_external_open_count;
 static int resource_data_path_failures;
 static int resource_data_open_result;
 static int resource_data_io_result;
 static int resource_data_entry_count;
+static uint8_t resource_precedence_output[128];
+static int resource_precedence_output_length;
 static const char *const save_paths[SAVE_CASES] = {
     "TWSAV0.HLP", "TWSAV1.HLP", "TWSAV2.HLP",
     "TWSAV3.HLP", "TWSAV4.HLP", "TWSAV5.HLP", "NOPE\\EMPTY.HLP"
@@ -418,12 +422,26 @@ static void build_resource_data_file(void) {
 
 static zoo_io_handle open_resource_data(zoo_io_driver *base, const char *filename, zoo_io_mode mode) {
     resource_data_driver *driver = (resource_data_driver *) base;
-    if (strcmp(filename, "ZZT.DAT") != 0 || mode != MODE_READ) {
+    static const uint8_t external_duplicate[] = {'E','X','T','E','R','N','A','L'};
+    static const uint8_t external_fallback[] = {'F','A','L','L','B','A','C','K'};
+    if (mode != MODE_READ) {
         driver->path_failures++;
         return zoo_io_open_file_empty();
     }
-    driver->open_count++;
-    return zoo_io_open_file_mem(resource_data_file, sizeof(resource_data_file), MODE_READ);
+    if (strcmp(filename, "ZZT.DAT") == 0) {
+        driver->open_count++;
+        return zoo_io_open_file_mem(resource_data_file, sizeof(resource_data_file), MODE_READ);
+    }
+    if (strcmp(filename, "DUP.HLP") == 0) {
+        driver->external_open_count++;
+        return zoo_io_open_file_mem((uint8_t *) external_duplicate, sizeof(external_duplicate), MODE_READ);
+    }
+    if (strcmp(filename, "FALLBACK.HLP") == 0) {
+        driver->external_open_count++;
+        return zoo_io_open_file_mem((uint8_t *) external_fallback, sizeof(external_fallback), MODE_READ);
+    }
+    driver->path_failures++;
+    return zoo_io_open_file_empty();
 }
 
 static int append_resource_output_byte(uint8_t value) {
@@ -474,6 +492,104 @@ int run_window_resource_file_checks(void) {
     zoo_window_close(&window);
     if (!result || resource_data_open_count != 2 || resource_data_path_failures != 0
         || resource_data_io_result != 0 || resource_data_entry_count != 2) return 4;
+    return 0;
+}
+
+static void build_resource_precedence_file(void) {
+    static const uint8_t resource_name[] = "DUP.HLP";
+    static const uint8_t first_records[] = {
+        5, 'F', 'I', 'R', 'S', 'T', 0,
+        4, 'L', 'A', 'S', 'T', 1, '@'
+    };
+    static const uint8_t second_records[] = { 6, 'S', 'E', 'C', 'O', 'N', 'D', 0, 1, '@' };
+    const int names_offset = 2;
+    const int offsets_offset = 2 + ZOO_IO_RESOURCE_DATA_MAX_FILES * (ZOO_IO_RESOURCE_DATA_NAME_MAX + 1);
+    const int name_length = (int) sizeof(resource_name) - 1;
+    int i;
+    memset(resource_data_file, 0, sizeof(resource_data_file));
+    resource_data_file[0] = 2;
+    resource_data_file[1] = 0;
+    resource_data_file[names_offset] = (uint8_t) name_length;
+    memcpy(resource_data_file + names_offset + 1, resource_name, (size_t) name_length);
+    resource_data_file[names_offset + ZOO_IO_RESOURCE_DATA_NAME_MAX + 1] = (uint8_t) name_length;
+    memcpy(resource_data_file + names_offset + ZOO_IO_RESOURCE_DATA_NAME_MAX + 2,
+        resource_name, (size_t) name_length);
+    resource_data_file[offsets_offset] = (uint8_t) RESOURCE_DATA_HEADER_SIZE;
+    resource_data_file[offsets_offset + 1] = (uint8_t) (RESOURCE_DATA_HEADER_SIZE >> 8);
+    resource_data_file[offsets_offset + 2] = 0;
+    resource_data_file[offsets_offset + 3] = 0;
+    resource_data_file[offsets_offset + 4] = (uint8_t) (RESOURCE_DATA_HEADER_SIZE + sizeof(first_records));
+    resource_data_file[offsets_offset + 5] = (uint8_t) ((RESOURCE_DATA_HEADER_SIZE + sizeof(first_records)) >> 8);
+    resource_data_file[offsets_offset + 6] = 0;
+    resource_data_file[offsets_offset + 7] = 0;
+    for (i = 0; i < (int) sizeof(first_records); i++) {
+        resource_data_file[RESOURCE_DATA_HEADER_SIZE + i] = first_records[i];
+    }
+    for (i = 0; i < (int) sizeof(second_records); i++) {
+        resource_data_file[RESOURCE_DATA_HEADER_SIZE + sizeof(first_records) + i] = second_records[i];
+    }
+}
+
+static int append_resource_precedence_byte(uint8_t value) {
+    if (resource_precedence_output_length >= (int) sizeof(resource_precedence_output)) return 0;
+    resource_precedence_output[resource_precedence_output_length++] = value;
+    return 1;
+}
+
+int run_window_resource_precedence_checks(void) {
+    static const char *const filenames[] = { "dup.hlp", "*DUP.HLP", "fallback.hlp" };
+    zoo_text_window window;
+    resource_data_driver driver;
+    int i, j, result;
+    memset(&driver, 0, sizeof(driver));
+    build_resource_precedence_file();
+    driver.base.func_open_file = open_resource_data;
+    zoo_io_set_resource_data_filename(&driver.base, "ZZT.DAT");
+    arena_used = 0;
+    allocation_count = 0;
+    resource_precedence_output_length = 0;
+    resource_data_open_count = 0;
+    resource_data_external_open_count = 0;
+    resource_data_path_failures = 0;
+    resource_data_open_result = 0;
+    resource_data_io_result = 0;
+    resource_data_entry_count = 0;
+    for (i = 0; i < (int) (sizeof(filenames) / sizeof(filenames[0])); i++) {
+        memset(&window, 0, sizeof(window));
+        result = zoo_window_open_file(&driver.base, &window, filenames[i]);
+        resource_data_open_result = result;
+        if (!append_resource_precedence_byte((uint8_t) i) ||
+            !append_resource_precedence_byte((uint8_t) (window.line_count & 0xFF)) ||
+            !append_resource_precedence_byte((uint8_t) ((window.line_count >> 8) & 0xFF)) ||
+            !append_resource_precedence_byte((uint8_t) (driver.base.resource_data_header.entry_count & 0xFF)) ||
+            !append_resource_precedence_byte((uint8_t) ((driver.base.resource_data_header.entry_count >> 8) & 0xFF))) {
+            zoo_window_close(&window);
+            return 1;
+        }
+        for (j = 0; j < window.line_count; j++) {
+            size_t length = zoo_window_line_length_at(&window, j);
+            if (length > 255 || !append_resource_precedence_byte((uint8_t) length)) {
+                zoo_window_close(&window);
+                return 2;
+            }
+            for (int k = 0; k < (int) length; k++) {
+                if (!append_resource_precedence_byte((uint8_t) window.lines[j][k])) {
+                    zoo_window_close(&window);
+                    return 3;
+                }
+            }
+        }
+        zoo_window_close(&window);
+        if (!result) return 4;
+    }
+    resource_data_io_result = zoo_io_result(&driver.base);
+    resource_data_open_count = driver.open_count;
+    resource_data_entry_count = driver.base.resource_data_header.entry_count;
+    resource_data_external_open_count = driver.external_open_count;
+    resource_data_path_failures = driver.path_failures;
+    if (resource_data_open_count != 2 || resource_data_external_open_count != 2 ||
+        resource_data_path_failures != 0 || resource_data_io_result != 0 ||
+        resource_data_entry_count != 2 || resource_data_open_result != 1) return 5;
     return 0;
 }
 
@@ -691,3 +807,11 @@ int window_resource_file_path_failures(void) { return resource_data_path_failure
 int window_resource_file_open_result(void) { return resource_data_open_result; }
 int window_resource_file_io_result(void) { return resource_data_io_result; }
 int window_resource_file_entry_count(void) { return resource_data_entry_count; }
+uint8_t *window_resource_precedence_output_ptr(void) { return resource_precedence_output; }
+int window_resource_precedence_output_len(void) { return resource_precedence_output_length; }
+int window_resource_precedence_resource_open_count(void) { return resource_data_open_count; }
+int window_resource_precedence_external_open_count(void) { return resource_data_external_open_count; }
+int window_resource_precedence_path_failures(void) { return resource_data_path_failures; }
+int window_resource_precedence_open_result(void) { return resource_data_open_result; }
+int window_resource_precedence_io_result(void) { return resource_data_io_result; }
+int window_resource_precedence_entry_count(void) { return resource_data_entry_count; }
