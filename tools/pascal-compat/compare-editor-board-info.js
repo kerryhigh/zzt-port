@@ -6,8 +6,9 @@ const wasmPath = path.resolve(process.argv[3]);
 const timeLimitOraclePath = process.argv[4] ? path.resolve(process.argv[4]) : null;
 const neighborsOraclePath = process.argv[5] ? path.resolve(process.argv[5]) : null;
 const titleOraclePath = process.argv[6] ? path.resolve(process.argv[6]) : null;
+const cancelOraclePath = process.argv[7] ? path.resolve(process.argv[7]) : null;
 if (!process.argv[2] || !process.argv[3]) {
-  throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT]');
+  throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT]');
 }
 
 const expected = fs.readFileSync(oraclePath, 'ascii').trim().split(/\s+/).map(Number);
@@ -111,6 +112,29 @@ if (expected[3] !== 4 || expected[4] !== 0) {
       throw new Error(`Direct Pascal board-title and preserved state differ from shared LibZoo at field ${mismatch}: ${titleExpected[mismatch]} vs ${titleActual[mismatch]}.`);
     }
     console.log(`Direct Pascal EditorEditBoardInfo row-1 title update matches shared LibZoo: 51 Pascal short-string bytes plus 9 preserved board/dirty fields (${titleActual.length}/60 fields); stale tail and one-key route validated.`);
+  }
+
+  if (cancelOraclePath) {
+    const cancelExpected = fs.readFileSync(cancelOraclePath, 'ascii').trim().split(/\s+/).map(Number);
+    const directCancelTape = [37, 1, 2, 0, 321, 0, 2, 0];
+    if (cancelExpected.length !== directCancelTape.length
+        || cancelExpected.some((value, index) => !Number.isInteger(value)
+          || value !== directCancelTape[index])) {
+      throw new Error(`The board-info numeric-cancel routes or input tape changed: ${cancelExpected.join(' ')}`);
+    }
+    if (typeof e.run_editor_board_info_cancel_probe !== 'function'
+        || typeof e.editor_board_info_cancel_output_ptr !== 'function') {
+      throw new Error('Shared editor harness lacks the board-info numeric-cancel probe.');
+    }
+    const cancelResult = e.run_editor_board_info_cancel_probe();
+    if (cancelResult !== 0) throw new Error(`Shared board-info numeric-cancel probe returned ${cancelResult}.`);
+    const cancelActual = Array.from(new Int32Array(
+      e.memory.buffer, e.editor_board_info_cancel_output_ptr(), 4));
+    const directCancelState = [cancelExpected[0], cancelExpected[1], cancelExpected[4], cancelExpected[5]];
+    if (cancelActual.some((value, index) => value !== directCancelState[index])) {
+      throw new Error(`Direct Pascal empty numeric-prompt state ${directCancelState.join(' ')} differs from shared LibZoo ${cancelActual.join(' ')}.`);
+    }
+    console.log(`Direct Pascal EditorEditBoardInfo empty numeric prompts match shared LibZoo: row-2 cancel preserves 37 shots but marks dirty; row-9 cancel preserves 321 seconds without marking dirty (${cancelActual.length}/4 state fields).`);
   }
 })().catch((error) => {
   console.error(error.message);

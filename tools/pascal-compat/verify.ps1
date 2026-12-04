@@ -6685,6 +6685,29 @@ $editorInfoCapture = @'
 			Board.Info.TimeLimitSec, ' ', TextWindowProbeBoardInfoStep, ' ',
 			Ord(TextWindowProbeBoardInfoWrongTitle));
 		Close(editorBoardInfoProbeFile);
+		Board.Name := 'PROBE';
+		Board.Info.MaxShots := 37;
+		Board.Info.IsDark := false;
+		Board.Info.ReenterWhenZapped := false;
+		Board.Info.TimeLimitSec := 0;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 4;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		Assign(editorBoardInfoProbeFile, 'EDBCAN.OUT');
+		Rewrite(editorBoardInfoProbeFile);
+		Write(editorBoardInfoProbeFile, Board.Info.MaxShots, ' ', Ord(wasModified), ' ',
+			TextWindowProbeBoardInfoStep, ' ', Ord(TextWindowProbeBoardInfoWrongTitle));
+		Board.Info.TimeLimitSec := 321;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 5;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		WriteLn(editorBoardInfoProbeFile, ' ', Board.Info.TimeLimitSec, ' ', Ord(wasModified), ' ',
+			TextWindowProbeBoardInfoStep, ' ', Ord(TextWindowProbeBoardInfoWrongTitle));
+		Close(editorBoardInfoProbeFile);
 		Exit;
 '@
 $stagedEditor = $stagedEditor.Insert($editorInfoCallEnd, $editorInfoCapture)
@@ -6698,6 +6721,16 @@ if (-not $textWindowSourceForBoardInfoProbe.Contains($boardInfoProbeVarAnchor)) 
 }
 $stagedTxtWind = $textWindowSourceForBoardInfoProbe.Replace($boardInfoProbeVarAnchor,
     $boardInfoProbeVarAnchor + "`r`n`t`tTextWindowProbeBoardInfoMode: integer;`r`n`t`tTextWindowProbeBoardInfoStep: integer;`r`n`t`tTextWindowProbeBoardInfoSelectorStep: integer;`r`n`t`tTextWindowProbeBoardInfoWrongTitle: boolean;`r`n`t`tTextWindowProbeBoardInfoWrongSelectorTitle: boolean;")
+# EDBINFO compares editor state and scripted input, not window animation timing.
+# Suppress only TextWindowDrawOpen/Close delays in this staging copy so the
+# expanded route tape remains inside the DOSBox-X watchdog.
+$boardInfoOpenDelay = 'Delay(TEXT_WINDOW_ANIM_SPEED);'
+$boardInfoCloseDelay = 'Delay(TEXT_WINDOW_ANIM_SPEED * 3 div 4);'
+if (-not $stagedTxtWind.Contains($boardInfoOpenDelay) -or -not $stagedTxtWind.Contains($boardInfoCloseDelay)) {
+    throw 'Could not locate TextWindow animation delays for deterministic EDBINFO staging.'
+}
+$stagedTxtWind = $stagedTxtWind.Replace($boardInfoOpenDelay, '{ EDBINFO staging omits display animation delay }')
+$stagedTxtWind = $stagedTxtWind.Replace($boardInfoCloseDelay, '{ EDBINFO staging omits display animation delay }')
 $textWindowSelectAnchor = 'procedure TextWindowSelect(var state: TTextWindowState; hyperlinkAsSelect, viewingFile: boolean);'
 $textWindowSelectStart = $stagedTxtWind.LastIndexOf($textWindowSelectAnchor, [StringComparison]::Ordinal)
 $textWindowInputCall = 'InputUpdate;'
@@ -6797,6 +6830,22 @@ $boardInfoInputHook = @'
 					end else begin
 						InputUpdate;
 					end;
+				end else if (TextWindowProbeBoardInfoMode = 4) or (TextWindowProbeBoardInfoMode = 5) then begin
+					if TextWindowProbeBoardInfoStep < 2 then begin
+						if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
+						if TextWindowProbeBoardInfoStep = 0 then begin
+							if TextWindowProbeBoardInfoMode = 4 then
+								LinePos := 2
+							else
+								LinePos := 9;
+							InputKeyPressed := KEY_ENTER;
+						end else begin
+							InputKeyPressed := KEY_ESCAPE;
+						end;
+						TextWindowProbeBoardInfoStep := TextWindowProbeBoardInfoStep + 1;
+					end else begin
+						InputUpdate;
+					end;
 				end else begin
 					InputUpdate;
 				end;
@@ -6812,9 +6861,15 @@ if (-not $gameSourceForBoardInfoProbe.Contains($boardInfoPromptInputAnchor)) {
 }
 $boardInfoPromptInputHook = @'
 if prompt = 'Maximum shots?' then
-	filename := '31'
+	if TextWindowProbeBoardInfoMode = 4 then
+		filename := ''
+	else
+		filename := '31'
 else if prompt = 'Time limit?' then
-	filename := '123'
+	if TextWindowProbeBoardInfoMode = 5 then
+		filename := ''
+	else
+		filename := '123'
 else
 	PromptString(63, 5, $1E, $0F, 8, promptMode, filename);
 '@
@@ -6845,6 +6900,15 @@ Invoke-DosboxSession 'EDBINFO' @(
     'TPC.EXE /B /EBIN /ISRC /USRC EDBINFO.PAS > EDBINFO.LOG',
     'BIN\EDBINFO.EXE'
 ) 'max'
+$editorBoardCancelPath = Join-Path $stageRoot 'EDBCAN.OUT'
+$editorBoardCancelFirstHash = (Get-FileHash -LiteralPath $editorBoardCancelPath -Algorithm SHA256).Hash
+Write-Host 'Repeating the compiled Pascal EditorEditBoardInfo capture in a fresh DOSBox-X session: EDBINFO'
+Invoke-DosboxSession 'EDBINFO-REPEAT' @('BIN\EDBINFO.EXE') 'max'
+$editorBoardCancelSecondHash = (Get-FileHash -LiteralPath $editorBoardCancelPath -Algorithm SHA256).Hash
+if ($editorBoardCancelFirstHash -ne $editorBoardCancelSecondHash) {
+    throw "Fresh compiled-Pascal board-info cancel captures differ: $editorBoardCancelFirstHash vs $editorBoardCancelSecondHash."
+}
+Write-Host "Direct Pascal EDBCAN captures repeat identically in two fresh DOSBox-X sessions: $editorBoardCancelSecondHash"
 [IO.File]::WriteAllText($stagedTxtWindPath, $textWindowSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedGamePathForBoardInfo, $gameSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
@@ -6897,6 +6961,7 @@ $expectedOutputs = [ordered]@{
     'EDBTIME.OUT' = @('123 12 0 0 0 2 0')
     'EDBNEI.OUT' = @('1 2 3 0 1 3 0 5 4 0 0')
     'EDBTITL.OUT' = @('1 78 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 1 37 1 1 2 3 0 1 321 1 0')
+    'EDBCAN.OUT' = @('37 1 2 0 321 0 2 0')
     'EDCLR.OUT' = @('0 1 4321 0 0 30 12 1 4 31 0 0 0 0 0 0 22 14 255 0 0 0 0 0 0 0 0 0 11 101 201 45 12 102 202 46 13 103 203 47')
     'EDBSEL.OUT' = @('1 1 4321 1 0 30 12 1 4 31 36 46 19 23 17 1 1 99 0 2 3 4 6 11 7 101 202 203 0 0 0 0')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')
@@ -7652,7 +7717,8 @@ try {
         (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm') `
         (Join-Path $stageRoot 'EDBTIME.OUT') `
         (Join-Path $stageRoot 'EDBNEI.OUT') `
-        (Join-Path $stageRoot 'EDBTITL.OUT')
+        (Join-Path $stageRoot 'EDBTITL.OUT') `
+        (Join-Path $stageRoot 'EDBCAN.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditBoardInfo comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-clear-board.js' `
         (Join-Path $stageRoot 'EDCLR.OUT') `
@@ -8646,6 +8712,6 @@ if ($stageName -eq 'pascal-compat-verification') {
 	$playerMoveSoundProbeCount = 1
 }
 
-$directProbeCount = $probeFiles.Count + 108 + $playerMoveSoundProbeCount # Includes isolated PlayerMS; BRDALI; short-header BRDXFER; EDBINFO/EDBTIME/EDBNEI/EDBTITL; EDCLR, EDBSEL; fresh BINDTAIL N0; six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
+$directProbeCount = $probeFiles.Count + 109 + $playerMoveSoundProbeCount # Includes isolated PlayerMS; BRDALI; short-header BRDXFER; EDBINFO/EDBTIME/EDBNEI/EDBTITL/EDBCAN including the fresh EDBINFO repeat; EDCLR, EDBSEL; fresh BINDTAIL N0; six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including PLAYERMS, TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"
