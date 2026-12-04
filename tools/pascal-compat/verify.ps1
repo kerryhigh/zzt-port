@@ -1251,10 +1251,17 @@ end;
         $savedWorldPath = Join-Path $saveStageRoot 'SAVED.ZZT'
         $firstSavedWorldPath = Join-Path $stageRoot 'EDSAVESAV.FIRST.ZZT'
         $finalSavedWorldPath = Join-Path $stageRoot 'EDSAVESAV.ZZT'
+        $savedGamePath = Join-Path $saveStageRoot 'SAVED.SAV'
+        $firstSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.FIRST.SAV'
+        $finalSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.SAV'
+        $saveGameOutputPath = Join-Path $saveStageRoot 'SAVEGAME.OUT'
+        $firstSaveGameOutputPath = Join-Path $stageRoot 'SAVEGAME.FIRST.OUT'
         $sessionNames = @('EDSAVEA', 'EDSAVEB')
         foreach ($sessionName in $sessionNames) {
             Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $savedWorldPath -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $savedGamePath -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $saveGameOutputPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $probeExe -Force -ErrorAction SilentlyContinue
             Write-Host "Compiling and running direct Turbo Pascal EditorAskSaveChanged probe: $sessionName"
             Invoke-DosboxSession $sessionName @(
@@ -1272,9 +1279,19 @@ end;
                 (Get-Item -LiteralPath $savedWorldPath).Length -le 514) {
                 throw "Original GameWorldSave did not produce the accepted-mode SAVED.ZZT file. See $saveStageRoot\EDSAVE.LOG."
             }
+            if (-not (Test-Path -LiteralPath $savedGamePath -PathType Leaf) -or
+                (Get-Item -LiteralPath $savedGamePath).Length -le 514) {
+                throw "Original GameWorldSave did not produce the accepted-mode SAVED.SAV file. See $saveStageRoot\EDSAVE.LOG."
+            }
+            $saveGameRows = [IO.File]::ReadAllLines($saveGameOutputPath)
+            if ($saveGameRows.Count -ne 1 -or $saveGameRows[0] -cne 'SAVED ORIGINAL 1 1 1') {
+                throw "Unexpected original GameWorldSave .SAV result: $([string]::Join('; ', $saveGameRows))"
+            }
             if ($sessionName -eq 'EDSAVEA') {
                 Copy-Item -LiteralPath $probeOutput -Destination $firstOutput -Force
                 Copy-Item -LiteralPath $savedWorldPath -Destination $firstSavedWorldPath -Force
+                Copy-Item -LiteralPath $savedGamePath -Destination $firstSavedGamePath -Force
+                Copy-Item -LiteralPath $saveGameOutputPath -Destination $firstSaveGameOutputPath -Force
             } else {
                 $first = [IO.File]::ReadAllBytes($firstOutput)
                 $second = [IO.File]::ReadAllBytes($probeOutput)
@@ -1285,6 +1302,16 @@ end;
                 $secondSave = [IO.File]::ReadAllBytes($savedWorldPath)
                 if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstSave, [byte[]]$secondSave)) {
                     throw 'Original EditorAskSaveChanged .ZZT save bytes differed across two fresh DOSBox-X sessions.'
+                }
+                $firstGameSave = [IO.File]::ReadAllBytes($firstSavedGamePath)
+                $secondGameSave = [IO.File]::ReadAllBytes($savedGamePath)
+                if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstGameSave, [byte[]]$secondGameSave)) {
+                    throw 'Original GameWorldSave .SAV bytes differed across two fresh DOSBox-X sessions.'
+                }
+                $firstSaveGameOutput = [IO.File]::ReadAllBytes($firstSaveGameOutputPath)
+                $secondSaveGameOutput = [IO.File]::ReadAllBytes($saveGameOutputPath)
+                if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstSaveGameOutput, [byte[]]$secondSaveGameOutput)) {
+                    throw 'Original GameWorldSave .SAV state output differed across two fresh DOSBox-X sessions.'
                 }
             }
         }
@@ -1299,9 +1326,21 @@ end;
         if ($actualText -cne $pinnedText) {
             throw 'Direct Pascal EditorAskSaveChanged output differs from the pinned oracle capture.'
         }
+        $pinnedGameSave = Join-Path $PSScriptRoot 'oracle-outputs\EDSAVESAV.SAV'
+        if (-not (Test-Path -LiteralPath $pinnedGameSave -PathType Leaf)) {
+            throw "Pinned direct-Pascal GameWorldSave output is missing: $pinnedGameSave"
+        }
+        $actualGameSave = [IO.File]::ReadAllBytes($savedGamePath)
+        $expectedGameSave = [IO.File]::ReadAllBytes($pinnedGameSave)
+        if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$actualGameSave, [byte[]]$expectedGameSave)) {
+            throw 'Direct Pascal GameWorldSave .SAV bytes differ from the pinned oracle capture.'
+        }
         Copy-Item -LiteralPath $probeOutput -Destination (Join-Path $stageRoot 'EDSAVE.OUT') -Force
         Copy-Item -LiteralPath $savedWorldPath -Destination $finalSavedWorldPath -Force
+        Copy-Item -LiteralPath $savedGamePath -Destination $finalSavedGamePath -Force
+        Copy-Item -LiteralPath $saveGameOutputPath -Destination (Join-Path $stageRoot 'SAVEGAME.OUT') -Force
         $script:editorSaveChangedWorldOutput = $finalSavedWorldPath
+        $script:editorGameSaveOutput = $finalSavedGamePath
         return (Join-Path $stageRoot 'EDSAVE.OUT')
     } finally {
         [IO.File]::WriteAllText($stagedEditorPath, $editorOriginal, [Text.UTF8Encoding]::new($false))
@@ -2190,6 +2229,10 @@ if ($EditorSaveChangedOnly) {
         & (Join-Path $repoRoot 'tools\serializer-compat\verify.ps1') `
             -PascalEditorSaveGateOutput $script:editorSaveChangedWorldOutput
         if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production EditorAskSaveChanged save comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-game-save-gate.js' `
+            $script:editorGameSaveOutput `
+            (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production in-game .SAV comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }

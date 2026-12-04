@@ -8064,52 +8064,34 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "id": "2026-12-03-e2-09-editor-empty-save-filename",
-      "date": "2026-12-03",
-      "blocker": "E2-09",
-      "acceptance_case": "E2-09-AC001",
+      "id": "2026-12-04-e2-03-in-game-sav-save-route",
+      "date": "2026-12-04",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
       "related_acceptance_cases": [
-        "E2-09-AC001",
-        "E2-09-AC002",
-        "E2-09-AC004",
-        "E2-09-AC005"
+        "E2-03-AC001",
+        "E2-03-AC004"
       ],
-      "routine": "EDITOR.PAS::EditorAskSaveChanged -> GAME.PAS::GameWorldSave/WorldSave",
-      "evidence_class": "D+S+DP+P",
+      "routine": "GAME.PAS::GameWorldSave → WorldSave in-game .SAV route",
+      "evidence_class": "D+DP",
       "result": "passed_focused_direct_pascal_shared_engine_differential",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
-      "direct_pascal_probes_added": 0,
       "direct_pascal_probe_programs": 1,
       "direct_pascal_routes_added": 1,
       "direct_pascal_output_repeated_identically": true,
-      "direct_differential_comparisons": 2,
-      "differential_comparisons_passed": 2,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
       "differential_exit_code": 0,
-      "gate_routes_matched": 6,
-      "gate_routes_total": 6,
-      "fields_matched": 204,
-      "fields_total": 204,
-      "world_save_entry_counts_by_route": [
-        0,
-        0,
-        1,
-        0,
-        0,
-        0
-      ],
-      "empty_filename_route": {
-        "mode": 5,
-        "filename_length": 0,
-        "input_key": 0,
-        "game_world_save_calls": 1,
-        "world_save_calls": 0
-      },
       "cases_matched": 1,
       "cases_total": 1,
       "serialized_bytes_matched": 835,
       "serialized_bytes_total": 835,
+      "pinned_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVESAV.SAV",
+      "oracle_output_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
+      "state_output": "SAVED ORIGINAL 1 1 1",
+      "state_output_sha256": "1050106E607F6F2F3201AEBBD2C184A4E4AACBA1CCB225877284702714B6D437",
       "runtime_suite_runs": 1,
       "runtime_suite_runs_passed": 1,
       "runtime_suite_exit_code": 0,
@@ -8117,65 +8099,18 @@
       "serializer_suite_runs_passed": 1,
       "serializer_suite_exit_code": 0,
       "unexplained_mismatches": 0,
-      "pascal_result": "The empty filename route enters GameWorldSave once and WorldSave zero times; the named accepted route still produces the exact shared 835-byte .ZZT output.",
-      "oracle_output": {
-        "path": "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
-        "raw_dos_bytes": 579,
-        "raw_dos_sha256": "A6FCB79B8E307AC85B7890CD441C08A5A0C037D8C9A4A11A174C234E813A3D0C",
-        "repository_lf_bytes": 573,
-        "fresh_sessions": 2,
-        "stable_across_sessions": true
-      },
-      "saved_world_output": {
-        "path": "tools/pascal-compat/oracle-outputs/EDSAVESAV.ZZT",
-        "bytes": 835,
-        "sha256": "2CB6B1BCB4D2B7A94D0221C6F76B5009F0D752A92ECC682C777A15D9098F7D8F",
-        "fresh_sessions": 2,
-        "stable_across_sessions": true
-      },
-      "reference_sources": [
-        {
-          "path": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS",
-          "sha256": "12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D4B1D37F4D4C16D1"
-        },
-        {
-          "path": "third_party/reconstruction-of-zzt/SRC/GAME.PAS",
-          "sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596"
-        },
-        {
-          "path": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS",
-          "sha256": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0"
-        }
-      ],
-      "production_implementation": [
-        "zoo_editor_should_save_changed",
-        "zoo_editor_set_world_name",
-        "zoo_world_save"
-      ],
-      "production_comparators": [
-        "tools/pascal-compat/compare-editor-save-changed.js",
-        "tools/serializer-compat/run.js"
-      ],
-      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
-      "focused_exit_code": 0,
-      "serializer_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1 -PascalEditorSaveGateOutput build/pascal-compat-verification/EDSAVESAV.ZZT",
-      "serializer_exit_code": 0,
-      "source_revision": "768c4c0af282286c78208116d2f136de512471e0",
-      "source_tree_sha": "eb1c0cf6653ff81f6b364e9466242eb10507b2d9",
-      "published_source_commit": "eec7053dc8fc89b4f6468ea1030f71ce6ddea9fd",
-      "published_source_tree_sha": "eb1c0cf6653ff81f6b364e9466242eb10507b2d9",
-      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-empty-save-filename.md",
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
+      "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
+      "worktree_changes_included_in_checkpoint": true,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+      "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
       "toolchain": {
-        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; TURBO.TPL SHA-256 98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
-        "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-        "node": "22.19.0",
-        "python": "3.13.7",
-        "android_ndk": "27.2.12479018"
+        "turbo_pascal": "Borland Turbo Pascal 5.5 (external TPC.EXE/TURBO.TPL)",
+        "dosbox_x_file_version": "2022.09.0",
+        "node": "v22.19.0",
+        "python": "3.13.7"
       },
-      "interventions": "The staged verifier defines zero World/Board initial memory, a zero-length nil noncurrent board 1, and World.Info.unk1=0. It injects the dirty flag, Q exit key, and prompt results; route 5 supplies an empty filename with a non-Escape key. It adds one call counter at entry to each original GameWorldSave and WorldSave body. Both routines, WorldSave's file serialization, BoardClose, and BoardOpen execute otherwise unchanged. Reconstructed Pascal source files are untouched.",
-      "source_derived_expectations": "GameWorldSave invokes WorldSave only when InputKeyPressed is not Escape and Length(newFilename) is nonzero. EditorAskSaveChanged assigns World.Info.Name from LoadedGameFileName after GameWorldSave returns; Pascal short-string assignment retains the prior payload tail.",
-      "production_only_observations": "The focused runtime compatibility suite exited 0. The complete serializer compatibility suite exited 0 and rechecked existing .ZZT/.SAV/.BRD cases.",
-      "verification_limit": "One empty-name route and one accepted named-save route only. Disk/write errors, alternate filename input, editor Save-key flow, and broader editor dirty-state interactions remain pending. This adds no acceptance-case, integrated-fixture, clean-suite, or blocker-closure credit."
+      "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit."
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -24828,6 +24763,55 @@
         "source_derived_expectations": "GameWorldSave invokes WorldSave only when InputKeyPressed is not Escape and Length(newFilename) is nonzero. EditorAskSaveChanged assigns World.Info.Name from LoadedGameFileName after GameWorldSave returns; Pascal short-string assignment retains the prior payload tail.",
         "production_only_observations": "The focused runtime compatibility suite exited 0. The complete serializer compatibility suite exited 0 and rechecked existing .ZZT/.SAV/.BRD cases.",
         "verification_limit": "One empty-name route and one accepted named-save route only. Disk/write errors, alternate filename input, editor Save-key flow, and broader editor dirty-state interactions remain pending. This adds no acceptance-case, integrated-fixture, clean-suite, or blocker-closure credit."
+      },
+      {
+        "id": "2026-12-04-e2-03-in-game-sav-save-route",
+        "date": "2026-12-04",
+        "blocker": "E2-03",
+        "acceptance_case": "E2-03-AC001",
+        "related_acceptance_cases": [
+          "E2-03-AC001",
+          "E2-03-AC004"
+        ],
+        "routine": "GAME.PAS::GameWorldSave → WorldSave in-game .SAV route",
+        "evidence_class": "D+DP",
+        "result": "passed_focused_direct_pascal_shared_engine_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_routes_added": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "serialized_bytes_matched": 835,
+        "serialized_bytes_total": 835,
+        "pinned_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVESAV.SAV",
+        "oracle_output_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
+        "state_output": "SAVED ORIGINAL 1 1 1",
+        "state_output_sha256": "1050106E607F6F2F3201AEBBD2C184A4E4AACBA1CCB225877284702714B6D437",
+        "runtime_suite_runs": 1,
+        "runtime_suite_runs_passed": 1,
+        "runtime_suite_exit_code": 0,
+        "serializer_suite_runs": 1,
+        "serializer_suite_runs_passed": 1,
+        "serializer_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
+        "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
+        "worktree_changes_included_in_checkpoint": true,
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5 (external TPC.EXE/TURBO.TPL)",
+          "dosbox_x_file_version": "2022.09.0",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit."
       }
     ],
     "e2_09_editor_set_copy": {
@@ -25872,6 +25856,20 @@
         "fields_matched_per_comparison": 555,
         "runtime_suite_exit_code": 0,
         "release_blocker_closed": false
+      },
+      {
+        "id": "2026-12-04-e2-03-in-game-sav-save-route",
+        "date": "2026-12-04",
+        "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
+        "summary": "The original in-game GameWorldSave/WorldSave route now has two repeatable compiled-Pascal saves and an exact 835/835-byte shared LibZoo differential. A synthetic SAV oracle file is pinned and checked by the focused verifier; runtime and serializer suites pass. E2-03-AC001 and AC004 remain partial; no integrated fixture or clean-suite credit.",
+        "direct_pascal_sessions": 2,
+        "direct_differential_comparisons": 1,
+        "serialized_bytes_matched": 835,
+        "serialized_bytes_total": 835,
+        "acceptance_case": "E2-03-AC001",
+        "acceptance_case_status": "partial",
+        "clean_suite_credit": false
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -31418,35 +31416,53 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-04-e2-09-editor-append-title-retry",
+      "id": "2026-12-04-e2-03-in-game-sav-save-route",
       "date": "2026-12-04",
-      "blocker": "E2-09",
-      "acceptance_case": "E2-09-AC002",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
       "related_acceptance_cases": [
-        "E2-09-AC002"
+        "E2-03-AC001",
+        "E2-03-AC004"
       ],
-      "routine": "EditorAppendBoard empty-title retry through original EditorLoop repeat loop",
-      "evidence_class": "D+DP+P+S",
-      "result": "passed_focused_retry_differential; AC002 remains partial",
+      "routine": "GAME.PAS::GameWorldSave → WorldSave in-game .SAV route",
+      "evidence_class": "D+DP",
+      "result": "passed_focused_direct_pascal_shared_engine_differential",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
+      "direct_pascal_probe_programs": 1,
+      "direct_pascal_routes_added": 1,
       "direct_pascal_output_repeated_identically": true,
-      "direct_differential_comparisons": 2,
-      "differential_comparisons_passed": 2,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
       "cases_matched": 1,
       "cases_total": 1,
-      "fields_matched": 28,
-      "fields_total": 28,
-      "runtime_suite_runs": 2,
-      "runtime_suite_runs_passed": 2,
+      "serialized_bytes_matched": 835,
+      "serialized_bytes_total": 835,
+      "pinned_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVESAV.SAV",
+      "oracle_output_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
+      "state_output": "SAVED ORIGINAL 1 1 1",
+      "state_output_sha256": "1050106E607F6F2F3201AEBBD2C184A4E4AACBA1CCB225877284702714B6D437",
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
       "runtime_suite_exit_code": 0,
-      "source_revision": "3805d9b58eb9e071e44a49993b2513bc93858c79",
-      "source_tree_sha": "052f20c8bc387ba93519173126cb9b08f5d42f2d",
-      "published_source_commit": "74d035a052860cad4a3b9650e239b2b705d0162b",
-      "published_source_tree_sha": "052f20c8bc387ba93519173126cb9b08f5d42f2d",
-      "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-append-title-retry.md",
-      "unexplained_mismatches": 0
+      "serializer_suite_runs": 1,
+      "serializer_suite_runs_passed": 1,
+      "serializer_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
+      "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
+      "worktree_changes_included_in_checkpoint": true,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+      "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5 (external TPC.EXE/TURBO.TPL)",
+        "dosbox_x_file_version": "2022.09.0",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit."
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -33237,6 +33253,55 @@
       "integrated_fixture_credit": 0,
       "e2_11_clean_suite_credit": false,
       "verification_limit": "The five scenarios cover one controlled allocation setup. Other selector histories, free-list arrangements, and cleanup aliases remain open; AC001-AC004 remain partial and no new acceptance case was added."
+    },
+    "e2_03_in_game_save_route": {
+      "id": "2026-12-04-e2-03-in-game-sav-save-route",
+      "date": "2026-12-04",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-03-AC004"
+      ],
+      "routine": "GAME.PAS::GameWorldSave → WorldSave in-game .SAV route",
+      "evidence_class": "D+DP",
+      "result": "passed_focused_direct_pascal_shared_engine_differential",
+      "acceptance_case_status": "partial",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_probe_programs": 1,
+      "direct_pascal_routes_added": 1,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "differential_exit_code": 0,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "serialized_bytes_matched": 835,
+      "serialized_bytes_total": 835,
+      "pinned_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVESAV.SAV",
+      "oracle_output_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
+      "state_output": "SAVED ORIGINAL 1 1 1",
+      "state_output_sha256": "1050106E607F6F2F3201AEBBD2C184A4E4AACBA1CCB225877284702714B6D437",
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "serializer_suite_runs": 1,
+      "serializer_suite_runs_passed": 1,
+      "serializer_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
+      "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
+      "worktree_changes_included_in_checkpoint": true,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+      "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5 (external TPC.EXE/TURBO.TPL)",
+        "dosbox_x_file_version": "2022.09.0",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit."
     }
   }
 }

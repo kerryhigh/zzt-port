@@ -7,6 +7,7 @@ end;
 {$F-}
 var
 	output: text;
+	saveOutput: text;
 	mode, i, fileNameLength: integer;
 begin
 	VideoWriteText := QuietWrite;
@@ -51,4 +52,29 @@ begin
 		WriteLn(output);
 	end;
 	Close(output);
+
+	{ Exercise the accepted in-game save path. The staged SidebarPromptString
+	  hook supplies only the deterministic filename; GameWorldSave and
+	  WorldSave remain the reconstructed Pascal implementations. }
+	WorldUnload;
+	WorldCreate;
+	BoardCreate;
+	World.BoardCount := 1;
+	World.Info.CurrentBoard := 0;
+	World.BoardLen[1] := 0;
+	World.BoardData[1] := nil;
+	World.Info.unk1 := 0;
+	World.Info.Name := 'ORIGINAL';
+	World.Info.IsSave := true;
+	SavedGameFileName := 'OLDNAME';
+	EditorSaveProbeMode := 2;
+	EditorSaveProbeSaveCalls := 0;
+	EditorSaveProbeWorldSaveCalls := 0;
+	GameWorldSave('Save game:', SavedGameFileName, '.SAV');
+	Assign(saveOutput, 'SAVEGAME.OUT');
+	Rewrite(saveOutput);
+	WriteLn(saveOutput, SavedGameFileName, ' ', World.Info.Name, ' ',
+		Ord(World.Info.IsSave), ' ', EditorSaveProbeSaveCalls, ' ',
+		EditorSaveProbeWorldSaveCalls);
+	Close(saveOutput);
 end.

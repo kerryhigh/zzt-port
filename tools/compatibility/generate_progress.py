@@ -800,6 +800,21 @@ def main() -> None:
             ),
         }
 
+    e2_03_in_game_save = runner.get("e2_03_in_game_save_route", {})
+    if e2_03_in_game_save and e2_03_in_game_save.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": e2_03_in_game_save.get("date"),
+            "routine": "GameWorldSave → WorldSave in-game .SAV route (focused D/DP)",
+            "source_revision": e2_03_in_game_save.get("source_revision"),
+            "worktree_changes_included_in_checkpoint": e2_03_in_game_save.get("worktree_changes_included_in_checkpoint", False),
+            "evidence": e2_03_in_game_save.get("evidence"),
+            "detail": (
+                f"D {e2_03_in_game_save.get('direct_pascal_sessions_passed', 'not recorded')}/{e2_03_in_game_save.get('direct_pascal_sessions', 'not recorded')} fresh sessions; "
+                f"DP {e2_03_in_game_save.get('serialized_bytes_matched', 'not recorded')}/{e2_03_in_game_save.get('serialized_bytes_total', 'not recorded')} SAV bytes; "
+                f"runtime and serializer suites passed; AC001 and AC004 remain partial; no clean-suite credit"
+            ),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]

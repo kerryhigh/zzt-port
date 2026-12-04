@@ -296,6 +296,44 @@ int run_editor_save_gate_worldsave(void) {
     return 0;
 }
 
+int run_editor_game_save_gate_worldsave(void) {
+    static const uint8_t prior_name[20] = {
+        'A','B','C','D','E','F','G','H','I','J',
+        'K','L','M','N','O','P','Q','R','S','T'
+    };
+    static const uint8_t original_name[8] = {
+        'O','R','I','G','I','N','A','L'
+    };
+    zoo_io_handle out_handle;
+    int ret;
+
+    heap_used = 0;
+    output_size = 0;
+    memset(&state, 0, sizeof(state));
+    memset(output_data, 0, sizeof(output_data));
+
+    /* Match the isolated GameWorldSave .SAV setup in EDSAVE.PAS. */
+    zoo_world_create(&state);
+    zoo_board_create(&state);
+    state.world.board_count = 1;
+    state.world.info.current_board = 0;
+    state.world.board_external[1] = true;
+    ret = zoo_editor_set_world_name(&state, prior_name,
+            (int32_t) sizeof(prior_name));
+    if (ret != 0) return ret;
+    ret = zoo_editor_set_world_name(&state, original_name,
+            (int32_t) sizeof(original_name));
+    if (ret != 0) return ret;
+    state.world.info.is_save = true;
+    state.world.info.io_is_save_byte = 1;
+
+    out_handle = zoo_io_open_file_mem(output_data, FIXTURE_CAP, MODE_WRITE);
+    ret = zoo_world_save(&state, &out_handle);
+    if (ret != 0) return ret;
+    output_size = (size_t) out_handle.func_tell(&out_handle);
+    return 0;
+}
+
 static int signed_world_fields_match(const zoo_world_info *info, int16_t expected) {
     return info->ammo == expected
         && info->gems == expected
