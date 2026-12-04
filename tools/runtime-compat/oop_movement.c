@@ -9213,8 +9213,13 @@ static void reset_player_time_limit_state(int16_t time_limit_sec, int16_t health
 	state.d_video = &video;
 	state.func_draw_sidebar = test_sidebar_update;
 	state.func_random = test_zero_random;
+	/* This is an isolated BoardCreate fixture. Calling zoo_world_create here
+	   also serializes/reopens board 0, which needs the platform allocator and
+	   leaves sticky NOMEM in this freestanding WASM probe. */
+	state.terminal_error = 0;
+	state.error_value = 0;
 	state.game_state = GS_PLAY;
-	zoo_world_create(&state);
+	zoo_board_create(&state);
 	state.game_state = GS_PLAY;
 	state.board.tiles[30][12] = state.board.stats[0].under;
 	state.board.stats[0].x = 10;
@@ -9294,6 +9299,7 @@ static int check_player_time_limit_ticks(void) {
 	force_elapsed_for_tick_check = true;
 	integrated_fixed_clock_enabled = true;
 	reset_player_time_limit_state(11, 100);
+	if (state.terminal_error) return 7;
 	run_player_time_limit_tick(case_index++, 99);
 	run_player_time_limit_tick(case_index++, 100);
 	run_player_time_limit_tick(case_index++, 199);

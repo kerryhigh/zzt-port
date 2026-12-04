@@ -12,6 +12,9 @@ const
 var
 	output: text;
 	position: integer;
+	savedSelfStat, savedTargetStat: TStat;
+	scriptBytes: array[0..254] of byte;
+	i: integer;
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -25,11 +28,16 @@ begin
 	GetMem(Board.Stats[1].Data, Length(script));
 	Move(script[1], Board.Stats[1].Data^, Length(script));
 	Board.Stats[1].DataLen := Length(script);
+	savedSelfStat := Board.Stats[1];
 	position := 0;
 	OopExecute(1, position, 'Test');
 	Assign(output, 'BINDPROB.OUT');
 	Rewrite(output);
-	WriteLn(output, Board.Stats[1].Cycle, ' ', Board.Stats[1].DataLen, ' ', Board.Stats[1].DataPos);
+	Move(Board.Stats[1].Data^, scriptBytes[0], Board.Stats[1].DataLen);
+	Write(output, Board.Stats[1].Cycle, ' ', Board.Stats[1].DataLen, ' ', Board.Stats[1].DataPos,
+		' ', Ord(Board.Stats[1].Data = savedSelfStat.Data));
+	for i := 0 to Board.Stats[1].DataLen - 1 do Write(output, ' ', scriptBytes[i]);
+	WriteLn(output);
 	BoardCreate;
 	Board.StatCount := 3;
 	Board.Stats[1].X := 10;
@@ -44,9 +52,14 @@ begin
 	GetMem(Board.Stats[2].Data, Length(targetScript));
 	Move(targetScript[1], Board.Stats[2].Data^, Length(targetScript));
 	Board.Stats[2].DataLen := Length(targetScript);
+	savedTargetStat := Board.Stats[2];
 	Board.StatCount := 2;
 	position := 0;
 	OopExecute(1, position, 'Test');
-	WriteLn(output, Board.Stats[1].Cycle, ' ', Board.Stats[1].DataLen, ' ', Board.Stats[1].DataPos);
+	Move(Board.Stats[1].Data^, scriptBytes[0], Board.Stats[1].DataLen);
+	Write(output, Board.Stats[1].Cycle, ' ', Board.Stats[1].DataLen, ' ', Board.Stats[1].DataPos,
+		' ', Ord(Board.Stats[1].Data = savedTargetStat.Data));
+	for i := 0 to Board.Stats[1].DataLen - 1 do Write(output, ' ', scriptBytes[i]);
+	WriteLn(output);
 	Close(output);
 end.

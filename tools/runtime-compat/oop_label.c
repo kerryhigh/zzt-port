@@ -65,7 +65,7 @@ static int16_t oop_become_die_outputs[2 * 7];
 static int16_t oop_zap_restore_outputs[2 * (1 + 3 + sizeof(OOP_ZAP_RESTORE_SOURCE) - 1)];
 static uint8_t oop_any_outputs[(ZOO_MAX_ELEMENT + 1) * 2];
 static uint8_t oop_bind_selector_outputs[5 * 5];
-static uint8_t oop_bind_self_outputs[2 * 3];
+static uint8_t oop_bind_self_outputs[4 + 25 + 4 + 22];
 static int16_t oop_counter_outputs[24 * 3];
 static int16_t oop_char_outputs[8 * 4];
 static int16_t oop_put_outputs[8 * 10];
@@ -1000,7 +1000,7 @@ int32_t run_oop_bind_self_checks(void) {
 	static char target_source[] = "@TARGET\r#CYCLE 9\r#END\r";
 	static char alias_source[] = "#BIND TARGET\r#CYCLE 5\r#END\r";
 	static char alias_target_source[] = "@TARGET\r#CYCLE 9\r#END\r";
-	int16_t position;
+	int16_t position, i;
 	uint8_t *output = oop_bind_self_outputs;
 
 	memset(&test_state, 0, sizeof(test_state));
@@ -1018,6 +1018,8 @@ int32_t run_oop_bind_self_checks(void) {
 	output[0] = (uint8_t) test_state.board.stats[1].cycle;
 	output[1] = (uint8_t) test_state.board.stats[1].data_len;
 	output[2] = (uint8_t) test_state.board.stats[1].data_pos;
+	output[3] = (uint8_t) (test_state.board.stats[1].data == source);
+	for (i = 0; i < test_state.board.stats[1].data_len; i++) output[4 + i] = (uint8_t) test_state.board.stats[1].data[i];
 	if (test_state.board.stats[1].data != source) return 1;
 	if (test_state.board.stats[1].data_len != (int16_t) (sizeof(source) - 1)) return 2;
 	if (test_state.board.stats[1].cycle != 7) return 3;
@@ -1039,10 +1041,12 @@ int32_t run_oop_bind_self_checks(void) {
 	oop_tracked_free_count = 0;
 	zoo_oop_execute(&test_state, 1, &position, "Test");
 	oop_tracked_free_data = NULL;
-	output = &oop_bind_self_outputs[3];
+	output = &oop_bind_self_outputs[4 + 25];
 	output[0] = (uint8_t) test_state.board.stats[1].cycle;
 	output[1] = (uint8_t) test_state.board.stats[1].data_len;
 	output[2] = (uint8_t) test_state.board.stats[1].data_pos;
+	output[3] = (uint8_t) (test_state.board.stats[1].data == target_source);
+	for (i = 0; i < test_state.board.stats[1].data_len; i++) output[4 + i] = (uint8_t) test_state.board.stats[1].data[i];
 	if (test_state.board.stats[1].data != target_source) return 5;
 	if (test_state.board.stats[1].data_len != (int16_t) (sizeof(target_source) - 1)) return 6;
 	if (test_state.board.stats[1].cycle != 9) return 7;

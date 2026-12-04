@@ -5546,6 +5546,30 @@ foreach ($probe in $probeFiles) {
         } else {
             Invoke-DosboxSession "$sessionPrefix-RUN" @("BIN\$($probe.Program).EXE") 'max'
         }
+        if ($probe.Program -eq 'BINDPROB') {
+            $bindSelfOutput = Join-Path $stageRoot 'BINDPROB.OUT'
+            if (-not (Test-Path -LiteralPath $bindSelfOutput -PathType Leaf)) {
+                throw 'Direct Pascal #BIND SELF probe did not write BINDPROB.OUT in its first fresh session.'
+            }
+            $firstBindSelfCapture = [IO.File]::ReadAllBytes($bindSelfOutput)
+            Remove-Item -LiteralPath $bindSelfOutput -Force
+            Invoke-DosboxSession 'BINDPROB-RUN-REPEAT' @("BIN\$($probe.Program).EXE") 'max'
+            if (-not (Test-Path -LiteralPath $bindSelfOutput -PathType Leaf)) {
+                throw 'Direct Pascal #BIND SELF probe did not write BINDPROB.OUT in its repeated fresh session.'
+            }
+            $secondBindSelfCapture = [IO.File]::ReadAllBytes($bindSelfOutput)
+            if ([Convert]::ToBase64String($firstBindSelfCapture) -ne
+                [Convert]::ToBase64String($secondBindSelfCapture)) {
+                throw 'Direct Pascal #BIND SELF alias and visible script bytes differed across two fresh DOSBox-X sessions.'
+            }
+            $pinnedBindSelfOutput = Join-Path $PSScriptRoot 'oracle-outputs\BINDPROB.OUT'
+            if (-not (Test-Path -LiteralPath $pinnedBindSelfOutput -PathType Leaf) -or
+                [Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedBindSelfOutput)) -ne
+                [Convert]::ToBase64String($secondBindSelfCapture)) {
+                throw 'Direct Pascal #BIND SELF alias and script-byte capture differs from the pinned oracle output.'
+            }
+            Write-Host 'Direct Pascal #BIND SELF logical alias and script-byte capture repeated identically in two fresh DOSBox-X sessions.'
+        }
     } else {
         Invoke-DosboxSession $baseName @($compile, "BIN\$($probe.Program).EXE") '3000'
     }
@@ -7566,7 +7590,10 @@ $expectedOutputs = [ordered]@{
         'shot-player-enemy result 1 stats 2 target 4 127 health 90 sound 4 8 16 1 32 1 19 1 35 1',
         'shot-player-energized result 0 stats 1 target 4 31 health 100 sound -1 0'
     )
-    'BINDPROB.OUT' = @('7 25 0', '9 22 0')
+    'BINDPROB.OUT' = @(
+        '7 25 0 1 35 66 73 78 68 32 83 69 76 70 13 35 67 89 67 76 69 32 55 13 35 69 78 68 13',
+        '9 22 0 1 64 84 65 82 71 69 84 13 35 67 89 67 76 69 32 57 13 35 69 78 68 13'
+    )
     'BINDALIA.OUT' = @('before', 'returned 9 22 0 27', 'follower 5', 'follower 5')
     'SIZSML.OUT' = @('SML 14 1 0 0 88 35')
     'SIZMED.OUT' = @('MED 27 1 0 0 88 35')
