@@ -713,6 +713,14 @@ def main() -> None:
             "source_revision": editor_board_info_overflow.get("source_revision"),
         }
 
+    editor_append_title_retry = runner.get("e2_09_editor_append_title_retry", {})
+    if editor_append_title_retry and editor_append_title_retry.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": editor_append_title_retry.get("date"),
+            "routine": "EditorAppendBoard empty-title retry through the original repeat loop (focused D/DP)",
+            "source_revision": editor_append_title_retry.get("source_revision"),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
@@ -981,6 +989,17 @@ def main() -> None:
                 f"- The full reused-stage runner passed with {overflow_route.get('full_runner_direct_pascal_sessions', 'not recorded')} direct Pascal sessions, {overflow_route.get('full_runner_configured_differentials_passed', 'not recorded')}/{overflow_route.get('full_runner_configured_differentials_passed', 0) + overflow_route.get('full_runner_configured_differentials_failed', 0)} configured comparisons, {overflow_route.get('integrated_fixtures_completed', 'not recorded')}/10 existing fixtures ({overflow_route.get('integrated_checkpoint_total', 'not recorded')} checkpoints / {overflow_route.get('integrated_state_field_total', 'not recorded')} fields / {overflow_route.get('integrated_logical_cycle_total', 'not recorded')} cycles), and {overflow_route.get('unexplained_mismatches', 'not recorded')} unexplained comparable mismatches. Malformed `Val` strings and broader editor integration remain open; AC002 stays partial, with no acceptance, integrated-fixture, clean-suite, or blocker closure credit.",
                 f"- Pinned raw DOS capture: {overflow_route.get('oracle_output_size_bytes', 'not recorded')} bytes, SHA-256 `{overflow_route.get('oracle_output_sha256', 'not recorded')}`. Evidence: [`{overflow_route.get('evidence', 'evidence path not recorded')}`]({overflow_route.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-integer-wrap.md')}).",
             ])
+    editor_append_title_retry = runner.get("e2_09_editor_append_title_retry", {})
+    if editor_append_title_retry:
+        lines.extend([
+            "",
+            "### Supplemental E2-09 EditorAppendBoard empty-title retry",
+            "",
+            f"- Direct compiled-Pascal capture repeated identically in {editor_append_title_retry.get('direct_pascal_sessions_passed', 'not recorded')}/{editor_append_title_retry.get('direct_pascal_sessions', 'not recorded')} fresh Turbo Pascal/DOSBox-X sessions; {editor_append_title_retry.get('direct_differential_comparisons_passed', 'not recorded')}/{editor_append_title_retry.get('direct_differential_comparisons', 'not recorded')} focused comparisons matched the final append state ({editor_append_title_retry.get('fields_matched', 'not recorded')}/{editor_append_title_retry.get('fields_total', 'not recorded')} fields per comparison). Runtime, allocator-history, and serializer suites passed {editor_append_title_retry.get('focused_suite_runs_passed', 'not recorded')}/{editor_append_title_retry.get('focused_suite_runs', 'not recorded')} focused runs.",
+            f"- Both direct captures are {editor_append_title_retry.get('oracle_output', {}).get('raw_dos_bytes', 'not recorded')} bytes with SHA-256 `{editor_append_title_retry.get('oracle_output', {}).get('raw_dos_sha256', 'not recorded')}`; the checked-in LF-normalized pin is {editor_append_title_retry.get('oracle_output', {}).get('normalized_bytes', 'not recorded')} bytes with SHA-256 `{editor_append_title_retry.get('oracle_output', {}).get('normalized_sha256', 'not recorded')}`. The staging hook supplies an empty title once and `NEW` next while the original Pascal repeat loop runs unchanged; the sentinel intervention and prompt-UI limitation are documented in the evidence.",
+            f"- E2-09-AC002 remains partial. This verifies one retry route only and adds no acceptance-case completion, integrated-fixture, full-runner, clean-suite, or blocker-closure credit. Other allocator histories and production allocation-failure behavior remain open. Evidence: [`{editor_append_title_retry.get('evidence', 'evidence path not recorded')}`]({editor_append_title_retry.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-append-title-retry.md')}).",
+            f"- Tested source `{editor_append_title_retry.get('source_revision', 'not recorded')}` (tree `{editor_append_title_retry.get('source_tree_sha', 'not recorded')}`); published checkpoint [`{editor_append_title_retry.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{editor_append_title_retry.get('published_source_commit', 'not recorded')}).",
+        ])
     editor_stat_board = runner.get("e2_09_editor_stat_board", {})
     if editor_stat_board:
         lines.extend([
