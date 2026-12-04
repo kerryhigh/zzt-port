@@ -70,10 +70,30 @@ begin
 	EditorSaveProbeMode := 2;
 	EditorSaveProbeSaveCalls := 0;
 	EditorSaveProbeWorldSaveCalls := 0;
-	GameWorldSave('Save game:', SavedGameFileName, '.SAV');
 	Assign(saveOutput, 'SAVEGAME.OUT');
 	Rewrite(saveOutput);
-	WriteLn(saveOutput, SavedGameFileName, ' ', World.Info.Name, ' ',
+	GameWorldSave('Save game:', SavedGameFileName, '.SAV');
+	WriteLn(saveOutput, 'ACCEPT ', SavedGameFileName, ' ', World.Info.Name, ' ',
+		Ord(World.Info.IsSave), ' ', EditorSaveProbeSaveCalls, ' ',
+		EditorSaveProbeWorldSaveCalls);
+
+	{ An accepted but empty name and Escape both leave the existing save name
+	  untouched and must not enter WorldSave. }
+	SavedGameFileName := 'EMPTY';
+	EditorSaveProbeMode := 5;
+	EditorSaveProbeSaveCalls := 0;
+	EditorSaveProbeWorldSaveCalls := 0;
+	GameWorldSave('Save game:', SavedGameFileName, '.SAV');
+	WriteLn(saveOutput, 'EMPTY ', SavedGameFileName, ' ', World.Info.Name, ' ',
+		Ord(World.Info.IsSave), ' ', EditorSaveProbeSaveCalls, ' ',
+		EditorSaveProbeWorldSaveCalls);
+
+	SavedGameFileName := 'CANCEL';
+	EditorSaveProbeMode := 0;
+	EditorSaveProbeSaveCalls := 0;
+	EditorSaveProbeWorldSaveCalls := 0;
+	GameWorldSave('Save game:', SavedGameFileName, '.SAV');
+	WriteLn(saveOutput, 'ESCAPE ', SavedGameFileName, ' ', World.Info.Name, ' ',
 		Ord(World.Info.IsSave), ' ', EditorSaveProbeSaveCalls, ' ',
 		EditorSaveProbeWorldSaveCalls);
 	Close(saveOutput);

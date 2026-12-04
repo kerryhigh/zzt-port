@@ -1,31 +1,34 @@
-# E2-03 in-game `.SAV` save route
+# E2-03 — `GameWorldSave` `.SAV` filename outcomes
 
 Date: 2026-12-04  
-Evidence class: **D + DP**, with the prompt intervention described below  
+Evidence class: **D + DP + P**  
 Acceptance cases: E2-03-AC001 and E2-03-AC004 remain **partial**
 
-## Direct compiled-Pascal route
+## Direct compiled-Pascal routes
 
-`EDSAVE.PAS` calls the reconstructed `GameWorldSave('Save game:', SavedGameFileName, '.SAV')` routine with `IsSave=true` and an initial filename of `OLDNAME`. The staged `SidebarPromptString` supplies the accepted filename `SAVED`; the original `GameWorldSave` and `WorldSave` bodies run. The captured state is `SAVED ORIGINAL 1 1 1`: the name changed to `SAVED`, the world title stayed `ORIGINAL`, save mode stayed true, and each original save routine was entered once.
+`EDSAVE.PAS` calls the original `GameWorldSave('Save game:', SavedGameFileName, '.SAV')` and `WorldSave` routines with three deterministic prompt outcomes:
 
-The Pascal source was copied into the verification staging area. The only behavior hook for this route supplies deterministic prompt text; call counters and output capture are instrumentation. No Pascal save or gameplay semantics were changed. Two fresh DOSBox-X sessions produced identical `.SAV` bytes and identical state output.
+| Prompt outcome | Captured state | File operation |
+|---|---|---|
+| Accepted filename `SAVED` | `ACCEPT SAVED ORIGINAL 1 1 1` | Creates the pinned 835-byte `SAVED.SAV` |
+| Accepted empty filename | `EMPTY EMPTY ORIGINAL 1 1 0` | Does not create `EMPTY.SAV` |
+| Escape from filename prompt | `ESCAPE CANCEL ORIGINAL 1 1 0` | Does not create `CANCEL.SAV` |
 
-The reference source is the checked-in reconstructed Pascal baseline. `GAME.PAS` SHA-256 is `38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596`, as recorded in [`reference_source_hashes.sha256`](../reference_source_hashes.sha256).
+The three rows and the accepted `.SAV` bytes repeated identically in two fresh DOSBox-X sessions. The staged `SidebarPromptString` supplies only the deterministic prompt result; call counters and output capture are instrumentation. The original `GameWorldSave` and `WorldSave` bodies run unchanged. The reconstructed `GAME.PAS` SHA-256 remains `38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596`, as recorded in [`reference_source_hashes.sha256`](../reference_source_hashes.sha256).
 
-- Saved-game file: 835 bytes, SHA-256 `B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192`.
-- State output: `SAVED ORIGINAL 1 1 1`, SHA-256 `1050106E607F6F2F3201AEBBD2C184A4E4AACBA1CCB225877284702714B6D437`.
-- The raw `.SAV` capture is pinned at [`EDSAVESAV.SAV`](../../pascal-compat/oracle-outputs/EDSAVESAV.SAV), and the verifier now rejects a changed direct-Pascal output.
+- Pinned route output: [`EDSAVEPATHS.OUT`](../../pascal-compat/oracle-outputs/EDSAVEPATHS.OUT), SHA-256 `7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15`.
+- Accepted saved-game file: [`EDSAVESAV.SAV`](../../pascal-compat/oracle-outputs/EDSAVESAV.SAV), 835 bytes, SHA-256 `B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192`.
 
-## Production comparison
+## Production differential and defect fixed
 
-The production serializer harness builds the corresponding world through shared LibZoo APIs and writes it with `zoo_world_save`. The comparison matched **835/835 bytes**. The test setup preserves the same Pascal short-string assignment history: an initial 20-character title is assigned before the shorter `ORIGINAL` title, retaining the original stale tail. An early harness comparison differed at byte 38 because that setup history was missing; correcting the fixture made the direct comparison pass without changing oracle bytes or engine behavior.
+`tools/runtime-compat/ui_save_callback.c` includes the production `zoo_ui.c` and calls its actual `zoo_ui_save_world_cb`. The accepted `SAVED` route opens `SAVED.SAV` for writing, calls shared `zoo_world_save` once, and closes the handle once. The empty accepted name and rejected Escape route perform no open, save, or close. The JavaScript comparator checks these three production outcomes against the pinned direct-Pascal route output.
 
-The focused `tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly` run exited 0. Its production runtime suite and standalone serializer compatibility suite also exited 0. This is one save route, not full lifecycle coverage or E2-11 clean-suite credit.
+The regression first exposed a discrepancy: production treated an accepted empty name as `.SAV` and entered the serializer, while Pascal leaves the saved filename unchanged and does not call `WorldSave`. `zoo_ui_save_world_cb` now returns for an empty name, matching the original guard. The focused runtime differential and the existing 835/835-byte accepted-save comparison pass.
 
-## Toolchain and limits
+## Verification and limits
 
-- Borland Turbo Pascal 5.5 (`TPC.EXE` and `TURBO.TPL`, external and not redistributed).
-- DOSBox-X 2022.09.0; two fresh direct-Pascal sessions.
-- Node.js v22.19.0 and Python 3.13.7.
-- The in-game filename prompt is controlled. This route does not verify the title-screen save/restore menu, surrounding gameplay timing, cancellation, or file-system failure branches.
-- It adds no acceptance ID, integrated replay fixture, clean E2-11 run, or blocker closure. E2-03-AC001 and E2-03-AC004 remain partial.
+- Direct Pascal command: `tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\DOSBox-X\dosbox-x.exe`; exit code 0, two fresh sessions.
+- Shared runtime command: `tools/runtime-compat/verify.ps1`; exit code 0, including the Pascal/production save-callback differential.
+- Toolchain: Borland Turbo Pascal 5.5 and DOSBox-X 2022.09.0 (external); Node.js v22.19.0; Python 3.13.7; Android NDK version read from `app/build.gradle`. No proprietary toolchain binary is included.
+- The prompt result is controlled. This direct `GameWorldSave` probe does not enter through `ElementPlayerTick` or `GamePlayLoop`; title-screen restore, filesystem error routes, and the broader save/return transition matrix remain open.
+- No acceptance ID, integrated replay fixture, E2-11 clean-suite credit, or blocker closure was added. E2-03-AC001 and AC004 remain partial.

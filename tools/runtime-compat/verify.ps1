@@ -39,6 +39,7 @@ $boardShootWasm = Join-Path $buildDir 'board_shoot.wasm'
 $oopMovementWasm = Join-Path $buildDir 'oop_movement.wasm'
 $integratedGameplayWasm = Join-Path $buildDir 'integrated_gameplay.wasm'
 $boardEdgeWasm = Join-Path $buildDir 'board_edge.wasm'
+$uiSaveCallbackWasm = Join-Path $buildDir 'ui_save_callback.wasm'
 $boardEdgeFunction = Join-Path $buildDir 'board_edge_production.inc'
 $editorFloodWasm = Join-Path $buildDir 'editor_flood_fill.wasm'
 $boardCloseOomWasm = Join-Path $buildDir 'board_close_oom.wasm'
@@ -614,6 +615,22 @@ $boardEdgeArgs = @(
 if ($LASTEXITCODE -ne 0) { throw "Board-edge production function extraction failed with exit code $LASTEXITCODE." }
 & $clang @boardEdgeArgs
 if ($LASTEXITCODE -ne 0) { throw "Board-edge compatibility harness compilation failed with exit code $LASTEXITCODE." }
+$uiSaveCallbackArgs = @(
+    '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+    '-ffunction-sections', '-fdata-sections',
+    '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
+    '-I', (Join-Path $repoRoot 'third_party\libzoo\src\ui'),
+    '-Wl,--no-entry', '-Wl,--export=run_ui_save_callback_checks',
+    '-Wl,--export=ui_save_callback_output_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
+    '-Wl,--allow-undefined', '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216',
+    '-Wl,-z,stack-size=1048576',
+    (Join-Path $PSScriptRoot 'ui_save_callback.c'), '-o', $uiSaveCallbackWasm
+)
+& $clang @uiSaveCallbackArgs
+if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo save-callback harness compilation failed with exit code $LASTEXITCODE." }
 & $python.Source $transporterExtractor `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_elements.c') `
     $transporterMoveFunction $transporterTouchFunction
@@ -784,6 +801,9 @@ if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill self-check fai
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo BoardClose OOM regression failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'window-file-smoke.js') $windowFileWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo window-file self-check failed with exit code $LASTEXITCODE." }
+& $node.Source (Join-Path $PSScriptRoot 'ui-save-callback-smoke.js') $uiSaveCallbackWasm `
+    (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDSAVEPATHS.OUT')
+if ($LASTEXITCODE -ne 0) { throw "Pascal/production save-callback differential failed with exit code $LASTEXITCODE." }
 $editorBoardInfoOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBINFO.OUT'
 $editorBoardTimeOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBTIME.OUT'
 $editorBoardNeighborsOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBNEI.OUT'

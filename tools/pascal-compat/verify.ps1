@@ -1252,6 +1252,8 @@ end;
         $firstSavedWorldPath = Join-Path $stageRoot 'EDSAVESAV.FIRST.ZZT'
         $finalSavedWorldPath = Join-Path $stageRoot 'EDSAVESAV.ZZT'
         $savedGamePath = Join-Path $saveStageRoot 'SAVED.SAV'
+        $emptySavedGamePath = Join-Path $saveStageRoot 'EMPTY.SAV'
+        $cancelledSavedGamePath = Join-Path $saveStageRoot 'CANCEL.SAV'
         $firstSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.FIRST.SAV'
         $finalSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.SAV'
         $saveGameOutputPath = Join-Path $saveStageRoot 'SAVEGAME.OUT'
@@ -1261,6 +1263,8 @@ end;
             Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $savedWorldPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $savedGamePath -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $emptySavedGamePath -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $cancelledSavedGamePath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $saveGameOutputPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $probeExe -Force -ErrorAction SilentlyContinue
             Write-Host "Compiling and running direct Turbo Pascal EditorAskSaveChanged probe: $sessionName"
@@ -1284,8 +1288,17 @@ end;
                 throw "Original GameWorldSave did not produce the accepted-mode SAVED.SAV file. See $saveStageRoot\EDSAVE.LOG."
             }
             $saveGameRows = [IO.File]::ReadAllLines($saveGameOutputPath)
-            if ($saveGameRows.Count -ne 1 -or $saveGameRows[0] -cne 'SAVED ORIGINAL 1 1 1') {
+            $expectedSaveGameRows = @(
+                'ACCEPT SAVED ORIGINAL 1 1 1',
+                'EMPTY EMPTY ORIGINAL 1 1 0',
+                'ESCAPE CANCEL ORIGINAL 1 1 0'
+            )
+            if ($saveGameRows.Count -ne $expectedSaveGameRows.Count -or
+                -not [Linq.Enumerable]::SequenceEqual([string[]]$saveGameRows, [string[]]$expectedSaveGameRows)) {
                 throw "Unexpected original GameWorldSave .SAV result: $([string]::Join('; ', $saveGameRows))"
+            }
+            if ((Test-Path -LiteralPath $emptySavedGamePath) -or (Test-Path -LiteralPath $cancelledSavedGamePath)) {
+                throw 'Original GameWorldSave created an .SAV file for an empty name or an Escape cancellation.'
             }
             if ($sessionName -eq 'EDSAVEA') {
                 Copy-Item -LiteralPath $probeOutput -Destination $firstOutput -Force
@@ -1334,6 +1347,15 @@ end;
         $expectedGameSave = [IO.File]::ReadAllBytes($pinnedGameSave)
         if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$actualGameSave, [byte[]]$expectedGameSave)) {
             throw 'Direct Pascal GameWorldSave .SAV bytes differ from the pinned oracle capture.'
+        }
+        $pinnedSavePaths = Join-Path $PSScriptRoot 'oracle-outputs\EDSAVEPATHS.OUT'
+        if (-not (Test-Path -LiteralPath $pinnedSavePaths -PathType Leaf)) {
+            throw "Pinned direct-Pascal GameWorldSave route output is missing: $pinnedSavePaths"
+        }
+        $actualSavePathsText = [IO.File]::ReadAllText($saveGameOutputPath) -replace "`r`n", "`n"
+        $pinnedSavePathsText = [IO.File]::ReadAllText($pinnedSavePaths) -replace "`r`n", "`n"
+        if ($actualSavePathsText -cne $pinnedSavePathsText) {
+            throw 'Direct Pascal GameWorldSave accepted/empty/Escape route output differs from the pinned oracle capture.'
         }
         Copy-Item -LiteralPath $probeOutput -Destination (Join-Path $stageRoot 'EDSAVE.OUT') -Force
         Copy-Item -LiteralPath $savedWorldPath -Destination $finalSavedWorldPath -Force

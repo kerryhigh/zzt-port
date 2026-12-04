@@ -67,7 +67,7 @@ static zoo_tick_retval zoo_ui_save_world_cb(zoo_ui_state *state, const char *fil
 	zoo_io_handle h;
 	int ret;
 
-	if (!accepted) return EXIT;
+	if (!accepted || filename[0] == '\0') return EXIT;
 
 	strncpy(full_filename, filename, ZOO_PATH_MAX);
 	strncat(full_filename, ".SAV", ZOO_PATH_MAX);
