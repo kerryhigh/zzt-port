@@ -36,6 +36,10 @@ For malformed headers, this comparison establishes the same load success/refusal
 
 The seventh consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **1,703,680** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. Source and harness revision: `fe74d2dea834b9871edbc2a466c6d418fb7cfa78`.
 
+## Shard 8: prefixes 3584-4095
+
+The eighth consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **1,965,824** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. Source and harness revision: `1ef1f14fb4c8670d88b93d5f56d34ab606f2f156`; the production harness was rebuilt from that checkout before comparison.
+
 ## Oracle and environment controls
 
 The only oracle source intervention was the existing staged `GAME.PAS` DisplayIOError acknowledgement hook, which lets unattended malformed-file probes return. `WorldLoad`, `WorldUnload`, `BlockRead`, and serialization semantics were compiled from the untouched reconstructed source. The probe seeded the eight `Board.Stats[0]` fields left uninitialized by `BoardCreate` to match the production harness's controlled allocation. Numeric pointers and out-of-record allocator contents are not compared.
@@ -53,4 +57,4 @@ python tools\compatibility\generate_progress.py
 
 ## Remaining work
 
-The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first seven shards verify **3,584/26,465**; **22,881** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
+The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first eight shards verify **4,096/26,465**; **22,369** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
