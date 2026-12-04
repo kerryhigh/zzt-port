@@ -1963,7 +1963,7 @@ end;
 
 if ($EditorAppendOnly) {
     # Preserve EditorAppendBoard and the real EditorLoop branch. The staged copy
-    # supplies the title prompt result and exits after the original call returns.
+    # supplies an empty title, then a nonempty title, and exits after the call.
     $stagedEditorPath = Join-Path $stageSource 'EDITOR.PAS'
     $stagedEditor = [IO.File]::ReadAllText($stagedEditorPath)
     $promptAnchor = "PopupPromptString('Room'#39's Title:', Board.Name);"
@@ -1974,7 +1974,19 @@ if ($EditorAppendOnly) {
     if (-not [regex]::IsMatch($stagedEditor, $appendBranchPattern)) {
         throw 'Could not locate the EditorLoop automatic append branch.'
     }
-    $stagedEditor = $stagedEditor.Replace($promptAnchor, "Board.Name := 'NEW';")
+    # Model an empty prompt result followed by the first nonempty title while
+    # retaining EditorAppendBoard's original repeat loop. BoardCreate sets the
+    # time limit to zero; use it as a temporary call sentinel and restore it.
+    $appendPromptReplacement = @(
+        'if Board.Info.TimeLimitSec = 0 then begin',
+        '    Board.Info.TimeLimitSec := 1;',
+        "    Board.Name := '';",
+        'end else begin',
+        '    Board.Info.TimeLimitSec := 0;',
+        "    Board.Name := 'NEW';",
+        'end;'
+    ) -join "`r`n"
+    $stagedEditor = $stagedEditor.Replace($promptAnchor, $appendPromptReplacement)
     $replacement = "`t`tif World.BoardCount = 0 then begin`r`n`t`t`tEditorAppendBoard;`r`n`t`t`tExit;`r`n`t`tend;"
     $stagedEditor = [regex]::Replace($stagedEditor, $appendBranchPattern, $replacement, 1)
     [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
