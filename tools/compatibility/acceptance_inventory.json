@@ -2147,7 +2147,7 @@
       "kind": "acceptance_requirement",
       "requirement": "Retain existing direct parser counts and edge tests; add missing command branches, not redundant copies of passing probes.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:178",
-      "status": "partial",
+      "status": "complete",
       "evidence_class": "S+D+DP",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_parse_direction",
@@ -2164,7 +2164,11 @@
         "tools/pascal-compat/OOPPUSH.PAS",
         "tools/pascal-compat/compare-oop-put-push.js",
         "tools/pascal-compat/OOPBUL.PAS",
-        "tools/pascal-compat/compare-oop-shoot-projectile.js"
+        "tools/pascal-compat/compare-oop-shoot-projectile.js",
+        "tools/pascal-compat/OOPPARSE.PAS",
+        "tools/pascal-compat/compare-oop-parser.js",
+        "tools/compatibility/audit_oop_dispatch_inventory.py (rerun 2026-12-04; 178/178 executable branch routes with D+DP)",
+        "tools/compatibility/evidence/2026-12-04-e2-05-ac003-branch-coverage-adjudication.md"
       ],
       "oracle_output": {
         "path": "build/pascal-compat-verification/OOPRND.OUT",
@@ -2175,9 +2179,25 @@
         "direct_put_push_cases": 2,
         "direct_put_push_fields_matched": 142,
         "direct_shoot_projectile_cases": 4,
-        "direct_shoot_projectile_fields_matched": 248
+        "direct_shoot_projectile_fields_matched": 248,
+        "OopReadWord_inputs": 775,
+        "OopReadValue_inputs": 524,
+        "OopReadLineToEnd_inputs": 1538,
+        "OOP_branch_records": 185,
+        "executable_OOP_branch_rows_with_D_DP": "178/178",
+        "explicit_non_executable_comment_string_exclusions": 7,
+        "unclassified_executable_rows": 0,
+        "source_inventory": "tools/compatibility/acceptance_inventory.json::source_inventory.pascal_branch_sites",
+        "parser_evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser-branch-map.md",
+        "branch_evidence": [
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-branch-coverage-gate.md",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+        ],
+        "current_inventory_audit": "PASS; exit 0; 2026-12-04"
       },
-      "verification_result": "Partial. The 775 word, 524 value, and 1,538 line parser comparisons remain; direct coverage was added only for previously missing routes. All 178 executable OOP branch sites now have D+DP route mappings, but broader parser interactions and state matrices remain under AC002. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding. Supplemental direct `#SHOOT` state evidence now runs four compiled-Pascal cases through real production BoardShoot: Empty, Water, Solid, and Breakable, with 248/248 cursor, tile, stat, sound-queue, and draw-count fields matched. The complete command matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md.",
+      "verification_result": "Complete 2026-12-04 by adjudication against the frozen case scope and existing direct evidence; no new oracle session or differential was added. The established OopReadWord, OopReadValue, and OopReadLineToEnd matrices match 775/775, 524/524, and 1,538/1,538 inputs. The current checked-in source inventory contains 178 executable OOP branch rows, each with D+DP evidence, fixture, oracle output, and evidence mapping; seven comment/string rows are explicitly non-executable. The current `python tools/compatibility/audit_oop_dispatch_inventory.py` run passes. This satisfies AC003's parser-count and missing-branch scope. The combined parser/state, lock, recursion, termination, malformed-input, RNG/sound, and interaction matrix remains under partial AC002; E2-05 remains open and no blocker closes.",
       "required_evidence_classes": [
         "D",
         "DP"

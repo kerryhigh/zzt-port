@@ -17,7 +17,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | E2-02 | partial | 1/6 | 5 | 0 | 16.7% |
 | E2-03 | partial | 2/4 | 2 | 0 | 50.0% |
 | E2-04 | partial | 0/5 | 3 | 2 | 0.0% |
-| E2-05 | partial | 3/5 | 2 | 0 | 60.0% |
+| E2-05 | partial | 4/5 | 1 | 0 | 80.0% |
 | E2-06 | partial | 0/5 | 4 | 1 | 0.0% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
 | E2-08 | partial | 2/5 | 2 | 1 | 40.0% |
@@ -29,7 +29,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **20**; partial: **24**; pending: **11**; failing: **0**.
+- Passing/complete: **21**; partial: **23**; pending: **11**; failing: **0**.
 - Required evidence classes mapped: **55/55**; D: 43, S: 16, P: 12, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **11**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC004, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
@@ -605,7 +605,6 @@ Total unclassified source inventory entries: **724**; explicitly excluded: **104
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-04: EditorAppendBoard empty-title retry now has repeatable direct compiled-Pascal and shared-engine evidence: two fresh sessions repeat the 67-byte output, two comparisons match 28/28 fields each, and runtime, allocator-history, and serializer checks pass twice. The original Pascal retry loop is unchanged; the prompt hook and its TimeLimitSec sentinel are staging-only. E2-09-AC002 remains partial; no new acceptance, integrated fixture, full-runner, clean-suite, or blocker closure credit. [evidence](tools/compatibility/evidence/2026-12-04-e2-09-editor-append-title-retry.md)
 - 2026-12-04: E2-02-AC006: two fresh compiled-Pascal sessions halted with runtime error 203 after the 67-byte EditorAppend capture and left the 1,154-byte destination unchanged; two production allocator-injection suites returned ZOO_ERROR_NOMEM and wrote zero bytes. This confirms one explained D/P failure-contract discrepancy; the shared terminal outcome remains open. E2-02 stays partial; no DP, E2-10, E2-11, or blocker-closure credit. [evidence](tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md)
 - 2026-12-04: E2-02-AC006 is complete: two fresh compiled-Pascal sessions repeat runtime error 203 and preserve the destination; two production runtime-suite runs prove the shared terminal latch blocks repeated save, world play, tick advancement, and game start. No post-halt DP or E2-10/E2-11 credit is claimed; E2-02 remains open. Android Gradle 8.11.1 / NDK 27.2.12479018 assembleDebug passed for arm64-v8a and x86_64; the Windows x64 build and its three CTests passed at this implementation checkpoint. [evidence](tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md)
 - 2026-12-04: E2-06 TextWindowOpenFile missing-file comparison now includes Pascal IOResult: D 4/4 fresh sessions, DP 1/1 comparator, and P 1/1 runtime suite passed. Both Pascal captures report zero lines and 103; production matches both, and the next production IOResult read clears to zero. The 10 populated-file routes, 15 line records, and 11 normalized paths still match. This resolves the comparison gap only; E2-06-AC002 remains partial, with no clean-suite or integrated-fixture credit. [evidence](tools/compatibility/evidence/2026-12-04-e2-06-text-window-missing-ioresult.md)
@@ -613,6 +612,7 @@ Total unclassified source inventory entries: **724**; explicitly excluded: **104
 - 2026-12-04: E2-06 #BIND SELF now captures logical alias identity and every byte visible through the self/cross-bound script pointers: 2 fresh direct Pascal captures repeat, and 55/55 D/DP fields match. The full regression rerun passed 178 Pascal sessions, 89/89 configured comparisons, runtime exit 0, all ten existing integrated fixtures, and zero unexplained mismatches. E2-06-AC003 remains partial; no acceptance case or blocker closed. [evidence](tools/compatibility/evidence/2026-12-04-e2-06-oop-bind-self-alias-bytes.md)
 - 2026-12-04: E2-06 BIND selector tests now compare selected target, all three stat DataLen/DataPos pairs, pairwise logical aliases, and all visible bytes: 2/2 fresh Pascal captures repeat, both DP comparisons pass 555/555 fields, and the production runtime suite exits 0. AC001-AC004 remain partial; no acceptance case, integrated fixture, clean-suite, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-04-e2-06-bind-selector-alias.md)
 - 2026-12-04: E2-03: two fresh compiled-Pascal sessions pinned accepted SAVED, accepted-empty, and Escape outcomes. The actual production zoo_ui_save_world prompt/input/callback path matches 3/3 outcomes; accepted SAV separately matches 835/835 bytes. Three full runtime-suite reruns passed and the serializer suite passed once. One pre-test harness compile setup error (missing strcpy declaration) was fixed; it produced no compatibility result. AC001 and AC004 remain partial; no integrated fixture, clean-suite, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md)
+- 2026-12-04: Closed the finite E2-05-AC003 parser/branch requirement by reusing its direct Pascal/production evidence: parser matrices 775/775, 524/524, 1,538/1,538; all 178 executable OOP branch rows have D+DP routes. The frozen inventory audit passed again (exit 0). No new oracle session, comparison, acceptance ID, or fixture; AC002 and E2-05 remain partial. [evidence](tools/compatibility/evidence/2026-12-04-e2-05-ac003-branch-coverage-adjudication.md)
 
 ## Latest E2-04 focused follow-ups
 

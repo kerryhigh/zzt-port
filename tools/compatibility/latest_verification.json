@@ -26048,6 +26048,18 @@
           "resolution": "added the declaration; three complete runtime-suite reruns passed",
           "compatibility_differential_run": false
         }
+      },
+      {
+        "id": "2026-12-04-e2-05-ac003-branch-coverage-adjudication",
+        "date": "2026-12-04",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC003",
+        "acceptance_case_status": "complete",
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-05-ac003-branch-coverage-adjudication.md",
+        "direct_pascal_sessions_added": 0,
+        "direct_differential_comparisons_added": 0,
+        "release_blocker_closed": false,
+        "summary": "Closed the finite E2-05-AC003 parser/branch requirement by reusing its direct Pascal/production evidence: parser matrices 775/775, 524/524, 1,538/1,538; all 178 executable OOP branch rows have D+DP routes. The frozen inventory audit passed again (exit 0). No new oracle session, comparison, acceptance ID, or fixture; AC002 and E2-05 remain partial."
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -28286,8 +28298,8 @@
       "total_rows": 185,
       "executable_rows": 178,
       "non_executable_exclusions": 7,
-      "rows_with_D_DP": 170,
-      "executable_rows_without_D_DP": 8,
+      "rows_with_D_DP": 178,
+      "executable_rows_without_D_DP": 0,
       "mapped_row_ids": [
         "E2-05-BR-OOP-0052",
         "E2-05-BR-OOP-0064",
@@ -28455,17 +28467,35 @@
         "E2-05-BR-OOP-0802",
         "E2-05-BR-OOP-0805",
         "E2-05-BR-OOP-0812",
+        "E2-05-BR-OOP-0814",
+        "E2-05-BR-OOP-0815",
         "E2-05-BR-OOP-0817",
         "E2-05-BR-OOP-0825",
         "E2-05-BR-OOP-0828",
+        "E2-05-BR-OOP-0831",
+        "E2-05-BR-OOP-0834",
+        "E2-05-BR-OOP-0838",
+        "E2-05-BR-OOP-0847",
+        "E2-05-BR-OOP-0848",
+        "E2-05-BR-OOP-0850",
         "E2-05-BR-OOP-0855"
       ],
-      "as_of_date": "2026-12-01",
+      "as_of_date": "2026-12-04",
       "inventory_revision": "engine-2.0-initial-freeze-correction-1",
-      "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md",
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-05-ac003-branch-coverage-adjudication.md",
       "latest_route_evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md",
       "latest_tested_source_revision": "234c8c36c8224cbe9b48bc632077c1cd20206274",
-      "latest_route_id": "E2-05-BR-OOP-0602"
+      "latest_route_id": "E2-05-BR-OOP-0602",
+      "prior_snapshot_2026_12_01": {
+        "rows_with_D_DP": 170,
+        "executable_rows_without_D_DP": 8,
+        "superseded_by": "2026-12-04 rerun of the frozen branch audit"
+      },
+      "audit_command": "python tools/compatibility/audit_oop_dispatch_inventory.py",
+      "audit_exit_code": 0,
+      "audit_source_revision": "5d8a0ef970e8f34485715bd603e42b45da544252",
+      "audit_source_tree": "19de786f1b1343898e33d8cfcbd013941403f4f8",
+      "adjudication": "AC003 parser-count/branch scope complete; AC002 interaction/state matrix remains partial."
     },
     "e2_05_oop_existing_subroutine_branch_map": {
       "date": "2026-12-01",
@@ -33610,6 +33640,47 @@
         "resolution": "added the declaration; three complete runtime-suite reruns passed",
         "compatibility_differential_run": false
       }
+    },
+    "e2_05_ac003_coverage_adjudication": {
+      "id": "2026-12-04-e2-05-ac003-branch-coverage-adjudication",
+      "date": "2026-12-04",
+      "blocker": "E2-05",
+      "acceptance_case": "E2-05-AC003",
+      "result": "complete_by_reuse_of_existing_D_DP_matrix_and_current_inventory_audit",
+      "evidence_class": "S+D+DP",
+      "parser_inputs": {
+        "OopReadWord": {
+          "matched": 775,
+          "total": 775
+        },
+        "OopReadValue": {
+          "matched": 524,
+          "total": 524
+        },
+        "OopReadLineToEnd": {
+          "matched": 1538,
+          "total": 1538
+        }
+      },
+      "branch_rows": {
+        "total": 185,
+        "executable": 178,
+        "with_D_DP": 178,
+        "without_D_DP": 0,
+        "explicit_non_executable_comment_string_exclusions": 7
+      },
+      "audit_command": "python tools/compatibility/audit_oop_dispatch_inventory.py",
+      "audit_exit_code": 0,
+      "audit_source_revision": "5d8a0ef970e8f34485715bd603e42b45da544252",
+      "audit_source_tree": "19de786f1b1343898e33d8cfcbd013941403f4f8",
+      "direct_pascal_sessions_added": 0,
+      "direct_differential_comparisons_added": 0,
+      "reused_existing_direct_evidence": true,
+      "new_acceptance_cases": 0,
+      "acceptance_case_closures": 1,
+      "release_blockers_closed": 0,
+      "remaining_scope": "AC002 owns full per-command parser/state combinations, locks, recursion, termination, malformed input, RNG/sound, and interaction cases; E2-05 remains partial.",
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-05-ac003-branch-coverage-adjudication.md"
     }
   }
 }
