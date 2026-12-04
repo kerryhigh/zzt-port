@@ -527,6 +527,13 @@ bool zoo_window_open_file(zoo_io_driver *io, zoo_text_window *window, const char
 	path[path_len] = '\0';
 
 	h = io->func_open_file(io, path, MODE_READ);
+	if (!h.opened) {
+		io->io_result = h.io_result != 0 ? h.io_result : ZOO_IO_ERROR_FILE_NOT_FOUND;
+		(void) zoo_io_result(io); /* TextWindowOpenFile's loop consumes failed Reset. */
+		io->io_result = ZOO_IO_ERROR_FILE_NOT_OPEN; /* Close on the unopened text file. */
+	} else if (h.io_result != 0) {
+		io->io_result = h.io_result;
+	}
 	zoo_window_append_file(window, &h);
 	h.func_close(&h);
 
@@ -543,7 +550,10 @@ bool zoo_window_save_file(zoo_io_driver *io, zoo_text_window *window, const char
 	if (window->line_count > 0 && window->lines == NULL) return false;
 
 	h = io->func_open_file(io, filename, MODE_WRITE);
+	if (h.io_result != 0) io->io_result = h.io_result;
+	else if (!h.opened) io->io_result = ZOO_IO_ERROR_FILE_NOT_FOUND;
 	if (!h.opened || h.func_write == NULL) success = false;
+	if (zoo_io_result(io) != 0) success = false;
 	for (i = 0; success && i < window->line_count; i++) {
 		uint8_t length = zoo_window_line_length_at(window, i);
 		if (length > ZOO_WINDOW_LINE_MAX || window->lines[i] == NULL) {

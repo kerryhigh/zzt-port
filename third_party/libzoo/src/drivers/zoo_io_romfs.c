@@ -31,7 +31,9 @@ static zoo_io_handle zoo_io_open_file_romfs(zoo_io_path_driver *drv, const char 
 	uint32_t offset;
 
 	if (mode == MODE_WRITE) {
-		return zoo_io_open_file_empty();
+		h = zoo_io_open_file_empty();
+		h.io_result = ZOO_IO_ERROR_ACCESS_DENIED;
+		return h;
 	}
 
 	// skip root path

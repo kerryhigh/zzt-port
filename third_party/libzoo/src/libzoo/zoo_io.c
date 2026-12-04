@@ -101,11 +101,21 @@ zoo_io_handle zoo_io_open_file_mem(uint8_t *ptr, size_t len, zoo_io_mode mode) {
 	h.func_tell = zoo_io_mem_tell;
 	h.func_close = zoo_io_mem_close;
 	h.opened = true;
+	h.io_result = 0;
 	return h;
 }
 
 zoo_io_handle zoo_io_open_file_empty(void) {
 	zoo_io_handle h = zoo_io_open_file_mem(NULL, 0, MODE_READ);
 	h.opened = false;
+	h.io_result = ZOO_IO_ERROR_FILE_NOT_FOUND;
 	return h;
+}
+
+int16_t zoo_io_result(zoo_io_driver *driver) {
+	int16_t result;
+	if (driver == NULL) return 0;
+	result = driver->io_result;
+	driver->io_result = 0;
+	return result;
 }

@@ -46,6 +46,8 @@ typedef struct {
     zoo_io_driver base;
     uint8_t input[4];
     save_file_capture output;
+    const char *expected_path;
+    int missing_input;
     int read_opens;
     int write_opens;
     int path_failures;
@@ -60,6 +62,8 @@ static uint8_t file_output[FILE_OUTPUT_CAPACITY];
 static int file_output_length;
 static int file_path_failures;
 static int file_open_results[FILE_CASES];
+static int file_open_io_results[FILE_CASES];
+static int file_open_io_cleared_results[FILE_CASES];
 static uint8_t empty_file_data;
 static save_file_capture save_files[SAVE_CASES];
 static uint8_t save_output[SAVE_OUTPUT_CAPACITY];
@@ -73,6 +77,16 @@ static int editor_help_file_read_opens;
 static int editor_help_file_write_opens;
 static int editor_help_file_path_failures;
 static int editor_help_file_mode_failures;
+static uint8_t editor_help_file_missing_output[EDITOR_HELP_OUTPUT_CAPACITY];
+static int editor_help_file_missing_output_length;
+static int editor_help_file_missing_read_opens_count;
+static int editor_help_file_missing_write_opens_count;
+static int editor_help_file_missing_path_failures_count;
+static int editor_help_file_missing_mode_failures_count;
+static int editor_help_file_missing_open_result_value;
+static int editor_help_file_missing_pending_io_result_value;
+static int editor_help_file_missing_save_result_value;
+static int editor_help_file_missing_io_result_after_save_value;
 static const char *const save_paths[SAVE_CASES] = {
     "TWSAV0.HLP", "TWSAV1.HLP", "TWSAV2.HLP",
     "TWSAV3.HLP", "TWSAV4.HLP", "TWSAV5.HLP", "NOPE\\EMPTY.HLP"
@@ -252,9 +266,10 @@ static void save_file_close(zoo_io_handle *handle) {
 static zoo_io_handle open_editor_help_file(zoo_io_driver *base, const char *filename, zoo_io_mode mode) {
     editor_help_file_driver *driver = (editor_help_file_driver *) base;
     zoo_io_handle handle;
-    if (strcmp(filename, "TEST.HLP") != 0) driver->path_failures++;
+    if (driver->expected_path == NULL || strcmp(filename, driver->expected_path) != 0) driver->path_failures++;
     if (mode == MODE_READ) {
         driver->read_opens++;
+        if (driver->missing_input) return zoo_io_open_file_empty();
         return zoo_io_open_file_mem(driver->input, sizeof(driver->input), MODE_READ);
     }
     if (mode != MODE_WRITE) driver->mode_failures++;
@@ -358,6 +373,7 @@ static zoo_io_handle open_file(zoo_io_driver *base, const char *filename, zoo_io
     driver->opened_path[sizeof(driver->opened_path) - 1] = '\0';
     driver->path_match = strcmp(driver->opened_path, expected_paths[driver->case_index]) == 0;
     if (!driver->path_match) file_path_failures++;
+    if (driver->case_index == 10) return zoo_io_open_file_empty();
     if (mode == MODE_READ) {
         switch (driver->case_index) {
         case 0: bytes = &empty_file_data; length = 0; break;
@@ -389,6 +405,8 @@ static int capture_case(int case_index) {
     if (!append_output_byte((uint8_t) case_index)) return 1;
     opened = zoo_window_open_file((zoo_io_driver *) &driver, &window, input_names[case_index]);
     file_open_results[case_index] = opened;
+    file_open_io_results[case_index] = zoo_io_result(&driver.base);
+    file_open_io_cleared_results[case_index] = zoo_io_result(&driver.base);
     if (!append_output_byte((uint8_t) (window.line_count & 0xFF)) ||
         !append_output_byte((uint8_t) ((window.line_count >> 8) & 0xFF))) return 3;
     for (i = 0; i < window.line_count; i++) {
@@ -407,6 +425,8 @@ int run_window_file_checks(void) {
     file_output_length = 0;
     file_path_failures = 0;
     memset(file_open_results, 0, sizeof(file_open_results));
+    memset(file_open_io_results, 0, sizeof(file_open_io_results));
+    memset(file_open_io_cleared_results, 0, sizeof(file_open_io_cleared_results));
     for (i = 0; i < FILE_CASES; i++) {
         int result = capture_case(i);
         if (result != 0) return result;
@@ -442,6 +462,7 @@ int run_editor_help_file_workflow_checks(void) {
     driver.input[1] = 'Z';
     driver.input[2] = '\r';
     driver.input[3] = '\n';
+    driver.expected_path = "TEST.HLP";
     driver.base.func_open_file = open_editor_help_file;
     arena_used = 0;
     allocation_count = 0;
@@ -474,10 +495,59 @@ int run_editor_help_file_workflow_checks(void) {
     return 0;
 }
 
+int run_editor_help_file_missing_checks(void) {
+    zoo_text_window window;
+    zoo_text_window_edit_state edit;
+    editor_help_file_driver driver;
+    bool opened;
+
+    memset(&window, 0, sizeof(window));
+    memset(&edit, 0, sizeof(edit));
+    memset(&driver, 0, sizeof(driver));
+    driver.expected_path = "MISSING.HLP";
+    driver.missing_input = 1;
+    driver.base.func_open_file = open_editor_help_file;
+    arena_used = 0;
+    allocation_count = 0;
+    editor_help_file_missing_output_length = 0;
+    editor_help_file_missing_read_opens_count = 0;
+    editor_help_file_missing_write_opens_count = 0;
+    editor_help_file_missing_path_failures_count = 0;
+    editor_help_file_missing_mode_failures_count = 0;
+    editor_help_file_missing_open_result_value = 1;
+    editor_help_file_missing_pending_io_result_value = 0;
+    editor_help_file_missing_save_result_value = 1;
+    editor_help_file_missing_io_result_after_save_value = -1;
+
+    opened = zoo_window_open_file(&driver.base, &window, "*MISSING.HLP");
+    editor_help_file_missing_open_result_value = opened ? 1 : 0;
+    editor_help_file_missing_pending_io_result_value = driver.base.io_result;
+    if (opened || window.line_count != 0) return 1;
+    if (!zoo_window_edit_begin(NULL, &window, &edit, 50, 18)) return 2;
+    if (!zoo_window_edit_key(NULL, &window, &edit, 'X')) return 3;
+    if (zoo_window_edit_key(NULL, &window, &edit, ZOO_WINDOW_KEY_ESCAPE)) return 4;
+    editor_help_file_missing_save_result_value = zoo_window_save_file(&driver.base, &window, "MISSING.HLP") ? 1 : 0;
+    editor_help_file_missing_io_result_after_save_value = zoo_io_result(&driver.base);
+    if (editor_help_file_missing_save_result_value || editor_help_file_missing_io_result_after_save_value != 0) return 5;
+    if (driver.read_opens != 1 || driver.write_opens != 1
+            || driver.path_failures != 0 || driver.mode_failures != 0) return 6;
+    if (editor_help_file_missing_pending_io_result_value != ZOO_IO_ERROR_FILE_NOT_OPEN) return 7;
+    if (driver.output.length != 0) return 8;
+    editor_help_file_missing_output_length = driver.output.length;
+    editor_help_file_missing_read_opens_count = driver.read_opens;
+    editor_help_file_missing_write_opens_count = driver.write_opens;
+    editor_help_file_missing_path_failures_count = driver.path_failures;
+    editor_help_file_missing_mode_failures_count = driver.mode_failures;
+    zoo_window_close(&window);
+    return 0;
+}
+
 uint8_t *window_file_output_ptr(void) { return file_output; }
 int window_file_output_len(void) { return file_output_length; }
 int window_file_path_failures(void) { return file_path_failures; }
 int *window_file_open_results_ptr(void) { return file_open_results; }
+int *window_file_open_io_results_ptr(void) { return file_open_io_results; }
+int *window_file_open_io_cleared_results_ptr(void) { return file_open_io_cleared_results; }
 uint8_t *window_save_file_output_ptr(void) { return save_output; }
 int window_save_file_output_len(void) { return save_output_length; }
 int window_save_file_path_failures(void) { return save_path_failures; }
@@ -489,3 +559,13 @@ int editor_help_file_workflow_read_opens(void) { return editor_help_file_read_op
 int editor_help_file_workflow_write_opens(void) { return editor_help_file_write_opens; }
 int editor_help_file_workflow_path_failures(void) { return editor_help_file_path_failures; }
 int editor_help_file_workflow_mode_failures(void) { return editor_help_file_mode_failures; }
+uint8_t *editor_help_file_missing_output_ptr(void) { return editor_help_file_missing_output; }
+int editor_help_file_missing_output_len(void) { return editor_help_file_missing_output_length; }
+int editor_help_file_missing_read_opens(void) { return editor_help_file_missing_read_opens_count; }
+int editor_help_file_missing_write_opens(void) { return editor_help_file_missing_write_opens_count; }
+int editor_help_file_missing_path_failures(void) { return editor_help_file_missing_path_failures_count; }
+int editor_help_file_missing_mode_failures(void) { return editor_help_file_missing_mode_failures_count; }
+int editor_help_file_missing_open_result(void) { return editor_help_file_missing_open_result_value; }
+int editor_help_file_missing_pending_io_result(void) { return editor_help_file_missing_pending_io_result_value; }
+int editor_help_file_missing_save_result(void) { return editor_help_file_missing_save_result_value; }
+int editor_help_file_missing_io_result_after_save(void) { return editor_help_file_missing_io_result_after_save_value; }

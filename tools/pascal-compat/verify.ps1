@@ -1338,7 +1338,8 @@ function Set-TextWindowEditCheckpointHooks([string]$SourceDirectory) {
     $probeVarAnchor = "`t`tTextWindowRejected: boolean;"
     $probeVarAddition = $probeVarAnchor + $newline + "`t`tTextWindowEditProbeEnabled: boolean;" + $newline +
         "`t`tTextWindowEditProbeCount: integer;" + $newline +
-        "`t`tTextWindowEditProbeData: array[1 .. 23] of TTextWindowEditProbeCheckpoint;"
+        "`t`tTextWindowEditProbeData: array[1 .. 23] of TTextWindowEditProbeCheckpoint;" + $newline +
+        "`t`tTextWindowSaveProbeRewriteResult, TextWindowSaveProbeWriteResult: integer;"
     if (-not $stagedTxtWind.Contains($probeVarAnchor)) { throw 'Could not locate text-window globals for E2-09 key checkpoints.' }
     $stagedTxtWind = $stagedTxtWind.Replace($probeVarAnchor, $probeVarAddition)
 
@@ -1395,6 +1396,25 @@ end;
     $capture = $capture -replace '\r?\n', $newline
     $stagedTxtWind = $stagedTxtWind.Insert($probeUntilLineStart,
         $capture)
+
+    # Preserve each original IOResult call while exposing its consumed value.
+    # This lets the direct probe distinguish a failed Rewrite from a skipped edit.
+    $saveImplementationAnchor = 'procedure TextWindowSaveFile(filename: TTextWindowLine; var state: TTextWindowState);'
+    $saveImplementationIndex = $stagedTxtWind.LastIndexOf($saveImplementationAnchor, [StringComparison]::Ordinal)
+    if ($saveImplementationIndex -lt 0) { throw 'Could not locate TextWindowSaveFile for its non-semantic IOResult capture.' }
+    $rewriteResultAnchor = 'if IOResult <> 0 then exit;'
+    $rewriteResultIndex = $stagedTxtWind.IndexOf($rewriteResultAnchor, $saveImplementationIndex, [StringComparison]::Ordinal)
+    if ($rewriteResultIndex -lt 0) { throw 'Could not locate TextWindowSaveFile Rewrite IOResult for capture.' }
+    $stagedTxtWind = $stagedTxtWind.Remove($rewriteResultIndex, $rewriteResultAnchor.Length).Insert(
+        $rewriteResultIndex,
+        "TextWindowSaveProbeRewriteResult := IOResult;" + $newline + "`t`t`tif TextWindowSaveProbeRewriteResult <> 0 then exit;")
+    $writeResultIndex = $stagedTxtWind.IndexOf('WriteLn(f, Lines[i]^);', $saveImplementationIndex, [StringComparison]::Ordinal)
+    if ($writeResultIndex -lt 0) { throw 'Could not locate TextWindowSaveFile WriteLn for its IOResult capture.' }
+    $writeResultAnchorIndex = $stagedTxtWind.IndexOf($rewriteResultAnchor, $writeResultIndex, [StringComparison]::Ordinal)
+    if ($writeResultAnchorIndex -lt 0) { throw 'Could not locate TextWindowSaveFile WriteLn IOResult for capture.' }
+    $stagedTxtWind = $stagedTxtWind.Remove($writeResultAnchorIndex, $rewriteResultAnchor.Length).Insert(
+        $writeResultAnchorIndex,
+        "TextWindowSaveProbeWriteResult := IOResult;" + $newline + "`t`t`t`tif TextWindowSaveProbeWriteResult <> 0 then exit;")
     [IO.File]::WriteAllText($stagedTxtWindPath, $stagedTxtWind, [Text.UTF8Encoding]::new($false))
 }
 
@@ -1674,6 +1694,18 @@ end;
         }
         $helpWorkflowFirstCopy = Join-Path $stageRoot 'EDHLP-A.OUT'
         Copy-Item -LiteralPath $helpWorkflowFirstOutput -Destination $helpWorkflowFirstCopy -Force
+        $helpMissingFirstOutput = Join-Path $statStageRoot 'EDHLMIS.OUT'
+        if (-not (Test-Path -LiteralPath $helpMissingFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal EditorEditHelpFile missing-file probe did not write EDHLMIS.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $helpMissingFirstCopy = Join-Path $stageRoot 'EDHLMIS-A.OUT'
+        Copy-Item -LiteralPath $helpMissingFirstOutput -Destination $helpMissingFirstCopy -Force
+        $helpMissingDiagnosticFirstOutput = Join-Path $statStageRoot 'EDHLMDG.OUT'
+        if (-not (Test-Path -LiteralPath $helpMissingDiagnosticFirstOutput -PathType Leaf)) {
+            throw "Direct Pascal EditorEditHelpFile diagnostic output is missing. See $statStageRoot\$probeName-RUN-A.LOG."
+        }
+        $helpMissingDiagnosticFirstCopy = Join-Path $stageRoot 'EDHLMDG-A.OUT'
+        Copy-Item -LiteralPath $helpMissingDiagnosticFirstOutput -Destination $helpMissingDiagnosticFirstCopy -Force
         $traceFirstOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
         if (-not (Test-Path -LiteralPath $traceFirstOutput -PathType Leaf)) {
             throw "Direct Pascal TextWindowEdit key-checkpoint probe did not write EDTKEYS.OUT. See $statStageRoot\$probeName-RUN-A.LOG."
@@ -1786,6 +1818,44 @@ end;
         }
         Copy-Item -LiteralPath $helpWorkflowSecondOutput -Destination (Join-Path $stageRoot 'EDHLP.OUT') -Force
         Write-Host "Direct Pascal EditorEditHelpFile captures repeated identically: SHA-256 $helpWorkflowSecondHash."
+
+        $helpMissingSecondOutput = Join-Path $statStageRoot 'EDHLMIS.OUT'
+        if (-not (Test-Path -LiteralPath $helpMissingSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal EditorEditHelpFile missing-file capture did not write EDHLMIS.OUT. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $helpMissingFirstHash = (Get-FileHash -LiteralPath $helpMissingFirstCopy -Algorithm SHA256).Hash
+        $helpMissingSecondHash = (Get-FileHash -LiteralPath $helpMissingSecondOutput -Algorithm SHA256).Hash
+        if ($helpMissingFirstHash -ne $helpMissingSecondHash) {
+            throw "Fresh DOSBox-X missing-file EditorEditHelpFile captures differ: $helpMissingFirstHash versus $helpMissingSecondHash."
+        }
+        $helpMissingOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDHLMIS.OUT'
+        if (Test-Path -LiteralPath $helpMissingOracleOutput -PathType Leaf) {
+            $helpMissingOracleHash = (Get-FileHash -LiteralPath $helpMissingOracleOutput -Algorithm SHA256).Hash
+            if ($helpMissingSecondHash -ne $helpMissingOracleHash) {
+                throw "Direct Pascal EditorEditHelpFile missing-file output differs from its pinned oracle: $helpMissingSecondHash versus $helpMissingOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $helpMissingSecondOutput -Destination (Join-Path $stageRoot 'EDHLMIS.OUT') -Force
+        Write-Host "Direct Pascal EditorEditHelpFile missing-file captures repeated identically: SHA-256 $helpMissingSecondHash."
+
+        $helpMissingDiagnosticSecondOutput = Join-Path $statStageRoot 'EDHLMDG.OUT'
+        if (-not (Test-Path -LiteralPath $helpMissingDiagnosticSecondOutput -PathType Leaf)) {
+            throw "Second direct Pascal EditorEditHelpFile diagnostic output is missing. See $statStageRoot\$probeName-RUN-B.LOG."
+        }
+        $helpMissingDiagnosticFirstHash = (Get-FileHash -LiteralPath $helpMissingDiagnosticFirstCopy -Algorithm SHA256).Hash
+        $helpMissingDiagnosticSecondHash = (Get-FileHash -LiteralPath $helpMissingDiagnosticSecondOutput -Algorithm SHA256).Hash
+        if ($helpMissingDiagnosticFirstHash -ne $helpMissingDiagnosticSecondHash) {
+            throw "Fresh DOSBox-X missing-file EditorEditHelpFile diagnostic captures differ: $helpMissingDiagnosticFirstHash versus $helpMissingDiagnosticSecondHash."
+        }
+        $helpMissingDiagnosticOracleOutput = Join-Path (Join-Path $PSScriptRoot 'oracle-outputs') 'EDHLMDG.OUT'
+        if (Test-Path -LiteralPath $helpMissingDiagnosticOracleOutput -PathType Leaf) {
+            $helpMissingDiagnosticOracleHash = (Get-FileHash -LiteralPath $helpMissingDiagnosticOracleOutput -Algorithm SHA256).Hash
+            if ($helpMissingDiagnosticSecondHash -ne $helpMissingDiagnosticOracleHash) {
+                throw "Direct Pascal EditorEditHelpFile diagnostic differs from its pinned oracle: $helpMissingDiagnosticSecondHash versus $helpMissingDiagnosticOracleHash."
+            }
+        }
+        Copy-Item -LiteralPath $helpMissingDiagnosticSecondOutput -Destination (Join-Path $stageRoot 'EDHLMDG.OUT') -Force
+        Write-Host "Direct Pascal EditorEditHelpFile missing-file diagnostics repeated identically: SHA-256 $helpMissingDiagnosticSecondHash."
 
         $traceSecondOutput = Join-Path $statStageRoot 'EDTKEYS.OUT'
         if (-not (Test-Path -LiteralPath $traceSecondOutput -PathType Leaf)) {
@@ -2053,6 +2123,8 @@ if ($EditorStatSettingsOnly -or $EditorStatDirectionOnly -or $EditorStatBoardOnl
             if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo TextWindowEdit line-limit comparison failed with exit code $LASTEXITCODE." }
             & node 'tools/pascal-compat/compare-editor-help-file.js' `
                 (Join-Path $stageRoot 'EDHLP.OUT') `
+                (Join-Path $stageRoot 'EDHLMIS.OUT') `
+                (Join-Path $stageRoot 'EDHLMDG.OUT') `
                 (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
             if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditHelpFile comparison failed with exit code $LASTEXITCODE." }
         }

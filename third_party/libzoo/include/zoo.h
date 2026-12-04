@@ -212,6 +212,7 @@ typedef struct s_zoo_io_handle {
 	size_t (*func_tell)(struct s_zoo_io_handle *h);
 	void (*func_close)(struct s_zoo_io_handle *h);
 	bool opened;
+	int16_t io_result;
 } zoo_io_handle;
 
 typedef struct s_zoo_io_driver {
@@ -219,10 +220,17 @@ typedef struct s_zoo_io_driver {
 
 	// must implement
 	zoo_io_handle (*func_open_file)(struct s_zoo_io_driver *drv, const char *filename, zoo_io_mode mode);
+	// Pascal-compatible pending I/O result; initialize drivers to zero.
+	int16_t io_result;
 } zoo_io_driver;
+
+#define ZOO_IO_ERROR_FILE_NOT_FOUND 2
+#define ZOO_IO_ERROR_ACCESS_DENIED 5
+#define ZOO_IO_ERROR_FILE_NOT_OPEN 103
 
 zoo_io_handle zoo_io_open_file_empty(void);
 zoo_io_handle zoo_io_open_file_mem(uint8_t *ptr, size_t len, zoo_io_mode mode);
+int16_t zoo_io_result(zoo_io_driver *driver);
 
 // game
 

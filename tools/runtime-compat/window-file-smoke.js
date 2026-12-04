@@ -15,6 +15,10 @@ const fs = require('node:fs');
     instance.exports.window_file_output_ptr(), length);
   const openResults = new Int32Array(instance.exports.memory.buffer,
     instance.exports.window_file_open_results_ptr(), 11);
+  const openIoResults = new Int32Array(instance.exports.memory.buffer,
+    instance.exports.window_file_open_io_results_ptr(), 11);
+  const openIoClearedResults = new Int32Array(instance.exports.memory.buffer,
+    instance.exports.window_file_open_io_cleared_results_ptr(), 11);
   let offset = 0;
   let cases = 0;
   while (offset < output.length) {
@@ -24,6 +28,10 @@ const fs = require('node:fs');
     const expectedOpenResult = lineCount > 0 ? 1 : 0;
     if (caseId !== cases || openResults[caseId] !== expectedOpenResult) {
       throw new Error(`Window-file open result for case ${caseId} was ${openResults[caseId]}; expected ${expectedOpenResult} from line count ${lineCount}`);
+    }
+    const expectedIoResult = caseId === 10 ? 103 : 0;
+    if (openIoResults[caseId] !== expectedIoResult || openIoClearedResults[caseId] !== 0) {
+      throw new Error(`Window-file IOResult for case ${caseId} was ${openIoResults[caseId]} then ${openIoClearedResults[caseId]}; expected ${expectedIoResult} then 0`);
     }
     offset += 3;
     for (let line = 0; line < lineCount; line++) {
@@ -77,5 +85,24 @@ const fs = require('node:fs');
     throw new Error('Shared editor help-file workflow used an unexpected path, open count, or mode');
   }
   console.log('Shared EditorEditHelpFile semantics: external HLP load, text insertion, and CRLF save match the selected path.');
+  const missingResult = instance.exports.run_editor_help_file_missing_checks();
+  if (missingResult !== 0) throw new Error(`Missing editor help-file workflow returned ${missingResult}`);
+  const missingLength = instance.exports.editor_help_file_missing_output_len();
+  const missingBytes = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.editor_help_file_missing_output_ptr(), missingLength);
+  if (missingLength !== 0 || missingBytes.length !== 0) {
+    throw new Error(`Shared missing-help-file edit/save bytes differ: ${Array.from(missingBytes).join(',')}`);
+  }
+  if (instance.exports.editor_help_file_missing_open_result() !== 0 ||
+      instance.exports.editor_help_file_missing_pending_io_result() !== 103 ||
+      instance.exports.editor_help_file_missing_save_result() !== 0 ||
+      instance.exports.editor_help_file_missing_io_result_after_save() !== 0 ||
+      instance.exports.editor_help_file_missing_read_opens() !== 1 ||
+      instance.exports.editor_help_file_missing_write_opens() !== 1 ||
+      instance.exports.editor_help_file_missing_path_failures() !== 0 ||
+      instance.exports.editor_help_file_missing_mode_failures() !== 0) {
+    throw new Error('Missing help-file route did not continue from an empty window with the expected path and modes');
+  }
+  console.log('Shared EditorEditHelpFile missing-file path: Pascal IOResult 103 survives the editable empty window; Rewrite truncates but emits no line, then consumes the error.');
   console.log(`Shared LibZoo text-file smoke: ${cases} load paths/line captures and ${saveCases} save routes completed`);
 })().catch(error => { console.error(error); process.exitCode = 99; });

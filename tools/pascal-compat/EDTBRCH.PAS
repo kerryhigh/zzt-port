@@ -176,6 +176,61 @@ begin
 	if fileLength > 0 then BlockWrite(outputFile, bytes, fileLength);
 	Close(outputFile);
 end;
+procedure CaptureEditorHelpFileMissingWorkflow;
+var
+	helpText: text;
+	savedFile, outputFile: file;
+	diagnosticFile: text;
+	bytes: array[0..127] of byte;
+	fileLength, bytesRead, ioError, ioAfterEdit, readError, step: integer;
+begin
+	Assign(helpText, 'MISSING.HLP');
+	{$I-}
+	Erase(helpText);
+	ioError := IOResult;
+	{$I+}
+	ResourceDataHeader.EntryCount := -1;
+	TextWindowEditProbeReset;
+	TextWindowSaveProbeRewriteResult := -1;
+	TextWindowSaveProbeWriteResult := -1;
+	InputProbeSetEditorTape('MISSING' + KEY_ENTER + 'X' + KEY_ESCAPE);
+	EditorEditHelpFile;
+	TextWindowEditProbeEnabled := false;
+	ioAfterEdit := IOResult;
+	Assign(savedFile, 'MISSING.HLP');
+	{$I-}
+	Reset(savedFile, 1);
+	readError := IOResult;
+	{$I+}
+	fileLength := 0;
+	if readError = 0 then fileLength := FileSize(savedFile);
+	if (readError = 0) and (fileLength > 0) then begin
+		BlockRead(savedFile, bytes, fileLength, bytesRead);
+		if bytesRead <> fileLength then fileLength := 0;
+	end;
+	if readError = 0 then Close(savedFile);
+	Assign(outputFile, 'EDHLMIS.OUT');
+	Rewrite(outputFile, 1);
+	if fileLength > 0 then BlockWrite(outputFile, bytes, fileLength);
+	Close(outputFile);
+	Assign(diagnosticFile, 'EDHLMDG.OUT');
+	Rewrite(diagnosticFile);
+	WriteLn(diagnosticFile, ioAfterEdit, ' ', readError, ' ', fileLength, ' ',
+		TextWindowEditProbeCount, ' ', TextWindowSaveProbeRewriteResult, ' ', TextWindowSaveProbeWriteResult);
+	for step := 1 to TextWindowEditProbeCount do
+		with TextWindowEditProbeData[step] do begin
+			Write(diagnosticFile, Key, ' ', LinePos, ' ', CharPos, ' ',
+				Ord(InsertMode), ' ', LineCount, ' ', LineLength[1]);
+			if LineLength[1] > 0 then Write(diagnosticFile, ' ', LineByte[1, 1]);
+			WriteLn(diagnosticFile);
+		end;
+	Close(diagnosticFile);
+	Assign(helpText, 'MISSING.HLP');
+	{$I-}
+	Erase(helpText);
+	ioError := IOResult;
+	{$I+}
+end;
 begin
 	VideoWriteText := QuietWrite;
 	TextWindowEditProbeEnabled := false;
@@ -198,4 +253,5 @@ begin
 	CaptureTextWindowEmptyEscape;
 	CaptureTextWindowCp437;
 	CaptureEditorHelpFileWorkflow;
+	CaptureEditorHelpFileMissingWorkflow;
 end.
