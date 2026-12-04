@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-1",
-  "frozen_date": "2026-11-24",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-2",
+  "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
     "libzoo_commit": "7fb3e89a8467e66a4b8cbc290c708b9fa5290886",
@@ -178,7 +178,7 @@
       "blocker": "E2-02",
       "kind": "acceptance_requirement",
       "requirement": "Create a checked-in fixture manifest with, for each format, at least one real source-produced valid file and generated boundary fixtures for every serialized field/record. Compare full output bytes, not selected fields.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:153",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:181",
       "status": "partial",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -320,7 +320,7 @@
       "blocker": "E2-02",
       "kind": "acceptance_requirement",
       "requirement": "Cover short-string lengths 0, 1, 49, 50, 51, and raw length bytes 127/255; embedded NUL and CP437 bytes 0x80, 0x82, 0xFF; Boolean bytes 0, 1, 2, 255; reserved and stale tails; signed integer values `-32768`, `-1`, `0`, `1`, `32767`; board/stat counts 0, 1, maximum-1, maximum; and RLE counts 0, 1, 254, 255 plus a 256-cell run split.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:154",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:182",
       "status": "partial",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -481,7 +481,7 @@
       "blocker": "E2-02",
       "kind": "acceptance_requirement",
       "requirement": "Cover empty/missing, valid, extra trailing data, title-only, absent trailing board records, partial length word, partial payload, stored `0xFFFF`, zero-count RLE, and truncation at every length/payload boundary for `.ZZT`/`.SAV`/`.BRD`/`.HI` where applicable.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:155",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:184",
       "status": "partial",
       "evidence_class": "DP",
       "production_implementation": [
@@ -603,7 +603,7 @@
       "blocker": "E2-02",
       "kind": "acceptance_requirement",
       "requirement": "For every case, run the compiled Pascal operation and production operation from equivalent seeded state; compare bytes, returned success/error class, board/world reset/preservation, and untouched buffer suffix according to the nondeterminism table.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:156",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:186",
       "status": "partial",
       "evidence_class": "DP",
       "production_implementation": [
@@ -715,7 +715,7 @@
       "blocker": "E2-02",
       "kind": "acceptance_requirement",
       "requirement": "all listed cases have **D** captures and **DP** comparisons; zero unexplained byte/state/error mismatches. No case relies only on the Java/C model. Preserve the documented `.SAV` `IsSave` byte distinction and the DOS-supported semantics of each operation.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:157",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:187",
       "status": "partial",
       "evidence_class": "DP",
       "production_implementation": [
@@ -745,6 +745,44 @@
       "required_evidence_classes": [
         "D",
         "DP"
+      ]
+    },
+    {
+      "id": "E2-02-AC006",
+      "blocker": "E2-02",
+      "kind": "acceptance_requirement",
+      "requirement": "At the WorldSave to BoardClose serialization allocation boundary, two fresh direct Pascal sessions must halt with runtime error 203 before rewriting the destination; two production allocator-injection runs must exercise the actual zoo_world_save path, write zero bytes, and establish a nonrecoverable shared-engine outcome that prevents further save or gameplay calls. Compare only state observable before Pascal halts; do not require DOS segment:offset or host pointer equality.",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:188",
+      "status": "partial",
+      "evidence_class": "D+S+P",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:210-213",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:763,772",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c:zoo_board_close_internal",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c:zoo_world_save"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game_io.c:zoo_board_close_internal",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c:zoo_world_save"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/EDAPPOOM.PAS",
+        "tools/pascal-compat/verify-editor-append-oom.ps1",
+        "tools/runtime-compat/board_close_oom.c",
+        "tools/runtime-compat/board-close-oom-smoke.js",
+        "tools/runtime-compat/verify.ps1"
+      ],
+      "oracle_output": [
+        "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md",
+        "Two fresh TP 5.5 sessions: runtime error 203; pre-save heap 256 bytes; destination unchanged, SHA-256 7583aed4b8e35c33f8b9ad84525d8be7f3267366d51c6b4ed33e5c021fc1028f.",
+        "Two production allocator-injection runs: ZOO_ERROR_NOMEM (-1), 4,797-byte allocation rejected, zero bytes written."
+      ],
+      "verification_result": "Two fresh compiled-Pascal runs repeat the terminal runtime error 203 and preserve the destination; two production runtime-suite runs exercise actual zoo_world_save and return ZOO_ERROR_NOMEM without writes. These results establish a known failure-contract discrepancy but cannot produce a post-halt DP comparison. The shared nonrecoverable failure outcome remains unimplemented; status partial.",
+      "scope_status": "material_known_discrepancy_terminal_failure_contract_open",
+      "required_evidence_classes": [
+        "D",
+        "S",
+        "P"
       ]
     },
     {
@@ -59640,7 +59678,7 @@
     ]
   },
   "summary": {
-    "acceptance_cases": 54,
+    "acceptance_cases": 55,
     "routines": 223,
     "element_callbacks": 58,
     "branch_sites": 991,
@@ -59660,7 +59698,7 @@
     "oop_bind_selectors": 3,
     "oop_parser_error_paths": 9
   },
-  "change_policy": "Frozen finite acceptance scope. Correction 1 completes the source inventory required by existing E2-05-AC001; it adds no acceptance case or release blocker. Further mandatory additions require evidence of a material compatibility defect.",
+  "change_policy": "Frozen finite acceptance scope. Correction 1 completed source-inventory accounting without changing acceptance IDs. Correction 2 adds only E2-02-AC006 after repeatable direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Future mandatory additions remain limited to newly demonstrated material compatibility defects.",
   "source_inventory_correction": {
     "revision": "engine-2.0-initial-freeze-correction-1",
     "date": "2026-11-30",
@@ -59669,5 +59707,17 @@
     "added_parser_error_records": 9,
     "acceptance_case_ids_changed": [],
     "evidence_note": "tools/compatibility/evidence/2026-11-30-e2-05-oop-dynamic-token-inventory.md"
+  },
+  "acceptance_inventory_correction": {
+    "revision": "engine-2.0-initial-freeze-correction-2",
+    "previous_revision": "engine-2.0-initial-freeze-correction-1",
+    "date": "2026-12-04",
+    "reason": "Two fresh compiled-Pascal runs and two injected production runs established different observable failure contracts at WorldSave/BoardClose allocation failure. This material compatibility defect adds one release-blocking case and no new subsystem scope.",
+    "added_case_ids": [
+      "E2-02-AC006"
+    ],
+    "case_count_before": 54,
+    "case_count_after": 55,
+    "evidence": "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md"
   }
 }

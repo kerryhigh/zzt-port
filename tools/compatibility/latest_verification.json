@@ -2295,7 +2295,8 @@
       "The Pascal sidebar is emitted by GAME.PAS::SidebarClearLine as x=60-79 VideoWriteText presentation cells, while LibZoo exposes sidebar state through func_draw_sidebar update flags for the frontend. A temporary widened cell-counter trace therefore compared different capture scopes (T1 count 35 versus 5); it is classified as frontend presentation scope, excluded from clean-suite and unexplained-mismatch totals, and does not demonstrate a shared-engine behavior mismatch. See tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md.",
       "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
       "Malformed OOP #CHANGE error paths can continue with uninitialized Pascal local tile bytes after OopParseTile rejects a tile name; observed tile mutations can therefore depend on stack/allocation history. Production initializes these locals to EMPTY to avoid C undefined reads, while preserving earlier successful parses within an execution. The focused 2026-11-30 comparison excludes those mutation values and PIT cursor/duration; stable error/message/timer/script/queued-sound fields match. This is an environment-dependent limitation, not an unexplained comparable mismatch. See tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md.",
-      "For an absent external .HLP file, direct Pascal TextWindowOpenFile leaves zero lines and sets IOResult=103. The shared zoo_io_handle API does not model Pascal sticky IOResult, so the focused production comparison checks only zero line count; this result is an explicit compatibility gap, not a matched I/O-result differential. ResourceDataHeader lookup/fallback and TextWindowSaveFile remain unverified. See tools/compatibility/evidence/2026-12-03-e2-06-text-window-open-file.md."
+      "For an absent external .HLP file, direct Pascal TextWindowOpenFile leaves zero lines and sets IOResult=103. The shared zoo_io_handle API does not model Pascal sticky IOResult, so the focused production comparison checks only zero line count; this result is an explicit compatibility gap, not a matched I/O-result differential. ResourceDataHeader lookup/fallback and TextWindowSaveFile remain unverified. See tools/compatibility/evidence/2026-12-03-e2-06-text-window-open-file.md.",
+      "At WorldSave -> BoardClose serialization allocation failure, reconstructed Pascal halts with runtime error 203 before rewriting the destination, while shared zoo_world_save returns recoverable ZOO_ERROR_NOMEM after clearing the old board descriptor. The cause and pre-halt boundary are reproducible in two fresh runs per implementation; the engine failure contract remains unresolved. See tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md."
     ],
     "remaining_mandatory_work": [
       "E2-02: complete the remaining .ZZT/.SAV/.BRD/.HI valid, malformed, truncation, serialization, and round-trip matrix; the 289-prefix .BRD sweep and trailing-data/save-reopen subcases are supplemental only.",
@@ -2305,7 +2306,8 @@
       "E2-04 through E2-06: close the remaining element, OOP, and allocator/alias cases. E2-08: AC001 capture infrastructure and AC004 Player callback behavior are complete; AC002 broad logical cell/text-window coverage, AC003 the logical sound producer matrix, and AC005 producer inventory/aggregate coverage remain. E2-07 is closed: AC005 completes the frozen input-path accounting and simultaneous keyboard order matrix; all 29/29 RNG call sites and DOS-time Randomize are direct D/DP covered. Integrated-only support remains credited only under E2-10.",
       "E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.",
       "E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record.",
-      "E2-04: compare the repeatable reconstructed-Pascal ColorNames[0] messages against an authentic shipped DOS ZZT.EXE (not yet available), then complete the frozen callback inventory and integrated interaction gate. The direct source/production mismatch is resolved; no E2-04 closure is claimed."
+      "E2-04: compare the repeatable reconstructed-Pascal ColorNames[0] messages against an authentic shipped DOS ZZT.EXE (not yet available), then complete the frozen callback inventory and integrated interaction gate. The direct source/production mismatch is resolved; no E2-04 closure is claimed.",
+      "E2-02-AC006: define and implement a terminal shared-engine allocation-failure outcome for WorldSave/BoardClose, then repeat two injected production runs and verify no save or gameplay continuation."
     ],
     "non_blocking_limitations": [
       "Physical Android device testing, UI rendering, platform audio, and frontend adapters are outside Engine 2.0 scope.",
@@ -2349,15 +2351,16 @@
       "Do any supported ZZT operation cases expose materially different serialized or editor state across the remaining controlled allocator histories and truncation boundaries? The single-byte 03 short-header behavior is now directly captured for one documented allocator setup; broader matrix comparisons will determine whether further mandatory cases are needed.",
       "Does selecting or opening an absent trailing board through the original GameTitleLoop/BoardChange route produce stable defined state? A supplemental W/P title route on the missing-trailing-board fixture matched 10,278 state fields while staying on complete board 0; the absent-board-1 route and cross-environment heap behavior remain untested. Arbitrary bytes read beyond the serialized record are not a compatibility target.",
       "Does an authentic shipped DOS ZZT.EXE produce the same Black key/door ColorNames[0] message bytes observed in the direct Turbo Pascal 5.5 build? The reconstructed-source probe repeated exactly in two fresh DOSBox-X sessions and shared production matches it, but no original release executable has been run; keep E2-04-AC003 open.",
-      "Does shared file handling need explicit Pascal IOResult state for absent TextWindowOpenFile inputs, and what are the direct external-versus-ResourceDataHeader fallback and TextWindowSaveFile byte/error outcomes? The external loader was tested only after controlled ResourceDataHeader.EntryCount=-1 setup."
+      "Does shared file handling need explicit Pascal IOResult state for absent TextWindowOpenFile inputs, and what are the direct external-versus-ResourceDataHeader fallback and TextWindowSaveFile byte/error outcomes? The external loader was tested only after controlled ResourceDataHeader.EntryCount=-1 setup.",
+      "What shared-engine fatal/nonrecoverable outcome should represent Turbo Pascal runtime error 203 at BoardClose allocation failure, and how can the API ensure callers cannot resume gameplay or continue saving after ZOO_ERROR_NOMEM?"
     ],
     "production_only_regression_results": {
-      "configured_targeted_cases": 9,
-      "passed": 9,
+      "configured_targeted_cases": 10,
+      "passed": 10,
       "failed": 0,
       "case": "Eight production-only regression groups: the previously recorded seven plus the shared text-window sort/line-length-metadata regression. These remain separate from direct Pascal comparisons.",
       "classification": "P with source-derived expected behavior; these remain separate from direct Pascal probes.",
-      "source_revision": "e2bbf2d45f535c03b532b309ae6f2eaefd30d6d8",
+      "source_revision": "5bb6f5db97356d29b4378912a6fcf76a93c6c59a",
       "cases": [
         {
           "case": "seeded zoo_editor_brd_transfer safe-reopen model",
@@ -2478,6 +2481,21 @@
             ]
           },
           "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-integer-wrap.md"
+        },
+        {
+          "case": "WorldSave BoardClose serialization allocation failure",
+          "result": "passed as a production regression; compatibility acceptance remains partial",
+          "classification": "P-only allocator-injection assertion; known D/P failure-contract mismatch is tracked by E2-02-AC006, with no DP credit",
+          "source_revision": "5bb6f5db97356d29b4378912a6fcf76a93c6c59a",
+          "coverage": {
+            "runs": 2,
+            "error": "ZOO_ERROR_NOMEM (-1)",
+            "failed_allocation_bytes": 4797,
+            "save_bytes_written": 0,
+            "board_descriptor_cleared": true,
+            "previous_board_length_retained": 123
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md"
         }
       ],
       "reclassified_as_direct_differentials": [
@@ -25747,6 +25765,12 @@
         "date": "2026-12-04",
         "summary": "EditorAppendBoard empty-title retry now has repeatable direct compiled-Pascal and shared-engine evidence: two fresh sessions repeat the 67-byte output, two comparisons match 28/28 fields each, and runtime, allocator-history, and serializer checks pass twice. The original Pascal retry loop is unchanged; the prompt hook and its TimeLimitSec sentinel are staging-only. E2-09-AC002 remains partial; no new acceptance, integrated fixture, full-runner, clean-suite, or blocker closure credit.",
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-append-title-retry.md"
+      },
+      {
+        "id": "2026-12-04-e2-02-boardclose-oom",
+        "date": "2026-12-04",
+        "summary": "E2-02-AC006: two fresh compiled-Pascal sessions halted with runtime error 203 after the 67-byte EditorAppend capture and left the 1,154-byte destination unchanged; two production allocator-injection suites returned ZOO_ERROR_NOMEM and wrote zero bytes. This confirms one explained D/P failure-contract discrepancy; the shared terminal outcome remains open. E2-02 stays partial; no DP, E2-10, E2-11, or blocker-closure credit.",
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -31002,6 +31026,15 @@
         "published_parent": "74d035a052860cad4a3b9650e239b2b705d0162b",
         "published_tree_sha": "01ef68a023f434da35e2f0ad76fe6c28fbd28133",
         "verification": "Connected GitHub integration advanced main without force and verified the generated progress report, frozen inventory, generator, and latest verification file by exact blob SHA; local and published trees match."
+      },
+      {
+        "local_commit": "5bb6f5db97356d29b4378912a6fcf76a93c6c59a",
+        "local_parent": "2cc5f5c78bbe520ca557cdc7b5100c9b7e87ed5d",
+        "local_tree_sha": "d7f9aafa1eaab41c68d81abf14a237d397430b4a",
+        "published_commit": "54a3d4a69735521744c1c29e280ea91d28abfd73",
+        "published_parent": "aa8bfe2dacf070c4dcd4a270b7946239abb023bc",
+        "published_tree_sha": "d7f9aafa1eaab41c68d81abf14a237d397430b4a",
+        "verification": "Connected @GitHub integration advanced public kerryhigh/zzt-port main by fast-forward; local and published tree SHAs match, the mapped parent is the previous published checkpoint, and EDAPPOOM.PAS was fetched back successfully."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -32684,6 +32717,45 @@
       "verification_limit": "One controlled empty-then-nonempty title retry only. Prompt UI, production allocation failure, and other allocator histories remain open; no full regression runner, new E2-10 fixture, or E2-11 clean-stage suite was run for this focused result.",
       "fields_matched": 28,
       "fields_total": 28
+    },
+    "e2_02_boardclose_oom": {
+      "id": "2026-12-04-e2-02-boardclose-oom",
+      "date": "2026-12-04",
+      "blocker": "E2-02",
+      "acceptance_case": "E2-02-AC006",
+      "status": "partial",
+      "evidence_class": "D+S+P",
+      "source_revision": "5bb6f5db97356d29b4378912a6fcf76a93c6c59a",
+      "source_tree_sha": "d7f9aafa1eaab41c68d81abf14a237d397430b4a",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_differential_comparisons": 0,
+      "no_differential_reason": "Pascal terminates with runtime error 203 at GetMem, so no post-failure return state exists to compare.",
+      "production_allocator_injection_runs": 2,
+      "production_runtime_suite_runs": 2,
+      "production_runtime_suite_runs_passed": 2,
+      "pascal_runtime_error": 203,
+      "pascal_pre_save_heap_bytes": 256,
+      "pascal_destination_bytes": 1154,
+      "pascal_destination_unchanged": true,
+      "pascal_destination_sha256": "7583aed4b8e35c33f8b9ad84525d8be7f3267366d51c6b4ed33e5c021fc1028f",
+      "pascal_append_output_sha256": "18ffb7c9fc73bc827f9249580d38f4437d07d68b0033f16e459346341aa081db",
+      "production_error": "ZOO_ERROR_NOMEM (-1)",
+      "production_failed_allocation_bytes": 4797,
+      "production_save_bytes_written": 0,
+      "production_unexplained_mismatches": 0,
+      "known_explained_behavioral_discrepancies": 1,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": 0,
+      "release_blocker_closed": false,
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md",
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "dosbox_x": "2022.09.0",
+        "android_ndk_directory": "30.0.16248370",
+        "clang": "21.0.0",
+        "node": "v22.19.0"
+      }
     }
   }
 }
