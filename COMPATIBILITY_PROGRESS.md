@@ -4,7 +4,7 @@
 **Mandatory blockers closed:** 2/11  
 **Most recent focused differential:** 2026-12-04 — `GameWorldSave → WorldSave in-game .SAV route (focused D/DP/P)`; D 2/2 fresh sessions; DP 835/835 SAV bytes and 3/3 prompt outcomes; runtime suite 3/3; serializer suite 1/1; AC001 and AC004 remain partial; no clean-suite credit; source `3f726bfee03bc16d8e704db562a8d8f427e019ce`; [evidence](tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md)  
 **Last full regression-suite run:** 2026-12-04 — source `0d7a61b99b62e4de0f59b292298e9726ba446519` (reused staging directories; not the E2-11 fresh-staging gate)  
-**Frozen inventory:** revision `engine-2.0-initial-freeze-correction-2` (acceptance scope frozen 2026-12-04; source-row correction 2026-11-30)  
+**Frozen inventory:** revision `engine-2.0-initial-freeze-correction-3` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
 
 Counts below are generated from the frozen checklist inventory and the latest recorded verification run. Checklist completion markers do not close a release blocker until the blocker pass gate and clean rerun pass.

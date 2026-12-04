@@ -32,6 +32,7 @@ SOURCE_UNITS = (
     "VIDEO.PAS",
 )
 ROUTINE_RE = re.compile(r"^\s*(?:procedure|function)\s+([A-Za-z][A-Za-z0-9_]*)", re.I)
+ROUTINE_LOCATION_RE = re.compile(r"^(.+):(\d+)(?:-(\d+))?$")
 
 
 def sha256(data: bytes) -> str:
@@ -40,19 +41,26 @@ def sha256(data: bytes) -> str:
 
 def main() -> int:
     inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
-    expected: dict[tuple[str, int], str] = {}
+    location_specs: list[tuple[str, int, int, str, str, str]] = []
     inventory_rows = inventory["source_inventory"]["routines"]
     for row in inventory_rows:
         locations = row.get("source_location", [])
         if isinstance(locations, str):
             locations = [locations]
         for location in locations:
-            source_path, line_text = location.rsplit(":", 1)
-            key = (source_path.replace("\\", "/"), int(line_text))
+            parsed = ROUTINE_LOCATION_RE.fullmatch(location)
+            if not parsed:
+                raise ValueError(f"Malformed routine source location in inventory: {location}")
+            source_path, first_text, last_text = parsed.groups()
+            first_line = int(first_text)
+            last_line = int(last_text) if last_text is not None else first_line
+            if last_line < first_line:
+                raise ValueError(f"Reversed routine source span in inventory: {location}")
             symbol = row["symbol"]
-            if key in expected:
-                raise ValueError(f"Duplicate routine source location in inventory: {location}")
-            expected[key] = symbol
+            row_id = row.get("id", symbol)
+            location_specs.append(
+                (source_path.replace("\\", "/"), first_line, last_line, symbol, location, row_id)
+            )
 
     actual: dict[tuple[str, int], str] = {}
     per_unit: dict[str, dict[str, int]] = {}
@@ -71,11 +79,49 @@ def main() -> int:
         per_unit[unit] = {
             "declaration_sites": len(sites),
             "unique_routine_symbols": len({symbol.lower() for _, symbol in sites}),
-            "inventory_declaration_sites": sum(
-                1 for inventory_path, _ in expected if inventory_path == source_path
-            ),
         }
         hashes[source_path] = sha256(raw)
+
+    expected: dict[tuple[str, int], str] = {}
+    expected_owner: dict[tuple[str, int], str] = {}
+    stale_ranges = []
+    redundant_locations = []
+    for source_path, first_line, last_line, symbol, location, row_id in location_specs:
+        matches = [
+            line_number
+            for (path, line_number), actual_symbol in actual.items()
+            if path == source_path
+            and first_line <= line_number <= last_line
+            and actual_symbol.lower() == symbol.lower()
+        ]
+        if len(matches) != 1:
+            stale_ranges.append(
+                {
+                    "path": source_path,
+                    "start_line": first_line,
+                    "end_line": last_line,
+                    "symbol": symbol,
+                    "matched_lines": matches,
+                    "source_location": location,
+                }
+            )
+            continue
+        key = (source_path, matches[0])
+        if key in expected:
+            if expected[key].lower() != symbol.lower() or expected_owner[key] != row_id:
+                raise ValueError(f"Duplicate routine source declaration in inventory: {location}")
+            redundant_locations.append(
+                {"id": row_id, "source_location": location, "declaration_line": matches[0]}
+            )
+            continue
+        expected[key] = symbol
+        expected_owner[key] = row_id
+
+    for unit, counts in per_unit.items():
+        source_path = (SOURCE_ROOT / unit).relative_to(ROOT).as_posix()
+        counts["inventory_declaration_sites"] = sum(
+            1 for inventory_path, _ in expected if inventory_path == source_path
+        )
 
     missing = [
         {"path": path, "line": line, "symbol": symbol}
@@ -87,6 +133,7 @@ def main() -> int:
         for (path, line), symbol in expected.items()
         if actual.get((path, line), "").lower() != symbol.lower()
     ]
+    stale.extend(stale_ranges)
     scope_status_counts = Counter(row.get("scope_status", "unclassified") for row in inventory_rows)
     video_adapter_rows = [
         row for row in inventory_rows
@@ -157,6 +204,7 @@ def main() -> int:
         "matched_declaration_sites": len(actual) - len(missing),
         "missing_inventory_declarations": missing,
         "stale_inventory_locations": stale,
+        "redundant_source_location_references": redundant_locations,
         "scope_status_counts": dict(sorted(scope_status_counts.items())),
         "scope_mapping_still_required": scope_status_counts.get(
             "requires_shared_mapping_or_adapter_exclusion", 0

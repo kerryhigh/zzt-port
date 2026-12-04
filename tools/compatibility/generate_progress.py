@@ -539,6 +539,7 @@ def main() -> None:
             f"{oop_self_e2_06.get('fields_total', 'not recorded')} fields"
         )
     inventory_correction_date = inv.get("source_inventory_correction", {}).get("date")
+    location_correction_date = inv.get("source_location_correction", {}).get("date")
     branch_audit = runner.get("pascal_branch_inventory_audit", {})
     source_entries = [item for group in source.values() for item in group]
     routine_rows = source.get("routines", [])
@@ -835,7 +836,7 @@ def main() -> None:
         f"**Mandatory blockers closed:** {closed}/11  ",
         f"**Most recent focused differential:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`{latest_focused_detail_suffix}; source `{latest_focused_source}`{latest_focused_evidence_suffix}  ",
         f"**Last full regression-suite run:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}` (reused staging directories; not the E2-11 fresh-staging gate)  ",
-        f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-row correction {inventory_correction_date or 'none'})  ",
+        f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-inventory correction {inventory_correction_date or 'none'}; location correction {location_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
         "",
         "Counts below are generated from the frozen checklist inventory and the latest recorded verification run. Checklist completion markers do not close a release blocker until the blocker pass gate and clean rerun pass.",

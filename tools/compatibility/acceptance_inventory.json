@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-2",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-3",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -43,7 +43,7 @@
         "tools/compatibility/evidence/2026-12-03-e2-01-boardchange-routine-mapping.md"
       ],
       "oracle_output": null,
-      "verification_result": "Partial source inventory evidence. The declaration audit matches 326/326 source locations across 223 routine records. Current routine audit: 114/223 records have a production mapping or explicit scope decision; 109 still require a mapping or adapter/out-of-engine decision; 3 mappings remain partial. The BoardChange routine is now mapped to shared zoo_board_change/BoardClose/BoardOpen using reused D/DP comparisons and the current S/P adapter regression. This mapping adds no direct Pascal session, differential invocation, acceptance closure, integrated fixture, clean-suite credit, or blocker closure. E2-01-AC001 remains partial.",
+      "verification_result": "Partial source inventory evidence. The 2026-12-04 source audit matches 326/326 Pascal declaration sites across 223 routine records, with zero missing, stale, or redundant source locations. Current routine audit: 121/223 records have a production mapping or explicit scope decision; 102 still require a mapping or adapter/out-of-engine decision; 3 mappings remain partial. The source-location correction updates EditorAppendBoard to EDITOR.PAS:51-67 and changes no acceptance IDs or scope. The audit is source-derived (S): it invokes neither the compiled Pascal oracle nor production gameplay and does not add direct Pascal sessions, differential comparisons, acceptance closure, integrated fixture, clean-suite credit, or blocker closure. E2-01-AC001 remains partial. See tools/compatibility/evidence/2026-12-04-e2-01-routine-inventory-audit.md.",
       "required_evidence_classes": [
         "S",
         "P"
@@ -13861,9 +13861,7 @@
         "kind": "source_routine",
         "symbol": "EditorAppendBoard",
         "source_location": [
-          "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:51",
-          "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:51-67",
-          "third_party/reconstruction-of-zzt/SRC/GAME.PAS:278-287"
+          "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:51-67"
         ],
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board"
@@ -58722,9 +58720,7 @@
         "kind": "editor_routine_scope_case",
         "symbol": "EditorAppendBoard",
         "source_location": [
-          "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:51",
-          "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:51-67",
-          "third_party/reconstruction-of-zzt/SRC/GAME.PAS:278-287"
+          "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:51-67"
         ],
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board"
@@ -59801,7 +59797,7 @@
     "oop_bind_selectors": 3,
     "oop_parser_error_paths": 9
   },
-  "change_policy": "Frozen finite acceptance scope. Correction 1 completed source-inventory accounting without changing acceptance IDs. Correction 2 adds only E2-02-AC006 after repeatable direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Future mandatory additions remain limited to newly demonstrated material compatibility defects.",
+  "change_policy": "Frozen finite acceptance scope. Correction 1 completed source-inventory accounting without changing acceptance IDs. Correction 2 adds only E2-02-AC006 after repeatable direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Correction 3 corrects the EditorAppendBoard source location without changing acceptance IDs. Future mandatory additions remain limited to newly demonstrated material compatibility defects.",
   "source_inventory_correction": {
     "revision": "engine-2.0-initial-freeze-correction-1",
     "date": "2026-11-30",
@@ -59822,5 +59818,13 @@
     "case_count_before": 54,
     "case_count_after": 55,
     "evidence": "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md"
+  },
+  "source_location_correction": {
+    "revision": "engine-2.0-initial-freeze-correction-3",
+    "previous_revision": "engine-2.0-initial-freeze-correction-2",
+    "date": "2026-12-04",
+    "reason": "The frozen EditorAppendBoard routine row incorrectly associated GAME.PAS:278-287 with that symbol and listed its declaration both as a point and a body span. Source inspection and the declaration audit show the routine is declared in EDITOR.PAS:51 with body span 51-67; correcting the location changes no acceptance IDs, scope, or verification status.",
+    "acceptance_case_ids_changed": [],
+    "evidence": "tools/compatibility/evidence/2026-12-04-e2-01-routine-inventory-audit.md"
   }
 }
