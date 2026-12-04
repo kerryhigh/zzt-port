@@ -24889,7 +24889,89 @@
           "compatibility_differential_run": false
         }
       }
-    ],
+    ,
+      {
+        "id": "2026-12-04-e2-05-oop-if-cursor-state",
+        "date": "2026-12-04",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "routine": "OOP.PAS::OopExecute #IF; ELEMENTS.PAS::ElementObjectTick DataPos alias",
+        "evidence_class": "D+DP",
+        "result": "passed_focused_direct_pascal_production_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 3,
+        "direct_pascal_sessions_passed": 3,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 3,
+        "differential_comparisons_passed": 3,
+        "differential_exit_code": 0,
+        "cases_matched": 55,
+        "cases_total": 55,
+        "fields_matched": 1485,
+        "fields_total": 1485,
+        "runtime_suite_runs": 3,
+        "runtime_suite_runs_passed": 3,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-04-e2-05-oop-if-cursor-state.out",
+          "raw_bytes": 3646,
+          "raw_sha256": "858AA4610C1FFF71CE7C9E0571F7578FACF2E1EBAD62D04875B43F387E4C558B",
+          "rows": 55,
+          "state_fields_per_row": 27,
+          "repeated_identically_across_focused_runs": true
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_if_case"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-oop-if.js",
+        "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopIfOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "focused_exit_code": 0,
+        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "source_revision": "1b830df3f08b75c5afa9d013fd0ea68e34769e23",
+        "source_tree_sha": "3448a9774264d8d5476566ad6241539577a056ab",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-05-oop-if-cursor-state.md",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "not used for this fixture"
+        },
+        "reference_sources": [
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/OOP.PAS",
+            "sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50"
+          },
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS",
+            "sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71"
+          },
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/GAME.PAS",
+            "sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596"
+          }
+        ],
+        "probe_source_sha256": "1F7BA09A10AF29F3AB6F805A09F5402517A1463A50DCFB3A9E26AE13968303A8",
+        "production_harness_source_sha256": "A0351C1474A87E987C32C73C514D434151C303695B3C84951F65253A5B0B8D36",
+        "production_wasm_sha256": "C3A17393862277184EBC0EA9A58527E197EF9703CCBE8D6117D01ED7453E1AAD",
+        "interventions": "Each case initializes the original Pascal WorldCreate/BoardCreate state, places the #IF condition and #CYCLE 7 command in stat 1, and invokes the real OopExecute routine with Board.Stats[1].DataPos passed by reference. The Pascal display callback is silenced for capture. The production harness mirrors those fixture defaults and passes the corresponding stats[1].data_pos field by reference. No reference gameplay semantics or expected Pascal output were edited.",
+        "source_derived_expectations": "The OopExecute parameter is declared var position, and ElementObjectTick passes DataPos. These source locations define the alias exercised by the fixture; compared field values come from the direct compiled-Pascal oracle output.",
+        "production_only_observations": "tools/runtime-compat/verify.ps1 passed 3/3 focused runs. The OOP IF comparison itself is D+DP; the broader runtime suite remains P evidence and does not close the acceptance case.",
+        "initial_harness_setup_failure": {
+          "attempts": 1,
+          "exit_code": 1,
+          "phase": "fixture setup before meaningful differential comparison",
+          "cause": "production test fixture did not mirror Pascal WorldCreate health 100 and BoardCreate tile initialization",
+          "resolution": "aligned test-only fixture initialization with the direct Pascal setup; left reference gameplay and oracle output untouched",
+          "counted_as_mismatch": false
+        },
+        "verification_limit": "Existing #IF conditions only. Full per-command cursor/state coverage and the frozen malformed-input, parser, lock, recursion, termination, and compound-interaction cases remain outstanding. No E2-10 integrated fixture or clean-suite credit."
+      }
+],
     "e2_09_editor_set_copy": {
       "id": "2026-12-03-e2-09-editor-set-copy-differential",
       "date": "2026-12-03T03:06:00Z",

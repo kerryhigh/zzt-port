@@ -2,6 +2,7 @@ param(
     [string]$PascalToolchain = 'build\pascal-compat-run\Z',
     [string]$DosboxExecutable,
     [switch]$OopErrorsOnly,
+    [switch]$OopIfOnly,
     [switch]$OopThenOnly,
     [switch]$OopBecomeDieOnly,
     [switch]$OopZapRestoreOnly,
@@ -84,6 +85,24 @@ $ErrorActionPreference = 'Stop'
 function Convert-BytesToHexString([byte[]]$Bytes) {
     return [BitConverter]::ToString($Bytes).Replace('-', '')
 }
+function Assert-OopIfOracle([string]$OutputPath) {
+    $oraclePath = Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-04-e2-05-oop-if-cursor-state.out'
+    $expectedHash = '858AA4610C1FFF71CE7C9E0571F7578FACF2E1EBAD62D04875B43F387E4C558B'
+    $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $oraclePath).Hash
+    if ($actualHash -cne $expectedHash) {
+        throw "Pinned direct-Pascal OOP IF output hash changed: $actualHash"
+    }
+    $expectedRows = [IO.File]::ReadAllLines($oraclePath)
+    $actualRows = [IO.File]::ReadAllLines($OutputPath)
+    if ($actualRows.Count -ne $expectedRows.Count) {
+        throw "Direct-Pascal OOP IF output has $($actualRows.Count) rows; pinned oracle has $($expectedRows.Count)."
+    }
+    for ($row = 0; $row -lt $expectedRows.Count; $row++) {
+        if ($actualRows[$row] -cne $expectedRows[$row]) {
+            throw "Direct-Pascal OOP IF row $($row + 1) differs from the pinned oracle."
+        }
+    }
+}
 $expectedSoundTickRows = @(
     'single 1 1 0 0 1 0',
     'odd-first 1 3 1 1 3 64', 'odd-end 2 3 0 0 3 64',
@@ -127,6 +146,7 @@ $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
+if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
 if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
 if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
@@ -2575,6 +2595,64 @@ if ($OopShootBoardOnly) {
 	}
 	Write-Host 'Focused OOP #SHOOT projectile-state direct Pascal and D/DP comparison passed.'
 	return
+}
+
+if ($OopIfOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPIFPRB.PAS') -Destination (Join-Path $stageRoot 'OOPIFPRB.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine and direct OOP #IF cursor/state probe.'
+    Invoke-DosboxSession 'OOPIF-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $oopIfCommands = [Collections.Generic.List[string]]::new()
+    $oopIfCommands.Add('TPC.EXE /B /EBIN /UBIN OOPIFPRB.PAS > OOPIFPRB.LOG')
+    for ($caseId = 1; $caseId -le 55; $caseId++) {
+        $oopIfCommands.Add(('BIN\OOPIFPRB.EXE {0}' -f $caseId))
+    }
+    Invoke-DosboxSession 'OOPIF-COMPILE-RUN' $oopIfCommands.ToArray()
+    foreach ($logName in @('ENGINE.LOG', 'OOPIFPRB.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "OOP IF state probe did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $oopIfRows = [Collections.Generic.List[string]]::new()
+    for ($caseId = 1; $caseId -le 55; $caseId++) {
+        $caseOutputPath = Join-Path $stageRoot ('OOPIF{0:D2}.OUT' -f $caseId)
+        if (-not (Test-Path -LiteralPath $caseOutputPath -PathType Leaf)) {
+            throw "Turbo Pascal OOP IF case $caseId did not create its output file."
+        }
+        $caseOutput = [IO.File]::ReadAllLines($caseOutputPath)
+        if ($caseOutput.Count -ne 2 -or $caseOutput[0] -cne 'started') {
+            throw "Unexpected Turbo Pascal OOP IF case $caseId output: $([string]::Join('; ', $caseOutput))"
+        }
+        $fields = $caseOutput[1].Trim() -split '\s+'
+        if ($fields.Count -ne 28 -or $fields[0] -ne "$caseId") {
+            throw "Turbo Pascal OOP IF case $caseId must contain its ID and 27 state fields: $($caseOutput[1])"
+        }
+        foreach ($field in $fields) {
+            if ($field -notmatch '^-?\d+$') {
+                throw "Non-numeric Turbo Pascal OOP IF field in case ${caseId}: $field"
+            }
+        }
+        $oopIfRows.Add($caseOutput[1].Trim())
+    }
+    $oopIfOutput = Join-Path $stageRoot 'OOPIF.OUT'
+    [IO.File]::WriteAllLines($oopIfOutput, $oopIfRows, [Text.Encoding]::ASCII)
+    Assert-OopIfOracle $oopIfOutput
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-if.js' `
+            $oopIfOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP IF state comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused OOP IF cursor/state direct Pascal and D/DP comparison passed.'
+    return
 }
 
 if ($OopThenOnly) {
@@ -5794,13 +5872,22 @@ for ($caseId = 1; $caseId -le 55; $caseId++) {
         throw "Turbo Pascal OOP IF case $caseId did not create its output file."
     }
     $caseOutput = [IO.File]::ReadAllLines($caseOutputPath)
-    if ($caseOutput.Count -ne 2 -or $caseOutput[0] -cne 'started' -or
-        $caseOutput[1] -notmatch ('^{0} [01]$' -f $caseId)) {
+    if ($caseOutput.Count -ne 2 -or $caseOutput[0] -cne 'started') {
         throw "Unexpected Turbo Pascal OOP IF case $caseId output: $([string]::Join('; ', $caseOutput))"
     }
-    $oopIfRows.Add($caseOutput[1])
+    $fields = $caseOutput[1].Trim() -split '\s+'
+    if ($fields.Count -ne 28 -or $fields[0] -ne "$caseId") {
+        throw "Turbo Pascal OOP IF case $caseId must contain its ID and 27 state fields: $($caseOutput[1])"
+    }
+    foreach ($field in $fields) {
+        if ($field -notmatch '^-?\d+$') {
+            throw "Non-numeric Turbo Pascal OOP IF field in case ${caseId}: $field"
+        }
+    }
+    $oopIfRows.Add($caseOutput[1].Trim())
 }
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'OOPIF.OUT'), $oopIfRows, [Text.Encoding]::ASCII)
+Assert-OopIfOracle (Join-Path $stageRoot 'OOPIF.OUT')
 
 Write-Host 'Compiling and running isolated direct Turbo Pascal OOP #GIVE/#TAKE counter cases: OOPGIVPRB'
 $oopGiveCommands = [Collections.Generic.List[string]]::new()
@@ -7762,15 +7849,7 @@ $expectedOutputs = [ordered]@{
         '5 12 11 10 0 0 0 0 36 1 0',
         '6 12 9 10 0 0 0 0 36 2059 4113'
     )
-    'OOPIF.OUT' = @(
-        '1 1', '2 0', '3 1', '4 0', '5 1', '6 0', '7 1', '8 0',
-        '9 1', '10 0', '11 1', '12 0', '13 1', '14 0', '15 1', '16 0',
-        '17 1', '18 0', '19 1', '20 0', '21 1', '22 0', '23 1', '24 0',
-        '25 1', '26 0', '27 1', '28 0', '29 1', '30 1', '31 0', '32 1',
-        '33 0', '34 1', '35 0', '36 1', '37 0', '38 1', '39 0', '40 1', '41 0',
-        '42 1', '43 1', '44 1', '45 1', '46 1', '47 0', '48 0', '49 1',
-        '50 1', '51 0', '52 1', '53 0', '54 1', '55 0'
-    )
+    'OOPIF.OUT' = @([IO.File]::ReadAllLines((Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-04-e2-05-oop-if-cursor-state.out')))
 }
 # DAMAGE.PAS's complete eight-row direct-Pascal capture is preserved in the
 # E2-08 evidence record. Normalize line endings so the fixed digest is portable

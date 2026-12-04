@@ -11,8 +11,6 @@ procedure RunCase(caseId: integer; condition: TString50; energized: integer;
 	flag: TString50; var output: text);
 	var
 		script: string[255];
-		position: integer;
-		actual: integer;
 	begin
 		WorldCreate;
 		BoardCreate;
@@ -26,6 +24,9 @@ procedure RunCase(caseId: integer; condition: TString50; energized: integer;
 		Board.Stats[1].P1 := 0;
 		Board.Stats[1].P2 := 0;
 		Board.Stats[1].P3 := 0;
+		Board.Stats[1].StepX := 0;
+		Board.Stats[1].StepY := 0;
+		Board.Stats[1].DataPos := 0;
 		Board.Tiles[statX][statY].Element := E_OBJECT;
 		Board.Tiles[statX][statY].Color := $0F;
 		World.Info.EnergizerTicks := energized;
@@ -39,13 +40,22 @@ procedure RunCase(caseId: integer; condition: TString50; energized: integer;
 		GetMem(Board.Stats[1].Data, Length(script));
 		Move(script[1], Board.Stats[1].Data^, Length(script));
 		Board.Stats[1].DataLen := Length(script);
-		Board.Stats[1].DataPos := 0;
-		position := 0;
-		OopExecute(1, position, 'IF condition test');
-		actual := 0;
-		if Board.Stats[1].Cycle = 7 then
-			actual := 1;
-		WriteLn(output, caseId, ' ', actual);
+		OopExecute(1, Board.Stats[1].DataPos, 'IF condition test');
+		WriteLn(output, caseId,
+			' ', Board.Stats[1].Cycle,
+			' ', Board.Stats[1].DataPos,
+			' ', Board.Stats[1].X, ' ', Board.Stats[1].Y,
+			' ', Board.Stats[1].P1, ' ', Board.Stats[1].P2, ' ', Board.Stats[1].P3,
+			' ', Board.Stats[1].StepX, ' ', Board.Stats[1].StepY,
+			' ', Board.Stats[1].DataLen,
+			' ', World.Info.Health, ' ', World.Info.Ammo, ' ', World.Info.Gems,
+			' ', World.Info.Torches, ' ', World.Info.TorchTicks,
+			' ', World.Info.EnergizerTicks, ' ', World.Info.Score,
+			' ', World.Info.BoardTimeSec, ' ', World.Info.BoardTimeHsec,
+			' ', World.Info.CurrentBoard, ' ', Board.StatCount,
+			' ', Board.Tiles[statX][statY].Element, ' ', Board.Tiles[statX][statY].Color,
+			' ', Board.Tiles[obstacleX][obstacleY].Element, ' ', Board.Tiles[obstacleX][obstacleY].Color,
+			' ', Board.Tiles[playerX][playerY].Element, ' ', Board.Tiles[playerX][playerY].Color);
 	end;
 var
 	caseId, errorCode: integer;

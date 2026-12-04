@@ -5,16 +5,21 @@ if (!pascalPath || !wasmPath) {
   throw new Error('Usage: node compare-oop-if.js OOPIF.OUT oop_label.wasm');
 }
 
-const values = fs.readFileSync(pascalPath, 'ascii').trim().split(/\s+/).map(Number);
-if (values.length !== 110 || values.some((value) => !Number.isInteger(value))) {
-	throw new Error(`Turbo Pascal IF probe should contain 55 case/result pairs; got ${values.length} values`);
+const CASES = 55;
+const FIELDS_PER_CASE = 27;
+const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
+if (rows.length !== CASES) {
+  throw new Error(`Turbo Pascal OOP IF probe should contain ${CASES} rows; got ${rows.length}`);
 }
-const pascalResults = new Uint8Array(55);
-for (let i = 0; i < 55; i++) {
-  if (values[i * 2] !== i + 1 || (values[i * 2 + 1] !== 0 && values[i * 2 + 1] !== 1)) {
-    throw new Error(`Malformed Turbo Pascal IF probe pair at case ${i + 1}`);
+
+const pascalState = new Int32Array(CASES * FIELDS_PER_CASE);
+for (let caseIndex = 0; caseIndex < CASES; caseIndex++) {
+  const fields = rows[caseIndex].trim().split(/\s+/).map(Number);
+  if (fields.length !== FIELDS_PER_CASE + 1 || fields[0] !== caseIndex + 1 ||
+      fields.some((value) => !Number.isInteger(value))) {
+    throw new Error(`Malformed Turbo Pascal OOP IF state row ${caseIndex + 1}: ${rows[caseIndex]}`);
   }
-  pascalResults[i] = values[i * 2 + 1];
+  pascalState.set(fields.slice(1), caseIndex * FIELDS_PER_CASE);
 }
 
 (async () => {
@@ -24,12 +29,26 @@ for (let i = 0; i < 55; i++) {
   });
   const status = instance.exports.run_oop_if_condition_checks();
   if (status !== 0) throw new Error(`Production OOP IF harness returned ${status}`);
+
   const pointer = instance.exports.oop_if_output_ptr();
-	const productionResults = new Uint8Array(instance.exports.memory.buffer, pointer, 55);
-	for (let i = 0; i < 55; i++) {
-    if (productionResults[i] !== pascalResults[i]) {
-      throw new Error(`OOP IF case ${i + 1} differs: production ${productionResults[i]}, Turbo Pascal ${pascalResults[i]}`);
+  const productionState = new Int32Array(
+    instance.exports.memory.buffer,
+    pointer,
+    CASES * FIELDS_PER_CASE
+  );
+  for (let index = 0; index < pascalState.length; index++) {
+    if (productionState[index] !== pascalState[index]) {
+      const caseIndex = Math.floor(index / FIELDS_PER_CASE);
+      const fieldIndex = index % FIELDS_PER_CASE;
+      throw new Error(`OOP IF case ${caseIndex + 1} field ${fieldIndex} differs: ` +
+        `production ${productionState[index]}, Turbo Pascal ${pascalState[index]}`);
     }
   }
-	console.log('Turbo Pascal versus production OOP #IF: all 55 outcomes match, including recursive NOT, all four board-edge checks, and ANY search bounds.');
-})();
+
+  console.log(`Turbo Pascal versus production OOP #IF: all ${CASES} cases and ` +
+    `${pascalState.length}/${pascalState.length} state fields match, including the aliased ` +
+    `DataPos cursor, resulting stat, counters, and selected tile state.`);
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

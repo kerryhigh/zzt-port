@@ -58,7 +58,8 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 };
 
 static zoo_state test_state;
-static uint8_t oop_if_outputs[55];
+#define OOP_IF_STATE_FIELDS 27
+static int32_t oop_if_outputs[55 * OOP_IF_STATE_FIELDS];
 static int16_t oop_then_outputs[2 * 7];
 static int16_t oop_become_die_outputs[2 * 7];
 #define OOP_ZAP_RESTORE_SOURCE "#ZAP FOO\r#IDLE\r:FOO\r:FOO\r'FOO\r#RESTORE FOO\r#IDLE\r#END\r"
@@ -649,16 +650,45 @@ static int run_oop_if_case(const char *script, int16_t energizer_ticks,
 	int16_t stat_x, int16_t stat_y, int16_t player_x, int16_t player_y,
 	int16_t obstacle_x, int16_t obstacle_y, uint8_t obstacle_element, uint8_t obstacle_color,
 	const char *flag, int16_t expected_cycle, size_t output_index) {
-	int16_t position = 0;
+	int16_t tile_x, tile_y;
+	int32_t *output = &oop_if_outputs[output_index * OOP_IF_STATE_FIELDS];
 	memset(&test_state, 0, sizeof(test_state));
+	for (tile_x = 0; tile_x < ZOO_BOARD_WIDTH + 2; tile_x++) {
+		for (tile_y = 0; tile_y < ZOO_BOARD_HEIGHT + 2; tile_y++) {
+			test_state.board.tiles[tile_x][tile_y].element = ZOO_E_BOARD_EDGE;
+			test_state.board.tiles[tile_x][tile_y].color = 0;
+		}
+	}
+	for (tile_x = 1; tile_x <= ZOO_BOARD_WIDTH; tile_x++) {
+		for (tile_y = 1; tile_y <= ZOO_BOARD_HEIGHT; tile_y++) {
+			test_state.board.tiles[tile_x][tile_y].element = ZOO_E_EMPTY;
+			test_state.board.tiles[tile_x][tile_y].color = 0;
+		}
+	}
+	for (tile_x = 1; tile_x <= ZOO_BOARD_WIDTH; tile_x++) {
+		test_state.board.tiles[tile_x][1].element = ZOO_E_NORMAL;
+		test_state.board.tiles[tile_x][1].color = 0x0E;
+		test_state.board.tiles[tile_x][ZOO_BOARD_HEIGHT].element = ZOO_E_NORMAL;
+		test_state.board.tiles[tile_x][ZOO_BOARD_HEIGHT].color = 0x0E;
+	}
+	for (tile_y = 1; tile_y <= ZOO_BOARD_HEIGHT; tile_y++) {
+		test_state.board.tiles[1][tile_y].element = ZOO_E_NORMAL;
+		test_state.board.tiles[1][tile_y].color = 0x0E;
+		test_state.board.tiles[ZOO_BOARD_WIDTH][tile_y].element = ZOO_E_NORMAL;
+		test_state.board.tiles[ZOO_BOARD_WIDTH][tile_y].color = 0x0E;
+	}
 	test_state.board.stat_count = 1;
 	test_state.board.stats[0].x = player_x;
 	test_state.board.stats[0].y = player_y;
 	test_state.board.stats[1].x = stat_x;
 	test_state.board.stats[1].y = stat_y;
 	test_state.board.stats[1].data = (char *) script;
+	test_state.board.stats[1].data_pos = 0;
 	test_state.board.stats[1].data_len = (int16_t) strlen(script);
+	test_state.board.tiles[stat_x][stat_y].element = ZOO_E_OBJECT;
+	test_state.board.tiles[stat_x][stat_y].color = 0x0F;
 	test_state.world.info.energizer_ticks = energizer_ticks;
+	test_state.world.info.health = 100;
 	if (obstacle_x != 0 || obstacle_y != 0) {
 		test_state.board.tiles[obstacle_x][obstacle_y].element = obstacle_element;
 		test_state.board.tiles[obstacle_x][obstacle_y].color = obstacle_color;
@@ -666,8 +696,34 @@ static int run_oop_if_case(const char *script, int16_t energizer_ticks,
 	if (flag != NULL) {
 		strncpy(test_state.world.info.flags[0], flag, sizeof(test_state.world.info.flags[0]) - 1);
 	}
-	zoo_oop_execute(&test_state, 1, &position, "Test");
-	oop_if_outputs[output_index] = test_state.board.stats[1].cycle == 7 ? 1 : 0;
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Test");
+	output[0] = test_state.board.stats[1].cycle;
+	output[1] = test_state.board.stats[1].data_pos;
+	output[2] = test_state.board.stats[1].x;
+	output[3] = test_state.board.stats[1].y;
+	output[4] = test_state.board.stats[1].p1;
+	output[5] = test_state.board.stats[1].p2;
+	output[6] = test_state.board.stats[1].p3;
+	output[7] = test_state.board.stats[1].step_x;
+	output[8] = test_state.board.stats[1].step_y;
+	output[9] = test_state.board.stats[1].data_len;
+	output[10] = test_state.world.info.health;
+	output[11] = test_state.world.info.ammo;
+	output[12] = test_state.world.info.gems;
+	output[13] = test_state.world.info.torches;
+	output[14] = test_state.world.info.torch_ticks;
+	output[15] = test_state.world.info.energizer_ticks;
+	output[16] = test_state.world.info.score;
+	output[17] = test_state.world.info.board_time_sec;
+	output[18] = test_state.world.info.board_time_hsec;
+	output[19] = test_state.world.info.current_board;
+	output[20] = test_state.board.stat_count;
+	output[21] = test_state.board.tiles[stat_x][stat_y].element;
+	output[22] = test_state.board.tiles[stat_x][stat_y].color;
+	output[23] = test_state.board.tiles[obstacle_x][obstacle_y].element;
+	output[24] = test_state.board.tiles[obstacle_x][obstacle_y].color;
+	output[25] = test_state.board.tiles[player_x][player_y].element;
+	output[26] = test_state.board.tiles[player_x][player_y].color;
 	return test_state.board.stats[1].cycle == expected_cycle ? 0 : 1;
 }
 
