@@ -2296,7 +2296,7 @@
       "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
       "Malformed OOP #CHANGE error paths can continue with uninitialized Pascal local tile bytes after OopParseTile rejects a tile name; observed tile mutations can therefore depend on stack/allocation history. Production initializes these locals to EMPTY to avoid C undefined reads, while preserving earlier successful parses within an execution. The focused 2026-11-30 comparison excludes those mutation values and PIT cursor/duration; stable error/message/timer/script/queued-sound fields match. This is an environment-dependent limitation, not an unexplained comparable mismatch. See tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md.",
       "For an absent external .HLP file, direct Pascal TextWindowOpenFile leaves zero lines and sets IOResult=103. The shared zoo_io_handle API does not model Pascal sticky IOResult, so the focused production comparison checks only zero line count; this result is an explicit compatibility gap, not a matched I/O-result differential. ResourceDataHeader lookup/fallback and TextWindowSaveFile remain unverified. See tools/compatibility/evidence/2026-12-03-e2-06-text-window-open-file.md.",
-      "At WorldSave -> BoardClose serialization allocation failure, reconstructed Pascal halts with runtime error 203 before rewriting the destination, while shared zoo_world_save returns recoverable ZOO_ERROR_NOMEM after clearing the old board descriptor. The cause and pre-halt boundary are reproducible in two fresh runs per implementation; the engine failure contract remains unresolved. See tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md."
+      "At WorldSave -> BoardClose allocation failure, reconstructed Pascal halts the DOS process with runtime error 203. The shared engine latches terminal ZOO_ERROR_NOMEM and prevents further save, world-play, tick, or game-start operations on that state; cleanup remains available. The library does not terminate its host process, so its caller must treat this state as fatal. This bounded host-process difference is documented and accepted for AC006; there is no post-halt DP state and no unexplained engine mismatch."
     ],
     "remaining_mandatory_work": [
       "E2-02: complete the remaining .ZZT/.SAV/.BRD/.HI valid, malformed, truncation, serialization, and round-trip matrix; the 289-prefix .BRD sweep and trailing-data/save-reopen subcases are supplemental only.",
@@ -2306,8 +2306,7 @@
       "E2-04 through E2-06: close the remaining element, OOP, and allocator/alias cases. E2-08: AC001 capture infrastructure and AC004 Player callback behavior are complete; AC002 broad logical cell/text-window coverage, AC003 the logical sound producer matrix, and AC005 producer inventory/aggregate coverage remain. E2-07 is closed: AC005 completes the frozen input-path accounting and simultaneous keyboard order matrix; all 29/29 RNG call sites and DOS-time Randomize are direct D/DP covered. Integrated-only support remains credited only under E2-10.",
       "E2-09: complete editor board/property/stat/object/copy-paste mutations and their direct Pascal comparisons; high-score table byte semantics are shared and directly verified.",
       "E2-11: after E2-01 through E2-10 close, complete the fresh staging run, repeat heap-sensitive cases, and publish the completion record.",
-      "E2-04: compare the repeatable reconstructed-Pascal ColorNames[0] messages against an authentic shipped DOS ZZT.EXE (not yet available), then complete the frozen callback inventory and integrated interaction gate. The direct source/production mismatch is resolved; no E2-04 closure is claimed.",
-      "E2-02-AC006: define and implement a terminal shared-engine allocation-failure outcome for WorldSave/BoardClose, then repeat two injected production runs and verify no save or gameplay continuation."
+      "E2-04: compare the repeatable reconstructed-Pascal ColorNames[0] messages against an authentic shipped DOS ZZT.EXE (not yet available), then complete the frozen callback inventory and integrated interaction gate. The direct source/production mismatch is resolved; no E2-04 closure is claimed."
     ],
     "non_blocking_limitations": [
       "Physical Android device testing, UI rendering, platform audio, and frontend adapters are outside Engine 2.0 scope.",
@@ -2351,8 +2350,7 @@
       "Do any supported ZZT operation cases expose materially different serialized or editor state across the remaining controlled allocator histories and truncation boundaries? The single-byte 03 short-header behavior is now directly captured for one documented allocator setup; broader matrix comparisons will determine whether further mandatory cases are needed.",
       "Does selecting or opening an absent trailing board through the original GameTitleLoop/BoardChange route produce stable defined state? A supplemental W/P title route on the missing-trailing-board fixture matched 10,278 state fields while staying on complete board 0; the absent-board-1 route and cross-environment heap behavior remain untested. Arbitrary bytes read beyond the serialized record are not a compatibility target.",
       "Does an authentic shipped DOS ZZT.EXE produce the same Black key/door ColorNames[0] message bytes observed in the direct Turbo Pascal 5.5 build? The reconstructed-source probe repeated exactly in two fresh DOSBox-X sessions and shared production matches it, but no original release executable has been run; keep E2-04-AC003 open.",
-      "Does shared file handling need explicit Pascal IOResult state for absent TextWindowOpenFile inputs, and what are the direct external-versus-ResourceDataHeader fallback and TextWindowSaveFile byte/error outcomes? The external loader was tested only after controlled ResourceDataHeader.EntryCount=-1 setup.",
-      "What shared-engine fatal/nonrecoverable outcome should represent Turbo Pascal runtime error 203 at BoardClose allocation failure, and how can the API ensure callers cannot resume gameplay or continue saving after ZOO_ERROR_NOMEM?"
+      "Does shared file handling need explicit Pascal IOResult state for absent TextWindowOpenFile inputs, and what are the direct external-versus-ResourceDataHeader fallback and TextWindowSaveFile byte/error outcomes? The external loader was tested only after controlled ResourceDataHeader.EntryCount=-1 setup."
     ],
     "production_only_regression_results": {
       "configured_targeted_cases": 10,
@@ -2360,7 +2358,7 @@
       "failed": 0,
       "case": "Eight production-only regression groups: the previously recorded seven plus the shared text-window sort/line-length-metadata regression. These remain separate from direct Pascal comparisons.",
       "classification": "P with source-derived expected behavior; these remain separate from direct Pascal probes.",
-      "source_revision": "5bb6f5db97356d29b4378912a6fcf76a93c6c59a",
+      "source_revision": "668ac8c2ad79b4f42fe56f5c534745a29c6cf5cf",
       "cases": [
         {
           "case": "seeded zoo_editor_brd_transfer safe-reopen model",
@@ -2484,16 +2482,21 @@
         },
         {
           "case": "WorldSave BoardClose serialization allocation failure",
-          "result": "passed as a production regression; compatibility acceptance remains partial",
-          "classification": "P-only allocator-injection assertion; known D/P failure-contract mismatch is tracked by E2-02-AC006, with no DP credit",
-          "source_revision": "5bb6f5db97356d29b4378912a6fcf76a93c6c59a",
+          "result": "passed as a production-only regression; satisfies E2-02-AC006 P evidence",
+          "classification": "P-only allocator-injection assertion with two repeated runs; no post-halt DP claim",
+          "source_revision": "668ac8c2ad79b4f42fe56f5c534745a29c6cf5cf",
           "coverage": {
             "runs": 2,
             "error": "ZOO_ERROR_NOMEM (-1)",
             "failed_allocation_bytes": 4797,
             "save_bytes_written": 0,
             "board_descriptor_cleared": true,
-            "previous_board_length_retained": 123
+            "previous_board_length_retained": 123,
+            "terminal_error_latched": true,
+            "repeated_save_blocked": true,
+            "world_play_blocked": true,
+            "tick_stopped_without_state_change": true,
+            "game_start_blocked": true
           },
           "evidence": "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md"
         }
@@ -4820,6 +4823,28 @@
           "ndk": "27.2.12479018"
         },
         "scope_note": "Platform builds only confirm shared-engine integration; no device or frontend presentation compatibility is claimed."
+      },
+      "android_build_after_ac006": {
+        "source_revision": "668ac8c2ad79b4f42fe56f5c534745a29c6cf5cf",
+        "source_tree_sha": "47dda9366029381268497cdaaa561649ea4e8ffe",
+        "command": "$env:GRADLE_USER_HOME='build/gradle-user-home'; .\\gradlew.bat :app:assembleDebug",
+        "exit_code": 0,
+        "gradle": "8.11.1",
+        "ndk": "27.2.12479018",
+        "native_abis": [
+          "arm64-v8a",
+          "x86_64"
+        ],
+        "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+        "artifact_bytes": 843102,
+        "artifact_sha256": "C40492007DD80ABF958D11849CB25DBD1A73D7CBD463796903B1CD0B5E1C8546",
+        "device_tested": false,
+        "non_fatal_warnings": [
+          "Android analytics settings were not writable in this environment.",
+          "Installed SDK tools reported an SDK XML version mismatch.",
+          "NDK emitted existing unused-variable and unsupported pragma warnings."
+        ],
+        "engine_milestone_credit": false
       }
     },
     "title_refused_abort_return": {
@@ -7410,6 +7435,13 @@
         "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-trailing-save-reopen.md",
         "resolved_date": "2026-12-02",
         "evidence_class": "D+DP"
+      },
+      {
+        "question": "What shared-engine fatal/nonrecoverable outcome should represent Turbo Pascal runtime error 203 at BoardClose allocation failure, and how can the API ensure callers cannot resume gameplay or continue saving after ZOO_ERROR_NOMEM?",
+        "resolution": "AC006 is satisfied by a sticky shared-state terminal_error set to ZOO_ERROR_NOMEM at the real BoardClose allocation boundary. Repeated saves, world play, tick advancement, and game start are rejected; cleanup remains permitted. Turbo Pascal halts at runtime error 203, whereas the library leaves host-process exit to its caller. No post-halt state exists for DP, and zero unexplained mismatches remain.",
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md",
+        "resolved_date": "2026-12-04",
+        "evidence_class": "D+S+P"
       }
     ],
     "timed_board_countdown_differential": {
@@ -25771,6 +25803,16 @@
         "date": "2026-12-04",
         "summary": "E2-02-AC006: two fresh compiled-Pascal sessions halted with runtime error 203 after the 67-byte EditorAppend capture and left the 1,154-byte destination unchanged; two production allocator-injection suites returned ZOO_ERROR_NOMEM and wrote zero bytes. This confirms one explained D/P failure-contract discrepancy; the shared terminal outcome remains open. E2-02 stays partial; no DP, E2-10, E2-11, or blocker-closure credit.",
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md"
+      },
+      {
+        "id": "2026-12-04-e2-02-boardclose-oom-terminal",
+        "date": "2026-12-04",
+        "source_revision": "668ac8c2ad79b4f42fe56f5c534745a29c6cf5cf",
+        "source_tree_sha": "47dda9366029381268497cdaaa561649ea4e8ffe",
+        "summary": "E2-02-AC006 is complete: two fresh compiled-Pascal sessions repeat runtime error 203 and preserve the destination; two production runtime-suite runs prove the shared terminal latch blocks repeated save, world play, tick advancement, and game start. No post-halt DP or E2-10/E2-11 credit is claimed; E2-02 remains open. Android Gradle 8.11.1 / NDK 27.2.12479018 assembleDebug passed for arm64-v8a and x86_64; the Windows x64 build and its three CTests passed at this implementation checkpoint.",
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md",
+        "android_build_exit_code": 0,
+        "android_device_tested": false
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -31035,6 +31077,15 @@
         "published_parent": "aa8bfe2dacf070c4dcd4a270b7946239abb023bc",
         "published_tree_sha": "d7f9aafa1eaab41c68d81abf14a237d397430b4a",
         "verification": "Connected @GitHub integration advanced public kerryhigh/zzt-port main by fast-forward; local and published tree SHAs match, the mapped parent is the previous published checkpoint, and EDAPPOOM.PAS was fetched back successfully."
+      },
+      {
+        "local_commit": "668ac8c2ad79b4f42fe56f5c534745a29c6cf5cf",
+        "local_parent": "d2f78167607cf4ea27b63c42c26c8282dacfdb42",
+        "local_tree_sha": "47dda9366029381268497cdaaa561649ea4e8ffe",
+        "published_commit": "ff6eb18ee2caa30dc9a6b25ea6919b59923244fc",
+        "published_parent": "73a645a55735bf07e772972b9975c7128f098e0b",
+        "published_tree_sha": "47dda9366029381268497cdaaa561649ea4e8ffe",
+        "verification": "Connected @GitHub integration advanced kerryhigh/zzt-port main without force; local and published trees match and the published implementation files were fetched back and verified."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -32723,10 +32774,10 @@
       "date": "2026-12-04",
       "blocker": "E2-02",
       "acceptance_case": "E2-02-AC006",
-      "status": "partial",
+      "status": "complete",
       "evidence_class": "D+S+P",
-      "source_revision": "5bb6f5db97356d29b4378912a6fcf76a93c6c59a",
-      "source_tree_sha": "d7f9aafa1eaab41c68d81abf14a237d397430b4a",
+      "source_revision": "668ac8c2ad79b4f42fe56f5c534745a29c6cf5cf",
+      "source_tree_sha": "47dda9366029381268497cdaaa561649ea4e8ffe",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_differential_comparisons": 0,
@@ -32755,7 +32806,15 @@
         "android_ndk_directory": "30.0.16248370",
         "clang": "21.0.0",
         "node": "v22.19.0"
-      }
+      },
+      "terminal_latch_verified": true,
+      "terminal_error": "ZOO_ERROR_NOMEM (-1)",
+      "repeated_save_rejected": true,
+      "world_play_rejected": true,
+      "tick_stopped_without_state_advance": true,
+      "game_start_rejected": true,
+      "cleanup_remains_available": true,
+      "host_process_exit_modeled_by_shared_library": false
     }
   }
 }

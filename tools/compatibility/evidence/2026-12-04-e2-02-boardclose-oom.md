@@ -1,6 +1,6 @@
 # E2-02-AC006 — BoardClose allocation failure during WorldSave
 
-**Status: partial; known compatibility discrepancy remains open.** This is one evidence-backed addition to the frozen inventory. It does not close E2-02 or add integrated replay credit.
+**Status: complete for the frozen acceptance case. E2-02 remains open.** The evidence-backed inventory correction adds one case, bringing the frozen total to 55. This case adds no integrated replay or clean-suite credit.
 
 ## Original Pascal behavior
 
@@ -19,13 +19,22 @@ The shared regression in [board_close_oom.c](../../runtime-compat/board_close_oo
 - The failed allocation requested 4,797 bytes, and the active board remains board 1.
 - The memory handle position stays at zero and its seeded bytes remain unchanged.
 
-The focused runtime suite passed with this regression. This is **P** evidence, not a Pascal differential.
+The focused production suite passed twice with this regression. This is **P** evidence, not a Pascal differential.
 
-## Compatibility finding and release criterion
+## Compatibility finding and acceptance result
 
-The production result safely reports the allocation failure and prevents `zoo_world_save` from writing the save buffer. Pascal instead terminates at `GetMem` with runtime error 203. Because the original process halts, there is no post-error Pascal return state to compare; no `DP` result is claimed. The different failure contract is explained, but remains unresolved: Engine 2.0 requires a documented, nonrecoverable shared-engine outcome so a caller cannot resume the world or continue the save after this failure. The checked-in regression must be repeated twice along with two fresh Pascal sessions before this acceptance case can pass. Do not compare DOS segment:offset values or host pointer values.
+At the failed BoardClose allocation, production now records terminal_error=ZOO_ERROR_NOMEM in the shared game state. The zoo_state_terminal_error accessor exposes that state. Stateful entry points refuse to continue using that state: repeated saves and world-play requests return the terminal error; zoo_tick stops before advancing the cycle or game state; and zoo_game_start refuses to restart the session. World close remains available for cleanup. A fresh game state can be created only through state initialization.
 
-The direct result uses **D+S** evidence; the production failure path uses **P**. The repeatable discrepancy justifies one finite inventory correction: `engine-2.0-initial-freeze-correction-2` adds E2-02-AC006, taking the mandatory inventory from 54 to 55 cases. The case remains partial until the shared engine has a terminal allocation-failure outcome. This adds no E2-10 fixture, E2-11 clean-suite, or blocker-closure credit.
+The checked-in production regression fails the real serialization allocation requested by zoo_world_save, which is 4,797 bytes. It confirms the old descriptor is cleared, its prior length remains 123, no bytes are written, and the terminal latch blocks subsequent save and gameplay operations. Two runtime compatibility suite invocations passed these checks. The additional real-loop harness in oop_movement.c uses production zoo_game_io.c, zoo_game.c, and zoo.c paths; it exercises the real game loop, not a separate behavioral model.
+
+- **D:** Two fresh compiled Turbo Pascal 5.5 sessions halt with runtime error 203 at GetMem and preserve the destination bytes.
+- **S:** The preserved Pascal source establishes the allocation and halt order; the gameplay units were not modified for the probe.
+- **P:** Two repeated production runtime-suite runs pass the injected allocation failure and terminal-latch assertions.
+- **DP:** None. Pascal halts at the failure, so there is no post-failure return state to compare. No post-halt values are inferred.
+- **I:** No E2-10 fixture credit. The real-loop regression checks this one OOM path and does not expand the frozen ten-fixture replay corpus.
+- **Unexplained mismatches:** Zero for this case.
+
+The engine-level acceptance criterion is satisfied: this shared state cannot continue gameplay or saving after the allocation failure. The original DOS process halts entirely; the shared library does not terminate its host process. A platform caller must treat the terminal state as fatal and stop or exit. This documented caller boundary is not an unexplained engine mismatch. The E2-02-AC006 case is complete; E2-02 and the overall milestone remain open.
 
 ## Reproduction
 

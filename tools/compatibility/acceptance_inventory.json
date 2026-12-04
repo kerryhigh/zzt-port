@@ -753,7 +753,7 @@
       "kind": "acceptance_requirement",
       "requirement": "At the WorldSave to BoardClose serialization allocation boundary, two fresh direct Pascal sessions must halt with runtime error 203 before rewriting the destination; two production allocator-injection runs must exercise the actual zoo_world_save path, write zero bytes, and establish a nonrecoverable shared-engine outcome that prevents further save or gameplay calls. Compare only state observable before Pascal halts; do not require DOS segment:offset or host pointer equality.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:188",
-      "status": "partial",
+      "status": "complete",
       "evidence_class": "D+S+P",
       "source_location": [
         "third_party/reconstruction-of-zzt/SRC/GAME.PAS:210-213",
@@ -763,22 +763,26 @@
       ],
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_game_io.c:zoo_board_close_internal",
-        "third_party/libzoo/src/libzoo/zoo_game_io.c:zoo_world_save"
+        "third_party/libzoo/src/libzoo/zoo_game_io.c:zoo_world_save",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_start",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_state_terminal_error"
       ],
       "test_fixture": [
         "tools/pascal-compat/EDAPPOOM.PAS",
         "tools/pascal-compat/verify-editor-append-oom.ps1",
         "tools/runtime-compat/board_close_oom.c",
         "tools/runtime-compat/board-close-oom-smoke.js",
-        "tools/runtime-compat/verify.ps1"
+        "tools/runtime-compat/verify.ps1",
+        "tools/runtime-compat/oop_movement.c"
       ],
       "oracle_output": [
         "tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md",
         "Two fresh TP 5.5 sessions: runtime error 203; pre-save heap 256 bytes; destination unchanged, SHA-256 7583aed4b8e35c33f8b9ad84525d8be7f3267366d51c6b4ed33e5c021fc1028f.",
-        "Two production allocator-injection runs: ZOO_ERROR_NOMEM (-1), 4,797-byte allocation rejected, zero bytes written."
+        "Two injected production runtime-suite runs: ZOO_ERROR_NOMEM (-1), 4,797-byte allocation rejected, zero bytes written; terminal state prevents repeated save, world play, tick advancement, and game start."
       ],
-      "verification_result": "Two fresh compiled-Pascal runs repeat the terminal runtime error 203 and preserve the destination; two production runtime-suite runs exercise actual zoo_world_save and return ZOO_ERROR_NOMEM without writes. These results establish a known failure-contract discrepancy but cannot produce a post-halt DP comparison. The shared nonrecoverable failure outcome remains unimplemented; status partial.",
-      "scope_status": "material_known_discrepancy_terminal_failure_contract_open",
+      "verification_result": "Two fresh direct Turbo Pascal 5.5 sessions repeat runtime error 203 at GetMem and preserve the destination; the unchanged source establishes operation order. Two injected production runtime-suite runs fail the actual 4,797-byte zoo_world_save allocation, write zero bytes, and prove the terminal latch rejects repeated save, world play, tick advancement, and game start. D+S+P acceptance evidence is complete; DP is unavailable because Pascal halts before returning. Host-process exit is caller-owned. Zero unexplained mismatches; no E2-10 fixture or E2-11 clean-suite credit.",
+      "scope_status": "terminal_engine_outcome_verified; host_process_exit_is_a_documented_caller_boundary",
       "required_evidence_classes": [
         "D",
         "S",
