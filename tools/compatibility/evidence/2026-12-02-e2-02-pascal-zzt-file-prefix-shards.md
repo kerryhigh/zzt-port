@@ -88,6 +88,10 @@ The nineteenth consecutive 512 prefixes matched in two fresh DOSBox-X captures: 
 
 The twentieth consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **5,111,552** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. Source and harness revision: `b58b434518ed31e82231ba180204309fdd76947b`.
 
+## Shard 21: prefixes 10240-10751
+
+The twenty-first consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **5,373,696** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. Source and harness revision: `e6babbe83299e7267d2477491b2736b327d3ba05`.
+
 ## Oracle and environment controls
 
 The only oracle source intervention was the existing staged `GAME.PAS` DisplayIOError acknowledgement hook, which lets unattended malformed-file probes return. `WorldLoad`, `WorldUnload`, `BlockRead`, and serialization semantics were compiled from the untouched reconstructed source. The probe seeded the eight `Board.Stats[0]` fields left uninitialized by `BoardCreate` to match the production harness's controlled allocation. Numeric pointers and out-of-record allocator contents are not compared.
