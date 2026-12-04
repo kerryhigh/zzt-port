@@ -2311,7 +2311,8 @@
       "Physical Android device testing, UI rendering, platform audio, and frontend adapters are outside Engine 2.0 scope.",
       "Allocator reuse, unread destination tails, BIOS time, and physical sound output follow the explicit environment-dependent compatibility contract in ENGINE_2.0_CHECKLIST.md.",
       "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.",
-      "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
+      "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested.",
+      "Malformed/truncated ZZT.DAT headers, invalid resource offsets, and a matched but unreadable embedded payload competing with a same-name external file remain untested. Valid duplicate, forced-external, and unmatched-fallback routes are directly verified; malformed-resource behavior has no frozen acceptance case and is optional."
     ],
     "recent_progress": "E2-09 row-9 TimeLimitSec route now matches compiled Pascal and shared LibZoo on 5/5 fields while preserving the original false dirty flag. The full clean runner passed 176 direct sessions, 89/89 configured differentials, all ten integrated fixtures (238 checkpoints / 824,821 fields / 169 logical cycles / 587,560 cycle fields), and zero unexplained mismatches. After the run, EDBTIME.OUT was pinned; the focused runtime suite and explicit comparator then passed. E2-09-AC002 remains partial; no acceptance case or blocker closed.",
     "high_score_differential": {
@@ -2349,7 +2350,7 @@
       "Do any supported ZZT operation cases expose materially different serialized or editor state across the remaining controlled allocator histories and truncation boundaries? The single-byte 03 short-header behavior is now directly captured for one documented allocator setup; broader matrix comparisons will determine whether further mandatory cases are needed.",
       "Does selecting or opening an absent trailing board through the original GameTitleLoop/BoardChange route produce stable defined state? A supplemental W/P title route on the missing-trailing-board fixture matched 10,278 state fields while staying on complete board 0; the absent-board-1 route and cross-environment heap behavior remain untested. Arbitrary bytes read beyond the serialized record are not a compatibility target.",
       "Does an authentic shipped DOS ZZT.EXE produce the same Black key/door ColorNames[0] message bytes observed in the direct Turbo Pascal 5.5 build? The reconstructed-source probe repeated exactly in two fresh DOSBox-X sessions and shared production matches it, but no original release executable has been run; keep E2-04-AC003 open.",
-      "What are the direct external-versus-ResourceDataHeader fallback and precedence outcomes? The focused external-loader route uses controlled ResourceDataHeader.EntryCount=-1; broader fallback selection remains incomplete."
+      "How does TextWindowOpenFile behave with a truncated resource header, invalid offset, or matched but unreadable embedded payload when a same-name external file exists? Valid-header duplicate, forced-external, and unmatched-fallback routes are directly verified; malformed-resource behavior has no frozen acceptance case and remains optional."
     ],
     "production_only_regression_results": {
       "configured_targeted_cases": 10,
@@ -7400,6 +7401,13 @@
     },
     "published_revision": "74d035a052860cad4a3b9650e239b2b705d0162b",
     "resolved_compatibility_questions": [
+      {
+        "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
+        "resolution": "Two fresh compiled Turbo Pascal sessions repeat a 42-byte capture; direct production comparison matches all bytes across case-insensitive selection of the last duplicate entry, '*' forcing the same-name external file, and no-match fallback to an external file. The original routine lazily loads the valid ZZT.DAT header. Malformed headers, offsets, and unreadable matched payloads remain optional untested cases.",
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-text-window-resource-precedence.md; tools/pascal-compat/TWPRES.PAS; tools/pascal-compat/compare-text-window-resource-precedence.js",
+        "resolved_date": "2026-12-04",
+        "evidence_class": "D+S+DP+P"
+      },
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
         "resolution": "The original SoundCheckTimeIntr and SoundHasTimeElapsed source path was directly compiled and exercised with controlled BIOS hundredths and TimerTicks phases. The initial sample, stable hundredth, second-only change, even-to-odd transition, threshold-retention, and 99-to-00 handoff cases matched the shared logical clock for all elapsed decisions and updated caller counters.",
@@ -25827,6 +25835,14 @@
         "source_tree_sha": "47dda9366029381268497cdaaa561649ea4e8ffe",
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-text-window-missing-ioresult.md",
         "summary": "E2-06 TextWindowOpenFile missing-file comparison now includes Pascal IOResult: D 4/4 fresh sessions, DP 1/1 comparator, and P 1/1 runtime suite passed. Both Pascal captures report zero lines and 103; production matches both, and the next production IOResult read clears to zero. The 10 populated-file routes, 15 line records, and 11 normalized paths still match. This resolves the comparison gap only; E2-06-AC002 remains partial, with no clean-suite or integrated-fixture credit."
+      },
+      {
+        "id": "2026-12-04-e2-06-text-window-resource-precedence",
+        "date": "2026-12-04",
+        "source_revision": "15e1d4bc83746943e1ee4d7d85d7c8e49fed3a2a",
+        "source_tree_sha": "cfbe8609920dee1c9d6dfd75628dfb35cb668deb",
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-text-window-resource-precedence.md",
+        "summary": "Valid TextWindowOpenFile resource precedence now has a repeated 42-byte direct Pascal capture and a matching shared-engine differential: last duplicate wins, '*' forces the matching external file, and a nonmatching resource name falls back externally. The focused runtime suite passed. Malformed resource data remains optional; no frozen acceptance case, integrated fixture, clean-suite credit, or blocker closure is claimed."
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -31109,6 +31125,15 @@
         "published_parent": "ff6eb18ee2caa30dc9a6b25ea6919b59923244fc",
         "published_tree_sha": "5a56c8d8c28d564b261106d2021dbec319cc2054",
         "verification": "Connected @GitHub integration advanced kerryhigh/zzt-port main without force; exact tree SHA verified and COMPATIBILITY_PROGRESS.md, the acceptance inventory, and evidence were fetched back through the integration."
+      },
+      {
+        "local_commit": "15e1d4bc83746943e1ee4d7d85d7c8e49fed3a2a",
+        "local_parent": "6afd5950eb04f679312183283ef09ba68e7a062b",
+        "local_tree_sha": "cfbe8609920dee1c9d6dfd75628dfb35cb668deb",
+        "published_commit": "51afbf06859f3d9aa6f6cba607c4fea7225ac185",
+        "published_parent": "354c4f79dd46c32b00ab325a093d488b3ab44e71",
+        "published_tree_sha": "cfbe8609920dee1c9d6dfd75628dfb35cb668deb",
+        "verification": "Connected @GitHub integration advanced kerryhigh/zzt-port/main without force; local and published trees match, the parent maps to the preceding checkpoint, and TWPRES.OUT was fetched back with its expected blob SHA."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -31596,7 +31621,7 @@
         }
       },
       "limitations": [
-        "The probe forces the external-file route with controlled ResourceDataHeader.EntryCount=-1; ResourceDataHeader lookup/fallback precedence is untested.",
+        "This external-file probe forces ResourceDataHeader.EntryCount=-1; valid lazy-header, duplicate, forced-external, and unmatched-fallback routes are covered separately by the TWPRES direct differential. Malformed/truncated resource data remains optional.",
         "Text editing and EditorEditHelpFile dispatch, write failures, and .HLP round trips remain unverified; TextWindowSaveFile has its own focused byte differential.",
         "This supplemental route does not close E2-06-AC002 or E2-09-AC001, add an E2-10 fixture, or receive clean-suite credit."
       ],
@@ -31617,6 +31642,85 @@
       },
       "test_harness_sha256": "9618F1FF6E998C2D497C0F2017C2000754A21153CB02D10C180347BE1E1C1C9D",
       "production_harness_sha256": "91E4E73A1CCCAFB821D6BF10C0ECA705CC160B3148314358180BE38E919A83C2"
+    },
+    "e2_06_text_window_resource_precedence": {
+      "id": "2026-12-04-e2-06-text-window-resource-precedence",
+      "date": "2026-12-04",
+      "blocker": "E2-06",
+    "source_revision": "15e1d4bc83746943e1ee4d7d85d7c8e49fed3a2a",
+    "source_tree_sha": "cfbe8609920dee1c9d6dfd75628dfb35cb668deb",
+      "routine": "TextWindowOpenFile valid ResourceDataHeader duplicate, '*' override, and unmatched external fallback",
+      "evidence_class": "D+S+DP+P",
+      "result": "passed_focused_resource_precedence_differential",
+      "acceptance_case_status": "no acceptance case closed; E2-06 remains partial",
+      "related_acceptance_cases": [],
+      "route_cases_matched": 3,
+      "route_cases_total": 3,
+      "capture_bytes_matched": 42,
+      "capture_bytes_total": 42,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "repeat_capture_identical": true,
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "production_only_regression_groups": 1,
+      "production_resource_file_opens": 2,
+      "production_external_file_opens": 2,
+      "production_path_failures": 0,
+      "production_open_result": 1,
+      "production_entry_count": 2,
+      "production_final_io_result": 0,
+      "unexplained_mismatches": 0,
+      "routes": [
+        {"request": "dup.hlp", "result": "SECOND plus original blank/@ rows", "rule": "last case-insensitive duplicate wins over the first entry and same-name external file"},
+        {"request": "*DUP.HLP", "result": "EXTERNAL", "rule": "asterisk bypasses the matching resource-table entries"},
+        {"request": "fallback.hlp", "result": "FALLBACK", "rule": "no matching resource entry falls back to the external file"}
+      ],
+      "oracle_output": {
+        "path": "tools/pascal-compat/oracle-outputs/TWPRES.OUT",
+        "generated_bytes": 42,
+        "generated_sha256": "1cbdf8f01ee38e3bfcfd2c10bff6040a44b52bf2290dfa995f119aab85ed0779",
+        "git_blob_sha": "da2713ff1c6d17c986467dbec08ae90b3aa3f601",
+        "stable_across_fresh_sessions": true,
+        "fresh_sessions": 2
+      },
+      "pascal_probe": "tools/pascal-compat/TWPRES.PAS",
+      "pascal_probe_sha256": "29c518f4a15f9d921caf82f5e571ef4cb9f477ad422ca83ce09c671038fdd2dd",
+      "pascal_source_sha256": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_load_resource_data_header",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_find_resource_data",
+        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_open_file"
+      ],
+      "production_capture": "tools/runtime-compat/window_file.c::run_window_resource_precedence_checks",
+      "production_capture_sha256": "f7a939621186ce7d3f0f192a3f39b5db75d1eae0b770fadcdc1e8f48ef5bab56",
+      "production_comparator": "tools/pascal-compat/compare-text-window-resource-precedence.js",
+      "production_comparator_sha256": "eefb80c144e831a6aaf16169d1fa48737855f5a847fa85717f134f35e9bbc8ad",
+      "production_smoke": "tools/runtime-compat/window-file-smoke.js::run_window_resource_precedence_checks assertions",
+      "production_smoke_sha256": "3d7425dd16c749087dfa78f5bdf3a3d8d2d08063997cbf3439a1f1a445a5ed1b",
+      "production_wasm": {"path": "build/runtime-compatibility/window_file.wasm", "bytes": 24156, "sha256": "a2659b53b5deca12f975ad29b9dfc0583ac5c8c5f92305e2e98c17c7dc555db1"},
+      "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowFileOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "direct_only_interventions": "TWPRES.PAS uses untouched TextWindowOpenFile/TextWindowFree; writes a valid two-entry ZZT.DAT with duplicate DUP.HLP records; sets ResourceDataHeader.EntryCount=0 only after writing the file to exercise the original lazy load; creates same-name DUP.HLP and FALLBACK.HLP external files; and sends the three deterministic request strings. No Pascal gameplay semantics are modified.",
+      "source_derived_expectations": "TXTWIND.PAS scans all table entries and keeps the last case-insensitive match; a leading '*' changes entryPos to -1 and bypasses lookup; a nonmatching name leaves entryPos at 0 and uses the external-file branch.",
+      "limitations": [
+        "Only a valid two-entry header, duplicate-name selection, '*' override, and no-match fallback were directly compared.",
+        "Malformed/truncated headers, invalid offsets, and matched but unreadable embedded payloads with a competing external file remain optional untested cases."
+      ],
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-text-window-resource-precedence.md",
+      "acceptance_case_closed": false,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "release_blocker_closed": false,
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018; Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      }
     },
     "e2_06_text_window_save_file": {
       "id": "2026-12-03-e2-06-text-window-save-file",

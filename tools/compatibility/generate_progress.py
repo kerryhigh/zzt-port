@@ -741,6 +741,23 @@ def main() -> None:
             ),
         }
 
+    e2_06_resource_precedence = runner.get("e2_06_text_window_resource_precedence", {})
+    if e2_06_resource_precedence and e2_06_resource_precedence.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": e2_06_resource_precedence.get("date"),
+            "routine": "TextWindowOpenFile resource duplicate, forced-external, and unmatched-fallback routes (focused D/DP/P)",
+            "source_revision": e2_06_resource_precedence.get("source_revision"),
+            "evidence": e2_06_resource_precedence.get("evidence"),
+            "detail": (
+                f"{e2_06_resource_precedence.get('route_cases_matched', 'not recorded')}/{e2_06_resource_precedence.get('route_cases_total', 'not recorded')} routes, "
+                f"{e2_06_resource_precedence.get('capture_bytes_matched', 'not recorded')}/{e2_06_resource_precedence.get('capture_bytes_total', 'not recorded')} capture bytes; "
+                f"D {e2_06_resource_precedence.get('direct_pascal_sessions_passed', 'not recorded')}/{e2_06_resource_precedence.get('direct_pascal_sessions', 'not recorded')} sessions; "
+                f"DP {e2_06_resource_precedence.get('differential_comparisons_passed', 'not recorded')}/{e2_06_resource_precedence.get('direct_differential_comparisons', 'not recorded')} comparison; "
+                f"P {e2_06_resource_precedence.get('runtime_suite_runs_passed', 'not recorded')}/{e2_06_resource_precedence.get('runtime_suite_runs', 'not recorded')} runtime suite; "
+                f"unexplained mismatches {e2_06_resource_precedence.get('unexplained_mismatches', 'not recorded')}; no acceptance-case or clean-suite credit"
+            ),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
