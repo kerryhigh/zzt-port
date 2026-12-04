@@ -31199,6 +31199,24 @@
         "published_parent": "ceacf3fc72cf3744516ea7134b68e35e6200c2e0",
         "published_tree_sha": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
         "verification": "Authenticated GitHub integration advanced kerryhigh/zzt-port/main without force; local/published trees and mapped parent match; both direct Pascal captures and the selector differential evidence files are in the published tree."
+      },
+      {
+        "local_commit": "6ec6b4ccfc6279e54dd41f77d64e4d3c6318af55",
+        "local_parent": "07ba11e3cd1aa51ecee810c573ada52a02a5de58",
+        "local_tree_sha": "7945204f577a68584b56751aabe94082c3736ec4",
+        "published_commit": "2b94d7093d924a177f55b5a278d8ca38f0559e85",
+        "published_parent": "c080ce2aa6a0e2eb4e1b54365e04f2d5c38cc840",
+        "published_tree_sha": "7945204f577a68584b56751aabe94082c3736ec4",
+        "verification": "Authenticated GitHub integration advanced kerryhigh/zzt-port/main without force; local/published tree and mapped parent match."
+      },
+      {
+        "local_commit": "e2b1e94cbe6b491dfba65db229b5bb06c40a4b60",
+        "local_parent": "6ec6b4ccfc6279e54dd41f77d64e4d3c6318af55",
+        "local_tree_sha": "3cb19e8ce26552980810816ef1327fb08b157e49",
+        "published_commit": "69ee8c9644500769355672c86c6f3cc5d6997d52",
+        "published_parent": "2b94d7093d924a177f55b5a278d8ca38f0559e85",
+        "published_tree_sha": "3cb19e8ce26552980810816ef1327fb08b157e49",
+        "verification": "Authenticated GitHub integration advanced kerryhigh/zzt-port/main without force; local/published tree and mapped parent match; report read back through the integration."
       }
     ],
     "acceptance_inventory_adjudications": [
