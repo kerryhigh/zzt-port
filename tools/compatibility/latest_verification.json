@@ -2290,7 +2290,7 @@
       "Player element metadata representation differs: Pascal mutates ElementDefs[4].Character while LibZoo uses a draw callback. The resulting Player tick glyph and virtual-cell behavior now directly match across 18 routes, all 14 CurrentTick residues, and 144/144 compared fields (E2-08-AC004 complete); broad cell, text-window, and sound coverage remains open under AC002/AC003.",
       "Editor flood-fill and .HI table semantics are now shared and directly compared; placement/paste/stat mutation side effects and other Editor.PAS state changes remain outside the platform-neutral API.",
       "F05 and F08 each counted 834 Pascal and 835 production identical-value redraws; that one-count same-value output cadence remains classified under the existing poll/render environment rule. In F05 state-transition T3, the cumulative effective-cell counter is Pascal 6003 versus production 6004 even though the complete ordered 6006-write stream and every logical-cycle counter match; this derived counter is excluded only at intermediate T checkpoints in F05/F08 and remains recorded for E2-03 transition acceptance. Undefined and process-pointer bytes follow the checklist contract.",
-      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZooÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
+      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
       "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator matched only procedure completion/success and CurrentBoard=1 (2/2 outcomes). A W/P replay on the CurrentBoard=0 truncated file matched 10,278 state fields through GameTitleLoop while staying on complete board 0. A second W/P route selected CurrentBoard=1 and opened the missing zero-length board; 36/36 defined world/game fields matched across P/C/T. Its 12-byte stale `Title screen` Pascal board-name tail and all other out-of-record state are allocator-dependent and excluded. The latter route is counted in the latest clean suite, but neither route adds E2-10 credit or closes AC001/AC003/AC004; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
       "The Pascal sidebar is emitted by GAME.PAS::SidebarClearLine as x=60-79 VideoWriteText presentation cells, while LibZoo exposes sidebar state through func_draw_sidebar update flags for the frontend. A temporary widened cell-counter trace therefore compared different capture scopes (T1 count 35 versus 5); it is classified as frontend presentation scope, excluded from clean-suite and unexplained-mismatch totals, and does not demonstrate a shared-engine behavior mismatch. See tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md.",
       "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
@@ -4873,7 +4873,7 @@
       "logical_clock": "UseSystemTimeForElapsed=false; the staged Sounds unit does not install the hardware timer vector, leaving its zero-initialized TimerTicks fixed; production uses a fixed logical clock at 0 hsec and immediate zero-duration scheduler checks.",
       "staging_interventions": [
         "Staging hooks provide deterministic input, state capture, and termination after return to the title monitor; the original GamePromptEndPlay, GamePlayLoop, and GameTitleLoop control flow is unchanged.",
-        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probeÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s deterministic logical clock; no hardware timing output is compared.",
+        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probe\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2s deterministic logical clock; no hardware timing output is compared.",
         "Production resolves the same refused and accepted prompt results at the shared API boundary, then executes the real zoo_tick scheduler and zoo_world_return_title path."
       ],
       "oracle_output": {
@@ -7399,7 +7399,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "2e3ae0635ee7f39d0522f8bae9028674af8fbc00",
+    "published_revision": "90ab3258247e35446e4a3b221ef82ce3440d95d3",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -8072,7 +8072,7 @@
         "E2-03-AC001",
         "E2-03-AC004"
       ],
-      "routine": "GAME.PAS::GameWorldSave → WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
+      "routine": "GAME.PAS::GameWorldSave \u2192 WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
       "evidence_class": "D+DP+P",
       "result": "passed_focused_direct_pascal_and_production_callback_differential",
       "acceptance_case_status": "partial",
@@ -24785,17 +24785,17 @@
           "E2-03-AC001",
           "E2-03-AC004"
         ],
-        "routine": "GAME.PAS::GameWorldSave → WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
+        "routine": "GAME.PAS::GameWorldSave -> WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world -> popup prompt/input callback path",
         "evidence_class": "D+DP+P",
-        "result": "passed_focused_direct_pascal_and_production_callback_differential",
+        "result": "passed_focused_direct_pascal_and_actual_production_prompt_path_differential",
         "acceptance_case_status": "partial",
         "direct_pascal_sessions": 2,
         "direct_pascal_sessions_passed": 2,
         "direct_pascal_probe_programs": 1,
         "direct_pascal_routes_added": 3,
         "direct_pascal_output_repeated_identically": true,
-        "direct_differential_comparisons": 2,
-        "differential_comparisons_passed": 2,
+        "direct_differential_comparisons": 4,
+        "differential_comparisons_passed": 4,
         "differential_exit_code": 0,
         "cases_matched": 3,
         "cases_total": 3,
@@ -24805,15 +24805,15 @@
         "oracle_output_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
         "state_output": "ACCEPT SAVED ORIGINAL 1 1 1\nEMPTY EMPTY ORIGINAL 1 1 0\nESCAPE CANCEL ORIGINAL 1 1 0",
         "state_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-        "runtime_suite_runs": 1,
-        "runtime_suite_runs_passed": 1,
+        "runtime_suite_runs": 3,
+        "runtime_suite_runs_passed": 3,
         "runtime_suite_exit_code": 0,
         "serializer_suite_runs": 1,
         "serializer_suite_runs_passed": 1,
         "serializer_suite_exit_code": 0,
         "unexplained_mismatches": 0,
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
-        "source_revision": "656275549f68e802cea5afd7803cd26cab7aa64a",
+        "source_revision": "3f726bfee03bc16d8e704db562a8d8f427e019ce",
         "worktree_changes_included_in_checkpoint": false,
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
         "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename, accepted-empty value, and Escape only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
@@ -24825,17 +24825,69 @@
           "python": "3.13.7",
           "android_ndk": "27.2.12479018"
         },
-        "note": "Accepted filename, accepted-empty filename, and Escape outcomes were compared in the actual production callback against repeated direct Pascal output; the accepted SAV also matches 835/835 bytes. Focused route only: no ElementPlayerTick/GamePlayLoop entry, no integrated fixture, no E2-11 clean-suite credit, and no blocker closure. E2-03-AC001 and AC004 remain partial.",
-        "source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-        "published_source_commit": "2e3ae0635ee7f39d0522f8bae9028674af8fbc00",
-        "published_source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-        "published_source_parent": "18dc7b261f81aeb2183ed534db300531c4794db9",
+        "note": "Two fresh direct compiled-Pascal sessions produced the pinned accepted/empty/Escape prompt results and 835-byte SAV. Production enters through zoo_ui_save_world, the actual popup string prompt and key queue, then the stored save callback; three outcomes match the pinned D rows, and the accepted SAV separately matches 835/835 bytes. The unique DP comparison count is 3 prompt outcomes plus 1 accepted-save byte comparison. The runtime suite passed three complete runs; the serializer suite passed once. One initial harness compile setup attempt exited 1 before any tests because strcpy lacked a declaration; that was fixed before the three passing runs. Video, saved-screen, and file-operation boundaries are controlled. This route does not enter PlayerTick/GamePlayLoop or the frontend dispatcher. AC001 and AC004 remain partial; no integrated fixture, clean-suite, or blocker closure.",
+        "source_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+        "published_source_commit": "90ab3258247e35446e4a3b221ef82ce3440d95d3",
+        "published_source_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+        "published_source_parent": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
         "save_prompt_routes_matched": 3,
         "save_prompt_routes_total": 3,
         "pinned_prompt_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT",
-        "prompt_oracle_output_bytes": 84,
+        "prompt_oracle_output_bytes": 87,
         "prompt_oracle_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"
+        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "published_revision": "90ab3258247e35446e4a3b221ef82ce3440d95d3",
+        "published_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+        "published_parent": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
+        "publication_method": "Connected @GitHub integration verified the source checkpoint with matching tree and mapped parent; main advanced without force.",
+        "production_prompt_replay": {
+          "production_entry": "zoo_ui_save_world",
+          "production_functions": [
+            "zoo_ui_popup_prompt_string",
+            "zoo_ui_prompt_string_cb",
+            "zoo_ui_input_key",
+            "zoo_ui_save_world_cb"
+          ],
+          "cases": [
+            {
+              "id": "accepted-name",
+              "input": "type SAVED, then Enter",
+              "expected": "open SAVED.SAV, invoke zoo_world_save once, close once"
+            },
+            {
+              "id": "accepted-empty",
+              "input": "8 Backspaces to clear ORIGINAL, then Enter",
+              "expected": "no open/save/close operation"
+            },
+            {
+              "id": "escape",
+              "input": "Escape from the string prompt",
+              "expected": "no open/save/close operation"
+            }
+          ],
+          "matched": 3,
+          "total": 3,
+          "unique_outcomes": 3,
+          "runtime_suite_runs": 3,
+          "runtime_suite_runs_passed": 3,
+          "stubs": [
+            "video cell writes",
+            "saved-screen store/restore",
+            "file open/save/close boundary"
+          ],
+          "callback_path": "actual production prompt and input queue; stored prompt callback advanced directly after input batches",
+          "full_game_loop_entered": false,
+          "frontend_key_dispatcher_entered": false,
+          "oracle": "tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT; 87 bytes; SHA-256 7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15"
+        },
+        "initial_harness_setup_failure": {
+          "attempts": 1,
+          "exit_code": 1,
+          "phase": "harness compilation before tests ran",
+          "cause": "missing strcpy declaration in the harness",
+          "resolution": "added the declaration; three complete runtime-suite reruns passed",
+          "compatibility_differential_run": false
+        }
       }
     ],
     "e2_09_editor_set_copy": {
@@ -25884,14 +25936,14 @@
       {
         "id": "2026-12-04-e2-03-in-game-sav-save-route",
         "date": "2026-12-04",
-        "source_revision": "656275549f68e802cea5afd7803cd26cab7aa64a",
-        "source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-        "published_source_commit": "2e3ae0635ee7f39d0522f8bae9028674af8fbc00",
-        "published_source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
+        "source_revision": "3f726bfee03bc16d8e704db562a8d8f427e019ce",
+        "source_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+        "published_source_commit": "90ab3258247e35446e4a3b221ef82ce3440d95d3",
+        "published_source_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
-        "summary": "E2-03: reproduced accepted SAV, accepted-empty, and Escape behavior in two fresh compiled-Pascal sessions; production callback differential matched 3/3 prompt outcomes and 835/835 saved bytes. Fixed empty-name serialization; focused runtime and serializer suites pass. AC001 and AC004 remain partial; no integrated fixture, clean-suite, or blocker closure.",
+        "summary": "E2-03: two fresh compiled-Pascal sessions pinned accepted SAVED, accepted-empty, and Escape outcomes. The actual production zoo_ui_save_world prompt/input/callback path matches 3/3 outcomes; accepted SAV separately matches 835/835 bytes. Three full runtime-suite reruns passed and the serializer suite passed once. One pre-test harness compile setup error (missing strcpy declaration) was fixed; it produced no compatibility result. AC001 and AC004 remain partial; no integrated fixture, clean-suite, or blocker closure.",
         "direct_pascal_sessions": 2,
-        "direct_differential_comparisons": 2,
+        "direct_differential_comparisons": 4,
         "save_prompt_routes_matched": 3,
         "save_prompt_routes_total": 3,
         "serialized_bytes_matched": 835,
@@ -25906,14 +25958,14 @@
           "E2-03-AC001",
           "E2-03-AC004"
         ],
-        "routine": "GAME.PAS::GameWorldSave → WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
+        "routine": "GAME.PAS::GameWorldSave -> WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world -> popup prompt/input callback path",
         "evidence_class": "D+DP+P",
-        "result": "passed_focused_direct_pascal_and_production_callback_differential",
+        "result": "passed_focused_direct_pascal_and_actual_production_prompt_path_differential",
         "direct_pascal_sessions_passed": 2,
         "direct_pascal_probe_programs": 1,
         "direct_pascal_routes_added": 3,
         "direct_pascal_output_repeated_identically": true,
-        "differential_comparisons_passed": 2,
+        "differential_comparisons_passed": 4,
         "differential_exit_code": 0,
         "cases_matched": 3,
         "cases_total": 3,
@@ -25921,8 +25973,8 @@
         "oracle_output_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
         "state_output": "ACCEPT SAVED ORIGINAL 1 1 1\nEMPTY EMPTY ORIGINAL 1 1 0\nESCAPE CANCEL ORIGINAL 1 1 0",
         "state_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-        "runtime_suite_runs": 1,
-        "runtime_suite_runs_passed": 1,
+        "runtime_suite_runs": 3,
+        "runtime_suite_runs_passed": 3,
         "runtime_suite_exit_code": 0,
         "serializer_suite_runs": 1,
         "serializer_suite_runs_passed": 1,
@@ -25938,12 +25990,64 @@
           "python": "3.13.7",
           "android_ndk": "27.2.12479018"
         },
-        "note": "Accepted filename, accepted-empty filename, and Escape outcomes were compared in the actual production callback against repeated direct Pascal output; the accepted SAV also matches 835/835 bytes. Focused route only: no ElementPlayerTick/GamePlayLoop entry, no integrated fixture, no E2-11 clean-suite credit, and no blocker closure. E2-03-AC001 and AC004 remain partial.",
-        "published_source_parent": "18dc7b261f81aeb2183ed534db300531c4794db9",
+        "note": "Two fresh direct compiled-Pascal sessions produced the pinned accepted/empty/Escape prompt results and 835-byte SAV. Production enters through zoo_ui_save_world, the actual popup string prompt and key queue, then the stored save callback; three outcomes match the pinned D rows, and the accepted SAV separately matches 835/835 bytes. The unique DP comparison count is 3 prompt outcomes plus 1 accepted-save byte comparison. The runtime suite passed three complete runs; the serializer suite passed once. One initial harness compile setup attempt exited 1 before any tests because strcpy lacked a declaration; that was fixed before the three passing runs. Video, saved-screen, and file-operation boundaries are controlled. This route does not enter PlayerTick/GamePlayLoop or the frontend dispatcher. AC001 and AC004 remain partial; no integrated fixture, clean-suite, or blocker closure.",
+        "published_source_parent": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
         "pinned_prompt_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT",
-        "prompt_oracle_output_bytes": 84,
+        "prompt_oracle_output_bytes": 87,
         "prompt_oracle_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"
+        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "published_revision": "90ab3258247e35446e4a3b221ef82ce3440d95d3",
+        "published_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+        "published_parent": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
+        "publication_method": "Connected @GitHub integration verified the source checkpoint with matching tree and mapped parent; main advanced without force.",
+        "production_prompt_replay": {
+          "production_entry": "zoo_ui_save_world",
+          "production_functions": [
+            "zoo_ui_popup_prompt_string",
+            "zoo_ui_prompt_string_cb",
+            "zoo_ui_input_key",
+            "zoo_ui_save_world_cb"
+          ],
+          "cases": [
+            {
+              "id": "accepted-name",
+              "input": "type SAVED, then Enter",
+              "expected": "open SAVED.SAV, invoke zoo_world_save once, close once"
+            },
+            {
+              "id": "accepted-empty",
+              "input": "8 Backspaces to clear ORIGINAL, then Enter",
+              "expected": "no open/save/close operation"
+            },
+            {
+              "id": "escape",
+              "input": "Escape from the string prompt",
+              "expected": "no open/save/close operation"
+            }
+          ],
+          "matched": 3,
+          "total": 3,
+          "unique_outcomes": 3,
+          "runtime_suite_runs": 3,
+          "runtime_suite_runs_passed": 3,
+          "stubs": [
+            "video cell writes",
+            "saved-screen store/restore",
+            "file open/save/close boundary"
+          ],
+          "callback_path": "actual production prompt and input queue; stored prompt callback advanced directly after input batches",
+          "full_game_loop_entered": false,
+          "frontend_key_dispatcher_entered": false,
+          "oracle": "tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT; 87 bytes; SHA-256 7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15"
+        },
+        "initial_harness_setup_failure": {
+          "attempts": 1,
+          "exit_code": 1,
+          "phase": "harness compilation before tests ran",
+          "cause": "missing strcpy declaration in the harness",
+          "resolution": "added the declaration; three complete runtime-suite reruns passed",
+          "compatibility_differential_run": false
+        }
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -27507,8 +27611,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-    "remote_parent": "18dc7b261f81aeb2183ed534db300531c4794db9",
+    "published_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+    "remote_parent": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -27662,8 +27766,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "656275549f68e802cea5afd7803cd26cab7aa64a",
-    "publication_method": "Connected @GitHub integration created the E2-03 checkpoint with the exact local tree and mapped parent, advanced kerryhigh/zzt-port/main without force, and verified the report, evidence, and pinned oracle file through the integration.",
+    "published_local_source_commit": "3f726bfee03bc16d8e704db562a8d8f427e019ce",
+    "publication_method": "Connected @GitHub integration created and verified each published checkpoint from its exact local tree and mapped parent; branch updates were fast-forward only.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -28796,7 +28900,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "1c3889995ff3add6570d517e22918ac6511d731a",
+    "published_local_source_tree": "80aaa68b0b561e6183d05179dc89483a7beb8182",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -31316,6 +31420,33 @@
         "local_parent": "9064f8ae7178637f788fc240d6915141b1793d1f",
         "published_parent": "18dc7b261f81aeb2183ed534db300531c4794db9",
         "verification": "Authenticated GitHub integration confirmed kerryhigh/zzt-port/main points to the published checkpoint; exact local tree and mapped parent match."
+      },
+      {
+        "local_commit": "b7fca7c913cf9445737212f8ad203249d34050a2",
+        "local_tree_sha": "ee34dd89d690ef6611256450541e79651d128a85",
+        "published_commit": "de4c98f54633eb88f2c4d1c7e7f04e41c342ee95",
+        "published_tree_sha": "ee34dd89d690ef6611256450541e79651d128a85",
+        "local_parent": "656275549f68e802cea5afd7803cd26cab7aa64a",
+        "published_parent": "2e3ae0635ee7f39d0522f8bae9028674af8fbc00",
+        "verification": "Connected @GitHub integration verified matching tree and mapped parent; main advanced without force."
+      },
+      {
+        "local_commit": "a087d241a1cbe21cf1e349c287605d6222983b92",
+        "local_tree_sha": "22542d564f6a6b77beece02787328fb9ee0a2084",
+        "published_commit": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
+        "published_tree_sha": "22542d564f6a6b77beece02787328fb9ee0a2084",
+        "local_parent": "b7fca7c913cf9445737212f8ad203249d34050a2",
+        "published_parent": "de4c98f54633eb88f2c4d1c7e7f04e41c342ee95",
+        "verification": "Connected @GitHub integration verified matching tree and mapped parent; main advanced without force."
+      },
+      {
+        "local_commit": "3f726bfee03bc16d8e704db562a8d8f427e019ce",
+        "local_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+        "published_commit": "90ab3258247e35446e4a3b221ef82ce3440d95d3",
+        "published_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+        "local_parent": "a087d241a1cbe21cf1e349c287605d6222983b92",
+        "published_parent": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
+        "verification": "Connected @GitHub integration verified matching tree and mapped parent; main advanced without force."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -31402,7 +31533,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "207f9d6c99689c0de7360a4a6007a5bdd0d7f1d3",
+    "published_parent": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
@@ -31525,7 +31656,7 @@
         "E2-03-AC001",
         "E2-03-AC004"
       ],
-      "routine": "GAME.PAS::GameWorldSave → WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
+      "routine": "GAME.PAS::GameWorldSave \u2192 WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
       "evidence_class": "D+DP+P",
       "result": "passed_focused_direct_pascal_and_production_callback_differential",
       "acceptance_case_status": "partial",
@@ -33376,17 +33507,17 @@
         "E2-03-AC001",
         "E2-03-AC004"
       ],
-      "routine": "GAME.PAS::GameWorldSave → WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
+      "routine": "GAME.PAS::GameWorldSave -> WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world -> popup prompt/input callback path",
       "evidence_class": "D+DP+P",
-      "result": "passed_focused_direct_pascal_and_production_callback_differential",
+      "result": "passed_focused_direct_pascal_and_actual_production_prompt_path_differential",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_probe_programs": 1,
       "direct_pascal_routes_added": 3,
       "direct_pascal_output_repeated_identically": true,
-      "direct_differential_comparisons": 2,
-      "differential_comparisons_passed": 2,
+      "direct_differential_comparisons": 4,
+      "differential_comparisons_passed": 4,
       "differential_exit_code": 0,
       "cases_matched": 3,
       "cases_total": 3,
@@ -33396,15 +33527,15 @@
       "oracle_output_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
       "state_output": "ACCEPT SAVED ORIGINAL 1 1 1\nEMPTY EMPTY ORIGINAL 1 1 0\nESCAPE CANCEL ORIGINAL 1 1 0",
       "state_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-      "runtime_suite_runs": 1,
-      "runtime_suite_runs_passed": 1,
+      "runtime_suite_runs": 3,
+      "runtime_suite_runs_passed": 3,
       "runtime_suite_exit_code": 0,
       "serializer_suite_runs": 1,
       "serializer_suite_runs_passed": 1,
       "serializer_suite_exit_code": 0,
       "unexplained_mismatches": 0,
       "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
-      "source_revision": "656275549f68e802cea5afd7803cd26cab7aa64a",
+      "source_revision": "3f726bfee03bc16d8e704db562a8d8f427e019ce",
       "worktree_changes_included_in_checkpoint": false,
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename, accepted-empty value, and Escape only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
@@ -33416,17 +33547,69 @@
         "python": "3.13.7",
         "android_ndk": "27.2.12479018"
       },
-      "note": "Accepted filename, accepted-empty filename, and Escape outcomes were compared in the actual production callback against repeated direct Pascal output; the accepted SAV also matches 835/835 bytes. Focused route only: no ElementPlayerTick/GamePlayLoop entry, no integrated fixture, no E2-11 clean-suite credit, and no blocker closure. E2-03-AC001 and AC004 remain partial.",
-      "source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-      "published_source_commit": "2e3ae0635ee7f39d0522f8bae9028674af8fbc00",
-      "published_source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-      "published_source_parent": "18dc7b261f81aeb2183ed534db300531c4794db9",
+      "note": "Two fresh direct compiled-Pascal sessions produced the pinned accepted/empty/Escape prompt results and 835-byte SAV. Production enters through zoo_ui_save_world, the actual popup string prompt and key queue, then the stored save callback; three outcomes match the pinned D rows, and the accepted SAV separately matches 835/835 bytes. The unique DP comparison count is 3 prompt outcomes plus 1 accepted-save byte comparison. The runtime suite passed three complete runs; the serializer suite passed once. One initial harness compile setup attempt exited 1 before any tests because strcpy lacked a declaration; that was fixed before the three passing runs. Video, saved-screen, and file-operation boundaries are controlled. This route does not enter PlayerTick/GamePlayLoop or the frontend dispatcher. AC001 and AC004 remain partial; no integrated fixture, clean-suite, or blocker closure.",
+      "source_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+      "published_source_commit": "90ab3258247e35446e4a3b221ef82ce3440d95d3",
+      "published_source_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+      "published_source_parent": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
       "save_prompt_routes_matched": 3,
       "save_prompt_routes_total": 3,
       "pinned_prompt_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT",
-      "prompt_oracle_output_bytes": 84,
+      "prompt_oracle_output_bytes": 87,
       "prompt_oracle_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"
+      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "published_revision": "90ab3258247e35446e4a3b221ef82ce3440d95d3",
+      "published_tree_sha": "80aaa68b0b561e6183d05179dc89483a7beb8182",
+      "published_parent": "c5f3afa5bcc9e4cfb8354434e0f1396a227e0d45",
+      "publication_method": "Connected @GitHub integration verified the source checkpoint with matching tree and mapped parent; main advanced without force.",
+      "production_prompt_replay": {
+        "production_entry": "zoo_ui_save_world",
+        "production_functions": [
+          "zoo_ui_popup_prompt_string",
+          "zoo_ui_prompt_string_cb",
+          "zoo_ui_input_key",
+          "zoo_ui_save_world_cb"
+        ],
+        "cases": [
+          {
+            "id": "accepted-name",
+            "input": "type SAVED, then Enter",
+            "expected": "open SAVED.SAV, invoke zoo_world_save once, close once"
+          },
+          {
+            "id": "accepted-empty",
+            "input": "8 Backspaces to clear ORIGINAL, then Enter",
+            "expected": "no open/save/close operation"
+          },
+          {
+            "id": "escape",
+            "input": "Escape from the string prompt",
+            "expected": "no open/save/close operation"
+          }
+        ],
+        "matched": 3,
+        "total": 3,
+        "unique_outcomes": 3,
+        "runtime_suite_runs": 3,
+        "runtime_suite_runs_passed": 3,
+        "stubs": [
+          "video cell writes",
+          "saved-screen store/restore",
+          "file open/save/close boundary"
+        ],
+        "callback_path": "actual production prompt and input queue; stored prompt callback advanced directly after input batches",
+        "full_game_loop_entered": false,
+        "frontend_key_dispatcher_entered": false,
+        "oracle": "tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT; 87 bytes; SHA-256 7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15"
+      },
+      "initial_harness_setup_failure": {
+        "attempts": 1,
+        "exit_code": 1,
+        "phase": "harness compilation before tests ran",
+        "cause": "missing strcpy declaration in the harness",
+        "resolution": "added the declaration; three complete runtime-suite reruns passed",
+        "compatibility_differential_run": false
+      }
     }
   }
 }

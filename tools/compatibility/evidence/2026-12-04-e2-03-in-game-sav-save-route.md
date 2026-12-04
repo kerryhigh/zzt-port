@@ -31,6 +31,7 @@ The regression first exposed a discrepancy: production treated an accepted empty
 
 - Direct Pascal command: `tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\DOSBox-X\dosbox-x.exe`; exit code 0, two fresh sessions.
 - Shared runtime command: `tools/runtime-compat/verify.ps1`; exit code 0, including the Pascal/production save-prompt differential.
+- Repeatability: the complete shared runtime suite passed **3/3** independent runs on the `3f726bfee03bc16d8e704db562a8d8f427e019ce` source tree; each run matched all **3/3** save-prompt outcomes. The serializer suite passed **1/1** run. One initial harness compile attempt exited 1 before test execution because `strcpy` lacked a declaration; the harness declaration was added, then all three full runtime runs passed. No compatibility comparison ran in the failed compile attempt.
 - Toolchain: Borland Turbo Pascal 5.5 and DOSBox-X 2022.09.0 (external); Node.js v22.19.0; Python 3.13.7; Android NDK version read from `app/build.gradle`. No proprietary toolchain binary is included.
 - The prompt result is controlled. This direct `GameWorldSave` probe does not enter through `ElementPlayerTick` or `GamePlayLoop`; title-screen restore, filesystem error routes, and the broader save/return transition matrix remain open.
 - No acceptance ID, integrated replay fixture, E2-11 clean-suite credit, or blocker closure was added. E2-03-AC001 and AC004 remain partial.

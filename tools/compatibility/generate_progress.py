@@ -812,7 +812,7 @@ def main() -> None:
                 f"D {e2_03_in_game_save.get('direct_pascal_sessions_passed', 'not recorded')}/{e2_03_in_game_save.get('direct_pascal_sessions', 'not recorded')} fresh sessions; "
                 f"DP {e2_03_in_game_save.get('serialized_bytes_matched', 'not recorded')}/{e2_03_in_game_save.get('serialized_bytes_total', 'not recorded')} SAV bytes and "
                 f"{e2_03_in_game_save.get('save_prompt_routes_matched', 'not recorded')}/{e2_03_in_game_save.get('save_prompt_routes_total', 'not recorded')} prompt outcomes; "
-                f"runtime and serializer suites passed; AC001 and AC004 remain partial; no clean-suite credit"
+                f"runtime suite {e2_03_in_game_save.get('runtime_suite_runs_passed', 'not recorded')}/{e2_03_in_game_save.get('runtime_suite_runs', 'not recorded')}; serializer suite {e2_03_in_game_save.get('serializer_suite_runs_passed', 'not recorded')}/{e2_03_in_game_save.get('serializer_suite_runs', 'not recorded')}; AC001 and AC004 remain partial; no clean-suite credit"
             ),
         }
 
