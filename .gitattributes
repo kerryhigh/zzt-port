@@ -80,3 +80,5 @@ tools/pascal-compat/oracle-outputs/EDHLP.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDHLMIS.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDHLMDG.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/TWDAT.OUT -text -eol whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/EDBTITL.OUT -text -eol whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/EDBCAN.OUT -text -eol whitespace=cr-at-eol
