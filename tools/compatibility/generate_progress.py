@@ -818,7 +818,7 @@ def main() -> None:
         f"**Milestone status:** {'complete' if closed == 11 and not remaining else 'in progress'}  ",
         f"**Mandatory blockers closed:** {closed}/11  ",
         f"**Most recent focused differential:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`{latest_focused_detail_suffix}; source `{latest_focused_source}`{latest_focused_evidence_suffix}  ",
-        f"**Last full clean-suite verification:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}`  ",
+        f"**Last full regression-suite run:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}` (reused staging directories; not the E2-11 fresh-staging gate)  ",
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-row correction {inventory_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
         "",

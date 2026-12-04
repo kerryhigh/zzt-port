@@ -3,7 +3,7 @@
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
 **Most recent focused differential:** 2026-12-04 — `OOP #BIND selector alias, stat metadata, and visible script bytes (focused D/DP/P)`; D 2/2 fresh sessions; DP 2/2 comparisons, 5/5 routes and 555/555 fields per comparison; P runtime suite exit 0; AC001–AC004 remain partial; no acceptance case or clean-suite credit; source `07ba11e3cd1aa51ecee810c573ada52a02a5de58`; [evidence](tools/compatibility/evidence/2026-12-04-e2-06-bind-selector-alias.md)  
-**Last full clean-suite verification:** 2026-12-04 — source `0d7a61b99b62e4de0f59b292298e9726ba446519`  
+**Last full regression-suite run:** 2026-12-04 — source `0d7a61b99b62e4de0f59b292298e9726ba446519` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-2` (acceptance scope frozen 2026-12-04; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
 
