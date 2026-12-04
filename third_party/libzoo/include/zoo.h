@@ -215,6 +215,15 @@ typedef struct s_zoo_io_handle {
 	int16_t io_result;
 } zoo_io_handle;
 
+#define ZOO_IO_RESOURCE_DATA_MAX_FILES 24
+#define ZOO_IO_RESOURCE_DATA_NAME_MAX 50
+#define ZOO_IO_RESOURCE_DATA_FILENAME_MAX 50
+typedef struct {
+	int16_t entry_count;
+	uint8_t names[ZOO_IO_RESOURCE_DATA_MAX_FILES][ZOO_IO_RESOURCE_DATA_NAME_MAX + 1];
+	int32_t file_offsets[ZOO_IO_RESOURCE_DATA_MAX_FILES];
+} zoo_io_resource_data_header;
+
 typedef struct s_zoo_io_driver {
 	bool read_only;
 
@@ -222,15 +231,20 @@ typedef struct s_zoo_io_driver {
 	zoo_io_handle (*func_open_file)(struct s_zoo_io_driver *drv, const char *filename, zoo_io_mode mode);
 	// Pascal-compatible pending I/O result; initialize drivers to zero.
 	int16_t io_result;
+	// ZZT.DAT resource lookup cache; entry_count=0 retains Pascal's lazy-load sentinel.
+	char resource_data_filename[ZOO_IO_RESOURCE_DATA_FILENAME_MAX + 1];
+	zoo_io_resource_data_header resource_data_header;
 } zoo_io_driver;
 
 #define ZOO_IO_ERROR_FILE_NOT_FOUND 2
 #define ZOO_IO_ERROR_ACCESS_DENIED 5
+#define ZOO_IO_ERROR_END_OF_FILE 100
 #define ZOO_IO_ERROR_FILE_NOT_OPEN 103
 
 zoo_io_handle zoo_io_open_file_empty(void);
 zoo_io_handle zoo_io_open_file_mem(uint8_t *ptr, size_t len, zoo_io_mode mode);
 int16_t zoo_io_result(zoo_io_driver *driver);
+void zoo_io_set_resource_data_filename(zoo_io_driver *driver, const char *filename);
 
 // game
 

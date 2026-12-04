@@ -9,6 +9,27 @@ const fs = require('node:fs');
   const pathFailures = instance.exports.window_file_path_failures();
   if (pathFailures !== 0) throw new Error(`Window-file path normalization had ${pathFailures} mismatch(es)`);
 
+  const resourceResult = instance.exports.run_window_resource_file_checks();
+  if (resourceResult !== 0) throw new Error(`Resource-data window capture returned ${resourceResult}`);
+  const resourceLength = instance.exports.window_resource_file_output_len();
+  const resourceOutput = new Uint8Array(instance.exports.memory.buffer,
+    instance.exports.window_resource_file_output_ptr(), resourceLength);
+  const expectedResourceOutput = Uint8Array.from([
+    0, 3, 0, 2, 0, 6, 83, 69, 67, 79, 78, 68, 0, 0
+  ]);
+  if (resourceLength !== expectedResourceOutput.length ||
+      resourceOutput.some((byte, index) => byte !== expectedResourceOutput[index])) {
+    throw new Error(`Resource-data output differs: ${Array.from(resourceOutput).join(',')}`);
+  }
+  if (instance.exports.window_resource_file_open_count() !== 2 ||
+      instance.exports.window_resource_file_path_failures() !== 0 ||
+      instance.exports.window_resource_file_open_result() !== 1 ||
+      instance.exports.window_resource_file_io_result() !== 0 ||
+      instance.exports.window_resource_file_entry_count() !== 2) {
+    throw new Error('Resource-data lookup did not load the cached header and matching resource entry');
+  }
+  console.log('Shared TextWindowOpenFile: ZZT.DAT header, case-insensitive lookup, last duplicate entry, blank line, and retained @ terminator match the captured route.');
+
   const length = instance.exports.window_file_output_len();
   if (length <= 0) throw new Error('Window-file capture produced no bytes');
   const output = new Uint8Array(instance.exports.memory.buffer,

@@ -799,6 +799,51 @@ function Invoke-TextWindowFileProbe {
     return $probeOutput
 }
 
+function Invoke-TextWindowResourceProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWDAT.PAS') -Destination (Join-Path $stageRoot 'TWDAT.PAS')
+    Invoke-DosboxSession 'TWDAT-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC TWDAT.PAS > TWDAT.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'TWDAT.EXE'
+    $compileLog = Join-Path $stageRoot 'TWDAT.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal TextWindow resource-data probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'TWDAT.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('TWDAT-RUN-A', 'TWDAT-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\TWDAT.EXE > TWRUN.LOG') 'max'
+        $runLog = Join-Path $stageRoot 'TWRUN.LOG'
+        if ((Test-Path -LiteralPath $runLog -PathType Leaf) -and
+            ([IO.File]::ReadAllText($runLog) -match 'Runtime error\s+\d+')) {
+            throw "Direct Pascal TextWindow resource-data probe halted in ${runName}: $([IO.File]::ReadAllText($runLog).Trim())"
+        }
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal TextWindow resource-data probe did not write TWDAT.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'TextWindow resource-data output differed across two fresh DOSBox-X sessions.'
+        }
+    }
+
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWDAT.OUT'
+    if (Test-Path -LiteralPath $pinnedOutput -PathType Leaf) {
+        if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput))) {
+            throw 'Direct Pascal TextWindow resource-data output differs from the pinned oracle capture.'
+        }
+    } else {
+        Write-Host "Pinned oracle not created yet; fresh direct output is at $probeOutput"
+    }
+    return $probeOutput
+}
+
 function Invoke-TextWindowMissingFileProbe {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWMISS.PAS') -Destination (Join-Path $stageRoot 'TWMISS.PAS')
     Invoke-DosboxSession 'TWMISS-COMPILE' @(
@@ -2068,16 +2113,23 @@ if ($TextWindowFileOnly) {
     $textWindowFileOutput = Invoke-TextWindowFileProbe
     $textWindowMissingOutput = Invoke-TextWindowMissingFileProbe
     $textWindowSaveOutput = Invoke-TextWindowSaveFileProbe
+    $textWindowResourceOutput = Invoke-TextWindowResourceProbe
     Write-Host "Focused direct-Pascal TextWindowOpenFile output: $textWindowFileOutput"
     Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowFileOutput)))
     Write-Host "Focused direct-Pascal missing-file IOResult output: $textWindowMissingOutput"
     Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowMissingOutput)))
     Write-Host "Focused direct-Pascal TextWindowSaveFile output: $textWindowSaveOutput"
     Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowSaveOutput)))
+    Write-Host "Focused direct-Pascal resource-data output: $textWindowResourceOutput"
+    Write-Host (Convert-BytesToHexString ([IO.File]::ReadAllBytes($textWindowResourceOutput)))
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
         if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-text-window-resource.js' `
+            $textWindowResourceOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\window_file.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo TextWindow resource-data comparison failed with exit code $LASTEXITCODE." }
         $pinnedSaveOutput = Join-Path $PSScriptRoot 'oracle-outputs\TWSAVF.OUT'
         if (Test-Path -LiteralPath $pinnedSaveOutput -PathType Leaf) {
             & node 'tools/pascal-compat/compare-text-window-save-file.js' `

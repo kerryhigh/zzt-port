@@ -499,11 +499,174 @@ void zoo_window_append_file(zoo_text_window *window, zoo_io_handle *h) {
 	}
 }
 
+#define ZOO_RESOURCE_DATA_HEADER_SIZE (2 + ZOO_IO_RESOURCE_DATA_MAX_FILES * (ZOO_IO_RESOURCE_DATA_NAME_MAX + 1) + ZOO_IO_RESOURCE_DATA_MAX_FILES * 4)
+
+static uint16_t zoo_window_read_le16(const uint8_t *bytes) {
+	return (uint16_t) bytes[0] | ((uint16_t) bytes[1] << 8);
+}
+
+static int16_t zoo_window_read_i16(const uint8_t *bytes) {
+	int32_t value = zoo_window_read_le16(bytes);
+	if (value >= 0x8000) value -= 0x10000;
+	return (int16_t) value;
+}
+
+static int32_t zoo_window_read_i32(const uint8_t *bytes) {
+	int64_t value = (int64_t) bytes[0]
+		| ((int64_t) bytes[1] << 8)
+		| ((int64_t) bytes[2] << 16)
+		| ((int64_t) bytes[3] << 24);
+	if (value >= 0x80000000LL) value -= 0x100000000LL;
+	return (int32_t) value;
+}
+
+static uint8_t zoo_window_resource_upper(uint8_t value) {
+	if (value >= 'a' && value <= 'z') return (uint8_t) (value - 'a' + 'A');
+	return value;
+}
+
+static void zoo_window_load_resource_data_header(zoo_io_driver *io) {
+	zoo_io_resource_data_header *cache;
+	zoo_io_handle h;
+	uint8_t raw[ZOO_RESOURCE_DATA_HEADER_SIZE];
+	const char *filename;
+	size_t read_length;
+	int16_t reset_result;
+	int i;
+
+	if (io == NULL || io->func_open_file == NULL) return;
+	cache = &io->resource_data_header;
+	if (cache->entry_count != 0) return;
+	filename = io->resource_data_filename[0] != '\0' ? io->resource_data_filename : "ZZT.DAT";
+	h = io->func_open_file(io, filename, MODE_READ);
+	if (h.io_result != 0) io->io_result = h.io_result;
+	else if (!h.opened) io->io_result = ZOO_IO_ERROR_FILE_NOT_FOUND;
+	reset_result = zoo_io_result(io); /* Reset followed by IOResult. */
+	if (reset_result == 0 && h.opened) {
+		memset(raw, 0, sizeof(raw));
+		if (h.func_read == NULL) {
+			io->io_result = ZOO_IO_ERROR_FILE_NOT_OPEN;
+		} else {
+			read_length = h.func_read(&h, raw, sizeof(raw));
+			memcpy(cache->names, raw + 2,
+				ZOO_IO_RESOURCE_DATA_MAX_FILES * (ZOO_IO_RESOURCE_DATA_NAME_MAX + 1));
+			for (i = 0; i < ZOO_IO_RESOURCE_DATA_MAX_FILES; i++) {
+				cache->file_offsets[i] = zoo_window_read_i32(raw + 2
+					+ ZOO_IO_RESOURCE_DATA_MAX_FILES * (ZOO_IO_RESOURCE_DATA_NAME_MAX + 1) + i * 4);
+			}
+			cache->entry_count = zoo_window_read_i16(raw);
+			if (read_length != sizeof(raw)) io->io_result = ZOO_IO_ERROR_END_OF_FILE;
+		}
+	}
+	if (zoo_io_result(io) != 0) cache->entry_count = -1;
+	if (h.opened && h.func_close != NULL) h.func_close(&h);
+}
+
+static bool zoo_window_find_resource_data(zoo_io_driver *io, const uint8_t *filename,
+		uint8_t filename_length, int32_t *file_offset) {
+	zoo_io_resource_data_header *header;
+	int count, i, j;
+	bool found = false;
+	if (io == NULL || filename == NULL || file_offset == NULL) return false;
+	header = &io->resource_data_header;
+	count = header->entry_count;
+	if (count <= 0) return false;
+	if (count > ZOO_IO_RESOURCE_DATA_MAX_FILES) count = ZOO_IO_RESOURCE_DATA_MAX_FILES;
+	for (i = 0; i < count; i++) {
+		const uint8_t *name = header->names[i];
+		uint8_t name_length = name[0];
+		if (name_length > ZOO_IO_RESOURCE_DATA_NAME_MAX || name_length != filename_length) continue;
+		for (j = 0; j < name_length; j++) {
+			if (zoo_window_resource_upper(name[j + 1]) != zoo_window_resource_upper(filename[j])) break;
+		}
+		if (j == name_length) {
+			*file_offset = header->file_offsets[i];
+			found = true; /* Pascal scans the full table; the last duplicate wins. */
+		}
+	}
+	return found;
+}
+
+static size_t zoo_window_skip_resource_data(zoo_io_handle *h, size_t length) {
+	uint8_t discard[128];
+	size_t skipped = 0;
+	if (h->func_skip != NULL) return h->func_skip(h, length);
+	while (skipped < length && h->func_read != NULL) {
+		size_t request = length - skipped;
+		size_t count;
+		if (request > sizeof(discard)) request = sizeof(discard);
+		count = h->func_read(h, discard, request);
+		skipped += count;
+		if (count < request) break;
+	}
+	return skipped;
+}
+
+static void zoo_window_append_resource_data(zoo_io_driver *io, zoo_text_window *window,
+		int32_t file_offset) {
+	static const uint8_t empty_line = 0;
+	zoo_io_handle h;
+	const char *filename;
+	bool at_eof = false;
+	bool ret_val = true;
+
+	filename = io->resource_data_filename[0] != '\0' ? io->resource_data_filename : "ZZT.DAT";
+	h = io->func_open_file(io, filename, MODE_READ);
+	if (h.io_result != 0) io->io_result = h.io_result;
+	else if (!h.opened) io->io_result = ZOO_IO_ERROR_FILE_NOT_FOUND;
+	if (!h.opened || h.func_read == NULL) {
+		/* Reset and Seek on a closed resource file leave the original route empty. */
+		io->io_result = ZOO_IO_ERROR_FILE_NOT_OPEN;
+	} else if (file_offset < 0) {
+		io->io_result = ZOO_IO_ERROR_FILE_NOT_OPEN;
+	} else if (zoo_window_skip_resource_data(&h, (size_t) file_offset) < (size_t) file_offset) {
+		at_eof = true; /* Seek past EOF succeeds; the first BlockRead reports EOF. */
+	}
+
+	if (zoo_io_result(io) == 0) {
+		while (zoo_io_result(io) == 0 && ret_val) {
+			uint8_t line_length;
+			uint8_t line[255];
+			size_t length_read;
+			int16_t previous_count;
+			if (at_eof) {
+				io->io_result = ZOO_IO_ERROR_END_OF_FILE;
+				at_eof = false;
+				continue;
+			}
+			length_read = h.func_read(&h, &line_length, 1);
+			if (length_read != 1) {
+				io->io_result = ZOO_IO_ERROR_END_OF_FILE;
+				continue;
+			}
+			length_read = 0;
+			if (line_length > 0) length_read = h.func_read(&h, line, line_length);
+			previous_count = window->line_count;
+			if (line_length == 1 && length_read == 1 && line[0] == '@') {
+				zoo_window_append_bytes(window, &empty_line, 0);
+				ret_val = false;
+			} else {
+				zoo_window_append_bytes(window, line, (uint8_t) (length_read > ZOO_WINDOW_LINE_MAX
+					? ZOO_WINDOW_LINE_MAX : length_read));
+			}
+			if (window->line_count != previous_count + 1) {
+				io->io_result = ZOO_IO_ERROR_ACCESS_DENIED;
+				ret_val = false;
+			} else if (length_read != line_length) {
+				io->io_result = ZOO_IO_ERROR_END_OF_FILE;
+			}
+		}
+	}
+	if (h.opened && h.func_close != NULL) h.func_close(&h);
+}
+
 bool zoo_window_open_file(zoo_io_driver *io, zoo_text_window *window, const char *filename) {
 	char path[ZOO_WINDOW_LINE_MAX + 1];
 	zoo_io_handle h;
 	size_t path_len = 0;
 	bool has_extension = false;
+	bool external_only = false;
+	int32_t resource_offset = 0;
 	size_t i;
 
 	while (path_len < ZOO_WINDOW_LINE_MAX && filename[path_len] != '\0') {
@@ -518,6 +681,7 @@ bool zoo_window_open_file(zoo_io_driver *io, zoo_text_window *window, const char
 		}
 	}
 	if (path_len > 0 && path[0] == '*') {
+		external_only = true;
 		for (i = 1; i < path_len; i++) path[i - 1] = path[i];
 		path_len--;
 	}
@@ -525,6 +689,13 @@ bool zoo_window_open_file(zoo_io_driver *io, zoo_text_window *window, const char
 		if (path[i] >= 'a' && path[i] <= 'z') path[i] = (char) (path[i] - 'a' + 'A');
 	}
 	path[path_len] = '\0';
+
+	zoo_window_load_resource_data_header(io);
+	if (!external_only && zoo_window_find_resource_data(io, (const uint8_t *) path,
+			(uint8_t) path_len, &resource_offset)) {
+		zoo_window_append_resource_data(io, window, resource_offset);
+		return window->line_count > 0;
+	}
 
 	h = io->func_open_file(io, path, MODE_READ);
 	if (!h.opened) {

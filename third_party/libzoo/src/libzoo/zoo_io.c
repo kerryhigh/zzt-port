@@ -119,3 +119,12 @@ int16_t zoo_io_result(zoo_io_driver *driver) {
 	driver->io_result = 0;
 	return result;
 }
+
+void zoo_io_set_resource_data_filename(zoo_io_driver *driver, const char *filename) {
+	if (driver == NULL) return;
+	driver->resource_data_filename[0] = '\0';
+	if (filename != NULL) {
+		strncpy(driver->resource_data_filename, filename, ZOO_IO_RESOURCE_DATA_FILENAME_MAX);
+		driver->resource_data_filename[ZOO_IO_RESOURCE_DATA_FILENAME_MAX] = '\0';
+	}
+}
