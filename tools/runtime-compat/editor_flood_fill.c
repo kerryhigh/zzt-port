@@ -159,6 +159,7 @@ static int16_t editor_update_stat_outputs[11];
 static int32_t editor_clear_board_output[40];
 static uint8_t editor_board_info_action_outputs[4];
 static int32_t editor_board_info_time_outputs[5];
+static int32_t editor_board_info_neighbors_outputs[5];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
@@ -1470,6 +1471,30 @@ int32_t run_editor_board_info_time_probe(int time_limit_sec) {
 
 uint32_t editor_board_info_time_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_board_info_time_outputs;
+}
+
+int32_t run_editor_board_info_neighbors_probe(int north, int south,
+		int west, int east) {
+	static const uint8_t name[4] = {'P', 'R', 'O', 'B'};
+	clear_state();
+	game.world.board_count = 3;
+	game.board.info.neighbor_boards[0] = 3;
+	game.board.info.neighbor_boards[1] = 3;
+	game.board.info.neighbor_boards[2] = 3;
+	game.board.info.neighbor_boards[3] = 3;
+	int result = zoo_editor_update_board_info(&game, &editor_context, name, 4,
+			12, 0, 0, north, south, west, east, 0, true);
+	if (result != 0) return 1;
+	editor_board_info_neighbors_outputs[0] = game.board.info.neighbor_boards[0];
+	editor_board_info_neighbors_outputs[1] = game.board.info.neighbor_boards[1];
+	editor_board_info_neighbors_outputs[2] = game.board.info.neighbor_boards[2];
+	editor_board_info_neighbors_outputs[3] = game.board.info.neighbor_boards[3];
+	editor_board_info_neighbors_outputs[4] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+	return 0;
+}
+
+uint32_t editor_board_info_neighbors_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_board_info_neighbors_outputs;
 }
 
 static int editor_append_close_calls;

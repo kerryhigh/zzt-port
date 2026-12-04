@@ -1,4 +1,5 @@
 program EditorBoardInfoProbe;
+{$M 49152,163840,655360}
 uses Crt, Video, GameVars, Game, Editor;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);

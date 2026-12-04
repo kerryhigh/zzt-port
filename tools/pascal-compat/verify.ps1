@@ -1574,7 +1574,7 @@ World.EditorStatSettings[E_SCROLL].StepY := 0;
 		BoardClose;
 		World.BoardCount := 2;
 		World.Info.CurrentBoard := 1;
-		World.BoardLen[1] := 0;
+		World.BoardLen[1] := 1;
 		World.BoardData[1] := nil;
 		BoardCreate;
 		Board.Name := 'FIRST';
@@ -1598,7 +1598,7 @@ World.EditorStatSettings[E_SCROLL].StepY := 0;
 		BoardClose;
 
 		World.Info.CurrentBoard := 2;
-		World.BoardLen[2] := 0;
+		World.BoardLen[2] := 1;
 		World.BoardData[2] := nil;
 		BoardCreate;
 		Board.Name := 'SECOND';
@@ -6617,6 +6617,47 @@ $editorInfoCapture = @'
 			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
 			Ord(TextWindowProbeBoardInfoWrongTitle));
 		Close(editorBoardInfoProbeFile);
+		World.BoardCount := 3;
+		World.Info.CurrentBoard := 0;
+		Board.Name := 'SECOND';
+		GetMem(World.BoardData[1], SizeOf(Board.Name));
+		Move(Board.Name, World.BoardData[1]^, SizeOf(Board.Name));
+		World.BoardLen[1] := SizeOf(Board.Name);
+		Board.Name := 'THIRD';
+		GetMem(World.BoardData[2], SizeOf(Board.Name));
+		Move(Board.Name, World.BoardData[2]^, SizeOf(Board.Name));
+		World.BoardLen[2] := SizeOf(Board.Name);
+		Board.Name := 'FOURTH';
+		GetMem(World.BoardData[3], SizeOf(Board.Name));
+		Move(Board.Name, World.BoardData[3]^, SizeOf(Board.Name));
+		World.BoardLen[3] := SizeOf(Board.Name);
+		Board.Name := '';
+		World.Info.CurrentBoard := 0;
+		Board.Info.MaxShots := 12;
+		Board.Info.IsDark := false;
+		Board.Info.ReenterWhenZapped := false;
+		Board.Info.TimeLimitSec := 0;
+		Board.Info.NeighborBoards[0] := 3;
+		Board.Info.NeighborBoards[1] := 3;
+		Board.Info.NeighborBoards[2] := 3;
+		Board.Info.NeighborBoards[3] := 3;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 2;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoSelectorStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		TextWindowProbeBoardInfoWrongSelectorTitle := false;
+		for i := 1 to 5 do
+			EditorEditBoardInfo;
+		Assign(editorBoardInfoProbeFile, 'EDBNEI.OUT');
+		Rewrite(editorBoardInfoProbeFile);
+		WriteLn(editorBoardInfoProbeFile, Board.Info.NeighborBoards[0], ' ',
+			Board.Info.NeighborBoards[1], ' ', Board.Info.NeighborBoards[2], ' ',
+			Board.Info.NeighborBoards[3], ' ', Ord(wasModified), ' ', World.BoardCount, ' ',
+			World.Info.CurrentBoard, ' ', TextWindowProbeBoardInfoStep, ' ',
+			TextWindowProbeBoardInfoSelectorStep, ' ', Ord(TextWindowProbeBoardInfoWrongTitle), ' ',
+			Ord(TextWindowProbeBoardInfoWrongSelectorTitle));
+		Close(editorBoardInfoProbeFile);
 		Exit;
 '@
 $stagedEditor = $stagedEditor.Insert($editorInfoCallEnd, $editorInfoCapture)
@@ -6629,7 +6670,7 @@ if (-not $textWindowSourceForBoardInfoProbe.Contains($boardInfoProbeVarAnchor)) 
     throw 'Could not locate TXTWIND probe state for deterministic EDBINFO selection.'
 }
 $stagedTxtWind = $textWindowSourceForBoardInfoProbe.Replace($boardInfoProbeVarAnchor,
-    $boardInfoProbeVarAnchor + "`r`n`t`tTextWindowProbeBoardInfoMode: integer;`r`n`t`tTextWindowProbeBoardInfoStep: integer;`r`n`t`tTextWindowProbeBoardInfoWrongTitle: boolean;")
+    $boardInfoProbeVarAnchor + "`r`n`t`tTextWindowProbeBoardInfoMode: integer;`r`n`t`tTextWindowProbeBoardInfoStep: integer;`r`n`t`tTextWindowProbeBoardInfoSelectorStep: integer;`r`n`t`tTextWindowProbeBoardInfoWrongTitle: boolean;`r`n`t`tTextWindowProbeBoardInfoWrongSelectorTitle: boolean;")
 $textWindowSelectAnchor = 'procedure TextWindowSelect(var state: TTextWindowState; hyperlinkAsSelect, viewingFile: boolean);'
 $textWindowSelectStart = $stagedTxtWind.LastIndexOf($textWindowSelectAnchor, [StringComparison]::Ordinal)
 $textWindowInputCall = 'InputUpdate;'
@@ -6670,6 +6711,53 @@ $boardInfoInputHook = @'
 					end else begin
 						InputUpdate;
 					end;
+				end else if TextWindowProbeBoardInfoMode = 2 then begin
+						InputDeltaX := 0;
+						InputDeltaY := 0;
+						InputShiftPressed := false;
+					if Title = 'Board Information' then begin
+						if TextWindowProbeBoardInfoStep < 5 then begin
+							if TextWindowProbeBoardInfoStep = 0 then begin
+								LinePos := 4;
+								InputKeyPressed := KEY_ENTER;
+							end else if TextWindowProbeBoardInfoStep = 1 then begin
+								LinePos := 5;
+								InputKeyPressed := KEY_ENTER;
+							end else if TextWindowProbeBoardInfoStep = 2 then begin
+								LinePos := 6;
+								InputKeyPressed := KEY_ENTER;
+							end else if TextWindowProbeBoardInfoStep = 3 then begin
+								LinePos := 7;
+								InputKeyPressed := KEY_ENTER;
+							end else begin
+								InputKeyPressed := KEY_ESCAPE;
+							end;
+							TextWindowProbeBoardInfoStep := TextWindowProbeBoardInfoStep + 1;
+						end else begin
+							InputUpdate;
+						end;
+					end else if TextWindowProbeBoardInfoSelectorStep < 4 then begin
+						InputDeltaX := 0;
+						InputDeltaY := 0;
+						InputShiftPressed := false;
+						if TextWindowProbeBoardInfoSelectorStep = 0 then begin
+							if Title <> '       Board '#24 then TextWindowProbeBoardInfoWrongSelectorTitle := true;
+						LinePos := 2;
+						end else if TextWindowProbeBoardInfoSelectorStep = 1 then begin
+							if Title <> '       Board '#25 then TextWindowProbeBoardInfoWrongSelectorTitle := true;
+							LinePos := 3;
+						end else if TextWindowProbeBoardInfoSelectorStep = 2 then begin
+							if Title <> '       Board '#27 then TextWindowProbeBoardInfoWrongSelectorTitle := true;
+							LinePos := 4;
+						end else begin
+							if Title <> '       Board '#26 then TextWindowProbeBoardInfoWrongSelectorTitle := true;
+							LinePos := 1;
+						end;
+						InputKeyPressed := KEY_ENTER;
+						TextWindowProbeBoardInfoSelectorStep := TextWindowProbeBoardInfoSelectorStep + 1;
+					end else begin
+						InputUpdate;
+					end;
 				end else begin
 					InputUpdate;
 				end;
@@ -6694,7 +6782,7 @@ else
 $stagedGameForBoardInfo = $gameSourceForBoardInfoProbe.Replace($boardInfoPromptInputAnchor, $boardInfoPromptInputHook.TrimEnd())
 [IO.File]::WriteAllText($stagedGamePathForBoardInfo, $stagedGameForBoardInfo, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDBINFO.PAS') -Destination (Join-Path $stageRoot 'EDBINFO.PAS')
-Write-Host 'Compiling and running direct Pascal EditorEditBoardInfo row-2 numeric update and row-3/row-8 toggles: EDBINFO'
+Write-Host 'Compiling and running direct Pascal EditorEditBoardInfo numeric, toggle, time-limit, and four-neighbor selector routes: EDBINFO'
 Invoke-DosboxSession 'EDBINFO' @(
     'TPC.EXE /B /EBIN /ISRC /USRC EDBINFO.PAS > EDBINFO.LOG',
     'BIN\EDBINFO.EXE'
@@ -6749,6 +6837,7 @@ $expectedOutputs = [ordered]@{
     'EDFLDFUL.OUT' = $editorFullExpected.ToArray()
     'EDBINFO.OUT' = @('31 1 1 4 0 1')
     'EDBTIME.OUT' = @('123 12 0 0 0 2 0')
+    'EDBNEI.OUT' = @('1 2 3 0 1 3 0 5 4 0 0')
     'EDCLR.OUT' = @('0 1 4321 0 0 30 12 1 4 31 0 0 0 0 0 0 22 14 255 0 0 0 0 0 0 0 0 0 11 101 201 45 12 102 202 46 13 103 203 47')
     'EDBSEL.OUT' = @('1 1 4321 1 0 30 12 1 4 31 36 46 19 23 17 1 1 99 0 2 3 4 6 11 7 101 202 203 0 0 0 0')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')
@@ -7502,7 +7591,8 @@ try {
     & node 'tools/pascal-compat/compare-editor-board-info.js' `
         (Join-Path $stageRoot 'EDBINFO.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm') `
-        (Join-Path $stageRoot 'EDBTIME.OUT')
+        (Join-Path $stageRoot 'EDBTIME.OUT') `
+        (Join-Path $stageRoot 'EDBNEI.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditBoardInfo comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-clear-board.js' `
         (Join-Path $stageRoot 'EDCLR.OUT') `
@@ -8496,6 +8586,6 @@ if ($stageName -eq 'pascal-compat-verification') {
 	$playerMoveSoundProbeCount = 1
 }
 
-$directProbeCount = $probeFiles.Count + 107 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus BRDALI alias; controlled short-header BRDXFER; EDBINFO/EDBTIME, EDCLR, EDBSEL, fresh BINDTAIL N0, six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
+$directProbeCount = $probeFiles.Count + 108 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus BRDALI alias; controlled short-header BRDXFER; EDBINFO/EDBTIME/EDBNEI, EDCLR, EDBSEL, fresh BINDTAIL N0, six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including PLAYERMS, TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"

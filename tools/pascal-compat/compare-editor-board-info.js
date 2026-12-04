@@ -4,8 +4,9 @@ const path = require('node:path');
 const oraclePath = path.resolve(process.argv[2]);
 const wasmPath = path.resolve(process.argv[3]);
 const timeLimitOraclePath = process.argv[4] ? path.resolve(process.argv[4]) : null;
+const neighborsOraclePath = process.argv[5] ? path.resolve(process.argv[5]) : null;
 if (!process.argv[2] || !process.argv[3]) {
-  throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT]');
+  throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT]');
 }
 
 const expected = fs.readFileSync(oraclePath, 'ascii').trim().split(/\s+/).map(Number);
@@ -57,6 +58,30 @@ if (expected[3] !== 4 || expected[4] !== 0) {
       throw new Error(`Direct Pascal board-info row-9 time/dirty state ${directTimeState.join(' ')} differs from shared LibZoo ${timeActual.join(' ')}.`);
     }
     console.log(`Direct Pascal EditorEditBoardInfo row-9 time-limit edit preserves the unmodified dirty flag; shared LibZoo matched ${timeActual.length}/5 state fields (${timeActual.join(' ')}).`);
+  }
+
+  if (neighborsOraclePath) {
+    const neighborExpected = fs.readFileSync(neighborsOraclePath, 'ascii').trim().split(/\s+/).map(Number);
+    const directNeighborTape = [1, 2, 3, 0, 1, 3, 0, 5, 4, 0, 0];
+    if (neighborExpected.length !== directNeighborTape.length
+        || neighborExpected.some((value, index) => !Number.isInteger(value)
+          || value !== directNeighborTape[index])) {
+      throw new Error(`The four-direction selector tape or controlled board setup changed: ${neighborExpected.join(' ')}`);
+    }
+    if (typeof e.run_editor_board_info_neighbors_probe !== 'function'
+        || typeof e.editor_board_info_neighbors_output_ptr !== 'function') {
+      throw new Error('Shared editor harness lacks the board-info neighbor probe.');
+    }
+    const neighborResult = e.run_editor_board_info_neighbors_probe(
+      neighborExpected[0], neighborExpected[1], neighborExpected[2], neighborExpected[3]);
+    if (neighborResult !== 0) throw new Error(`Shared board-info neighbor probe returned ${neighborResult}.`);
+    const neighborActual = Array.from(new Int32Array(
+      e.memory.buffer, e.editor_board_info_neighbors_output_ptr(), 5));
+    const directNeighborState = neighborExpected.slice(0, 5);
+    if (neighborActual.some((value, index) => value !== directNeighborState[index])) {
+      throw new Error(`Direct Pascal board-info neighbor/dirty state ${directNeighborState.join(' ')} differs from shared LibZoo ${neighborActual.join(' ')}.`);
+    }
+    console.log(`Direct Pascal EditorEditBoardInfo North/South/West/East selector routes match shared LibZoo: four neighbors plus dirty state ${neighborActual.join(' ')} (${neighborActual.length}/5 fields); selector titles and four-board input tape passed.`);
   }
 })().catch((error) => {
   console.error(error.message);
