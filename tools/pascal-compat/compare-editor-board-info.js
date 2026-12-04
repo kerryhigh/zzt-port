@@ -3,8 +3,9 @@ const path = require('node:path');
 
 const oraclePath = path.resolve(process.argv[2]);
 const wasmPath = path.resolve(process.argv[3]);
+const timeLimitOraclePath = process.argv[4] ? path.resolve(process.argv[4]) : null;
 if (!process.argv[2] || !process.argv[3]) {
-  throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm>');
+  throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT]');
 }
 
 const expected = fs.readFileSync(oraclePath, 'ascii').trim().split(/\s+/).map(Number);
@@ -32,6 +33,31 @@ if (expected[3] !== 4 || expected[4] !== 0) {
     throw new Error(`Direct Pascal board-info max-shots/dark/dirty/re-enter state ${directState.join(' ')} differs from shared LibZoo ${actual.join(' ')}.`);
   }
   console.log(`Direct Pascal EditorEditBoardInfo row-2 numeric update and row-3/row-8 toggles match shared LibZoo: max-shots/dark/dirty/re-enter state ${actual.join(' ')} (${actual.length}/4 fields); title and four-key injection checks passed.`);
+
+  if (timeLimitOraclePath) {
+    const timeExpected = fs.readFileSync(timeLimitOraclePath, 'ascii').trim().split(/\s+/).map(Number);
+    if (timeExpected.length !== 7 || timeExpected.some((value) => !Number.isInteger(value))) {
+      throw new Error(`Malformed direct-Pascal time-limit capture: ${timeExpected.join(' ')}`);
+    }
+    if (timeExpected[0] !== 123 || timeExpected[1] !== 12 || timeExpected[2] !== 0
+        || timeExpected[3] !== 0 || timeExpected[4] !== 0 || timeExpected[5] !== 2
+        || timeExpected[6] !== 0) {
+      throw new Error(`The row-9 tape or initial board-info state changed: ${timeExpected.join(' ')}`);
+    }
+    if (typeof e.run_editor_board_info_time_probe !== 'function'
+        || typeof e.editor_board_info_time_output_ptr !== 'function') {
+      throw new Error('Shared editor harness lacks the board-info time-limit probe.');
+    }
+    const timeResult = e.run_editor_board_info_time_probe(timeExpected[0]);
+    if (timeResult !== 0) throw new Error(`Shared board-info time-limit probe returned ${timeResult}.`);
+    const timeActual = Array.from(new Int32Array(
+      e.memory.buffer, e.editor_board_info_time_output_ptr(), 5));
+    const directTimeState = timeExpected.slice(0, 5);
+    if (timeActual.some((value, index) => value !== directTimeState[index])) {
+      throw new Error(`Direct Pascal board-info row-9 time/dirty state ${directTimeState.join(' ')} differs from shared LibZoo ${timeActual.join(' ')}.`);
+    }
+    console.log(`Direct Pascal EditorEditBoardInfo row-9 time-limit edit preserves the unmodified dirty flag; shared LibZoo matched ${timeActual.length}/5 state fields (${timeActual.join(' ')}).`);
+  }
 })().catch((error) => {
   console.error(error.message);
   process.exitCode = 1;

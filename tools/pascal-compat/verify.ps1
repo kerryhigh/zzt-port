@@ -6574,9 +6574,9 @@ Invoke-DosboxSession 'BRDXFER-PAYLOAD-THREE-RUN' @('BIN\BRDXFER.EXE PAYTHREE PAY
 [IO.File]::WriteAllText($stagedGamePath, $stagedGameBeforeBrdProbe, [Text.UTF8Encoding]::new($false))
 
 # Execute the original nested EditorEditBoardInfo routine using deterministic
-# selection and numeric-prompt input: Enter on rows 2, 3, and 8, then Escape.
-# The staging copy supplies those user inputs and captures local wasModified;
-# all board-info and dirty-state gameplay semantics stay compiled from Pascal.
+# selection and numeric-prompt input. One route edits rows 2, 3, and 8; a fresh
+# board-info state then edits row 9 alone to check its historical dirty-state
+# omission. All board-info gameplay semantics stay compiled from Pascal.
 $stagedEditor = [IO.File]::ReadAllText($stagedEditorPath)
 $editorDirtyVarAnchor = "`t`twasModified: boolean;"
 if (-not $stagedEditor.Contains($editorDirtyVarAnchor)) {
@@ -6590,6 +6590,7 @@ $editorInfoCallEnd = $editorInfoCallIndex + $editorFillCallAnchor.Length
 $editorInfoCapture = @'
 
 		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoMode := 0;
 		TextWindowProbeBoardInfoWrongTitle := false;
 		TextWindowProbeAutoEscape := false;
 		TextWindowProbeInjectEscape := false;
@@ -6599,6 +6600,22 @@ $editorInfoCapture = @'
 		WriteLn(editorBoardInfoProbeFile, Board.Info.MaxShots, ' ', Ord(Board.Info.IsDark), ' ',
 			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
 			Ord(TextWindowProbeBoardInfoWrongTitle), ' ', Ord(Board.Info.ReenterWhenZapped));
+		Close(editorBoardInfoProbeFile);
+		Board.Info.MaxShots := 12;
+		Board.Info.IsDark := false;
+		Board.Info.ReenterWhenZapped := false;
+		Board.Info.TimeLimitSec := 0;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 1;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		Assign(editorBoardInfoProbeFile, 'EDBTIME.OUT');
+		Rewrite(editorBoardInfoProbeFile);
+		WriteLn(editorBoardInfoProbeFile, Board.Info.TimeLimitSec, ' ', Board.Info.MaxShots, ' ',
+			Ord(Board.Info.IsDark), ' ', Ord(Board.Info.ReenterWhenZapped), ' ',
+			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle));
 		Close(editorBoardInfoProbeFile);
 		Exit;
 '@
@@ -6612,7 +6629,7 @@ if (-not $textWindowSourceForBoardInfoProbe.Contains($boardInfoProbeVarAnchor)) 
     throw 'Could not locate TXTWIND probe state for deterministic EDBINFO selection.'
 }
 $stagedTxtWind = $textWindowSourceForBoardInfoProbe.Replace($boardInfoProbeVarAnchor,
-    $boardInfoProbeVarAnchor + "`r`n`t`tTextWindowProbeBoardInfoStep: integer;`r`n`t`tTextWindowProbeBoardInfoWrongTitle: boolean;")
+    $boardInfoProbeVarAnchor + "`r`n`t`tTextWindowProbeBoardInfoMode: integer;`r`n`t`tTextWindowProbeBoardInfoStep: integer;`r`n`t`tTextWindowProbeBoardInfoWrongTitle: boolean;")
 $textWindowSelectAnchor = 'procedure TextWindowSelect(var state: TTextWindowState; hyperlinkAsSelect, viewingFile: boolean);'
 $textWindowSelectStart = $stagedTxtWind.LastIndexOf($textWindowSelectAnchor, [StringComparison]::Ordinal)
 $textWindowInputCall = 'InputUpdate;'
@@ -6621,22 +6638,38 @@ if ($textWindowSelectStart -lt 0 -or $textWindowInputIndex -lt 0) {
     throw 'Could not locate TextWindowSelect input polling for deterministic EDBINFO selection.'
 }
 $boardInfoInputHook = @'
-
-				if TextWindowProbeBoardInfoStep < 4 then begin
-					if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
-					if TextWindowProbeBoardInfoStep = 0 then begin
-						LinePos := 2;
-						InputKeyPressed := KEY_ENTER;
-					end else if TextWindowProbeBoardInfoStep = 1 then begin
-						LinePos := 3;
-						InputKeyPressed := KEY_ENTER;
-					end else if TextWindowProbeBoardInfoStep = 2 then begin
-						LinePos := 8;
-						InputKeyPressed := KEY_ENTER;
+				if TextWindowProbeBoardInfoMode = 0 then begin
+					if TextWindowProbeBoardInfoStep < 4 then begin
+						if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
+						if TextWindowProbeBoardInfoStep = 0 then begin
+							LinePos := 2;
+							InputKeyPressed := KEY_ENTER;
+						end else if TextWindowProbeBoardInfoStep = 1 then begin
+							LinePos := 3;
+							InputKeyPressed := KEY_ENTER;
+						end else if TextWindowProbeBoardInfoStep = 2 then begin
+							LinePos := 8;
+							InputKeyPressed := KEY_ENTER;
+						end else begin
+							InputKeyPressed := KEY_ESCAPE;
+						end;
+						TextWindowProbeBoardInfoStep := TextWindowProbeBoardInfoStep + 1;
 					end else begin
-						InputKeyPressed := KEY_ESCAPE;
+						InputUpdate;
 					end;
-					TextWindowProbeBoardInfoStep := TextWindowProbeBoardInfoStep + 1;
+				end else if TextWindowProbeBoardInfoMode = 1 then begin
+					if TextWindowProbeBoardInfoStep < 2 then begin
+						if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
+						if TextWindowProbeBoardInfoStep = 0 then begin
+							LinePos := 9;
+							InputKeyPressed := KEY_ENTER;
+						end else begin
+							InputKeyPressed := KEY_ESCAPE;
+						end;
+						TextWindowProbeBoardInfoStep := TextWindowProbeBoardInfoStep + 1;
+					end else begin
+						InputUpdate;
+					end;
 				end else begin
 					InputUpdate;
 				end;
@@ -6653,6 +6686,8 @@ if (-not $gameSourceForBoardInfoProbe.Contains($boardInfoPromptInputAnchor)) {
 $boardInfoPromptInputHook = @'
 if prompt = 'Maximum shots?' then
 	filename := '31'
+else if prompt = 'Time limit?' then
+	filename := '123'
 else
 	PromptString(63, 5, $1E, $0F, 8, promptMode, filename);
 '@
@@ -6713,6 +6748,7 @@ $expectedOutputs = [ordered]@{
     'EDFLDQ17.OUT' = $editorDenseExpected.ToArray()
     'EDFLDFUL.OUT' = $editorFullExpected.ToArray()
     'EDBINFO.OUT' = @('31 1 1 4 0 1')
+    'EDBTIME.OUT' = @('123 12 0 0 0 2 0')
     'EDCLR.OUT' = @('0 1 4321 0 0 30 12 1 4 31 0 0 0 0 0 0 22 14 255 0 0 0 0 0 0 0 0 0 11 101 201 45 12 102 202 46 13 103 203 47')
     'EDBSEL.OUT' = @('1 1 4321 1 0 30 12 1 4 31 36 46 19 23 17 1 1 99 0 2 3 4 6 11 7 101 202 203 0 0 0 0')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')
@@ -7465,7 +7501,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorSetAndCopyTile comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-board-info.js' `
         (Join-Path $stageRoot 'EDBINFO.OUT') `
-        (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+        (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm') `
+        (Join-Path $stageRoot 'EDBTIME.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditBoardInfo comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-clear-board.js' `
         (Join-Path $stageRoot 'EDCLR.OUT') `
@@ -8459,6 +8496,6 @@ if ($stageName -eq 'pascal-compat-verification') {
 	$playerMoveSoundProbeCount = 1
 }
 
-$directProbeCount = $probeFiles.Count + 106 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus BRDALI alias; controlled short-header BRDXFER; EDBINFO, EDCLR, EDBSEL, fresh BINDTAIL N0, six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
+$directProbeCount = $probeFiles.Count + 107 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus BRDALI alias; controlled short-header BRDXFER; EDBINFO/EDBTIME, EDCLR, EDBSEL, fresh BINDTAIL N0, six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including PLAYERMS, TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"

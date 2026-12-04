@@ -691,6 +691,7 @@ $editorFloodArgs = @(
     '-Wl,--export=run_editor_clear_board_differential', '-Wl,--export=editor_clear_board_output_ptr',
     '-Wl,--export=run_editor_switch_board_checks',
     '-Wl,--export=run_editor_board_info_action_probe', '-Wl,--export=editor_board_info_action_output_ptr',
+    '-Wl,--export=run_editor_board_info_time_probe', '-Wl,--export=editor_board_info_time_output_ptr',
     '-Wl,--export=editor_append_success_output_ptr',
     '-Wl,--export=run_editor_get_board_name_checks', '-Wl,--export=editor_board_name_output_ptr',
     '-Wl,--export=run_editor_save_changed_checks', '-Wl,--export=editor_save_changed_output_ptr',
@@ -753,12 +754,14 @@ if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill self-check fai
 & $node.Source (Join-Path $PSScriptRoot 'window-file-smoke.js') $windowFileWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo window-file self-check failed with exit code $LASTEXITCODE." }
 $editorBoardInfoOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBINFO.OUT'
-if (Test-Path -LiteralPath $editorBoardInfoOracle -PathType Leaf) {
+$editorBoardTimeOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBTIME.OUT'
+if ((Test-Path -LiteralPath $editorBoardInfoOracle -PathType Leaf) -and
+        (Test-Path -LiteralPath $editorBoardTimeOracle -PathType Leaf)) {
     & $node.Source (Join-Path $repoRoot 'tools\pascal-compat\compare-editor-board-info.js') `
-        $editorBoardInfoOracle $editorFloodWasm
+        $editorBoardInfoOracle $editorFloodWasm $editorBoardTimeOracle
     if ($LASTEXITCODE -ne 0) { throw "Direct-Pascal/shared board-info comparison failed with exit code $LASTEXITCODE." }
 } else {
-    Write-Host 'Skipping the board-info differential because the direct Pascal EDBINFO.OUT oracle has not been generated yet.'
+    Write-Host 'Skipping the board-info differential because EDBINFO.OUT or EDBTIME.OUT is not pinned yet.'
 }
 $javac = Get-Command javac -ErrorAction Stop
 $java = Get-Command java -ErrorAction Stop
