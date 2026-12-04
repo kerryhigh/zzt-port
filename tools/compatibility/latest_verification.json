@@ -29927,7 +29927,7 @@
       "integrated_fixture_credit": false,
       "blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md",
-      "remaining_limitations": "This full save differential covers one zero-initialized EditorAppendBoard route, not general .ZZT serialization or the stale-slot allocator history. Empty-title prompt retry, production allocator reuse/failure effects, other editor mutations, and complete .HI semantics remain open.",
+      "remaining_limitations": "This full save differential covers one zero-initialized EditorAppendBoard route, not general .ZZT serialization or the stale-slot allocator history. The empty-title retry route is now covered by a separate focused D/DP run; prompt drawing and physical input are not exercised. Production allocator reuse/failure effects, other editor mutations, and complete .HI semantics remain open.",
       "production_regression_cases": 7,
       "direct_fields_matched": 28,
       "direct_fields_total": 28,
@@ -30014,7 +30014,7 @@
       "integrated_fixture_credit": false,
       "blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md",
-      "remaining_limitations": "D-only evidence covers the controlled 17-byte allocator history in three DOSBox-X sessions. Numeric pointer addresses, arbitrary freed-memory contents, other allocation histories, and production BoardClose/WorldSave output are not compared. Empty-title retry remains open."
+      "remaining_limitations": "D-only evidence covers the controlled 17-byte allocator history in three DOSBox-X sessions. Numeric pointer addresses, arbitrary freed-memory contents, other allocation histories, and production BoardClose/WorldSave output are not compared. The separate empty-title retry route has focused D/DP evidence; this allocator-history probe remains D-only."
     },
     "e2_09_editor_stat_copy": {
       "id": "e2-09-editor-stat-copy",
@@ -30993,6 +30993,15 @@
         "published_parent": "b01b25acf042789dc5732b397afd65e1fe30f5f4",
         "published_tree_sha": "052f20c8bc387ba93519173126cb9b08f5d42f2d",
         "verification": "Connected GitHub integration confirmed exact local/published tree, mapped parent, main ref update, and fetchable changed blobs with matching Git blob SHA."
+      },
+      {
+        "local_commit": "84bf23f87d8cd275882b8db427056adc548eebbf",
+        "local_parent": "3805d9b58eb9e071e44a49993b2513bc93858c79",
+        "local_tree_sha": "01ef68a023f434da35e2f0ad76fe6c28fbd28133",
+        "published_commit": "054f38a9785dd497102e39f08ab09d1a008dae11",
+        "published_parent": "74d035a052860cad4a3b9650e239b2b705d0162b",
+        "published_tree_sha": "01ef68a023f434da35e2f0ad76fe6c28fbd28133",
+        "verification": "Connected GitHub integration advanced main without force and verified the generated progress report, frozen inventory, generator, and latest verification file by exact blob SHA; local and published trees match."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -31221,7 +31230,8 @@
       "source_tree_sha": "052f20c8bc387ba93519173126cb9b08f5d42f2d",
       "published_source_commit": "74d035a052860cad4a3b9650e239b2b705d0162b",
       "published_source_tree_sha": "052f20c8bc387ba93519173126cb9b08f5d42f2d",
-      "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-append-title-retry.md"
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-append-title-retry.md",
+      "unexplained_mismatches": 0
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",

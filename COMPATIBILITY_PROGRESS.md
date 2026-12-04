@@ -499,7 +499,7 @@ Total unclassified source inventory entries: **724**; explicitly excluded: **104
 
 ### Current development attempt
 
-- Focused E2-09 case `2026-12-04-e2-09-editor-append-title-retry`: 1/1 selected route; 28/28 fields matched. Direct Pascal sessions: 2/2; differential invocations: 2/2; runtime-suite executions: 2/2; unexplained mismatches: not recorded.
+- Focused E2-09 case `2026-12-04-e2-09-editor-append-title-retry`: 1/1 selected route; 28/28 fields matched. Direct Pascal sessions: 2/2; differential invocations: 2/2; runtime-suite executions: 2/2; unexplained mismatches: 0.
 - Source `3805d9b58eb9e071e44a49993b2513bc93858c79` (tree `052f20c8bc387ba93519173126cb9b08f5d42f2d`); published source checkpoint [`74d035a052860cad4a3b9650e239b2b705d0162b`](https://github.com/kerryhigh/zzt-port/commit/74d035a052860cad4a3b9650e239b2b705d0162b). This supplemental route does not alter clean-suite totals or close an acceptance case.
 - Evidence: [`tools/compatibility/evidence/2026-12-04-e2-09-editor-append-title-retry.md`](tools/compatibility/evidence/2026-12-04-e2-09-editor-append-title-retry.md).
 
