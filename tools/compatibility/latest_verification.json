@@ -7399,7 +7399,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "c080ce2aa6a0e2eb4e1b54365e04f2d5c38cc840",
+    "published_revision": "5351620615d6803bb622ee320808b54e8914f73a",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -8100,8 +8100,8 @@
       "serializer_suite_exit_code": 0,
       "unexplained_mismatches": 0,
       "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
-      "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
-      "worktree_changes_included_in_checkpoint": true,
+      "source_revision": "93867044154b3af3873dc12b0d0b9a66058a4b28",
+      "worktree_changes_included_in_checkpoint": false,
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
       "toolchain": {
@@ -8110,7 +8110,11 @@
         "node": "v22.19.0",
         "python": "3.13.7"
       },
-      "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit."
+      "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit.",
+      "source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+      "published_source_commit": "5351620615d6803bb622ee320808b54e8914f73a",
+      "published_source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+      "published_source_parent": "207f9d6c99689c0de7360a4a6007a5bdd0d7f1d3"
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -24801,8 +24805,8 @@
         "serializer_suite_exit_code": 0,
         "unexplained_mismatches": 0,
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
-        "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
-        "worktree_changes_included_in_checkpoint": true,
+        "source_revision": "93867044154b3af3873dc12b0d0b9a66058a4b28",
+        "worktree_changes_included_in_checkpoint": false,
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
         "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
         "toolchain": {
@@ -24811,7 +24815,11 @@
           "node": "v22.19.0",
           "python": "3.13.7"
         },
-        "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit."
+        "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit.",
+        "source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+        "published_source_commit": "5351620615d6803bb622ee320808b54e8914f73a",
+        "published_source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+        "published_source_parent": "207f9d6c99689c0de7360a4a6007a5bdd0d7f1d3"
       }
     ],
     "e2_09_editor_set_copy": {
@@ -25860,7 +25868,7 @@
       {
         "id": "2026-12-04-e2-03-in-game-sav-save-route",
         "date": "2026-12-04",
-        "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
+        "source_revision": "93867044154b3af3873dc12b0d0b9a66058a4b28",
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
         "summary": "The original in-game GameWorldSave/WorldSave route now has two repeatable compiled-Pascal saves and an exact 835/835-byte shared LibZoo differential. A synthetic SAV oracle file is pinned and checked by the focused verifier; runtime and serializer suites pass. E2-03-AC001 and AC004 remain partial; no integrated fixture or clean-suite credit.",
         "direct_pascal_sessions": 2,
@@ -25869,7 +25877,12 @@
         "serialized_bytes_total": 835,
         "acceptance_case": "E2-03-AC001",
         "acceptance_case_status": "partial",
-        "clean_suite_credit": false
+        "clean_suite_credit": false,
+        "source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+        "worktree_changes_included_in_checkpoint": false,
+        "published_source_commit": "5351620615d6803bb622ee320808b54e8914f73a",
+        "published_source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+        "published_source_parent": "207f9d6c99689c0de7360a4a6007a5bdd0d7f1d3"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -27433,7 +27446,7 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
+    "published_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
     "remote_parent": "b6e342d14bd50fdaaf039f4d5ea8ea83f4899dfe",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
@@ -27588,8 +27601,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "07ba11e3cd1aa51ecee810c573ada52a02a5de58",
-    "publication_method": "Connected @GitHub integration created the source checkpoint with the exact local tree and mapped parent, advanced kerryhigh/zzt-port main without force, and verified all changed blobs through GitHub.",
+    "published_local_source_commit": "93867044154b3af3873dc12b0d0b9a66058a4b28",
+    "publication_method": "Connected @GitHub integration created the E2-03 checkpoint with the exact local tree and mapped parent, advanced kerryhigh/zzt-port/main without force, and verified the report, evidence, and pinned oracle file through the integration.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -28722,7 +28735,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
+    "published_local_source_tree": "b41a8bf81b754ad100898b152fa075a384c178c7",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -31215,6 +31228,24 @@
         "published_parent": "2b94d7093d924a177f55b5a278d8ca38f0559e85",
         "published_tree_sha": "3cb19e8ce26552980810816ef1327fb08b157e49",
         "verification": "Authenticated GitHub integration advanced kerryhigh/zzt-port/main without force; local/published tree and mapped parent match; report read back through the integration."
+      },
+      {
+        "local_commit": "32f54eef94498fbd55ec06005b6235cfd10f1765",
+        "local_parent": "e2b1e94cbe6b491dfba65db229b5bb06c40a4b60",
+        "local_tree_sha": "deb021b943423e2027786daac6b12b7e6d32d64c",
+        "published_commit": "207f9d6c99689c0de7360a4a6007a5bdd0d7f1d3",
+        "published_parent": "69ee8c9644500769355672c86c6f3cc5d6997d52",
+        "published_tree_sha": "deb021b943423e2027786daac6b12b7e6d32d64c",
+        "verification": "Authenticated GitHub integration advanced kerryhigh/zzt-port/main without force; local/published tree and mapped parent match."
+      },
+      {
+        "local_commit": "93867044154b3af3873dc12b0d0b9a66058a4b28",
+        "local_parent": "32f54eef94498fbd55ec06005b6235cfd10f1765",
+        "local_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+        "published_commit": "5351620615d6803bb622ee320808b54e8914f73a",
+        "published_parent": "207f9d6c99689c0de7360a4a6007a5bdd0d7f1d3",
+        "published_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+        "verification": "Authenticated GitHub integration advanced kerryhigh/zzt-port/main without force; exact tree and mapped parent match; progress report, evidence note, and pinned synthetic .SAV read back through the integration."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -31301,7 +31332,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "ceacf3fc72cf3744516ea7134b68e35e6200c2e0",
+    "published_parent": "207f9d6c99689c0de7360a4a6007a5bdd0d7f1d3",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
@@ -31452,8 +31483,8 @@
       "serializer_suite_exit_code": 0,
       "unexplained_mismatches": 0,
       "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
-      "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
-      "worktree_changes_included_in_checkpoint": true,
+      "source_revision": "93867044154b3af3873dc12b0d0b9a66058a4b28",
+      "worktree_changes_included_in_checkpoint": false,
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
       "toolchain": {
@@ -31462,7 +31493,11 @@
         "node": "v22.19.0",
         "python": "3.13.7"
       },
-      "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit."
+      "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit.",
+      "source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+      "published_source_commit": "5351620615d6803bb622ee320808b54e8914f73a",
+      "published_source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+      "published_source_parent": "207f9d6c99689c0de7360a4a6007a5bdd0d7f1d3"
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -33291,8 +33326,8 @@
       "serializer_suite_exit_code": 0,
       "unexplained_mismatches": 0,
       "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
-      "source_revision": "32f54eef94498fbd55ec06005b6235cfd10f1765",
-      "worktree_changes_included_in_checkpoint": true,
+      "source_revision": "93867044154b3af3873dc12b0d0b9a66058a4b28",
+      "worktree_changes_included_in_checkpoint": false,
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
       "toolchain": {
@@ -33301,7 +33336,11 @@
         "node": "v22.19.0",
         "python": "3.13.7"
       },
-      "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit."
+      "note": "One accepted in-game save route only; the title-screen save/restore lifecycle, prompt cancellation, file-system errors, and full transition matrix remain open. No integrated fixture, clean-suite, or blocker-closure credit.",
+      "source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+      "published_source_commit": "5351620615d6803bb622ee320808b54e8914f73a",
+      "published_source_tree_sha": "b41a8bf81b754ad100898b152fa075a384c178c7",
+      "published_source_parent": "207f9d6c99689c0de7360a4a6007a5bdd0d7f1d3"
     }
   }
 }
