@@ -24892,7 +24892,7 @@
     ,
       {
         "id": "2026-12-04-e2-05-oop-if-cursor-state",
-        "date": "2026-12-04",
+        "date": "2026-12-04T23:34:53Z",
         "blocker": "E2-05",
         "acceptance_case": "E2-05-AC002",
         "routine": "OOP.PAS::OopExecute #IF; ELEMENTS.PAS::ElementObjectTick DataPos alias",
@@ -24969,7 +24969,8 @@
           "resolution": "aligned test-only fixture initialization with the direct Pascal setup; left reference gameplay and oracle output untouched",
           "counted_as_mismatch": false
         },
-        "verification_limit": "Existing #IF conditions only. Full per-command cursor/state coverage and the frozen malformed-input, parser, lock, recursion, termination, and compound-interaction cases remain outstanding. No E2-10 integrated fixture or clean-suite credit."
+        "verification_limit": "Existing #IF conditions only. Full per-command cursor/state coverage and the frozen malformed-input, parser, lock, recursion, termination, and compound-interaction cases remain outstanding. No E2-10 integrated fixture or clean-suite credit.",
+        "detail": "D 3/3 compiled-Pascal sessions; DP 3/3 comparisons, 55/55 cases and 1485/1485 fields; runtime suite 3/3; AC002 remains partial; no integrated-fixture or clean-suite credit"
       }
 ],
     "e2_09_editor_set_copy": {

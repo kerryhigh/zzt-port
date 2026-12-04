@@ -692,7 +692,7 @@ def main() -> None:
         }
 
     editor_stat_board_run = runner.get("e2_09_editor_stat_board", {})
-    if editor_stat_board_run and editor_stat_board_run.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if editor_stat_board_run and editor_stat_board_run.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": editor_stat_board_run.get("date"),
             "routine": "EditorEditStatSettings Passage P3 existing-board selection (focused D/DP)",
@@ -700,7 +700,7 @@ def main() -> None:
         }
 
     editor_stat_text_run = runner.get("e2_09_editor_stat_text", {})
-    if editor_stat_text_run and editor_stat_text_run.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if editor_stat_text_run and editor_stat_text_run.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": editor_stat_text_run.get("date"),
             "routine": "EditorLoop Scroll program-text replacement (focused D/DP)",
@@ -708,7 +708,7 @@ def main() -> None:
         }
 
     engine_attempt = runner.get("latest_focused_engine_attempt", {})
-    if engine_attempt and engine_attempt.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if engine_attempt and engine_attempt.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         evidence_classes = engine_attempt.get("evidence_class", "D+DP")
         latest_focused_run = {
             "date": engine_attempt.get("date"),
@@ -717,7 +717,7 @@ def main() -> None:
         }
 
     editor_board_info_overflow = runner.get("e2_09_editor_board_info", {}).get("overflow_route", {})
-    if editor_board_info_overflow and editor_board_info_overflow.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if editor_board_info_overflow and editor_board_info_overflow.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": editor_board_info_overflow.get("date"),
             "routine": "EditorEditBoardInfo MaxShots/TimeLimitSec declared-width overflow (focused D/DP differential)",
@@ -725,7 +725,7 @@ def main() -> None:
         }
 
     editor_append_title_retry = runner.get("e2_09_editor_append_title_retry", {})
-    if editor_append_title_retry and editor_append_title_retry.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if editor_append_title_retry and editor_append_title_retry.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": editor_append_title_retry.get("date"),
             "routine": "EditorAppendBoard empty-title retry through the original repeat loop (focused D/DP)",
@@ -733,7 +733,7 @@ def main() -> None:
         }
 
     e2_06_text_window_open_file = runner.get("e2_06_text_window_open_file", {})
-    if e2_06_text_window_open_file and e2_06_text_window_open_file.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if e2_06_text_window_open_file and e2_06_text_window_open_file.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         missing_file = e2_06_text_window_open_file.get("missing_file_outcome", {})
         latest_focused_run = {
             "date": e2_06_text_window_open_file.get("date"),
@@ -752,7 +752,7 @@ def main() -> None:
         }
 
     e2_06_resource_precedence = runner.get("e2_06_text_window_resource_precedence", {})
-    if e2_06_resource_precedence and e2_06_resource_precedence.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if e2_06_resource_precedence and e2_06_resource_precedence.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": e2_06_resource_precedence.get("date"),
             "routine": "TextWindowOpenFile resource duplicate, forced-external, and unmatched-fallback routes (focused D/DP/P)",
@@ -769,7 +769,7 @@ def main() -> None:
         }
 
     e2_06_bind_self = runner.get("e2_06_oop_bind_self", {})
-    if e2_06_bind_self and e2_06_bind_self.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if e2_06_bind_self and e2_06_bind_self.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": e2_06_bind_self.get("date"),
             "routine": "OOP #BIND SELF logical alias and visible script-byte behavior (focused D/DP/P)",
@@ -785,7 +785,7 @@ def main() -> None:
         }
 
     e2_06_bind_selectors = runner.get("e2_06_bind_selector_alias", {})
-    if e2_06_bind_selectors and e2_06_bind_selectors.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if e2_06_bind_selectors and e2_06_bind_selectors.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": e2_06_bind_selectors.get("date"),
             "routine": "OOP #BIND selector alias, stat metadata, and visible script bytes (focused D/DP/P)",
@@ -802,7 +802,9 @@ def main() -> None:
         }
 
     e2_03_in_game_save = runner.get("e2_03_in_game_save_route", {})
-    if e2_03_in_game_save and e2_03_in_game_save.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    # Focused differential rows are append-ordered within a date. Keep an
+    # equal-date row at the end of that list as the latest run.
+    if e2_03_in_game_save and e2_03_in_game_save.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": e2_03_in_game_save.get("date"),
             "routine": f"GameWorldSave → WorldSave in-game .SAV route (focused {str(e2_03_in_game_save.get('evidence_class', 'D+DP')).replace('+', '/')})",
@@ -816,6 +818,13 @@ def main() -> None:
                 f"runtime suite {e2_03_in_game_save.get('runtime_suite_runs_passed', 'not recorded')}/{e2_03_in_game_save.get('runtime_suite_runs', 'not recorded')}; serializer suite {e2_03_in_game_save.get('serializer_suite_runs_passed', 'not recorded')}/{e2_03_in_game_save.get('serializer_suite_runs', 'not recorded')}; AC001 and AC004 remain partial; no clean-suite credit"
             ),
         }
+
+    # Several supplemental manifests record dates without a time. When their
+    # day ties the append-ordered focused run list, prefer its final entry.
+    if focused_runs:
+        last_focused_record = focused_runs[-1]
+        if str(last_focused_record.get("date", ""))[:10] >= str(latest_focused_run.get("date", ""))[:10]:
+            latest_focused_run = last_focused_record
 
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
