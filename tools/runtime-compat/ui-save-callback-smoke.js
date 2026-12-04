@@ -35,5 +35,5 @@ if (!wasmPath || !pascalOraclePath) throw new Error('Usage: ui-save-callback-smo
       throw new Error(`Pascal/production save-route differential failed at ${oracleRows[row]}: ${JSON.stringify(actualRow)}`);
     }
   }
-  console.log('Pascal/production save callback differential: accepted SAVED writes; accepted empty and Escape perform no file operation');
+  console.log('Pascal/production save prompt differential: SAVED + Enter writes; empty + Enter and Escape perform no file operation');
 })().catch(error => { console.error(error); process.exitCode = 1; });
