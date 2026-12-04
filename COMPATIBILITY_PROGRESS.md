@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused differential:** 2026-12-04 — `EDITOR.PAS::EditorEditBoardInfo row-1 title mutation and Pascal short-string tail (focused D+DP+P+S)`; source `7936c3d58f7c9c0247bc6a063fffbb236b3595ab`  
+**Most recent focused differential:** 2026-12-04 — `EDITOR.PAS::EditorEditBoardInfo row-2 Maximum shots and row-9 Time limit empty-prompt cancellation (focused D+DP+P+S)`; source `a109dc9e259f2df68abc64121d60d8e41afbb2dd`  
 **Last full clean-suite verification:** 2026-12-04 — source `0d7a61b99b62e4de0f59b292298e9726ba446519`  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-1` (acceptance scope frozen 2026-11-24; source-row correction 2026-11-30)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -427,11 +427,11 @@ Total unclassified source inventory entries: **724**; explicitly excluded: **104
 - Latest integrated Pascal differential `E2-10-F10`: exit 0; 24015 snapshot fields, 0 logical sound events, 29 ordered playfield cell writes, 610/610 generated-save stable bytes, and 858/858 loaded-file round-trip stable bytes matched.
 - Toolchain: Borland Turbo Pascal 5.5 (TPC.EXE and TURBO.TPL; excluded from repository); DOSBox-X 2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6; external tool, not redistributed.
 - Platform build toolchains: Windows: Visual Studio 2022 MSBuild 17.14.19, Release x64; zzt_core.lib, ZZT.exe, and test targets built; CTest 3/3 passed on the board-placement change; Android: Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a assembleDebug passed on the board-placement change.
-- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `7936c3d58f7c9c0247bc6a063fffbb236b3595ab`; published GitHub mirror: [`62eb767f39520d1b0173dd225fba60d7353088c9`](https://github.com/kerryhigh/zzt-port/commit/62eb767f39520d1b0173dd225fba60d7353088c9).
+- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `7936c3d58f7c9c0247bc6a063fffbb236b3595ab`; published GitHub mirror: [`5a4a325f95e6e52a6114fafe94716aabb6adf682`](https://github.com/kerryhigh/zzt-port/commit/5a4a325f95e6e52a6114fafe94716aabb6adf682).
 - Last completed full Pascal suite exit code: 0; command recorded: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'`.
 - Recorded clean-stage runner checkpoint (2026-12-04): passed; no failure reported. Its historical clean-run record is retained separately from the later regression rerun.
 - Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).
-- Latest compatibility regression rerun (2026-12-04): 177 direct Pascal sessions, 89/89 comparisons, runtime exit 0, and 10/10 existing integrated fixtures. This reused existing staging directories and does not satisfy the E2-11 fresh-staging final gate. Source `7936c3d58f7c9c0247bc6a063fffbb236b3595ab` (tree `4b0f9901c2297be000981967f55840219b6b2659`); published checkpoint [`62eb767f39520d1b0173dd225fba60d7353088c9`](https://github.com/kerryhigh/zzt-port/commit/62eb767f39520d1b0173dd225fba60d7353088c9).
+- Latest compatibility regression rerun (2026-12-04): 178 direct Pascal sessions, 89/89 comparisons, runtime exit 0, and 10/10 existing integrated fixtures. This reused existing staging directories and does not satisfy the E2-11 fresh-staging final gate. Source `a109dc9e259f2df68abc64121d60d8e41afbb2dd` (tree `3a0feb220b8cbd209e35c73ace06e53e7a203206`); published checkpoint [`2aa11d516845d118c45cf5b2a36e34216b1865ca`](https://github.com/kerryhigh/zzt-port/commit/2aa11d516845d118c45cf5b2a36e34216b1865ca).
 
 ### Supplemental E2-09 board-info numeric/toggle differential
 
@@ -449,6 +449,12 @@ Total unclassified source inventory entries: **724**; explicitly excluded: **104
 - Direct compiled-Pascal output repeated identically in 2/2 fresh DOSBox-X sessions; 1/1 production comparison matched 60/60 short-string and preserved board/dirty fields. The Pascal short-string length and all 50 payload bytes are compared, including the stale tail. Runtime suite exit: 0; full Pascal runner exit: 0.
 - Result: `1 78 66..90 97..120 1 37 1 1 2 3 0 1 321 1 0; shortening a 50-byte name to N preserves all 49 previous payload-tail bytes`. The direct capture pins 62 values; 60 are compared with production, and two assert the input step and dialog title. The test-only redraw interception and all input/output hooks are listed in the evidence. E2-09-AC002 remains partial; no acceptance, new integrated-fixture, or blocker closure credit.
 - Evidence: [`tools/compatibility/evidence/2026-12-04-e2-09-editor-board-title-mutation.md`](tools/compatibility/evidence/2026-12-04-e2-09-editor-board-title-mutation.md).
+
+### Supplemental E2-09 numeric-prompt cancellation differential
+
+- Direct compiled-Pascal output repeated identically in 2/2 fresh DOSBox-X sessions; 3/3 comparisons matched both cancel routes and 4/4 state fields. Standalone runtime suite runs passed: 2/2; full regression runner exit: 0.
+- Result: row 2 leaves MaxShots at 37 and sets dirty; row 9 leaves TimeLimitSec at 321 and preserves the false dirty flag. Raw DOS capture: 20 bytes, SHA-256 `2E9C2AC146B50F86E0AA06F823B4A0675FA39F26F1ACFFFC8C87D7E451A8BF0D`. Staging-only input and animation-delay interventions are documented in the evidence. E2-09-AC002 remains partial; no acceptance, new integrated-fixture, clean-suite, or blocker closure credit.
+- Evidence: [`tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-numeric-cancel.md`](tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-numeric-cancel.md).
 
 ### Supplemental E2-09 Passage board-selection differential
 
@@ -472,9 +478,9 @@ Total unclassified source inventory entries: **724**; explicitly excluded: **104
 
 ### Current development attempt
 
-- Focused E2-09 case `2026-12-04-e2-09-editor-board-title-mutation`: 1/1 selected route; 60/60 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
-- Source `7936c3d58f7c9c0247bc6a063fffbb236b3595ab` (tree `4b0f9901c2297be000981967f55840219b6b2659`); published source checkpoint [`62eb767f39520d1b0173dd225fba60d7353088c9`](https://github.com/kerryhigh/zzt-port/commit/62eb767f39520d1b0173dd225fba60d7353088c9). This supplemental route does not alter clean-suite totals or close an acceptance case.
-- Evidence: [`tools/compatibility/evidence/2026-12-04-e2-09-editor-board-title-mutation.md`](tools/compatibility/evidence/2026-12-04-e2-09-editor-board-title-mutation.md).
+- Focused E2-09 case `2026-12-04-e2-09-editor-board-info-numeric-cancel`: 2/2 selected route; 4/4 fields matched. Direct Pascal sessions: 2/2; differential invocations: 3/3; runtime-suite executions: 2/2; unexplained mismatches: 0.
+- Source `a109dc9e259f2df68abc64121d60d8e41afbb2dd` (tree `3a0feb220b8cbd209e35c73ace06e53e7a203206`); published source checkpoint [`2aa11d516845d118c45cf5b2a36e34216b1865ca`](https://github.com/kerryhigh/zzt-port/commit/2aa11d516845d118c45cf5b2a36e34216b1865ca). This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Evidence: [`tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-numeric-cancel.md`](tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-numeric-cancel.md).
 
 ### E2-04 focused callback refresh
 
@@ -576,7 +582,6 @@ Total unclassified source inventory entries: **724**; explicitly excluded: **104
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-03: Missing external .HLP route now matches compiled Pascal and shared LibZoo: two repeatable Pascal sessions, one direct comparison of the empty save and diagnostic, and two passing runtime-suite runs. No acceptance ID, integrated fixture, clean suite, or blocker closed. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-missing-workflow.md)
 - 2026-12-03: Shared TextWindowOpenFile reads a valid ZZT.DAT resource entry: two fresh Pascal sessions repeated the pin, shared LibZoo matched 14/14 bytes, and runtime compatibility passed. Windows CTest passed 3/3; Android assembled for arm64-v8a/x86_64. E2-09 remains partial; no acceptance case, integrated fixture, clean suite, or blocker closed. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-zzt-dat-resource-help.md)
 - 2026-12-03: The original EditorAskSaveChanged -> GameWorldSave -> WorldSave path now runs on one controlled accepted route. Five gate cases and 165/165 fields match; two fresh Pascal outputs repeat; shared LibZoo matches 835/835 saved bytes. Focused runtime and serializer suites passed. E2-09 remains open. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md)
 - 2026-12-03: The empty-name save prompt now reaches original GameWorldSave but not WorldSave; six Pascal routes match 204/204 fields, two fresh sessions repeat the output, and the named route matches 835/835 .ZZT bytes. Runtime and serializer suites pass. E2-09 remains open. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-empty-save-filename.md)
@@ -584,6 +589,7 @@ Total unclassified source inventory entries: **724**; explicitly excluded: **104
 - 2026-12-04: E2-09 row-9 TimeLimitSec route now matches compiled Pascal and shared LibZoo on 5/5 fields while preserving the original false dirty flag. The full clean runner passed 176 direct sessions, 89/89 configured differentials, all ten integrated fixtures (238 checkpoints / 824,821 fields / 169 logical cycles / 587,560 cycle fields), and zero unexplained mismatches. After the run, EDBTIME.OUT was pinned; the focused runtime suite and explicit comparator then passed. E2-09-AC002 remains partial; no acceptance case or blocker closed. [evidence](tools/compatibility/evidence/2026-12-04-e2-09-editor-time-limit-dirty-flag.md)
 - 2026-12-04: Direct compiled Pascal and shared LibZoo matched all four EditorEditBoardInfo neighbor routes plus the dirty flag (5/5 production fields); six controlled selector/setup assertions matched the pinned output. The focused runtime suite exited 0. E2-09-AC002 remains partial; no new clean-suite, integrated-fixture, or acceptance closure credit. [evidence](tools/compatibility/evidence/2026-12-04-e2-09-editor-board-neighbor-routes.md)
 - 2026-12-04: Direct Pascal and shared LibZoo matched the row-1 board-title mutation, including the Pascal stale short-string tail (60/60 fields), across two repeated oracle sessions. Focused runtime and full regression suites passed; all ten existing replay fixtures reran. E2-09-AC002 remains partial and E2-11 final clean verification remains outstanding. [evidence](tools/compatibility/evidence/2026-12-04-e2-09-editor-board-title-mutation.md)
+- 2026-12-04: Direct compiled Pascal and shared LibZoo match both empty numeric-prompt cancellation routes: row 2 keeps MaxShots=37 and marks dirty; row 9 keeps TimeLimitSec=321 and leaves dirty clear (4/4 fields). Two fresh oracle sessions repeat the raw output; the full regression run passed 178 Pascal sessions, 89/89 comparisons, and all ten existing fixtures. E2-09-AC002 remains partial; no new acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-numeric-cancel.md)
 
 ## Latest E2-04 focused follow-ups
 

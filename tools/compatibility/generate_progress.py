@@ -928,6 +928,16 @@ def main() -> None:
                 f"- Result: `{title_route.get('pascal_result', 'not recorded')}`. The direct capture pins 62 values; 60 are compared with production, and two assert the input step and dialog title. The test-only redraw interception and all input/output hooks are listed in the evidence. E2-09-AC002 remains partial; no acceptance, new integrated-fixture, or blocker closure credit.",
                 f"- Evidence: [`{title_route.get('evidence', 'evidence path not recorded')}`]({title_route.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-title-mutation.md')}).",
             ])
+        cancellation_route = editor_board_info.get("cancellation_route", {})
+        if cancellation_route:
+            lines.extend([
+                "",
+                "### Supplemental E2-09 numeric-prompt cancellation differential",
+                "",
+                f"- Direct compiled-Pascal output repeated identically in {cancellation_route.get('direct_pascal_sessions_passed', 'not recorded')}/{cancellation_route.get('direct_pascal_sessions', 'not recorded')} fresh DOSBox-X sessions; {cancellation_route.get('differential_comparisons_passed', 'not recorded')}/{cancellation_route.get('direct_differential_comparisons', 'not recorded')} comparisons matched both cancel routes and {cancellation_route.get('fields_matched', 'not recorded')}/{cancellation_route.get('fields_total', 'not recorded')} state fields. Standalone runtime suite runs passed: {cancellation_route.get('runtime_suite_runs_passed', 'not recorded')}/{cancellation_route.get('runtime_suite_runs', 'not recorded')}; full regression runner exit: {cancellation_route.get('full_runner_exit_code', 'not recorded')}.",
+                f"- Result: row 2 leaves MaxShots at 37 and sets dirty; row 9 leaves TimeLimitSec at 321 and preserves the false dirty flag. Raw DOS capture: {cancellation_route.get('oracle_output', {}).get('raw_dos_bytes', 'not recorded')} bytes, SHA-256 `{cancellation_route.get('oracle_output', {}).get('raw_dos_sha256', 'not recorded')}`. Staging-only input and animation-delay interventions are documented in the evidence. E2-09-AC002 remains partial; no acceptance, new integrated-fixture, clean-suite, or blocker closure credit.",
+                f"- Evidence: [`{cancellation_route.get('evidence', 'evidence path not recorded')}`]({cancellation_route.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-numeric-cancel.md')}).",
+            ])
     editor_stat_board = runner.get("e2_09_editor_stat_board", {})
     if editor_stat_board:
         lines.extend([
