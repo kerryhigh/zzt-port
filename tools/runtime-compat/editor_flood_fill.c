@@ -163,6 +163,7 @@ static int32_t editor_board_info_neighbors_outputs[5];
 static int32_t editor_board_info_title_outputs[60];
 static int32_t editor_board_info_cancel_outputs[4];
 static int32_t editor_board_info_limits_outputs[9];
+static int32_t editor_board_info_overflow_outputs[12];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
@@ -1431,8 +1432,9 @@ int32_t run_editor_board_info_checks(void) {
 
     result = zoo_editor_update_board_info(&game, &editor_context, replacement_name,
             1, 256, 1, 0, 3, 4, 5, 6, 7, false);
-	if (result != ZOO_ERROR_INVAL || game.board.name[0] != 'B'
-			|| game.board.io_name_length != 5 || game.board.info.max_shots != 0) return 7;
+	if (result != 0 || game.board.name[0] != 'N'
+			|| game.board.io_name_length != 1 || game.board.info.max_shots != 0
+			|| game.board.info.time_limit_sec != 7) return 7;
 	return 0;
 }
 
@@ -1594,6 +1596,46 @@ int32_t run_editor_board_info_limits_probe(void) {
 
 uint32_t editor_board_info_limits_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_board_info_limits_outputs;
+}
+
+int32_t run_editor_board_info_overflow_probe(void) {
+	static const uint8_t name[4] = {'P', 'R', 'O', 'B'};
+	clear_state();
+	int result = zoo_editor_update_board_info(&game, &editor_context, name, 4,
+			256, 0, 0, 0, 0, 0, 0, 0, true);
+	if (result != 0) return 1;
+	editor_board_info_overflow_outputs[0] = game.board.info.max_shots;
+	editor_board_info_overflow_outputs[1] = game.board.info.time_limit_sec;
+	editor_board_info_overflow_outputs[2] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+
+	zoo_editor_context_reset_modified(&editor_context);
+	result = zoo_editor_update_board_info(&game, &editor_context, name, 4,
+			-1, 0, 0, 0, 0, 0, 0, 0, true);
+	if (result != 0) return 2;
+	editor_board_info_overflow_outputs[3] = game.board.info.max_shots;
+	editor_board_info_overflow_outputs[4] = game.board.info.time_limit_sec;
+	editor_board_info_overflow_outputs[5] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+
+	zoo_editor_context_reset_modified(&editor_context);
+	result = zoo_editor_update_board_info(&game, &editor_context, name, 4,
+			255, 0, 0, 0, 0, 0, 0, 32768, false);
+	if (result != 0) return 3;
+	editor_board_info_overflow_outputs[6] = game.board.info.max_shots;
+	editor_board_info_overflow_outputs[7] = game.board.info.time_limit_sec;
+	editor_board_info_overflow_outputs[8] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+
+	zoo_editor_context_reset_modified(&editor_context);
+	result = zoo_editor_update_board_info(&game, &editor_context, name, 4,
+			255, 0, 0, 0, 0, 0, 0, -32769, false);
+	if (result != 0) return 4;
+	editor_board_info_overflow_outputs[9] = game.board.info.max_shots;
+	editor_board_info_overflow_outputs[10] = game.board.info.time_limit_sec;
+	editor_board_info_overflow_outputs[11] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+	return 0;
+}
+
+uint32_t editor_board_info_overflow_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_board_info_overflow_outputs;
 }
 
 static int editor_append_close_calls;

@@ -8,8 +8,9 @@ const neighborsOraclePath = process.argv[5] ? path.resolve(process.argv[5]) : nu
 const titleOraclePath = process.argv[6] ? path.resolve(process.argv[6]) : null;
 const cancelOraclePath = process.argv[7] ? path.resolve(process.argv[7]) : null;
 const limitsOraclePath = process.argv[8] ? path.resolve(process.argv[8]) : null;
+const overflowOraclePath = process.argv[9] ? path.resolve(process.argv[9]) : null;
 if (!process.argv[2] || !process.argv[3]) {
-	throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT] [EDBLIM.OUT]');
+	throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT] [EDBLIM.OUT] [EDBOOR.OUT]');
 }
 
 const expected = fs.readFileSync(oraclePath, 'ascii').trim().split(/\s+/).map(Number);
@@ -164,6 +165,37 @@ if (expected[3] !== 4 || expected[4] !== 0) {
       throw new Error(`Direct Pascal board-info numeric limits differ from shared LibZoo at field ${mismatch}: ${directLimitsState[mismatch]} vs ${limitsActual[mismatch]}.`);
     }
     console.log(`Direct Pascal EditorEditBoardInfo legal numeric boundaries match shared LibZoo: MaxShots=255 and TimeLimitSec=-32768/32767, preserving the original dirty states (${limitsActual.length}/9 fields).`);
+  }
+
+  if (overflowOraclePath) {
+    const overflowExpected = fs.readFileSync(overflowOraclePath, 'ascii').trim().split(/\s+/).map(Number);
+    if (overflowExpected.length !== 20 || overflowExpected.some((value) => !Number.isInteger(value))) {
+      throw new Error(`The board-info overflow capture must contain four five-value routes: ${overflowExpected.join(' ')}`);
+    }
+    for (const stepIndex of [3, 8, 13, 18]) {
+      if (overflowExpected[stepIndex] !== 2 || overflowExpected[stepIndex + 1] !== 0) {
+        throw new Error(`The board-info overflow route at value ${stepIndex} missed its two-step/title assertions: ${overflowExpected.join(' ')}`);
+      }
+    }
+    if (typeof e.run_editor_board_info_overflow_probe !== 'function'
+        || typeof e.editor_board_info_overflow_output_ptr !== 'function') {
+      throw new Error('Shared editor harness lacks the board-info overflow probe.');
+    }
+    const overflowResult = e.run_editor_board_info_overflow_probe();
+    if (overflowResult !== 0) throw new Error(`Shared board-info overflow probe returned ${overflowResult}.`);
+    const overflowActual = Array.from(new Int32Array(
+      e.memory.buffer, e.editor_board_info_overflow_output_ptr(), 12));
+    const directOverflowState = [
+      overflowExpected[0], overflowExpected[1], overflowExpected[2],
+      overflowExpected[5], overflowExpected[6], overflowExpected[7],
+      overflowExpected[10], overflowExpected[11], overflowExpected[12],
+      overflowExpected[15], overflowExpected[16], overflowExpected[17],
+    ];
+    if (overflowActual.some((value, index) => value !== directOverflowState[index])) {
+      const mismatch = overflowActual.findIndex((value, index) => value !== directOverflowState[index]);
+      throw new Error(`Direct Pascal board-info overflow differs from shared LibZoo at field ${mismatch}: ${directOverflowState[mismatch]} vs ${overflowActual[mismatch]}.`);
+    }
+    console.log(`Direct Pascal EditorEditBoardInfo numeric overflow wraps to the declared Pascal widths and matches shared LibZoo (${overflowActual.length}/12 state fields); two-step/title checks passed in four routes.`);
   }
 })().catch((error) => {
   console.error(error.message);

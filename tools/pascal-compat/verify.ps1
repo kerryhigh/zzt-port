@@ -6742,6 +6742,47 @@ $editorInfoCapture = @'
 			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
 			Ord(TextWindowProbeBoardInfoWrongTitle));
 		Close(editorBoardInfoProbeFile);
+		Board.Info.MaxShots := 37;
+		Board.Info.TimeLimitSec := 0;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 9;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		Assign(editorBoardInfoProbeFile, 'EDBOOR.OUT');
+		Rewrite(editorBoardInfoProbeFile);
+		Write(editorBoardInfoProbeFile, Board.Info.MaxShots, ' ', Board.Info.TimeLimitSec, ' ',
+			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle));
+		Board.Info.MaxShots := 37;
+		Board.Info.TimeLimitSec := 0;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 12;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		Write(editorBoardInfoProbeFile, ' ', Board.Info.MaxShots, ' ', Board.Info.TimeLimitSec, ' ',
+			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle));
+		Board.Info.TimeLimitSec := 123;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 10;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		Write(editorBoardInfoProbeFile, ' ', Board.Info.MaxShots, ' ', Board.Info.TimeLimitSec, ' ',
+			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle));
+		Board.Info.TimeLimitSec := -123;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 11;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		WriteLn(editorBoardInfoProbeFile, ' ', Board.Info.MaxShots, ' ', Board.Info.TimeLimitSec, ' ',
+			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle));
+		Close(editorBoardInfoProbeFile);
 		Exit;
 '@
 $stagedEditor = $stagedEditor.Insert($editorInfoCallEnd, $editorInfoCapture)
@@ -6866,11 +6907,14 @@ $boardInfoInputHook = @'
 					end;
 				end else if (TextWindowProbeBoardInfoMode = 4) or (TextWindowProbeBoardInfoMode = 5)
 					or (TextWindowProbeBoardInfoMode = 6) or (TextWindowProbeBoardInfoMode = 7)
-					or (TextWindowProbeBoardInfoMode = 8) then begin
+					or (TextWindowProbeBoardInfoMode = 8) or (TextWindowProbeBoardInfoMode = 9)
+					or (TextWindowProbeBoardInfoMode = 10) or (TextWindowProbeBoardInfoMode = 11)
+					or (TextWindowProbeBoardInfoMode = 12) then begin
 					if TextWindowProbeBoardInfoStep < 2 then begin
 						if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
 						if TextWindowProbeBoardInfoStep = 0 then begin
-							if (TextWindowProbeBoardInfoMode = 4) or (TextWindowProbeBoardInfoMode = 6) then
+							if (TextWindowProbeBoardInfoMode = 4) or (TextWindowProbeBoardInfoMode = 6)
+								or (TextWindowProbeBoardInfoMode = 9) or (TextWindowProbeBoardInfoMode = 12) then
 								LinePos := 2
 							else
 								LinePos := 9;
@@ -6901,6 +6945,10 @@ if prompt = 'Maximum shots?' then
 		filename := ''
 	else if TextWindowProbeBoardInfoMode = 6 then
 		filename := '255'
+	else if TextWindowProbeBoardInfoMode = 9 then
+		filename := '256'
+	else if TextWindowProbeBoardInfoMode = 12 then
+		filename := '-1'
 	else
 		filename := '31'
 else if prompt = 'Time limit?' then
@@ -6910,6 +6958,10 @@ else if prompt = 'Time limit?' then
 		filename := '-32768'
 	else if TextWindowProbeBoardInfoMode = 8 then
 		filename := '32767'
+					else if TextWindowProbeBoardInfoMode = 10 then
+						filename := '32768'
+					else if TextWindowProbeBoardInfoMode = 11 then
+						filename := '-32769'
 	else
 		filename := '123'
 else
@@ -6946,18 +6998,25 @@ $editorBoardCancelPath = Join-Path $stageRoot 'EDBCAN.OUT'
 $editorBoardCancelFirstHash = (Get-FileHash -LiteralPath $editorBoardCancelPath -Algorithm SHA256).Hash
 $editorBoardLimitsPath = Join-Path $stageRoot 'EDBLIM.OUT'
 $editorBoardLimitsFirstHash = (Get-FileHash -LiteralPath $editorBoardLimitsPath -Algorithm SHA256).Hash
+$editorBoardOverflowPath = Join-Path $stageRoot 'EDBOOR.OUT'
+$editorBoardOverflowFirstHash = (Get-FileHash -LiteralPath $editorBoardOverflowPath -Algorithm SHA256).Hash
 Write-Host 'Repeating the compiled Pascal EditorEditBoardInfo capture in a fresh DOSBox-X session: EDBINFO'
 Invoke-DosboxSession 'EDBINFO-REPEAT' @('BIN\EDBINFO.EXE') 'max'
 $editorBoardCancelSecondHash = (Get-FileHash -LiteralPath $editorBoardCancelPath -Algorithm SHA256).Hash
 $editorBoardLimitsSecondHash = (Get-FileHash -LiteralPath $editorBoardLimitsPath -Algorithm SHA256).Hash
+$editorBoardOverflowSecondHash = (Get-FileHash -LiteralPath $editorBoardOverflowPath -Algorithm SHA256).Hash
 if ($editorBoardCancelFirstHash -ne $editorBoardCancelSecondHash) {
     throw "Fresh compiled-Pascal board-info cancel captures differ: $editorBoardCancelFirstHash vs $editorBoardCancelSecondHash."
 }
 if ($editorBoardLimitsFirstHash -ne $editorBoardLimitsSecondHash) {
     throw "Fresh compiled-Pascal board-info limit captures differ: $editorBoardLimitsFirstHash vs $editorBoardLimitsSecondHash."
 }
+if ($editorBoardOverflowFirstHash -ne $editorBoardOverflowSecondHash) {
+    throw "Fresh compiled-Pascal board-info overflow captures differ: $editorBoardOverflowFirstHash vs $editorBoardOverflowSecondHash."
+}
 Write-Host "Direct Pascal EDBCAN captures repeat identically in two fresh DOSBox-X sessions: $editorBoardCancelSecondHash"
 Write-Host "Direct Pascal EDBLIM captures repeat identically in two fresh DOSBox-X sessions: $editorBoardLimitsSecondHash"
+Write-Host "Direct Pascal EDBOOR captures repeat identically in two fresh DOSBox-X sessions: $editorBoardOverflowSecondHash"
 [IO.File]::WriteAllText($stagedTxtWindPath, $textWindowSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedGamePathForBoardInfo, $gameSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
@@ -7012,6 +7071,7 @@ $expectedOutputs = [ordered]@{
     'EDBTITL.OUT' = @('1 78 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 1 37 1 1 2 3 0 1 321 1 0')
     'EDBCAN.OUT' = @('37 1 2 0 321 0 2 0')
     'EDBLIM.OUT' = @('255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0')
+    'EDBOOR.OUT' = @('0 0 1 2 0 255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0')
     'EDCLR.OUT' = @('0 1 4321 0 0 30 12 1 4 31 0 0 0 0 0 0 22 14 255 0 0 0 0 0 0 0 0 0 11 101 201 45 12 102 202 46 13 103 203 47')
     'EDBSEL.OUT' = @('1 1 4321 1 0 30 12 1 4 31 36 46 19 23 17 1 1 99 0 2 3 4 6 11 7 101 202 203 0 0 0 0')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')
@@ -7769,7 +7829,8 @@ try {
         (Join-Path $stageRoot 'EDBNEI.OUT') `
         (Join-Path $stageRoot 'EDBTITL.OUT') `
         (Join-Path $stageRoot 'EDBCAN.OUT') `
-        (Join-Path $stageRoot 'EDBLIM.OUT')
+        (Join-Path $stageRoot 'EDBLIM.OUT') `
+        (Join-Path $stageRoot 'EDBOOR.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditBoardInfo comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-clear-board.js' `
         (Join-Path $stageRoot 'EDCLR.OUT') `

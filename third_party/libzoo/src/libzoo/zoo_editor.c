@@ -115,18 +115,30 @@ int zoo_editor_set_world_name(zoo_state *state, const uint8_t *file_name,
     return 0;
 }
 
+/* Turbo Pascal Val stores numeric prompt results into the declared field
+   width. Preserve its low-byte/low-word wrap without relying on an
+   implementation-defined signed narrowing conversion. */
+static uint8_t pascal_integer_to_byte(int value) {
+    return (uint8_t) ((uint32_t) value & UINT32_C(0xff));
+}
+
+static int16_t pascal_integer_to_int16(int value) {
+    uint16_t bits = (uint16_t) (uint32_t) value;
+    int32_t signed_value = bits <= INT16_MAX
+            ? (int32_t) bits : (int32_t) bits - INT32_C(65536);
+    return (int16_t) signed_value;
+}
+
 int zoo_editor_update_board_info(zoo_state *state, zoo_editor_context *context,
         const uint8_t *name, int32_t name_length, int max_shots, int is_dark,
         int reenter_when_zapped, int north, int south, int west, int east,
         int time_limit_sec, bool mark_modified) {
     if (state == NULL || context == NULL || name == NULL
             || name_length < 0 || name_length > 50
-            || max_shots < 0 || max_shots > 255
             || (is_dark != 0 && is_dark != 1)
             || (reenter_when_zapped != 0 && reenter_when_zapped != 1)
             || north < 0 || north > 255 || south < 0 || south > 255
-            || west < 0 || west > 255 || east < 0 || east > 255
-            || time_limit_sec < -32768 || time_limit_sec > 32767) {
+            || west < 0 || west > 255 || east < 0 || east > 255) {
         return ZOO_ERROR_INVAL;
     }
     zoo_board *board = &state->board;
@@ -141,14 +153,14 @@ int zoo_editor_update_board_info(zoo_state *state, zoo_editor_context *context,
                 board->io_name_data, &board->io_name_length, &board->io_name_valid,
                 (const char *) name, (size_t) name_length);
     }
-    board->info.max_shots = (uint8_t) max_shots;
+    board->info.max_shots = pascal_integer_to_byte(max_shots);
     board->info.is_dark = is_dark != 0;
     board->info.reenter_when_zapped = reenter_when_zapped != 0;
     board->info.neighbor_boards[0] = (uint8_t) north;
     board->info.neighbor_boards[1] = (uint8_t) south;
     board->info.neighbor_boards[2] = (uint8_t) west;
     board->info.neighbor_boards[3] = (uint8_t) east;
-    board->info.time_limit_sec = (int16_t) time_limit_sec;
+    board->info.time_limit_sec = pascal_integer_to_int16(time_limit_sec);
     if (mark_modified) context->was_modified = true;
     return 0;
 }
