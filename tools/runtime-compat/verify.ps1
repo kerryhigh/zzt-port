@@ -41,6 +41,7 @@ $integratedGameplayWasm = Join-Path $buildDir 'integrated_gameplay.wasm'
 $boardEdgeWasm = Join-Path $buildDir 'board_edge.wasm'
 $boardEdgeFunction = Join-Path $buildDir 'board_edge_production.inc'
 $editorFloodWasm = Join-Path $buildDir 'editor_flood_fill.wasm'
+$boardCloseOomWasm = Join-Path $buildDir 'board_close_oom.wasm'
 $editorWindowLimitsWasm = Join-Path $buildDir 'text_window_edit_limits.wasm'
 $editorFloodFunction = Join-Path $buildDir 'editor_flood_fill_production.inc'
 $editorPlacementFunction = Join-Path $buildDir 'editor_placement_production.inc'
@@ -728,6 +729,23 @@ if ($LASTEXITCODE -ne 0) { throw "Production board-create extraction failed with
 if ($LASTEXITCODE -ne 0) { throw "Production board-change extraction failed with exit code $LASTEXITCODE." }
 & $clang @editorFloodArgs
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill harness compilation failed with exit code $LASTEXITCODE." }
+$boardCloseOomArgs = @(
+	'--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+	'-ffunction-sections', '-fdata-sections',
+	'-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
+	'-I', (Join-Path $repoRoot 'third_party\libzoo\src\libzoo'),
+	'-Wl,--no-entry', '-Wl,--export=run_board_close_oom_checks',
+	'-Wl,--export=board_close_oom_results_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
+	'-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
+	(Join-Path $PSScriptRoot 'board_close_oom.c'),
+	(Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game_io.c'),
+	(Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_io.c'),
+	'-o', $boardCloseOomWasm
+)
+& $clang @boardCloseOomArgs
+if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo BoardClose OOM harness compilation failed with exit code $LASTEXITCODE." }
 $editorWindowLimitsArgs = @(
 	'--target=wasm32-unknown-unknown', '-std=c99', '-DZOO_CONFIG_ENABLE_EDITOR_CONSTANTS',
 	'-DEDITOR_ALLOCATION_POOL_SIZE=4194304', '-DEDITOR_ALLOCATION_RECORDS=4096',
@@ -756,6 +774,8 @@ if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo text-window line-limit check fai
 if ($LASTEXITCODE -ne 0) { throw "Game tick exit checks failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'editor-flood-fill-smoke.js') $editorFloodWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo editor flood-fill self-check failed with exit code $LASTEXITCODE." }
+& $node.Source (Join-Path $PSScriptRoot 'board-close-oom-smoke.js') $boardCloseOomWasm
+if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo BoardClose OOM regression failed with exit code $LASTEXITCODE." }
 & $node.Source (Join-Path $PSScriptRoot 'window-file-smoke.js') $windowFileWasm
 if ($LASTEXITCODE -ne 0) { throw "Shared LibZoo window-file self-check failed with exit code $LASTEXITCODE." }
 $editorBoardInfoOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBINFO.OUT'
