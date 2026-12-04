@@ -695,6 +695,7 @@ $editorFloodArgs = @(
     '-Wl,--export=run_editor_board_info_neighbors_probe', '-Wl,--export=editor_board_info_neighbors_output_ptr',
     '-Wl,--export=run_editor_board_info_title_probe', '-Wl,--export=editor_board_info_title_output_ptr',
     '-Wl,--export=run_editor_board_info_cancel_probe', '-Wl,--export=editor_board_info_cancel_output_ptr',
+    '-Wl,--export=run_editor_board_info_limits_probe', '-Wl,--export=editor_board_info_limits_output_ptr',
     '-Wl,--export=editor_append_success_output_ptr',
     '-Wl,--export=run_editor_get_board_name_checks', '-Wl,--export=editor_board_name_output_ptr',
     '-Wl,--export=run_editor_save_changed_checks', '-Wl,--export=editor_save_changed_output_ptr',
@@ -761,16 +762,18 @@ $editorBoardTimeOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs
 $editorBoardNeighborsOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBNEI.OUT'
 $editorBoardTitleOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBTITL.OUT'
 $editorBoardCancelOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBCAN.OUT'
+$editorBoardLimitsOracle = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDBLIM.OUT'
 if ((Test-Path -LiteralPath $editorBoardInfoOracle -PathType Leaf) -and
         (Test-Path -LiteralPath $editorBoardTimeOracle -PathType Leaf) -and
         (Test-Path -LiteralPath $editorBoardNeighborsOracle -PathType Leaf) -and
         (Test-Path -LiteralPath $editorBoardTitleOracle -PathType Leaf) -and
-        (Test-Path -LiteralPath $editorBoardCancelOracle -PathType Leaf)) {
+        (Test-Path -LiteralPath $editorBoardCancelOracle -PathType Leaf) -and
+        (Test-Path -LiteralPath $editorBoardLimitsOracle -PathType Leaf)) {
     & $node.Source (Join-Path $repoRoot 'tools\pascal-compat\compare-editor-board-info.js') `
-        $editorBoardInfoOracle $editorFloodWasm $editorBoardTimeOracle $editorBoardNeighborsOracle $editorBoardTitleOracle $editorBoardCancelOracle
+        $editorBoardInfoOracle $editorFloodWasm $editorBoardTimeOracle $editorBoardNeighborsOracle $editorBoardTitleOracle $editorBoardCancelOracle $editorBoardLimitsOracle
     if ($LASTEXITCODE -ne 0) { throw "Direct-Pascal/shared board-info comparison failed with exit code $LASTEXITCODE." }
 } else {
-    Write-Host 'Skipping the board-info differential because one or more EDBINFO/EDBTIME/EDBNEI/EDBTITL/EDBCAN captures are not pinned yet.'
+    Write-Host 'Skipping the board-info differential because one or more EDBINFO/EDBTIME/EDBNEI/EDBTITL/EDBCAN/EDBLIM captures are not pinned yet.'
 }
 $javac = Get-Command javac -ErrorAction Stop
 $java = Get-Command java -ErrorAction Stop

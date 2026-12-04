@@ -7,8 +7,9 @@ const timeLimitOraclePath = process.argv[4] ? path.resolve(process.argv[4]) : nu
 const neighborsOraclePath = process.argv[5] ? path.resolve(process.argv[5]) : null;
 const titleOraclePath = process.argv[6] ? path.resolve(process.argv[6]) : null;
 const cancelOraclePath = process.argv[7] ? path.resolve(process.argv[7]) : null;
+const limitsOraclePath = process.argv[8] ? path.resolve(process.argv[8]) : null;
 if (!process.argv[2] || !process.argv[3]) {
-  throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT]');
+	throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT] [EDBLIM.OUT]');
 }
 
 const expected = fs.readFileSync(oraclePath, 'ascii').trim().split(/\s+/).map(Number);
@@ -135,6 +136,34 @@ if (expected[3] !== 4 || expected[4] !== 0) {
       throw new Error(`Direct Pascal empty numeric-prompt state ${directCancelState.join(' ')} differs from shared LibZoo ${cancelActual.join(' ')}.`);
     }
     console.log(`Direct Pascal EditorEditBoardInfo empty numeric prompts match shared LibZoo: row-2 cancel preserves 37 shots but marks dirty; row-9 cancel preserves 321 seconds without marking dirty (${cancelActual.length}/4 state fields).`);
+  }
+
+  if (limitsOraclePath) {
+    const limitsExpected = fs.readFileSync(limitsOraclePath, 'ascii').trim().split(/\s+/).map(Number);
+    const directLimitsTape = [255, 0, 1, 2, 0, 255, -32768, 0, 2, 0, 255, 32767, 0, 2, 0];
+    if (limitsExpected.length !== directLimitsTape.length
+        || limitsExpected.some((value, index) => !Number.isInteger(value)
+          || value !== directLimitsTape[index])) {
+      throw new Error(`The board-info numeric-limit routes or input tape changed: ${limitsExpected.join(' ')}`);
+    }
+    if (typeof e.run_editor_board_info_limits_probe !== 'function'
+        || typeof e.editor_board_info_limits_output_ptr !== 'function') {
+      throw new Error('Shared editor harness lacks the board-info numeric-limit probe.');
+    }
+    const limitsResult = e.run_editor_board_info_limits_probe();
+    if (limitsResult !== 0) throw new Error(`Shared board-info numeric-limit probe returned ${limitsResult}.`);
+    const limitsActual = Array.from(new Int32Array(
+      e.memory.buffer, e.editor_board_info_limits_output_ptr(), 9));
+    const directLimitsState = [
+      limitsExpected[0], limitsExpected[1], limitsExpected[2],
+      limitsExpected[5], limitsExpected[6], limitsExpected[7],
+      limitsExpected[10], limitsExpected[11], limitsExpected[12],
+    ];
+    if (limitsActual.some((value, index) => value !== directLimitsState[index])) {
+      const mismatch = limitsActual.findIndex((value, index) => value !== directLimitsState[index]);
+      throw new Error(`Direct Pascal board-info numeric limits differ from shared LibZoo at field ${mismatch}: ${directLimitsState[mismatch]} vs ${limitsActual[mismatch]}.`);
+    }
+    console.log(`Direct Pascal EditorEditBoardInfo legal numeric boundaries match shared LibZoo: MaxShots=255 and TimeLimitSec=-32768/32767, preserving the original dirty states (${limitsActual.length}/9 fields).`);
   }
 })().catch((error) => {
   console.error(error.message);
