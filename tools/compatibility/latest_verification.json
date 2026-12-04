@@ -5,10 +5,10 @@
   ],
   "verification": {
     "date": "2026-12-03",
-    "root_revision": "9b32b1d8844e3b011554692cd60ee6b4c80cd546",
+    "root_revision": "f63988f251905ce623bc9455ac99a3b45420eeab",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "Full Turbo Pascal 5.5/DOSBox-X verification passed on local source commit 9b32b1d8844e3b011554692cd60ee6b4c80cd546 (tree 72639e65a95b587ad4892431a734ee93a4b346ca): 175 direct Pascal sessions (68 standard, 107 standalone/fixture), 84/84 direct-output pins, 89/89 configured Pascal-to-production comparisons, and E2-10 F01-F10 (238 checkpoints, 824,821 state fields, 169 logical-cycle checkpoints; 587,560 per-cycle fields matched). The high-score truncation matrix covered all 1,590 input lengths, and no unexplained comparable mismatch was reported. Full runner exit code 0. This is not the final E2-11 gate because earlier blockers remain open.",
+    "pascal_suite_result": "175 direct Pascal sessions passed; full clean suite passed on source f63988f251905ce623bc9455ac99a3b45420eeab.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
     "brd_short_read_probe": {
@@ -248,13 +248,13 @@
       "sessions": 175,
       "standard_programs": 68,
       "standalone_sessions": 107,
-      "session_result": "175 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit 9b32b1d8844e3b011554692cd60ee6b4c80cd546 (tree 72639e65a95b587ad4892431a734ee93a4b346ca): 68 standard probes plus 107 standalone/fixture sessions."
+      "session_result": "175 direct Turbo Pascal 5.5 compile/run sessions passed on local source commit f63988f251905ce623bc9455ac99a3b45420eeab (tree e051ed86b9f21be91e57468b979ae81ff2082c92): 68 standard probes plus 107 standalone/fixture sessions."
     },
     "direct_differential_comparisons": {
       "configured": 89,
       "passed": 89,
       "failed": 0,
-      "result": "89/89 configured direct Pascal-to-production comparison invocations passed on local source commit 9b32b1d8844e3b011554692cd60ee6b4c80cd546 (tree 72639e65a95b587ad4892431a734ee93a4b346ca); all ten E2-10 integrated fixtures passed. No unexplained comparable mismatch."
+      "result": "89/89 configured direct Pascal-to-production comparison invocations passed on local source commit f63988f251905ce623bc9455ac99a3b45420eeab (tree e051ed86b9f21be91e57468b979ae81ff2082c92); all ten E2-10 integrated fixtures passed. No unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2313,7 +2313,7 @@
       "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.",
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
-    "recent_progress": "Focused E2-09 ZZT.DAT resource route: two fresh compiled-Pascal sessions repeated the pinned 14-byte output; shared LibZoo matched 14/14 bytes. Runtime compatibility, Windows Release/CTest (3/3), and Android arm64-v8a/x86_64 assemble passed. The frozen 54-case inventory, E2-09 partial status, clean-suite totals, and F01-F10 replay credit are unchanged.",
+    "recent_progress": "Expanded E2-09 EditorEditBoardInfo through EditorLoop: one direct compiled-Pascal session and one production differential matched 3/3 selected routes and 4/4 max-shots/dark/dirty/re-enter fields (MaxShots=31). The full clean verification passed 175 direct sessions, 89/89 comparisons, all 10 integrated fixtures, and 0 unexplained mismatches. A separate repeat attempt timed out at the 30-second watchdog and receives no credit. E2-09 remains partial; no acceptance case or blocker closed.",
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -2498,7 +2498,7 @@
     "latest_attempt": {
       "date": "2026-12-03",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
-      "source_revision": "92c0b3c415a58c3044d309afa315c600bd228b6b",
+      "source_revision": "f63988f251905ce623bc9455ac99a3b45420eeab",
       "full_pascal_runner_exit_code": 0,
       "direct_pascal_sessions_passed": 175,
       "configured_differentials_passed": 89,
@@ -3563,7 +3563,7 @@
         ],
         "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-cp437-strings.md"
       },
-      "verified_tree_sha": "3bc27c51f658d10d0292fb5953a7ec29e0f22478",
+      "verified_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
       "brd_transfer_cases_passed": 6,
       "integrated_fixture_ids_completed": [
         "E2-10-F01",
@@ -3580,8 +3580,8 @@
       "integrated_logical_cycles": 169,
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "The prior short-header run printed 149 because the former standalone count formula used +94. The formula is now +95, and this clean run printed the manifest-backed total of 150 (55 standard + 95 standalone); no test behavior or expected result changed.",
-      "local_source_revision": "f30d9f42f19d1143a218823ca8ec8f02dc7744f2",
-      "source_tree_sha": "1f3325abd6d33f6e00ef563c660988f1750da40f",
+      "local_source_revision": "f63988f251905ce623bc9455ac99a3b45420eeab",
+      "source_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -3685,8 +3685,8 @@
       "high_score_truncation_cases": 1590,
       "high_score_truncation_matrix_bytes": 2528100,
       "high_score_truncation_matrix_sha256": "B084CD783C682E52904A78249DA5C7BD79337303CAB91BC0968BDDB44EF48983",
-      "published_revision": "2ed145895cc18eceace1e9933f72c2af34a40a9a",
-      "tree_sha": "3bc27c51f658d10d0292fb5953a7ec29e0f22478",
+      "published_revision": "4eb66a482b9bed97bbc393a00d42db5bd9325a2f",
+      "tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
       "runtime_compatibility_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1 (ANDROID_SDK_ROOT configured)",
       "draw_surroundings_rng_fields_matched": 77,
       "draw_surroundings_rng_fields_compared": 77,
@@ -4057,13 +4057,14 @@
         "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
       },
       "direct_output_pins_passed": 84,
-      "direct_output_pins_total": 83,
+      "direct_output_pins_total": 84,
       "integrated_fixtures_required": 10,
       "known_unexplained_comparable_mismatches": 0,
-      "clean_run_id": "2026-12-03-92c0b3c-clean-suite",
-      "published_tree_sha": "3bc27c51f658d10d0292fb5953a7ec29e0f22478",
-      "publication_parent": "74fc03055944587117277db9657eb6936d0affe6",
-      "evidence": "tools/compatibility/evidence/2026-12-03-e2-clean-suite-after-editor-board-select.md"
+      "clean_run_id": "2026-12-03-f63988f-full-compatibility-suite",
+      "published_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+      "publication_parent": "2f77526b4aaaf429b5a06a033a94e1aa12f0882e",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md",
+      "remote_parent": "2f77526b4aaaf429b5a06a033a94e1aa12f0882e"
     },
     "command_redaction_note": "The verification used an external DOSBox-X executable; the public record omits the user-specific absolute path and records its version and SHA-256.",
     "integrated_f08_fixture": {
@@ -5824,7 +5825,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
+    "source_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5883,8 +5884,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "9b32b1d8844e3b011554692cd60ee6b4c80cd546",
-    "verified_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
+    "local_source_revision": "f63988f251905ce623bc9455ac99a3b45420eeab",
+    "verified_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -7339,7 +7340,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "a705259d206879efc1b9fc02a198a8735d3573f0",
+    "published_revision": "4eb66a482b9bed97bbc393a00d42db5bd9325a2f",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -25378,6 +25379,68 @@
         ],
         "remote_parent": "4f535e4a38cd4cd15b5c9728030c4e5025faee05",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-clean-suite-after-editor-board-select.md"
+      },
+      {
+        "id": "2026-12-03-f63988f-full-compatibility-suite",
+        "date": "2026-12-03",
+        "verified_at_utc": "2026-12-04T04:52:55Z",
+        "result": "passed",
+        "source_revision": "f63988f251905ce623bc9455ac99a3b45420eeab",
+        "source_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+        "published_source_revision": "4eb66a482b9bed97bbc393a00d42db5bd9325a2f",
+        "published_source_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "exit_code": 0,
+        "staging_directory": "build/pascal-compat-verification",
+        "direct_pascal": {
+          "sessions": 175,
+          "standard": 68,
+          "standalone_and_fixture": 107
+        },
+        "direct_output_pins": {
+          "passed": 84,
+          "total": 84
+        },
+        "configured_pascal_production_comparisons": {
+          "passed": 89,
+          "total": 89,
+          "failed": 0
+        },
+        "integrated_replay": {
+          "fixtures_passed": 10,
+          "fixtures_required": 10,
+          "checkpoint_count": 238,
+          "state_fields_compared": 824821,
+          "logical_cycle_checkpoints": 169,
+          "logical_cycle_state_fields_compared": 587560
+        },
+        "high_score": {
+          "comparison_cases": 1606,
+          "bytes_matched": 1590,
+          "byte_differences": 0,
+          "truncation_cases": 1590,
+          "truncation_matrix_bytes": 2528100
+        },
+        "unexplained_comparable_mismatches": 0,
+        "acceptance_inventory_status_changes": 0,
+        "release_blockers_closed_by_this_run": 0,
+        "final_release_gate_satisfied": false,
+        "toolchain": {
+          "pascal": "Borland Turbo Pascal 5.5; proprietary, excluded from repository",
+          "pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "notes": [
+          "Clean verifier used a freshly recreated Pascal staging directory; 175 direct sessions, 84/84 output pins, 89/89 comparisons, and all ten required integrated gameplay fixtures passed.",
+          "Expanded EDBINFO exercised row-2 MaxShots=31 plus row-3 dark and row-8 re-enter through original EditorLoop; 3/3 selected routes and 4/4 production state fields matched. No acceptance case closed.",
+          "A separate repeat attempt exceeded the 30-second DOSBox-X watchdog and receives no capture, pass, or mismatch credit.",
+          "No frozen acceptance case or release blocker closed; this is not the final E2-11 release gate."
+        ],
+        "remote_parent": "2f77526b4aaaf429b5a06a033a94e1aa12f0882e",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md"
       }
     ],
     "recent_progress_entries": [
@@ -25562,6 +25625,12 @@
         "date": "2026-12-03",
         "summary": "The empty-name save prompt now reaches original GameWorldSave but not WorldSave; six Pascal routes match 204/204 fields, two fresh sessions repeat the output, and the named route matches 835/835 .ZZT bytes. Runtime and serializer suites pass. E2-09 remains open.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-empty-save-filename.md"
+      },
+      {
+        "id": "2026-12-03-e2-09-editor-board-info-row2-row3-row8",
+        "date": "2026-12-03",
+        "summary": "Expanded E2-09 EditorEditBoardInfo through EditorLoop: one direct compiled-Pascal session and one production differential matched 3/3 selected routes and 4/4 max-shots/dark/dirty/re-enter fields (MaxShots=31). The full clean verification passed 175 direct sessions, 89/89 comparisons, all 10 integrated fixtures, and 0 unexplained mismatches. A separate repeat attempt timed out at the 30-second watchdog and receives no credit. E2-09 remains partial; no acceptance case or blocker closed.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -27125,8 +27194,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
-    "remote_parent": "4f535e4a38cd4cd15b5c9728030c4e5025faee05",
+    "published_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+    "remote_parent": "2f77526b4aaaf429b5a06a033a94e1aa12f0882e",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -27280,8 +27349,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "9b32b1d8844e3b011554692cd60ee6b4c80cd546",
-    "publication_method": "Connected GitHub integration; exact local Git blobs and tree, mapped parent, integration commit, and fast-forward main update with expected-head protection.",
+    "published_local_source_commit": "f63988f251905ce623bc9455ac99a3b45420eeab",
+    "publication_method": "Connected GitHub integration mapped commit: identical local tree and mapped parent; main updated with expected-head fast-forward.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -28415,13 +28484,13 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
     "published_local_source_tree": {
-      "local_revision": "9b32b1d8844e3b011554692cd60ee6b4c80cd546",
-      "local_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
-      "published_revision": "a705259d206879efc1b9fc02a198a8735d3573f0",
-      "published_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
-      "parent_local_revision": "2293ac2a5a2d7e4cb7ddb5f7bfc2b0a99bbede3f",
-      "parent_published_revision": "4f535e4a38cd4cd15b5c9728030c4e5025faee05",
-      "verification": "GitHub integration confirmed kerryhigh/zzt-port/main at the mapped commit and parent with an identical tree; updated EDBINFO.OUT and evidence files were fetched through the integration."
+      "local_revision": "f63988f251905ce623bc9455ac99a3b45420eeab",
+      "local_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+      "published_revision": "4eb66a482b9bed97bbc393a00d42db5bd9325a2f",
+      "published_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+      "parent_local_revision": "1122a441831e37c76ffcbc83b126f39bdc637956",
+      "parent_published_revision": "2f77526b4aaaf429b5a06a033a94e1aa12f0882e",
+      "verification": "GitHub integration confirmed the source checkpoint has the same tree and mapped parent; main points to the mapped commit."
     },
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
@@ -29915,45 +29984,45 @@
       "blocker_closure_credit": false
     },
     "e2_09_editor_board_info": {
-      "id": "2026-12-03-e2-09-editor-board-info-differential",
-      "date": "2026-12-04T04:12:21Z",
+      "id": "2026-12-03-e2-09-editor-board-info-row2-row3-row8",
+      "date": "2026-12-04T04:52:55Z",
       "blocker": "E2-09",
-      "routine": "EditorEditBoardInfo row-3 dark-board and row-8 re-enter toggles through EditorLoop",
+      "routine": "EditorEditBoardInfo row-2 Maximum shots numeric update plus row-3 dark-board and row-8 re-enter toggles through EditorLoop",
       "evidence_class": "D+DP+P",
       "acceptance_case_status": "partial",
       "related_acceptance_cases": [
         "E2-09-AC002"
       ],
-      "direct_pascal_sessions": 2,
-      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
       "differential_exit_code": 0,
-      "cases_matched": 2,
-      "cases_total": 2,
-      "fields_matched": 3,
-      "fields_total": 3,
+      "cases_matched": 3,
+      "cases_total": 3,
+      "fields_matched": 4,
+      "fields_total": 4,
       "title_and_input_tape_assertions_passed": 2,
       "title_and_input_tape_assertions_total": 2,
       "production_runtime_suite_exit_code": 0,
       "unexplained_mismatches": 0,
-      "pascal_result": "1 1 3 0 1 (dark=1, dirty=1, key_count=3, wrong_title=0, reenter=1)",
-      "direct_pascal_probe": "tools/pascal-compat/EDBINFO.PAS; staged EditorLoop tape selects row 3 with Enter, row 8 with Enter, then Escape",
+      "pascal_result": "31 1 1 4 0 1 (max_shots=31, dark=1, dirty=1, key_count=4, wrong_title=0, reenter=1)",
+      "direct_pascal_probe": "tools/pascal-compat/EDBINFO.PAS; staged EditorLoop tape selects row 2 and submits 31, then rows 3 and 8, then Escape",
       "pascal_source_sha256": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
       "pascal_probe_sha256": "319C30B31B45661BF11D11C67F031420E5A52564537DDBC2C859AB6FE7148A6C",
       "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDBINFO.OUT",
-      "oracle_output_sha256": "162ED4916FC56B9BFA588B0496697D785259FEC81CF4432D4F3204A7CBA447ED",
+      "oracle_output_sha256": "9EEBF4AEB2A054B4489D35E34CD42C47C52A4F2AEA80611B223160A707763FFD",
       "production_implementation": "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
       "production_comparator": "tools/pascal-compat/compare-editor-board-info.js",
       "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_board_info_action_probe",
       "direct_only_interventions": "Staged TextWindowSelect hook supplies Enter, Enter, Escape and captures EditorLoop-local wasModified; only the EDBINFO DOSBox-X session is accelerated with cycles=max. No Pascal gameplay semantics changed.",
-      "verification_limit": "Only two simple board-info toggle branches are covered. Other board properties, range limits, title/name behavior, neighbors, and the broader editor mutation inventory remain open; no acceptance-case or blocker closure.",
+      "verification_limit": "The numeric Maximum shots branch and two board-info toggles are verified through EditorLoop on the selected routes. Other board properties, numeric limits and cancellation branches, title/name behavior, neighbors, and the broader editor mutation inventory remain open. E2-09-AC002 remains partial; no acceptance or blocker closure.",
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md",
-      "source_revision": "9b32b1d8844e3b011554692cd60ee6b4c80cd546",
+      "source_revision": "f63988f251905ce623bc9455ac99a3b45420eeab",
       "worktree_changes_included_in_checkpoint": true,
-      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_output_repeated_identically": false,
       "full_compatibility_suite_exit_code": 0,
-      "oracle_output_size_bytes": 10,
+      "oracle_output_size_bytes": 14,
       "first_timeout": {
         "dosbox_cycles": 3000,
         "session_timeout_seconds": 30,
@@ -29962,10 +30031,19 @@
         "counted_as_compatibility_mismatch": false,
         "correction": "EDBINFO only now uses DOSBox-X cycles=max; two fresh sessions completed with identical output."
       },
-      "source_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
-      "published_source_commit": "a705259d206879efc1b9fc02a198a8735d3573f0",
-      "published_source_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
-      "publication_parent": "4f535e4a38cd4cd15b5c9728030c4e5025faee05"
+      "source_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+      "published_source_commit": "4eb66a482b9bed97bbc393a00d42db5bd9325a2f",
+      "published_source_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+      "publication_parent": "2f77526b4aaaf429b5a06a033a94e1aa12f0882e",
+      "repeat_attempt": {
+        "fresh_dosbox_session_attempted": true,
+        "dosbox_cycles": "max",
+        "session_timeout_seconds": 30,
+        "process_exited": false,
+        "counted_as_passing": false,
+        "counted_as_compatibility_mismatch": false,
+        "note": "A runtime-only repeat attempt did not exit within the watchdog and receives no capture, pass, or session-count credit; no differential ran in that attempt."
+      }
     },
     "latest_full_runner_attempt": {
       "date": "2026-12-03",
@@ -29985,10 +30063,10 @@
       "unexplained_comparable_mismatches": 0,
       "clean_suite_credit": true,
       "full_runner_rerun_required": false,
-      "source_revision": "9b32b1d8844e3b011554692cd60ee6b4c80cd546",
-      "source_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
-      "published_revision": "a705259d206879efc1b9fc02a198a8735d3573f0",
-      "publication_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
+      "source_revision": "f63988f251905ce623bc9455ac99a3b45420eeab",
+      "source_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+      "published_revision": "4eb66a482b9bed97bbc393a00d42db5bd9325a2f",
+      "publication_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
       "toolchain": {
         "pascal": "Borland Turbo Pascal 5.5; proprietary, excluded from repository",
         "pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
@@ -30127,24 +30205,22 @@
         }
       ],
       "observed_failure": null,
-      "publication_parent": "4f535e4a38cd4cd15b5c9728030c4e5025faee05",
+      "publication_parent": "2f77526b4aaaf429b5a06a033a94e1aa12f0882e",
       "integrated_logical_cycle_fields_compared": 587560,
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md",
       "focused_followup": {
-        "date": "2026-12-03",
-        "blocker": "E2-03",
-        "evidence_class": "D+DP",
+        "blocker": "E2-09",
         "cases_matched": 3,
         "cases_total": 3,
-        "fields_matched": 66,
-        "fields_total": 66,
-        "runtime_suite_exit_code": 0,
-        "focused_abort_comparator_exit_code": 0,
+        "fields_matched": 4,
+        "fields_total": 4,
+        "evidence_class": "D+DP+P",
+        "focused_differential_exit_code": 0,
         "full_runner_exit_code": 0,
-        "evidence": "tools/compatibility/evidence/2026-12-03-e2-03-abort-loop-harness-caller-order.md"
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md"
       },
-      "clean_run_id": "2026-12-03-9b32b1d-full-compatibility-suite",
-      "verified_at_utc": "2026-12-04T04:12:21Z",
+      "clean_run_id": "2026-12-03-f63988f-full-compatibility-suite",
+      "verified_at_utc": "2026-12-04T04:52:55Z",
       "final_release_gate_satisfied": false,
       "release_blockers_closed_by_this_run": 0
     },
@@ -30192,7 +30268,7 @@
         "python": "3.13.7"
       }
     },
-    "tree_sha": "dae5fd80020666131838b3eca32e7651bcfe049b",
+    "tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
     "published_checkpoints": [
       {
         "local_commit": "b54e0ff9f0884a5a690526f7b3c591b8260d43b5",
@@ -30292,6 +30368,15 @@
         "local_parent": "2293ac2a5a2d7e4cb7ddb5f7bfc2b0a99bbede3f",
         "published_parent": "4f535e4a38cd4cd15b5c9728030c4e5025faee05",
         "verification": "GitHub integration confirmed kerryhigh/zzt-port/main at the mapped commit and parent with an identical tree; updated EDBINFO.OUT and evidence files were fetched through the integration."
+      },
+      {
+        "local_commit": "f63988f251905ce623bc9455ac99a3b45420eeab",
+        "local_parent": "1122a441831e37c76ffcbc83b126f39bdc637956",
+        "local_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+        "published_commit": "4eb66a482b9bed97bbc393a00d42db5bd9325a2f",
+        "published_parent": "2f77526b4aaaf429b5a06a033a94e1aa12f0882e",
+        "published_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+        "verification": "GitHub integration confirmed the source checkpoint has the same tree and mapped parent; main points to the mapped commit."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -30378,7 +30463,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "4f535e4a38cd4cd15b5c9728030c4e5025faee05",
+    "published_parent": "2f77526b4aaaf429b5a06a033a94e1aa12f0882e",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
@@ -30493,35 +30578,46 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-03-e2-09-editor-board-info-row3-row8",
-      "date": "2026-12-04T04:12:21Z",
+      "id": "2026-12-03-e2-09-editor-board-info-row2-row3-row8",
+      "date": "2026-12-04T04:52:55Z",
       "blocker": "E2-09",
       "acceptance_case": "E2-09-AC002",
       "related_acceptance_cases": [
         "E2-09-AC002"
       ],
-      "routine": "EditorEditBoardInfo row-3 and row-8 board-info toggles through EditorLoop",
+      "routine": "EditorEditBoardInfo row-2 Maximum shots numeric update plus row-3 dark-board and row-8 re-enter toggles through EditorLoop",
       "evidence_class": "D+DP+P",
-      "result": "passed_focused_direct_pascal_shared_engine_differential",
+      "result": "selected routes passed; acceptance case remains partial",
       "acceptance_case_status": "partial",
-      "direct_pascal_sessions": 2,
-      "direct_pascal_sessions_passed": 2,
-      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_repeated_identically": false,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
-      "cases_matched": 2,
-      "cases_total": 2,
-      "fields_matched": 3,
-      "fields_total": 3,
+      "cases_matched": 3,
+      "cases_total": 3,
+      "fields_matched": 4,
+      "fields_total": 4,
       "runtime_suite_exit_code": 0,
       "full_runner_exit_code": 0,
       "unexplained_mismatches": 0,
-      "source_revision": "9b32b1d8844e3b011554692cd60ee6b4c80cd546",
-      "source_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
-      "published_source_commit": "a705259d206879efc1b9fc02a198a8735d3573f0",
-      "published_source_tree_sha": "72639e65a95b587ad4892431a734ee93a4b346ca",
+      "source_revision": "f63988f251905ce623bc9455ac99a3b45420eeab",
+      "source_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
+      "published_source_commit": "4eb66a482b9bed97bbc393a00d42db5bd9325a2f",
+      "published_source_tree_sha": "e051ed86b9f21be91e57468b979ae81ff2082c92",
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md",
-      "verification_limit": "Two board-info toggles only; no E2-09 acceptance-case closure."
+      "verification_limit": "The numeric Maximum shots branch and two board-info toggles are verified through EditorLoop on the selected routes. Other board properties, numeric limits and cancellation branches, title/name behavior, neighbors, and the broader editor mutation inventory remain open. E2-09-AC002 remains partial; no acceptance or blocker closure.",
+      "oracle_output_sha256": "9EEBF4AEB2A054B4489D35E34CD42C47C52A4F2AEA80611B223160A707763FFD",
+      "oracle_output_size_bytes": 14,
+      "repeat_attempt": {
+        "fresh_dosbox_session_attempted": true,
+        "dosbox_cycles": "max",
+        "session_timeout_seconds": 30,
+        "process_exited": false,
+        "counted_as_passing": false,
+        "counted_as_compatibility_mismatch": false,
+        "note": "A runtime-only repeat attempt did not exit within the watchdog and receives no capture, pass, or session-count credit; no differential ran in that attempt."
+      }
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
