@@ -43,3 +43,7 @@ The same shared engine revision built for Windows and Android. Windows Release x
 - This route does not complete text-window allocation-history boundaries or any E2-06 acceptance case. E2-06-AC002 and E2-09-AC001 remain partial; no E2-10 fixture is added.
 
 The source and evidence checkpoint was local commit `c2e99f0a2ebb6ec5bad104ac3624d07e8a994556`, tree `e9fe70dd29bc346709a3b17faee084905ef68a88`, published through the connected GitHub integration as [`cff96d1330eaaae509f3aceb0eaa363966ef8f08`](https://github.com/kerryhigh/zzt-port/commit/cff96d1330eaaae509f3aceb0eaa363966ef8f08), with the matching tree and mapped parent `1eb1b35895d25d235cee0003dc34b82d3ad76f0b`.
+
+## 2026-12-04 follow-up
+
+The initial comparison above omitted the Pascal IOResult field, but the shared API was already preserving the compatible value. Two new fresh Pascal captures still produced IOResult=103, and the updated comparator now matches that value against production on the absent external .HLP route; the next production read clears it to zero. See [the focused missing-file differential](2026-12-04-e2-06-text-window-missing-ioresult.md). The separate TextWindowSaveFile byte differential is recorded in its own evidence file. This follow-up closes only the IOResult comparison gap; E2-06 remains partial.

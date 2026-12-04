@@ -43,6 +43,10 @@ function firstDifferentByte(left, right) {
     instance.exports.window_file_output_ptr(), outputLength));
   const openResults = new Int32Array(instance.exports.memory.buffer,
     instance.exports.window_file_open_results_ptr(), 11);
+  const openIoResults = new Int32Array(instance.exports.memory.buffer,
+    instance.exports.window_file_open_io_results_ptr(), 11);
+  const openIoClearedResults = new Int32Array(instance.exports.memory.buffer,
+    instance.exports.window_file_open_io_cleared_results_ptr(), 11);
   const expectedCases = parseCases(expected);
   const actualCases = parseCases(actual);
   if (expectedCases.length !== 10 || actualCases.length !== 11) {
@@ -84,8 +88,14 @@ function firstDifferentByte(left, right) {
   }
   const pascalIoResult = missingExpected[2] | (missingExpected[3] << 8);
   if (pascalIoResult !== 103) throw new Error(`Expected the pinned Pascal missing-file IOResult 103; got ${pascalIoResult}`);
+  if (openIoResults[missingCase.caseId] !== pascalIoResult) {
+    throw new Error(`Missing-file IOResult differs: Pascal=${pascalIoResult}, production=${openIoResults[missingCase.caseId]}`);
+  }
+  if (openIoClearedResults[missingCase.caseId] !== 0) {
+    throw new Error(`Production IOResult was not cleared after observation: ${openIoClearedResults[missingCase.caseId]}`);
+  }
   const pathFailures = instance.exports.window_file_path_failures();
   if (pathFailures !== 0) throw new Error(`Production path normalization failed ${pathFailures} route(s)`);
   if (expectedEnd !== expected.length) throw new Error('Unparsed bytes remain in the Pascal text-file corpus');
-  console.log(`Direct Pascal / shared LibZoo text-file comparison: ${expectedCases.length}/${expectedCases.length} content routes and ${compared} lines match; missing-file line_count matches 1/1, but Pascal IOResult=103 is not represented by the shared file API; 11/11 paths normalized`);
+  console.log(`Direct Pascal / shared LibZoo text-file comparison: ${expectedCases.length}/${expectedCases.length} content routes and ${compared}/${compared} lines match; missing-file line_count and IOResult=${pascalIoResult} match 1/1; production IOResult clears to 0; ${pathFailures === 0 ? 11 : 0}/11 paths normalized`);
 })().catch(error => { console.error(error); process.exitCode = 99; });
