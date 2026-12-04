@@ -6573,9 +6573,9 @@ Invoke-DosboxSession 'BRDXFER-PAYLOAD-THREE-RUN' @('BIN\BRDXFER.EXE PAYTHREE PAY
 [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedGamePath, $stagedGameBeforeBrdProbe, [Text.UTF8Encoding]::new($false))
 
-# Execute the original nested EditorEditBoardInfo routine using a deterministic
-# TextWindowSelect input tape: Enter on row 3 (toggle darkness), then Escape.
-# The staging copy changes only input delivery and captures local wasModified;
+# Execute the original nested EditorEditBoardInfo routine using deterministic
+# selection and numeric-prompt input: Enter on rows 2, 3, and 8, then Escape.
+# The staging copy supplies those user inputs and captures local wasModified;
 # all board-info and dirty-state gameplay semantics stay compiled from Pascal.
 $stagedEditor = [IO.File]::ReadAllText($stagedEditorPath)
 $editorDirtyVarAnchor = "`t`twasModified: boolean;"
@@ -6596,9 +6596,9 @@ $editorInfoCapture = @'
 		EditorEditBoardInfo;
 		Assign(editorBoardInfoProbeFile, 'EDBINFO.OUT');
 		Rewrite(editorBoardInfoProbeFile);
-		WriteLn(editorBoardInfoProbeFile, Ord(Board.Info.IsDark), ' ', Ord(wasModified), ' ',
-			TextWindowProbeBoardInfoStep, ' ', Ord(TextWindowProbeBoardInfoWrongTitle), ' ',
-			Ord(Board.Info.ReenterWhenZapped));
+		WriteLn(editorBoardInfoProbeFile, Board.Info.MaxShots, ' ', Ord(Board.Info.IsDark), ' ',
+			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle), ' ', Ord(Board.Info.ReenterWhenZapped));
 		Close(editorBoardInfoProbeFile);
 		Exit;
 '@
@@ -6622,12 +6622,15 @@ if ($textWindowSelectStart -lt 0 -or $textWindowInputIndex -lt 0) {
 }
 $boardInfoInputHook = @'
 
-				if TextWindowProbeBoardInfoStep < 3 then begin
+				if TextWindowProbeBoardInfoStep < 4 then begin
 					if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
 					if TextWindowProbeBoardInfoStep = 0 then begin
-						LinePos := 3;
+						LinePos := 2;
 						InputKeyPressed := KEY_ENTER;
 					end else if TextWindowProbeBoardInfoStep = 1 then begin
+						LinePos := 3;
+						InputKeyPressed := KEY_ENTER;
+					end else if TextWindowProbeBoardInfoStep = 2 then begin
 						LinePos := 8;
 						InputKeyPressed := KEY_ENTER;
 					end else begin
@@ -6640,16 +6643,35 @@ $boardInfoInputHook = @'
 '@
 $stagedTxtWind = $stagedTxtWind.Remove($textWindowInputIndex, $textWindowInputCall.Length).Insert($textWindowInputIndex, $boardInfoInputHook)
 [IO.File]::WriteAllText($stagedTxtWindPath, $stagedTxtWind, [Text.UTF8Encoding]::new($false))
+
+$stagedGamePathForBoardInfo = Join-Path $stageSource 'GAME.PAS'
+$gameSourceForBoardInfoProbe = [IO.File]::ReadAllText($stagedGamePathForBoardInfo)
+$boardInfoPromptInputAnchor = 'PromptString(63, 5, $1E, $0F, 8, promptMode, filename);'
+if (-not $gameSourceForBoardInfoProbe.Contains($boardInfoPromptInputAnchor)) {
+    throw 'Could not locate SidebarPromptString input for deterministic EDBINFO maximum-shots entry.'
+}
+$boardInfoPromptInputHook = @'
+if prompt = 'Maximum shots?' then
+	filename := '31'
+else
+	PromptString(63, 5, $1E, $0F, 8, promptMode, filename);
+'@
+$stagedGameForBoardInfo = $gameSourceForBoardInfoProbe.Replace($boardInfoPromptInputAnchor, $boardInfoPromptInputHook.TrimEnd())
+[IO.File]::WriteAllText($stagedGamePathForBoardInfo, $stagedGameForBoardInfo, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDBINFO.PAS') -Destination (Join-Path $stageRoot 'EDBINFO.PAS')
-Write-Host 'Compiling and running direct Pascal EditorEditBoardInfo row-3 and row-8 toggles: EDBINFO'
+Write-Host 'Compiling and running direct Pascal EditorEditBoardInfo row-2 numeric update and row-3/row-8 toggles: EDBINFO'
 Invoke-DosboxSession 'EDBINFO' @(
     'TPC.EXE /B /EBIN /ISRC /USRC EDBINFO.PAS > EDBINFO.LOG',
     'BIN\EDBINFO.EXE'
 ) 'max'
 [IO.File]::WriteAllText($stagedTxtWindPath, $textWindowSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($stagedGamePathForBoardInfo, $gameSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
 if ([IO.File]::ReadAllText($stagedEditorPath) -cne $editorSourceOriginal) {
     throw 'EDBINFO staging failed to restore the clean Editor.PAS source before later fixtures.'
+}
+if ([IO.File]::ReadAllText($stagedGamePathForBoardInfo) -cne $gameSourceForBoardInfoProbe) {
+    throw 'EDBINFO staging failed to restore the clean GAME.PAS source before later fixtures.'
 }
 
 $editorClearBoardOutputPath = Invoke-EditorClearBoardProbe
@@ -6690,7 +6712,7 @@ $expectedOutputs = [ordered]@{
     'EDFLDOVR.OUT' = $editorWrapExpected.ToArray()
     'EDFLDQ17.OUT' = $editorDenseExpected.ToArray()
     'EDFLDFUL.OUT' = $editorFullExpected.ToArray()
-    'EDBINFO.OUT' = @('1 1 3 0 1')
+    'EDBINFO.OUT' = @('31 1 1 4 0 1')
     'EDCLR.OUT' = @('0 1 4321 0 0 30 12 1 4 31 0 0 0 0 0 0 22 14 255 0 0 0 0 0 0 0 0 0 11 101 201 45 12 102 202 46 13 103 203 47')
     'EDBSEL.OUT' = @('1 1 4321 1 0 30 12 1 4 31 36 46 19 23 17 1 1 99 0 2 3 4 6 11 7 101 202 203 0 0 0 0')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')

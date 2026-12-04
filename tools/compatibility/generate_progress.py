@@ -649,7 +649,7 @@ def main() -> None:
     if editor_board_info_run and editor_board_info_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": editor_board_info_run.get("date"),
-            "routine": "EditorEditBoardInfo row-3/row-8 board-info toggles (focused D/DP differential)",
+            "routine": "EditorEditBoardInfo row-2 numeric update plus row-3/row-8 board-info toggles (focused D/DP differential)",
             "source_revision": editor_board_info_run.get("source_revision"),
             "worktree_changes_included_in_checkpoint": editor_board_info_run.get("worktree_changes_included_in_checkpoint", False),
         }
@@ -880,9 +880,9 @@ def main() -> None:
     if editor_board_info:
         lines.extend([
             "",
-            "### Supplemental E2-09 board-info toggle differential",
+            "### Supplemental E2-09 board-info numeric/toggle differential",
             "",
-            f"- Direct compiled-Pascal/production comparison: {editor_board_info.get('cases_matched', 'not recorded')}/{editor_board_info.get('cases_total', 'not recorded')} selected board-info toggle routes and {editor_board_info.get('fields_matched', 'not recorded')}/{editor_board_info.get('fields_total', 'not recorded')} dark/dirty/re-enter fields; title/input checks {editor_board_info.get('title_and_input_tape_assertions_passed', 'not recorded')}/{editor_board_info.get('title_and_input_tape_assertions_total', 'not recorded')}. Result: {editor_board_info.get('pascal_result', 'not recorded')}; focused runtime exit {editor_board_info.get('production_runtime_suite_exit_code', 'not recorded')}. E2-09-AC002 remains partial; no acceptance-case, integrated-fixture, or blocker-closure credit.",
+            f"- Direct compiled-Pascal/production comparison: {editor_board_info.get('cases_matched', 'not recorded')}/{editor_board_info.get('cases_total', 'not recorded')} selected board-info routes and {editor_board_info.get('fields_matched', 'not recorded')}/{editor_board_info.get('fields_total', 'not recorded')} max-shots/dark/dirty/re-enter fields; title/input checks {editor_board_info.get('title_and_input_tape_assertions_passed', 'not recorded')}/{editor_board_info.get('title_and_input_tape_assertions_total', 'not recorded')}. Result: {editor_board_info.get('pascal_result', 'not recorded')}; focused runtime exit {editor_board_info.get('production_runtime_suite_exit_code', 'not recorded')}. E2-09-AC002 remains partial; no acceptance-case, integrated-fixture, or blocker-closure credit.",
             f"- Evidence: [`{editor_board_info.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-03-e2-09-editor-board-info.md).",
         ])
     editor_stat_board = runner.get("e2_09_editor_stat_board", {})

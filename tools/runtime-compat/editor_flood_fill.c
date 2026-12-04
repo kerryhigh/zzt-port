@@ -157,7 +157,7 @@ static uint8_t editor_set_copy_outputs[9];
 static int16_t editor_stat_copy_outputs[24];
 static int16_t editor_update_stat_outputs[11];
 static int32_t editor_clear_board_output[40];
-static uint8_t editor_board_info_action_outputs[3];
+static uint8_t editor_board_info_action_outputs[4];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
@@ -1436,11 +1436,12 @@ int32_t run_editor_board_info_action_probe(void) {
 	clear_state();
 	game.board.info.is_dark = false;
 	int result = zoo_editor_update_board_info(&game, &editor_context, name, 4,
-			12, 1, 1, 0, 0, 0, 0, 0, true);
+			31, 1, 1, 0, 0, 0, 0, 0, true);
 	if (result != 0) return 1;
-	editor_board_info_action_outputs[0] = game.board.info.is_dark ? 1 : 0;
-	editor_board_info_action_outputs[1] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
-	editor_board_info_action_outputs[2] = game.board.info.reenter_when_zapped ? 1 : 0;
+	editor_board_info_action_outputs[0] = game.board.info.max_shots;
+	editor_board_info_action_outputs[1] = game.board.info.is_dark ? 1 : 0;
+	editor_board_info_action_outputs[2] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+	editor_board_info_action_outputs[3] = game.board.info.reenter_when_zapped ? 1 : 0;
 	return 0;
 }
 

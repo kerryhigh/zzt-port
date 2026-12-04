@@ -8,11 +8,11 @@ if (!process.argv[2] || !process.argv[3]) {
 }
 
 const expected = fs.readFileSync(oraclePath, 'ascii').trim().split(/\s+/).map(Number);
-if (expected.length !== 5 || expected.some((value) => !Number.isInteger(value))) {
+if (expected.length !== 6 || expected.some((value) => !Number.isInteger(value))) {
   throw new Error(`Malformed direct-Pascal board-info capture: ${expected.join(' ')}`);
 }
-if (expected[2] !== 3 || expected[3] !== 0) {
-  throw new Error(`Board-info input staging did not exercise the expected title and three key events: ${expected.join(' ')}`);
+if (expected[3] !== 4 || expected[4] !== 0) {
+  throw new Error(`Board-info input staging did not exercise the expected title and four key events: ${expected.join(' ')}`);
 }
 
 (async () => {
@@ -26,12 +26,12 @@ if (expected[2] !== 3 || expected[3] !== 0) {
   const result = e.run_editor_board_info_action_probe();
   if (result !== 0) throw new Error(`Shared board-info action probe returned ${result}.`);
   const actual = Array.from(new Uint8Array(
-    e.memory.buffer, e.editor_board_info_action_output_ptr(), 3));
-  const directState = [expected[0], expected[1], expected[4]];
+    e.memory.buffer, e.editor_board_info_action_output_ptr(), 4));
+  const directState = [expected[0], expected[1], expected[2], expected[5]];
   if (actual.some((value, index) => value !== directState[index])) {
-    throw new Error(`Direct Pascal board-info state ${directState.join(' ')} differs from shared LibZoo ${actual.join(' ')}.`);
+    throw new Error(`Direct Pascal board-info max-shots/dark/dirty/re-enter state ${directState.join(' ')} differs from shared LibZoo ${actual.join(' ')}.`);
   }
-  console.log(`Direct Pascal EditorEditBoardInfo row-3 and row-8 toggles match shared LibZoo: dark/dirty/re-enter state ${actual.join(' ')} (${actual.length}/3 fields); title and three-key injection checks passed.`);
+  console.log(`Direct Pascal EditorEditBoardInfo row-2 numeric update and row-3/row-8 toggles match shared LibZoo: max-shots/dark/dirty/re-enter state ${actual.join(' ')} (${actual.length}/4 fields); title and four-key injection checks passed.`);
 })().catch((error) => {
   console.error(error.message);
   process.exitCode = 1;
