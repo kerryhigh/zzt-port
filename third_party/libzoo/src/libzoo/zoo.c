@@ -30,6 +30,7 @@ int zoo_world_reload(zoo_state *state) {
 	char filename[33];
 	zoo_io_handle h;
 	int ret;
+	if (state->terminal_error) return state->terminal_error;
 
 	if (state->d_io == NULL) {
 		state->return_board_id = state->world.info.current_board;
@@ -69,6 +70,7 @@ static void zoo_game_start_preserving_input(zoo_state *state, zoo_game_state gam
 
 int zoo_world_play(zoo_state *state) {
 	int ret = 0;
+	if (state->terminal_error) return state->terminal_error;
 
 	if (state->world.info.is_save && !state->debug_enabled) {
 		ret = zoo_world_reload(state);
@@ -91,6 +93,7 @@ int zoo_world_play(zoo_state *state) {
 
 int zoo_world_restore(zoo_state *state, zoo_io_handle *h) {
 	int ret;
+	if (state->terminal_error) return state->terminal_error;
 	if (state->game_state == GS_TITLE) {
 		/* Pascal's GamePlayLoop restores the player tile before GameTitleLoop
 		   handles the R key. Preserve that state if the selected save is refused. */
@@ -110,6 +113,7 @@ int zoo_world_restore(zoo_state *state, zoo_io_handle *h) {
 }
 
 int zoo_world_return_title(zoo_state *state) {
+	if (state->terminal_error) return state->terminal_error;
 	zoo_board_change(state, 0);
 	zoo_game_start(state, GS_TITLE);
 	zoo_board_draw_transition(state);
@@ -218,6 +222,10 @@ static zoo_video_driver d_video_none = {
 
 static void zoo_default_draw_sidebar(zoo_state *state, uint16_t flags) {
 	// pass
+}
+
+int16_t zoo_state_terminal_error(const zoo_state *state) {
+	return state->terminal_error;
 }
 
 void zoo_state_init(zoo_state *state) {

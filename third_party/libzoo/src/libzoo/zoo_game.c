@@ -271,6 +271,7 @@ void zoo_board_data_heap_reset(zoo_board *board) {
 }
 
 void zoo_board_change(zoo_state *state, int16_t board_id) {
+	if (state->terminal_error) return;
 	state->board.tiles[state->board.stats[0].x][state->board.stats[0].y].element = ZOO_E_PLAYER;
 	state->board.tiles[state->board.stats[0].x][state->board.stats[0].y].color
 		= zoo_element_defs[ZOO_E_PLAYER].color;
@@ -284,6 +285,7 @@ void zoo_board_change(zoo_state *state, int16_t board_id) {
 
 void zoo_board_create(zoo_state *state) {
 	int16_t i, ix, iy;
+	if (state->terminal_error) return;
 	zoo_board_data_heap_reset(&state->board);
 
 	// Pascal short-string assignment changes the prefix and length, not the fixed payload tail.
@@ -349,6 +351,7 @@ void zoo_reset_message_flags(zoo_state *state) {
 
 void zoo_world_create(zoo_state *state) {
 	int16_t i;
+	if (state->terminal_error) return;
 
 	memset(state->world.board_zero_data_group, 0,
 		sizeof(state->world.board_zero_data_group));
@@ -1054,6 +1057,7 @@ void zoo_game_debug_command(zoo_state *state, const char *in_cmd) {
 }
 
 void zoo_game_start(zoo_state *state, zoo_game_state game_state) {
+	if (state->terminal_error) return;
 	state->game_state = game_state;
 	state->input.key_pressed = 0;
 	state->input.key_buffer_head = 0;
@@ -1358,6 +1362,7 @@ static ZOO_INLINE zoo_tick_retval zoo_tick_inner(zoo_state *state) {
 zoo_tick_retval zoo_tick(zoo_state *state) {
 	zoo_tick_retval ret;
 
+	if (state->terminal_error) return ERROR;
 	if (state->error_value) return ERROR;
 	ret = zoo_tick_inner(state);
 	if (state->error_value) return ERROR;

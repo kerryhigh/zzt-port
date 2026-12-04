@@ -8,6 +8,10 @@
 #include "zoo_random.h"
 
 static zoo_state state;
+static int32_t board_close_oom_terminal_results[18];
+static int board_close_oom_test_fail_next_malloc;
+static int board_close_oom_test_malloc_calls;
+static size_t board_close_oom_test_last_malloc_size;
 static int16_t oop_put_push_outputs[2 * 71];
 static zoo_video_driver video;
 static int video_write_count;
@@ -428,6 +432,88 @@ static int16_t test_creature_random(zoo_state *test_state, int16_t max) {
 	return 0;
 }
 
+uint32_t board_close_oom_terminal_results_ptr(void) {
+	return (uint32_t) (uintptr_t) board_close_oom_terminal_results;
+}
+
+int32_t run_board_close_oom_terminal_checks(void) {
+	zoo_state test_state;
+	uint8_t output_bytes[32];
+	uint8_t *previous_board_data;
+	zoo_io_handle output;
+	int first_save_result, repeated_save_result, world_play_result;
+	int allocations_after_failure, allocations_after_repeat;
+	zoo_tick_retval tick_result;
+	int32_t status = 0;
+
+	memset(&test_state, 0, sizeof(test_state));
+	memset(output_bytes, 0xA5, sizeof(output_bytes));
+	previous_board_data = (uint8_t *) malloc(256);
+	if (previous_board_data == NULL) return 1;
+	memset(previous_board_data, 0, 256);
+	test_state.world.info.current_board = 1;
+	test_state.world.board_data[1] = previous_board_data;
+	test_state.world.board_len[1] = 123;
+	test_state.board.info.max_shots = 255;
+	test_state.game_state = GS_PLAY;
+	test_state.current_tick = 17;
+	test_state.tick_counter = 29;
+	test_state.error_value = 0;
+	output = zoo_io_open_file_mem(output_bytes, sizeof(output_bytes), MODE_WRITE);
+	board_close_oom_test_malloc_calls = 0;
+	board_close_oom_test_last_malloc_size = 0;
+	board_close_oom_test_fail_next_malloc = 1;
+
+	first_save_result = zoo_world_save(&test_state, &output);
+	allocations_after_failure = board_close_oom_test_malloc_calls;
+	repeated_save_result = zoo_world_save(&test_state, &output);
+	allocations_after_repeat = board_close_oom_test_malloc_calls;
+	world_play_result = zoo_world_play(&test_state);
+	tick_result = zoo_tick(&test_state);
+	int game_state_after_tick = test_state.game_state;
+	int current_tick_after_tick = test_state.current_tick;
+	zoo_game_start(&test_state, GS_TITLE);
+	int game_state_after_restart = test_state.game_state;
+
+	board_close_oom_terminal_results[0] = first_save_result;
+	board_close_oom_terminal_results[1] = zoo_state_terminal_error(&test_state);
+	board_close_oom_terminal_results[2] = repeated_save_result;
+	board_close_oom_terminal_results[3] = world_play_result;
+	board_close_oom_terminal_results[4] = tick_result;
+	board_close_oom_terminal_results[5] = game_state_after_tick;
+	board_close_oom_terminal_results[6] = current_tick_after_tick;
+	board_close_oom_terminal_results[7] = game_state_after_restart;
+	board_close_oom_terminal_results[8] = allocations_after_failure;
+	board_close_oom_terminal_results[9] = allocations_after_repeat;
+	board_close_oom_terminal_results[10] = (int32_t) output.func_tell(&output);
+	board_close_oom_terminal_results[11] = output_bytes[0];
+	board_close_oom_terminal_results[12] = output_bytes[sizeof(output_bytes) - 1];
+	board_close_oom_terminal_results[13] = test_state.world.board_data[1] == NULL;
+	board_close_oom_terminal_results[14] = test_state.world.board_len[1];
+	board_close_oom_terminal_results[15] = (int32_t) board_close_oom_test_last_malloc_size;
+	board_close_oom_terminal_results[16] = test_state.error_value;
+	board_close_oom_terminal_results[17] = (int32_t) test_state.world.info.current_board;
+
+	status = first_save_result == ZOO_ERROR_NOMEM
+		&& zoo_state_terminal_error(&test_state) == ZOO_ERROR_NOMEM
+		&& repeated_save_result == ZOO_ERROR_NOMEM
+		&& world_play_result == ZOO_ERROR_NOMEM
+		&& tick_result == ERROR
+		&& game_state_after_tick == GS_PLAY
+		&& current_tick_after_tick == 17
+		&& game_state_after_restart == GS_PLAY
+		&& allocations_after_failure == 1
+		&& allocations_after_repeat == allocations_after_failure
+		&& output.func_tell(&output) == 0
+		&& output_bytes[0] == 0xA5
+		&& output_bytes[sizeof(output_bytes) - 1] == 0xA5
+		&& test_state.world.board_data[1] == NULL
+		&& test_state.world.board_len[1] == 123
+		&& test_state.error_value == 0
+		&& test_state.world.info.current_board == 1 ? 0 : 1;
+	return status;
+}
+
 static int16_t test_shark_random(zoo_state *test_state, int16_t max) {
 	int index = shark_random_count++;
 	int16_t value = (int16_t) zoo_random_next(&shark_random_seed, max);
@@ -730,7 +816,19 @@ static void capture_window_append(const char *text) {
 	}
 }
 
+static void *board_close_oom_test_malloc(size_t size) {
+	board_close_oom_test_malloc_calls++;
+	board_close_oom_test_last_malloc_size = size;
+	if (board_close_oom_test_fail_next_malloc) {
+		board_close_oom_test_fail_next_malloc = 0;
+		return NULL;
+	}
+	return malloc(size);
+}
+
+#define malloc board_close_oom_test_malloc
 #include "../../third_party/libzoo/src/libzoo/zoo_game_io.c"
+#undef malloc
 #ifdef ZZT_INTEGRATED_GAMEPLAY_ONLY
 #include "../../third_party/libzoo/src/libzoo/zoo_callstack.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_editor_brd.c"

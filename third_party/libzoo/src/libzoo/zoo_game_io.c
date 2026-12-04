@@ -575,6 +575,7 @@ static int zoo_board_close_internal(zoo_state *state, bool external) {
 	uint8_t *new_ptr;
 	uint8_t zero_data_groups[ZOO_MAX_STAT + 2];
 	int ix, iy;
+	if (state->terminal_error) return state->terminal_error;
 
 	board_id = state->world.info.current_board;
 	memset(zero_data_groups, 0, sizeof(zero_data_groups));
@@ -598,8 +599,11 @@ static int zoo_board_close_internal(zoo_state *state, bool external) {
 
 	buf_len = 1 + zoo_io_board_max_length(&state->board);
 	state->world.board_data[board_id] = malloc(buf_len);
-	if (state->world.board_data[board_id] == NULL)
-		return ZOO_ERROR_NOMEM;
+	if (state->world.board_data[board_id] == NULL) {
+		/* Turbo Pascal halts on this GetMem; keep this engine state terminal. */
+		state->terminal_error = ZOO_ERROR_NOMEM;
+		return state->terminal_error;
+	}
 
 	handle = zoo_io_open_file_mem(state->world.board_data[board_id], buf_len, true);
 
@@ -637,6 +641,7 @@ int zoo_board_close(zoo_state *state) {
 int zoo_board_open(zoo_state *state, int16_t board_id) {
 	zoo_io_handle handle;
 	int ret;
+	if (state->terminal_error) return state->terminal_error;
 
 	if (board_id > state->world.board_count) {
 		board_id = state->world.info.current_board;
@@ -863,6 +868,7 @@ int zoo_io_world_write(zoo_io_handle *h, zoo_world *world) {
 
 int zoo_world_load(zoo_state *state, zoo_io_handle *h, bool title_only) {
 	int ret;
+	if (state->terminal_error) return state->terminal_error;
 
 	ret = zoo_world_close(state);
 	if (ret) return ret;
@@ -879,6 +885,7 @@ int zoo_world_load(zoo_state *state, zoo_io_handle *h, bool title_only) {
 
 int zoo_world_save(zoo_state *state, zoo_io_handle *h) {
 	int ret;
+	if (state->terminal_error) return state->terminal_error;
 
 	ret = zoo_board_close(state);
 	if (ret) return ret;

@@ -790,6 +790,20 @@ function pascalSoundParse(input) {
     }
   });
   integratedInstance = await WebAssembly.instantiate(integratedModule, { env: integratedEnvironment });
+  const terminalOomStatus = integratedInstance.exports.run_board_close_oom_terminal_checks();
+  const terminalOomPointer = integratedInstance.exports.board_close_oom_terminal_results_ptr() >>> 0;
+  const terminalOomFields = Array.from(new Int32Array(integratedInstance.exports.memory.buffer,
+    terminalOomPointer, 18));
+  if (terminalOomStatus !== 0 || terminalOomFields[0] !== -1 || terminalOomFields[1] !== -1
+      || terminalOomFields[2] !== -1 || terminalOomFields[3] !== -1 || terminalOomFields[4] !== 4
+      || terminalOomFields[5] !== 2 || terminalOomFields[6] !== 17 || terminalOomFields[7] !== 2
+      || terminalOomFields[8] !== 1 || terminalOomFields[9] !== 1 || terminalOomFields[10] !== 0
+      || terminalOomFields[11] !== 0xA5 || terminalOomFields[12] !== 0xA5
+      || terminalOomFields[13] !== 1 || terminalOomFields[14] !== 123
+      || terminalOomFields[16] !== 0 || terminalOomFields[17] !== 1) {
+    throw new Error(`Terminal WorldSave OOM invariant failed: ${JSON.stringify({ terminalOomStatus, terminalOomFields })}`);
+  }
+  console.log('WorldSave OOM: sticky terminal error prevents repeated saves, world play, ticks, and game restart');
   const integratedResult = integratedInstance.exports.run_integrated_gameplay_checks();
   if (integratedResult !== 0) {
     const trace = new Int16Array(integratedInstance.exports.memory.buffer,

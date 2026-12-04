@@ -88,7 +88,7 @@ typedef enum {
 	RETURN_NEXT_CYCLE,
 	// exit the current mode
 	EXIT,
-	// error condition - check state->error_value
+	// error condition - check state->error_value or terminal_error
 	ERROR
 } zoo_tick_retval;
 
@@ -548,6 +548,8 @@ typedef struct s_zoo_state {
 	uint8_t game_tick_state; // not in call_stack to save performance
 
 	int16_t error_value;
+	// Sticky, process-ending Pascal failure. Only zoo_state_init starts a new state.
+	int16_t terminal_error;
 
 	uint32_t random_seed;
 	uint16_t transition_order[ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT];
@@ -598,6 +600,7 @@ typedef struct {
 // zoo.c
 
 void zoo_state_init(zoo_state *state);
+int16_t zoo_state_terminal_error(const zoo_state *state);
 void zoo_redraw(zoo_state *state);
 int zoo_world_reload(zoo_state *state);
 int zoo_world_play(zoo_state *state);
