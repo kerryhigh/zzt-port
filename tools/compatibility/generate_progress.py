@@ -935,11 +935,21 @@ def main() -> None:
     engine_attempt = runner.get("latest_focused_engine_attempt", {})
     colorname_alias = runner.get("e2_04_black_colorname_alias_differential", {})
     if engine_attempt:
+        if "fields_matched" in engine_attempt and "fields_total" in engine_attempt:
+            focused_measure = (
+                f"{engine_attempt['fields_matched']}/{engine_attempt['fields_total']} fields matched"
+            )
+        elif "serialized_bytes_matched" in engine_attempt and "serialized_bytes_total" in engine_attempt:
+            focused_measure = (
+                f"{engine_attempt['serialized_bytes_matched']}/{engine_attempt['serialized_bytes_total']} serialized bytes matched"
+            )
+        else:
+            focused_measure = "field-level totals not emitted"
         lines.extend([
             "",
             "### Current development attempt",
             "",
-            f"- Focused {engine_attempt.get('blocker', 'engine')} case `{engine_attempt.get('id', 'not recorded')}`: {engine_attempt.get('cases_matched', 'not recorded')}/{engine_attempt.get('cases_total', 'not recorded')} selected route; {engine_attempt.get('fields_matched', 'not recorded')}/{engine_attempt.get('fields_total', 'not recorded')} fields matched. Direct Pascal sessions: {engine_attempt.get('direct_pascal_sessions_passed', 'not recorded')}/{engine_attempt.get('direct_pascal_sessions', 'not recorded')}; differential invocations: {engine_attempt.get('differential_comparisons_passed', 'not recorded')}/{engine_attempt.get('direct_differential_comparisons', 'not recorded')}; runtime-suite executions: {engine_attempt.get('runtime_suite_runs_passed', 'not recorded')}/{engine_attempt.get('runtime_suite_runs', 'not recorded')}; unexplained mismatches: {engine_attempt.get('unexplained_mismatches', 'not recorded')}.",
+            f"- Focused {engine_attempt.get('blocker', 'engine')} case `{engine_attempt.get('id', 'not recorded')}`: {engine_attempt.get('cases_matched', 'not recorded')}/{engine_attempt.get('cases_total', 'not recorded')} selected route; {focused_measure}. Direct Pascal sessions: {engine_attempt.get('direct_pascal_sessions_passed', 'not recorded')}/{engine_attempt.get('direct_pascal_sessions', 'not recorded')}; differential invocations: {engine_attempt.get('differential_comparisons_passed', 'not recorded')}/{engine_attempt.get('direct_differential_comparisons', 'not recorded')}; runtime-suite executions: {engine_attempt.get('runtime_suite_runs_passed', 'not recorded')}/{engine_attempt.get('runtime_suite_runs', 'not recorded')}; unexplained mismatches: {engine_attempt.get('unexplained_mismatches', 'not recorded')}.",
             f"- Source `{engine_attempt.get('source_revision', 'not recorded')}` (tree `{engine_attempt.get('source_tree_sha', 'not recorded')}`); published source checkpoint [`{engine_attempt.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{engine_attempt.get('published_source_commit', 'not recorded')}). This supplemental route does not alter clean-suite totals or close an acceptance case.",
             f"- Evidence: [`{engine_attempt.get('evidence', 'evidence path not recorded')}`]({engine_attempt.get('evidence', 'evidence path not recorded')}).",
         ])

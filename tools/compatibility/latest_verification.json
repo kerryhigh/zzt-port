@@ -2290,7 +2290,7 @@
       "Player element metadata representation differs: Pascal mutates ElementDefs[4].Character while LibZoo uses a draw callback. The resulting Player tick glyph and virtual-cell behavior now directly match across 18 routes, all 14 CurrentTick residues, and 144/144 compared fields (E2-08-AC004 complete); broad cell, text-window, and sound coverage remains open under AC002/AC003.",
       "Editor flood-fill and .HI table semantics are now shared and directly compared; placement/paste/stat mutation side effects and other Editor.PAS state changes remain outside the platform-neutral API.",
       "F05 and F08 each counted 834 Pascal and 835 production identical-value redraws; that one-count same-value output cadence remains classified under the existing poll/render environment rule. In F05 state-transition T3, the cumulative effective-cell counter is Pascal 6003 versus production 6004 even though the complete ordered 6006-write stream and every logical-cycle counter match; this derived counter is excluded only at intermediate T checkpoints in F05/F08 and remains recorded for E2-03 transition acceptance. Undefined and process-pointer bytes follow the checklist contract.",
-      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo\u2019s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
+      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo’s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
       "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator matched only procedure completion/success and CurrentBoard=1 (2/2 outcomes). A W/P replay on the CurrentBoard=0 truncated file matched 10,278 state fields through GameTitleLoop while staying on complete board 0. A second W/P route selected CurrentBoard=1 and opened the missing zero-length board; 36/36 defined world/game fields matched across P/C/T. Its 12-byte stale `Title screen` Pascal board-name tail and all other out-of-record state are allocator-dependent and excluded. The latter route is counted in the latest clean suite, but neither route adds E2-10 credit or closes AC001/AC003/AC004; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
       "The Pascal sidebar is emitted by GAME.PAS::SidebarClearLine as x=60-79 VideoWriteText presentation cells, while LibZoo exposes sidebar state through func_draw_sidebar update flags for the frontend. A temporary widened cell-counter trace therefore compared different capture scopes (T1 count 35 versus 5); it is classified as frontend presentation scope, excluded from clean-suite and unexplained-mismatch totals, and does not demonstrate a shared-engine behavior mismatch. See tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md.",
       "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
@@ -2313,7 +2313,7 @@
       "Original DOS joystick port readings and polling latency are hardware/PIT-dependent; only the reconstructed >3 TimerTicks timeout contract is portable. Device calibration, BIOS modifier polling, and DOS blocking input waits are platform input adapters outside the shared-engine requirement.",
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested."
     ],
-    "recent_progress": "E2-09 shared TextWindowEdit now has a second direct Pascal/production tape covering selected navigation, overwrite, deletion, and split routes: two Pascal sessions repeated; 3/3 final length/byte fields matched; runtime suite passed. Original EDTEXT baseline still repeats and matches 5/5. Final-state only; no acceptance case, integrated fixture, or blocker closed.",
+    "recent_progress": "Focused E2-09 ZZT.DAT resource route: two fresh compiled-Pascal sessions repeated the pinned 14-byte output; shared LibZoo matched 14/14 bytes. Runtime compatibility, Windows Release/CTest (3/3), and Android arm64-v8a/x86_64 assemble passed. The frozen 54-case inventory, E2-09 partial status, clean-suite totals, and F01-F10 replay credit are unchanged.",
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -4813,7 +4813,7 @@
       "logical_clock": "UseSystemTimeForElapsed=false; the staged Sounds unit does not install the hardware timer vector, leaving its zero-initialized TimerTicks fixed; production uses a fixed logical clock at 0 hsec and immediate zero-duration scheduler checks.",
       "staging_interventions": [
         "Staging hooks provide deterministic input, state capture, and termination after return to the title monitor; the original GamePromptEndPlay, GamePlayLoop, and GameTitleLoop control flow is unchanged.",
-        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probe\u2019s deterministic logical clock; no hardware timing output is compared.",
+        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probe’s deterministic logical clock; no hardware timing output is compared.",
         "Production resolves the same refused and accepted prompt results at the shared API boundary, then executes the real zoo_tick scheduler and zoo_world_return_title path."
       ],
       "oracle_output": {
@@ -9362,15 +9362,17 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "3c20f2041dfa3accd00dec0a6231f08f833201f6",
-      "verified_tree_sha": "c537a342d46e87676287ef0f0cbb986195c8c859",
-      "local_source_commit": "3c20f2041dfa3accd00dec0a6231f08f833201f6",
+      "source_revision": "6cd1b750297c4025bb3aabdfb53d11467252758e",
+      "verified_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
+      "local_source_commit": "6cd1b750297c4025bb3aabdfb53d11467252758e",
+      "published_revision": "2a3865c4ea2d1d9a255f3a6ba18b0308421edf4f",
+      "published_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
       "android": {
-        "source_revision": "3c20f2041dfa3accd00dec0a6231f08f833201f6",
+        "source_revision": "6cd1b750297c4025bb3aabdfb53d11467252758e",
         "exit_code": 0,
         "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-        "artifact_bytes": 838606,
-        "artifact_sha256": "3989952A0D5C18862B9972195867D34ED9A0E2B992F0F77BE9137CEF248C7AF6",
+        "artifact_bytes": 840062,
+        "artifact_sha256": "0286FE6D86E5EA4E371CDDB30618F55D3D9F2CEF929AF1EF1087130DF27941F4",
         "native_abis": [
           "arm64-v8a",
           "x86_64"
@@ -9381,7 +9383,7 @@
         "ndk": "27.2.12479018"
       },
       "windows": {
-        "source_revision": "3c20f2041dfa3accd00dec0a6231f08f833201f6",
+        "source_revision": "6cd1b750297c4025bb3aabdfb53d11467252758e",
         "configuration": "Release x64",
         "exit_code": 0,
         "ctest_passed": 3,
@@ -9392,8 +9394,8 @@
           "win32_pcm_pascal_drum_timing"
         ],
         "artifact": "build/windows-stage1/Release/ZZT.exe",
-        "artifact_bytes": 142848,
-        "artifact_sha256": "975BB04B177AD468472F08A82604D49C55C4973C721C0449D5B73DAD5A585951",
+        "artifact_bytes": 145408,
+        "artifact_sha256": "790AA08154BB180A38FF064E8613E189F13CA88EE4A5631DB8A4574032DDD5B7",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
         "compiler": "Visual Studio 2022 MSBuild 17.14.19; MSVC 19.44.35215"
       }
@@ -24446,6 +24448,146 @@
         "published_tree_sha": "c537a342d46e87676287ef0f0cbb986195c8c859",
         "published_parent": "34d16255185534575f5ff4297493afe6cefb9481",
         "publication_method": "Connected GitHub integration; integration-created commit with the exact local tree and mapped parent, fast-forward main ref update."
+      },
+      {
+        "id": "2026-12-03-e2-09-zzt-dat-resource-help",
+        "date": "2026-12-03",
+        "blocker": "E2-09",
+        "acceptance_case": "E2-09-AC001",
+        "related_acceptance_cases": [
+          "E2-09-AC001",
+          "E2-09-AC002",
+          "E2-09-AC004",
+          "E2-09-AC005"
+        ],
+        "routine": "TXTWIND.PAS::TextWindowOpenFile -> shared ZZT.DAT resource header lookup and line loading",
+        "evidence_class": "D+S+DP+P",
+        "result": "passed_focused_direct_pascal_shared_engine_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 1,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "differential_exit_code": 0,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "serialized_bytes_matched": 14,
+        "serialized_bytes_total": 14,
+        "line_records_matched": 3,
+        "line_records_total": 3,
+        "header_entry_count": 2,
+        "resource_file_open_count": 2,
+        "final_io_result": 0,
+        "runtime_suite_runs": 1,
+        "runtime_suite_runs_passed": 1,
+        "runtime_suite_exit_codes": [
+          0
+        ],
+        "runtime_suite_exit_code": 0,
+        "production_regression_cases_passed": 1,
+        "production_regression_cases_total": 1,
+        "unexplained_mismatches": 0,
+        "pascal_result": "14 bytes; entry count 2; last duplicate RESOURCE.HLP selected; lines SECOND, empty, empty (the @ terminator).",
+        "initial_harness_assertion_issue": "Initial comparator expected one indexed entry although the strengthened fixture and Pascal output had two. Corrected the assertion; pinned repeat and direct comparison then passed. No oracle output was changed.",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/TWDAT.OUT",
+          "bytes": 14,
+          "sha256": "A24F81EB60190BA7187C7C09BF96CEC31EA43E2181F535E625472B9CF0A193C0",
+          "hex": "0003000200065345434F4E440000",
+          "fresh_sessions": 2,
+          "stable_across_sessions": true
+        },
+        "reference_sources": [
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS",
+            "sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A"
+          }
+        ],
+        "production_implementation": [
+          "zoo_window_load_resource_data_header",
+          "zoo_window_find_resource_data",
+          "zoo_window_append_resource_data",
+          "zoo_window_open_file",
+          "zoo_io_set_resource_data_filename"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-text-window-resource.js",
+        "production_capture": "tools/runtime-compat/window_file.c::run_window_resource_file_checks",
+        "production_smoke": "tools/runtime-compat/window-file-smoke.js",
+        "pascal_probe": "tools/pascal-compat/TWDAT.PAS with untouched reconstructed TXTWIND.PAS",
+        "pascal_verifier": "tools/pascal-compat/verify.ps1::Invoke-TextWindowResourceProbe",
+        "production_wasm": {
+          "path": "build/runtime-compatibility/window_file.wasm",
+          "bytes": 21518,
+          "sha256": "91E4E73A1CCCAFB821D6BF10C0ECA705CC160B3148314358180BE38E919A83C2"
+        },
+        "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowFileOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+        "direct_only_interventions": "TWDAT.PAS writes a synthetic ZZT.DAT with two duplicate Pascal resource entries, resets EntryCount to zero, invokes TextWindowOpenFile with lowercase resource.hlp, and captures lines. Reconstructed TXTWIND.PAS is unchanged.",
+        "source_derived_expectations": "TXTWIND.PAS compares UpCaseString names across all entries, so the last duplicate wins; Pascal short strings are length-prefixed and the @ terminator becomes an empty final line.",
+        "production_only_observations": "Runtime regression asserts the exact lines, two resource-file opens, two cached entries, successful open, no path mismatch, and IOResult=0. Platform builds are separate evidence.",
+        "verification_limit": "Only a valid two-entry resource was compared. Missing/truncated files, invalid counts/offsets, incomplete records, malformed terminators, allocation failure, and every packaged resource remain open. No acceptance case, integrated fixture, clean suite, or blocker is closed.",
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "android_gradle": "8.11.1",
+          "android_ndk": "27.2.12479018",
+          "windows_compiler": "Visual Studio 2022 MSBuild 17.14.19; MSVC 19.44.35215",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "platform_builds": {
+          "windows": {
+            "command": "windows/build.ps1",
+            "exit_code": 0,
+            "configuration": "Release x64",
+            "ctest_passed": 3,
+            "ctest_total": 3,
+            "artifact": "build/windows-stage1/Release/ZZT.exe",
+            "artifact_bytes": 145408,
+            "artifact_sha256": "790AA08154BB180A38FF064E8613E189F13CA88EE4A5631DB8A4574032DDD5B7"
+          },
+          "android": {
+            "command": "gradlew.bat assembleDebug",
+            "exit_code": 0,
+            "native_abis": [
+              "arm64-v8a",
+              "x86_64"
+            ],
+            "artifact": "app/build/outputs/apk/debug/app-debug.apk",
+            "artifact_bytes": 840062,
+            "artifact_sha256": "0286FE6D86E5EA4E371CDDB30618F55D3D9F2CEF929AF1EF1087130DF27941F4",
+            "device_tested": false
+          }
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-zzt-dat-resource-help.md",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "release_blockers_closed": 0,
+        "source_revision": "6cd1b750297c4025bb3aabdfb53d11467252758e",
+        "source_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
+        "source_parent": "4d00673d5d544ffc40e1e473edde8faae2ed6a81",
+        "published_revision": "2a3865c4ea2d1d9a255f3a6ba18b0308421edf4f",
+        "published_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
+        "published_parent": "057b8b96c03a6b8558289443324a7bea9c4be029",
+        "publication_method": "Connected GitHub integration recreated exact local blobs/tree, used the mapped parent, fast-forwarded main without force, and verified the head and Pascal fixture.",
+        "source_hashes": {
+          "pascal_probe": "A174D3D0F4F27F2586CD50996C1331C55551B3ACA70CB2EEF6296FD78D4DE446",
+          "pascal_verifier": "7475501D549BD3419D285F4206FECC9E0464275FDF4D2662715C0AB76E0581AE",
+          "production_comparator": "AE9EA3FDF437FF64BD3AB1BBC3D2298489FEF4E752C385ABD195AB5A7272870A",
+          "production_capture": "6AD56836EAB282521A47C0EC03C6C70F7BC4CF2CD3F479C0F46B1ED018CDB5A8",
+          "production_smoke": "8686FE18988CFA91AEAB7FA820A6185209D188E83668A110F39CE2021E720035",
+          "production_runtime_verifier": "1E2F7D6B8F03F49C9D9C7C90A4D56188287FC34AD2BFAEC26135DCDCE35C1AE8",
+          "zoo_header": "F08214A476C87841436E89FECC00D9BFEDF2126ACB98A52067B23227C9EF07BD",
+          "zoo_io": "FE0A61D25C04C7DF466A05C1404FF2D8FB4742942F0EDC7E33B4D5CB3D273005",
+          "zoo_window": "EC983C1F16D9B831F1103C0C352A1BF7D6C85A8A54821FFFAEAF780B7457136B"
+        },
+        "published_source_commit": "2a3865c4ea2d1d9a255f3a6ba18b0308421edf4f",
+        "published_source_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8"
       }
     ],
     "e2_09_editor_set_copy": {
@@ -25182,6 +25324,12 @@
         "date": "2026-12-03",
         "summary": "Missing external .HLP route now matches compiled Pascal and shared LibZoo: two repeatable Pascal sessions, one direct comparison of the empty save and diagnostic, and two passing runtime-suite runs. No acceptance ID, integrated fixture, clean suite, or blocker closed.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-missing-workflow.md"
+      },
+      {
+        "id": "e2-09-zzt-dat-resource-help",
+        "date": "2026-12-03",
+        "summary": "Shared TextWindowOpenFile reads a valid ZZT.DAT resource entry: two fresh Pascal sessions repeated the pin, shared LibZoo matched 14/14 bytes, and runtime compatibility passed. Windows CTest passed 3/3; Android assembled for arm64-v8a/x86_64. E2-09 remains partial; no acceptance case, integrated fixture, clean suite, or blocker closed.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-zzt-dat-resource-help.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -30050,7 +30198,7 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-03-e2-09-editor-help-file-missing-workflow",
+      "id": "2026-12-03-e2-09-zzt-dat-resource-help",
       "date": "2026-12-03",
       "blocker": "E2-09",
       "acceptance_case": "E2-09-AC001",
@@ -30060,7 +30208,7 @@
         "E2-09-AC004",
         "E2-09-AC005"
       ],
-      "routine": "EDITOR.PAS::EditorEditHelpFile -> shared external .HLP missing-file edit/save APIs",
+      "routine": "TXTWIND.PAS::TextWindowOpenFile -> shared ZZT.DAT resource header lookup and line loading",
       "evidence_class": "D+S+DP+P",
       "result": "passed_focused_direct_pascal_shared_engine_differential",
       "acceptance_case_status": "partial",
@@ -30069,137 +30217,125 @@
       "direct_pascal_probes_added": 1,
       "direct_pascal_probe_programs": 1,
       "direct_pascal_output_repeated_identically": true,
-      "direct_pascal_output_reused_from": null,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
       "differential_exit_code": 0,
       "cases_matched": 1,
       "cases_total": 1,
-      "saved_bytes_matched_each_comparison": [
-        0
-      ],
-      "direct_diagnostic_matched": true,
-      "runtime_suite_runs": 2,
-      "runtime_suite_runs_passed": 2,
+      "serialized_bytes_matched": 14,
+      "serialized_bytes_total": 14,
+      "line_records_matched": 3,
+      "line_records_total": 3,
+      "header_entry_count": 2,
+      "resource_file_open_count": 2,
+      "final_io_result": 0,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
       "runtime_suite_exit_codes": [
-        0,
         0
       ],
       "runtime_suite_exit_code": 0,
-      "runtime_suite_rerun_for_this_record": true,
-      "runtime_suite_run_breakdown": "One standalone runtime-compatibility run and one run inside the focused Pascal verifier, both after the final missing-file fixture correction.",
       "production_regression_cases_passed": 1,
       "production_regression_cases_total": 1,
-      "production_regression_runs": 2,
       "unexplained_mismatches": 0,
-      "pascal_result": "MISSING.HLP is created or truncated but remains zero bytes; diagnostic captures pending Rewrite IOResult 103 and no WriteLn call.",
+      "pascal_result": "14 bytes; entry count 2; last duplicate RESOURCE.HLP selected; lines SECOND, empty, empty (the @ terminator).",
+      "initial_harness_assertion_issue": "Initial comparator expected one indexed entry although the strengthened fixture and Pascal output had two. Corrected the assertion; pinned repeat and direct comparison then passed. No oracle output was changed.",
       "oracle_output": {
-        "path": "tools/pascal-compat/oracle-outputs/EDHLMIS.OUT",
-        "bytes": 0,
-        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "path": "tools/pascal-compat/oracle-outputs/TWDAT.OUT",
+        "bytes": 14,
+        "sha256": "A24F81EB60190BA7187C7C09BF96CEC31EA43E2181F535E625472B9CF0A193C0",
+        "hex": "0003000200065345434F4E440000",
         "fresh_sessions": 2,
         "stable_across_sessions": true
       },
-      "oracle_diagnostic": {
-        "path": "tools/pascal-compat/oracle-outputs/EDHLMDG.OUT",
-        "bytes": 50,
-        "sha256": "308814DB8BEA7C6622051381E00A7B30367F267EDA021A209B4706B70BC22B61",
-        "fresh_sessions": 2,
-        "stable_across_sessions": true,
-        "values": [
-          "0 0 0 2 103 -1",
-          "88 1 2 1 1 1 88",
-          "27 1 2 1 1 1 88"
-        ]
-      },
       "reference_sources": [
-        {
-          "path": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS",
-          "sha256": "12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D1B4D1D37F4D4C16D1"
-        },
         {
           "path": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS",
           "sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A"
         }
       ],
       "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_io.c::zoo_io_result",
-        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_open_file",
-        "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_save_file",
-        "third_party/libzoo/src/drivers/zoo_io_posix.c",
-        "third_party/libzoo/src/drivers/zoo_io_romfs.c"
+        "zoo_window_load_resource_data_header",
+        "zoo_window_find_resource_data",
+        "zoo_window_append_resource_data",
+        "zoo_window_open_file",
+        "zoo_io_set_resource_data_filename"
       ],
-      "production_comparator": "tools/pascal-compat/compare-editor-help-file.js",
-      "production_capture": "tools/runtime-compat/window_file.c::run_editor_help_file_missing_checks",
+      "production_comparator": "tools/pascal-compat/compare-text-window-resource.js",
+      "production_capture": "tools/runtime-compat/window_file.c::run_window_resource_file_checks",
       "production_smoke": "tools/runtime-compat/window-file-smoke.js",
-      "production_runtime_verifier": "tools/runtime-compat/verify.ps1",
-      "pascal_verifier": "tools/pascal-compat/verify.ps1",
-      "source_hashes": {
-        "pascal_probe": "7813B75A370FB535511FFD62896B5C64C6D1E22A057D9B81A5390938F67D86C4",
-        "pascal_verifier": "8E1E657579DDF3BF936CC9FBF45D9C0AF1CD831526BC89368A0B2BF014FC4034",
-        "production_comparator": "60BAB8D68ABE46A4523E60A518DDE9E3C97738B43E33451226F923359544BFD3",
-        "production_capture": "9B0154CFFE356714ED2BF8C922AF966BC5F502D3A160FD0B2BE974F5B2C8303B",
-        "production_smoke": "F3298D06371FE4EDCB824CF099A990064E766ACE4AB5198D84B7D0CD094D7B1B",
-        "production_runtime_verifier": "4E0283114A12C7FA87A32BCD404BFB82F9A1649E674D7E7DE67F6F885755036C"
-      },
+      "pascal_probe": "tools/pascal-compat/TWDAT.PAS with untouched reconstructed TXTWIND.PAS",
+      "pascal_verifier": "tools/pascal-compat/verify.ps1::Invoke-TextWindowResourceProbe",
       "production_wasm": {
         "path": "build/runtime-compatibility/window_file.wasm",
-        "bytes": 17689,
-        "sha256": "F3A49933E14A38D8EDD34FCE2871C432764EC5B63650FCE2232249EF47E42597"
+        "bytes": 21518,
+        "sha256": "91E4E73A1CCCAFB821D6BF10C0ECA705CC160B3148314358180BE38E919A83C2"
       },
-      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorStatTextBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
-      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
-      "direct_only_interventions": "The staged EDTBRCH program removes MISSING.HLP, selects external-file loading, supplies MISSING/Enter/X/Escape at the existing deterministic input boundary, calls original EditorEditHelpFile, and captures the saved bytes and diagnostic. The verifier instruments only a fresh TXTWIND.PAS staging copy to store the value of the existing IOResult call before the same branch; the call count and order are preserved. Screen output is suppressed. No reference gameplay semantics were changed.",
-      "source_derived_expectations": "A failed external Reset followed by Close on the unopened text file leaves IOResult 103. TextWindowSaveFile calls Rewrite and checks IOResult before WriteLn; the pending error is observed after Rewrite, the routine exits before writing a line, and a subsequent IOResult consumes the one-shot error.",
-      "production_only_observations": "Production regression asserts the pending error is 103, the editable empty window accepts the key tape, one expected read and write open use MISSING.HLP and the expected modes, the final file is empty, save fails, and the pending result is consumed. This production-only case passed in each of two runtime-suite runs.",
-      "verification_limit": "One missing external .HLP edit/save route only. Other DOS file errors, resource help, empty/cancelled names, filename boundaries, failed writes, multiline edits, all editor keys, all EditorLoop dispatch paths, and other Pascal IOResult call sites remain unverified. No clean suite or integrated replay was run.",
+      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowFileOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+      "direct_only_interventions": "TWDAT.PAS writes a synthetic ZZT.DAT with two duplicate Pascal resource entries, resets EntryCount to zero, invokes TextWindowOpenFile with lowercase resource.hlp, and captures lines. Reconstructed TXTWIND.PAS is unchanged.",
+      "source_derived_expectations": "TXTWIND.PAS compares UpCaseString names across all entries, so the last duplicate wins; Pascal short strings are length-prefixed and the @ terminator becomes an empty final line.",
+      "production_only_observations": "Runtime regression asserts the exact lines, two resource-file opens, two cached entries, successful open, no path mismatch, and IOResult=0. Platform builds are separate evidence.",
+      "verification_limit": "Only a valid two-entry resource was compared. Missing/truncated files, invalid counts/offsets, incomplete records, malformed terminators, allocation failure, and every packaged resource remain open. No acceptance case, integrated fixture, clean suite, or blocker is closed.",
       "toolchain": {
-        "turbo_pascal": "5.5",
-        "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "turbo_pascal": "Borland Turbo Pascal 5.5",
+        "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
         "dosbox_x_file_version": "2022.09.0",
         "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-        "android_ndk": "27.2.12479018; Clang 18.0.3",
         "android_gradle": "8.11.1",
+        "android_ndk": "27.2.12479018",
         "windows_compiler": "Visual Studio 2022 MSBuild 17.14.19; MSVC 19.44.35215",
         "node": "v22.19.0",
         "python": "3.13.7"
       },
       "platform_builds": {
         "windows": {
-          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+          "command": "windows/build.ps1",
           "exit_code": 0,
           "configuration": "Release x64",
           "ctest_passed": 3,
           "ctest_total": 3,
           "artifact": "build/windows-stage1/Release/ZZT.exe",
-          "artifact_bytes": 142848,
-          "artifact_sha256": "975BB04B177AD468472F08A82604D49C55C4973C721C0449D5B73DAD5A585951"
+          "artifact_bytes": 145408,
+          "artifact_sha256": "790AA08154BB180A38FF064E8613E189F13CA88EE4A5631DB8A4574032DDD5B7"
         },
         "android": {
-          "command": ".\\gradlew.bat assembleDebug",
+          "command": "gradlew.bat assembleDebug",
           "exit_code": 0,
           "native_abis": [
             "arm64-v8a",
             "x86_64"
           ],
-          "device_tested": false,
           "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-          "artifact_bytes": 838606,
-          "artifact_sha256": "3989952A0D5C18862B9972195867D34ED9A0E2B992F0F77BE9137CEF248C7AF6"
+          "artifact_bytes": 840062,
+          "artifact_sha256": "0286FE6D86E5EA4E371CDDB30618F55D3D9F2CEF929AF1EF1087130DF27941F4",
+          "device_tested": false
         }
       },
-      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-missing-workflow.md",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-zzt-dat-resource-help.md",
       "acceptance_ids_changed": [],
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
       "release_blockers_closed": 0,
-      "source_revision": "3c20f2041dfa3accd00dec0a6231f08f833201f6",
-      "source_tree_sha": "c537a342d46e87676287ef0f0cbb986195c8c859",
-      "source_parent": "0062c4f85b56048a053c1cf0b922bb4550e8e77d",
-      "published_revision": "426cff890e0e9d1fdfcd6fd42d80a3e19eaa73c7",
-      "published_tree_sha": "c537a342d46e87676287ef0f0cbb986195c8c859",
-      "published_parent": "34d16255185534575f5ff4297493afe6cefb9481",
-      "publication_method": "Connected GitHub integration; integration-created commit with the exact local tree and mapped parent, fast-forward main ref update."
+      "source_revision": "6cd1b750297c4025bb3aabdfb53d11467252758e",
+      "source_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
+      "source_parent": "4d00673d5d544ffc40e1e473edde8faae2ed6a81",
+      "published_revision": "2a3865c4ea2d1d9a255f3a6ba18b0308421edf4f",
+      "published_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
+      "published_parent": "057b8b96c03a6b8558289443324a7bea9c4be029",
+      "publication_method": "Connected GitHub integration recreated exact local blobs/tree, used the mapped parent, fast-forwarded main without force, and verified the head and Pascal fixture.",
+      "source_hashes": {
+        "pascal_probe": "A174D3D0F4F27F2586CD50996C1331C55551B3ACA70CB2EEF6296FD78D4DE446",
+        "pascal_verifier": "7475501D549BD3419D285F4206FECC9E0464275FDF4D2662715C0AB76E0581AE",
+        "production_comparator": "AE9EA3FDF437FF64BD3AB1BBC3D2298489FEF4E752C385ABD195AB5A7272870A",
+        "production_capture": "6AD56836EAB282521A47C0EC03C6C70F7BC4CF2CD3F479C0F46B1ED018CDB5A8",
+        "production_smoke": "8686FE18988CFA91AEAB7FA820A6185209D188E83668A110F39CE2021E720035",
+        "production_runtime_verifier": "1E2F7D6B8F03F49C9D9C7C90A4D56188287FC34AD2BFAEC26135DCDCE35C1AE8",
+        "zoo_header": "F08214A476C87841436E89FECC00D9BFEDF2126ACB98A52067B23227C9EF07BD",
+        "zoo_io": "FE0A61D25C04C7DF466A05C1404FF2D8FB4742942F0EDC7E33B4D5CB3D273005",
+        "zoo_window": "EC983C1F16D9B831F1103C0C352A1BF7D6C85A8A54821FFFAEAF780B7457136B"
+      },
+      "published_source_commit": "2a3865c4ea2d1d9a255f3a6ba18b0308421edf4f",
+      "published_source_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8"
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
