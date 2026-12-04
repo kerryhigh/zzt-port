@@ -5,10 +5,10 @@
   ],
   "verification": {
     "date": "2026-12-04",
-    "root_revision": "3805d9b58eb9e071e44a49993b2513bc93858c79",
+    "root_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "178 direct Pascal 5.5 sessions passed; 89/89 configured comparisons and all ten existing integrated replay fixtures passed with zero unexplained mismatches. This run reused existing staging directories and is not the E2-11 fresh-staging final release gate.",
+    "pascal_suite_result": "2026-12-04 compatibility regression passed: 178 direct Pascal 5.5 sessions, 89/89 configured comparisons, runtime suite exit 0, all ten existing integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles), and zero unexplained comparable mismatches. Existing staging directories were reused; this is not the E2-11 fresh-staging final release gate.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
     "brd_short_read_probe": {
@@ -245,16 +245,16 @@
       "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018; arm64-v8a assembleDebug passed on the board-placement change"
     },
     "direct_pascal": {
-      "sessions": 177,
+      "sessions": 178,
       "standard_programs": 68,
-      "standalone_sessions": 109,
-      "session_result": "177 direct Turbo Pascal 5.5 probe sessions passed on local source commit 7936c3d58f7c9c0247bc6a063fffbb236b3595ab (tree 4b0f9901c2297be000981967f55840219b6b2659): 68 standard probes plus 109 standalone/fixture sessions. This was a compatibility regression rerun, not the E2-11 fresh-staging final gate."
+      "standalone_sessions": 110,
+      "session_result": "178 direct Turbo Pascal 5.5 probe sessions passed on local source commit 6df1574015750f72a8fea82c34757bd3acc82473 (tree 76430b5c6f167cf48ba840edb18757738fc92aab): 68 standard probes plus 110 standalone and fixture sessions. This is a compatibility regression rerun, not the E2-11 fresh-staging final gate."
     },
     "direct_differential_comparisons": {
       "configured": 89,
       "passed": 89,
       "failed": 0,
-      "result": "89/89 configured direct Pascal-to-production comparison invocations passed on local source commit 7936c3d58f7c9c0247bc6a063fffbb236b3595ab (tree 4b0f9901c2297be000981967f55840219b6b2659); the existing EDBINFO comparator now also checks the title short-string route. All ten existing E2-10 integrated fixtures passed on rerun; no unexplained comparable mismatch."
+      "result": "89/89 configured direct Pascal-to-production comparison invocations passed on local source commit 6df1574015750f72a8fea82c34757bd3acc82473 (tree 76430b5c6f167cf48ba840edb18757738fc92aab); all ten existing E2-10 integrated fixtures passed on rerun; no unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2314,7 +2314,7 @@
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested.",
       "Malformed/truncated ZZT.DAT headers, invalid resource offsets, and a matched but unreadable embedded payload competing with a same-name external file remain untested. Valid duplicate, forced-external, and unmatched-fallback routes are directly verified; malformed-resource behavior has no frozen acceptance case and is optional."
     ],
-    "recent_progress": "E2-09 row-9 TimeLimitSec route now matches compiled Pascal and shared LibZoo on 5/5 fields while preserving the original false dirty flag. The full clean runner passed 176 direct sessions, 89/89 configured differentials, all ten integrated fixtures (238 checkpoints / 824,821 fields / 169 logical cycles / 587,560 cycle fields), and zero unexplained mismatches. After the run, EDBTIME.OUT was pinned; the focused runtime suite and explicit comparator then passed. E2-09-AC002 remains partial; no acceptance case or blocker closed.",
+    "recent_progress": "E2-06 #BIND SELF now captures logical alias identity and every byte visible through the self/cross-bound script pointers: 2 fresh direct Pascal captures repeat, and 55/55 D/DP fields match. The full regression rerun passed 178 Pascal sessions, 89/89 configured comparisons, runtime exit 0, all ten existing integrated fixtures, and zero unexplained mismatches. E2-06-AC003 remains partial; no acceptance case or blocker closed.",
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -2533,7 +2533,7 @@
     "latest_attempt": {
       "date": "2026-12-04",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
-      "source_revision": "b860a7a8aae6ec24eb6e1f3119e74ea4cf3127ca",
+      "source_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
       "full_pascal_runner_exit_code": 0,
       "direct_pascal_sessions_passed": 178,
       "configured_differentials_passed": 89,
@@ -3616,7 +3616,7 @@
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "Current rerun includes EDBTITL in the standalone probe set: 177 sessions total (68 standard plus 109 standalone/fixture). The full runner also reran all ten existing integrated fixtures. This invocation used existing build/staging directories and does not satisfy the E2-11 clean fresh-staging final gate.",
       "local_source_revision": "7936c3d58f7c9c0247bc6a063fffbb236b3595ab",
-      "source_tree_sha": "e6f2912609d45d1696ac21d8ab53602066a7fcee",
+      "source_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -4098,7 +4098,7 @@
       "clean_run_id": "2026-12-04-0d7a61b-full-compatibility-suite",
       "published_tree_sha": "ee0fc8409abef65ee17577ac6dd172f6f4887cc0",
       "publication_parent": "c280b7a5fcda70aefdfa52b8e26baa6f5d24dde7",
-      "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-integer-wrap.md",
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-oop-bind-self-alias-bytes.md",
       "remote_parent": "c280b7a5fcda70aefdfa52b8e26baa6f5d24dde7",
       "runtime_compatibility_edbtime_post_pin_exit_code": 0,
       "new_direct_capture": "EDBOOR.OUT (four EditorEditBoardInfo numeric width-wrap routes; repeated in two fresh DOSBox-X sessions)"
@@ -5884,7 +5884,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "052f20c8bc387ba93519173126cb9b08f5d42f2d",
+    "source_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5943,8 +5943,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "3805d9b58eb9e071e44a49993b2513bc93858c79",
-    "verified_tree_sha": "052f20c8bc387ba93519173126cb9b08f5d42f2d",
+    "local_source_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
+    "verified_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -7399,7 +7399,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "74d035a052860cad4a3b9650e239b2b705d0162b",
+    "published_revision": "78b146c04aab32a9cbd8dacb12c4dbdd5466fcfc",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -25843,6 +25843,21 @@
         "source_tree_sha": "cfbe8609920dee1c9d6dfd75628dfb35cb668deb",
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-text-window-resource-precedence.md",
         "summary": "Valid TextWindowOpenFile resource precedence now has a repeated 42-byte direct Pascal capture and a matching shared-engine differential: last duplicate wins, '*' forces the matching external file, and a nonmatching resource name falls back externally. The focused runtime suite passed. Malformed resource data remains optional; no frozen acceptance case, integrated fixture, clean-suite credit, or blocker closure is claimed."
+      },
+      {
+        "id": "2026-12-04-e2-06-oop-bind-self-alias-bytes",
+        "date": "2026-12-04",
+        "source_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
+        "source_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-oop-bind-self-alias-bytes.md",
+        "summary": "E2-06 #BIND SELF now captures logical alias identity and every byte visible through the self/cross-bound script pointers: 2 fresh direct Pascal captures repeat, and 55/55 D/DP fields match. The full regression rerun passed 178 Pascal sessions, 89/89 configured comparisons, runtime exit 0, all ten existing integrated fixtures, and zero unexplained mismatches. E2-06-AC003 remains partial; no acceptance case or blocker closed.",
+        "direct_pascal_sessions": 2,
+        "direct_differential_comparisons": 1,
+        "fields_matched": 55,
+        "fields_total": 55,
+        "acceptance_case": "E2-06-AC003",
+        "acceptance_case_status": "partial",
+        "clean_suite_credit": false
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -27406,8 +27421,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "052f20c8bc387ba93519173126cb9b08f5d42f2d",
-    "remote_parent": "b01b25acf042789dc5732b397afd65e1fe30f5f4",
+    "published_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+    "remote_parent": "b6e342d14bd50fdaaf039f4d5ea8ea83f4899dfe",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -27561,7 +27576,7 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "dedc62083aa34a55ca7b81a2bbb441eb0fc0477c",
+    "published_local_source_commit": "6df1574015750f72a8fea82c34757bd3acc82473",
     "publication_method": "Connected @GitHub integration created the source checkpoint with the exact local tree and mapped parent, advanced kerryhigh/zzt-port main without force, and verified all changed blobs through GitHub.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
@@ -28695,7 +28710,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "56bc4f9ad0b03f0e6923fb2cdb98358fbf8d5731",
+    "published_local_source_tree": "76430b5c6f167cf48ba840edb18757738fc92aab",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -30872,7 +30887,7 @@
         "python": "3.13.7"
       }
     },
-    "tree_sha": "052f20c8bc387ba93519173126cb9b08f5d42f2d",
+    "tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
     "published_checkpoints": [
       {
         "local_commit": "b54e0ff9f0884a5a690526f7b3c591b8260d43b5",
@@ -31134,6 +31149,24 @@
         "published_parent": "354c4f79dd46c32b00ab325a093d488b3ab44e71",
         "published_tree_sha": "cfbe8609920dee1c9d6dfd75628dfb35cb668deb",
         "verification": "Connected @GitHub integration advanced kerryhigh/zzt-port/main without force; local and published trees match, the parent maps to the preceding checkpoint, and TWPRES.OUT was fetched back with its expected blob SHA."
+      },
+      {
+        "local_commit": "a600f29a2af7c89786d1afe703d595db09658e90",
+        "local_parent": "15e1d4bc83746943e1ee4d7d85d7c8e49fed3a2a",
+        "local_tree_sha": "1ff122bed3c450272b6a3ce3aae6d9a2c6d9274c",
+        "published_commit": "b6e342d14bd50fdaaf039f4d5ea8ea83f4899dfe",
+        "published_parent": "51afbf06859f3d9aa6f6cba607c4fea7225ac185",
+        "published_tree_sha": "1ff122bed3c450272b6a3ce3aae6d9a2c6d9274c",
+        "verification": "Connected GitHub integration advanced kerryhigh/zzt-port/main without force; exact local and published trees and mapped parent were verified."
+      },
+      {
+        "local_commit": "6df1574015750f72a8fea82c34757bd3acc82473",
+        "local_parent": "a600f29a2af7c89786d1afe703d595db09658e90",
+        "local_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+        "published_commit": "78b146c04aab32a9cbd8dacb12c4dbdd5466fcfc",
+        "published_parent": "b6e342d14bd50fdaaf039f4d5ea8ea83f4899dfe",
+        "published_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+        "verification": "Connected GitHub integration advanced kerryhigh/zzt-port/main without force; exact local and published trees and mapped parent were verified; BINDPROB.OUT was fetched back through the integration."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -31220,7 +31253,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "b01b25acf042789dc5732b397afd65e1fe30f5f4",
+    "published_parent": "b6e342d14bd50fdaaf039f4d5ea8ea83f4899dfe",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
@@ -31647,8 +31680,8 @@
       "id": "2026-12-04-e2-06-text-window-resource-precedence",
       "date": "2026-12-04",
       "blocker": "E2-06",
-    "source_revision": "15e1d4bc83746943e1ee4d7d85d7c8e49fed3a2a",
-    "source_tree_sha": "cfbe8609920dee1c9d6dfd75628dfb35cb668deb",
+      "source_revision": "15e1d4bc83746943e1ee4d7d85d7c8e49fed3a2a",
+      "source_tree_sha": "cfbe8609920dee1c9d6dfd75628dfb35cb668deb",
       "routine": "TextWindowOpenFile valid ResourceDataHeader duplicate, '*' override, and unmatched external fallback",
       "evidence_class": "D+S+DP+P",
       "result": "passed_focused_resource_precedence_differential",
@@ -31674,9 +31707,21 @@
       "production_final_io_result": 0,
       "unexplained_mismatches": 0,
       "routes": [
-        {"request": "dup.hlp", "result": "SECOND plus original blank/@ rows", "rule": "last case-insensitive duplicate wins over the first entry and same-name external file"},
-        {"request": "*DUP.HLP", "result": "EXTERNAL", "rule": "asterisk bypasses the matching resource-table entries"},
-        {"request": "fallback.hlp", "result": "FALLBACK", "rule": "no matching resource entry falls back to the external file"}
+        {
+          "request": "dup.hlp",
+          "result": "SECOND plus original blank/@ rows",
+          "rule": "last case-insensitive duplicate wins over the first entry and same-name external file"
+        },
+        {
+          "request": "*DUP.HLP",
+          "result": "EXTERNAL",
+          "rule": "asterisk bypasses the matching resource-table entries"
+        },
+        {
+          "request": "fallback.hlp",
+          "result": "FALLBACK",
+          "rule": "no matching resource entry falls back to the external file"
+        }
       ],
       "oracle_output": {
         "path": "tools/pascal-compat/oracle-outputs/TWPRES.OUT",
@@ -31700,7 +31745,11 @@
       "production_comparator_sha256": "eefb80c144e831a6aaf16169d1fa48737855f5a847fa85717f134f35e9bbc8ad",
       "production_smoke": "tools/runtime-compat/window-file-smoke.js::run_window_resource_precedence_checks assertions",
       "production_smoke_sha256": "3d7425dd16c749087dfa78f5bdf3a3d8d2d08063997cbf3439a1f1a445a5ed1b",
-      "production_wasm": {"path": "build/runtime-compatibility/window_file.wasm", "bytes": 24156, "sha256": "a2659b53b5deca12f975ad29b9dfc0583ac5c8c5f92305e2e98c17c7dc555db1"},
+      "production_wasm": {
+        "path": "build/runtime-compatibility/window_file.wasm",
+        "bytes": 24156,
+        "sha256": "a2659b53b5deca12f975ad29b9dfc0583ac5c8c5f92305e2e98c17c7dc555db1"
+      },
       "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowFileOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
       "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
       "direct_only_interventions": "TWPRES.PAS uses untouched TextWindowOpenFile/TextWindowFree; writes a valid two-entry ZZT.DAT with duplicate DUP.HLP records; sets ResourceDataHeader.EntryCount=0 only after writing the file to exercise the original lazy load; creates same-name DUP.HLP and FALLBACK.HLP external files; and sends the three deterministic request strings. No Pascal gameplay semantics are modified.",
@@ -32819,20 +32868,20 @@
       "integrated_checkpoint_total": 238,
       "integrated_state_field_total": 824821,
       "integrated_logical_cycle_total": 169,
+      "integrated_cycle_field_total": 587560,
       "unexplained_comparable_mismatches": 0,
-      "source_revision": "dedc62083aa34a55ca7b81a2bbb441eb0fc0477c",
-      "source_tree_sha": "56bc4f9ad0b03f0e6923fb2cdb98358fbf8d5731",
-      "published_revision": "36ce50e07b0efa8ab0e322e0cb9f425bff9ea7d4",
-      "published_tree_sha": "56bc4f9ad0b03f0e6923fb2cdb98358fbf8d5731",
-      "raw_oracle_storage_revision": "dedc62083aa34a55ca7b81a2bbb441eb0fc0477c",
-      "published_raw_oracle_storage_commit": "36ce50e07b0efa8ab0e322e0cb9f425bff9ea7d4",
+      "source_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
+      "source_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+      "published_revision": "78b146c04aab32a9cbd8dacb12c4dbdd5466fcfc",
+      "published_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+      "raw_oracle_storage_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
+      "published_raw_oracle_storage_commit": "78b146c04aab32a9cbd8dacb12c4dbdd5466fcfc",
       "clean_suite_credit": false,
       "final_release_gate_satisfied": false,
       "no_new_integrated_fixture": true,
-      "evidence": "tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-integer-wrap.md",
-      "note": "Full Pascal/DOSBox-X regression passed after six-route EDBOOR integer-width coverage: 178 direct sessions, 89/89 configured comparisons, all ten existing integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles), zero unexplained comparable mismatches. The two fresh Pascal captures repeat the 85-byte EDBOOR.OUT output, and the post-pin runtime suite passed. Existing build/staging directories were reused; this is not the E2-11 clean fresh-staging gate.",
-      "integrated_cycle_field_total": 587560,
-      "tested_source_revision": "dedc62083aa34a55ca7b81a2bbb441eb0fc0477c"
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-oop-bind-self-alias-bytes.md",
+      "note": "Full reconstructed Pascal 5.5/DOSBox-X regression passed after the #BIND SELF script-byte capture and TIMLIM test-fixture isolation correction: 178 direct sessions, 89/89 configured differentials, runtime suite exit 0, all ten existing integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles), and zero unexplained comparable mismatches. The runner reused existing staging directories; this is not the E2-11 clean fresh-staging gate.",
+      "tested_source_revision": "6df1574015750f72a8fea82c34757bd3acc82473"
     },
     "e2_09_editor_append_title_retry": {
       "id": "2026-12-04-e2-09-editor-append-title-retry",
@@ -32956,6 +33005,76 @@
       "game_start_rejected": true,
       "cleanup_remains_available": true,
       "host_process_exit_modeled_by_shared_library": false
+    },
+    "e2_06_oop_bind_self": {
+      "id": "2026-12-04-e2-06-oop-bind-self-alias-bytes",
+      "date": "2026-12-04",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC003",
+      "status": "passed_focused_differential; acceptance case remains partial",
+      "acceptance_case_status": "partial",
+      "release_blocker_closed": false,
+      "evidence_class": "D+DP+P",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "rows_matched": 2,
+      "rows_total": 2,
+      "fields_matched": 55,
+      "fields_total": 55,
+      "self_route_fields_matched": 29,
+      "cross_object_control_fields_matched": 26,
+      "self_script_bytes_captured": 25,
+      "cross_object_script_bytes_captured": 22,
+      "numeric_pointer_addresses_compared": false,
+      "logical_pointer_alias_identity_compared": true,
+      "oracle_output": {
+        "file": "tools/pascal-compat/oracle-outputs/BINDPROB.OUT",
+        "raw_dos_bytes": 161,
+        "raw_dos_sha256": "a0625236bcf9bf1c4dd7f5b091a4a2a54615121c6cbba523b4287932911c4425",
+        "normalized_git_blob_bytes": 159,
+        "normalized_git_blob_sha": "f39d739769c820d052af17ac28eeea7b6dfb29d5"
+      },
+      "pascal_probe": "tools/pascal-compat/BINDPROBE.PAS",
+      "production_comparator": "tools/pascal-compat/compare-oop-bind-self.js",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND"
+      ],
+      "reference_source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:791-798",
+      "production_runtime_probe": "tools/runtime-compat/oop_label.c::run_oop_bind_self_checks",
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "runtime_suite_exit_code": 0,
+      "full_regression_runner_exit_code": 0,
+      "full_regression_pascal_sessions": 178,
+      "full_regression_configured_differentials": 89,
+      "full_regression_integrated_fixtures": 10,
+      "full_regression_integrated_checkpoints": 238,
+      "full_regression_integrated_state_fields": 824821,
+      "full_regression_integrated_logical_cycles": 169,
+      "full_regression_unexplained_mismatches": 0,
+      "timlim_harness_correction": {
+        "earlier_attempt_failure": "TIMLIM.OUT below-99 field-7 in a repeated in-memory test invocation",
+        "cause": "The freestanding WASM fixture called zoo_world_create, which serializes and reopens board 0 and requires an allocator absent from the isolated harness; sticky NOMEM contaminated the second callback capture.",
+        "correction": "Reset the isolated fixture through zoo_board_create, clear only the test harness error latch, and compare the actual zoo_e_player_tick callback. No production gameplay implementation changed.",
+        "focused_player_tick_comparator_passed": true,
+        "time_limit_checkpoints_matched": 16
+      },
+      "direct_only_interventions": [
+        "BINDPROBE.PAS supplies deterministic local scripts and records only the original OopExecute results, logical pointer equality, and bytes visible through the resulting script pointers.",
+        "The production test adapter captures the equivalent state from LibZoo; no numeric process or host pointers are compared."
+      ],
+      "source_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
+      "source_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+      "published_source_commit": "78b146c04aab32a9cbd8dacb12c4dbdd5466fcfc",
+      "published_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+      "publication_parent": "b6e342d14bd50fdaaf039f4d5ea8ea83f4899dfe",
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-oop-bind-self-alias-bytes.md",
+      "full_runner_credit": true,
+      "integrated_fixture_credit": 0,
+      "e2_11_clean_suite_credit": false,
+      "verification_limit": "The focused probe covers the existing self-bind case and one cross-object control only. E2-06-AC003 remains partial, no new acceptance case or integrated fixture was added, and the full regression run reused existing staging directories."
     }
   }
 }

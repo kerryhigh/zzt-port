@@ -519,9 +519,10 @@ def main() -> None:
     )
     oop_self_selector = next((item for item in oop_selectors if item.get("word") == "SELF"), {})
     oop_self_comparison = oop_self_selector.get("comparison_result", {})
+    oop_self_e2_06 = runner.get("e2_06_oop_bind_self", {})
     if oop_self_comparison.get("result") == "passed" and oop_self_comparison.get("direct_differential"):
         oop_self_dp_summary = (
-            "direct differential passed "
+            "historical selector-row differential passed "
             f"({oop_self_comparison.get('self_cases_matched', 'not recorded')}/"
             f"{oop_self_comparison.get('self_cases_total', 'not recorded')} SELF cases, "
             f"{oop_self_comparison.get('self_fields_matched', 'not recorded')}/"
@@ -529,6 +530,14 @@ def main() -> None:
         )
     else:
         oop_self_dp_summary = "direct differential pending"
+    if oop_self_e2_06.get("status", "").startswith("passed_focused_differential"):
+        oop_self_dp_summary += (
+            "; latest expanded E2-06 capture passed "
+            f"{oop_self_e2_06.get('rows_matched', 'not recorded')}/"
+            f"{oop_self_e2_06.get('rows_total', 'not recorded')} rows and "
+            f"{oop_self_e2_06.get('fields_matched', 'not recorded')}/"
+            f"{oop_self_e2_06.get('fields_total', 'not recorded')} fields"
+        )
     inventory_correction_date = inv.get("source_inventory_correction", {}).get("date")
     branch_audit = runner.get("pascal_branch_inventory_audit", {})
     source_entries = [item for group in source.values() for item in group]
@@ -755,6 +764,22 @@ def main() -> None:
                 f"DP {e2_06_resource_precedence.get('differential_comparisons_passed', 'not recorded')}/{e2_06_resource_precedence.get('direct_differential_comparisons', 'not recorded')} comparison; "
                 f"P {e2_06_resource_precedence.get('runtime_suite_runs_passed', 'not recorded')}/{e2_06_resource_precedence.get('runtime_suite_runs', 'not recorded')} runtime suite; "
                 f"unexplained mismatches {e2_06_resource_precedence.get('unexplained_mismatches', 'not recorded')}; no acceptance-case or clean-suite credit"
+            ),
+        }
+
+    e2_06_bind_self = runner.get("e2_06_oop_bind_self", {})
+    if e2_06_bind_self and e2_06_bind_self.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": e2_06_bind_self.get("date"),
+            "routine": "OOP #BIND SELF logical alias and visible script-byte behavior (focused D/DP/P)",
+            "source_revision": e2_06_bind_self.get("source_revision"),
+            "evidence": e2_06_bind_self.get("evidence"),
+            "detail": (
+                f"D {e2_06_bind_self.get('direct_pascal_sessions_passed', 'not recorded')}/{e2_06_bind_self.get('direct_pascal_sessions', 'not recorded')} fresh sessions, "
+                f"DP {e2_06_bind_self.get('rows_matched', 'not recorded')}/{e2_06_bind_self.get('rows_total', 'not recorded')} rows and "
+                f"{e2_06_bind_self.get('fields_matched', 'not recorded')}/{e2_06_bind_self.get('fields_total', 'not recorded')} fields, "
+                f"including pointer identity and complete visible script bytes; P runtime suite passed; "
+                f"AC003 remains partial and no clean-suite credit is claimed"
             ),
         }
 
