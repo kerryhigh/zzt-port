@@ -6782,6 +6782,26 @@ $editorInfoCapture = @'
 		WriteLn(editorBoardInfoProbeFile, ' ', Board.Info.MaxShots, ' ', Board.Info.TimeLimitSec, ' ',
 			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
 			Ord(TextWindowProbeBoardInfoWrongTitle));
+		Board.Info.MaxShots := 37;
+		Board.Info.TimeLimitSec := 0;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 13;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		Write(editorBoardInfoProbeFile, ' ', Board.Info.MaxShots, ' ', Board.Info.TimeLimitSec, ' ',
+			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle));
+		Board.Info.MaxShots := 37;
+		Board.Info.TimeLimitSec := 123;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 14;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		WriteLn(editorBoardInfoProbeFile, ' ', Board.Info.MaxShots, ' ', Board.Info.TimeLimitSec, ' ',
+			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle));
 		Close(editorBoardInfoProbeFile);
 		Exit;
 '@
@@ -6909,12 +6929,14 @@ $boardInfoInputHook = @'
 					or (TextWindowProbeBoardInfoMode = 6) or (TextWindowProbeBoardInfoMode = 7)
 					or (TextWindowProbeBoardInfoMode = 8) or (TextWindowProbeBoardInfoMode = 9)
 					or (TextWindowProbeBoardInfoMode = 10) or (TextWindowProbeBoardInfoMode = 11)
-					or (TextWindowProbeBoardInfoMode = 12) then begin
+					or (TextWindowProbeBoardInfoMode = 12) or (TextWindowProbeBoardInfoMode = 13)
+					or (TextWindowProbeBoardInfoMode = 14) then begin
 					if TextWindowProbeBoardInfoStep < 2 then begin
 						if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
 						if TextWindowProbeBoardInfoStep = 0 then begin
 							if (TextWindowProbeBoardInfoMode = 4) or (TextWindowProbeBoardInfoMode = 6)
-								or (TextWindowProbeBoardInfoMode = 9) or (TextWindowProbeBoardInfoMode = 12) then
+								or (TextWindowProbeBoardInfoMode = 9) or (TextWindowProbeBoardInfoMode = 12)
+								or (TextWindowProbeBoardInfoMode = 13) then
 								LinePos := 2
 							else
 								LinePos := 9;
@@ -6949,6 +6971,8 @@ if prompt = 'Maximum shots?' then
 		filename := '256'
 	else if TextWindowProbeBoardInfoMode = 12 then
 		filename := '-1'
+	else if TextWindowProbeBoardInfoMode = 13 then
+		filename := '99999999'
 	else
 		filename := '31'
 else if prompt = 'Time limit?' then
@@ -6962,6 +6986,8 @@ else if prompt = 'Time limit?' then
 						filename := '32768'
 					else if TextWindowProbeBoardInfoMode = 11 then
 						filename := '-32769'
+	else if TextWindowProbeBoardInfoMode = 14 then
+		filename := '99999999'
 	else
 		filename := '123'
 else
@@ -7071,7 +7097,10 @@ $expectedOutputs = [ordered]@{
     'EDBTITL.OUT' = @('1 78 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 1 37 1 1 2 3 0 1 321 1 0')
     'EDBCAN.OUT' = @('37 1 2 0 321 0 2 0')
     'EDBLIM.OUT' = @('255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0')
-    'EDBOOR.OUT' = @('0 0 1 2 0 255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0')
+    'EDBOOR.OUT' = @(
+        '0 0 1 2 0 255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0',
+        ' 255 0 1 2 0 37 -7937 0 2 0'
+    )
     'EDCLR.OUT' = @('0 1 4321 0 0 30 12 1 4 31 0 0 0 0 0 0 22 14 255 0 0 0 0 0 0 0 0 0 11 101 201 45 12 102 202 46 13 103 203 47')
     'EDBSEL.OUT' = @('1 1 4321 1 0 30 12 1 4 31 36 46 19 23 17 1 1 99 0 2 3 4 6 11 7 101 202 203 0 0 0 0')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')

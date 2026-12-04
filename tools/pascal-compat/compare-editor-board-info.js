@@ -169,10 +169,10 @@ if (expected[3] !== 4 || expected[4] !== 0) {
 
   if (overflowOraclePath) {
     const overflowExpected = fs.readFileSync(overflowOraclePath, 'ascii').trim().split(/\s+/).map(Number);
-    if (overflowExpected.length !== 20 || overflowExpected.some((value) => !Number.isInteger(value))) {
-      throw new Error(`The board-info overflow capture must contain four five-value routes: ${overflowExpected.join(' ')}`);
+    if (overflowExpected.length !== 30 || overflowExpected.some((value) => !Number.isInteger(value))) {
+      throw new Error(`The board-info overflow capture must contain six five-value routes: ${overflowExpected.join(' ')}`);
     }
-    for (const stepIndex of [3, 8, 13, 18]) {
+    for (const stepIndex of [3, 8, 13, 18, 23, 28]) {
       if (overflowExpected[stepIndex] !== 2 || overflowExpected[stepIndex + 1] !== 0) {
         throw new Error(`The board-info overflow route at value ${stepIndex} missed its two-step/title assertions: ${overflowExpected.join(' ')}`);
       }
@@ -184,18 +184,20 @@ if (expected[3] !== 4 || expected[4] !== 0) {
     const overflowResult = e.run_editor_board_info_overflow_probe();
     if (overflowResult !== 0) throw new Error(`Shared board-info overflow probe returned ${overflowResult}.`);
     const overflowActual = Array.from(new Int32Array(
-      e.memory.buffer, e.editor_board_info_overflow_output_ptr(), 12));
+      e.memory.buffer, e.editor_board_info_overflow_output_ptr(), 18));
     const directOverflowState = [
       overflowExpected[0], overflowExpected[1], overflowExpected[2],
       overflowExpected[5], overflowExpected[6], overflowExpected[7],
       overflowExpected[10], overflowExpected[11], overflowExpected[12],
       overflowExpected[15], overflowExpected[16], overflowExpected[17],
+      overflowExpected[20], overflowExpected[21], overflowExpected[22],
+      overflowExpected[25], overflowExpected[26], overflowExpected[27],
     ];
     if (overflowActual.some((value, index) => value !== directOverflowState[index])) {
       const mismatch = overflowActual.findIndex((value, index) => value !== directOverflowState[index]);
       throw new Error(`Direct Pascal board-info overflow differs from shared LibZoo at field ${mismatch}: ${directOverflowState[mismatch]} vs ${overflowActual[mismatch]}.`);
     }
-    console.log(`Direct Pascal EditorEditBoardInfo numeric overflow wraps to the declared Pascal widths and matches shared LibZoo (${overflowActual.length}/12 state fields); two-step/title checks passed in four routes.`);
+    console.log(`Direct Pascal EditorEditBoardInfo numeric overflow wraps to the declared Pascal widths and matches shared LibZoo (${overflowActual.length}/18 state fields); two-step/title checks passed in six routes, including the maximum eight-digit prompt value.`);
   }
 })().catch((error) => {
   console.error(error.message);
