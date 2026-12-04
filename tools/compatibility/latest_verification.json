@@ -5884,7 +5884,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+    "source_tree_sha": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5943,7 +5943,7 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
+    "local_source_revision": "07ba11e3cd1aa51ecee810c573ada52a02a5de58",
     "verified_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
@@ -7399,7 +7399,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "78b146c04aab32a9cbd8dacb12c4dbdd5466fcfc",
+    "published_revision": "c080ce2aa6a0e2eb4e1b54365e04f2d5c38cc840",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -25858,6 +25858,20 @@
         "acceptance_case": "E2-06-AC003",
         "acceptance_case_status": "partial",
         "clean_suite_credit": false
+      },
+      {
+        "id": "2026-12-04-e2-06-bind-selector-alias",
+        "date": "2026-12-04",
+        "source_revision": "07ba11e3cd1aa51ecee810c573ada52a02a5de58",
+        "source_tree_sha": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
+        "published_source_commit": "c080ce2aa6a0e2eb4e1b54365e04f2d5c38cc840",
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-bind-selector-alias.md",
+        "summary": "E2-06 BIND selector tests now compare selected target, all three stat DataLen/DataPos pairs, pairwise logical aliases, and all visible bytes: 2/2 fresh Pascal captures repeat, both DP comparisons pass 555/555 fields, and the production runtime suite exits 0. AC001-AC004 remain partial; no acceptance case, integrated fixture, clean-suite, or blocker closure.",
+        "direct_pascal_sessions": 2,
+        "direct_differential_comparisons": 2,
+        "fields_matched_per_comparison": 555,
+        "runtime_suite_exit_code": 0,
+        "release_blocker_closed": false
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -27421,7 +27435,7 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+    "published_tree_sha": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
     "remote_parent": "b6e342d14bd50fdaaf039f4d5ea8ea83f4899dfe",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
@@ -27576,7 +27590,7 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "6df1574015750f72a8fea82c34757bd3acc82473",
+    "published_local_source_commit": "07ba11e3cd1aa51ecee810c573ada52a02a5de58",
     "publication_method": "Connected @GitHub integration created the source checkpoint with the exact local tree and mapped parent, advanced kerryhigh/zzt-port main without force, and verified all changed blobs through GitHub.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
@@ -28710,7 +28724,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "76430b5c6f167cf48ba840edb18757738fc92aab",
+    "published_local_source_tree": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -31167,6 +31181,24 @@
         "published_parent": "b6e342d14bd50fdaaf039f4d5ea8ea83f4899dfe",
         "published_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
         "verification": "Connected GitHub integration advanced kerryhigh/zzt-port/main without force; exact local and published trees and mapped parent were verified; BINDPROB.OUT was fetched back through the integration."
+      },
+      {
+        "local_commit": "dcae620911b122d350ccb2c7137224d63ac1ed36",
+        "local_parent": "6df1574015750f72a8fea82c34757bd3acc82473",
+        "local_tree_sha": "905999483ccbf39ed0d747dcc1c882604a80e9c4",
+        "published_commit": "ceacf3fc72cf3744516ea7134b68e35e6200c2e0",
+        "published_parent": "78b146c04aab32a9cbd8dacb12c4dbdd5466fcfc",
+        "published_tree_sha": "905999483ccbf39ed0d747dcc1c882604a80e9c4",
+        "verification": "Authenticated GitHub integration advanced kerryhigh/zzt-port/main without force; local and published trees and mapped parent match."
+      },
+      {
+        "local_commit": "07ba11e3cd1aa51ecee810c573ada52a02a5de58",
+        "local_parent": "dcae620911b122d350ccb2c7137224d63ac1ed36",
+        "local_tree_sha": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
+        "published_commit": "c080ce2aa6a0e2eb4e1b54365e04f2d5c38cc840",
+        "published_parent": "ceacf3fc72cf3744516ea7134b68e35e6200c2e0",
+        "published_tree_sha": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
+        "verification": "Authenticated GitHub integration advanced kerryhigh/zzt-port/main without force; local/published trees and mapped parent match; both direct Pascal captures and the selector differential evidence files are in the published tree."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -31253,7 +31285,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "b6e342d14bd50fdaaf039f4d5ea8ea83f4899dfe",
+    "published_parent": "ceacf3fc72cf3744516ea7134b68e35e6200c2e0",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
@@ -33075,6 +33107,118 @@
       "integrated_fixture_credit": 0,
       "e2_11_clean_suite_credit": false,
       "verification_limit": "The focused probe covers the existing self-bind case and one cross-object control only. E2-06-AC003 remains partial, no new acceptance case or integrated fixture was added, and the full regression run reused existing staging directories."
+    },
+    "e2_06_bind_selector_alias": {
+      "id": "2026-12-04-e2-06-bind-selector-alias",
+      "date": "2026-12-04",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC003",
+      "status": "passed_focused_differential; acceptance case remains partial",
+      "acceptance_case_status": "partial",
+      "release_blocker_closed": false,
+      "evidence_class": "D+DP+P",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_output_bytes": 1250,
+      "direct_pascal_output_sha256": "9a49f4f65192761980b647c0cdbe0227c29befab8ae8a95101bd978dba7958e4",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "rows_matched": 5,
+      "rows_total": 5,
+      "fields_matched": 555,
+      "fields_total": 555,
+      "fields_matched_across_comparisons": 1110,
+      "script_capture_slots_per_route": 96,
+      "actual_script_bytes_per_capture": 114,
+      "numeric_pointer_addresses_compared": false,
+      "logical_pointer_alias_relations_compared": true,
+      "routes": [
+        {
+          "case": 1,
+          "selector": "OTHERS",
+          "source_stat": 1,
+          "target_stat": 2
+        },
+        {
+          "case": 2,
+          "selector": "ALL",
+          "source_stat": 2,
+          "target_stat": 1
+        },
+        {
+          "case": 3,
+          "selector": "TARGET",
+          "source_stat": 1,
+          "target_stat": 2,
+          "first_case_insensitive_match": true
+        },
+        {
+          "case": 4,
+          "selector": "MISSING",
+          "source_stat": 1,
+          "target_stat": null
+        },
+        {
+          "case": 5,
+          "selector": "OTHERS",
+          "source_stat": 2,
+          "target_stat": 1
+        }
+      ],
+      "oracle_output": {
+        "files": [
+          "tools/compatibility/evidence/2026-12-04-e2-06-bind-selector-alias-a.out",
+          "tools/compatibility/evidence/2026-12-04-e2-06-bind-selector-alias-b.out"
+        ],
+        "bytes_each": 1250,
+        "sha256_each": "9a49f4f65192761980b647c0cdbe0227c29befab8ae8a95101bd978dba7958e4",
+        "format": "five rows, 111 decimal fields per row, DOS CRLF",
+        "raw_dos_bytes": 1250,
+        "raw_dos_sha256": "9a49f4f65192761980b647c0cdbe0227c29befab8ae8a95101bd978dba7958e4",
+        "normalized_git_blob_bytes": 1245,
+        "normalized_git_blob_sha": "4f1569daf25163c7a8efc97f3ac17832e9fbbf89"
+      },
+      "pascal_probe": "tools/pascal-compat/BINDSEL.PAS",
+      "production_comparator": "tools/pascal-compat/compare-oop-bind.js",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::TOK_INS_BIND",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_iterate_stat"
+      ],
+      "reference_source_location": [
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopIterateStat",
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS::OopExecute #BIND",
+        "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::TStat"
+      ],
+      "production_runtime_probe": "tools/runtime-compat/oop_label.c::run_oop_bind_selector_case",
+      "focused_verification_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindSelectorAliasOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+      "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "runtime_suite_exit_code": 0,
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5",
+        "turbo_pascal_compiler_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "DOSBox-X 2026.10.01",
+        "dosbox_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018",
+        "clang": "18.0.3",
+        "node": "v22.19.0"
+      },
+      "direct_only_interventions": [
+        "BINDSEL.PAS seeds the three captured stat records and allocates each fixture script using sequential GetMem calls before invoking original OopExecute.",
+        "VideoWriteText is replaced by a no-op in the probe; source gameplay, parser, allocator, and binding routines are not patched.",
+        "The production harness uses controlled script buffers and tracks source-buffer release; comparisons use logical pointer equality and captured bytes, never host addresses.",
+        "The first draft read Pascal string index 1 and shifted bytes; the probe was corrected to use the zero-based memory offsets used by OopReadChar before successful comparisons."
+      ],
+      "source_revision": "07ba11e3cd1aa51ecee810c573ada52a02a5de58",
+      "source_tree_sha": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
+      "published_source_commit": "c080ce2aa6a0e2eb4e1b54365e04f2d5c38cc840",
+      "published_tree_sha": "500d130ef07a8fbab81a7911efe305ccaeb7669c",
+      "publication_parent": "ceacf3fc72cf3744516ea7134b68e35e6200c2e0",
+      "evidence": "tools/compatibility/evidence/2026-12-04-e2-06-bind-selector-alias.md",
+      "full_runner_credit": false,
+      "integrated_fixture_credit": 0,
+      "e2_11_clean_suite_credit": false,
+      "verification_limit": "The five scenarios cover one controlled allocation setup. Other selector histories, free-list arrangements, and cleanup aliases remain open; AC001-AC004 remain partial and no new acceptance case was added."
     }
   }
 }

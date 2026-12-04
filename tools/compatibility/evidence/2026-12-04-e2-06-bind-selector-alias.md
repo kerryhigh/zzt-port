@@ -11,6 +11,7 @@ The reconstructed source routine `OopReadChar` reads bytes by zero-based memory 
 ## Verification
 
 - Two fresh direct Turbo Pascal 5.5 sessions produced identical 1,250-byte captures; SHA-256 for both is `9a49f4f65192761980b647c0cdbe0227c29befab8ae8a95101bd978dba7958e4`.
+- The checked-in DOS CRLF outputs are 1,250 bytes in the working tree. Git's configured line-ending normalization stores each LF blob as 1,245 bytes with blob SHA `4f1569daf25163c7a8efc97f3ac17832e9fbbf89`; both direct captures have the same normalized blob.
 - Each Pascal capture has five selector rows of 111 fields. Each production differential matched 555/555 fields: cycle values, selected target, three stat lengths/positions, three logical alias relations, and all 96 captured byte slots per row.
 - The shared production runtime suite passed (exit 0). The production harness tracks source-buffer release behavior and compares logical aliases; it does not compare host addresses.
 - The direct probe retains the existing `WorldCreate`/`BoardCreate` setup and sequential `GetMem` script allocations. This verifies one controlled allocation layout, not the remaining E2-06 allocation/free histories.

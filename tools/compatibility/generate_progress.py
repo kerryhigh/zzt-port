@@ -783,6 +783,23 @@ def main() -> None:
             ),
         }
 
+    e2_06_bind_selectors = runner.get("e2_06_bind_selector_alias", {})
+    if e2_06_bind_selectors and e2_06_bind_selectors.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": e2_06_bind_selectors.get("date"),
+            "routine": "OOP #BIND selector alias, stat metadata, and visible script bytes (focused D/DP/P)",
+            "source_revision": e2_06_bind_selectors.get("source_revision"),
+            "evidence": e2_06_bind_selectors.get("evidence"),
+            "detail": (
+                f"D {e2_06_bind_selectors.get('direct_pascal_sessions_passed', 'not recorded')}/{e2_06_bind_selectors.get('direct_pascal_sessions', 'not recorded')} fresh sessions; "
+                f"DP {e2_06_bind_selectors.get('direct_differential_comparisons_passed', 'not recorded')}/{e2_06_bind_selectors.get('direct_differential_comparisons', 'not recorded')} comparisons, "
+                f"{e2_06_bind_selectors.get('rows_matched', 'not recorded')}/{e2_06_bind_selectors.get('rows_total', 'not recorded')} routes and "
+                f"{e2_06_bind_selectors.get('fields_matched', 'not recorded')}/{e2_06_bind_selectors.get('fields_total', 'not recorded')} fields per comparison; "
+                f"P runtime suite exit {e2_06_bind_selectors.get('runtime_suite_exit_code', 'not recorded')}; "
+                f"AC001–AC004 remain partial; no acceptance case or clean-suite credit"
+            ),
+        }
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
