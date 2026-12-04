@@ -6574,9 +6574,9 @@ Invoke-DosboxSession 'BRDXFER-PAYLOAD-THREE-RUN' @('BIN\BRDXFER.EXE PAYTHREE PAY
 [IO.File]::WriteAllText($stagedGamePath, $stagedGameBeforeBrdProbe, [Text.UTF8Encoding]::new($false))
 
 # Execute the original nested EditorEditBoardInfo routine using deterministic
-# selection and numeric-prompt input. One route edits rows 2, 3, and 8; a fresh
-# board-info state then edits row 9 alone to check its historical dirty-state
-# omission. All board-info gameplay semantics stay compiled from Pascal.
+# selection and prompt input. The routes cover rows 1-9, including the four
+# board-neighbor selectors and the row-9 historical dirty-state omission. All
+# board-info gameplay semantics stay compiled from Pascal.
 $stagedEditor = [IO.File]::ReadAllText($stagedEditorPath)
 $editorDirtyVarAnchor = "`t`twasModified: boolean;"
 if (-not $stagedEditor.Contains($editorDirtyVarAnchor)) {
@@ -6657,6 +6657,33 @@ $editorInfoCapture = @'
 			World.Info.CurrentBoard, ' ', TextWindowProbeBoardInfoStep, ' ',
 			TextWindowProbeBoardInfoSelectorStep, ' ', Ord(TextWindowProbeBoardInfoWrongTitle), ' ',
 			Ord(TextWindowProbeBoardInfoWrongSelectorTitle));
+		Close(editorBoardInfoProbeFile);
+		Board.Name := 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx';
+		Board.Info.MaxShots := 37;
+		Board.Info.IsDark := true;
+		Board.Info.NeighborBoards[0] := 1;
+		Board.Info.NeighborBoards[1] := 2;
+		Board.Info.NeighborBoards[2] := 3;
+		Board.Info.NeighborBoards[3] := 0;
+		Board.Info.ReenterWhenZapped := true;
+		Board.Info.TimeLimitSec := 321;
+		World.Info.CurrentBoard := 0;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 3;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		EditorEditBoardInfo;
+		Assign(editorBoardInfoProbeFile, 'EDBTITL.OUT');
+		Rewrite(editorBoardInfoProbeFile);
+		Write(editorBoardInfoProbeFile, Length(Board.Name));
+		for i := 1 to 50 do
+			Write(editorBoardInfoProbeFile, ' ', Ord(Board.Name[i]));
+		WriteLn(editorBoardInfoProbeFile, ' ', Ord(wasModified), ' ', Board.Info.MaxShots, ' ',
+			Ord(Board.Info.IsDark), ' ', Board.Info.NeighborBoards[0], ' ',
+			Board.Info.NeighborBoards[1], ' ', Board.Info.NeighborBoards[2], ' ',
+			Board.Info.NeighborBoards[3], ' ', Ord(Board.Info.ReenterWhenZapped), ' ',
+			Board.Info.TimeLimitSec, ' ', TextWindowProbeBoardInfoStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle));
 		Close(editorBoardInfoProbeFile);
 		Exit;
 '@
@@ -6758,6 +6785,18 @@ $boardInfoInputHook = @'
 					end else begin
 						InputUpdate;
 					end;
+				end else if TextWindowProbeBoardInfoMode = 3 then begin
+					InputDeltaX := 0;
+					InputDeltaY := 0;
+					InputShiftPressed := false;
+					if TextWindowProbeBoardInfoStep = 0 then begin
+						if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
+						LinePos := 1;
+						InputKeyPressed := KEY_ENTER;
+						TextWindowProbeBoardInfoStep := TextWindowProbeBoardInfoStep + 1;
+					end else begin
+						InputUpdate;
+					end;
 				end else begin
 					InputUpdate;
 				end;
@@ -6780,9 +6819,28 @@ else
 	PromptString(63, 5, $1E, $0F, 8, promptMode, filename);
 '@
 $stagedGameForBoardInfo = $gameSourceForBoardInfoProbe.Replace($boardInfoPromptInputAnchor, $boardInfoPromptInputHook.TrimEnd())
+$boardInfoPopupPromptAnchor = 'PromptString(10, 22, $4F, $4E, TextWindowWidth - 16, PROMPT_ANY, buffer);'
+if (-not $stagedGameForBoardInfo.Contains($boardInfoPopupPromptAnchor)) {
+    throw 'Could not locate PopupPromptString input for deterministic EDBINFO board-title entry.'
+}
+$boardInfoPopupPromptHook = @'
+if question = 'New title for board:' then
+	buffer := 'N'
+else
+	buffer := 'WRONG';
+'@
+$stagedGameForBoardInfo = $stagedGameForBoardInfo.Replace($boardInfoPopupPromptAnchor, $boardInfoPopupPromptHook.TrimEnd())
+# The Pascal prompt redraw reaches beyond Board.Tiles for the right edge.
+# EDBINFO verifies the title/data mutation, so capture that output-only
+# path without evaluating unrelated out-of-range tile draw callbacks.
+$boardInfoPromptRedrawAnchor = 'BoardDrawTile(x + 1, y + 1);'
+if (-not $stagedGameForBoardInfo.Contains($boardInfoPromptRedrawAnchor)) {
+    throw 'Could not locate PopupPromptString redraw for deterministic EDBINFO title capture.'
+}
+$stagedGameForBoardInfo = $stagedGameForBoardInfo.Replace($boardInfoPromptRedrawAnchor, "if question <> 'New title for board:' then BoardDrawTile(x + 1, y + 1);")
 [IO.File]::WriteAllText($stagedGamePathForBoardInfo, $stagedGameForBoardInfo, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDBINFO.PAS') -Destination (Join-Path $stageRoot 'EDBINFO.PAS')
-Write-Host 'Compiling and running direct Pascal EditorEditBoardInfo numeric, toggle, time-limit, and four-neighbor selector routes: EDBINFO'
+Write-Host 'Compiling and running direct Pascal EditorEditBoardInfo title, numeric, toggle, time-limit, and neighbor routes: EDBINFO'
 Invoke-DosboxSession 'EDBINFO' @(
     'TPC.EXE /B /EBIN /ISRC /USRC EDBINFO.PAS > EDBINFO.LOG',
     'BIN\EDBINFO.EXE'
@@ -6838,6 +6896,7 @@ $expectedOutputs = [ordered]@{
     'EDBINFO.OUT' = @('31 1 1 4 0 1')
     'EDBTIME.OUT' = @('123 12 0 0 0 2 0')
     'EDBNEI.OUT' = @('1 2 3 0 1 3 0 5 4 0 0')
+    'EDBTITL.OUT' = @('1 78 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 1 37 1 1 2 3 0 1 321 1 0')
     'EDCLR.OUT' = @('0 1 4321 0 0 30 12 1 4 31 0 0 0 0 0 0 22 14 255 0 0 0 0 0 0 0 0 0 11 101 201 45 12 102 202 46 13 103 203 47')
     'EDBSEL.OUT' = @('1 1 4321 1 0 30 12 1 4 31 36 46 19 23 17 1 1 99 0 2 3 4 6 11 7 101 202 203 0 0 0 0')
     'EDPLACE.OUT' = @('N 22 14 1', 'P 4 15 1', 'C 19 127 1', 'L 21 15 0 150')
@@ -7592,7 +7651,8 @@ try {
         (Join-Path $stageRoot 'EDBINFO.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm') `
         (Join-Path $stageRoot 'EDBTIME.OUT') `
-        (Join-Path $stageRoot 'EDBNEI.OUT')
+        (Join-Path $stageRoot 'EDBNEI.OUT') `
+        (Join-Path $stageRoot 'EDBTITL.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditBoardInfo comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-clear-board.js' `
         (Join-Path $stageRoot 'EDCLR.OUT') `
@@ -8586,6 +8646,6 @@ if ($stageName -eq 'pascal-compat-verification') {
 	$playerMoveSoundProbeCount = 1
 }
 
-$directProbeCount = $probeFiles.Count + 108 + $playerMoveSoundProbeCount # Includes the isolated PlayerMS probe in the default manifest plus BRDALI alias; controlled short-header BRDXFER; EDBINFO/EDBTIME/EDBNEI, EDCLR, EDBSEL, fresh BINDTAIL N0, six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
+$directProbeCount = $probeFiles.Count + 108 + $playerMoveSoundProbeCount # Includes isolated PlayerMS; BRDALI; short-header BRDXFER; EDBINFO/EDBTIME/EDBNEI/EDBTITL; EDCLR, EDBSEL; fresh BINDTAIL N0; six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including PLAYERMS, TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"

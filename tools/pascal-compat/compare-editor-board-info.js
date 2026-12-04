@@ -5,8 +5,9 @@ const oraclePath = path.resolve(process.argv[2]);
 const wasmPath = path.resolve(process.argv[3]);
 const timeLimitOraclePath = process.argv[4] ? path.resolve(process.argv[4]) : null;
 const neighborsOraclePath = process.argv[5] ? path.resolve(process.argv[5]) : null;
+const titleOraclePath = process.argv[6] ? path.resolve(process.argv[6]) : null;
 if (!process.argv[2] || !process.argv[3]) {
-  throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT]');
+  throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT]');
 }
 
 const expected = fs.readFileSync(oraclePath, 'ascii').trim().split(/\s+/).map(Number);
@@ -82,6 +83,34 @@ if (expected[3] !== 4 || expected[4] !== 0) {
       throw new Error(`Direct Pascal board-info neighbor/dirty state ${directNeighborState.join(' ')} differs from shared LibZoo ${neighborActual.join(' ')}.`);
     }
     console.log(`Direct Pascal EditorEditBoardInfo North/South/West/East selector routes match shared LibZoo: four neighbors plus dirty state ${neighborActual.join(' ')} (${neighborActual.length}/5 fields); selector titles and four-board input tape passed.`);
+  }
+
+  if (titleOraclePath) {
+    const titleExpected = fs.readFileSync(titleOraclePath, 'ascii').trim().split(/\s+/).map(Number);
+    const initialName = Buffer.from('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx', 'ascii');
+    const directNameRecord = [1, 78, ...initialName.subarray(1)];
+    const directTitleState = [1, 37, 1, 1, 2, 3, 0, 1, 321];
+    if (titleExpected.length !== 62 || titleExpected.some((value) => !Number.isInteger(value))) {
+      throw new Error(`Malformed direct-Pascal board-title capture: ${titleExpected.join(' ')}`);
+    }
+    if (titleExpected.slice(0, 51).some((value, index) => value !== directNameRecord[index])
+        || titleExpected.slice(51, 60).some((value, index) => value !== directTitleState[index])
+        || titleExpected[60] !== 1 || titleExpected[61] !== 0) {
+      throw new Error(`The title route, Pascal short-string tail, or preserved board-info fields changed: ${titleExpected.join(' ')}`);
+    }
+    if (typeof e.run_editor_board_info_title_probe !== 'function'
+        || typeof e.editor_board_info_title_output_ptr !== 'function') {
+      throw new Error('Shared editor harness lacks the board-title mutation probe.');
+    }
+    const titleResult = e.run_editor_board_info_title_probe();
+    if (titleResult !== 0) throw new Error(`Shared board-title mutation probe returned ${titleResult}.`);
+    const titleActual = Array.from(new Int32Array(
+      e.memory.buffer, e.editor_board_info_title_output_ptr(), 60));
+    if (titleActual.some((value, index) => value !== titleExpected[index])) {
+      const mismatch = titleActual.findIndex((value, index) => value !== titleExpected[index]);
+      throw new Error(`Direct Pascal board-title and preserved state differ from shared LibZoo at field ${mismatch}: ${titleExpected[mismatch]} vs ${titleActual[mismatch]}.`);
+    }
+    console.log(`Direct Pascal EditorEditBoardInfo row-1 title update matches shared LibZoo: 51 Pascal short-string bytes plus 9 preserved board/dirty fields (${titleActual.length}/60 fields); stale tail and one-key route validated.`);
   }
 })().catch((error) => {
   console.error(error.message);

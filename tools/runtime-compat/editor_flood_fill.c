@@ -160,6 +160,7 @@ static int32_t editor_clear_board_output[40];
 static uint8_t editor_board_info_action_outputs[4];
 static int32_t editor_board_info_time_outputs[5];
 static int32_t editor_board_info_neighbors_outputs[5];
+static int32_t editor_board_info_title_outputs[60];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
@@ -1495,6 +1496,36 @@ int32_t run_editor_board_info_neighbors_probe(int north, int south,
 
 uint32_t editor_board_info_neighbors_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_board_info_neighbors_outputs;
+}
+
+int32_t run_editor_board_info_title_probe(void) {
+	static const char initial_name[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx";
+	static const uint8_t edited_name[1] = {'N'};
+	uint8_t pascal_name[51];
+	clear_state();
+	int result = zoo_editor_update_board_info(&game, &editor_context,
+			(const uint8_t *) initial_name, (int32_t) (sizeof(initial_name) - 1),
+			37, 1, 1, 1, 2, 3, 0, 321, false);
+	if (result != 0) return 1;
+	zoo_editor_context_reset_modified(&editor_context);
+	result = zoo_editor_update_board_info(&game, &editor_context, edited_name, 1,
+			37, 1, 1, 1, 2, 3, 0, 321, true);
+	if (result != 0) return 2;
+	result = zoo_editor_get_board_name(&game, game.world.info.current_board,
+			false, pascal_name);
+	if (result != 0) return 3;
+	for (int i = 0; i < 51; i++) editor_board_info_title_outputs[i] = pascal_name[i];
+	editor_board_info_title_outputs[51] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+	editor_board_info_title_outputs[52] = game.board.info.max_shots;
+	editor_board_info_title_outputs[53] = game.board.info.is_dark ? 1 : 0;
+	for (int i = 0; i < 4; i++) editor_board_info_title_outputs[54 + i] = game.board.info.neighbor_boards[i];
+	editor_board_info_title_outputs[58] = game.board.info.reenter_when_zapped ? 1 : 0;
+	editor_board_info_title_outputs[59] = game.board.info.time_limit_sec;
+	return 0;
+}
+
+uint32_t editor_board_info_title_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_board_info_title_outputs;
 }
 
 static int editor_append_close_calls;
