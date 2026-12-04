@@ -2290,7 +2290,7 @@
       "Player element metadata representation differs: Pascal mutates ElementDefs[4].Character while LibZoo uses a draw callback. The resulting Player tick glyph and virtual-cell behavior now directly match across 18 routes, all 14 CurrentTick residues, and 144/144 compared fields (E2-08-AC004 complete); broad cell, text-window, and sound coverage remains open under AC002/AC003.",
       "Editor flood-fill and .HI table semantics are now shared and directly compared; placement/paste/stat mutation side effects and other Editor.PAS state changes remain outside the platform-neutral API.",
       "F05 and F08 each counted 834 Pascal and 835 production identical-value redraws; that one-count same-value output cadence remains classified under the existing poll/render environment rule. In F05 state-transition T3, the cumulative effective-cell counter is Pascal 6003 versus production 6004 even though the complete ordered 6006-write stream and every logical-cycle counter match; this derived counter is excluded only at intermediate T checkpoints in F05/F08 and remains recorded for E2-03 transition acceptance. Undefined and process-pointer bytes follow the checklist contract.",
-      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo’s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
+      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZooâ€™s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
       "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator matched only procedure completion/success and CurrentBoard=1 (2/2 outcomes). A W/P replay on the CurrentBoard=0 truncated file matched 10,278 state fields through GameTitleLoop while staying on complete board 0. A second W/P route selected CurrentBoard=1 and opened the missing zero-length board; 36/36 defined world/game fields matched across P/C/T. Its 12-byte stale `Title screen` Pascal board-name tail and all other out-of-record state are allocator-dependent and excluded. The latter route is counted in the latest clean suite, but neither route adds E2-10 credit or closes AC001/AC003/AC004; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
       "The Pascal sidebar is emitted by GAME.PAS::SidebarClearLine as x=60-79 VideoWriteText presentation cells, while LibZoo exposes sidebar state through func_draw_sidebar update flags for the frontend. A temporary widened cell-counter trace therefore compared different capture scopes (T1 count 35 versus 5); it is classified as frontend presentation scope, excluded from clean-suite and unexplained-mismatch totals, and does not demonstrate a shared-engine behavior mismatch. See tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md.",
       "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
@@ -4813,7 +4813,7 @@
       "logical_clock": "UseSystemTimeForElapsed=false; the staged Sounds unit does not install the hardware timer vector, leaving its zero-initialized TimerTicks fixed; production uses a fixed logical clock at 0 hsec and immediate zero-duration scheduler checks.",
       "staging_interventions": [
         "Staging hooks provide deterministic input, state capture, and termination after return to the title monitor; the original GamePromptEndPlay, GamePlayLoop, and GameTitleLoop control flow is unchanged.",
-        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probe’s deterministic logical clock; no hardware timing output is compared.",
+        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probeâ€™s deterministic logical clock; no hardware timing output is compared.",
         "Production resolves the same refused and accepted prompt results at the shared API boundary, then executes the real zoo_tick scheduler and zoo_world_return_title path."
       ],
       "oracle_output": {
@@ -7339,7 +7339,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "426cff890e0e9d1fdfcd6fd42d80a3e19eaa73c7",
+    "published_revision": "40626a2407cd214e56ba3216fdfc6d62fad7c38c",
     "resolved_compatibility_questions": [
       {
         "question": "Do SoundTimeCheckCounter odd/even phases switch between PIT and BIOS GetTime as reconstructed, and does the shared logical clock preserve elapsed decisions across that detection handoff?",
@@ -7983,167 +7983,98 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "id": "2026-12-02-e2-02-pascal-brd-trailing-save-reopen",
-      "date": "2026-12-02",
-      "blocker": "E2-02",
-      "routine": "EditorTransferBoard valid .BRD import with trailing bytes and .ZZT save/reopen",
-      "evidence_class": "D+DP",
-      "result": "passed_repeat_direct_compiled_pascal_production_differential",
+      "id": "2026-12-03-e2-09-editor-save-gate-worldsave",
+      "date": "2026-12-03",
+      "blocker": "E2-09",
+      "acceptance_case": "E2-09-AC001",
       "related_acceptance_cases": [
-        "E2-02-AC003",
-        "E2-02-AC004"
+        "E2-09-AC001",
+        "E2-09-AC002",
+        "E2-09-AC004",
+        "E2-09-AC005"
       ],
+      "routine": "EDITOR.PAS::EditorAskSaveChanged -> GAME.PAS::GameWorldSave/WorldSave/BoardClose/BoardOpen",
+      "evidence_class": "D+S+DP+P",
+      "result": "passed_focused_direct_pascal_shared_engine_differential",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_probes_added": 0,
-      "repeat_capture_identical": true,
+      "direct_pascal_probe_programs": 1,
+      "direct_pascal_routes_added": 1,
+      "direct_pascal_output_repeated_identically": true,
       "direct_differential_comparisons": 2,
       "differential_comparisons_passed": 2,
       "differential_exit_code": 0,
-      "cases_matched": 289,
-      "cases_total": 289,
-      "fields_matched": 2312,
-      "fields_total": 2312,
-      "serialized_boardclose_body_bytes_matched": 92191,
-      "serialized_boardclose_body_bytes_total": 92191,
-      "trailing_data_subcase": {
-        "appended_bytes_hex": "dead00ff",
-        "input_bytes": 295,
-        "cases_matched": 1,
-        "cases_total": 1,
-        "expected_transfer_outcome": "imported",
-        "comparable_state_fields_matched": 8,
-        "comparable_state_fields_total": 8,
-        "serialized_board_bytes_matched": 289,
-        "serialized_board_bytes_total": 289,
-        "unexplained_differences": 0,
-        "direct_pascal_capture_sha256": "33ecece71aa7ff645149241b88293aaeb4d7b02aedfb7568711ab3e6bc475a31",
-        "production_capture_sha256": "9b76cbfd278b9bc38e19906cbc58b18a1f3673ed0a0aada326daed82cd4b7a8e",
-        "raw_board_data_bytes_matched": 291,
-        "raw_board_data_bytes_total": 291,
-        "direct_raw_capture_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
-        "production_raw_capture_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd"
-      },
-      "save_reopen_subcase": {
-        "direct_compiled_pascal_operation": "EditorLoop -> EditorTransferBoard -> WorldSave -> WorldLoad -> BoardClose capture",
-        "production_operation": "zoo_editor_brd_transfer -> zoo_world_save -> zoo_world_load -> zoo_editor_brd_serialize",
-        "cases_matched": 1,
-        "cases_total": 1,
-        "comparable_state_fields_matched": 8,
-        "comparable_state_fields_total": 8,
-        "raw_board_data_bytes_matched": 291,
-        "raw_board_data_bytes_total": 291,
-        "boardclose_body_bytes_matched": 289,
-        "boardclose_body_bytes_total": 289,
-        "saved_world_first_board_record_bytes_matched": 289,
-        "saved_world_first_board_record_bytes_total": 289,
-        "saved_world_file_bytes": 803,
-        "production_saved_world_file_bytes": 803,
-        "unexplained_differences": 0,
-        "direct_pascal_capture_sha256": "e443102432d9ca1a92f547c6113af1f71f9eddc1ee74442144f745edb2afd9c4",
-        "production_capture_sha256": "fceccfc340519db0790fb047fc8053433a646f1801873fe33cb609e4524b2100",
-        "direct_raw_board_data_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
-        "production_raw_board_data_sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd",
-        "saved_world_board_record_sha256": "1d1c38b9ddb9ebf38dde6c85306abc4e608f0db1daed7e50c42dee68e8fe3fdf"
-      },
+      "gate_routes_matched": 5,
+      "gate_routes_total": 5,
+      "fields_matched": 165,
+      "fields_total": 165,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "serialized_bytes_matched": 835,
+      "serialized_bytes_total": 835,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_exit_code": 0,
+      "serializer_suite_runs": 1,
+      "serializer_suite_runs_passed": 1,
       "serializer_suite_exit_code": 0,
-      "runtime_suite_exit_code": null,
-      "runtime_suite_rerun_for_this_record": false,
-      "unexplained_mismatches_in_case": 0,
-      "clean_suite_credit": false,
-      "integrated_fixture_credit": false,
-      "blocker_closed": false,
+      "unexplained_mismatches": 0,
+      "pascal_result": "Five save-gate outcomes match; the accepted SAVED.ZZT route produces an 835-byte file whose full contents match shared LibZoo.",
       "oracle_output": {
-        "path": "build/pascal-compat-brd-truncation-20261202-071526/RNDTRP.OUT plus RNDTRP.RAW, RNDTRP.DAT, RNDTRP.ZZT",
-        "artifacts": [
-          {
-            "file": "build/pascal-compat-brd-truncation-20261202-071526/EXTRATRL.OUT",
-            "bytes": 39,
-            "sha256": "24bd6b75497d38a7ccab2f6001e19e26fcf2bfb24515bb72473812c91537291f"
-          },
-          {
-            "file": "build/pascal-compat-brd-truncation-20261202-071526/EXTRATRL.RAW",
-            "bytes": 291,
-            "sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd"
-          },
-          {
-            "file": "build/pascal-compat-brd-truncation-20261202-071526/EXTRATRL.DAT",
-            "bytes": 291,
-            "sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd"
-          },
-          {
-            "file": "build/pascal-compat-brd-truncation-20261202-071526/RNDTRP.OUT",
-            "bytes": 39,
-            "sha256": "24bd6b75497d38a7ccab2f6001e19e26fcf2bfb24515bb72473812c91537291f"
-          },
-          {
-            "file": "build/pascal-compat-brd-truncation-20261202-071526/RNDTRP.RAW",
-            "bytes": 291,
-            "sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd"
-          },
-          {
-            "file": "build/pascal-compat-brd-truncation-20261202-071526/RNDTRP.DAT",
-            "bytes": 291,
-            "sha256": "e97bfa7b3c33355f54bd04e8574bf5eb3e4d14ad834918d021e590ad04a7dddd"
-          },
-          {
-            "file": "build/pascal-compat-brd-truncation-20261202-071526/RNDTRP.ZZT",
-            "bytes": 803,
-            "sha256": "f62faf60c340ac3b796e7556a5428347290cb6bd201764fcc5445a77c8011bad"
-          }
-        ],
-        "repeat_sessions": 2,
-        "repeat_output_identical": true,
-        "reference_source_hash_manifest": "tools/compatibility/reference_source_hashes.sha256",
-        "reference_source_files_verified": 11,
-        "reference_source_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+        "path": "tools/pascal-compat/oracle-outputs/EDSAVESAV.ZZT",
+        "bytes": 835,
+        "sha256": "2CB6B1BCB4D2B7A94D0221C6F76B5009F0D752A92ECC682C777A15D9098F7D8F",
+        "fresh_sessions": 2,
+        "stable_across_sessions": true
       },
-      "production_capture": {
-        "path": "build/serializer-compatibility/world_roundtrip.wasm",
-        "sha256": "1dede494e7521835d8e7cc0939a708406e379cbbc2216d9344d180a3ac5b84d3",
-        "retained": false
-      },
-      "production_resolution": [
-        "The first direct comparison found successful transfer retained the previously closed 321-byte BoardData buffer while Pascal retained the 289-byte imported record. zoo_editor_brd_transfer now copies the declared body, preserves Pascal signed BoardLen, and marks it external; subsequent save/reopen matches."
+      "reference_sources": [
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS",
+          "sha256": "12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D4B1D37F4D4C16D1"
+        },
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/GAME.PAS",
+          "sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596"
+        },
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS",
+          "sha256": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0"
+        }
       ],
-      "oracle_source_revision": "Reconstructed Pascal sources pinned by tools/compatibility/reference_source_hashes.sha256",
-      "direct_pascal_interventions": [
-        "Turbo Pascal 5.5 and DOSBox-X ran two fresh BRDTRUNC sessions; New(IoTmpBuf) is the existing startup allocation.",
-        "The staged editor only supplies the existing import choice and filename; the existing modal error acknowledgement is replaced with its post-acknowledgement state. Reference transfer, BoardClose, WorldSave, and WorldLoad routines are unchanged.",
-        "The trailing-data input is the source-produced 291-byte BOARDENC.BRD record followed by DE AD 00 FF; Pascal raw capture verifies only the declared record was retained.",
-        "For the save/reopen subcase, BoardCount is set to zero in both source and production after transfer, so the file contains one defined board and does not read absent-board allocator bytes.",
-        "The comparator checks board state, serialized bytes, raw World.BoardData, and the first saved-world board record; it does not compare the full saved-world header."
+      "production_implementation": [
+        "zoo_editor_should_save_changed",
+        "zoo_editor_set_world_name",
+        "zoo_world_save"
       ],
+      "production_comparators": [
+        "tools/pascal-compat/compare-editor-save-changed.js",
+        "tools/serializer-compat/run.js"
+      ],
+      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+      "focused_exit_code": 0,
+      "serializer_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1 -PascalEditorSaveGateOutput build/pascal-compat-verification/EDSAVESAV.ZZT",
+      "serializer_exit_code": 0,
+      "source_revision": "406f2570a24c1e22ac02d8f8d2f4bd26e13d3962",
+      "source_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+      "published_source_commit": "40626a2407cd214e56ba3216fdfc6d62fad7c38c",
+      "published_source_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
       "toolchain": {
-        "turbo_pascal": "5.5 (TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909; TURBO.TPL SHA-256 98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949)",
-        "dosbox_x_file_version": "2022.09.0 (SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6)",
-        "node": "v22.19.0",
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; TURBO.TPL SHA-256 98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+        "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "22.19.0",
         "python": "3.13.7",
-        "production_wasm_sha256": "1dede494e7521835d8e7cc0939a708406e379cbbc2216d9344d180a3ac5b84d3",
-        "reference_source_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+        "android_ndk": "27.2.12479018"
       },
-      "commands": [
-        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1",
-        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-brd-truncation.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'"
-      ],
-      "source_revision": "d243cbf40b094714a34c510780b7004c6a6d21a5",
-      "source_tree_sha": "c1b4eaca9bf21cf5cd523c29549cf47020394477",
-      "local_source_commit": "d243cbf40b094714a34c510780b7004c6a6d21a5",
-      "local_source_tree": "c1b4eaca9bf21cf5cd523c29549cf47020394477",
-      "local_parent_commit": "cb62c7bed54556dfefc1738ba41d707a4f7d34c5",
-      "harness_local_commit": "d243cbf40b094714a34c510780b7004c6a6d21a5",
-      "harness_local_tree": "c1b4eaca9bf21cf5cd523c29549cf47020394477",
-      "harness_local_parent": "cb62c7bed54556dfefc1738ba41d707a4f7d34c5",
-      "published_revision": "7de45613a4427aefd8270d1203206045e4c77843",
-      "published_tree_sha": "c1b4eaca9bf21cf5cd523c29549cf47020394477",
-      "published_local_source_commit": "d243cbf40b094714a34c510780b7004c6a6d21a5",
-      "published_local_source_tree": "c1b4eaca9bf21cf5cd523c29549cf47020394477",
-      "remote_parent": "c4e87d16ea4c0559174b042701faba4e383739e5",
-      "publication_verified_through_github_integration": true,
-      "publication_method": "Created the matching tree and commit through the connected GitHub integration, fast-forwarded main with the expected previous head, then verified the latest commit and fetched the updated engine source file.",
-      "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-trailing-save-reopen.md",
-      "remaining_limitation": "This closes only one valid .BRD trailing-data behavior and its one-board .ZZT save/reopen subcase. The .ZZT/.SAV/.BRD/.HI malformed and round-trip matrix remains open; no full-header, clean-suite, E2-10, acceptance closure, or blocker closure credit."
+      "interventions": "The staged verifier defines zero World/Board initial memory, a zero-length nil non-current board 1, and World.Info.unk1=0. It injects the dirty flag and Q exit key; prompt adapters choose the five gate outcomes and return SAVED on the accepted string route; it inserts only a call counter into staged GameWorldSave. The original EditorAskSaveChanged, GameWorldSave, WorldSave, BoardClose, and BoardOpen bodies execute unchanged otherwise. Reconstructed Pascal source files are untouched.",
+      "source_derived_expectations": "A save requires a dirty editor, yes/no acceptance, and a non-Escape prompt key. GameWorldSave assigns the prompted short name to LoadedGameFileName and World.Info.Name before invoking WorldSave; Pascal short-string assignment retains the prior name tail.",
+      "production_only_observations": "The focused runtime suite exited 0. The complete serializer compatibility suite exited 0, including existing .ZZT/.SAV/.BRD checks.",
+      "verification_limit": "One controlled accepted save route only. Other editor mutations, alternate filename input, disk/write errors, save-key flow, and broader dirty-state interactions remain pending. This adds no acceptance-case, integrated-fixture, clean-suite, or blocker-closure credit."
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -24588,6 +24519,100 @@
         },
         "published_source_commit": "2a3865c4ea2d1d9a255f3a6ba18b0308421edf4f",
         "published_source_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8"
+      },
+      {
+        "id": "2026-12-03-e2-09-editor-save-gate-worldsave",
+        "date": "2026-12-03",
+        "blocker": "E2-09",
+        "acceptance_case": "E2-09-AC001",
+        "related_acceptance_cases": [
+          "E2-09-AC001",
+          "E2-09-AC002",
+          "E2-09-AC004",
+          "E2-09-AC005"
+        ],
+        "routine": "EDITOR.PAS::EditorAskSaveChanged -> GAME.PAS::GameWorldSave/WorldSave/BoardClose/BoardOpen",
+        "evidence_class": "D+S+DP+P",
+        "result": "passed_focused_direct_pascal_shared_engine_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probes_added": 0,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_routes_added": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "gate_routes_matched": 5,
+        "gate_routes_total": 5,
+        "fields_matched": 165,
+        "fields_total": 165,
+        "cases_matched": 1,
+        "cases_total": 1,
+        "serialized_bytes_matched": 835,
+        "serialized_bytes_total": 835,
+        "runtime_suite_runs": 1,
+        "runtime_suite_runs_passed": 1,
+        "runtime_suite_exit_codes": [
+          0
+        ],
+        "runtime_suite_exit_code": 0,
+        "serializer_suite_runs": 1,
+        "serializer_suite_runs_passed": 1,
+        "serializer_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "pascal_result": "Five save-gate outcomes match; the accepted SAVED.ZZT route produces an 835-byte file whose full contents match shared LibZoo.",
+        "oracle_output": {
+          "path": "tools/pascal-compat/oracle-outputs/EDSAVESAV.ZZT",
+          "bytes": 835,
+          "sha256": "2CB6B1BCB4D2B7A94D0221C6F76B5009F0D752A92ECC682C777A15D9098F7D8F",
+          "fresh_sessions": 2,
+          "stable_across_sessions": true
+        },
+        "reference_sources": [
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS",
+            "sha256": "12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D4B1D37F4D4C16D1"
+          },
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/GAME.PAS",
+            "sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596"
+          },
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS",
+            "sha256": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0"
+          }
+        ],
+        "production_implementation": [
+          "zoo_editor_should_save_changed",
+          "zoo_editor_set_world_name",
+          "zoo_world_save"
+        ],
+        "production_comparators": [
+          "tools/pascal-compat/compare-editor-save-changed.js",
+          "tools/serializer-compat/run.js"
+        ],
+        "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+        "focused_exit_code": 0,
+        "serializer_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1 -PascalEditorSaveGateOutput build/pascal-compat-verification/EDSAVESAV.ZZT",
+        "serializer_exit_code": 0,
+        "source_revision": "406f2570a24c1e22ac02d8f8d2f4bd26e13d3962",
+        "source_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+        "published_source_commit": "40626a2407cd214e56ba3216fdfc6d62fad7c38c",
+        "published_source_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; TURBO.TPL SHA-256 98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+          "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018"
+        },
+        "interventions": "The staged verifier defines zero World/Board initial memory, a zero-length nil non-current board 1, and World.Info.unk1=0. It injects the dirty flag and Q exit key; prompt adapters choose the five gate outcomes and return SAVED on the accepted string route; it inserts only a call counter into staged GameWorldSave. The original EditorAskSaveChanged, GameWorldSave, WorldSave, BoardClose, and BoardOpen bodies execute unchanged otherwise. Reconstructed Pascal source files are untouched.",
+        "source_derived_expectations": "A save requires a dirty editor, yes/no acceptance, and a non-Escape prompt key. GameWorldSave assigns the prompted short name to LoadedGameFileName and World.Info.Name before invoking WorldSave; Pascal short-string assignment retains the prior name tail.",
+        "production_only_observations": "The focused runtime suite exited 0. The complete serializer compatibility suite exited 0, including existing .ZZT/.SAV/.BRD checks.",
+        "verification_limit": "One controlled accepted save route only. Other editor mutations, alternate filename input, disk/write errors, save-key flow, and broader dirty-state interactions remain pending. This adds no acceptance-case, integrated-fixture, clean-suite, or blocker-closure credit."
       }
     ],
     "e2_09_editor_set_copy": {
@@ -25330,6 +25355,12 @@
         "date": "2026-12-03",
         "summary": "Shared TextWindowOpenFile reads a valid ZZT.DAT resource entry: two fresh Pascal sessions repeated the pin, shared LibZoo matched 14/14 bytes, and runtime compatibility passed. Windows CTest passed 3/3; Android assembled for arm64-v8a/x86_64. E2-09 remains partial; no acceptance case, integrated fixture, clean suite, or blocker closed.",
         "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-zzt-dat-resource-help.md"
+      },
+      {
+        "id": "e2-09-editor-save-gate-worldsave",
+        "date": "2026-12-03",
+        "summary": "The original EditorAskSaveChanged -> GameWorldSave -> WorldSave path now runs on one controlled accepted route. Five gate cases and 165/165 fields match; two fresh Pascal outputs repeat; shared LibZoo matches 835/835 saved bytes. Focused runtime and serializer suites passed. E2-09 remains open.",
+        "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -26893,8 +26924,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "c537a342d46e87676287ef0f0cbb986195c8c859",
-    "remote_parent": "1eb1b35895d25d235cee0003dc34b82d3ad76f0b",
+    "published_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+    "remote_parent": "dacca088be3cb886ba9e73782c33c53410a2a9a3",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -27048,8 +27079,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "3c20f2041dfa3accd00dec0a6231f08f833201f6",
-    "publication_method": "Connected GitHub integration; integration-created commit with the exact local tree and mapped parent, fast-forward main ref update.",
+    "published_local_source_commit": "406f2570a24c1e22ac02d8f8d2f4bd26e13d3962",
+    "publication_method": "Connected GitHub integration; created blobs/tree/commit with the mapped local parent and exact local tree, then fast-forwarded main with expected-head protection.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -28183,13 +28214,13 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
     "published_local_source_tree": {
-      "local_revision": "c2e99f0a2ebb6ec5bad104ac3624d07e8a994556",
-      "local_tree_sha": "e9fe70dd29bc346709a3b17faee084905ef68a88",
-      "published_revision": "cff96d1330eaaae509f3aceb0eaa363966ef8f08",
-      "published_tree_sha": "e9fe70dd29bc346709a3b17faee084905ef68a88",
-      "parent_local_revision": "7537d1381ef5a63d9a8c8a836f57757f915777e8",
-      "parent_published_revision": "1eb1b35895d25d235cee0003dc34b82d3ad76f0b",
-      "verification": "GitHub integration confirmed main advanced from the expected prior head; local and remote trees match and the tested Pascal fixture was fetched from the published commit."
+      "local_revision": "406f2570a24c1e22ac02d8f8d2f4bd26e13d3962",
+      "local_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+      "published_revision": "40626a2407cd214e56ba3216fdfc6d62fad7c38c",
+      "published_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+      "parent_local_revision": "d94228285b2bcca7413a33d82f15f9b5debc7b4d",
+      "parent_published_revision": "dacca088be3cb886ba9e73782c33c53410a2a9a3",
+      "verification": "Connected GitHub integration confirmed kerryhigh/zzt-port/main at the mapped commit; local and remote tree hashes match, the expected parent maps to the preceding published checkpoint, and the binary Pascal fixture was fetched with its expected blob SHA."
     },
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
@@ -29997,6 +30028,15 @@
         "local_parent": "0062c4f85b56048a053c1cf0b922bb4550e8e77d",
         "published_parent": "34d16255185534575f5ff4297493afe6cefb9481",
         "verification": "Connected GitHub integration confirmed kerryhigh/zzt-port/main; exact local tree and mapped prior parent; non-force fast-forward update."
+      },
+      {
+        "local_commit": "406f2570a24c1e22ac02d8f8d2f4bd26e13d3962",
+        "local_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+        "published_commit": "40626a2407cd214e56ba3216fdfc6d62fad7c38c",
+        "published_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+        "local_parent": "d94228285b2bcca7413a33d82f15f9b5debc7b4d",
+        "published_parent": "dacca088be3cb886ba9e73782c33c53410a2a9a3",
+        "verification": "Connected GitHub integration confirmed kerryhigh/zzt-port/main at the mapped commit; local and remote tree hashes match, the expected parent maps to the preceding published checkpoint, and the binary Pascal fixture was fetched with its expected blob SHA."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -30083,7 +30123,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "34d16255185534575f5ff4297493afe6cefb9481",
+    "published_parent": "dacca088be3cb886ba9e73782c33c53410a2a9a3",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
@@ -30198,7 +30238,7 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-03-e2-09-zzt-dat-resource-help",
+      "id": "2026-12-03-e2-09-editor-save-gate-worldsave",
       "date": "2026-12-03",
       "blocker": "E2-09",
       "acceptance_case": "E2-09-AC001",
@@ -30208,134 +30248,88 @@
         "E2-09-AC004",
         "E2-09-AC005"
       ],
-      "routine": "TXTWIND.PAS::TextWindowOpenFile -> shared ZZT.DAT resource header lookup and line loading",
+      "routine": "EDITOR.PAS::EditorAskSaveChanged -> GAME.PAS::GameWorldSave/WorldSave/BoardClose/BoardOpen",
       "evidence_class": "D+S+DP+P",
       "result": "passed_focused_direct_pascal_shared_engine_differential",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
-      "direct_pascal_probes_added": 1,
+      "direct_pascal_probes_added": 0,
       "direct_pascal_probe_programs": 1,
+      "direct_pascal_routes_added": 1,
       "direct_pascal_output_repeated_identically": true,
-      "direct_differential_comparisons": 1,
-      "differential_comparisons_passed": 1,
+      "direct_differential_comparisons": 2,
+      "differential_comparisons_passed": 2,
       "differential_exit_code": 0,
+      "gate_routes_matched": 5,
+      "gate_routes_total": 5,
+      "fields_matched": 165,
+      "fields_total": 165,
       "cases_matched": 1,
       "cases_total": 1,
-      "serialized_bytes_matched": 14,
-      "serialized_bytes_total": 14,
-      "line_records_matched": 3,
-      "line_records_total": 3,
-      "header_entry_count": 2,
-      "resource_file_open_count": 2,
-      "final_io_result": 0,
+      "serialized_bytes_matched": 835,
+      "serialized_bytes_total": 835,
       "runtime_suite_runs": 1,
       "runtime_suite_runs_passed": 1,
       "runtime_suite_exit_codes": [
         0
       ],
       "runtime_suite_exit_code": 0,
-      "production_regression_cases_passed": 1,
-      "production_regression_cases_total": 1,
+      "serializer_suite_runs": 1,
+      "serializer_suite_runs_passed": 1,
+      "serializer_suite_exit_code": 0,
       "unexplained_mismatches": 0,
-      "pascal_result": "14 bytes; entry count 2; last duplicate RESOURCE.HLP selected; lines SECOND, empty, empty (the @ terminator).",
-      "initial_harness_assertion_issue": "Initial comparator expected one indexed entry although the strengthened fixture and Pascal output had two. Corrected the assertion; pinned repeat and direct comparison then passed. No oracle output was changed.",
+      "pascal_result": "Five save-gate outcomes match; the accepted SAVED.ZZT route produces an 835-byte file whose full contents match shared LibZoo.",
       "oracle_output": {
-        "path": "tools/pascal-compat/oracle-outputs/TWDAT.OUT",
-        "bytes": 14,
-        "sha256": "A24F81EB60190BA7187C7C09BF96CEC31EA43E2181F535E625472B9CF0A193C0",
-        "hex": "0003000200065345434F4E440000",
+        "path": "tools/pascal-compat/oracle-outputs/EDSAVESAV.ZZT",
+        "bytes": 835,
+        "sha256": "2CB6B1BCB4D2B7A94D0221C6F76B5009F0D752A92ECC682C777A15D9098F7D8F",
         "fresh_sessions": 2,
         "stable_across_sessions": true
       },
       "reference_sources": [
         {
-          "path": "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS",
-          "sha256": "F389F2E73CC764933AC16F7A247841B955AF4B7519025D96586FB0A04A9C509A"
+          "path": "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS",
+          "sha256": "12907752E967BF49D64A3436ED8E6F9054AAA1C5C97A54D0D4B1D37F4D4C16D1"
+        },
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/GAME.PAS",
+          "sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596"
+        },
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS",
+          "sha256": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0"
         }
       ],
       "production_implementation": [
-        "zoo_window_load_resource_data_header",
-        "zoo_window_find_resource_data",
-        "zoo_window_append_resource_data",
-        "zoo_window_open_file",
-        "zoo_io_set_resource_data_filename"
+        "zoo_editor_should_save_changed",
+        "zoo_editor_set_world_name",
+        "zoo_world_save"
       ],
-      "production_comparator": "tools/pascal-compat/compare-text-window-resource.js",
-      "production_capture": "tools/runtime-compat/window_file.c::run_window_resource_file_checks",
-      "production_smoke": "tools/runtime-compat/window-file-smoke.js",
-      "pascal_probe": "tools/pascal-compat/TWDAT.PAS with untouched reconstructed TXTWIND.PAS",
-      "pascal_verifier": "tools/pascal-compat/verify.ps1::Invoke-TextWindowResourceProbe",
-      "production_wasm": {
-        "path": "build/runtime-compatibility/window_file.wasm",
-        "bytes": 21518,
-        "sha256": "91E4E73A1CCCAFB821D6BF10C0ECA705CC160B3148314358180BE38E919A83C2"
-      },
-      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowFileOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
-      "direct_only_interventions": "TWDAT.PAS writes a synthetic ZZT.DAT with two duplicate Pascal resource entries, resets EntryCount to zero, invokes TextWindowOpenFile with lowercase resource.hlp, and captures lines. Reconstructed TXTWIND.PAS is unchanged.",
-      "source_derived_expectations": "TXTWIND.PAS compares UpCaseString names across all entries, so the last duplicate wins; Pascal short strings are length-prefixed and the @ terminator becomes an empty final line.",
-      "production_only_observations": "Runtime regression asserts the exact lines, two resource-file opens, two cached entries, successful open, no path mismatch, and IOResult=0. Platform builds are separate evidence.",
-      "verification_limit": "Only a valid two-entry resource was compared. Missing/truncated files, invalid counts/offsets, incomplete records, malformed terminators, allocation failure, and every packaged resource remain open. No acceptance case, integrated fixture, clean suite, or blocker is closed.",
+      "production_comparators": [
+        "tools/pascal-compat/compare-editor-save-changed.js",
+        "tools/serializer-compat/run.js"
+      ],
+      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+      "focused_exit_code": 0,
+      "serializer_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1 -PascalEditorSaveGateOutput build/pascal-compat-verification/EDSAVESAV.ZZT",
+      "serializer_exit_code": 0,
+      "source_revision": "406f2570a24c1e22ac02d8f8d2f4bd26e13d3962",
+      "source_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+      "published_source_commit": "40626a2407cd214e56ba3216fdfc6d62fad7c38c",
+      "published_source_tree_sha": "7133bed1dff469fd881380b36a008de864c7395a",
+      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
       "toolchain": {
-        "turbo_pascal": "Borland Turbo Pascal 5.5",
-        "tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
-        "dosbox_x_file_version": "2022.09.0",
-        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-        "android_gradle": "8.11.1",
-        "android_ndk": "27.2.12479018",
-        "windows_compiler": "Visual Studio 2022 MSBuild 17.14.19; MSVC 19.44.35215",
-        "node": "v22.19.0",
-        "python": "3.13.7"
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; TURBO.TPL SHA-256 98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+        "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "22.19.0",
+        "python": "3.13.7",
+        "android_ndk": "27.2.12479018"
       },
-      "platform_builds": {
-        "windows": {
-          "command": "windows/build.ps1",
-          "exit_code": 0,
-          "configuration": "Release x64",
-          "ctest_passed": 3,
-          "ctest_total": 3,
-          "artifact": "build/windows-stage1/Release/ZZT.exe",
-          "artifact_bytes": 145408,
-          "artifact_sha256": "790AA08154BB180A38FF064E8613E189F13CA88EE4A5631DB8A4574032DDD5B7"
-        },
-        "android": {
-          "command": "gradlew.bat assembleDebug",
-          "exit_code": 0,
-          "native_abis": [
-            "arm64-v8a",
-            "x86_64"
-          ],
-          "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-          "artifact_bytes": 840062,
-          "artifact_sha256": "0286FE6D86E5EA4E371CDDB30618F55D3D9F2CEF929AF1EF1087130DF27941F4",
-          "device_tested": false
-        }
-      },
-      "evidence": "tools/compatibility/evidence/2026-12-03-e2-09-zzt-dat-resource-help.md",
-      "acceptance_ids_changed": [],
-      "integrated_fixture_credit": 0,
-      "clean_suite_credit": false,
-      "release_blockers_closed": 0,
-      "source_revision": "6cd1b750297c4025bb3aabdfb53d11467252758e",
-      "source_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
-      "source_parent": "4d00673d5d544ffc40e1e473edde8faae2ed6a81",
-      "published_revision": "2a3865c4ea2d1d9a255f3a6ba18b0308421edf4f",
-      "published_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
-      "published_parent": "057b8b96c03a6b8558289443324a7bea9c4be029",
-      "publication_method": "Connected GitHub integration recreated exact local blobs/tree, used the mapped parent, fast-forwarded main without force, and verified the head and Pascal fixture.",
-      "source_hashes": {
-        "pascal_probe": "A174D3D0F4F27F2586CD50996C1331C55551B3ACA70CB2EEF6296FD78D4DE446",
-        "pascal_verifier": "7475501D549BD3419D285F4206FECC9E0464275FDF4D2662715C0AB76E0581AE",
-        "production_comparator": "AE9EA3FDF437FF64BD3AB1BBC3D2298489FEF4E752C385ABD195AB5A7272870A",
-        "production_capture": "6AD56836EAB282521A47C0EC03C6C70F7BC4CF2CD3F479C0F46B1ED018CDB5A8",
-        "production_smoke": "8686FE18988CFA91AEAB7FA820A6185209D188E83668A110F39CE2021E720035",
-        "production_runtime_verifier": "1E2F7D6B8F03F49C9D9C7C90A4D56188287FC34AD2BFAEC26135DCDCE35C1AE8",
-        "zoo_header": "F08214A476C87841436E89FECC00D9BFEDF2126ACB98A52067B23227C9EF07BD",
-        "zoo_io": "FE0A61D25C04C7DF466A05C1404FF2D8FB4742942F0EDC7E33B4D5CB3D273005",
-        "zoo_window": "EC983C1F16D9B831F1103C0C352A1BF7D6C85A8A54821FFFAEAF780B7457136B"
-      },
-      "published_source_commit": "2a3865c4ea2d1d9a255f3a6ba18b0308421edf4f",
-      "published_source_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8"
+      "interventions": "The staged verifier defines zero World/Board initial memory, a zero-length nil non-current board 1, and World.Info.unk1=0. It injects the dirty flag and Q exit key; prompt adapters choose the five gate outcomes and return SAVED on the accepted string route; it inserts only a call counter into staged GameWorldSave. The original EditorAskSaveChanged, GameWorldSave, WorldSave, BoardClose, and BoardOpen bodies execute unchanged otherwise. Reconstructed Pascal source files are untouched.",
+      "source_derived_expectations": "A save requires a dirty editor, yes/no acceptance, and a non-Escape prompt key. GameWorldSave assigns the prompted short name to LoadedGameFileName and World.Info.Name before invoking WorldSave; Pascal short-string assignment retains the prior name tail.",
+      "production_only_observations": "The focused runtime suite exited 0. The complete serializer compatibility suite exited 0, including existing .ZZT/.SAV/.BRD checks.",
+      "verification_limit": "One controlled accepted save route only. Other editor mutations, alternate filename input, disk/write errors, save-key flow, and broader dirty-state interactions remain pending. This adds no acceptance-case, integrated-fixture, clean-suite, or blocker-closure credit."
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
