@@ -663,6 +663,15 @@ def main() -> None:
             "worktree_changes_included_in_checkpoint": True,
         }
 
+    editor_board_info_title = editor_board_info_run.get("title_route", {})
+    if editor_board_info_title and editor_board_info_title.get("date", "") > latest_focused_run.get("date", ""):
+        latest_focused_run = {
+            "date": editor_board_info_title.get("date"),
+            "routine": "EditorEditBoardInfo row-1 title mutation and Pascal short-string tail (focused D/DP differential)",
+            "source_revision": editor_board_info_title.get("source_revision"),
+            "worktree_changes_included_in_checkpoint": False,
+        }
+
     f08_followup = runner.get("latest_full_runner_attempt", {}).get("focused_followup", {})
     if f08_followup and f08_followup.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
@@ -876,9 +885,14 @@ def main() -> None:
         f"- Platform build toolchains: Windows: {runner.get('toolchain', {}).get('windows_build', 'not recorded').rstrip().rstrip('.')}; Android: {runner.get('toolchain', {}).get('android_gradle', 'not recorded').rstrip().rstrip('.')}.",
         f"- Source revision: LibZoo baseline `{inv['baseline']['libzoo_commit']}`; local LibZoo overlay `{runner.get('libzoo_local_commit', 'not recorded')}`; Pascal source hashes in the manifest; tested local root revision: `{runner.get('root_revision', 'not yet recorded')}`; published GitHub mirror: {published_revision_display}.",
         f"- Last completed full Pascal suite exit code: {runner.get('pascal_exit_code', 'not recorded')}; command recorded: `{runner.get('command', 'not recorded')}`.",
-        f"- Latest full-runner attempt ({runner.get('latest_full_runner_attempt', {}).get('date', 'date not recorded')}): {runner.get('latest_full_runner_attempt', {}).get('status', 'not recorded')}; {runner.get('latest_full_runner_attempt', {}).get('observed_failure') or 'no failure reported'}.",
+        f"- Recorded clean-stage runner checkpoint ({runner.get('latest_full_runner_attempt', {}).get('date', 'date not recorded')}): {runner.get('latest_full_runner_attempt', {}).get('status', 'not recorded')}; {runner.get('latest_full_runner_attempt', {}).get('observed_failure') or 'no failure reported'}. Its historical clean-run record is retained separately from the later regression rerun.",
         f"- Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).",
     ])
+    regression_attempt = runner.get("latest_regression_runner_attempt", {})
+    if regression_attempt:
+        lines.append(
+            f"- Latest compatibility regression rerun ({regression_attempt.get('date', 'date not recorded')}): {regression_attempt.get('direct_pascal_sessions_passed', 'not recorded')} direct Pascal sessions, {regression_attempt.get('configured_differentials_passed', 'not recorded')}/{regression_attempt.get('configured_differentials_passed', 0) + regression_attempt.get('configured_differentials_failed', 0)} comparisons, runtime exit {regression_attempt.get('runtime_compatibility_exit_code', 'not recorded')}, and {regression_attempt.get('integrated_fixtures_completed', 'not recorded')}/10 existing integrated fixtures. This reused existing staging directories and does not satisfy the E2-11 fresh-staging final gate. Source `{regression_attempt.get('source_revision', 'not recorded')}` (tree `{regression_attempt.get('source_tree_sha', 'not recorded')}`); published checkpoint [`{regression_attempt.get('published_revision', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{regression_attempt.get('published_revision', 'not recorded')})."
+        )
     full_attempt = runner.get("latest_full_runner_attempt", {})
     output_diagnostic = full_attempt.get("post_fix_output_manifest_diagnostic", {})
     if output_diagnostic:
@@ -903,6 +917,16 @@ def main() -> None:
                 f"- Direct compiled-Pascal sessions: {neighbor_routes.get('direct_pascal_sessions_passed', 'not recorded')}/{neighbor_routes.get('direct_pascal_sessions', 'not recorded')}; direct differential comparisons: {neighbor_routes.get('differential_comparisons_passed', 'not recorded')}/{neighbor_routes.get('direct_differential_comparisons', 'not recorded')}; production state fields: {neighbor_routes.get('production_fields_matched', 'not recorded')}/{neighbor_routes.get('production_fields_total', 'not recorded')} (four neighbors plus dirty flag). The pinned oracle record also verifies the controlled board count, current board, selector steps, and expected titles. Runtime compatibility suite exit: {neighbor_routes.get('runtime_suite_exit_code', 'not recorded')}.",
                 f"- Result: `{neighbor_routes.get('oracle_result', 'not recorded')}`. Evidence class D/DP/S plus a production-only runtime regression run; no acceptance-case, integrated-fixture, clean-suite, or blocker-closure credit. E2-09-AC002 remains partial.",
                 f"- Evidence: [`{neighbor_routes.get('evidence', 'evidence path not recorded')}`]({neighbor_routes.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-neighbor-routes.md')}).",
+            ])
+        title_route = editor_board_info.get("title_route", {})
+        if title_route:
+            lines.extend([
+                "",
+                "### Supplemental E2-09 board-title short-string differential",
+                "",
+                f"- Direct compiled-Pascal output repeated identically in {title_route.get('direct_pascal_sessions_passed', 'not recorded')}/{title_route.get('direct_pascal_sessions', 'not recorded')} fresh DOSBox-X sessions; {title_route.get('differential_comparisons_passed', 'not recorded')}/{title_route.get('direct_differential_comparisons', 'not recorded')} production comparison matched {title_route.get('fields_matched', 'not recorded')}/{title_route.get('fields_total', 'not recorded')} short-string and preserved board/dirty fields. The Pascal short-string length and all 50 payload bytes are compared, including the stale tail. Runtime suite exit: {title_route.get('runtime_suite_exit_code', 'not recorded')}; full Pascal runner exit: {title_route.get('full_runner_exit_code', 'not recorded')}.",
+                f"- Result: `{title_route.get('pascal_result', 'not recorded')}`. The direct capture pins 62 values; 60 are compared with production, and two assert the input step and dialog title. The test-only redraw interception and all input/output hooks are listed in the evidence. E2-09-AC002 remains partial; no acceptance, new integrated-fixture, or blocker closure credit.",
+                f"- Evidence: [`{title_route.get('evidence', 'evidence path not recorded')}`]({title_route.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-title-mutation.md')}).",
             ])
     editor_stat_board = runner.get("e2_09_editor_stat_board", {})
     if editor_stat_board:
