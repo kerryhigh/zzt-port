@@ -8101,7 +8101,7 @@
       "unexplained_mismatches": 0,
       "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
       "source_revision": "656275549f68e802cea5afd7803cd26cab7aa64a",
-      "worktree_changes_included_in_checkpoint": true,
+      "worktree_changes_included_in_checkpoint": false,
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename, accepted-empty value, and Escape only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
       "toolchain": {
@@ -24814,7 +24814,7 @@
         "unexplained_mismatches": 0,
         "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
         "source_revision": "656275549f68e802cea5afd7803cd26cab7aa64a",
-        "worktree_changes_included_in_checkpoint": true,
+        "worktree_changes_included_in_checkpoint": false,
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
         "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename, accepted-empty value, and Escape only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
         "toolchain": {
@@ -25899,7 +25899,7 @@
         "acceptance_case": "E2-03-AC001",
         "acceptance_case_status": "partial",
         "clean_suite_credit": false,
-        "worktree_changes_included_in_checkpoint": true,
+        "worktree_changes_included_in_checkpoint": false,
         "release_blocker_closed": false,
         "blocker": "E2-03",
         "related_acceptance_cases": [
@@ -31554,7 +31554,7 @@
       "unexplained_mismatches": 0,
       "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
       "source_revision": "656275549f68e802cea5afd7803cd26cab7aa64a",
-      "worktree_changes_included_in_checkpoint": true,
+      "worktree_changes_included_in_checkpoint": false,
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename, accepted-empty value, and Escape only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
       "toolchain": {
@@ -33405,7 +33405,7 @@
       "unexplained_mismatches": 0,
       "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
       "source_revision": "656275549f68e802cea5afd7803cd26cab7aa64a",
-      "worktree_changes_included_in_checkpoint": true,
+      "worktree_changes_included_in_checkpoint": false,
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename, accepted-empty value, and Escape only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
       "toolchain": {
