@@ -183,6 +183,20 @@ begin
 	RunTransporterCase(11, 1, true, 1, false);
 	RunTransporterCase(12, 1, false, 0, true);
 
+	ResetCase(false, false);
+	Board.StatCount := 1;
+	Board.Stats[1] := StatTemplateDefault;
+	Board.Stats[1].X := 12;
+	Board.Stats[1].Y := 10;
+	Board.Stats[1].Under.Element := E_EMPTY;
+	Board.Stats[1].Under.Color := $70;
+	Board.Tiles[12][10].Element := E_BULLET;
+	Board.Tiles[12][10].Color := ElementDefs[E_BULLET].Color;
+	deltaX := 1;
+	deltaY := 0;
+	ElementDefs[E_BOULDER].TouchProc(11, 10, 0, deltaX, deltaY);
+	PrintCase(13);
+
 	Close(output);
 	WorldUnload;
 	Dispose(IoTmpBuf);

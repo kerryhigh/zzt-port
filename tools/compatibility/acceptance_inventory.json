@@ -29797,9 +29797,17 @@
         "routine": "ElementPushablePush",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:907",
         "source_text": "if not ElementDefs[Board.Tiles[x + deltaX][y + deltaY].Element].Walkable",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/PUSHTCH.PAS::case 13 active E_BULLET stat, Board.StatCount=1, under-tile restore",
+          "tools/pascal-compat/PUSHTCH.EXPECTED (13 pinned direct Pascal rows)",
+          "tools/pascal-compat/compare-pushable-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/compatibility/evidence/2026-12-04-e2-04-pushable-destructible-stat-differential.md",
+          "tools/compatibility/evidence/2026-12-04-e2-04-pushable-destructible-stat-differential.out"
+        ],
+        "verification_result": "Direct compiled-Pascal and production differential: the active Bullet case 13 takes the true destructible-stat route and matches downstream DamageStat/RemoveStat, under-tile restoration, Boulder movement, sound, and writes. Open walkable routes exercise the false outcome. Two focused runs matched 13/13 routes and 806/806 fields; the shared runtime suite passed 2/2. Other destructible targets and broader stat layouts remain partial."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0914",
