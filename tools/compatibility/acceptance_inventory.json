@@ -1286,7 +1286,8 @@
         "tools/runtime-compat/oop_movement.c::test_video_write",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
-        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick"
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings"
       ],
       "test_fixture": [
         "tools/pascal-compat/DOORPRB.PAS",
@@ -1377,7 +1378,15 @@
         "tools/pascal-compat/verify.ps1::DrawSurroundingsPhaseTwoOnly",
         "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md",
         "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.out",
-        "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable-cells.out"
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable-cells.out",
+        "tools/pascal-compat/DRAWPH2F.PAS::DrawPlayerSurroundings(30,12,2)",
+        "tools/pascal-compat/compare-draw-phase2-nonbreakable.js",
+        "tools/runtime-compat/oop_movement.c::run_draw_phase2_nonbreakable_check",
+        "tools/runtime-compat/verify.ps1::run_draw_phase2_nonbreakable_check",
+        "tools/pascal-compat/verify.ps1::DrawSurroundingsPhaseTwoNonBreakableOnly",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.out",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable-cells.out"
       ],
       "oracle_output": {
         "door_messages": {
@@ -1939,7 +1948,7 @@
           "unresolved_scope": "Other DrawPlayerSurroundings branches/phases, text-bearing targets, board edges, integrated gameplay callers, and authentic shipped ZZT.EXE remain unverified; no E2-10 fixture or clean-suite credit."
         }
       },
-      "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added. Focused direct compiled-Pascal/production Centipede capture also matches 11/11 tick cases (440/440 callback state fields), all 36 ordered VideoWriteText events (180/180 tuple fields), and all 11 per-case event counts; the checked-in CENTIP-TICK.EXPECTED pin matches. This supports AC003 only partially: other callbacks and the authentic shipped-binary check remain open. Supplemental Conveyor callback evidence: 7/7 direct compiled-Pascal routes, 1,015/1,015 captured output fields, and 53/53 ordered draw writes match production; the 11 callback branch-site outcomes are source-mapped. AC003 remains partial because RNG, sound, broader callback contexts, integrated interaction, and authentic shipped ZZT.EXE coverage remain open. Supplemental Duplicator/Pusher focused differential now matches 12/12 routes and 732/732 fields, including separate StepX and StepY predecessor mismatches; this remains callback-only evidence and adds no integrated gameplay credit. Supplemental D/DP field comparison: case 16 captures tile element/color, player state, stat state, sound bytes, and ordered video writes for the Breakable target route; the two focused runs match all 1,008 fields. The wider callback-state inventory and shipped-binary check remain open.",
+      "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added. Focused direct compiled-Pascal/production Centipede capture also matches 11/11 tick cases (440/440 callback state fields), all 36 ordered VideoWriteText events (180/180 tuple fields), and all 11 per-case event counts; the checked-in CENTIP-TICK.EXPECTED pin matches. This supports AC003 only partially: other callbacks and the authentic shipped-binary check remain open. Supplemental Conveyor callback evidence: 7/7 direct compiled-Pascal routes, 1,015/1,015 captured output fields, and 53/53 ordered draw writes match production; the 11 callback branch-site outcomes are source-mapped. AC003 remains partial because RNG, sound, broader callback contexts, integrated interaction, and authentic shipped ZZT.EXE coverage remain open. Supplemental Duplicator/Pusher focused differential now matches 12/12 routes and 732/732 fields, including separate StepX and StepY predecessor mismatches; this remains callback-only evidence and adds no integrated gameplay credit. Supplemental D/DP field comparison: case 16 captures tile element/color, player state, stat state, sound bytes, and ordered video writes for the Breakable target route; the two focused runs match all 1,008 fields. The wider callback-state inventory and shipped-binary check remain open. Supplemental phase-two false-route D/DP evidence for a Solid target matches 2/2 direct compiled-Pascal sessions and 2/2 shared-production comparisons: 21/21 observable fields, zero Random calls, and 247/247 ordered cell writes (988/988 event fields) in each comparison. Both Pascal captures repeat byte-for-byte and the focused runtime suite passed 2/2. This remains callback-only evidence with no integrated replay or blocker-closure credit.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2227,6 +2236,31 @@
         "integrated_fixture_credit": 0,
         "release_blocker_closed": false,
         "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md"
+      },
+      "supplemental_draw_phase2_nonbreakable": {
+        "date": "2026-12-05",
+        "branch_site": "E2-04-BR-ELEMENTS-1294",
+        "route": "phase2-nonbreakable false outcome (Solid target)",
+        "evidence_class": "D+DP+P+S",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "observable_state_fields_matched": 21,
+        "observable_state_fields_total": 21,
+        "inactive_sound_fields_excluded": 9,
+        "ordered_cell_events_matched": 247,
+        "ordered_cell_events_total": 247,
+        "ordered_cell_event_fields_matched": 988,
+        "ordered_cell_event_fields_total": 988,
+        "random_calls": 0,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "integrated_fixture_credit": 0,
+        "release_blocker_closed": false,
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.md"
       }
     },
     {
@@ -33235,9 +33269,17 @@
           "tools/pascal-compat/compare-draw-phase2-breakable.js",
           "tools/runtime-compat/oop_movement.c::run_draw_phase2_breakable_check",
           "tools/pascal-compat/verify.ps1::DrawSurroundingsPhaseTwoOnly",
-          "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md"
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md",
+          "tools/pascal-compat/DRAWPH2F.PAS::DrawPlayerSurroundings(30,12,2)",
+          "tools/pascal-compat/compare-draw-phase2-nonbreakable.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_phase2_nonbreakable_check",
+          "tools/runtime-compat/verify.ps1::run_draw_phase2_nonbreakable_check",
+          "tools/pascal-compat/verify.ps1::DrawSurroundingsPhaseTwoNonBreakableOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.md",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.out",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable-cells.out"
         ],
-        "verification_result": "Partial. Existing phase-1 source mapping remains supported by the seven direct-Pascal D/DP cases (77/77 RNG fields and 1,736/1,736 ordered cell writes). Supplemental direct compiled-Pascal/production coverage now verifies the phase-2 true Breakable branch: 1/1 route, 21/21 observable state fields, no Random calls, and 247/247 ordered cell writes (988/988 fields). The false outcome for non-Breakable cells, other bounds, broader callback interactions, integrated callers, and authentic shipped ZZT.EXE comparison remain open. E2-04-AC003 remains partial.",
+        "verification_result": "Partial. Existing phase-1 source mapping remains supported by the seven direct-Pascal D/DP cases (77/77 RNG fields and 1,736/1,736 ordered cell writes). Supplemental direct compiled-Pascal/production coverage now verifies the phase-2 true Breakable branch: 1/1 route, 21/21 observable state fields, no Random calls, and 247/247 ordered cell writes (988/988 fields). A supplemental phase-two false outcome with a Solid target now has direct D/DP evidence: 2/2 sessions and comparisons, 21/21 observable fields and 247/247 ordered writes per run, with zero Random calls. Other bounds, broader callback interactions, integrated callers, and authentic shipped ZZT.EXE comparison remain open. E2-04-AC003 remains partial.",
         "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md",
         "last_evidence_date": "2026-12-05",
         "oracle_probe": "tools/pascal-compat/DRAWPH2.PAS::DrawPlayerSurroundings(30,12,2)",
@@ -33264,7 +33306,19 @@
           },
           "parent_branch": "E2-04-BR-ELEMENTS-1278",
           "bomb_phase": 1,
-          "mapping_basis": "S: phase 1 takes the then arm; the outer else containing this Breakable test is not reached."
+          "mapping_basis": "S: phase 1 takes the then arm; the outer else containing this Breakable test is not reached.",
+          "phase_two": {
+            "bomb_phase": 2,
+            "source_branch": "if Element = E_BREAKABLE then",
+            "true_route_names": [
+              "phase2-breakable"
+            ],
+            "false_route_names": [
+              "phase2-nonbreakable"
+            ],
+            "not_reached_route_names": [],
+            "mapping_basis": "D+DP: separate fixed-state direct compiled-Pascal and shared-production routes exercise both phase-two outcomes; source condition is ELEMENTS.PAS:1294. The legacy top-level phase-1 mapping remains unchanged."
+          }
         },
         "oracle_output": {
           "files": [
@@ -33331,6 +33385,46 @@
               "sha256": "814E81B7BB8F996E83247F5DEC5B359C2FD8811FDD16ED7EBD3651875CB85D92"
             },
             "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md",
+            "acceptance_id_added": false,
+            "integrated_fixture_credit": 0,
+            "blocker_closure_credit": 0
+          },
+          {
+            "route_name": "phase2-nonbreakable",
+            "bomb_phase": 2,
+            "branch_outcome": "false",
+            "source_branch": "if Element = E_BREAKABLE then",
+            "direct_pascal_probe": "tools/pascal-compat/DRAWPH2F.PAS::DrawPlayerSurroundings(30,12,2)",
+            "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings, exercised by tools/runtime-compat/oop_movement.c::run_draw_phase2_nonbreakable_check",
+            "evidence_class": "D+DP+P+S",
+            "direct_pascal_sessions": "2/2 passed; captures repeated byte-for-byte",
+            "differential_comparisons": "2/2 passed",
+            "observable_state_fields": "21/21 per run",
+            "inactive_sound_fields_excluded": 9,
+            "random_calls": 0,
+            "ordered_cell_events": "247/247 per run",
+            "ordered_cell_event_fields": "988/988 per run",
+            "runtime_suite": "2/2 focused executions exited 0",
+            "oracle_outputs": [
+              {
+                "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.out",
+                "bytes": 88,
+                "sha256": "61AD8360A8C6D6439A75855476987902EBF85855A3A4362C60D4BBCB3D9043F7",
+                "git_blob_sha": "120175409609cbc965a5d3ec519c78cb25ada6bd"
+              },
+              {
+                "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable-cells.out",
+                "bytes": 3128,
+                "sha256": "B0D09693D0967085DA8B4761B5EE4E1233D5E5A24FFA9C51E043706FEF4FDC01",
+                "git_blob_sha": "bb7c17cc63f5914bda4601eab3d160cede4ca1e2"
+              }
+            ],
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 283168,
+              "sha256": "BC505CC240CCFFD5B005FCED4FB815CFD11DB2381F93CFEC41CDF7DF047E943D"
+            },
+            "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.md",
             "acceptance_id_added": false,
             "integrated_fixture_credit": 0,
             "blocker_closure_credit": 0
