@@ -211,5 +211,10 @@ begin
 		EditorSaveProbeSaveCalls, ' ', EditorSaveProbeWorldSaveCalls, ' ',
 		World.Info.Health, ' ', Board.Stats[0].X, ' ', Board.Stats[0].Y, ' ',
 		EditorSaveProbeInputCalls, ' ', Ord(GamePlayExitRequested));
+	WriteLn(keyboardOutput, 'PLAYER-KEYBOARD-STATE ',
+		World.Info.CurrentBoard, ' ', World.BoardCount, ' ', Ord(GamePaused), ' ',
+		Board.Stats[0].Cycle, ' ', World.Info.Score, ' ', World.Info.Ammo, ' ',
+		World.Info.Gems, ' ', World.Info.Torches, ' ', World.Info.TorchTicks, ' ',
+		World.Info.EnergizerTicks);
 	Close(keyboardOutput);
 end.

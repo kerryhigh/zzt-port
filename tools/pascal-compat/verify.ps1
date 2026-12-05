@@ -1487,7 +1487,11 @@ end;
                 throw "Unexpected original GamePlayLoop in-game S-key route output: $playerTickText"
             }
             $keyboardRouteText = [IO.File]::ReadAllText($playerTickKeyboardOutputPath) -replace "`r`n", "`n"
-            $expectedKeyboardRouteText = "PLAYER-KEYBOARD PLS ORIGINAL 1 1 1 100 30 12 8 1`n"
+            $expectedKeyboardRouteText = @(
+                'PLAYER-KEYBOARD PLS ORIGINAL 1 1 1 100 30 12 8 1',
+                'PLAYER-KEYBOARD-STATE 0 1 0 1 0 0 0 0 0 0'
+            ) -join "`n"
+            $expectedKeyboardRouteText += "`n"
             if ($keyboardRouteText -cne $expectedKeyboardRouteText) {
                 throw "Unexpected original typed-key GamePlayLoop save output: $keyboardRouteText"
             }
@@ -1637,6 +1641,7 @@ end;
         $script:editorGameSaveOutput = $finalSavedGamePath
         $script:playerTickGameSaveOutput = Join-Path $stageRoot 'EDSTICK.SAV'
         $script:e2_03PlayerSaveInputOutput = $finalPlayerTickKeyboardSavePath
+        $script:e2_03PlayerSaveStateOutput = $finalPlayerTickKeyboardOutputPath
         return (Join-Path $stageRoot 'EDSAVE.OUT')
     } finally {
         [IO.File]::WriteAllText($stagedEditorPath, $editorOriginal, [Text.UTF8Encoding]::new($false))
@@ -2516,7 +2521,9 @@ if ($EditorBoardNameOnly) {
 if ($EditorSaveChangedOnly) {
     $saveChangedOutput = Invoke-EditorSaveChangedProbe
     $previousPlayerSaveFixture = [Environment]::GetEnvironmentVariable('ZZT_E2_03_PLAYER_SAVE_FIXTURE', 'Process')
+    $previousPlayerSaveStateFixture = [Environment]::GetEnvironmentVariable('ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE', 'Process')
     $env:ZZT_E2_03_PLAYER_SAVE_FIXTURE = $script:e2_03PlayerSaveInputOutput
+    $env:ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE = $script:e2_03PlayerSaveStateOutput
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
@@ -2542,6 +2549,11 @@ if ($EditorSaveChangedOnly) {
             Remove-Item Env:ZZT_E2_03_PLAYER_SAVE_FIXTURE -ErrorAction SilentlyContinue
         } else {
             $env:ZZT_E2_03_PLAYER_SAVE_FIXTURE = $previousPlayerSaveFixture
+        }
+        if ($null -eq $previousPlayerSaveStateFixture) {
+            Remove-Item Env:ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE -ErrorAction SilentlyContinue
+        } else {
+            $env:ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE = $previousPlayerSaveStateFixture
         }
     }
     Write-Host "Focused direct-Pascal EditorAskSaveChanged output: $saveChangedOutput"

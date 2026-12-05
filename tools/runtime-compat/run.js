@@ -823,7 +823,7 @@ function pascalSoundParse(input) {
   console.log('Integrated gameplay replay: paused start, queued movement, boulder push, live #GIVE/#IDLE object, and six deterministic cycles produce a complete production-state snapshot');
   const playerSaveActionResult = integratedInstance.exports.run_integrated_player_save_action_checks();
   const playerSaveActionPointer = integratedInstance.exports.integrated_player_save_action_output_ptr() >>> 0;
-  const playerSaveActionTrace = new Int32Array(integratedInstance.exports.memory.buffer, playerSaveActionPointer, 4 * 18);
+  const playerSaveActionTrace = new Int32Array(integratedInstance.exports.memory.buffer, playerSaveActionPointer, 4 * 32);
   if (playerSaveActionResult !== 0) {
     throw new Error(`Integrated PlayerTick/UI S-save route returned ${playerSaveActionResult}; trace=${Array.from(playerSaveActionTrace).join(' ')}`);
   }
@@ -842,6 +842,30 @@ function pascalSoundParse(input) {
       throw new Error(`E2-03 direct Pascal/integrated production keyboard save mismatch at byte ${at}; lengths ${expectedPlayerSave.length}/${actualPlayerSave.length}; Pascal=${expectedPlayerSave.subarray(start, end).toString('hex')}; production=${actualPlayerSave.subarray(start, end).toString('hex')}`);
     }
     console.log(`E2-03 same-tape compiled-Pascal/production .SAV differential passed: ${expectedPlayerSave.length}/${actualPlayerSave.length} bytes (S → PLY → Left → S → Enter)`);
+  }
+  const pascalPlayerSaveStatePath = process.env.ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE;
+  if (pascalPlayerSaveStatePath) {
+    const tokens = fs.readFileSync(pascalPlayerSaveStatePath, 'utf8').trim().split(/\s+/);
+    if (tokens.length !== 22 || tokens[0] !== 'PLAYER-KEYBOARD' || tokens[11] !== 'PLAYER-KEYBOARD-STATE') {
+      throw new Error(`E2-03 Pascal save-return state fixture has ${tokens.length} tokens or an unexpected layout`);
+    }
+    if (tokens[1] !== 'PLS' || tokens[2] !== 'ORIGINAL') {
+      throw new Error(`E2-03 Pascal save-return names differ from expected PLS/ORIGINAL: ${tokens[1]} / ${tokens[2]}`);
+    }
+    const expected = [3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+      .map(index => Number(tokens[index]));
+    const row = 3 * 32;
+    const actual = [row + 18, row + 10, row + 11, row + 19, row + 20, row + 21,
+      row + 22, row + 23, row + 24, row + 25, row + 26, row + 27, row + 28,
+      row + 29, row + 30, row + 31].map(index => playerSaveActionTrace[index]);
+    const labels = ['IsSave', 'save/open count', 'WorldSave/close count', 'health', 'player X', 'player Y',
+      'current board', 'board count', 'paused', 'player cycle', 'score', 'ammo', 'gems',
+      'torches', 'torch ticks', 'energizer ticks'];
+    const mismatch = expected.findIndex((value, index) => !Number.isInteger(value) || value !== actual[index]);
+    if (mismatch !== -1) {
+      throw new Error(`E2-03 Pascal/production save-return state first diverged at ${labels[mismatch]}: Pascal=${expected[mismatch]}, production=${actual[mismatch]}; tape S → PLY → Left → S → Enter`);
+    }
+    console.log(`E2-03 same-tape Pascal/production save-return state matched ${labels.length}/${labels.length} defined fields; quit-only Q suffix and input polling counts remain outside this comparison`);
   }
   const actualBoardEdgeResult = integratedInstance.exports.run_integrated_board_edge_actual_transition_checks();
   if (actualBoardEdgeResult !== 0) {

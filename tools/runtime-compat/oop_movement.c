@@ -981,7 +981,7 @@ void zoo_sound_queue(zoo_sound_state *sound, int16_t priority, const uint8_t *da
 static zoo_ui_state integrated_player_save_ui;
 static zoo_io_driver integrated_player_save_io;
 static uint8_t integrated_player_save_bytes[65536];
-static int32_t integrated_player_save_action_output[4 * 18];
+static int32_t integrated_player_save_action_output[4 * 32];
 static char integrated_player_save_filename[ZOO_PATH_MAX + 1];
 static size_t integrated_player_save_byte_count;
 static int integrated_player_save_open_count;
@@ -1053,7 +1053,7 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	static const char edited_save_name[] = "PLS";
 	const char *expected_save_name = edit ? edited_save_name : save_name;
 	zoo_tick_retval first_result, action_result, prompt_result, final_result;
-	int32_t *row = integrated_player_save_action_output + case_index * 18;
+	int32_t *row = integrated_player_save_action_output + case_index * 32;
 	int key_index;
 	int expected_saves = (!escape && !empty) ? 1 : 0;
 	int expected_name = (!escape && !empty) ? 1 : 0;
@@ -1175,6 +1175,20 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	row[15] = state.input.key_pressed;
 	row[16] = state.input.key_buffer_count;
 	row[17] = state.current_tick;
+	row[18] = state.world.info.is_save ? 1 : 0;
+	row[19] = state.world.info.health;
+	row[20] = state.board.stats[0].x;
+	row[21] = state.board.stats[0].y;
+	row[22] = state.world.info.current_board;
+	row[23] = state.world.board_count;
+	row[24] = state.game_paused ? 1 : 0;
+	row[25] = state.board.stats[0].cycle;
+	row[26] = state.world.info.score;
+	row[27] = state.world.info.ammo;
+	row[28] = state.world.info.gems;
+	row[29] = state.world.info.torches;
+	row[30] = state.world.info.torch_ticks;
+	row[31] = state.world.info.energizer_ticks;
 	if (final_result != RETURN_NEXT_CYCLE || integrated_player_save_open_count != expected_saves
 		|| integrated_player_save_close_count != expected_saves
 		|| (expected_saves && (integrated_player_save_byte_count <= 514
