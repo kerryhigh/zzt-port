@@ -3,12 +3,12 @@
 Date: 2026-12-05  
 Blocker: E2-05  
 Acceptance context: E2-05-AC002 (remains partial)  
-Frozen branch row: `E2-05-BR-OOP-0578` (`OOP.PAS:578`)  
+Frozen branch rows: `E2-05-BR-OOP-0578` (`OOP.PAS:578`) and `E2-05-BR-OOP-0581` (`OOP.PAS:581`)  
 Evidence class: D + DP + P, with the branch source mapping retained as S
 
 ## Scope
 
-The original `OopExecute` directional-entry path checks whether the adjacent tile is non-walkable and, if so, calls `ElementPushablePush` before deciding whether the object can move. Existing `OOPENT.PAS` cases exercised only an Empty, walkable destination, so they did not execute this nested push branch.
+The original `OopExecute` directional-entry path checks whether the adjacent tile is non-walkable and, if so, calls `ElementPushablePush` before deciding whether the object can move. Existing `OOPENT.PAS` cases exercised only an Empty, walkable destination, so they did not execute this nested push branch or the false outcome of the post-push walkability check at `OOP.PAS:581`.
 
 The focused `OOPBENT.PAS` probe directly invokes the unmodified reconstructed Pascal `OopExecute` for four fixed East-entry cases:
 
@@ -21,7 +21,7 @@ Each case captures 25 values: instruction cursor, stat count, object position/cy
 
 ## Results
 
-The two open cases both move the Boulder from x=11 to x=12 and move the object from x=10 to x=11; both cursors finish at 6. With Solid blocking the push, the board and stats stay in place. The slash form rewinds its cursor to 0 for retry, while the question form finishes at cursor 6.
+The two open cases both move the Boulder from x=11 to x=12 and move the object from x=10 to x=11; both cursors finish at 6. The post-push destination is walkable and the object moves. With Solid blocking the push, the post-push destination remains non-walkable, so the object does not move. The slash form rewinds its cursor to 0 for retry, while the question form finishes at cursor 6.
 
 Two direct Turbo Pascal 5.5 sessions were run. Two successful direct-Pascal/production comparisons matched 4/4 routes and 100/100 captured fields. The complete runtime compatibility suite passed twice (exit 0), and the source-inventory audit remained at 55 frozen acceptance cases. There are zero Pascal/production field mismatches.
 
@@ -45,4 +45,4 @@ Reference source: `OOP.PAS` SHA-256 `D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55
 
 ## Limit
 
-This supplements evidence for the existing `E2-05-BR-OOP-0578` row; it adds no acceptance ID, changes no denominator, earns no E2-10 fixture or clean-suite credit, and does not close E2-05-AC002 or E2-05. It covers East slash/question entry with a Boulder and Solid. Other entry directions and further push-chain/transport behavior remain governed by their existing inventory rows and evidence.
+This supplements evidence for the existing `E2-05-BR-OOP-0578` and `E2-05-BR-OOP-0581` rows; it adds no acceptance ID, changes no denominator, earns no E2-10 fixture or clean-suite credit, and does not close E2-05-AC002 or E2-05. It covers East slash/question entry with a Boulder and Solid. Other entry directions and further push-chain/transport behavior remain governed by their existing inventory rows and evidence.

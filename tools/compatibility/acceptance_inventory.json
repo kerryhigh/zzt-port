@@ -40066,11 +40066,15 @@
         "evidence_class": "S+D+DP",
         "test_fixture": [
           "tools/pascal-compat/OOPENT.PAS",
-          "tools/pascal-compat/compare-oop-script-entry.js"
+          "tools/pascal-compat/compare-oop-script-entry.js",
+          "tools/pascal-compat/OOPBENT.PAS",
+          "tools/pascal-compat/compare-oop-entry-push.js"
         ],
-        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: The walkable destination route moves the object from (10,10) to (11,10). See tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "verification_result": "The existing OOPENT cases directly compare the true walkable-entry result. The supplemental OOPBENT cases directly verify the condition after the OOP.PAS:578 push attempt: the open Boulder becomes a walkable destination and the object moves; a Solid-blocked Boulder remains non-walkable and the object stays. Two compiled Turbo Pascal sessions and two successful production comparisons match 4/4 routes and 100/100 tile/stat/cursor fields. The initial comparator sanity assertion expected Solid ID 26 instead of original ID 21; after correcting it, the same snapshot and a repeated focused run passed with no Pascal/production field mismatch. See tools/compatibility/evidence/2026-12-05-e2-05-oop-entry-push.md. E2-05-AC002 remains partial; no new acceptance case or blocker closure.",
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_push",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move"
         ],
         "oracle_output": [
           {
@@ -40080,6 +40084,14 @@
             "retained_in_repository": true,
             "case_subset": "five direct OopExecute cases; object header, slash/question direction, trailing text, and empty command",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-script-entry-differential.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-05-e2-05-oop-entry-push.out",
+            "size_bytes": 262,
+            "sha256": "E170942F84E8D2CC0C3A060E3614CB54C87E47FBD07EF9A0480BC48DB0BF6E52",
+            "retained_in_repository": true,
+            "case_subset": "four direct OopExecute slash/question East-entry cases; walkability true after open Boulder push and false with Solid-blocked push",
+            "evidence_note": "tools/compatibility/evidence/2026-12-05-e2-05-oop-entry-push.md"
           }
         ],
         "production_capture": [
@@ -40088,14 +40100,21 @@
             "size_bytes": 69762,
             "sha256": "6150ff6e2d5e9e2d5fb48f9fb63d218c628a86b19047776ab2395e864302ca1d",
             "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "size_bytes": 284587,
+            "sha256": "2CC7DD93BFA9D9918CBCE146F5BAFC88A50890AEDD4B5C2CE2C9D0D70FA727F2",
+            "retained_in_repository": false,
+            "capture_source": "tools/runtime-compat/oop_movement.c::run_oop_entry_push_capture_checks"
           }
         ],
         "comparison_result": {
-          "result": "passed_reused_existing_differentials",
+          "result": "passed_direct_pascal_production_differential_for_post_push_walkability",
           "direct_pascal": true,
           "direct_differential": true,
           "source_mapping": true,
-          "route_limit": "The walkable destination route moves the object from (10,10) to (11,10).",
+          "route_limit": "Both post-push walkability outcomes are exercised for East slash/question entry: true after Boulder moves into Empty, false when Solid prevents the push. Other directions and push-chain variants remain outside this focused route.",
           "evidence_groups": [
             {
               "group": "script_entry",
@@ -40107,10 +40126,23 @@
               "scope": "Object-header and empty-command line skips, / versus ? direction dispatch, walkable east movement, cursor rewind when direction text has trailing non-CR bytes, and the CR cursor outcome.",
               "fields_matched": 55,
               "fields_total": 55
+            },
+            {
+              "group": "script_entry_post_push_walkability",
+              "result": "passed_new_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 4,
+              "cases_total": 4,
+              "fields_matched": 100,
+              "fields_total": 100,
+              "runtime_suite_runs": 2,
+              "runtime_suite_runs_passed": 2,
+              "scope": "OOP.PAS:581 is true after a Boulder is pushed into Empty and false when Solid blocks it; captures resulting object/Boulder stats, tiles, under-tiles, and slash/query instruction cursor."
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-entry-push.md"
       },
       {
         "id": "E2-05-BR-OOP-0590",

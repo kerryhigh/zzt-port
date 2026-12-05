@@ -26264,9 +26264,10 @@
         "acceptance_case": "E2-05-AC002",
         "related_acceptance_cases": [
           "E2-05-AC002",
-          "E2-05-BR-OOP-0578"
+          "E2-05-BR-OOP-0578",
+          "E2-05-BR-OOP-0581"
         ],
-        "routine": "OopExecute slash/question directional entry with non-walkable push (OOP.PAS:578)",
+        "routine": "OopExecute directional entry push and post-push walkability (OOP.PAS:578,581)",
         "source_revision": "69142fc34ba0d5e6d51957a9024927eb64fb9bff",
         "source_tree_sha": "9969a118ea6434df27e7855a07b764d3054ef610",
         "worktree_changes_included_in_checkpoint": false,
@@ -26309,7 +26310,7 @@
           "build/runtime-compatibility/oop_movement.wasm": "2CC7DD93BFA9D9918CBCE146F5BAFC88A50890AEDD4B5C2CE2C9D0D70FA727F2"
         },
         "direct_only_interventions": "Two focused verifier invocations compile and run the untouched reconstructed Pascal engine and OOPBENT.PAS under DOSBox-X. Each case initializes a fixed board with an Object and Boulder and invokes OopExecute on slash/question EAST script text. VideoWriteText is a no-op solely to suppress display output. No Pascal gameplay source or expected oracle bytes were changed. Production captures the actual shared zoo_oop_execute, zoo_element_push, and zoo_stat_move path.",
-        "verification_limit": "Verifies OOP.PAS:578 condition-false walkable entry through prior OOPENT evidence and the true nested-push route for East slash/question with open/blocked Boulder. Other directions and additional push-chain variants remain outside this focused result. E2-05-AC002 remains partial; no new acceptance case, E2-10 fixture, clean-suite credit, acceptance closure, or blocker closure.",
+        "verification_limit": "Verifies OOP.PAS:578 condition-false walkable entry through prior OOPENT evidence, plus the true nested-push route and both OOP.PAS:581 walkability outcomes for East slash/question with open/blocked Boulder. Other directions and additional push-chain variants remain outside this focused result. E2-05-AC002 remains partial; no new acceptance case, E2-10 fixture, clean-suite credit, acceptance closure, or blocker closure.",
         "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\tools\\pascal-compat\\verify.ps1 -OopScriptEntryPushOnly -PascalToolchain 'build\\pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (run twice)",
         "runtime_suite_command": "Both focused verifier runs invoked tools/runtime-compat/verify.ps1; each exited 0.",
         "toolchain": {
@@ -26322,7 +26323,7 @@
           "python": "3.13.7"
         },
         "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-entry-push.md",
-        "acceptance_credit": "supplemental evidence for existing E2-05-BR-OOP-0578 only; E2-05-AC002 remains partial; frozen denominator unchanged",
+        "acceptance_credit": "supplemental evidence for existing E2-05-BR-OOP-0578 and E2-05-BR-OOP-0581 only; E2-05-AC002 remains partial; frozen denominator unchanged",
         "published_source_commit": "239e41a1c292aaf5dd4a1d54d2d07602e8901b2a",
         "published_local_source_commit": "69142fc34ba0d5e6d51957a9024927eb64fb9bff",
         "published_source_tree_sha": "9969a118ea6434df27e7855a07b764d3054ef610",
@@ -27717,7 +27718,8 @@
         "acceptance_case": "E2-05-AC002",
         "related_acceptance_cases": [
           "E2-05-AC002",
-          "E2-05-BR-OOP-0578"
+          "E2-05-BR-OOP-0578",
+          "E2-05-BR-OOP-0581"
         ],
         "acceptance_case_status": "partial",
         "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-entry-push.md",
@@ -27732,7 +27734,7 @@
         "published_source_commit": "239e41a1c292aaf5dd4a1d54d2d07602e8901b2a",
         "published_source_parent": "e64a3b57a27a0dbb6d44ecf86d65bdbfaac319a9",
         "published_source_tree_sha": "9969a118ea6434df27e7855a07b764d3054ef610",
-        "summary": "Added direct OopExecute slash/question East-entry cases for OOP.PAS:578. Both open Boulder routes push and move the object; with Solid blocking, slash rewinds while question advances. Two compiled-Pascal sessions and two successful production comparisons match 4/4 cases and 100/100 fields; the runtime suite passes twice. The first comparator attempt had a separate wrong Solid ID assertion (26 instead of 21) after all fields matched; corrected and rerun with no engine mismatch. No new acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure."
+        "summary": "Added direct OopExecute slash/question East-entry cases for OOP.PAS:578 and the post-push walkability branch at OOP.PAS:581. Both open Boulder routes push and move the object; with Solid blocking, slash rewinds while question advances. Two compiled-Pascal sessions and two successful production comparisons match 4/4 cases and 100/100 fields; the runtime suite passes twice. The first comparator attempt had a separate wrong Solid ID assertion (26 instead of 21) after all fields matched; corrected and rerun with no engine mismatch. No new acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure."
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -33555,9 +33557,10 @@
       "acceptance_case": "E2-05-AC002",
       "related_acceptance_cases": [
         "E2-05-AC002",
-        "E2-05-BR-OOP-0578"
+        "E2-05-BR-OOP-0578",
+        "E2-05-BR-OOP-0581"
       ],
-      "routine": "OopExecute slash/question directional entry with non-walkable push (OOP.PAS:578)",
+      "routine": "OopExecute directional entry push and post-push walkability (OOP.PAS:578,581)",
       "source_revision": "69142fc34ba0d5e6d51957a9024927eb64fb9bff",
       "source_tree_sha": "9969a118ea6434df27e7855a07b764d3054ef610",
       "worktree_changes_included_in_checkpoint": false,
@@ -33600,7 +33603,7 @@
         "build/runtime-compatibility/oop_movement.wasm": "2CC7DD93BFA9D9918CBCE146F5BAFC88A50890AEDD4B5C2CE2C9D0D70FA727F2"
       },
       "direct_only_interventions": "Two focused verifier invocations compile and run the untouched reconstructed Pascal engine and OOPBENT.PAS under DOSBox-X. Each case initializes a fixed board with an Object and Boulder and invokes OopExecute on slash/question EAST script text. VideoWriteText is a no-op solely to suppress display output. No Pascal gameplay source or expected oracle bytes were changed. Production captures the actual shared zoo_oop_execute, zoo_element_push, and zoo_stat_move path.",
-      "verification_limit": "Verifies OOP.PAS:578 condition-false walkable entry through prior OOPENT evidence and the true nested-push route for East slash/question with open/blocked Boulder. Other directions and additional push-chain variants remain outside this focused result. E2-05-AC002 remains partial; no new acceptance case, E2-10 fixture, clean-suite credit, acceptance closure, or blocker closure.",
+      "verification_limit": "Verifies OOP.PAS:578 condition-false walkable entry through prior OOPENT evidence, plus the true nested-push route and both OOP.PAS:581 walkability outcomes for East slash/question with open/blocked Boulder. Other directions and additional push-chain variants remain outside this focused result. E2-05-AC002 remains partial; no new acceptance case, E2-10 fixture, clean-suite credit, acceptance closure, or blocker closure.",
       "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\tools\\pascal-compat\\verify.ps1 -OopScriptEntryPushOnly -PascalToolchain 'build\\pascal-compat-verification' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (run twice)",
       "runtime_suite_command": "Both focused verifier runs invoked tools/runtime-compat/verify.ps1; each exited 0.",
       "toolchain": {
@@ -33613,7 +33616,7 @@
         "python": "3.13.7"
       },
       "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-entry-push.md",
-      "acceptance_credit": "supplemental evidence for existing E2-05-BR-OOP-0578 only; E2-05-AC002 remains partial; frozen denominator unchanged",
+      "acceptance_credit": "supplemental evidence for existing E2-05-BR-OOP-0578 and E2-05-BR-OOP-0581 only; E2-05-AC002 remains partial; frozen denominator unchanged",
       "published_source_commit": "239e41a1c292aaf5dd4a1d54d2d07602e8901b2a",
       "published_local_source_commit": "69142fc34ba0d5e6d51957a9024927eb64fb9bff",
       "published_source_tree_sha": "9969a118ea6434df27e7855a07b764d3054ef610",
