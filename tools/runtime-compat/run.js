@@ -881,7 +881,7 @@ function pascalSoundParse(input) {
         throw new Error(`E2-03 Pascal/production ${route.label} first state divergence at ${labels[mismatch]}: Pascal=${expected[mismatch]}, production=${actual[mismatch]}; tape ${tape}`);
       }
     }
-    console.log(`E2-03 same-tape accepted/empty/Escape routes matched ${routes.length}/${routes.length}; ${routes.length * labels.length}/${routes.length * labels.length} selected state fields per comparison; quit-only Q suffix and input polling counts remain outside this comparison`);
+    console.log(`E2-03 same-tape accepted/empty/Escape routes matched ${routes.length}/${routes.length}; ${routes.length * labels.length}/${routes.length * labels.length} selected state fields per replay; quit-only Q suffix and input polling counts remain outside this comparison`);
   }
   const actualBoardEdgeResult = integratedInstance.exports.run_integrated_board_edge_actual_transition_checks();
   if (actualBoardEdgeResult !== 0) {
