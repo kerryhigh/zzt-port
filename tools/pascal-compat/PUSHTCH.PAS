@@ -71,6 +71,7 @@ begin
 	SoundBuffer := '';
 	videoWriteCount := 0;
 	VideoWriteText := CaptureWrite;
+	World.Info.Health := 100;
 end;
 
 procedure PrintCase(caseId: integer);
@@ -78,7 +79,8 @@ var
 	x, j: integer;
 begin
 	Write(output, 'push-touch ', caseId, ' ', deltaX, ' ', deltaY,
-		' ', Board.Stats[0].X, ' ', Board.Stats[0].Y);
+		' ', Board.Stats[0].X, ' ', Board.Stats[0].Y,
+		' ', World.Info.Health);
 	for x := 10 to 14 do
 		Write(output, ' ', Board.Tiles[x][10].Element, ' ', Board.Tiles[x][10].Color);
 	Write(output, ' ', Board.Tiles[11][11].Element, ' ', Board.Tiles[11][11].Color);
@@ -196,6 +198,22 @@ begin
 	deltaY := 0;
 	ElementDefs[E_BOULDER].TouchProc(11, 10, 0, deltaX, deltaY);
 	PrintCase(13);
+
+	ResetCase(false, false);
+	Board.Stats[0].X := 12;
+	Board.Stats[0].Y := 10;
+	Board.Stats[0].Under.Element := E_EMPTY;
+	Board.Stats[0].Under.Color := $70;
+	Board.Tiles[10][10].Element := E_EMPTY;
+	Board.Tiles[10][10].Color := $70;
+	Board.Tiles[12][10].Element := E_PLAYER;
+	Board.Tiles[12][10].Color := ElementDefs[E_PLAYER].Color;
+	Board.Tiles[13][10].Element := E_SOLID;
+	Board.Tiles[13][10].Color := $0F;
+	deltaX := 1;
+	deltaY := 0;
+	ElementDefs[E_BOULDER].TouchProc(11, 10, 0, deltaX, deltaY);
+	PrintCase(14);
 
 	Close(output);
 	WorldUnload;
