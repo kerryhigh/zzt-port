@@ -29,6 +29,7 @@ param(
 	[switch]$ElementDrawOnly,
 	[switch]$DrawSurroundingsStarOnly,
 	[switch]$DrawSurroundingsBreakableOnly,
+	[switch]$DrawSurroundingsPhaseTwoOnly,
 	[switch]$StarTickOnly,
 	[switch]$BlinkWallTickOnly,
 	[switch]$SpinningGunTickOnly,
@@ -246,6 +247,7 @@ $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
 if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
+if ($DrawSurroundingsPhaseTwoOnly) { $stageName = 'pascal-compat-draw-phase2-breakable' }
 if ($OopFlowOnly) { $stageName = 'pascal-compat-oop-flow' }
 if ($OopSendCursorOnly) { $stageName = 'pascal-compat-oop-send-cursor' }
 if ($OopFlagsAliasOnly) { $stageName = 'pascal-compat-oop-flags-alias' }
@@ -693,6 +695,7 @@ $probeFiles = @(
     @{ Source = 'DRAWRNG.PAS'; DosName = 'DRAWRNG.PAS'; Program = 'DRAWRNG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRAWSTAR.PAS'; DosName = 'DRAWSTAR.PAS'; Program = 'DRAWSTAR'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRAWBRK.PAS'; DosName = 'DRAWBRK.PAS'; Program = 'DRAWBRK'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'DRAWPH2.PAS'; DosName = 'DRAWPH2.PAS'; Program = 'DRAWPH2'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'DRUMRNG.PAS'; DosName = 'DRUMRNG.PAS'; Program = 'DRUMRNG'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'REGMSG.PAS'; DosName = 'REGMSG.PAS'; Program = 'REGMSG'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'DRAWPRB.PAS'; DosName = 'DRAWPRB.PAS'; Program = 'DRAWPRB'; CompileFlags = '/B /EBIN /ISRC /USRC' },
@@ -3729,6 +3732,41 @@ if ($DrawSurroundingsBreakableOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused DrawPlayerSurroundings Breakable direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($DrawSurroundingsPhaseTwoOnly) {
+	Write-Host 'Compiling the reconstructed Pascal engine units for the DrawPlayerSurroundings phase-two Breakable probe.'
+	Invoke-DosboxSession 'DRAWPH2-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal phase-two Breakable probe.'
+	Invoke-DosboxSession 'DRAWPH2-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN DRAWPH2.PAS > DRAWPH2.LOG',
+		'BIN\DRAWPH2.EXE'
+	) '5000'
+	$phase2Output = Join-Path $stageRoot 'DRAWPH2.OUT'
+	$phase2CellOutput = Join-Path $stageRoot 'DRW2CEL.OUT'
+	if (-not (Test-Path -LiteralPath $phase2Output -PathType Leaf) -or
+		-not (Test-Path -LiteralPath $phase2CellOutput -PathType Leaf)) {
+		throw "Focused DrawPlayerSurroundings phase-two Breakable probe did not write both output files. See $stageRoot\DRAWPH2-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-draw-phase2-breakable.js' `
+			$phase2Output `
+			$phase2CellOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings phase-two Breakable comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused DrawPlayerSurroundings phase-two Breakable direct Pascal and D/DP comparison passed.'
 	return
 }
 
@@ -8857,6 +8895,11 @@ try {
         (Join-Path $stageRoot 'DRWBCEL.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings Breakable comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-draw-phase2-breakable.js' `
+        (Join-Path $stageRoot 'DRAWPH2.OUT') `
+        (Join-Path $stageRoot 'DRW2CEL.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings phase-two Breakable comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-drum-table.js' `
         (Join-Path $stageRoot 'DRUMRNG.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\sound_tick.wasm')
