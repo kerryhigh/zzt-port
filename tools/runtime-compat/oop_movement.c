@@ -21,6 +21,7 @@ static int board_close_oom_test_fail_next_malloc;
 static int board_close_oom_test_malloc_calls;
 static size_t board_close_oom_test_last_malloc_size;
 static int16_t oop_put_push_outputs[2 * 71];
+static int16_t oop_entry_push_outputs[4 * 25];
 static zoo_video_driver video;
 static int video_write_count;
 static int sidebar_update_count;
@@ -12665,6 +12666,81 @@ int32_t run_oop_put_push_capture_checks(void) {
 				: 0;
 		}
 		if (output_index != ((case_index + 1) * 71)) return 1;
+	}
+	return 0;
+}
+
+uint32_t oop_entry_push_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_entry_push_outputs;
+}
+
+int32_t run_oop_entry_push_capture_checks(void) {
+	static char scripts[4][32] = {
+		"/EAST\r#END\r",
+		"?EAST\r#END\r",
+		"/EAST\r#END\r",
+		"?EAST\r#END\r"
+	};
+	int case_index;
+	for (case_index = 0; case_index < 4; case_index++) {
+		int16_t position = 0;
+		int output_index = case_index * 25;
+		int x;
+		memset(&state, 0, sizeof(state));
+		for (x = 0; x <= ZOO_BOARD_WIDTH; x++) {
+			state.board.tiles[x][10].element = ZOO_E_EMPTY;
+			state.board.tiles[x][10].color = 0;
+		}
+		state.board.stat_count = 2;
+		state.current_stat_tick = 1;
+		state.board.stats[0] = zoo_stat_template_default;
+		state.board.stats[1] = zoo_stat_template_default;
+		state.board.stats[2] = zoo_stat_template_default;
+		state.board.stats[1].x = 10;
+		state.board.stats[1].y = 10;
+		state.board.stats[1].cycle = 3;
+		state.board.stats[1].under.element = ZOO_E_EMPTY;
+		state.board.stats[1].under.color = 0x70;
+		state.board.stats[1].data = scripts[case_index];
+		state.board.stats[1].data_len = (int16_t) strlen(scripts[case_index]);
+		state.board.stats[2].x = 11;
+		state.board.stats[2].y = 10;
+		state.board.stats[2].cycle = zoo_element_defs[ZOO_E_BOULDER].cycle;
+		state.board.stats[2].under.element = ZOO_E_EMPTY;
+		state.board.stats[2].under.color = 0x17;
+		state.board.tiles[10][10].element = ZOO_E_OBJECT;
+		state.board.tiles[10][10].color = 0x2A;
+		state.board.tiles[11][10].element = ZOO_E_BOULDER;
+		state.board.tiles[11][10].color = 0x2A;
+		state.board.tiles[12][10].color = 0x17;
+		state.board.tiles[13][10].color = 0x19;
+		if (case_index >= 2) {
+			state.board.tiles[12][10].element = ZOO_E_SOLID;
+			state.board.tiles[12][10].color = 0x0F;
+		}
+		zoo_oop_execute(&state, 1, &position, "Directional push entry probe");
+		oop_entry_push_outputs[output_index++] = (int16_t) (case_index + 1);
+		oop_entry_push_outputs[output_index++] = position;
+		oop_entry_push_outputs[output_index++] = state.board.stat_count;
+		oop_entry_push_outputs[output_index++] = state.board.stats[1].x;
+		oop_entry_push_outputs[output_index++] = state.board.stats[1].y;
+		oop_entry_push_outputs[output_index++] = state.board.stats[1].data_pos;
+		oop_entry_push_outputs[output_index++] = state.board.stats[1].cycle;
+		oop_entry_push_outputs[output_index++] = state.board.stats[1].under.element;
+		oop_entry_push_outputs[output_index++] = state.board.stats[1].under.color;
+		for (x = 10; x <= 13; x++) {
+			oop_entry_push_outputs[output_index++] = state.board.tiles[x][10].element;
+			oop_entry_push_outputs[output_index++] = state.board.tiles[x][10].color;
+		}
+		oop_entry_push_outputs[output_index++] = state.board.stats[2].x;
+		oop_entry_push_outputs[output_index++] = state.board.stats[2].y;
+		oop_entry_push_outputs[output_index++] = state.board.stats[2].step_x;
+		oop_entry_push_outputs[output_index++] = state.board.stats[2].step_y;
+		oop_entry_push_outputs[output_index++] = state.board.stats[2].cycle;
+		oop_entry_push_outputs[output_index++] = state.board.stats[2].data_pos;
+		oop_entry_push_outputs[output_index++] = state.board.stats[2].under.element;
+		oop_entry_push_outputs[output_index++] = state.board.stats[2].under.color;
+		if (output_index != ((case_index + 1) * 25)) return 1;
 	}
 	return 0;
 }
