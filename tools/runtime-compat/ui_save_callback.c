@@ -103,6 +103,10 @@ void zoo_input_action_set(zoo_input_state *state, zoo_input_action action, bool 
     (void) value;
 }
 
+void zoo_game_resolve_action(zoo_state *state) {
+    state->game_action_requested = ZOO_GAME_ACTION_NONE;
+}
+
 static void video_write(zoo_video_driver *driver, int16_t x, int16_t y, uint8_t color, uint8_t character) {
     (void) driver;
     (void) x;
@@ -238,17 +242,26 @@ static void initialize_prompt(void) {
     io_driver.func_open_file = open_test_file;
     zoo_ui_init(&ui_state, &game_state);
     allocation_arena_used = 0;
+    game_state.game_state = GS_PLAY;
+    set_text(game_state.saved_game_filename, "SAVED");
     set_text(game_state.world.info.name, "ORIGINAL");
+}
+
+static int request_game_save(void) {
+    game_state.game_action_requested = ZOO_GAME_ACTION_SAVE_WORLD;
+    zoo_ui_tick(&ui_state);
+    return game_state.game_action_requested == ZOO_GAME_ACTION_NONE
+        && game_state.call_stack.call != NULL;
 }
 
 int run_ui_save_callback_checks(void) {
     static const char save_name[] = "SAVED";
+    static const char changed_save_name[] = "PLYSAVE";
     size_t i;
 
     initialize_prompt();
     reset_case();
-    zoo_ui_save_world(&ui_state);
-    if (game_state.call_stack.call == NULL) return 10;
+    if (!request_game_save()) return 10;
     for (i = 0; save_name[i] != '\0'; i++) {
         if (enter_prompt_key((uint16_t) save_name[i]) != RETURN_NEXT_FRAME) return 11;
     }
@@ -256,28 +269,43 @@ int run_ui_save_callback_checks(void) {
     world_name_preserved = text_equal(game_state.world.info.name, "ORIGINAL");
     capture_row(0);
     if (open_count != 1 || save_count != 1 || close_count != 1
-        || !opened_save_name || !opened_for_write || !world_name_preserved) return 1;
+        || !opened_save_name || !opened_for_write || !world_name_preserved
+        || !text_equal(game_state.saved_game_filename, "SAVED")) return 1;
 
     initialize_prompt();
     reset_case();
-    zoo_ui_save_world(&ui_state);
-    if (game_state.call_stack.call == NULL) return 20;
+    if (!request_game_save()) return 20;
     for (i = 0; i < 8; i++) {
         if (enter_prompt_key(ZOO_KEY_BACKSPACE) != RETURN_NEXT_FRAME) return 21;
     }
     if (enter_prompt_key(ZOO_KEY_ENTER) != EXIT) return 22;
     world_name_preserved = text_equal(game_state.world.info.name, "ORIGINAL");
     capture_row(1);
-    if (open_count != 0 || save_count != 0 || close_count != 0 || !world_name_preserved) return 2;
+    if (open_count != 0 || save_count != 0 || close_count != 0 || !world_name_preserved
+        || !text_equal(game_state.saved_game_filename, "SAVED")) return 2;
 
     initialize_prompt();
     reset_case();
-    zoo_ui_save_world(&ui_state);
-    if (game_state.call_stack.call == NULL) return 30;
+    if (!request_game_save()) return 30;
     if (enter_prompt_key(ZOO_KEY_ESCAPE) != EXIT) return 31;
     world_name_preserved = text_equal(game_state.world.info.name, "ORIGINAL");
     capture_row(2);
-    if (open_count != 0 || save_count != 0 || close_count != 0 || !world_name_preserved) return 3;
+    if (open_count != 0 || save_count != 0 || close_count != 0 || !world_name_preserved
+        || !text_equal(game_state.saved_game_filename, "SAVED")) return 3;
+
+    // The accepted name is the Pascal var parameter and becomes the next
+    // prompt's default, independently of the pinned SAVED fixture above.
+    initialize_prompt();
+    reset_case();
+    set_text(game_state.saved_game_filename, "OLDNAME");
+    if (!request_game_save()) return 40;
+    for (i = 0; changed_save_name[i] != '\0'; i++) {
+        if (enter_prompt_key((uint16_t) changed_save_name[i]) != RETURN_NEXT_FRAME) return 41;
+    }
+    if (enter_prompt_key(ZOO_KEY_ENTER) != EXIT
+        || !text_equal(game_state.saved_game_filename, "PLYSAVE")
+        || !text_equal(opened_name, "PLYSAVE.SAV")
+        || open_count != 1 || save_count != 1 || close_count != 1) return 42;
 
     return 0;
 }

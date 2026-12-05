@@ -234,6 +234,7 @@ void zoo_state_init(zoo_state *state) {
 
 	state->func_random = zoo_default_random;
 	state->func_draw_sidebar = zoo_default_draw_sidebar;
+	strncpy(state->saved_game_filename, "SAVED", 6);
 
 	state->tick_speed = 4;
 

@@ -1059,6 +1059,7 @@ void zoo_game_debug_command(zoo_state *state, const char *in_cmd) {
 void zoo_game_start(zoo_state *state, zoo_game_state game_state) {
 	if (state->terminal_error) return;
 	state->game_state = game_state;
+	state->game_action_requested = ZOO_GAME_ACTION_NONE;
 	state->input.key_pressed = 0;
 	state->input.key_buffer_head = 0;
 	state->input.key_buffer_count = 0;
@@ -1096,6 +1097,10 @@ void zoo_game_start(zoo_state *state, zoo_game_state game_state) {
 
 	zoo_sound_clear_queue(&(state->sound));
 	state->sound.block_queueing = false;
+}
+
+void zoo_game_resolve_action(zoo_state *state) {
+	state->game_action_requested = ZOO_GAME_ACTION_NONE;
 }
 
 void zoo_game_resolve_end_play(zoo_state *state, bool accepted, bool was_paused) {
@@ -1298,7 +1303,8 @@ GameTickState1:
 				// if anything on stack...
 				if (state->call_stack.call != NULL) {
 					state->game_tick_state = 2;
-					return RETURN_IMMEDIATE;
+					return (state->game_action_requested != ZOO_GAME_ACTION_NONE)
+						? RETURN_NEXT_FRAME : RETURN_IMMEDIATE;
 				}
 			}
 GameTickState2:
@@ -1344,6 +1350,11 @@ void zoo_tick_advance_pit(zoo_state *state) {
 
 static ZOO_INLINE zoo_tick_retval zoo_tick_inner(zoo_state *state) {
 	zoo_tick_retval ret;
+
+	// Frontend actions suspend the current continuation until the shared UI resolves them.
+	if (state->game_action_requested != ZOO_GAME_ACTION_NONE) {
+		return RETURN_NEXT_FRAME;
+	}
 
 	ret = zoo_call_stack_tick(state);
 	if (ret != EXIT) {

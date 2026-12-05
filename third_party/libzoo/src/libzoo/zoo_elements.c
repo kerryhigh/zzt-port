@@ -1470,6 +1470,8 @@ static void zoo_e_player_tick(zoo_state *state, int16_t stat_id) {
 	switch (call_state) {
 		case 1:
 			goto PlayerTickState1;
+		case 2:
+			goto PlayerTickAfterSave;
 	}
 
 	if (state->world.info.energizer_ticks > 0) {
@@ -1600,8 +1602,16 @@ PlayerTickState1:
 			state->func_draw_sidebar(state, ZOO_SIDEBAR_UPDATE_ALL);
 			state->input.key_pressed = ' ';
 			break;
+		case 'S':
+			call = zoo_call_push(&(state->call_stack), TICK_FUNC, 2);
+			CALL_OOM_CHECK(state, call);
+			call->args.tick.func = zoo_e_player_tick;
+			call->args.tick.stat_id = stat_id;
+			state->game_action_requested = ZOO_GAME_ACTION_SAVE_WORLD;
+			return;
 	}
 
+PlayerTickAfterSave:
 	if (zoo_input_action_pressed(&state->input, ZOO_ACTION_TORCH)) {
 		if (state->world.info.torch_ticks <= 0) {
 			if (state->world.info.torches > 0) {

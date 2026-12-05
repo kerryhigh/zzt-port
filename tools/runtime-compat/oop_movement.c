@@ -6837,6 +6837,48 @@ static int check_player_sound_toggle_key_tick(void) {
 	return 0;
 }
 
+static int check_player_save_action_tick(void) {
+	zoo_tick_retval tick_result;
+	reset_player_shoot_state();
+	state.game_state = GS_PLAY;
+	state.game_paused = false;
+	state.current_tick = 1;
+	state.current_stat_tick = 0;
+	state.board.stat_count = 0;
+	state.board.stats[0].cycle = 1;
+	state.world.info.torch_ticks = 2;
+	state.input.key_pressed = 's';
+	test_enable_production_callstack = true;
+
+	tick_result = zoo_tick(&state);
+	if (tick_result != RETURN_NEXT_FRAME
+		|| state.game_action_requested != ZOO_GAME_ACTION_SAVE_WORLD
+		|| state.call_stack.call == NULL || state.game_tick_state != 2
+		|| state.world.info.torch_ticks != 2 || state.current_stat_tick != 0) {
+		test_enable_production_callstack = false;
+		return 1;
+	}
+
+	// A host frame can run more than one immediate tick. The pending action must
+	// keep the saved player continuation suspended until the UI resolves it.
+	tick_result = zoo_tick(&state);
+	if (tick_result != RETURN_NEXT_FRAME
+		|| state.game_action_requested != ZOO_GAME_ACTION_SAVE_WORLD
+		|| state.call_stack.call == NULL || state.world.info.torch_ticks != 2
+		|| state.current_stat_tick != 0) {
+		test_enable_production_callstack = false;
+		return 2;
+	}
+
+	zoo_game_resolve_action(&state);
+	tick_result = zoo_tick(&state);
+	test_enable_production_callstack = false;
+	if (tick_result != RETURN_NEXT_CYCLE || state.game_action_requested != ZOO_GAME_ACTION_NONE
+		|| state.call_stack.call != NULL || state.current_stat_tick != 1
+		|| state.world.info.torch_ticks != 1 || state.input.key_pressed != 's') return 3;
+	return 0;
+}
+
 static void reset_paused_player_tick(bool blocked) {
 	reset_player_shoot_state();
 	state.func_random = test_zero_random;
@@ -9414,6 +9456,8 @@ int32_t run_player_tick_capture_checks(void) {
 	if (result != 0) return result + 300;
 	result = check_player_sound_toggle_key_tick();
 	if (result != 0) return result + 400;
+	result = check_player_save_action_tick();
+	if (result != 0) return result + 425;
 	result = check_player_death_tick();
 	if (result != 0) return result + 500;
 	result = check_player_time_limit_ticks();

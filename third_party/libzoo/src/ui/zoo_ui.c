@@ -68,6 +68,8 @@ static zoo_tick_retval zoo_ui_save_world_cb(zoo_ui_state *state, const char *fil
 	int ret;
 
 	if (!accepted || filename[0] == '\0') return EXIT;
+	strncpy(state->zoo->saved_game_filename, filename, 50);
+	state->zoo->saved_game_filename[50] = '\0';
 
 	strncpy(full_filename, filename, ZOO_PATH_MAX);
 	strncat(full_filename, ".SAV", ZOO_PATH_MAX);
@@ -84,7 +86,7 @@ static zoo_tick_retval zoo_ui_save_world_cb(zoo_ui_state *state, const char *fil
 }
 
 void zoo_ui_save_world(zoo_ui_state *state) {
-	zoo_ui_popup_prompt_string(state, ZOO_UI_PROMPT_ANY, 4, 18, 50, "Save name? (.SAV)", state->zoo->world.info.name, zoo_ui_save_world_cb);
+	zoo_ui_popup_prompt_string(state, ZOO_UI_PROMPT_ANY, 4, 18, 50, "Save name? (.SAV)", state->zoo->saved_game_filename, zoo_ui_save_world_cb);
 }
 
 // game operations - CHEAT
@@ -248,6 +250,12 @@ void zoo_ui_init(zoo_ui_state *state, zoo_state *zoo) {
 void zoo_ui_tick(zoo_ui_state *state) {
 	uint16_t key;
 	bool in_game = state->zoo->game_state == GS_PLAY;
+
+	if (in_game && state->zoo->game_action_requested == ZOO_GAME_ACTION_SAVE_WORLD) {
+		zoo_game_resolve_action(state->zoo);
+		zoo_ui_save_world(state);
+		return;
+	}
 
 	if (!zoo_call_empty(&state->zoo->call_stack)) {
 		return;

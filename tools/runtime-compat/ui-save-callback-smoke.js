@@ -6,7 +6,12 @@ if (!wasmPath || !pascalOraclePath) throw new Error('Usage: ui-save-callback-smo
 
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
-  const instance = await WebAssembly.instantiate(module, {});
+  const env = {};
+  for (const imported of WebAssembly.Module.imports(module)) {
+    if (imported.kind !== 'function') throw new Error(`Unexpected UI harness import: ${imported.name}`);
+    env[imported.name] = () => { throw new Error(`Unexpected UI save harness call: ${imported.name}`); };
+  }
+  const instance = await WebAssembly.instantiate(module, { env });
   const result = instance.exports.run_ui_save_callback_checks();
   const pointer = instance.exports.ui_save_callback_output_ptr() >>> 0;
   const actual = Array.from(new Int32Array(instance.exports.memory.buffer, pointer, 18));
