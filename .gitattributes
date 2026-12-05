@@ -22,6 +22,7 @@ tools/compatibility/evidence/2026-12-01-e2-05-oop-restart-label.out -text whites
 tools/compatibility/evidence/2026-12-01-e2-05-oop-become-die.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-04-e2-05-oop-if-cursor-state.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-04-e2-05-oop-then-cursor-state.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-05-e2-05-oop-flow-cursor-state.out -text whitespace=cr-at-eol
 *.PAS whitespace=-blank-at-eol,-blank-at-eof
 *.ZZT -text
 *.BRD -text

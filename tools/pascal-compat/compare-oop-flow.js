@@ -7,7 +7,8 @@ if (!pascalPath || !wasmPath) {
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 const expectedCaseCount = 11;
-const fieldsPerCase = 11;
+const stateFieldsPerCase = 27;
+const rowFields = stateFieldsPerCase + 1;
 if (rows.length !== expectedCaseCount) {
   throw new Error(`Turbo Pascal OOP flow probe should contain ${expectedCaseCount} cases; got ${rows.length}`);
 }
@@ -22,27 +23,30 @@ if (rows.length !== expectedCaseCount) {
 
   const pointer = instance.exports.oop_flow_output_ptr();
   const view = new DataView(instance.exports.memory.buffer);
+  let comparedStateFields = 0;
   for (let caseIndex = 0; caseIndex < expectedCaseCount; caseIndex++) {
     const fields = rows[caseIndex].trim().split(/\s+/).map(Number);
-    if (fields.length !== fieldsPerCase || fields.some((value) => !Number.isInteger(value))) {
+    if (fields.length !== rowFields || fields.some((value) => !Number.isInteger(value))) {
       throw new Error(`Malformed Turbo Pascal OOP flow case ${caseIndex + 1}: ${rows[caseIndex]}`);
     }
     if (fields[0] !== caseIndex + 1) {
       throw new Error(`Turbo Pascal OOP flow output is out of order at case ${caseIndex + 1}: ${rows[caseIndex]}`);
     }
-    const actualFields = [];
-    for (let field = 0; field < fieldsPerCase; field++) {
-      const actual = view.getInt16(pointer + (caseIndex * fieldsPerCase + field) * 2, true);
-      actualFields.push(actual);
+    const actualId = view.getInt16(pointer + caseIndex * rowFields * 2, true);
+    if (actualId !== fields[0]) {
+      throw new Error(`Production OOP flow case id ${actualId} differs from Turbo Pascal ${fields[0]} at row ${caseIndex + 1}`);
     }
-    for (let field = 0; field < fieldsPerCase; field++) {
-      if (actualFields[field] !== fields[field]) {
-        throw new Error(`OOP flow case ${caseIndex + 1} field ${field + 1} differs: production ${actualFields[field]}, Turbo Pascal ${fields[field]}; production row ${actualFields.join(' ')}, Pascal row ${fields.join(' ')}`);
+    for (let field = 0; field < stateFieldsPerCase; field++) {
+      const actual = view.getInt16(pointer + (caseIndex * rowFields + field + 1) * 2, true);
+      const expected = fields[field + 1];
+      if (actual !== expected) {
+        throw new Error(`OOP flow case ${caseIndex + 1}, state field ${field + 1} differs: production ${actual}, Turbo Pascal ${expected}`);
       }
+      comparedStateFields++;
     }
   }
 
-  console.log('Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY match across 11 snapshots.');
+  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

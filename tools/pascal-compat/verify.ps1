@@ -4,6 +4,7 @@ param(
     [switch]$OopErrorsOnly,
     [switch]$OopIfOnly,
     [switch]$OopThenOnly,
+    [switch]$OopFlowOnly,
     [switch]$OopBecomeDieOnly,
     [switch]$OopZapRestoreOnly,
     [switch]$OopThrowstarOnly,
@@ -121,6 +122,24 @@ function Assert-OopThenOracle([string]$OutputPath) {
         }
     }
 }
+function Assert-OopFlowOracle([string]$OutputPath) {
+    $oraclePath = Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-05-e2-05-oop-flow-cursor-state.out'
+    $expectedHash = '981E5577FF00D0B77CE5A6F6545C8A2C62037629BFCEAA48DA5BAFE5E2A2E1F5'
+    $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $oraclePath).Hash
+    if ($actualHash -cne $expectedHash) {
+        throw "Pinned direct-Pascal OOP flow output hash changed: $actualHash"
+    }
+    $expectedRows = [IO.File]::ReadAllLines($oraclePath)
+    $actualRows = [IO.File]::ReadAllLines($OutputPath)
+    if ($actualRows.Count -ne $expectedRows.Count) {
+        throw "Direct-Pascal OOP flow output has $($actualRows.Count) rows; pinned oracle has $($expectedRows.Count)."
+    }
+    for ($row = 0; $row -lt $expectedRows.Count; $row++) {
+        if ($actualRows[$row] -cne $expectedRows[$row]) {
+            throw "Direct-Pascal OOP flow row $($row + 1) differs from the pinned oracle."
+        }
+    }
+}
 $expectedSoundTickRows = @(
     'single 1 1 0 0 1 0',
     'odd-first 1 3 1 1 3 64', 'odd-end 2 3 0 0 3 64',
@@ -165,6 +184,7 @@ $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
 if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
+if ($OopFlowOnly) { $stageName = 'pascal-compat-oop-flow' }
 if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
 if ($BindTailOnly) { $stageName = 'pascal-compat-bind-tail' }
@@ -2717,6 +2737,53 @@ if ($OopThenOnly) {
         Pop-Location
     }
     Write-Host 'Focused OOP THEN separator direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($OopFlowOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPFLOW.PAS') -Destination (Join-Path $stageRoot 'OOPFLOW.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine and direct OOP flow-control state probe.'
+    Invoke-DosboxSession 'OOPFLOW-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    Invoke-DosboxSession 'OOPFLOW-COMPILE-RUN' @(
+        'TPC.EXE /B /EBIN /UBIN OOPFLOW.PAS > OOPFLOW.LOG',
+        'BIN\OOPFLOW.EXE'
+    ) '5000'
+    foreach ($logName in @('ENGINE.LOG', 'OOPFLOW.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "OOP flow probe did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $oopFlowOutput = Join-Path $stageRoot 'OOPFLOW.OUT'
+    if (-not (Test-Path -LiteralPath $oopFlowOutput -PathType Leaf)) {
+        throw "Direct Turbo Pascal OOP flow probe did not write OOPFLOW.OUT. See $stageRoot\OOPFLOW-COMPILE-RUN.LOG."
+    }
+    $oopFlowRows = [IO.File]::ReadAllLines($oopFlowOutput)
+    if ($oopFlowRows.Count -ne 11) {
+        throw "Direct Turbo Pascal OOP flow probe wrote $($oopFlowRows.Count) cases; expected 11."
+    }
+    for ($caseId = 1; $caseId -le 11; $caseId++) {
+        if ($oopFlowRows[$caseId - 1] -notmatch ('^{0}(?:\s+-?\d+){{27}}$' -f $caseId)) {
+            throw "Unexpected Turbo Pascal OOP flow case $caseId output: $($oopFlowRows[$caseId - 1])"
+        }
+    }
+    Assert-OopFlowOracle $oopFlowOutput
+    Write-Host "Direct compiled-Pascal OOP flow probe captured $($oopFlowRows.Count)/11 cases in $oopFlowOutput."
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-flow.js' `
+            $oopFlowOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP flow comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused OOP flow-control direct Pascal and D/DP comparison passed.'
     return
 }
 
@@ -6161,10 +6228,11 @@ if ($oopFlowRows.Count -ne 11) {
     throw "Turbo Pascal OOP flow probe should contain 11 cases; found $($oopFlowRows.Count)."
 }
 for ($caseId = 1; $caseId -le 11; $caseId++) {
-    if ($oopFlowRows[$caseId - 1] -notmatch ('^{0}(?:\s+-?\d+){{10}}$' -f $caseId)) {
+    if ($oopFlowRows[$caseId - 1] -notmatch ('^{0}(?:\s+-?\d+){{27}}$' -f $caseId)) {
         throw "Unexpected Turbo Pascal OOP flow case $caseId output: $($oopFlowRows[$caseId - 1])"
     }
 }
+Assert-OopFlowOracle $oopFlowOutputPath
 
 Write-Host 'Compiling and running direct Turbo Pascal random OOP-direction movement cases: OOPRNDPRB'
 Invoke-DosboxSession 'OOPRNDPRB' @(

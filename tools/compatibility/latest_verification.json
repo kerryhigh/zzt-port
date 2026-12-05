@@ -24989,6 +24989,10 @@
         "differential_comparisons_passed": 2,
         "differential_exit_code": 0,
         "unique_cases_matched": 2,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 54,
+        "fields_total": 54,
         "cases_matched_per_run": 2,
         "cases_total_per_run": 2,
         "fields_matched_per_run": 54,
@@ -25046,6 +25050,85 @@
         "integrated_fixture_credit": 0,
         "release_blockers_closed": 0,
         "detail": "D 2/2 direct Pascal sessions; DP 2/2 comparisons, 2/2 cases and 54/54 fields per run; runtime suite 2/2; AC002 remains partial; no integrated-fixture or clean-suite credit."
+      },
+      {
+        "id": "2026-12-05-e2-05-oop-flow-cursor-state",
+        "date": "2026-12-05T00:33:34Z",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "routine": "OOP.PAS::OopExecute IDLE/END/ENDGAME/LOCK/UNLOCK/RESTART/GO/TRY flow; ELEMENTS.PAS::ElementObjectTick DataPos alias",
+        "evidence_class": "D+DP",
+        "result": "passed_focused_direct_pascal_production_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "unique_cases_matched": 11,
+        "cases_matched": 11,
+        "cases_total": 11,
+        "fields_matched": 297,
+        "fields_total": 297,
+        "cases_matched_per_run": 11,
+        "cases_total_per_run": 11,
+        "fields_matched_per_run": 297,
+        "fields_total_per_run": 297,
+        "cumulative_fields_matched": 594,
+        "cumulative_fields_total": 594,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-05-e2-05-oop-flow-cursor-state.out",
+          "raw_bytes": 735,
+          "raw_sha256": "981E5577FF00D0B77CE5A6F6545C8A2C62037629BFCEAA48DA5BAFE5E2A2E1F5",
+          "rows": 11,
+          "state_fields_per_row": 27,
+          "repeated_identically_across_focused_runs": true
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_flow_capture_checks"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-oop-flow.js",
+        "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "focused_exit_code": 0,
+        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "source_revision": "d1134ad37e065c5377641d2cc1c8a7ef6af010ef",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-flow-cursor-state.md",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "not used for this fixture"
+        },
+        "reference_sources": [
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/OOP.PAS",
+            "sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50"
+          },
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS",
+            "sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71"
+          }
+        ],
+        "probe_source_sha256": "7C7CB0FB996C8390DBBB6861273E13205DCD8684CEFB2EE99001ABCC51A4FAAE",
+        "production_harness_source_sha256": "2CE5F2D3DF250888A242D8527A8DEE132EE34A5E9F212958D24B8D5EAA89C7EE",
+        "production_wasm_sha256": "EEF1E847C3540422A367341B00D18AF2DC8E6A089EF51CB5F62332B617280A5A",
+        "interventions": "Each direct-Pascal case initializes deterministic WorldCreate/BoardCreate state, places one of the existing flow-control scripts in stat 1, and invokes original OopExecute with Board.Stats[1].DataPos passed by reference. The Pascal display callback is silenced for capture. The production fixture mirrors the setup and invokes the real zoo_oop_execute with stats[1].data_pos by reference. No reference gameplay semantics or expected values were edited.",
+        "source_derived_expectations": "OopExecute declares its position argument var, and ElementObjectTick passes DataPos. These source locations define the cursor alias; compared state values come from direct compiled-Pascal output.",
+        "production_only_observations": "The complete shared runtime compatibility suite passed in both focused invocations. This is P evidence and does not close AC002.",
+        "verification_limit": "Only eleven existing OOP flow-control routes and 27 selected fields per route. Complete command/state coverage, board-wide state, cell-write traces, sound/RNG fields, compound parser interactions, integrated replay, clean-suite gate, and acceptance closure remain outstanding.",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "detail": "D 2/2 direct Pascal sessions; DP 2/2 comparisons, 11/11 cases and 297/297 fields per run; P runtime suite 2/2; AC002 remains partial; no integrated-fixture or clean-suite credit."
       }
 ],
     "e2_09_editor_set_copy": {

@@ -79,7 +79,9 @@ static int16_t oop_script_entry_outputs[5 * 11];
 static uint8_t oop_change_outputs[(ZOO_BOARD_WIDTH + 1) * (ZOO_BOARD_HEIGHT + 1) * 2];
 static uint8_t oop_flag_capture_outputs[2 * ZOO_MAX_FLAG * (ZOO_LEN_FLAG + 1) + 7 * sizeof(int16_t)];
 static uint8_t oop_send_capture_outputs[23];
-static int16_t oop_flow_outputs[11 * 11];
+#define OOP_FLOW_STATE_FIELDS 27
+#define OOP_FLOW_ROW_FIELDS (OOP_FLOW_STATE_FIELDS + 1)
+static int16_t oop_flow_outputs[11 * OOP_FLOW_ROW_FIELDS];
 static int16_t oop_random_walk_outputs[6 * 11];
 static int oop_counter_output_count;
 static char oop_any_name[64];
@@ -1361,6 +1363,14 @@ static void reset_oop_flow_case(char *source, int16_t source_length, uint8_t eas
 	test_state.board.stats[1].x = 10;
 	test_state.board.stats[1].y = 10;
 	test_state.board.stats[1].cycle = 3;
+	test_state.board.stats[1].p1 = 0;
+	test_state.board.stats[1].p2 = 0;
+	test_state.board.stats[1].p3 = 0;
+	test_state.board.stats[1].step_x = 0;
+	test_state.board.stats[1].step_y = 0;
+	test_state.board.stats[1].data_pos = 0;
+	test_state.board.stats[1].under.element = ZOO_E_EMPTY;
+	test_state.board.stats[1].under.color = 0x70;
 	test_state.board.stats[1].data = source;
 	test_state.board.stats[1].data_len = source_length;
 	test_state.board.tiles[10][10].element = ZOO_E_OBJECT;
@@ -1370,19 +1380,37 @@ static void reset_oop_flow_case(char *source, int16_t source_length, uint8_t eas
 	test_state.world.info.health = 10;
 }
 
-static int16_t capture_oop_flow_output(int16_t case_id, int16_t position, int16_t output_index) {
-	int16_t *out = &oop_flow_outputs[output_index * 11];
+static int16_t capture_oop_flow_output(int16_t case_id, int16_t output_index) {
+	const zoo_stat *stat = &test_state.board.stats[1];
+	int16_t *out = &oop_flow_outputs[output_index * OOP_FLOW_ROW_FIELDS];
 	out[0] = case_id;
-	out[1] = position;
-	out[2] = test_state.board.stats[1].cycle;
-	out[3] = test_state.world.info.health;
-	out[4] = test_state.board.stats[1].p2;
-	out[5] = test_state.board.stats[1].x;
-	out[6] = test_state.board.stats[1].y;
-	out[7] = test_state.board.stats[1].step_x;
-	out[8] = test_state.board.stats[1].step_y;
-	out[9] = test_state.board.tiles[10][10].element;
-	out[10] = test_state.board.tiles[11][10].element;
+	out[1] = stat->cycle;
+	out[2] = stat->data_pos;
+	out[3] = stat->x;
+	out[4] = stat->y;
+	out[5] = stat->p1;
+	out[6] = stat->p2;
+	out[7] = stat->p3;
+	out[8] = stat->step_x;
+	out[9] = stat->step_y;
+	out[10] = stat->data_len;
+	out[11] = stat->under.element;
+	out[12] = stat->under.color;
+	out[13] = test_state.world.info.health;
+	out[14] = test_state.world.info.ammo;
+	out[15] = test_state.world.info.gems;
+	out[16] = test_state.world.info.torches;
+	out[17] = test_state.world.info.torch_ticks;
+	out[18] = test_state.world.info.energizer_ticks;
+	out[19] = test_state.world.info.score;
+	out[20] = test_state.world.info.board_time_sec;
+	out[21] = test_state.world.info.board_time_hsec;
+	out[22] = test_state.world.info.current_board;
+	out[23] = test_state.board.stat_count;
+	out[24] = test_state.board.tiles[10][10].element;
+	out[25] = test_state.board.tiles[10][10].color;
+	out[26] = test_state.board.tiles[11][10].element;
+	out[27] = test_state.board.tiles[11][10].color;
 	return (int16_t) (output_index + 1);
 }
 
@@ -1412,58 +1440,48 @@ int32_t run_oop_flow_capture_checks(void) {
 		(int16_t) (sizeof(try_source) - 1)
 	};
 	int16_t output_index = 0;
-	int16_t position;
 
 	memset(&test_state, 0, sizeof(test_state));
 	reset_oop_flow_case(sources[0], source_lengths[0], ZOO_E_EMPTY);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(1, position, output_index);
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(2, position, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(1, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(2, output_index);
 
 	reset_oop_flow_case(sources[1], source_lengths[1], ZOO_E_EMPTY);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(3, position, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(3, output_index);
 
 	reset_oop_flow_case(sources[2], source_lengths[2], ZOO_E_EMPTY);
-	position = 0;
 	test_state.world.info.health = 10;
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(4, position, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(4, output_index);
 
 	reset_oop_flow_case(sources[3], source_lengths[3], ZOO_E_EMPTY);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(5, position, output_index);
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(6, position, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(5, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(6, output_index);
 
 	reset_oop_flow_case(sources[4], source_lengths[4], ZOO_E_EMPTY);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(7, position, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(7, output_index);
 
 	reset_oop_flow_case(sources[5], source_lengths[5], ZOO_E_BOARD_EDGE);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(8, position, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(8, output_index);
 
 	reset_oop_flow_case(sources[5], source_lengths[5], ZOO_E_EMPTY);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(9, position, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(9, output_index);
 
 	reset_oop_flow_case(sources[6], source_lengths[6], ZOO_E_BOARD_EDGE);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(10, position, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(10, output_index);
 
 	reset_oop_flow_case(sources[6], source_lengths[6], ZOO_E_EMPTY);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Flow probe");
-	output_index = capture_oop_flow_output(11, position, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(11, output_index);
 
 	return output_index == 11 ? 0 : 1;
 }

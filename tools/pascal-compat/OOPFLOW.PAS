@@ -2,7 +2,7 @@ program OopFlowProbe;
 uses Crt, Video, GameVars, Oop, Game;
 const caseCount = 11;
 var
-	position, caseId: integer;
+	caseId: integer;
 	script: string[255];
 	output: text;
 
@@ -20,7 +20,9 @@ begin
 	Board.Stats[1].X := 10;
 	Board.Stats[1].Y := 10;
 	Board.Stats[1].Cycle := 3;
+	Board.Stats[1].P1 := 0;
 	Board.Stats[1].P2 := 0;
+	Board.Stats[1].P3 := 0;
 	Board.Stats[1].StepX := 0;
 	Board.Stats[1].StepY := 0;
 	Board.Stats[1].DataPos := 0;
@@ -37,16 +39,25 @@ begin
 		Move(script[1], Board.Stats[1].Data^, Length(script));
 	end;
 	Board.Stats[1].DataLen := Length(script);
-	position := 0;
 end;
 
 procedure Capture(caseId: integer);
 begin
-	WriteLn(output, caseId, ' ', position, ' ', Board.Stats[1].Cycle,
-		' ', World.Info.Health, ' ', Board.Stats[1].P2,
+	WriteLn(output, caseId,
+		' ', Board.Stats[1].Cycle,
+		' ', Board.Stats[1].DataPos,
 		' ', Board.Stats[1].X, ' ', Board.Stats[1].Y,
+		' ', Board.Stats[1].P1, ' ', Board.Stats[1].P2, ' ', Board.Stats[1].P3,
 		' ', Board.Stats[1].StepX, ' ', Board.Stats[1].StepY,
-		' ', Board.Tiles[10][10].Element, ' ', Board.Tiles[11][10].Element);
+		' ', Board.Stats[1].DataLen,
+		' ', Board.Stats[1].Under.Element, ' ', Board.Stats[1].Under.Color,
+		' ', World.Info.Health, ' ', World.Info.Ammo, ' ', World.Info.Gems,
+		' ', World.Info.Torches, ' ', World.Info.TorchTicks,
+		' ', World.Info.EnergizerTicks, ' ', World.Info.Score,
+		' ', World.Info.BoardTimeSec, ' ', World.Info.BoardTimeHsec,
+		' ', World.Info.CurrentBoard, ' ', Board.StatCount,
+		' ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color,
+		' ', Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color);
 end;
 
 begin
@@ -57,43 +68,43 @@ begin
 	Rewrite(output);
 
 	SetCase('#IDLE' + #13 + '#CYCLE 7' + #13, E_EMPTY);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(1);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(2);
 
 	SetCase('#END' + #13 + '#CYCLE 9' + #13, E_EMPTY);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(3);
 
 	SetCase('#ENDGAME' + #13 + '#CYCLE 7' + #13, E_EMPTY);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(4);
 
 	SetCase('#LOCK' + #13 + '#IDLE' + #13 + '#UNLOCK' + #13 + '#END' + #13, E_EMPTY);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(5);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(6);
 
 	SetCase('#RESTART' + #13 + '#CYCLE 9' + #13, E_EMPTY);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(7);
 
 	SetCase('#GO EAST #CYCLE 5' + #13, E_BOARD_EDGE);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(8);
 
 	SetCase('#GO EAST #CYCLE 5' + #13, E_EMPTY);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(9);
 
 	SetCase('#TRY EAST #CYCLE 5' + #13, E_BOARD_EDGE);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(10);
 
 	SetCase('#TRY EAST #CYCLE 5' + #13, E_EMPTY);
-	OopExecute(1, position, 'Flow probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(11);
 
 	Close(output);
