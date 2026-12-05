@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-05 — `OopExecute conditional dispatch (#IF) and nested #SEND (OOP.PAS:641, 729-732) (focused D+DP+P)`; source `36932c0e21ad3219af8dabe722facefe8e8747ed plus recorded worktree changes`; published [commit `ef5f6e1fccc62ac2f632a72ba92386dbf2b09c9a`](https://github.com/kerryhigh/zzt-port/commit/ef5f6e1fccc62ac2f632a72ba92386dbf2b09c9a); [evidence](tools/compatibility/evidence/2026-12-05-e2-05-oop-if-send-interaction.md)  
+**Most recent focused engine verification:** 2026-12-05 — `OopExecute OopValue > 0 false route (OOP.PAS:679) (focused D+DP+P)`; source `36932c0e21ad3219af8dabe722facefe8e8747ed plus recorded worktree changes`; published [commit `e03f7b91211a909acf942bcac9b7094083368206`](https://github.com/kerryhigh/zzt-port/commit/e03f7b91211a909acf942bcac9b7094083368206); [evidence](tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.md)  
 **Last full regression-suite run:** 2026-12-04 — source `0d7a61b99b62e4de0f59b292298e9726ba446519` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-3` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -502,9 +502,9 @@ Total unclassified source inventory entries: **723**; explicitly excluded: **104
 
 ### Current development attempt
 
-- Focused E2-05 case `2026-12-05-e2-05-oop-if-send-interaction`: 2/2 selected route; 40/40 fields matched. Direct Pascal sessions: 2/2; differential invocations: 2/2; runtime-suite executions: 2/2; unexplained mismatches: 0.
-- Source `36932c0e21ad3219af8dabe722facefe8e8747ed` (tree `e460c9bc9c44c36dd045052cd83e9dc0af1d5ec6`); published source checkpoint [`ef5f6e1fccc62ac2f632a72ba92386dbf2b09c9a`](https://github.com/kerryhigh/zzt-port/commit/ef5f6e1fccc62ac2f632a72ba92386dbf2b09c9a). This supplemental route does not alter clean-suite totals or close an acceptance case.
-- Evidence: [`tools/compatibility/evidence/2026-12-05-e2-05-oop-if-send-interaction.md`](tools/compatibility/evidence/2026-12-05-e2-05-oop-if-send-interaction.md).
+- Focused E2-05 case `2026-12-05-e2-05-oop-counter-zero-route`: 2/2 selected route; 20/20 fields matched. Direct Pascal sessions: 2/2; differential invocations: 2/2; runtime-suite executions: 2/2; unexplained mismatches: 0.
+- Source `36932c0e21ad3219af8dabe722facefe8e8747ed` (tree `e460c9bc9c44c36dd045052cd83e9dc0af1d5ec6`); published source checkpoint [`e03f7b91211a909acf942bcac9b7094083368206`](https://github.com/kerryhigh/zzt-port/commit/e03f7b91211a909acf942bcac9b7094083368206). This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Evidence: [`tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.md`](tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.md).
 
 ### E2-04 focused callback refresh
 
