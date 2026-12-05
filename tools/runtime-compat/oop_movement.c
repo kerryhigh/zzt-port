@@ -120,7 +120,7 @@ static int16_t lion_random_value[3];
 #define PUSH_DUP_TICK_OUTPUT_STRIDE 69
 static int16_t pusher_tick_outputs[4 * PUSH_DUP_TICK_OUTPUT_STRIDE];
 static int16_t duplicator_tick_outputs[8 * PUSH_DUP_TICK_OUTPUT_STRIDE];
-#define PUSHABLE_TOUCH_CASE_COUNT 14
+#define PUSHABLE_TOUCH_CASE_COUNT 15
 #define PUSHABLE_TOUCH_OUTPUT_STRIDE 63
 static const uint8_t pushable_touch_elements[PUSHABLE_TOUCH_CASE_COUNT] = {
 	ZOO_E_BOULDER, ZOO_E_BOULDER, ZOO_E_BOULDER,
@@ -128,9 +128,10 @@ static const uint8_t pushable_touch_elements[PUSHABLE_TOUCH_CASE_COUNT] = {
 	ZOO_E_BOULDER, ZOO_E_BOULDER, ZOO_E_BOULDER,
 	ZOO_E_BOULDER, ZOO_E_BOULDER,
 	ZOO_E_BOULDER, ZOO_E_BOULDER,
+	ZOO_E_BOULDER,
 };
-static const int16_t pushable_touch_deltas_x[PUSHABLE_TOUCH_CASE_COUNT] = { 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
-static const int16_t pushable_touch_deltas_y[PUSHABLE_TOUCH_CASE_COUNT] = { 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0 };
+static const int16_t pushable_touch_deltas_x[PUSHABLE_TOUCH_CASE_COUNT] = { 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
+static const int16_t pushable_touch_deltas_y[PUSHABLE_TOUCH_CASE_COUNT] = { 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 static int16_t pushable_touch_outputs[PUSHABLE_TOUCH_CASE_COUNT * PUSHABLE_TOUCH_OUTPUT_STRIDE];
 static int16_t pushable_touch_video_outputs[PUSHABLE_TOUCH_CASE_COUNT * 16];
 static int pushable_touch_cell_capture_enabled;
@@ -1517,7 +1518,7 @@ uint32_t duplicator_tick_output_ptr(void) {
 
 static void reset_pushable_touch_capture_state(int case_index, uint8_t element,
 	bool blocked, bool recursive, bool transporter, bool destructible_stat,
-	bool player_exclusion) {
+	bool player_exclusion, bool water_target) {
 	memset(&state, 0, sizeof(state));
 	memset(&video, 0, sizeof(video));
 	video.func_write = test_video_write;
@@ -1585,6 +1586,10 @@ static void reset_pushable_touch_capture_state(int case_index, uint8_t element,
 		state.board.tiles[13][10].element = ZOO_E_SOLID;
 		state.board.tiles[13][10].color = 0x0F;
 	}
+	if (water_target) {
+		state.board.tiles[12][10].element = ZOO_E_WATER;
+		state.board.tiles[12][10].color = zoo_element_defs[ZOO_E_WATER].color;
+	}
 	if (blocked) {
 		state.board.tiles[12][10].element = ZOO_E_SOLID;
 		state.board.tiles[12][10].color = 0x0F;
@@ -1645,10 +1650,11 @@ int32_t run_pushable_touch_capture_checks(void) {
 		bool transporter = case_index >= 7 && case_index <= 11;
 		bool destructible_stat = case_index == 12;
 		bool player_exclusion = case_index == 13;
+		bool water_target = case_index == 14;
 		int16_t *out;
 		uint8_t element = pushable_touch_elements[case_index];
 		reset_pushable_touch_capture_state(case_index, element, blocked, recursive,
-			transporter, destructible_stat, player_exclusion);
+			transporter, destructible_stat, player_exclusion, water_target);
 		pushable_touch_cell_capture_enabled = 1;
 		if (zoo_element_defs[element].touch_func == NULL) {
 			pushable_touch_cell_capture_enabled = 0;

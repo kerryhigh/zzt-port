@@ -19,7 +19,7 @@ const labels = [
 ];
 
 const lines = fs.readFileSync(pascalPath, 'utf8').trim().split(/\r?\n/);
-if (lines.length !== 14) throw new Error(`Expected fourteen direct Pascal touch cases, found ${lines.length}`);
+if (lines.length !== 15) throw new Error(`Expected fifteen direct Pascal touch cases, found ${lines.length}`);
 const expected = lines.map((line, row) => {
   const fields = line.trim().split(/\s+/);
   if (fields.shift() !== 'push-touch') throw new Error(`Unexpected Pascal row ${row + 1}: ${line}`);
