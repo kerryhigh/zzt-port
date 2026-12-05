@@ -5,6 +5,7 @@ param(
     [switch]$OopIfOnly,
     [switch]$OopThenOnly,
     [switch]$OopFlowOnly,
+    [switch]$OopSendCursorOnly,
     [switch]$OopFlagsAliasOnly,
     [switch]$OopBecomeDieOnly,
     [switch]$OopZapRestoreOnly,
@@ -240,6 +241,7 @@ $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
 if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
 if ($OopFlowOnly) { $stageName = 'pascal-compat-oop-flow' }
+if ($OopSendCursorOnly) { $stageName = 'pascal-compat-oop-send-cursor' }
 if ($OopFlagsAliasOnly) { $stageName = 'pascal-compat-oop-flags-alias' }
 if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
@@ -2793,6 +2795,51 @@ if ($OopThenOnly) {
         Pop-Location
     }
     Write-Host 'Focused OOP THEN separator direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($OopSendCursorOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPSEND.PAS') -Destination (Join-Path $stageRoot 'OOPSEND.PAS')
+    Write-Host 'Compiling reconstructed Pascal and the direct OOP #SEND cursor/lock probe.'
+    Invoke-DosboxSession 'OOPSEND-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    Invoke-DosboxSession 'OOPSEND-COMPILE-RUN' @(
+        'TPC.EXE /B /EBIN /UBIN OOPSEND.PAS > OOPSEND.LOG',
+        'BIN\OOPSEND.EXE'
+    ) 'max'
+    foreach ($logName in @('ENGINE.LOG', 'OOPSEND.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "OOP SEND probe did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $oopSendOutput = Join-Path $stageRoot 'OOPSEND.OUT'
+    if (-not (Test-Path -LiteralPath $oopSendOutput -PathType Leaf)) {
+        throw "Direct Turbo Pascal OOP SEND probe did not write OOPSEND.OUT. See $stageRoot\OOPSEND-COMPILE-RUN.LOG."
+    }
+    $layouts = @{ S = 4; E = 4; X = 5; D = 4; Q = 11 }
+    $oopSendRows = [IO.File]::ReadAllLines($oopSendOutput)
+    if ($oopSendRows.Count -ne $layouts.Count) { throw "Direct OOP SEND probe wrote $($oopSendRows.Count) rows; expected $($layouts.Count)." }
+    foreach ($line in $oopSendRows) {
+        $parts = $line.Trim() -split '\s+'
+        if (-not $layouts.ContainsKey($parts[0]) -or $parts.Count -ne ($layouts[$parts[0]] + 1)) {
+            throw "Malformed direct OOP SEND row: $line"
+        }
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-send.js' `
+            $oopSendOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP SEND cursor comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused OOP SEND cursor, lock, length, and control-flow comparison passed.'
     return
 }
 

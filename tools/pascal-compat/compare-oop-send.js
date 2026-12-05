@@ -8,11 +8,11 @@ if (!pascalPath || !wasmPath) {
 function parseRows() {
   const lines = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
   const layouts = [
-    ['S', 2],
-    ['E', 2],
-    ['X', 3],
-    ['D', 1],
-    ['Q', 5],
+    ['S', 4],
+    ['E', 4],
+    ['X', 5],
+    ['D', 4],
+    ['Q', 11],
   ];
   if (lines.length !== layouts.length) {
     throw new Error(`Expected ${layouts.length} Pascal OOP SEND rows, found ${lines.length}`);
@@ -41,22 +41,23 @@ function readSigned16(bytes, offset) {
   if (result !== 0) throw new Error(`Production OOP SEND capture returned ${result}`);
 
   const pointer = exports.oop_send_capture_output_ptr();
-  const actual = new Uint8Array(exports.memory.buffer, pointer, 23);
-  const production = [
-    [actual[0], readSigned16(actual, 1)],
-    [actual[3], readSigned16(actual, 4)],
-    [actual[6], readSigned16(actual, 7), readSigned16(actual, 9)],
-    [readSigned16(actual, 11)],
-    [readSigned16(actual, 13), readSigned16(actual, 15),
-      readSigned16(actual, 17), readSigned16(actual, 19), readSigned16(actual, 21)],
-  ];
+  const actual = new Uint8Array(exports.memory.buffer, pointer, 56);
+  let outputIndex = 0;
+  const production = [4, 4, 5, 4, 11].map((count) => {
+    const row = [];
+    for (let field = 0; field < count; field++) {
+      row.push(readSigned16(actual, outputIndex));
+      outputIndex += 2;
+    }
+    return row;
+  });
   const pascal = parseRows();
   const expected = [
-    [1, 7], // Positive object self-send ignores the object's own lock.
-    [0, 0], // Negative event send respects the locked receiver.
-    [0, 0, 8], // A locked duplicate is skipped; the later name match receives the label.
-    [17], // Parsed self-send resumes at GO before the following same-line CYCLE.
-    [5, 0, 8, -1, 9], // Cross-send skips the lock, targets byte 8, then #END stores -1.
+    [1, 7, 17, 1], // Positive object self-send ignores the object's own lock.
+    [0, 0, 17, 1], // Negative event send respects the locked receiver.
+    [0, 0, 1, 8, 0], // A locked duplicate is skipped; the later name match receives the label.
+    [17, -1, 43, 1], // Parsed self-send redirects the aliased cursor and ends the script.
+    [5, -1, 34, 0, 0, 1, 8, -1, 9, 30, 0], // Cross-send continues locally; the target starts at its label.
   ];
 
   for (let row = 0; row < expected.length; row++) {
@@ -68,7 +69,7 @@ function readSigned16(bytes, offset) {
       }
     }
   }
-  console.log('Turbo Pascal versus production OOP #SEND: self/event lock rules, duplicate target iteration, same-line self-dispatch, and cross-object recipient execution match.');
+  console.log('Turbo Pascal versus production OOP #SEND: 5 routes and 28 send/cursor/length/lock/cycle fields match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

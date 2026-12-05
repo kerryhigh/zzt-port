@@ -35,12 +35,14 @@ begin
 	InstallScript(1, senderScript);
 	Board.Stats[1].P2 := 1;
 	sent := OopSend(1, 'GO', false);
-	WriteLn(output, 'S ', Ord(sent), ' ', Board.Stats[1].DataPos);
+	WriteLn(output, 'S ', Ord(sent), ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2);
 
 	{ A negative in-world event respects the same object's lock. }
 	Board.Stats[1].DataPos := 0;
 	sent := OopSend(-1, 'GO', false);
-	WriteLn(output, 'E ', Ord(sent), ' ', Board.Stats[1].DataPos);
+	WriteLn(output, 'E ', Ord(sent), ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2);
 
 	{ OopReadWord uppercases the command token; object and label source text may be lowercase. }
 	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
@@ -53,7 +55,8 @@ begin
 	InstallScript(3, openTargetScript);
 	Board.Stats[2].P2 := 1;
 	sent := OopSend(1, 'VILLAIN:HELLO', false);
-	WriteLn(output, 'X ', Ord(sent), ' ', Board.Stats[2].DataPos, ' ', Board.Stats[3].DataPos);
+	WriteLn(output, 'X ', Ord(sent), ' ', Board.Stats[2].DataPos, ' ', Board.Stats[2].P2,
+		' ', Board.Stats[3].DataPos, ' ', Board.Stats[3].P2);
 
 	{ The game passes DataPos by reference; a self-send redirects this call. }
 	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
@@ -63,7 +66,8 @@ begin
 	InstallScript(1, senderScript);
 	Board.Stats[1].P2 := 1;
 	OopExecute(1, Board.Stats[1].DataPos, 'Self send dispatch');
-	WriteLn(output, 'D ', Board.Stats[1].Cycle);
+	WriteLn(output, 'D ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2);
 
 	{ Parsed cross-object send continues locally; its target starts at the label. }
 	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
@@ -78,7 +82,9 @@ begin
 	OopExecute(1, Board.Stats[1].DataPos, 'Cross-object send dispatch');
 	targetStartPosition := Board.Stats[3].DataPos;
 	OopExecute(3, Board.Stats[3].DataPos, 'Villain target');
-	WriteLn(output, 'Q ', Board.Stats[1].Cycle, ' ', Board.Stats[2].DataPos,
-		' ', targetStartPosition, ' ', Board.Stats[3].DataPos, ' ', Board.Stats[3].Cycle);
+	WriteLn(output, 'Q ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ', Board.Stats[2].DataPos,
+		' ', Board.Stats[2].P2, ' ', targetStartPosition, ' ', Board.Stats[3].DataPos,
+		' ', Board.Stats[3].Cycle, ' ', Board.Stats[3].DataLen, ' ', Board.Stats[3].P2);
 	Close(output);
 end.

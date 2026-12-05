@@ -25710,6 +25710,59 @@
         },
         "published_revision": "5f1e9c03bb8a90e873af41d94e2167983c988454",
         "runtime_suite_rerun_for_this_record": true
+      },
+      {
+        "id": "2026-12-05-e2-05-oop-send-cursor",
+        "date": "2026-12-05",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "related_acceptance_cases": [
+          "E2-05-AC002"
+        ],
+        "routine": "OopSend and parsed #SEND with self/cross-object lock and cursor alias routes",
+        "source_revision": "d563b1ea4cf23c4818b3e55aa2bfd12d6308548b",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence_class": "D+DP+P",
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 28,
+        "fields_total": 28,
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "direct_pascal_output_repeated_identically": true,
+        "oracle_output_file": "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.out",
+        "oracle_output_bytes": 80,
+        "oracle_output_sha256": "7891AD37D66A0C016DA192CE5E46150C34DF89B6E8151DED0DCB1AF9F4108304",
+        "production_capture": "build/runtime-compatibility/oop_label.wasm",
+        "production_capture_bytes": 77088,
+        "production_capture_sha256": "3B724AE5D1DF6FE66517A1B18A4CED0EA6547D457715CA93294CD5FEC54331A2",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; proprietary, not redistributed",
+          "dosbox_x_file_version": "2022.09.0; external executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7",
+          "source_file_sha256": {
+            "verify.ps1": "DB3214EF21EFD08834DDE04E06305F3A9D19ED0C747AF00CD0BBD379D35FE327"
+          }
+        },
+        "source_hashes": {
+          "OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "OOPSEND.PAS": "43C91C34A4F49C4BFFE10A4681DC4ACD527559964934A918F565BD9BC3F7C72C",
+          "oop_label.c": "1CF2858224B6959D1BB36EE391A1582912BE181ED70C50822ED0A67FD751F70B",
+          "compare-oop-send.js": "66F0B4F9A06B8B2A1838FB4B4D51DA2E0717F599C1986B79400D3DBB06AEB6DF"
+        },
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopSendCursorOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md",
+        "acceptance_case_status": "partial",
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "detail": "Five routes and 28/28 fields matched in two independent focused runs; the raw direct-Pascal output repeated byte-identically and both runtime-suite runs passed. E2-05 AC002 remains partial; no E2-10 fixture credit."
       }
     ],
     "e2_09_editor_set_copy": {
@@ -26938,6 +26991,23 @@
         "integrated_fixture_credit_added": 0,
         "release_blocker_closed": false,
         "summary": "Added a Breakable target route to the existing PUSHTCH matrix. Two fresh direct compiled-Pascal/production runs matched 16/16 routes and 1,008/1,008 fields, and both runtime-suite runs passed. Case 16 confirms Breakable is not destructible by a Boulder push. No acceptance ID or E2-10 fixture was added; E2-04 remains partial."
+      },
+      {
+        "id": "2026-12-05-e2-05-oop-send-cursor",
+        "date": "2026-12-05",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "related_acceptance_cases": [
+          "E2-05-AC002"
+        ],
+        "acceptance_case_status": "partial",
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md",
+        "direct_pascal_sessions_added": 2,
+        "direct_differential_comparisons_added": 2,
+        "runtime_suite_runs_added": 2,
+        "integrated_fixture_credit_added": 0,
+        "release_blocker_closed": false,
+        "summary": "Extended the existing five-route #SEND probe to capture cursor, data length, and lock state. Two direct-Pascal/production runs matched 28/28 fields, the raw output repeated byte-identically, and both shared runtime-suite runs passed. No acceptance ID or E2-10 fixture was added; AC002 remains partial. The standalone WASM capture was 77,088 bytes (SHA-256 3B724AE5D1DF6FE66517A1B18A4CED0EA6547D457715CA93294CD5FEC54331A2)."
       }
     ],
     "e2_01_routine_inventory_audit": {

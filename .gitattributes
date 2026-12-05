@@ -94,3 +94,4 @@ tools/compatibility/evidence/2026-12-04-e2-04-pushable-destructible-stat-differe
 tools/compatibility/evidence/2026-12-04-e2-04-pushable-player-exclusion-differential.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.out -text whitespace=cr-at-eol
