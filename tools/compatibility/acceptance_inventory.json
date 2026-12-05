@@ -2443,7 +2443,10 @@
         "tools/pascal-compat/verify.ps1 -OopSendCursorOnly",
         "tools/pascal-compat/OOPSEND.PAS",
         "tools/pascal-compat/compare-oop-send.js",
-        "tools/runtime-compat/oop_label.c::run_oop_send_capture_checks"
+        "tools/runtime-compat/oop_label.c::run_oop_send_capture_checks",
+        "tools/pascal-compat/verify.ps1::OopSendCursorOnly",
+        "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md",
+        "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.out"
       ],
       "oracle_output": {
         "OopReadWord_inputs": 775,
@@ -2555,7 +2558,7 @@
           }
         }
       },
-      "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding. Supplemental direct `#SHOOT` state evidence now runs four compiled-Pascal cases through real production BoardShoot: Empty, Water, Solid, and Breakable, with 248/248 cursor, tile, stat, sound-queue, and draw-count fields matched. The complete command matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md. Supplemental 2026-12-04 D/DP evidence passes the 55-case OopExecute #IF state matrix: 1,485/1,485 fields match with Board.Stats[1].DataPos passed by reference, and the pinned direct Pascal rows repeat identically across three focused runs. This is only the existing #IF matrix; the complete per-command cursor/state matrix and required compound cases remain open. Supplemental direct D/DP evidence also exercises the #IF THEN separator with Board.Stats[1].DataPos aliased: two true/false cases match 54/54 state fields in each of two focused runs, including pinned byte-identical direct Pascal output. The broader command/state matrix and required compound cases remain open. Supplemental direct D/DP evidence now covers the eleven existing IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY flow cases through the real aliased DataPos field: 297/297 selected state fields matched in each of two focused runs, with the second run byte-matching the pinned direct-Pascal output. The shared runtime suite passed both runs (P). The complete command/state matrix and compound cases remain outstanding; AC002 remains partial. Supplemental direct D/DP evidence now passes the two existing flag-map routes with Board.Stats[1].DataPos aliased: the 420 map bytes, seven lookup results, and four cursor/stat fields per route match 435/435 values in each of two focused runs. The shared runtime suite passed both runs (P); its full-table offset assertion was updated after the output layout grew. This adds no acceptance case and leaves the complete OOP command/state matrix open. Supplemental direct D/DP evidence passes the two existing #SHOOT success/blocked sound-producer routes with Board.Stats[1].DataPos aliased: 26/26 cursor/stat/cycle/sound/active-queue values matched in each of two focused runs, with byte-identical pinned direct-Pascal output. The shared production runtime suite passed 2/2 runs (P). This adds no acceptance ID and no integrated-replay credit; AC002 remains partial. Supplemental D/DP evidence now runs the six existing #PLAY producer routes with Board.Stats[1].DataPos aliased: 343/343 cursor, length, cycle, sound-state, and active-queue values match in each of two focused runs, including the 128-note boundary, with byte-identical pinned Pascal output. The shared runtime suite passed 2/2 runs (P). This adds no acceptance ID, integrated-replay credit, or clean-suite credit; AC002 remains partial. Supplemental 2026-12-05 #SEND state capture adds five routes and matches 28/28 cursor, length, lock, result, and cycle fields in two fresh direct-Pascal/production runs; raw output repeats identically and both shared runtime-suite runs pass. AC002 remains partial. Supplemental direct D/DP/P evidence now covers same-object #HELLO to :HELLO and colon-qualified cross-object #VILLAIN:HELLO to :HELLO dispatch: four focused runs compare seven routes and 55 fields (43 final, 12 initial); all four 155-byte direct-Pascal outputs repeat byte-identically, and the shared runtime suite passes four times. Locked duplicate skip, sender continuation, and recipient execution are included. The initial plain-text draft entered TextWindowSelect/InputUpdate without a deterministic input tape and remains excluded. AC002 remains partial; no acceptance ID or release blocker was closed. See tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md. Supplemental 2026-12-05 D/DP/P evidence covers colon-qualified #VILLAIN:HELLO lookup across duplicate named objects when neither has the requested label: the sender continues through #CYCLE 7 and #END, both target cursors remain unchanged, and no Bad command error is raised. Four focused runs pass eight routes and 79 values (55 final, 24 initial); three preserved 216-byte direct-Pascal captures match byte-for-byte, and the shared runtime suite passes all four runs. No acceptance ID or blocker is closed; the full OOP command/state matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md.",
+      "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding. Supplemental direct `#SHOOT` state evidence now runs four compiled-Pascal cases through real production BoardShoot: Empty, Water, Solid, and Breakable, with 248/248 cursor, tile, stat, sound-queue, and draw-count fields matched. The complete command matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md. Supplemental 2026-12-04 D/DP evidence passes the 55-case OopExecute #IF state matrix: 1,485/1,485 fields match with Board.Stats[1].DataPos passed by reference, and the pinned direct Pascal rows repeat identically across three focused runs. This is only the existing #IF matrix; the complete per-command cursor/state matrix and required compound cases remain open. Supplemental direct D/DP evidence also exercises the #IF THEN separator with Board.Stats[1].DataPos aliased: two true/false cases match 54/54 state fields in each of two focused runs, including pinned byte-identical direct Pascal output. The broader command/state matrix and required compound cases remain open. Supplemental direct D/DP evidence now covers the eleven existing IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY flow cases through the real aliased DataPos field: 297/297 selected state fields matched in each of two focused runs, with the second run byte-matching the pinned direct-Pascal output. The shared runtime suite passed both runs (P). The complete command/state matrix and compound cases remain outstanding; AC002 remains partial. Supplemental direct D/DP evidence now passes the two existing flag-map routes with Board.Stats[1].DataPos aliased: the 420 map bytes, seven lookup results, and four cursor/stat fields per route match 435/435 values in each of two focused runs. The shared runtime suite passed both runs (P); its full-table offset assertion was updated after the output layout grew. This adds no acceptance case and leaves the complete OOP command/state matrix open. Supplemental direct D/DP evidence passes the two existing #SHOOT success/blocked sound-producer routes with Board.Stats[1].DataPos aliased: 26/26 cursor/stat/cycle/sound/active-queue values matched in each of two focused runs, with byte-identical pinned direct-Pascal output. The shared production runtime suite passed 2/2 runs (P). This adds no acceptance ID and no integrated-replay credit; AC002 remains partial. Supplemental D/DP evidence now runs the six existing #PLAY producer routes with Board.Stats[1].DataPos aliased: 343/343 cursor, length, cycle, sound-state, and active-queue values match in each of two focused runs, including the 128-note boundary, with byte-identical pinned Pascal output. The shared runtime suite passed 2/2 runs (P). This adds no acceptance ID, integrated-replay credit, or clean-suite credit; AC002 remains partial. Supplemental 2026-12-05 #SEND state capture adds five routes and matches 28/28 cursor, length, lock, result, and cycle fields in two fresh direct-Pascal/production runs; raw output repeats identically and both shared runtime-suite runs pass. AC002 remains partial. Supplemental direct D/DP/P evidence now covers same-object #HELLO to :HELLO and colon-qualified cross-object #VILLAIN:HELLO to :HELLO dispatch: four focused runs compare seven routes and 55 fields (43 final, 12 initial); all four 155-byte direct-Pascal outputs repeat byte-identically, and the shared runtime suite passes four times. Locked duplicate skip, sender continuation, and recipient execution are included. The initial plain-text draft entered TextWindowSelect/InputUpdate without a deterministic input tape and remains excluded. AC002 remains partial; no acceptance ID or release blocker was closed. See tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md. Supplemental 2026-12-05 D/DP/P evidence covers colon-qualified #VILLAIN:HELLO lookup across duplicate named objects when neither has the requested label: the sender continues through #CYCLE 7 and #END, both target cursors remain unchanged, and no Bad command error is raised. Four focused runs pass eight routes and 79 values (55 final, 24 initial); three preserved 216-byte direct-Pascal captures match byte-for-byte, and the shared runtime suite passes all four runs. No acceptance ID or blocker is closed; the full OOP command/state matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md. The existing eight-route OOPSEND D/DP/P trace also maps both OOP.PAS:802 outcomes and the duplicate-name retry/no-retry outcomes at OOP.PAS:294; this is cross-reference only and adds no run, acceptance case, or closure.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -36759,9 +36762,13 @@
         "evidence_class": "S+D+DP",
         "test_fixture": [
           "tools/pascal-compat/OOPSEND.PAS",
-          "tools/pascal-compat/compare-oop-send.js"
+          "tools/pascal-compat/compare-oop-send.js",
+          "tools/runtime-compat/oop_label.c::run_oop_send_capture_checks",
+          "tools/pascal-compat/verify.ps1::OopSendCursorOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md",
+          "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.out"
         ],
-        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Targeted duplicate-label send takes the found-label non-retry route; absent-label retry is not established. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md. Route-level cross-reference only; no probe was rerun.",
+        "verification_result": "The existing direct compiled-Pascal/production OOPSEND differential now establishes both outcomes of the duplicate-label retry at OOP.PAS:294. An absent :HELLO label retries across duplicate VILLAIN stats; matching labels and unqualified self labels take the no-retry route. The eight-route capture compares 79 values across four focused invocations, with the runtime suite passing each time. This is reused evidence; no new run or acceptance ID, and E2-05-AC002 remains partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_find_label"
         ],
@@ -36803,7 +36810,20 @@
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "duplicate-named-target-label-absent-retry-next-stat"
+          ],
+          "false_case_names": [
+            "duplicate-named-target-label-found-no-retry",
+            "unqualified-self-label-no-retry"
+          ],
+          "not_reached_case_names": [],
+          "mapping_basis": "D+DP/P: existing OOPSEND.PAS rows exercise both sides of (iDataPos < 0) and (targetSplitPos > 0). Missing :HELLO on both VILLAIN objects retries across the duplicate stats; matching-label and unqualified self-send routes do not retry."
+        },
+        "last_evidence_date": "2026-12-05",
+        "oracle_probe": "tools/pascal-compat/OOPSEND.PAS::OopExecute/OopSend"
       },
       {
         "id": "E2-05-BR-OOP-0308",
@@ -44034,9 +44054,15 @@
         "evidence_class": "S+D+DP",
         "test_fixture": [
           "tools/pascal-compat/OOPERR.PAS",
-          "tools/pascal-compat/compare-oop-errors.js"
+          "tools/pascal-compat/compare-oop-errors.js",
+          "tools/pascal-compat/OOPSEND.PAS",
+          "tools/pascal-compat/compare-oop-send.js",
+          "tools/runtime-compat/oop_label.c::run_oop_send_capture_checks",
+          "tools/pascal-compat/verify.ps1::OopSendCursorOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md",
+          "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.out"
         ],
-        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Unknown command falls through to an unsuccessful implicit OopSend; successful implicit-label fallback is not covered. See tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "verification_result": "Both outcomes of OopSend(statId, OopWord, false) at OOP.PAS:802 now map to the existing direct compiled-Pascal/production OOPSEND differential. Same-object and cross-object implicit label matches take the true route; a colon-qualified missing label across duplicate named targets takes the false route and continues the sender. The eight-route capture compares 79 values across four focused invocations, with the runtime suite passing each time. This is reused evidence; no new run or acceptance ID, and E2-05-AC002 remains partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
         ],
@@ -44078,7 +44104,20 @@
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "implicit-same-object-label-success",
+            "implicit-cross-object-label-success-after-locked-duplicate-skip"
+          ],
+          "false_case_names": [
+            "colon-qualified-implicit-label-missing-across-duplicate-targets"
+          ],
+          "not_reached_case_names": [],
+          "mapping_basis": "D+DP/P: the existing OOPSEND.PAS probe executes actual OopExecute unknown-command fallback through OopSend at OOP.PAS:802. Same-object and cross-object label routes take the true arm; the absent :HELLO label across duplicate VILLAIN targets takes the false arm and preserves sender continuation."
+        },
+        "last_evidence_date": "2026-12-05",
+        "oracle_probe": "tools/pascal-compat/OOPSEND.PAS::OopExecute/OopSend"
       },
       {
         "id": "E2-05-BR-OOP-0805",
