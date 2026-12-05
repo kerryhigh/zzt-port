@@ -7399,7 +7399,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "147e7b4f5315ee43caf26e5a8c558573ff5d7e2d",
+    "published_revision": "09ebcdda298c763030b5cf8d2acacd2d31abf5f6",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -28122,8 +28122,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "4dfb8d57ead0a7a15f3a2c7c307944e7f4fb4cf1",
-    "remote_parent": "a1618d3f5dd749e9dcd2b8e859fecfc2347647da",
+    "published_tree_sha": "8f5b77e3964cf12aec1a6a963b76710999798cb5",
+    "remote_parent": "499736cade2f561025e8f877a533093535f05cc6",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -28277,7 +28277,7 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "ac3d340267043866cb2414917c1b6d8ba28810c6",
+    "published_local_source_commit": "d8bf629ef16ad2ec2a453b6db71c0bbd64d577b7",
     "publication_method": "Connected @GitHub integration created and verified each published checkpoint from its exact local tree and mapped parent; branch updates were fast-forward only.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
@@ -29429,7 +29429,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "4dfb8d57ead0a7a15f3a2c7c307944e7f4fb4cf1",
+    "published_local_source_tree": "8f5b77e3964cf12aec1a6a963b76710999798cb5",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -32003,6 +32003,15 @@
         "local_parent": "a55658ffb61640b4be12150d90fe286b3038bdb1",
         "published_parent": "a1618d3f5dd749e9dcd2b8e859fecfc2347647da",
         "verification": "Connected @GitHub integration verified matching tree and mapped parent; main advanced without force. The published progress report, evidence note, and raw Pascal output were fetched back and their blob SHAs matched."
+      },
+      {
+        "local_commit": "d8bf629ef16ad2ec2a453b6db71c0bbd64d577b7",
+        "local_tree_sha": "8f5b77e3964cf12aec1a6a963b76710999798cb5",
+        "published_commit": "09ebcdda298c763030b5cf8d2acacd2d31abf5f6",
+        "published_tree_sha": "8f5b77e3964cf12aec1a6a963b76710999798cb5",
+        "local_parent": "a3d29f46b0687af9905f67111ac1a8c8e3737939",
+        "published_parent": "499736cade2f561025e8f877a533093535f05cc6",
+        "verification": "Connected @GitHub integration verified matching tree and mapped parent; main advanced without force. The progress report, evidence note, and raw Pascal output were fetched back and their blob SHAs matched."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -32089,7 +32098,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "a1618d3f5dd749e9dcd2b8e859fecfc2347647da",
+    "published_parent": "499736cade2f561025e8f877a533093535f05cc6",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
