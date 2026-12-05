@@ -7399,7 +7399,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "1512e5b73091f350fe0fc1542c8c530611625d22",
+    "published_revision": "1c4e545b01bd189f08a1e3d5c203b626641a8602",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -28708,7 +28708,7 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "0663d052e1f82471b8038066b149ad75ed1ae5d5",
+    "published_tree_sha": "6413cebfa69de316860bda3787f9558104c30cbf",
     "remote_parent": "d7671101b0b64de3047fa8cb9474d6d0e7620c78",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
@@ -28863,7 +28863,7 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "c85627cb6793164dd2c4537a3f7e9bbb2cf39b6b",
+    "published_local_source_commit": "51ebcce74005366f81a13a2f03d444573551a0d8",
     "publication_method": "Connected @GitHub integration published and verified the exact local tree as a fast-forward commit on main; local and remote parent checkpoints are mapped, with no force push.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
@@ -30015,7 +30015,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "0663d052e1f82471b8038066b149ad75ed1ae5d5",
+    "published_local_source_tree": "6413cebfa69de316860bda3787f9558104c30cbf",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -32733,6 +32733,15 @@
         "local_parent": "64ea0b954e4be05b7b05ac247a513be0052d0632",
         "published_parent": "d7671101b0b64de3047fa8cb9474d6d0e7620c78",
         "verification": "Connected GitHub integration confirmed all five changed blob SHAs and the exact local tree, fetched the published commit and updated Pascal oracle blob, then advanced main with the expected parent and no force."
+      },
+      {
+        "local_commit": "51ebcce74005366f81a13a2f03d444573551a0d8",
+        "local_tree_sha": "6413cebfa69de316860bda3787f9558104c30cbf",
+        "published_commit": "1c4e545b01bd189f08a1e3d5c203b626641a8602",
+        "published_tree_sha": "6413cebfa69de316860bda3787f9558104c30cbf",
+        "local_parent": "9246f465b5d4e9c5f344471a64781a72cd976de9",
+        "published_parent": "123f3329419dfa62e049ce4d65455f142c7e5fd3",
+        "verification": "Connected GitHub integration confirmed all five changed blob SHAs and the exact local tree, fetched the published commit and pinned oracle blob, then advanced main with the expected parent and no force."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -32819,7 +32828,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "d7671101b0b64de3047fa8cb9474d6d0e7620c78",
+    "published_parent": "123f3329419dfa62e049ce4d65455f142c7e5fd3",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
@@ -35358,16 +35367,16 @@
         "E2-03-AC004"
       ],
       "evidence_class": "D+DP+P",
-      "result": "scoped_pass_save_bytes_and_selected_final_state",
+      "result": "scoped_pass_three_save_routes_bytes_and_selected_final_state",
       "acceptance_case_status": "partial",
       "acceptance_ids_changed": [],
       "release_blockers_closed": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "source_revision": "c85627cb6793164dd2c4537a3f7e9bbb2cf39b6b",
-      "source_tree_sha": "0663d052e1f82471b8038066b149ad75ed1ae5d5",
-      "published_source_commit": "1512e5b73091f350fe0fc1542c8c530611625d22",
-      "published_tree_sha": "0663d052e1f82471b8038066b149ad75ed1ae5d5",
+      "source_revision": "51ebcce74005366f81a13a2f03d444573551a0d8",
+      "source_tree_sha": "6413cebfa69de316860bda3787f9558104c30cbf",
+      "published_source_commit": "1c4e545b01bd189f08a1e3d5c203b626641a8602",
+      "published_tree_sha": "6413cebfa69de316860bda3787f9558104c30cbf",
       "published_checkpoint_verified": true,
       "direct_pascal_sessions": 4,
       "direct_pascal_sessions_passed": 4,
@@ -35418,9 +35427,9 @@
       "production_route": [
         "zoo_tick / PlayerTick",
         "zoo_ui_tick",
-        "shared prompt and keyboard-input path",
-        "production world serializer",
-        "selected final-state capture after accepted save continuation"
+        "shared prompt and keyboard-input path for accepted-name, empty-name, and Escape routes",
+        "production world serializer for accepted save only",
+        "selected 16-field final-state capture after each prompt continuation"
       ],
       "direct_pascal_source_locations": [
         "third_party/reconstruction-of-zzt/SRC/GAME.PAS::PromptString line 559; WorldSave line 763; GameWorldSave line 815; GamePlayLoop line 1416",
@@ -35436,8 +35445,8 @@
       "oracle_outputs": [
         {
           "path": "tools/pascal-compat/oracle-outputs/EDSTKEY.OUT",
-          "bytes": 93,
-          "sha256": "517D6A0895A61BA52B09C20F497B866F9E5B06A40A1426827E184EEB3BA6EFC0"
+          "bytes": 314,
+          "sha256": "52DA187DF229E0B1761B63BDB902255E03618B41B8A7879CFDA3204EB85CA74D"
         },
         {
           "path": "tools/pascal-compat/oracle-outputs/EDSTKEY.SAV",
@@ -35453,21 +35462,20 @@
         "android_ndk": "27.2.12479018"
       },
       "commands": [
-        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable $dosbox",
-        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -CaptureE2_03KeyboardOracle -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable $dosbox",
-        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -CaptureE2_03KeyboardOracle -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe"
       ],
       "source_hashes": {
         "tools/pascal-compat/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
         "tools/pascal-compat/INPUT.PAS": "7B36FF4A6C3F607DB86BEF210A7ED8A924B25FAFA3ACB13C5553702CE933BCEA"
       },
       "evidence": "tools/compatibility/evidence/2026-12-05-e2-03-keyboard-save-tape.md",
-      "verification_limit": "Same-tape direct-Pascal/production differential compares the complete 835-byte saved file and 16 selected defined numeric final-state fields, plus the PLS/ORIGINAL names. It does not compare the trailing Pascal-only Q/quit result, direct input polling count, every per-cycle state, or the complete E2-03 transition/schedule matrix. AC001 and AC004 remain partial; no integrated corpus or clean-suite credit.",
-      "verification_result": "The capture invocation and subsequent pinned-oracle invocation each passed two fresh direct-Pascal sessions; the second checked the pinned 93-byte output and 835-byte save. Both focused invocations passed the runtime suite and serializer suite (2/2 each). Each run matched all 835 save bytes and 16/16 selected state fields for tape S → PLY → Left → S → Enter. Names PLS and ORIGINAL matched the production invariants. Zero unexplained mismatches in these runs. Two earlier comparisons were excluded only after identifying unequal setup (empty second board record and stale Pascal name tail). The quit-only Q suffix and full transition matrix remain outside the differential; no acceptance, E2-10, clean-suite, or blocker closure.",
+      "verification_limit": "Same-tape Pascal/production replay covers accepted-name, accepted-empty, and Escape prompt outcomes. It compares the accepted 835-byte .SAV and 16 selected numeric final-state fields for each of the three routes per replay. It does not compare the direct input-poll counts, the Pascal-only trailing Q/quit result, every per-cycle state, or the complete E2-03 transition/schedule matrix. AC001 and AC004 remain partial; no integrated corpus or clean-suite credit.",
+      "verification_result": "The capture invocation and subsequent pinned-oracle invocation each passed two fresh direct-Pascal sessions; the latter checked the pinned 314-byte output and 835-byte accepted save. Both focused invocations passed the runtime suite and serializer suite (2/2 each). Each of two production replay runs matched all three same-tape prompt outcomes, 48/48 selected numeric state fields (16 per route), and the accepted .SAV at 835/835 bytes. Names PLS/OLDNAME and world name ORIGINAL matched. The output records direct input-poll counts 8/11/3, but production does not compare them; its replay stops before Pascal's trailing Q. Zero unexplained mismatches. Two earlier comparisons were excluded after identifying unequal setup (empty second board record and stale Pascal name tail). No acceptance, E2-10, clean-suite, or blocker closure.",
       "state_differential_replays": 2,
       "state_differential_replays_passed": 2,
-      "state_fields_matched": 16,
-      "state_fields_total": 16,
+      "state_fields_matched": 48,
+      "state_fields_total": 48,
       "state_field_names": [
         "IsSave",
         "save/open count",
@@ -35487,11 +35495,43 @@
         "energizer ticks"
       ],
       "text_state_checks": {
-        "saved_game_filename": "PLS",
+        "accepted_saved_game_filename": "PLS",
+        "refused_saved_game_filename": "OLDNAME",
         "world_name": "ORIGINAL",
-        "result": "both asserted by direct output and production path"
+        "result": "all asserted by direct output and same-tape production path"
       },
-      "excluded_attempts_this_verification": 0
+      "excluded_attempts_this_verification": 0,
+      "state_routes_matched": 3,
+      "state_routes_total": 3,
+      "state_routes_per_replay": 3,
+      "state_route_names": [
+        "accepted name",
+        "accepted empty name",
+        "Escape"
+      ],
+      "state_fields_per_route": 16,
+      "state_fields_per_replay": 48,
+      "additional_input_tapes": [
+        {
+          "route": "accepted empty name",
+          "keys": [
+            "S",
+            "Backspace x8",
+            "Enter",
+            "Q"
+          ],
+          "production_suffix": "Q is direct-Pascal-only"
+        },
+        {
+          "route": "Escape",
+          "keys": [
+            "S",
+            "Escape",
+            "Q"
+          ],
+          "production_suffix": "Q is direct-Pascal-only"
+        }
+      ]
     }
   }
 }
