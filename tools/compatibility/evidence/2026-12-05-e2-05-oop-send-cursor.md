@@ -28,13 +28,13 @@ The exact direct-Pascal bytes are preserved in [`2026-12-05-e2-05-oop-send-curso
 
 The first draft used plain text `GO` instead of an unknown `#` command. Pascal treated that as text output, entered `TextWindowSelect` at `OOP.PAS:843`, and called `InputUpdate`; this fixture supplied no deterministic input tape. That run is excluded, and its apparent state difference is not compatibility evidence. The corrected `#HELLO` fixture reached the intended fallback branch; all four counted Pascal/production runs passed.
 
-Reference gameplay source was not modified. `third_party/reconstruction-of-zzt/SRC/OOP.PAS` remains SHA-256 `D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50`. The production engine source was not modified. Harness artifacts for the successful runs:
+Reference gameplay source was not modified. `third_party/reconstruction-of-zzt/SRC/OOP.PAS` remains SHA-256 `D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50`. The production engine source was not modified. Harness artifact sizes and hashes below are for the Windows working-copy bytes used by the successful runs; Git may normalize line endings in committed blobs.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
 | `tools/pascal-compat/OOPSEND.PAS` | 4,131 | `5E5B98CCDDF93BB2A65147EA63D5BCB0BF23ED91F87FD007CBABE8CA74AFD1BF` |
 | `tools/runtime-compat/oop_label.c` | 111,275 | `DEEFBA6456E4D5B373D3652D7FA29C94327DAD91098478766F336D8951153CE5` |
-| `tools/pascal-compat/compare-oop-send.js` | 3,189 | `42587A429AF7D02FAF59416319659E4D2AE2F40F58FC235AC5C3D658A61E41C6` |
+| `tools/pascal-compat/compare-oop-send.js` | 3,192 | `42587A429AF7D02FAF59416319659E4D2AE2F40F58FC235AC5C3D658A61E41C6` |
 | `tools/pascal-compat/verify.ps1` | 554,853 | `E14672A6F4DA3D7D30019EBED436906EA0C8FC0CAB9C8640175CFD0837327B37` |
 | `build/runtime-compatibility/oop_label.wasm` | 77,494 | `073FAE3DCAF7EB117E68679D290C96976D35C0D08F0172B94233E5BBFBD1996A` |
 
@@ -47,3 +47,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.p
 ```
 
 This supplements existing E2-05-AC002 evidence only. It adds no acceptance ID, closes no acceptance case or release blocker, earns no E2-10 fixture or clean-suite credit, and does not cover the full parser/state matrix, cross-object implicit-label layouts, or compound lock/recursion/termination interactions. E2-05 remains open.
+
+### Published checkpoint provenance
+
+The tested files and evidence are committed locally as `4342a35b1bb95c035ae0a7971a9cab4e120560c8` (tree `c0c3298eb5cff9d8c29aed74b7b01d1dbe3dd14a`, parent `6b684751f922d6550a0be3c3fb9412491f5f1b33`). The connected GitHub integration published the matching tree to [`kerryhigh/zzt-port`](https://github.com/kerryhigh/zzt-port) as [commit `4da18758b185d37b6947b0a675c232b08c02db0f`](https://github.com/kerryhigh/zzt-port/commit/4da18758b185d37b6947b0a675c232b08c02db0f), parented by `adde137c517ea68fcb282e614865ce943a6c4d93` (the published mapping of the local parent tree). The branch update and exact tree were verified through the integration. The raw `.out` file was fetched back through the integration with Git blob SHA-1 `5cf9763d4fb1afd238a560b0e9366b318971201f`.
