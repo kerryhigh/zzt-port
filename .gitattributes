@@ -90,3 +90,4 @@ tools/pascal-compat/oracle-outputs/EDBTITL.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBCAN.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBLIM.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBOOR.OUT -text -eol whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-04-e2-04-pushable-destructible-stat-differential.out -text whitespace=cr-at-eol
