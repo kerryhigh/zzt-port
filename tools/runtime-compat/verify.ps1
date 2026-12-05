@@ -531,6 +531,7 @@ $integratedGameplayArgs = @(
     '-I', (Join-Path $PSScriptRoot 'include'),
     '-I', $buildDir,
 	'-Wl,--no-entry', '-Wl,--export=run_integrated_gameplay_checks',
+	'-Wl,--export=run_integrated_player_save_action_checks', '-Wl,--export=integrated_player_save_action_output_ptr',
 	'-Wl,--export=run_board_close_oom_terminal_checks', '-Wl,--export=board_close_oom_terminal_results_ptr',
 	'-Wl,--export=run_integrated_title_lifecycle_checks',
 	'-Wl,--export=run_integrated_title_refused_abort_checks',

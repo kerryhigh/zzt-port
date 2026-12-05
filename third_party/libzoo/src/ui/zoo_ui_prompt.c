@@ -53,72 +53,69 @@ static zoo_tick_retval zoo_ui_prompt_string_cb(zoo_state *zoo, zoo_ui_prompt_sta
     zoo_osk_tick(state->ui, &state->osk);
 #endif
 
-	while ((key = zoo_ui_input_key_pop(&state->ui->input)) != 0) {
-        if (key & ZOO_KEY_RELEASED) continue;
+    /* Pascal PromptString calls InputReadWaitKey, which calls InputUpdate.
+       Consume each prompt key through the shared queue and buffer semantics;
+       otherwise typed names remain queued and are replayed as gameplay input. */
+    while (zoo_ui_input_key_pop(&state->ui->input) != 0) { }
+    zoo_input_update(&zoo->input);
+    key = zoo->input.key_pressed;
+    if (key == 0) return RETURN_NEXT_FRAME;
 
-        is_text_character = false;
-        if (key >= ZOO_KEY_CP437_BASE && key < (ZOO_KEY_CP437_BASE + 256)) {
-            text_character = (uint8_t) (key - ZOO_KEY_CP437_BASE);
-            is_text_character = text_character >= 32;
-        } else if (key >= 32 && key < 128) {
-            text_character = (uint8_t) key;
-            is_text_character = true;
+    is_text_character = key >= 32 && key < 128;
+    if (is_text_character) {
+        text_character = (uint8_t) key;
+        if (state->first_key_press) {
+            state->buffer[0] = '\0';
+            state->first_key_press = false;
         }
 
-        if (is_text_character) {
-            if (state->first_key_press) {
-                state->buffer[0] = '\0';
-                state->first_key_press = false;
-            }
-
-            accepted = false;
-            switch (state->mode) {
-            case ZOO_UI_PROMPT_NUMERIC:
-                accepted = (text_character >= '0') && (text_character <= '9');
-                break;
-            case ZOO_UI_PROMPT_ALPHANUMERIC:
-                if (
-                    ((zoo_toupper(text_character) >= 'A') && (zoo_toupper(text_character) <= 'Z'))
-                    || ((text_character >= '0') && text_character <= '9') || (text_character == '-')
-                ) {
-                    accepted = true;
-                    text_character = zoo_toupper(text_character);
-                }
-                break;
-            case ZOO_UI_PROMPT_ANY:
+        accepted = false;
+        switch (state->mode) {
+        case ZOO_UI_PROMPT_NUMERIC:
+            accepted = (text_character >= '0') && (text_character <= '9');
+            break;
+        case ZOO_UI_PROMPT_ALPHANUMERIC:
+            if (
+                ((zoo_toupper(text_character) >= 'A') && (zoo_toupper(text_character) <= 'Z'))
+                || ((text_character >= '0') && text_character <= '9') || (text_character == '-')
+            ) {
                 accepted = true;
-                break;
+                text_character = zoo_toupper(text_character);
             }
+            break;
+        case ZOO_UI_PROMPT_ANY:
+            accepted = true;
+            break;
+        }
 
-            if (accepted) {
-                buf_len = strlen(state->buffer);
-                if (buf_len < state->width) {
-                    state->buffer[buf_len] = (char) text_character;
-                    state->buffer[buf_len + 1] = '\0';
-                }
-                changed = true;
-            }
-        } else if (key == ZOO_KEY_LEFT || key == ZOO_KEY_BACKSPACE) {
+        if (accepted) {
             buf_len = strlen(state->buffer);
-            if (buf_len > 0) {
-                state->buffer[buf_len - 1] = '\0';
-                changed = true;
+            if (buf_len < state->width) {
+                state->buffer[buf_len] = (char) text_character;
+                state->buffer[buf_len + 1] = '\0';
             }
-        } else if (key == ZOO_KEY_ENTER || key == ZOO_KEY_ESCAPE) {
-            ret_cb = state->callback(state->ui, key == ZOO_KEY_ESCAPE ? state->orig_buffer : state->buffer, key != ZOO_KEY_ESCAPE);
-            
+            changed = true;
+        }
+    } else if (key == ZOO_KEY_LEFT || key == ZOO_KEY_BACKSPACE) {
+        buf_len = strlen(state->buffer);
+        if (buf_len > 0) {
+            state->buffer[buf_len - 1] = '\0';
+            changed = true;
+        }
+    } else if (key == ZOO_KEY_ENTER || key == ZOO_KEY_ESCAPE) {
+        ret_cb = state->callback(state->ui, key == ZOO_KEY_ESCAPE ? state->orig_buffer : state->buffer, key != ZOO_KEY_ESCAPE);
+
 #ifdef ZOO_UI_OSK
-            zoo_osk_close(state->ui, &state->osk);
+        zoo_osk_close(state->ui, &state->osk);
 #endif
 
-            zoo_restore_display(state->ui->zoo, state->screen_copy, 60, 25, 0, 0, 60, 25, 0, 0);
-            zoo_free_display(state->ui->zoo, state->screen_copy);
-            free(state);
-            return EXIT;
-        }
-
-        state->first_key_press = false;
+        zoo_restore_display(state->ui->zoo, state->screen_copy, 60, 25, 0, 0, 60, 25, 0, 0);
+        zoo_free_display(state->ui->zoo, state->screen_copy);
+        free(state);
+        return EXIT;
     }
+
+    state->first_key_press = false;
 
     if (changed) {
         zoo_ui_prompt_string_draw(zoo, state);

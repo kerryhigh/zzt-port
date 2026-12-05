@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "../../third_party/libzoo/src/ui/zoo_ui.c"
+#include "../../third_party/libzoo/src/libzoo/zoo_input.c"
 #include "../../third_party/libzoo/src/ui/zoo_ui_input.c"
 char *strcpy(char *destination, const char *source);
 #include "../../third_party/libzoo/src/ui/zoo_ui_prompt.c"
@@ -90,17 +91,6 @@ void *memmove(void *destination, const void *source, size_t length) {
         }
     }
     return destination;
-}
-
-void zoo_input_key_press(zoo_input_state *state, uint16_t key) {
-    (void) state;
-    (void) key;
-}
-
-void zoo_input_action_set(zoo_input_state *state, zoo_input_action action, bool value) {
-    (void) state;
-    (void) action;
-    (void) value;
 }
 
 void zoo_game_resolve_action(zoo_state *state) {

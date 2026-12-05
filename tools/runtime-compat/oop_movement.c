@@ -7,6 +7,14 @@
 #include "zoo_high_scores.h"
 #include "zoo_random.h"
 
+char *strcpy(char *destination, const char *source) {
+	char *result = destination;
+	do {
+		*destination++ = *source;
+	} while (*source++ != '\0');
+	return result;
+}
+
 static zoo_state state;
 static int32_t board_close_oom_terminal_results[18];
 static int board_close_oom_test_fail_next_malloc;
@@ -965,6 +973,215 @@ void zoo_sound_queue(zoo_sound_state *sound, int16_t priority, const uint8_t *da
 #define zoo_has_hsecs_elapsed zoo_has_hsecs_elapsed_host
 #include "../../third_party/libzoo/src/libzoo/zoo.c"
 #undef zoo_has_hsecs_elapsed
+
+#include "../../third_party/libzoo/src/ui/zoo_ui_input.c"
+#include "../../third_party/libzoo/src/ui/zoo_ui.c"
+#include "../../third_party/libzoo/src/ui/zoo_ui_prompt.c"
+
+static zoo_ui_state integrated_player_save_ui;
+static zoo_io_driver integrated_player_save_io;
+static uint8_t integrated_player_save_bytes[65536];
+static int32_t integrated_player_save_action_output[4 * 18];
+static char integrated_player_save_filename[ZOO_PATH_MAX + 1];
+static size_t integrated_player_save_byte_count;
+static int integrated_player_save_open_count;
+static int integrated_player_save_close_count;
+
+static size_t integrated_player_save_write(zoo_io_handle *handle, const uint8_t *bytes, size_t length) {
+	size_t available = sizeof(integrated_player_save_bytes) - integrated_player_save_byte_count;
+	if (length > available) {
+		handle->io_result = ZOO_IO_ERROR_ACCESS_DENIED;
+		return 0;
+	}
+	memcpy(integrated_player_save_bytes + integrated_player_save_byte_count, bytes, length);
+	integrated_player_save_byte_count += length;
+	return length;
+}
+
+static size_t integrated_player_save_putc(zoo_io_handle *handle, uint8_t value) {
+	uint8_t byte = (uint8_t) value;
+	return integrated_player_save_write(handle, &byte, 1);
+}
+
+static void integrated_player_save_close(zoo_io_handle *handle) {
+	handle->opened = false;
+	integrated_player_save_close_count++;
+}
+
+static zoo_io_handle integrated_player_save_open(zoo_io_driver *driver, const char *filename, zoo_io_mode mode) {
+	zoo_io_handle handle;
+	size_t length = 0;
+	(void) driver;
+	memset(&handle, 0, sizeof(handle));
+	while (length < ZOO_PATH_MAX && filename[length] != '\0') {
+		integrated_player_save_filename[length] = filename[length];
+		length++;
+	}
+	integrated_player_save_filename[length] = '\0';
+	if (mode != MODE_WRITE) {
+		handle.io_result = ZOO_IO_ERROR_ACCESS_DENIED;
+		return handle;
+	}
+	integrated_player_save_open_count++;
+	handle.len_orig = sizeof(integrated_player_save_bytes);
+	handle.len = handle.len_orig;
+	handle.func_write = integrated_player_save_write;
+	handle.func_putc = integrated_player_save_putc;
+	handle.func_close = integrated_player_save_close;
+	handle.opened = true;
+	return handle;
+}
+
+static zoo_tick_retval integrated_player_save_host_frame(void) {
+	zoo_tick_retval result;
+	int immediate_count = 0;
+	zoo_ui_tick(&integrated_player_save_ui);
+	do {
+		result = zoo_tick(&state);
+		if (result == RETURN_IMMEDIATE && ++immediate_count >= 32) return ERROR;
+	} while (result == RETURN_IMMEDIATE);
+	return result;
+}
+
+static void integrated_player_save_queue_key(uint16_t key) {
+	zoo_ui_input_key(&state, &integrated_player_save_ui.input, key, true);
+	zoo_ui_input_key(&state, &integrated_player_save_ui.input, key, false);
+}
+
+static int integrated_player_save_case(int case_index, bool escape, bool empty, bool edit) {
+	static const char save_name[] = "PLY";
+	static const char edited_save_name[] = "PLS";
+	const char *expected_save_name = edit ? edited_save_name : save_name;
+	zoo_tick_retval first_result, action_result, prompt_result, final_result;
+	int32_t *row = integrated_player_save_action_output + case_index * 18;
+	int key_index;
+	int expected_saves = (!escape && !empty) ? 1 : 0;
+	int expected_name = (!escape && !empty) ? 1 : 0;
+
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	memset(&integrated_player_save_io, 0, sizeof(integrated_player_save_io));
+	memset(integrated_player_save_bytes, 0, sizeof(integrated_player_save_bytes));
+	memset(integrated_player_save_filename, 0, sizeof(integrated_player_save_filename));
+	integrated_player_save_byte_count = 0;
+	integrated_player_save_open_count = 0;
+	integrated_player_save_close_count = 0;
+	integrated_normalized_input_at_update = false;
+	integrated_normalized_input_tape = NULL;
+	integrated_normalized_input_tape_length = 0;
+	force_elapsed_for_tick_check = true;
+	state.d_video = &video;
+	state.d_io = &integrated_player_save_io;
+	state.d_io->func_open_file = integrated_player_save_open;
+	state.func_draw_sidebar = test_sidebar_update;
+	state.func_random = integrated_gameplay_random;
+	state.random_seed = 0;
+	state.tick_speed = 1;
+	video.func_write = test_video_write;
+	zoo_world_create(&state);
+	zoo_board_create(&state);
+	state.game_state = GS_PLAY;
+	state.world.info.health = 100;
+	state.world.info.torch_ticks = 2;
+	strncpy(state.world.info.name, "ORIGINAL", sizeof(state.world.info.name) - 1);
+	strncpy(state.saved_game_filename, "SAVED", sizeof(state.saved_game_filename) - 1);
+	state.board.stat_count = 0;
+	state.board.stats[0].x = 10;
+	state.board.stats[0].y = 10;
+	state.board.stats[0].cycle = 1;
+	state.board.stats[0].under.element = ZOO_E_EMPTY;
+	state.board.stats[0].under.color = 0;
+	state.board.tiles[10][10].element = ZOO_E_PLAYER;
+	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	state.current_tick = 1;
+	state.current_stat_tick = 0;
+	state.tick_duration = 1;
+	state.game_paused = false;
+	zoo_ui_init(&integrated_player_save_ui, &state);
+
+	integrated_player_save_queue_key('s');
+	first_result = integrated_player_save_host_frame();
+	action_result = integrated_player_save_host_frame();
+	row[0] = case_index;
+	row[1] = first_result;
+	row[2] = action_result;
+	row[3] = state.game_action_requested;
+	row[4] = state.game_tick_state;
+	row[5] = state.call_stack.call != NULL ? state.call_stack.call->type : -1;
+	if (first_result != RETURN_NEXT_CYCLE || action_result != RETURN_NEXT_FRAME
+		|| state.game_action_requested != ZOO_GAME_ACTION_SAVE_WORLD
+		|| state.game_tick_state != 2 || state.call_stack.call == NULL) return 10 + case_index;
+
+	prompt_result = integrated_player_save_host_frame();
+	row[6] = prompt_result;
+	row[7] = state.game_action_requested;
+	row[8] = state.call_stack.call != NULL ? state.call_stack.call->type : -1;
+	if (prompt_result != RETURN_NEXT_FRAME || state.game_action_requested != ZOO_GAME_ACTION_NONE
+		|| state.call_stack.call == NULL || state.call_stack.call->type != CALLBACK) return 20 + case_index;
+
+	if (escape) {
+		integrated_player_save_queue_key(ZOO_KEY_ESCAPE);
+		final_result = integrated_player_save_host_frame();
+	} else {
+		if (empty) {
+			for (key_index = 0; key_index < 8; key_index++) {
+				integrated_player_save_queue_key(ZOO_KEY_BACKSPACE);
+				if (integrated_player_save_host_frame() != RETURN_NEXT_FRAME) return 30 + case_index;
+			}
+		} else {
+			for (key_index = 0; save_name[key_index] != '\0'; key_index++) {
+				integrated_player_save_queue_key((uint8_t) save_name[key_index]);
+				if (integrated_player_save_host_frame() != RETURN_NEXT_FRAME) return 40 + case_index;
+			}
+			if (edit) {
+				integrated_player_save_queue_key(ZOO_KEY_LEFT);
+				if (integrated_player_save_host_frame() != RETURN_NEXT_FRAME) return 45 + case_index;
+				integrated_player_save_queue_key('S');
+				if (integrated_player_save_host_frame() != RETURN_NEXT_FRAME) return 46 + case_index;
+			}
+		}
+		integrated_player_save_queue_key(ZOO_KEY_ENTER);
+		final_result = integrated_player_save_host_frame();
+	}
+	row[9] = final_result;
+	row[10] = integrated_player_save_open_count;
+	row[11] = integrated_player_save_close_count;
+	row[12] = (int32_t) integrated_player_save_byte_count;
+	row[13] = state.current_stat_tick;
+	row[14] = state.world.info.torch_ticks;
+	row[15] = state.input.key_pressed;
+	row[16] = state.input.key_buffer_count;
+	row[17] = state.current_tick;
+	if (final_result != RETURN_NEXT_CYCLE || integrated_player_save_open_count != expected_saves
+		|| integrated_player_save_close_count != expected_saves
+		|| (expected_saves && (integrated_player_save_byte_count <= 514
+			|| strcmp(integrated_player_save_filename, edit ? "PLS.SAV" : "PLY.SAV") != 0
+			|| strcmp(state.saved_game_filename, expected_save_name) != 0))
+		|| (!expected_name && strcmp(state.saved_game_filename, "SAVED") != 0)
+		|| strcmp(state.world.info.name, "ORIGINAL") != 0
+		|| state.current_stat_tick != 0 || state.current_tick != 3 || state.world.info.torch_ticks != 0
+		|| state.input.key_pressed != 0 || state.input.key_buffer_count != 0
+		|| state.call_stack.call != NULL) return 50 + case_index;
+	return 0;
+}
+
+int32_t run_integrated_player_save_action_checks(void) {
+	int result;
+	memset(integrated_player_save_action_output, 0, sizeof(integrated_player_save_action_output));
+	result = integrated_player_save_case(0, false, false, false);
+	if (result != 0) return result;
+	result = integrated_player_save_case(1, false, true, false);
+	if (result != 0) return result;
+	result = integrated_player_save_case(2, true, false, false);
+	if (result != 0) return result;
+	result = integrated_player_save_case(3, false, false, true);
+	if (result != 0) return result;
+	return 0;
+}
+
+uint32_t integrated_player_save_action_output_ptr(void) {
+	return (uint32_t) (uintptr_t) integrated_player_save_action_output;
+}
 
 static uint16_t transition_table_outputs[2 * ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT + 2];
 

@@ -821,6 +821,13 @@ function pascalSoundParse(input) {
     throw new Error(`Integrated gameplay invariant failed: ammo=${integratedOutput[0]}, gems=${integratedOutput[1]}, stats=${integratedOutput[11]}, paused=${integratedPaused}, exit=${integratedExitRequested}`);
   }
   console.log('Integrated gameplay replay: paused start, queued movement, boulder push, live #GIVE/#IDLE object, and six deterministic cycles produce a complete production-state snapshot');
+  const playerSaveActionResult = integratedInstance.exports.run_integrated_player_save_action_checks();
+  const playerSaveActionPointer = integratedInstance.exports.integrated_player_save_action_output_ptr() >>> 0;
+  const playerSaveActionTrace = new Int32Array(integratedInstance.exports.memory.buffer, playerSaveActionPointer, 4 * 18);
+  if (playerSaveActionResult !== 0) {
+    throw new Error(`Integrated PlayerTick/UI S-save route returned ${playerSaveActionResult}; trace=${Array.from(playerSaveActionTrace).join(' ')}`);
+  }
+  console.log(`Integrated PlayerTick/UI S-save route: accepted file ${playerSaveActionTrace[10]} open, ${playerSaveActionTrace[12]} bytes; Left edits a typed name; empty and Escape create no files; player cursor/timer resume once (${playerSaveActionTrace[13]}/${playerSaveActionTrace[14]})`);
   const actualBoardEdgeResult = integratedInstance.exports.run_integrated_board_edge_actual_transition_checks();
   if (actualBoardEdgeResult !== 0) {
     throw new Error(`Actual production board-edge transition replay returned ${actualBoardEdgeResult}`);
