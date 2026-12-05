@@ -820,6 +820,22 @@ def main() -> None:
             ),
         }
 
+    e2_03_player_save_action = runner.get("e2_03_player_save_action_runtime", {})
+    if e2_03_player_save_action and e2_03_player_save_action.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": e2_03_player_save_action.get("date"),
+            "routine": "PlayerTick S-key save action and shared UI prompt suspension (focused P)",
+            "source_revision": e2_03_player_save_action.get("source_revision"),
+            "published_source_commit": e2_03_player_save_action.get("published_source_commit"),
+            "evidence": e2_03_player_save_action.get("evidence"),
+            "detail": (
+                f"P runtime suite {e2_03_player_save_action.get('runtime_suite_runs_passed', 'not recorded')}/{e2_03_player_save_action.get('runtime_suite_runs', 'not recorded')} passed (exit {e2_03_player_save_action.get('runtime_suite_exit_code', 'not recorded')}); "
+                f"player action yields and resumes once, and shared prompt checks accepted, empty, Escape, and accepted-name persistence; "
+                f"toolchain NDK {e2_03_player_save_action.get('toolchain', {}).get('ndk', 'not recorded')}, Node {e2_03_player_save_action.get('toolchain', {}).get('node', 'not recorded')}; "
+                f"no new D/DP comparison, integrated-fixture credit, clean-suite credit, acceptance closure, or blocker closure; AC001/AC004 remain partial"
+            ),
+        }
+
     # The explicit latest_focused_engine_attempt above wins same-day ties;
     # append-ordered focused records replace it only when they are later dated.
     if focused_runs:
@@ -850,7 +866,7 @@ def main() -> None:
         "",
         f"**Milestone status:** {'complete' if closed == 11 and not remaining else 'in progress'}  ",
         f"**Mandatory blockers closed:** {closed}/11  ",
-        f"**Most recent focused differential:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`{latest_focused_detail_suffix}; source `{latest_focused_source}`{published_focused_suffix}{latest_focused_evidence_suffix}  ",
+        f"**Most recent focused engine verification:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`{latest_focused_detail_suffix}; source `{latest_focused_source}`{published_focused_suffix}{latest_focused_evidence_suffix}  ",
         f"**Last full regression-suite run:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}` (reused staging directories; not the E2-11 fresh-staging gate)  ",
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-inventory correction {inventory_correction_date or 'none'}; location correction {location_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",

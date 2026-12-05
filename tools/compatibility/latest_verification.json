@@ -35150,6 +35150,68 @@
           "sav_created": false
         }
       ]
+    },
+    "e2_03_player_save_action_runtime": {
+      "id": "2026-12-05-e2-03-player-save-action-runtime",
+      "date": "2026-12-05",
+      "blocker": "E2-03",
+      "acceptance_cases": [
+        "E2-03-AC001",
+        "E2-03-AC004"
+      ],
+      "evidence_class": "P",
+      "result": "passed_production_only_player_tick_and_shared_ui_save_action_assertions",
+      "acceptance_case_status": "partial",
+      "direct_pascal_sessions_this_followup": 0,
+      "direct_differential_comparisons_this_followup": 0,
+      "reused_direct_pascal_sessions": 2,
+      "reused_pascal_production_serialized_comparisons": 1,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "player_tick_assertions": [
+        "production zoo_tick invokes the player S branch and yields RETURN_NEXT_FRAME with a state-2 continuation",
+        "pending save action suspends stat cursor and torch timer across additional zoo_tick calls",
+        "resolving the action resumes after the save prompt once; cursor advances once and torch timer decrements once"
+      ],
+      "shared_ui_assertions": [
+        "zoo_ui_tick consumes the pending save action and opens the actual string prompt callback",
+        "SAVED plus Enter writes once; empty plus Enter and Escape perform no file operation and retain the filename",
+        "accepted PLYSAVE becomes the next default and opens PLYSAVE.SAV"
+      ],
+      "test_boundary": "Player loop and shared UI consumer are verified in separate production harnesses; UI action is injected by the harness, and video/file operations are stubbed. This is not an integrated player-to-UI differential.",
+      "integrated_fixture_credit_added": 0,
+      "clean_suite_credit_added": false,
+      "release_blocker_closed": false,
+      "source_revision": "2d5e98d279810a6211ebed80418367299c43719a",
+      "source_tree_sha": "3f13cbdfe965aaaaf62146dafe5f512c3fca97fa",
+      "published_source_commit": "13211adfa18c32bf93b77675a6ed526ad5e24759",
+      "published_tree_sha": "3f13cbdfe965aaaaf62146dafe5f512c3fca97fa",
+      "parent_local_revision": "165eff97146e145e5fca242996de257bb8fb4511",
+      "parent_published_revision": "fcb2b8fe14d6d71f1e427c057a9a19adcd7ed9c6",
+      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "android_build": {
+        "status": "passed",
+        "command": "GRADLE_USER_HOME=build/gradle-user-home gradlew.bat :app:assembleDebug",
+        "abis": [
+          "arm64-v8a",
+          "x86_64"
+        ],
+        "engine_acceptance_credit": 0,
+        "device_smoke": false,
+        "runs": 2
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-05-e2-03-player-save-action-runtime.md",
+      "toolchain": {
+        "runtime_harness": "Android NDK 27.2.12479018 bundled Clang 18.0.3 targeting WebAssembly; Node.js v22.19.0",
+        "android_build": "Gradle 8.11.1; JVM 17.0.20.1; Android NDK 27.2.12479018",
+        "ndk": "27.2.12479018",
+        "clang": "18.0.3",
+        "node": "v22.19.0",
+        "gradle": "8.11.1",
+        "java": "17.0.20.1"
+      },
+      "note": "Two final full runtime-suite runs passed after all implementation and harness changes. Three earlier invocations stopped before completion due to harness setup errors (one compile declaration issue and two unresolved unused UI import issues); no production compatibility assertion failed in those attempts. Existing direct D prompt outcomes and the 835/835-byte serializer DP are reused from the linked player-loop save-route evidence. No integrated-fixture, clean-suite, acceptance-closure, or blocker-closure credit."
     }
   }
 }
