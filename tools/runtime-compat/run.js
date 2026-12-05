@@ -828,6 +828,21 @@ function pascalSoundParse(input) {
     throw new Error(`Integrated PlayerTick/UI S-save route returned ${playerSaveActionResult}; trace=${Array.from(playerSaveActionTrace).join(' ')}`);
   }
   console.log(`Integrated PlayerTick/UI S-save route: accepted file ${playerSaveActionTrace[10]} open, ${playerSaveActionTrace[12]} bytes; Left edits a typed name; empty and Escape create no files; player cursor/timer resume once (${playerSaveActionTrace[13]}/${playerSaveActionTrace[14]})`);
+  const pascalPlayerSavePath = process.env.ZZT_E2_03_PLAYER_SAVE_FIXTURE;
+  if (pascalPlayerSavePath) {
+    const expectedPlayerSave = fs.readFileSync(pascalPlayerSavePath);
+    const playerSaveBytesPointer = integratedInstance.exports.integrated_player_save_action_bytes_ptr() >>> 0;
+    const playerSaveBytesLength = integratedInstance.exports.integrated_player_save_action_bytes_length() >>> 0;
+    const actualPlayerSave = Buffer.from(new Uint8Array(integratedInstance.exports.memory.buffer, playerSaveBytesPointer, playerSaveBytesLength).slice());
+    if (!actualPlayerSave.equals(expectedPlayerSave)) {
+      let at = 0;
+      while (at < Math.min(actualPlayerSave.length, expectedPlayerSave.length) && actualPlayerSave[at] === expectedPlayerSave[at]) at++;
+      const start = Math.max(0, at - 8);
+      const end = Math.min(Math.max(actualPlayerSave.length, expectedPlayerSave.length), at + 9);
+      throw new Error(`E2-03 direct Pascal/integrated production keyboard save mismatch at byte ${at}; lengths ${expectedPlayerSave.length}/${actualPlayerSave.length}; Pascal=${expectedPlayerSave.subarray(start, end).toString('hex')}; production=${actualPlayerSave.subarray(start, end).toString('hex')}`);
+    }
+    console.log(`E2-03 same-tape compiled-Pascal/production .SAV differential passed: ${expectedPlayerSave.length}/${actualPlayerSave.length} bytes (S → PLY → Left → S → Enter)`);
+  }
   const actualBoardEdgeResult = integratedInstance.exports.run_integrated_board_edge_actual_transition_checks();
   if (actualBoardEdgeResult !== 0) {
     throw new Error(`Actual production board-edge transition replay returned ${actualBoardEdgeResult}`);

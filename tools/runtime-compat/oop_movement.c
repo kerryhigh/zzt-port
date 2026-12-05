@@ -1078,21 +1078,44 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	state.random_seed = 0;
 	state.tick_speed = 1;
 	video.func_write = test_video_write;
+	if (edit) {
+		/* The Pascal probe enters this route after assigning a 20-byte name,
+		 * then WorldCreate and a shorter assignment retain the string tail. */
+		zoo_io_pstring_assign_pascal(state.world.info.name,
+			sizeof(state.world.info.name) - 1, state.world.info.io_name_data,
+			&state.world.info.io_name_length, &state.world.info.io_name_valid,
+			"ABCDEFGHIJKLMNOPQRST", 20);
+	}
 	zoo_world_create(&state);
 	zoo_board_create(&state);
 	state.game_state = GS_PLAY;
 	state.world.info.health = 100;
-	state.world.info.torch_ticks = 2;
-	strncpy(state.world.info.name, "ORIGINAL", sizeof(state.world.info.name) - 1);
+	state.world.info.torch_ticks = edit ? 0 : 2;
+	state.world.info.is_save = edit;
+	if (edit) {
+		/* Match EDSAVE's second empty board record and Pascal short-string tail. */
+		state.world.board_count = 1;
+		state.world.board_len[1] = 0;
+		state.world.board_data[1] = NULL;
+		state.world.board_external[1] = true;
+		zoo_io_pstring_assign_pascal(state.world.info.name,
+			sizeof(state.world.info.name) - 1, state.world.info.io_name_data,
+			&state.world.info.io_name_length, &state.world.info.io_name_valid,
+			"ORIGINAL", 8);
+	} else {
+		strncpy(state.world.info.name, "ORIGINAL", sizeof(state.world.info.name) - 1);
+	}
 	strncpy(state.saved_game_filename, "SAVED", sizeof(state.saved_game_filename) - 1);
-	state.board.stat_count = 0;
-	state.board.stats[0].x = 10;
-	state.board.stats[0].y = 10;
-	state.board.stats[0].cycle = 1;
-	state.board.stats[0].under.element = ZOO_E_EMPTY;
-	state.board.stats[0].under.color = 0;
-	state.board.tiles[10][10].element = ZOO_E_PLAYER;
-	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	if (!edit) {
+		state.board.stat_count = 0;
+		state.board.stats[0].x = 10;
+		state.board.stats[0].y = 10;
+		state.board.stats[0].cycle = 1;
+		state.board.stats[0].under.element = ZOO_E_EMPTY;
+		state.board.stats[0].under.color = 0;
+		state.board.tiles[10][10].element = ZOO_E_PLAYER;
+		state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	}
 	state.current_tick = 1;
 	state.current_stat_tick = 0;
 	state.tick_duration = 1;
@@ -1181,6 +1204,14 @@ int32_t run_integrated_player_save_action_checks(void) {
 
 uint32_t integrated_player_save_action_output_ptr(void) {
 	return (uint32_t) (uintptr_t) integrated_player_save_action_output;
+}
+
+uint32_t integrated_player_save_action_bytes_ptr(void) {
+	return (uint32_t) (uintptr_t) integrated_player_save_bytes;
+}
+
+uint32_t integrated_player_save_action_bytes_length(void) {
+	return (uint32_t) integrated_player_save_byte_count;
 }
 
 static uint16_t transition_table_outputs[2 * ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT + 2];

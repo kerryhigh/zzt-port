@@ -9,6 +9,7 @@ var
 	output: text;
 	saveOutput: text;
 	playerTickOutput: text;
+	keyboardOutput: text;
 	mode, i, fileNameLength: integer;
 begin
 	VideoWriteText := QuietWrite;
@@ -165,4 +166,50 @@ begin
 			' ', Ord(GamePlayExitRequested));
 	end;
 	Close(playerTickOutput);
+
+	{ Keep the typed-key tape in its own capture so the existing three-route
+	  EDSTICK oracle remains unchanged. Original PromptString and InputReadWaitKey
+	  consume these keys through only the staged InputUpdate source. }
+	WorldUnload;
+	WorldCreate;
+	BoardCreate;
+	World.BoardCount := 1;
+	World.Info.CurrentBoard := 0;
+	World.BoardLen[1] := 0;
+	World.BoardData[1] := nil;
+	World.Info.unk1 := 0;
+	World.Info.Name := 'ORIGINAL';
+	World.Info.IsSave := true;
+	SavedGameFileName := 'OLDNAME';
+	EditorSaveProbeMode := 9;
+	EditorSaveProbeKeyTape := 'SPLY' + KEY_LEFT + 'S' + KEY_ENTER + 'Q';
+	EditorSaveProbeSaveCalls := 0;
+	EditorSaveProbeWorldSaveCalls := 0;
+	EditorSaveProbeInputCalls := 0;
+	GameStateElement := E_PLAYER;
+	JustStarted := false;
+	GamePaused := false;
+	GamePlayExitRequested := false;
+	TickSpeed := 0;
+	TickTimeCounter := 0;
+	SoundTimeCheckCounter := 0;
+	TimerTicks := 0;
+	UseSystemTimeForElapsed := false;
+	SoundEnabled := false;
+	SoundIsPlaying := false;
+	SoundCurrentPriority := -1;
+	SoundBlockQueueing := false;
+	SoundBuffer := '';
+	SoundBufferPos := 1;
+	SoundDurationCounter := 1;
+	SoundDurationMultiplier := 1;
+	Assign(keyboardOutput, 'EDSTKEY.OUT');
+	Rewrite(keyboardOutput);
+	GamePlayLoop(false);
+	WriteLn(keyboardOutput, 'PLAYER-KEYBOARD ', SavedGameFileName, ' ',
+		World.Info.Name, ' ', Ord(World.Info.IsSave), ' ',
+		EditorSaveProbeSaveCalls, ' ', EditorSaveProbeWorldSaveCalls, ' ',
+		World.Info.Health, ' ', Board.Stats[0].X, ' ', Board.Stats[0].Y, ' ',
+		EditorSaveProbeInputCalls, ' ', Ord(GamePlayExitRequested));
+	Close(keyboardOutput);
 end.
