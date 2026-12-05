@@ -1369,7 +1369,15 @@
         "tools/pascal-compat/verify.ps1::DrawSurroundingsBreakableOnly",
         "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
         "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb.out",
-        "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-cells.out"
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-cells.out",
+        "tools/pascal-compat/DRAWPH2.PAS::DrawPlayerSurroundings(30,12,2)",
+        "tools/pascal-compat/compare-draw-phase2-breakable.js",
+        "tools/runtime-compat/oop_movement.c::run_draw_phase2_breakable_check",
+        "tools/runtime-compat/verify.ps1::run_draw_phase2_breakable_check",
+        "tools/pascal-compat/verify.ps1::DrawSurroundingsPhaseTwoOnly",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.out",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable-cells.out"
       ],
       "oracle_output": {
         "door_messages": {
@@ -1945,7 +1953,8 @@
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
         "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
-        "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md"
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md"
       ],
       "supplemental_callback_refresh": {
         "date": "2026-11-29",
@@ -2194,6 +2203,30 @@
           "clean_suite_credit": false,
           "integrated_fixture_credit": false
         }
+      },
+      "supplemental_draw_phase2_breakable": {
+        "date": "2026-12-05",
+        "branch_site": "E2-04-BR-ELEMENTS-1294",
+        "route": "phase2-breakable true outcome",
+        "evidence_class": "D+DP+P+S",
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "observable_state_fields_matched": 21,
+        "observable_state_fields_total": 21,
+        "inactive_sound_fields_excluded": 9,
+        "ordered_cell_events_matched": 247,
+        "ordered_cell_events_total": 247,
+        "ordered_cell_event_fields_matched": 988,
+        "ordered_cell_event_fields_total": 988,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "integrated_fixture_credit": 0,
+        "release_blocker_closed": false,
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md"
       }
     },
     {
@@ -33188,7 +33221,7 @@
         "routine": "DrawPlayerSurroundings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1294",
         "source_text": "if Element = E_BREAKABLE then",
-        "evidence_class": "S",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings",
           "tools/pascal-compat/compare-draw-surroundings-rng.js",
@@ -33197,12 +33230,17 @@
           "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
           "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
           "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
-          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+          "tools/pascal-compat/DRAWPH2.PAS::DrawPlayerSurroundings(30,12,2)",
+          "tools/pascal-compat/compare-draw-phase2-breakable.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_phase2_breakable_check",
+          "tools/pascal-compat/verify.ps1::DrawSurroundingsPhaseTwoOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md"
         ],
-        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
-        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
-        "last_evidence_date": "2026-11-30",
-        "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
+        "verification_result": "Partial. Existing phase-1 source mapping remains supported by the seven direct-Pascal D/DP cases (77/77 RNG fields and 1,736/1,736 ordered cell writes). Supplemental direct compiled-Pascal/production coverage now verifies the phase-2 true Breakable branch: 1/1 route, 21/21 observable state fields, no Random calls, and 247/247 ordered cell writes (988/988 fields). The false outcome for non-Breakable cells, other bounds, broader callback interactions, integrated callers, and authentic shipped ZZT.EXE comparison remain open. E2-04-AC003 remains partial.",
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md",
+        "last_evidence_date": "2026-12-05",
+        "oracle_probe": "tools/pascal-compat/DRAWPH2.PAS::DrawPlayerSurroundings(30,12,2)",
         "branch_outcome_mapping": {
           "true_case_names": [],
           "false_case_names": [],
@@ -33256,7 +33294,48 @@
             "sha256": "7BDB4C2B6E9C6D71C6375CF7AD2C55FE7A54D452B1F3D2692879FF3B301A8E87"
           },
           "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
-        }
+        },
+        "supplemental_routes": [
+          {
+            "route_name": "phase2-breakable",
+            "bomb_phase": 2,
+            "branch_outcome": "true",
+            "source_branch": "if Element = E_BREAKABLE then",
+            "direct_pascal_probe": "tools/pascal-compat/DRAWPH2.PAS::DrawPlayerSurroundings(30,12,2)",
+            "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings, exercised by tools/runtime-compat/oop_movement.c::run_draw_phase2_breakable_check",
+            "evidence_class": "D+DP+P+S",
+            "direct_pascal_sessions": "1/1 passed",
+            "differential_comparisons": "1/1 passed",
+            "observable_state_fields": "21/21",
+            "inactive_sound_fields_excluded": 9,
+            "ordered_cell_events": "247/247",
+            "ordered_cell_event_fields": "988/988",
+            "runtime_suite": "2/2 focused executions exited 0",
+            "oracle_outputs": [
+              {
+                "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.out",
+                "bytes": 87,
+                "sha256": "88445D9BBBCD208237DADA1478BE449D270A753FB355A2408810D7FD6D76EEC4",
+                "git_blob_sha": "940c59890fb0eea49dd9f6acab94fd82ed383efa"
+              },
+              {
+                "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable-cells.out",
+                "bytes": 3127,
+                "sha256": "D594A9E3618A4E74586FEEDAED742BAAEBBE292F7F9C46EB97D1AF8BFC9A60E2",
+                "git_blob_sha": "e9618d077950cc399bcf616cdc6e2b45b8facf50"
+              }
+            ],
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 281855,
+              "sha256": "814E81B7BB8F996E83247F5DEC5B359C2FD8811FDD16ED7EBD3651875CB85D92"
+            },
+            "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.md",
+            "acceptance_id_added": false,
+            "integrated_fixture_credit": 0,
+            "blocker_closure_credit": 0
+          }
+        ]
       },
       {
         "id": "E2-04-BR-ELEMENTS-1304",
