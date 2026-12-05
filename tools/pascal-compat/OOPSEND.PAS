@@ -21,6 +21,54 @@ begin
 	Board.Stats[statId].DataPos := 0;
 end;
 
+procedure RunIfSendCase(flagPresent: boolean; rowTag: char);
+var
+	initialFlagPresent: integer;
+begin
+	BoardCreate;
+	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
+	Board.StatCount := 2;
+	Board.Stats[1].X := 10;
+	Board.Stats[1].Y := 10;
+	Board.Stats[1].Cycle := 3;
+	Board.Tiles[10][10].Element := E_OBJECT;
+	Board.Stats[2].X := 12;
+	Board.Stats[2].Y := 10;
+	Board.Stats[2].Cycle := 4;
+	Board.Tiles[12][10].Element := E_OBJECT;
+	senderScript := '#IF READY #SEND VILLAIN:GO' + #13 +
+		'#CYCLE 5' + #13 + '#END' + #13;
+	openTargetScript := '@VILLAIN' + #13 + ':GO' + #13 +
+		'#CYCLE 9' + #13 + '#END' + #13;
+	InstallScript(1, senderScript);
+	InstallScript(2, openTargetScript);
+	Board.Stats[1].P2 := 0;
+	Board.Stats[2].P2 := 0;
+	WorldClearFlag('READY');
+	if flagPresent then
+		WorldSetFlag('READY');
+	World.Info.Health := 91;
+	RandSeed := 1234;
+	initialFlagPresent := Ord(WorldGetFlagPosition('READY') >= 0);
+	Write(output, rowTag,
+		' ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos,
+		' ', Board.Stats[1].DataLen, ' ', Board.Stats[1].P2,
+		' ', Board.Stats[2].Cycle, ' ', Board.Stats[2].DataPos,
+		' ', Board.Stats[2].DataLen, ' ', Board.Stats[2].P2,
+		' ', initialFlagPresent);
+	OopExecute(1, Board.Stats[1].DataPos, 'Conditional cross-object send');
+	targetStartPosition := Board.Stats[2].DataPos;
+	if targetStartPosition <> 0 then
+		OopExecute(2, Board.Stats[2].DataPos, 'Conditional send target');
+	WriteLn(output,
+		' ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos,
+		' ', Board.Stats[1].DataLen, ' ', Board.Stats[1].P2,
+		' ', targetStartPosition, ' ', Board.Stats[2].DataPos,
+		' ', Board.Stats[2].Cycle, ' ', Board.Stats[2].DataLen,
+		' ', Board.Stats[2].P2, ' ', Board.StatCount,
+		' ', World.Info.Health);
+end;
+
 begin
 	VideoWriteText := QuietWrite;
 	TickSpeed := 4;
@@ -144,5 +192,10 @@ begin
 		Board.Stats[2].Cycle, ' ', Board.Stats[2].DataLen, ' ',
 		Board.Stats[3].DataPos, ' ', Board.Stats[3].P2, ' ',
 		Board.Stats[3].Cycle, ' ', Board.Stats[3].DataLen);
+
+	{ The nested #SEND executes only when the condition succeeds; a cross-object
+	  label entry must retain its cursor while the sender continues locally. }
+	RunIfSendCase(true, 'R');
+	RunIfSendCase(false, 'F');
 	Close(output);
 end.

@@ -3030,7 +3030,7 @@ if ($OopSendCursorOnly) {
     if (-not (Test-Path -LiteralPath $oopSendOutput -PathType Leaf)) {
         throw "Direct Turbo Pascal OOP SEND probe did not write OOPSEND.OUT. See $stageRoot\OOPSEND-COMPILE-RUN.LOG."
     }
-    $layouts = @{ S = 4; E = 4; X = 5; D = 4; Q = 11; B = 4; I = 4; C = 8; J = 11; M = 12; N = 12 }
+    $layouts = @{ S = 4; E = 4; X = 5; D = 4; Q = 11; B = 4; I = 4; C = 8; J = 11; M = 12; N = 12; R = 20; F = 20 }
     $oopSendRows = [IO.File]::ReadAllLines($oopSendOutput)
     if ($oopSendRows.Count -ne $layouts.Count) { throw "Direct OOP SEND probe wrote $($oopSendRows.Count) rows; expected $($layouts.Count)." }
     foreach ($line in $oopSendRows) {

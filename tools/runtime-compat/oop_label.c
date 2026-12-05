@@ -79,7 +79,8 @@ static int16_t oop_restart_label_outputs[2 * 6];
 static int16_t oop_script_entry_outputs[5 * 11];
 static uint8_t oop_change_outputs[(ZOO_BOARD_WIDTH + 1) * (ZOO_BOARD_HEIGHT + 1) * 2];
 static uint8_t oop_flag_capture_outputs[2 * ZOO_MAX_FLAG * (ZOO_LEN_FLAG + 1) + 15 * sizeof(int16_t)];
-static uint8_t oop_send_capture_outputs[158];
+static uint8_t oop_send_capture_outputs[238];
+static void init_oop_flag_slot(int slot, const char *name, uint8_t marker);
 #define OOP_FLOW_STATE_FIELDS 27
 #define OOP_FLOW_ROW_FIELDS (OOP_FLOW_STATE_FIELDS + 1)
 static int16_t oop_flow_outputs[11 * OOP_FLOW_ROW_FIELDS];
@@ -2226,6 +2227,73 @@ int32_t run_oop_send_capture_checks(void) {
 		capture_oop_send_i16(&output_index, test_state.board.stats[3].p2);
 		capture_oop_send_i16(&output_index, test_state.board.stats[3].cycle);
 		capture_oop_send_i16(&output_index, test_state.board.stats[3].data_len);
+	}
+
+	{
+		static char conditional_sender_source[] = "#IF READY #SEND VILLAIN:GO\r#CYCLE 5\r#END\r";
+		static char conditional_target_source[] = "@VILLAIN\r:GO\r#CYCLE 9\r#END\r";
+		int scenario;
+		for (scenario = 0; scenario < 2; scenario++) {
+			bool flag_present = scenario == 0;
+			int16_t target_start_position;
+			int16_t has_ready;
+			memset(&test_state, 0, sizeof(test_state));
+			test_state.board.stat_count = 2;
+			test_state.world.info.health = 91;
+			test_state.world.info.ammo = 7;
+			test_state.world.info.gems = 8;
+			test_state.board.stats[1].x = 10;
+			test_state.board.stats[1].y = 10;
+			test_state.board.stats[1].cycle = 3;
+			test_state.board.stats[1].data = conditional_sender_source;
+			test_state.board.stats[1].data_len = (int16_t) (sizeof(conditional_sender_source) - 1);
+			test_state.board.stats[2].x = 12;
+			test_state.board.stats[2].y = 10;
+			test_state.board.stats[2].cycle = 4;
+			test_state.board.stats[2].data = conditional_target_source;
+			test_state.board.stats[2].data_len = (int16_t) (sizeof(conditional_target_source) - 1);
+			test_state.board.tiles[10][10].element = ZOO_E_OBJECT;
+			test_state.board.tiles[10][10].color = 0x2A;
+			test_state.board.tiles[12][10].element = ZOO_E_OBJECT;
+			test_state.board.tiles[12][10].color = 0x2B;
+			if (flag_present) init_oop_flag_slot(0, "READY", 0);
+			has_ready = zoo_flag_get_id(&test_state, "READY") >= 0;
+			if (has_ready != (flag_present ? 1 : 0)) return 11 + scenario;
+			capture_oop_send_i16(&output_index, test_state.board.stats[1].cycle);
+			capture_oop_send_i16(&output_index, test_state.board.stats[1].data_pos);
+			capture_oop_send_i16(&output_index, test_state.board.stats[1].data_len);
+			capture_oop_send_i16(&output_index, test_state.board.stats[1].p2);
+			capture_oop_send_i16(&output_index, test_state.board.stats[2].cycle);
+			capture_oop_send_i16(&output_index, test_state.board.stats[2].data_pos);
+			capture_oop_send_i16(&output_index, test_state.board.stats[2].data_len);
+			capture_oop_send_i16(&output_index, test_state.board.stats[2].p2);
+			capture_oop_send_i16(&output_index, has_ready);
+			zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos,
+				"Conditional cross-object send");
+			target_start_position = test_state.board.stats[2].data_pos;
+			if (target_start_position != 0) {
+				zoo_oop_execute(&test_state, 2, &test_state.board.stats[2].data_pos,
+					"Conditional send target");
+			}
+			if (test_state.board.stats[1].cycle != 5
+				|| test_state.board.stats[1].data_pos != -1
+				|| target_start_position != (flag_present ? 8 : 0)
+				|| test_state.board.stats[2].data_pos != (flag_present ? -1 : 0)
+				|| test_state.board.stats[2].cycle != (flag_present ? 9 : 4)
+				|| test_state.board.stat_count != 2
+				|| test_state.world.info.health != 91) return 13 + scenario;
+			capture_oop_send_i16(&output_index, test_state.board.stats[1].cycle);
+			capture_oop_send_i16(&output_index, test_state.board.stats[1].data_pos);
+			capture_oop_send_i16(&output_index, test_state.board.stats[1].data_len);
+			capture_oop_send_i16(&output_index, test_state.board.stats[1].p2);
+			capture_oop_send_i16(&output_index, target_start_position);
+			capture_oop_send_i16(&output_index, test_state.board.stats[2].data_pos);
+			capture_oop_send_i16(&output_index, test_state.board.stats[2].cycle);
+			capture_oop_send_i16(&output_index, test_state.board.stats[2].data_len);
+			capture_oop_send_i16(&output_index, test_state.board.stats[2].p2);
+			capture_oop_send_i16(&output_index, test_state.board.stat_count);
+			capture_oop_send_i16(&output_index, test_state.world.info.health);
+		}
 	}
 
 	if (output_index != sizeof(oop_send_capture_outputs)) return 10;
