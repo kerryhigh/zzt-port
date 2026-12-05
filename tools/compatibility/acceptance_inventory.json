@@ -2113,6 +2113,8 @@
         "tools/pascal-compat/compare-oop-shoot-projectile.js",
         "tools/pascal-compat/OOPIFPRB.PAS",
         "tools/pascal-compat/compare-oop-if.js",
+        "tools/pascal-compat/OOPTHEN.PAS",
+        "tools/pascal-compat/compare-oop-then.js",
         "tools/runtime-compat/oop_label.c"
       ],
       "oracle_output": {
@@ -2132,9 +2134,15 @@
         "production_state_fields_matched": 1485,
         "direct_state_output": "tools/compatibility/evidence/2026-12-04-e2-05-oop-if-cursor-state.out",
         "direct_state_output_sha256": "858AA4610C1FFF71CE7C9E0571F7578FACF2E1EBAD62D04875B43F387E4C558B",
-        "repeated_focused_runs_passed": 3
+        "repeated_focused_runs_passed": 3,
+        "OopExecute_IF_THEN_case_count": 2,
+        "IF_THEN_state_fields_per_case": 27,
+        "IF_THEN_production_state_fields_matched_per_run": 54,
+        "IF_THEN_direct_state_output": "tools/compatibility/evidence/2026-12-04-e2-05-oop-then-cursor-state.out",
+        "IF_THEN_direct_state_output_sha256": "BBBE87BF2715FA1C53622BFE2406BB02358B402E8BAF894E10DE8332FF6CD591",
+        "IF_THEN_repeated_focused_runs_passed": 2
       },
-      "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding. Supplemental direct `#SHOOT` state evidence now runs four compiled-Pascal cases through real production BoardShoot: Empty, Water, Solid, and Breakable, with 248/248 cursor, tile, stat, sound-queue, and draw-count fields matched. The complete command matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md. Supplemental 2026-12-04 D/DP evidence passes the 55-case OopExecute #IF state matrix: 1,485/1,485 fields match with Board.Stats[1].DataPos passed by reference, and the pinned direct Pascal rows repeat identically across three focused runs. This is only the existing #IF matrix; the complete per-command cursor/state matrix and required compound cases remain open.",
+      "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding. Supplemental direct `#SHOOT` state evidence now runs four compiled-Pascal cases through real production BoardShoot: Empty, Water, Solid, and Breakable, with 248/248 cursor, tile, stat, sound-queue, and draw-count fields matched. The complete command matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md. Supplemental 2026-12-04 D/DP evidence passes the 55-case OopExecute #IF state matrix: 1,485/1,485 fields match with Board.Stats[1].DataPos passed by reference, and the pinned direct Pascal rows repeat identically across three focused runs. This is only the existing #IF matrix; the complete per-command cursor/state matrix and required compound cases remain open. Supplemental direct D/DP evidence also exercises the #IF THEN separator with Board.Stats[1].DataPos aliased: two true/false cases match 54/54 state fields in each of two focused runs, including pinned byte-identical direct Pascal output. The broader command/state matrix and required compound cases remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -2148,7 +2156,9 @@
         "tools/compatibility/evidence/2026-12-01-e2-05-oop-throwstar-differential.md",
         "tools/compatibility/evidence/2026-12-01-e2-05-oop-put-push.md",
         "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md",
-        "tools/compatibility/evidence/2026-12-04-e2-05-oop-if-cursor-state.md"
+        "tools/compatibility/evidence/2026-12-04-e2-05-oop-if-cursor-state.md",
+        "tools/compatibility/evidence/2026-12-04-e2-05-oop-then-cursor-state.md",
+        "tools/compatibility/evidence/2026-12-04-e2-05-oop-then-cursor-state.out"
       ]
     },
     {

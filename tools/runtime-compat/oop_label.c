@@ -60,7 +60,7 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 static zoo_state test_state;
 #define OOP_IF_STATE_FIELDS 27
 static int32_t oop_if_outputs[55 * OOP_IF_STATE_FIELDS];
-static int16_t oop_then_outputs[2 * 7];
+static int32_t oop_then_outputs[2 * OOP_IF_STATE_FIELDS];
 static int16_t oop_become_die_outputs[2 * 7];
 #define OOP_ZAP_RESTORE_SOURCE "#ZAP FOO\r#IDLE\r:FOO\r:FOO\r'FOO\r#RESTORE FOO\r#IDLE\r#END\r"
 static int16_t oop_zap_restore_outputs[2 * (1 + 3 + sizeof(OOP_ZAP_RESTORE_SOURCE) - 1)];
@@ -848,9 +848,33 @@ int32_t run_oop_then_separator_checks(void) {
 	static const int16_t energized_values[2] = {1, 0};
 	int case_index;
 	for (case_index = 0; case_index < 2; case_index++) {
-		int16_t position = 0;
-		int16_t *out = &oop_then_outputs[case_index * 7];
+		int32_t *out = &oop_then_outputs[case_index * OOP_IF_STATE_FIELDS];
+		int16_t tile_x, tile_y;
 		memset(&test_state, 0, sizeof(test_state));
+		for (tile_x = 0; tile_x < ZOO_BOARD_WIDTH + 2; tile_x++) {
+			for (tile_y = 0; tile_y < ZOO_BOARD_HEIGHT + 2; tile_y++) {
+				test_state.board.tiles[tile_x][tile_y].element = ZOO_E_BOARD_EDGE;
+				test_state.board.tiles[tile_x][tile_y].color = 0;
+			}
+		}
+		for (tile_x = 1; tile_x <= ZOO_BOARD_WIDTH; tile_x++) {
+			for (tile_y = 1; tile_y <= ZOO_BOARD_HEIGHT; tile_y++) {
+				test_state.board.tiles[tile_x][tile_y].element = ZOO_E_EMPTY;
+				test_state.board.tiles[tile_x][tile_y].color = 0;
+			}
+		}
+		for (tile_x = 1; tile_x <= ZOO_BOARD_WIDTH; tile_x++) {
+			test_state.board.tiles[tile_x][1].element = ZOO_E_NORMAL;
+			test_state.board.tiles[tile_x][1].color = 0x0E;
+			test_state.board.tiles[tile_x][ZOO_BOARD_HEIGHT].element = ZOO_E_NORMAL;
+			test_state.board.tiles[tile_x][ZOO_BOARD_HEIGHT].color = 0x0E;
+		}
+		for (tile_y = 1; tile_y <= ZOO_BOARD_HEIGHT; tile_y++) {
+			test_state.board.tiles[1][tile_y].element = ZOO_E_NORMAL;
+			test_state.board.tiles[1][tile_y].color = 0x0E;
+			test_state.board.tiles[ZOO_BOARD_WIDTH][tile_y].element = ZOO_E_NORMAL;
+			test_state.board.tiles[ZOO_BOARD_WIDTH][tile_y].color = 0x0E;
+		}
 		test_state.board.stat_count = 1;
 		test_state.board.stats[0].x = 5;
 		test_state.board.stats[0].y = 5;
@@ -859,21 +883,46 @@ int32_t run_oop_then_separator_checks(void) {
 		test_state.board.stats[1].cycle = 3;
 		test_state.board.stats[1].p1 = 77;
 		test_state.board.stats[1].p2 = 2;
+		test_state.board.stats[1].p3 = 0;
+		test_state.board.stats[1].step_x = 0;
+		test_state.board.stats[1].step_y = 0;
 		test_state.board.stats[1].data = source;
 		test_state.board.stats[1].data_len = (int16_t) (sizeof(source) - 1);
+		test_state.board.tiles[ZOO_BOARD_WIDTH / 2][ZOO_BOARD_HEIGHT / 2].element = ZOO_E_EMPTY;
 		test_state.world.info.energizer_ticks = energized_values[case_index];
+		test_state.world.info.health = 100;
 		test_state.board.tiles[10][10].element = ZOO_E_OBJECT;
 		test_state.board.tiles[10][10].color = 0x0F;
-		zoo_oop_execute(&test_state, 1, &position, "THEN separator probe");
+		zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "THEN separator probe");
 		if (test_state.board.stats[1].cycle != (energized_values[case_index] ? 7 : 3))
 			return case_index + 1;
-		out[0] = (int16_t) (case_index + 1);
-		out[1] = energized_values[case_index];
-		out[2] = test_state.board.stats[1].cycle;
-		out[3] = position;
-		out[4] = test_state.board.stats[1].data_pos;
-		out[5] = test_state.board.stats[1].p1;
-		out[6] = test_state.board.stats[1].p2;
+		out[0] = test_state.board.stats[1].cycle;
+		out[1] = test_state.board.stats[1].data_pos;
+		out[2] = test_state.board.stats[1].x;
+		out[3] = test_state.board.stats[1].y;
+		out[4] = test_state.board.stats[1].p1;
+		out[5] = test_state.board.stats[1].p2;
+		out[6] = test_state.board.stats[1].p3;
+		out[7] = test_state.board.stats[1].step_x;
+		out[8] = test_state.board.stats[1].step_y;
+		out[9] = test_state.board.stats[1].data_len;
+		out[10] = test_state.world.info.health;
+		out[11] = test_state.world.info.ammo;
+		out[12] = test_state.world.info.gems;
+		out[13] = test_state.world.info.torches;
+		out[14] = test_state.world.info.torch_ticks;
+		out[15] = test_state.world.info.energizer_ticks;
+		out[16] = test_state.world.info.score;
+		out[17] = test_state.world.info.board_time_sec;
+		out[18] = test_state.world.info.board_time_hsec;
+		out[19] = test_state.world.info.current_board;
+		out[20] = test_state.board.stat_count;
+		out[21] = test_state.board.tiles[10][10].element;
+		out[22] = test_state.board.tiles[10][10].color;
+		out[23] = test_state.board.tiles[11][10].element;
+		out[24] = test_state.board.tiles[11][10].color;
+		out[25] = test_state.board.tiles[5][5].element;
+		out[26] = test_state.board.tiles[5][5].color;
 	}
 	return 0;
 }

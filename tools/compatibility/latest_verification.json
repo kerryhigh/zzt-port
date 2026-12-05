@@ -24971,6 +24971,81 @@
         },
         "verification_limit": "Existing #IF conditions only. Full per-command cursor/state coverage and the frozen malformed-input, parser, lock, recursion, termination, and compound-interaction cases remain outstanding. No E2-10 integrated fixture or clean-suite credit.",
         "detail": "D 3/3 compiled-Pascal sessions; DP 3/3 comparisons, 55/55 cases and 1485/1485 fields; runtime suite 3/3; AC002 remains partial; no integrated-fixture or clean-suite credit"
+      },
+      {
+        "id": "2026-12-04-e2-05-oop-then-cursor-state",
+        "date": "2026-12-05T00:06:01Z",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "routine": "OOP.PAS::OopExecute #IF THEN; ELEMENTS.PAS::ElementObjectTick DataPos alias",
+        "evidence_class": "D+DP",
+        "result": "passed_focused_direct_pascal_production_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "unique_cases_matched": 2,
+        "cases_matched_per_run": 2,
+        "cases_total_per_run": 2,
+        "fields_matched_per_run": 54,
+        "fields_total_per_run": 54,
+        "cumulative_fields_matched": 108,
+        "cumulative_fields_total": 108,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-04-e2-05-oop-then-cursor-state.out",
+          "raw_bytes": 136,
+          "raw_sha256": "BBBE87BF2715FA1C53622BFE2406BB02358B402E8BAF894E10DE8332FF6CD591",
+          "rows": 2,
+          "state_fields_per_row": 27,
+          "repeated_identically_across_focused_runs": true
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "tools/runtime-compat/oop_label.c::run_oop_then_separator_checks"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-oop-then.js",
+        "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopThenOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "focused_exit_code": 0,
+        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "source_revision": "3d24020d096c86b0ea55bf752948a8bab2a8b1c9",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence": "tools/compatibility/evidence/2026-12-04-e2-05-oop-then-cursor-state.md",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "not used for this fixture"
+        },
+        "reference_sources": [
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/OOP.PAS",
+            "sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50"
+          },
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS",
+            "sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71"
+          }
+        ],
+        "probe_source_sha256": "75EB6AFE44E37B5A04330B32290891D1DB94BA81734CEAC948949390ED7D4C95",
+        "production_harness_source_sha256": "E1E4305654FD1CE21A5A3CDFA962948599540DA688DD2D43C2122B3F202E5CB9",
+        "production_wasm_sha256": "9A294F5FB40537732DAB78A040B4F2D7E90ACC6EBE8D05A10FCBC36ACFB44EDC",
+        "interventions": "Each case initializes the original WorldCreate/BoardCreate state, places #IF ENERGIZED THEN #CYCLE 7 in stat 1, and invokes original OopExecute with Board.Stats[1].DataPos passed by reference. The Pascal display callback is silenced. Production initializes corresponding state and passes stats[1].data_pos by reference. No reference gameplay semantics or expected output were edited.",
+        "source_derived_expectations": "OopExecute declares its position argument var, and ElementObjectTick passes DataPos. These source locations identify the alias exercised; compared values come from direct compiled-Pascal output.",
+        "production_only_observations": "The complete shared runtime compatibility suite passed 2/2 focused invocations. It is P evidence and does not close AC002.",
+        "verification_limit": "Only the existing two #IF THEN true/false cases. No complete OOP command matrix, integrated replay fixture, clean-suite credit, or acceptance closure.",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "detail": "D 2/2 direct Pascal sessions; DP 2/2 comparisons, 2/2 cases and 54/54 fields per run; runtime suite 2/2; AC002 remains partial; no integrated-fixture or clean-suite credit."
       }
 ],
     "e2_09_editor_set_copy": {

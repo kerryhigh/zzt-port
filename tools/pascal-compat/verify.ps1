@@ -103,6 +103,24 @@ function Assert-OopIfOracle([string]$OutputPath) {
         }
     }
 }
+function Assert-OopThenOracle([string]$OutputPath) {
+    $oraclePath = Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-04-e2-05-oop-then-cursor-state.out'
+    $expectedHash = 'BBBE87BF2715FA1C53622BFE2406BB02358B402E8BAF894E10DE8332FF6CD591'
+    $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $oraclePath).Hash
+    if ($actualHash -cne $expectedHash) {
+        throw "Pinned direct-Pascal OOP THEN output hash changed: $actualHash"
+    }
+    $expectedRows = [IO.File]::ReadAllLines($oraclePath)
+    $actualRows = [IO.File]::ReadAllLines($OutputPath)
+    if ($actualRows.Count -ne $expectedRows.Count) {
+        throw "Direct-Pascal OOP THEN output has $($actualRows.Count) rows; pinned oracle has $($expectedRows.Count)."
+    }
+    for ($row = 0; $row -lt $expectedRows.Count; $row++) {
+        if ($actualRows[$row] -cne $expectedRows[$row]) {
+            throw "Direct-Pascal OOP THEN row $($row + 1) differs from the pinned oracle."
+        }
+    }
+}
 $expectedSoundTickRows = @(
     'single 1 1 0 0 1 0',
     'odd-first 1 3 1 1 3 64', 'odd-end 2 3 0 0 3 64',
@@ -2676,12 +2694,13 @@ if ($OopThenOnly) {
     if (-not (Test-Path -LiteralPath $oopThenOutput -PathType Leaf)) {
         throw "Direct Turbo Pascal OOP THEN probe did not write OOPTHEN.OUT. See $stageRoot\OOPTHEN-COMPILE-RUN.LOG."
     }
+    Assert-OopThenOracle $oopThenOutput
     $oopThenRows = [IO.File]::ReadAllLines($oopThenOutput)
     if ($oopThenRows.Count -ne 2) {
         throw "Direct Turbo Pascal OOP THEN probe wrote $($oopThenRows.Count) cases; expected 2."
     }
     for ($caseId = 1; $caseId -le 2; $caseId++) {
-        if ($oopThenRows[$caseId - 1] -notmatch ('^{0}(?:\s+-?\d+){{6}}$' -f $caseId)) {
+        if ($oopThenRows[$caseId - 1] -notmatch ('^{0}(?:\s+-?\d+){{28}}$' -f $caseId)) {
             throw "Unexpected Turbo Pascal OOP THEN case $caseId output: $($oopThenRows[$caseId - 1])"
         }
     }
