@@ -35793,9 +35793,12 @@
         "evidence_class": "S+D+DP",
         "test_fixture": [
           "tools/pascal-compat/OOPZR.PAS",
-          "tools/pascal-compat/compare-oop-zap-restore.js"
+          "tools/pascal-compat/compare-oop-zap-restore.js",
+          "tools/pascal-compat/OOPFND.PAS",
+          "tools/pascal-compat/compare-oop-find-boundary.js",
+          "tools/runtime-compat/oop_label.c::run_oop_find_boundary_checks"
         ],
-        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Matched label followed by CR takes the non-word-continuation route; identifier continuation true is not covered. See tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore-differential.md. Route-level cross-reference only; no probe was rerun.",
+        "verification_result": "Two focused direct compiled-Pascal runs exercised OopSend through OopFindString: uppercase/lowercase letter continuation and underscore reject the FOO prefix; CR accepts the exact label. Both production comparisons matched 4/4 routes and 12/12 return/cursor fields; both runtime suites exited 0; raw output repeats byte-identically. Supplemental E2-05-AC002 evidence; acceptance case and blocker remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_find_string_from"
         ],
@@ -35807,6 +35810,14 @@
             "retained_in_repository": true,
             "case_subset": "two checkpoints after #ZAP and #RESTORE",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore-differential.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-05-e2-05-oop-find-boundary.out",
+            "size_bytes": 28,
+            "sha256": "83E6B0A61E911E4D0441FCECD23B3B6F603A36BD3276A869305F6796E69205C0",
+            "retained_in_repository": true,
+            "case_subset": "four OopSend routes: uppercase/lowercase continuation, underscore continuation, exact label delimiter",
+            "evidence_note": "tools/compatibility/evidence/2026-12-05-e2-05-oop-find-boundary.md"
           }
         ],
         "production_capture": [
@@ -35815,14 +35826,21 @@
             "size_bytes": 66655,
             "sha256": "4c6981d41d0a3d271951896b1d3735a22cec61c7cbac45132866315d79bcc301",
             "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 84004,
+            "sha256": "A8B12B7271D3BA0BE8BC6CC9BC079968B0FB1FE2B2343113E41E3C0A78F98BB1",
+            "retained_in_repository": false,
+            "capture": "run_oop_find_boundary_checks; focused verification 2026-12-05"
           }
         ],
         "comparison_result": {
-          "result": "passed_reused_existing_differentials",
+          "result": "passed_direct_Pascal_production_differential",
           "direct_pascal": true,
           "direct_differential": true,
           "source_mapping": true,
-          "route_limit": "Matched label followed by CR takes the non-word-continuation route; identifier continuation true is not covered.",
+          "route_limit": "Letter continuation after FOO (uppercase and lowercase), underscore continuation, and exact CR-terminated label are directly compared through OopSend.",
           "evidence_groups": [
             {
               "group": "zap_restore",
@@ -35834,10 +35852,26 @@
               "scope": "Script bytes and state include one-marker #ZAP behavior and restoration of all matching markers.",
               "fields_matched": 116,
               "fields_total": 116
+            },
+            {
+              "group": "find_string_identifier_boundary",
+              "result": "passed_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 4,
+              "cases_total": 4,
+              "fields_matched": 12,
+              "fields_total": 12,
+              "focused_runs_passed": 2,
+              "focused_runs_total": 2,
+              "scope": "Public OopSend lookup exercises OopFindString identifier-continuation and CR delimiter behavior.",
+              "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-find-boundary.md"
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md",
+        "route_limit": "Letter continuation after FOO (uppercase and lowercase), underscore continuation, and exact CR-terminated label are directly compared through OopSend.",
+        "supplemental_evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-find-boundary.md"
       },
       {
         "id": "E2-05-BR-OOP-0225",

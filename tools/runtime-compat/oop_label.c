@@ -64,6 +64,7 @@ static int32_t oop_then_outputs[2 * OOP_IF_STATE_FIELDS];
 static int16_t oop_become_die_outputs[2 * 7];
 #define OOP_ZAP_RESTORE_SOURCE "#ZAP FOO\r#IDLE\r:FOO\r:FOO\r'FOO\r#RESTORE FOO\r#IDLE\r#END\r"
 static int16_t oop_zap_restore_outputs[2 * (1 + 3 + sizeof(OOP_ZAP_RESTORE_SOURCE) - 1)];
+static int16_t oop_find_boundary_outputs[4 * 3];
 static uint8_t oop_any_outputs[(ZOO_MAX_ELEMENT + 1) * 2];
 #define OOP_BIND_SELECTOR_CASES 5
 #define OOP_BIND_SELECTOR_SCRIPT_CAPTURE 96
@@ -1222,6 +1223,45 @@ int32_t run_oop_zap_restore_checks(void) {
 
 uint32_t oop_zap_restore_output_ptr(void) {
 	return (uint32_t) (uintptr_t) oop_zap_restore_outputs;
+}
+
+int32_t run_oop_find_boundary_checks(void) {
+	static char uppercase_continuation[] = "#IDLE\r:FOOBAR\r";
+	static char lowercase_continuation[] = "#IDLE\r:FOObar\r";
+	static char underscore_continuation[] = "#IDLE\r:FOO_BAR\r";
+	static char exact_label[] = "#IDLE\r:FOO\r";
+	static char *sources[] = {
+		uppercase_continuation,
+		lowercase_continuation,
+		underscore_continuation,
+		exact_label
+	};
+	static const int16_t expected_sent[] = {0, 0, 0, 1};
+	static const int16_t expected_pos[] = {0, 0, 0, 5};
+	int16_t *out = oop_find_boundary_outputs;
+	int16_t case_index;
+
+	memset(&test_state, 0, sizeof(test_state));
+	test_state.board.stat_count = 1;
+	test_state.board.stats[1].x = 10;
+	test_state.board.stats[1].y = 10;
+	for (case_index = 0; case_index < 4; case_index++) {
+		bool sent;
+		test_state.board.stats[1].data = sources[case_index];
+		test_state.board.stats[1].data_len = (int16_t) strlen(sources[case_index]);
+		test_state.board.stats[1].data_pos = 0;
+		sent = zoo_oop_send(&test_state, 1, "FOO", false);
+		if ((sent ? 1 : 0) != expected_sent[case_index]) return case_index + 1;
+		if (test_state.board.stats[1].data_pos != expected_pos[case_index]) return case_index + 1;
+		*out++ = case_index + 1;
+		*out++ = sent ? 1 : 0;
+		*out++ = test_state.board.stats[1].data_pos;
+	}
+	return 0;
+}
+
+uint32_t oop_find_boundary_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_find_boundary_outputs;
 }
 
 int32_t run_oop_bind_self_checks(void) {

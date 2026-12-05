@@ -8,6 +8,7 @@ param(
     [switch]$OopSendCursorOnly,
     [switch]$OopUnknownCounterOnly,
     [switch]$OopCounterNonpositiveOnly,
+    [switch]$OopFindStringBoundaryOnly,
     [switch]$OopFlagsAliasOnly,
     [switch]$OopBecomeDieOnly,
     [switch]$OopZapRestoreOnly,
@@ -256,6 +257,7 @@ if ($OopFlowOnly) { $stageName = 'pascal-compat-oop-flow' }
 if ($OopSendCursorOnly) { $stageName = 'pascal-compat-oop-send-cursor' }
 if ($OopUnknownCounterOnly) { $stageName = 'pascal-compat-oop-unknown-counter' }
 if ($OopCounterNonpositiveOnly) { $stageName = 'pascal-compat-oop-counter-nonpositive' }
+if ($OopFindStringBoundaryOnly) { $stageName = 'pascal-compat-oop-find-boundary' }
 if ($OopFlagsAliasOnly) { $stageName = 'pascal-compat-oop-flags-alias' }
 if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
@@ -2817,6 +2819,53 @@ if ($OopZapRestoreOnly) {
         Pop-Location
     }
     Write-Host 'Focused OOP ZAP/RESTORE direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($OopFindStringBoundaryOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPFND.PAS') -Destination (Join-Path $stageRoot 'OOPFND.PAS')
+    Write-Host 'Compiling reconstructed Pascal and direct OopSend label-boundary cases.'
+    Invoke-DosboxSession 'OOPFND-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    Invoke-DosboxSession 'OOPFND-COMPILE-RUN' @(
+        'TPC.EXE /B /EBIN /UBIN OOPFND.PAS > OOPFND.LOG',
+        'BIN\OOPFND.EXE'
+    ) '5000'
+    foreach ($logName in @('ENGINE.LOG', 'OOPFND.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "Turbo Pascal label-boundary probe did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $oopFindBoundaryOutput = Join-Path $stageRoot 'OOPFND.OUT'
+    if (-not (Test-Path -LiteralPath $oopFindBoundaryOutput -PathType Leaf)) {
+        throw "Direct Turbo Pascal OOP label-boundary probe did not write OOPFND.OUT. See $stageRoot\OOPFND-COMPILE-RUN.LOG."
+    }
+    $oopFindBoundaryRows = [IO.File]::ReadAllLines($oopFindBoundaryOutput)
+    $oopFindBoundaryExpected = @('1 0 0', '2 0 0', '3 0 0', '4 1 5')
+    if ($oopFindBoundaryRows.Count -ne $oopFindBoundaryExpected.Count) {
+        throw "Direct Pascal label-boundary probe wrote $($oopFindBoundaryRows.Count) rows; expected $($oopFindBoundaryExpected.Count)."
+    }
+    for ($row = 0; $row -lt $oopFindBoundaryExpected.Count; $row++) {
+        if ($oopFindBoundaryRows[$row].Trim() -cne $oopFindBoundaryExpected[$row]) {
+            throw "Direct Pascal label-boundary route $($row + 1) differs: $($oopFindBoundaryRows[$row])"
+        }
+    }
+    Write-Host "Direct compiled-Pascal OopSend label-boundary probe captured $($oopFindBoundaryRows.Count)/4 routes in $oopFindBoundaryOutput."
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-find-boundary.js' `
+            $oopFindBoundaryOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP label-boundary comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused OopFindString identifier-continuation and delimiter routes passed direct Pascal and D/DP comparison.'
     return
 }
 
