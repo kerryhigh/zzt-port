@@ -78,7 +78,7 @@ static int16_t oop_restart_label_outputs[2 * 6];
 static int16_t oop_script_entry_outputs[5 * 11];
 static uint8_t oop_change_outputs[(ZOO_BOARD_WIDTH + 1) * (ZOO_BOARD_HEIGHT + 1) * 2];
 static uint8_t oop_flag_capture_outputs[2 * ZOO_MAX_FLAG * (ZOO_LEN_FLAG + 1) + 15 * sizeof(int16_t)];
-static uint8_t oop_send_capture_outputs[110];
+static uint8_t oop_send_capture_outputs[158];
 #define OOP_FLOW_STATE_FIELDS 27
 #define OOP_FLOW_ROW_FIELDS (OOP_FLOW_STATE_FIELDS + 1)
 static int16_t oop_flow_outputs[11 * OOP_FLOW_ROW_FIELDS];
@@ -2125,7 +2125,50 @@ int32_t run_oop_send_capture_checks(void) {
 		capture_oop_send_i16(&output_index, test_state.board.stats[3].p2);
 	}
 
-	if (output_index != sizeof(oop_send_capture_outputs)) return 9;
+	{
+		static char implicit_missing_sender_source[] = "#VILLAIN:HELLO\r#CYCLE 7\r#END\r";
+		static char implicit_missing_first_source[] = "@VILLAIN\r:OTHER\r#CYCLE 3\r#END\r";
+		static char implicit_missing_second_source[] = "@villain\r:world\r#CYCLE 9\r#END\r";
+		memset(&test_state, 0, sizeof(test_state));
+		test_state.board.stat_count = 3;
+		test_state.board.stats[1].data = implicit_missing_sender_source;
+		test_state.board.stats[1].data_len = (int16_t) (sizeof(implicit_missing_sender_source) - 1);
+		test_state.board.stats[2].data = implicit_missing_first_source;
+		test_state.board.stats[2].data_len = (int16_t) (sizeof(implicit_missing_first_source) - 1);
+		test_state.board.stats[3].data = implicit_missing_second_source;
+		test_state.board.stats[3].data_len = (int16_t) (sizeof(implicit_missing_second_source) - 1);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].data_len);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].p2);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].p2);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].data_len);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].p2);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].data_len);
+		zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Implicit missing cross-object label");
+		if (test_state.board.stats[1].cycle != 7
+			|| test_state.board.stats[1].data_pos != -1
+			|| test_state.board.stats[2].data_pos != 0
+			|| test_state.board.stats[3].data_pos != 0) return 9;
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].data_len);
+		capture_oop_send_i16(&output_index, test_state.board.stats[1].p2);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].p2);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[2].data_len);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].data_pos);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].p2);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].cycle);
+		capture_oop_send_i16(&output_index, test_state.board.stats[3].data_len);
+	}
+
+	if (output_index != sizeof(oop_send_capture_outputs)) return 10;
 	return 0;
 }
 

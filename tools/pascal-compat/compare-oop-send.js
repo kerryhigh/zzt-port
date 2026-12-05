@@ -17,6 +17,8 @@ function parseRows() {
     ['I', 4],
     ['C', 8],
     ['J', 11],
+    ['M', 12],
+    ['N', 12],
   ];
   if (lines.length !== layouts.length) {
     throw new Error(`Expected ${layouts.length} Pascal OOP SEND rows, found ${lines.length}`);
@@ -45,9 +47,9 @@ function readSigned16(bytes, offset) {
   if (result !== 0) throw new Error(`Production OOP SEND capture returned ${result}`);
 
   const pointer = exports.oop_send_capture_output_ptr();
-  const actual = new Uint8Array(exports.memory.buffer, pointer, 110);
+  const actual = new Uint8Array(exports.memory.buffer, pointer, 158);
   let outputIndex = 0;
-  const production = [4, 4, 5, 4, 11, 4, 4, 8, 11].map((count) => {
+  const production = [4, 4, 5, 4, 11, 4, 4, 8, 11, 12, 12].map((count) => {
     const row = [];
     for (let field = 0; field < count; field++) {
       row.push(readSigned16(actual, outputIndex));
@@ -66,6 +68,8 @@ function readSigned16(bytes, offset) {
     [17, -1, 29, 0], // An unknown # command successfully falls through to its same-object label.
     [0, 0, 29, 0, 0, 1, 0, 0], // Initial sender and duplicate target state for cross-object fallback.
     [5, -1, 29, 0, 0, 1, 8, -1, 9, 30, 0], // Unknown #OBJECT:LABEL skips the locked duplicate and runs sender/target scripts.
+    [0, 0, 29, 0, 0, 0, 0, 30, 0, 0, 0, 30], // Initial sender and duplicate named-object states before missing-label fallback.
+    [7, -1, 29, 0, 0, 0, 0, 30, 0, 0, 0, 30], // Missing :HELLO on duplicate VILLAIN objects is ignored; sender reaches #CYCLE 7 and #END.
   ];
 
   for (let row = 0; row < expected.length; row++) {
@@ -77,7 +81,7 @@ function readSigned16(bytes, offset) {
       }
     }
   }
-  console.log('Turbo Pascal versus production OOP SEND and implicit-label fallback: 7 routes, 43 final-state fields, and 12 initial-state fields match.');
+  console.log('Turbo Pascal versus production OOP SEND and implicit-label fallback: 8 routes, 55 final-state fields, and 24 initial-state fields match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

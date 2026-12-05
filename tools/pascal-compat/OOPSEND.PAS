@@ -121,5 +121,28 @@ begin
 		Board.Stats[2].DataPos, ' ', Board.Stats[2].P2, ' ',
 		targetStartPosition, ' ', Board.Stats[3].DataPos, ' ',
 		Board.Stats[3].Cycle, ' ', Board.Stats[3].DataLen, ' ', Board.Stats[3].P2);
+
+	{ A colon-qualified implicit command with duplicate targets but no matching label is silently skipped. }
+	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
+	Board.StatCount := 3;
+	senderScript := '#VILLAIN:HELLO' + #13 + '#CYCLE 7' + #13 + '#END' + #13;
+	lockedTargetScript := '@VILLAIN' + #13 + ':OTHER' + #13 + '#CYCLE 3' + #13 + '#END' + #13;
+	openTargetScript := '@villain' + #13 + ':world' + #13 + '#CYCLE 9' + #13 + '#END' + #13;
+	InstallScript(1, senderScript);
+	InstallScript(2, lockedTargetScript);
+	InstallScript(3, openTargetScript);
+	WriteLn(output, 'M ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ',
+		Board.Stats[2].DataPos, ' ', Board.Stats[2].P2, ' ',
+		Board.Stats[2].Cycle, ' ', Board.Stats[2].DataLen, ' ',
+		Board.Stats[3].DataPos, ' ', Board.Stats[3].P2, ' ',
+		Board.Stats[3].Cycle, ' ', Board.Stats[3].DataLen);
+	OopExecute(1, Board.Stats[1].DataPos, 'Implicit missing cross-object label');
+	WriteLn(output, 'N ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ',
+		Board.Stats[2].DataPos, ' ', Board.Stats[2].P2, ' ',
+		Board.Stats[2].Cycle, ' ', Board.Stats[2].DataLen, ' ',
+		Board.Stats[3].DataPos, ' ', Board.Stats[3].P2, ' ',
+		Board.Stats[3].Cycle, ' ', Board.Stats[3].DataLen);
 	Close(output);
 end.
