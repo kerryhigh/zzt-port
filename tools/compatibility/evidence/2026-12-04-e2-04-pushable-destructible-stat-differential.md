@@ -1,6 +1,6 @@
 # E2-04 pushable destructible-stat route: direct Pascal differential
 
-Date: 2026-12-04  
+Date: 2026-12-04 local (2026-12-05 UTC)  
 Result: **13/13 routes and 806/806 fields matched in two focused runs; E2-04 remains partial**
 
 ## Route exercised
@@ -11,7 +11,7 @@ The twelve previous routes are retained unchanged. Open walkable targets exercis
 
 ## Verification evidence
 
-Two fresh focused invocations of the command below passed. Each compiled and ran the direct Turbo Pascal probe, ran the shared runtime compatibility suite (exit 0), and compared the production capture against Pascal. The runs matched **13/13 routes and 806/806 fields**, with **0 unexplained mismatches**. The exact raw output is 2,337 bytes, SHA-256 `D6FC94F8A99195D97E8BC54FD6772EE9A4B383A8EBC877F7442B8F23B60E9FC4`; it is pinned in `PUSHTCH.EXPECTED` and retained in the adjacent `.out` file. The two successful runs produced byte-identical output.
+Two fresh focused invocations of the command below passed. Each compiled and ran the direct Turbo Pascal probe, ran the shared runtime compatibility suite (exit 0), and compared the production capture against Pascal. The runs matched **13/13 routes and 806/806 fields**, with **0 unexplained mismatches**. The exact raw output is 2,337 bytes, SHA-256 `D6FC94F8A99195D97E8BC54FD6772EE9A4B383A8EBC877F7442B8F23B60E9FC4`; it is pinned in `PUSHTCH.EXPECTED` and retained in the adjacent `.out` file. The evidence `.out` is marked non-text in `.gitattributes`, and its exact 2,337-byte Git blob has SHA-1 `27f751bb57538ba63d0137cce1170f6702ca5556`. The two successful runs produced byte-identical output.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PushableTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'
