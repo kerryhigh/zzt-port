@@ -97,5 +97,29 @@ begin
 	OopExecute(1, Board.Stats[1].DataPos, 'Implicit label dispatch');
 	WriteLn(output, 'I ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
 		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2);
+
+	{ A colon-qualified unknown command can reposition a later unlocked object;
+	  locked duplicate labels remain untouched and the sender continues locally. }
+	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
+	Board.StatCount := 3;
+	senderScript := '#VILLAIN:HELLO' + #13 + '#CYCLE 5' + #13 + '#END' + #13;
+	lockedTargetScript := '@VILLAIN' + #13 + ':HELLO' + #13 + '#CYCLE 3' + #13 + '#END' + #13;
+	openTargetScript := '@villain' + #13 + ':hello' + #13 + '#CYCLE 9' + #13 + '#END' + #13;
+	InstallScript(1, senderScript);
+	InstallScript(2, lockedTargetScript);
+	InstallScript(3, openTargetScript);
+	Board.Stats[2].P2 := 1;
+	WriteLn(output, 'C ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ',
+		Board.Stats[2].DataPos, ' ', Board.Stats[2].P2, ' ',
+		Board.Stats[3].DataPos, ' ', Board.Stats[3].P2);
+	OopExecute(1, Board.Stats[1].DataPos, 'Implicit cross-object dispatch');
+	targetStartPosition := Board.Stats[3].DataPos;
+	OopExecute(3, Board.Stats[3].DataPos, 'Implicit cross-object target');
+	WriteLn(output, 'J ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ',
+		Board.Stats[2].DataPos, ' ', Board.Stats[2].P2, ' ',
+		targetStartPosition, ' ', Board.Stats[3].DataPos, ' ',
+		Board.Stats[3].Cycle, ' ', Board.Stats[3].DataLen, ' ', Board.Stats[3].P2);
 	Close(output);
 end.

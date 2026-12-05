@@ -15,6 +15,8 @@ function parseRows() {
     ['Q', 11],
     ['B', 4],
     ['I', 4],
+    ['C', 8],
+    ['J', 11],
   ];
   if (lines.length !== layouts.length) {
     throw new Error(`Expected ${layouts.length} Pascal OOP SEND rows, found ${lines.length}`);
@@ -43,9 +45,9 @@ function readSigned16(bytes, offset) {
   if (result !== 0) throw new Error(`Production OOP SEND capture returned ${result}`);
 
   const pointer = exports.oop_send_capture_output_ptr();
-  const actual = new Uint8Array(exports.memory.buffer, pointer, 72);
+  const actual = new Uint8Array(exports.memory.buffer, pointer, 110);
   let outputIndex = 0;
-  const production = [4, 4, 5, 4, 11, 4, 4].map((count) => {
+  const production = [4, 4, 5, 4, 11, 4, 4, 8, 11].map((count) => {
     const row = [];
     for (let field = 0; field < count; field++) {
       row.push(readSigned16(actual, outputIndex));
@@ -62,6 +64,8 @@ function readSigned16(bytes, offset) {
     [5, -1, 34, 0, 0, 1, 8, -1, 9, 30, 0], // Cross-send continues locally; the target starts at its label.
     [0, 0, 29, 0], // Initial script state before implicit-label dispatch.
     [17, -1, 29, 0], // An unknown # command successfully falls through to its same-object label.
+    [0, 0, 29, 0, 0, 1, 0, 0], // Initial sender and duplicate target state for cross-object fallback.
+    [5, -1, 29, 0, 0, 1, 8, -1, 9, 30, 0], // Unknown #OBJECT:LABEL skips the locked duplicate and runs sender/target scripts.
   ];
 
   for (let row = 0; row < expected.length; row++) {
@@ -73,7 +77,7 @@ function readSigned16(bytes, offset) {
       }
     }
   }
-  console.log('Turbo Pascal versus production OOP SEND and implicit-label fallback: 6 routes, 32 final-state fields, and 4 pre-state fields match.');
+  console.log('Turbo Pascal versus production OOP SEND and implicit-label fallback: 7 routes, 43 final-state fields, and 12 initial-state fields match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
