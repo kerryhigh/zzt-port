@@ -386,11 +386,11 @@ function pascalSoundParse(input) {
     || oopFlagDataView.getInt16(oopFlagPointer + firstFlagIdOffset + 6, true) !== -1) {
     throw new Error('OOP flag lookup IDs differ after duplicate clearing and slot reuse');
   }
-  const fullFlagOffset = 218;
+  const fullFlagOffset = 226;
   const finalFlagOffset = fullFlagOffset + 9 * 21;
   if (oopFlagBytes[finalFlagOffset] !== 8
     || String.fromCharCode(...oopFlagBytes.slice(finalFlagOffset + 1, finalFlagOffset + 9)) !== 'OVERFLOW'
-    || oopFlagDataView.getInt16(oopFlagPointer + 428 + 4, true) !== 9) {
+    || oopFlagDataView.getInt16(oopFlagPointer + 436 + 4, true) !== 9) {
     throw new Error('OOP full-table #SET did not replace the final Pascal flag slot');
   }
   console.log('ZZT-OOP flags: duplicate #CLEAR, first-empty-slot #SET, stale short-string tails, and full-table overwrite captured for Pascal comparison');

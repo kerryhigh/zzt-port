@@ -8,7 +8,7 @@ end;
 type
 	TProbeScript = string[255];
 var
-	i, j, position: integer;
+	i, j: integer;
 	script: TProbeScript;
 	output: text;
 
@@ -63,9 +63,8 @@ begin
 	script := '#CLEAR DUP' + #13 + '#CLEAR DUP' + #13 +
 		'#SET BETA' + #13 + '#SET alpha' + #13 + '#END' + #13;
 	InstallScript(script);
-	position := 0;
-	OopExecute(1, position, 'Flag map probe');
-	if (Board.Info.Message <> '') or (Board.Stats[1].DataPos < 0) then
+	OopExecute(1, Board.Stats[1].DataPos, 'Flag map probe');
+	if Board.Info.Message <> '' then
 		Halt(2);
 	Assign(output, 'OOPFLAGS.OUT');
 	Rewrite(output);
@@ -73,6 +72,8 @@ begin
 	WriteLn(output, 'I ', WorldGetFlagPosition('ALPHA'), ' ',
 		WorldGetFlagPosition('DUP'), ' ', WorldGetFlagPosition('BETA'), ' ',
 		WorldGetFlagPosition('MISSING'));
+	WriteLn(output, 'D ', Board.Stats[1].DataPos, ' ', Board.Stats[1].Cycle,
+		' ', Board.Stats[1].P2, ' ', Board.Stats[1].DataLen);
 
 	FreeMem(Board.Stats[1].Data, Board.Stats[1].DataLen);
 	FillFlagTail($B0);
@@ -88,12 +89,13 @@ begin
 	World.Info.Flags[10] := 'F10';
 	script := '#SET OVERFLOW' + #13 + '#END' + #13;
 	InstallScript(script);
-	position := 0;
-	OopExecute(1, position, 'Full flag table probe');
-	if (Board.Info.Message <> '') or (Board.Stats[1].DataPos < 0) then
+	OopExecute(1, Board.Stats[1].DataPos, 'Full flag table probe');
+	if Board.Info.Message <> '' then
 		Halt(3);
 	WriteFlagMap('F');
 	WriteLn(output, 'J ', WorldGetFlagPosition('F1'), ' ',
 		WorldGetFlagPosition('F10'), ' ', WorldGetFlagPosition('OVERFLOW'));
+	WriteLn(output, 'D ', Board.Stats[1].DataPos, ' ', Board.Stats[1].Cycle,
+		' ', Board.Stats[1].P2, ' ', Board.Stats[1].DataLen);
 	Close(output);
 end.

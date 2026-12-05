@@ -8,12 +8,12 @@ if (!pascalPath || !wasmPath) {
 const maxFlags = 10;
 const payloadLength = 20;
 const mapBytes = maxFlags * (payloadLength + 1);
-const actualBytes = 2 * mapBytes + 7 * 2;
+const actualBytes = 2 * mapBytes + 15 * 2;
 
 function parsePascalRows() {
   const lines = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-  if (lines.length !== 22) {
-    throw new Error(`Expected 22 Pascal OOP flag rows, found ${lines.length}`);
+  if (lines.length !== 24) {
+    throw new Error(`Expected 24 Pascal OOP flag rows, found ${lines.length}`);
   }
   let cursor = 0;
   const readMap = (prefix) => {
@@ -40,11 +40,24 @@ function parsePascalRows() {
     }
     return fields.slice(1).map(Number);
   };
+  const readState = () => {
+    const fields = lines[cursor++].trim().split(/\s+/);
+    if (fields.length !== 5 || fields[0] !== 'D') {
+      throw new Error(`Malformed Pascal OOP flag state row: ${fields.join(' ')}`);
+    }
+    const values = fields.slice(1).map(Number);
+    if (values.some((value) => !Number.isInteger(value) || value < -32768 || value > 32767)) {
+      throw new Error(`Invalid Pascal OOP flag state values: ${fields.join(' ')}`);
+    }
+    return values;
+  };
   const first = readMap('A');
   const firstIds = readIds('I', 4);
+  const firstState = readState();
   const full = readMap('F');
   const fullIds = readIds('J', 3);
-  return { first, firstIds, full, fullIds };
+  const fullState = readState();
+  return { first, firstIds, firstState, full, fullIds, fullState };
 }
 
 function expectedMap(names, markers) {
@@ -100,7 +113,8 @@ function readSigned16(bytes, offset) {
   const firstActualRows = Array.from({ length: maxFlags }, (_, slot) =>
     Array.from(firstMap.subarray(slot * (payloadLength + 1), (slot + 1) * (payloadLength + 1)))
   );
-  const fullMapOffset = mapBytes + 4 * 2;
+  const firstStateOffset = mapBytes + 4 * 2;
+  const fullMapOffset = firstStateOffset + 4 * 2;
   const fullMap = actual.subarray(fullMapOffset, fullMapOffset + mapBytes);
   const fullActualRows = Array.from({ length: maxFlags }, (_, slot) =>
     Array.from(fullMap.subarray(slot * (payloadLength + 1), (slot + 1) * (payloadLength + 1)))
@@ -126,6 +140,18 @@ function readSigned16(bytes, offset) {
       throw new Error(`Full-table flag lookup ${index} differs: Pascal ${pascalId}, production ${productionId}`);
     }
   }
+  const fullStateOffset = fullIdOffset + fullIds.length * 2;
+  for (const [label, pascalState, productionOffset] of [
+    ['first flag route', pascal.firstState, firstStateOffset],
+    ['full-table flag route', pascal.fullState, fullStateOffset]
+  ]) {
+    for (let field = 0; field < pascalState.length; field++) {
+      const production = readSigned16(actual, productionOffset + field * 2);
+      if (production !== pascalState[field]) {
+        throw new Error(`${label} state field ${field + 1} differs: Pascal ${pascalState[field]}, production ${production}`);
+      }
+    }
+  }
 
   for (let slot = 0; slot < maxFlags; slot++) {
     for (let byte = 0; byte <= payloadLength; byte++) {
@@ -138,7 +164,7 @@ function readSigned16(bytes, offset) {
     }
   }
 
-  console.log('Turbo Pascal versus production OOP flags: last-duplicate #CLEAR, first empty-slot #SET, preserved short-string tail bytes, duplicate suppression, and full-table last-slot overwrite match across all ten slots.');
+  console.log('Turbo Pascal versus production OOP flags: last-duplicate #CLEAR, first empty-slot #SET, preserved short-string tail bytes, duplicate suppression, and full-table last-slot overwrite match across all ten slots; both real DataPos aliases also match cycle, P2, and data length (435/435 comparison values).');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

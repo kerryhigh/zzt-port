@@ -77,7 +77,7 @@ static int16_t oop_place_tile_outputs[261 * 8];
 static int16_t oop_restart_label_outputs[2 * 6];
 static int16_t oop_script_entry_outputs[5 * 11];
 static uint8_t oop_change_outputs[(ZOO_BOARD_WIDTH + 1) * (ZOO_BOARD_HEIGHT + 1) * 2];
-static uint8_t oop_flag_capture_outputs[2 * ZOO_MAX_FLAG * (ZOO_LEN_FLAG + 1) + 7 * sizeof(int16_t)];
+static uint8_t oop_flag_capture_outputs[2 * ZOO_MAX_FLAG * (ZOO_LEN_FLAG + 1) + 15 * sizeof(int16_t)];
 static uint8_t oop_send_capture_outputs[23];
 #define OOP_FLOW_STATE_FIELDS 27
 #define OOP_FLOW_ROW_FIELDS (OOP_FLOW_STATE_FIELDS + 1)
@@ -2084,6 +2084,17 @@ static void capture_oop_flag_id(const char *name, size_t *output_index) {
 	oop_flag_capture_outputs[(*output_index)++] = (uint8_t) (value >> 8);
 }
 
+static void capture_oop_flag_state(size_t *output_index) {
+	const zoo_stat *stat = &test_state.board.stats[1];
+	const int16_t values[4] = {stat->data_pos, stat->cycle, stat->p2, stat->data_len};
+	int field;
+	for (field = 0; field < 4; field++) {
+		uint16_t value = (uint16_t) values[field];
+		oop_flag_capture_outputs[(*output_index)++] = (uint8_t) value;
+		oop_flag_capture_outputs[(*output_index)++] = (uint8_t) (value >> 8);
+	}
+}
+
 uint32_t oop_flag_capture_output_ptr(void) {
 	return (uint32_t) (uintptr_t) oop_flag_capture_outputs;
 }
@@ -2096,7 +2107,6 @@ int32_t run_oop_flag_state_capture_checks(void) {
 		"F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"
 	};
 	int slot;
-	int16_t position;
 	size_t output_index = 0;
 	memset(&test_state, 0, sizeof(test_state));
 	for (slot = 0; slot < ZOO_MAX_FLAG; slot++)
@@ -2107,16 +2117,17 @@ int32_t run_oop_flag_state_capture_checks(void) {
 	test_state.board.stats[1].x = 10;
 	test_state.board.stats[1].y = 10;
 	test_state.board.stats[1].cycle = 3;
+	test_state.board.stats[1].data_pos = 0;
 	test_state.board.stats[1].data = duplicate_script;
 	test_state.board.stats[1].data_len = (int16_t) (sizeof(duplicate_script) - 1);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Flag map probe");
-	if (test_state.board.stats[1].data_pos < 0 || test_state.board.info.message[0] != '\0') return 1;
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flag map probe");
+	if (test_state.board.info.message[0] != '\0') return 1;
 	capture_oop_flag_map(&output_index);
 	capture_oop_flag_id("ALPHA", &output_index);
 	capture_oop_flag_id("DUP", &output_index);
 	capture_oop_flag_id("BETA", &output_index);
 	capture_oop_flag_id("MISSING", &output_index);
+	capture_oop_flag_state(&output_index);
 
 	memset(&test_state, 0, sizeof(test_state));
 	for (slot = 0; slot < ZOO_MAX_FLAG; slot++)
@@ -2125,15 +2136,16 @@ int32_t run_oop_flag_state_capture_checks(void) {
 	test_state.board.stats[1].x = 10;
 	test_state.board.stats[1].y = 10;
 	test_state.board.stats[1].cycle = 3;
+	test_state.board.stats[1].data_pos = 0;
 	test_state.board.stats[1].data = full_script;
 	test_state.board.stats[1].data_len = (int16_t) (sizeof(full_script) - 1);
-	position = 0;
-	zoo_oop_execute(&test_state, 1, &position, "Full flag table probe");
-	if (test_state.board.stats[1].data_pos < 0 || test_state.board.info.message[0] != '\0') return 2;
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Full flag table probe");
+	if (test_state.board.info.message[0] != '\0') return 2;
 	capture_oop_flag_map(&output_index);
 	capture_oop_flag_id("F1", &output_index);
 	capture_oop_flag_id("F10", &output_index);
 	capture_oop_flag_id("OVERFLOW", &output_index);
+	capture_oop_flag_state(&output_index);
 	if (output_index != sizeof(oop_flag_capture_outputs)) return 3;
 	return 0;
 }
