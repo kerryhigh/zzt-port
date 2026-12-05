@@ -5943,8 +5943,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "07ba11e3cd1aa51ecee810c573ada52a02a5de58",
-    "verified_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+    "local_source_revision": "f39f31bfe5abacafa1e854e0a0f02f877b62578f",
+    "verified_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -7399,7 +7399,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "b48d204471a87e033544de8d28c589f63b0bdb77",
+    "published_revision": "cc2bdbddccba533f00603a9b1be123fb094c61a0",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -27136,7 +27136,13 @@
         "runtime_suite_runs_added": 1,
         "integrated_fixture_credit_added": 0,
         "release_blocker_closed": false,
-        "summary": "Added a direct compiled-Pascal in-game save route through GamePlayLoop(false), ElementPlayerTick S, GameWorldSave, and WorldSave. Two fresh sessions repeated the same 835-byte SAV and state output; the shared runtime suite passed. This route has no production differential. AC001/AC004 remain partial; no acceptance, integrated-fixture, or clean-suite credit."
+        "summary": "Added a direct compiled-Pascal in-game save route through GamePlayLoop(false), ElementPlayerTick S, GameWorldSave, and WorldSave. Two fresh sessions repeated the same 835-byte SAV and state output; the shared runtime suite passed. This route has no production differential. Toolchain: Turbo Pascal 5.5/DOSBox-X 2022.09.0. Local source f39f31bfe5abacafa1e854e0a0f02f877b62578f (tree 63607f8f7f16c08987e12504262206d35b290b21) is published as [GitHub commit](https://github.com/kerryhigh/zzt-port/commit/cc2bdbddccba533f00603a9b1be123fb094c61a0) with matching tree and mapped parent 415f5c9e068c446c2891448549cff780978cf913. AC001/AC004 remain partial; no acceptance, integrated-fixture, or clean-suite credit.",
+        "source_revision": "f39f31bfe5abacafa1e854e0a0f02f877b62578f",
+        "source_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
+        "published_source_commit": "cc2bdbddccba533f00603a9b1be123fb094c61a0",
+        "published_source_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
+        "published_source_parent": "415f5c9e068c446c2891448549cff780978cf913",
+        "publication_method": "@GitHub integration, exact tree, fast-forward main update"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -28700,8 +28706,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "c0c3298eb5cff9d8c29aed74b7b01d1dbe3dd14a",
-    "remote_parent": "adde137c517ea68fcb282e614865ce943a6c4d93",
+    "published_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
+    "remote_parent": "415f5c9e068c446c2891448549cff780978cf913",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -28855,8 +28861,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "4342a35b1bb95c035ae0a7971a9cab4e120560c8",
-    "publication_method": "Connected @GitHub integration created and verified each checkpoint from its exact local tree and mapped parent; branch updates were fast-forward only.",
+    "published_local_source_commit": "f39f31bfe5abacafa1e854e0a0f02f877b62578f",
+    "publication_method": "Connected @GitHub integration published and verified the exact local tree as a fast-forward commit on main; local and remote parent checkpoints are mapped, with no force push.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -35050,7 +35056,7 @@
       "clean_suite_credit_added": false,
       "release_blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-05-e2-03-player-loop-sav-route.md",
-      "source_revision": "bd24be0eb6d39d2ada1b0769c3d0a5e5d5c601bb",
+      "source_revision": "f39f31bfe5abacafa1e854e0a0f02f877b62578f",
       "tested_worktree_changes": [
         "tools/pascal-compat/EDSAVE.PAS",
         "tools/pascal-compat/verify.ps1",
@@ -35073,7 +35079,23 @@
         "ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
         "INPUT.PAS": "7B36FF4A6C3F607DB86BEF210A7ED8A924B25FAFA3ACB13C5553702CE933BCEA"
       },
-      "excluded_exploration": "An exploratory title-menu tape timed out before a valid capture; it adds no passing result or comparison."
+      "excluded_exploration": "An exploratory title-menu tape timed out before a valid capture; it adds no passing result or comparison.",
+      "source_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
+      "published_source_commit": "cc2bdbddccba533f00603a9b1be123fb094c61a0",
+      "published_source_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
+      "published_source_parent": "415f5c9e068c446c2891448549cff780978cf913",
+      "publication": {
+        "local_commit": "f39f31bfe5abacafa1e854e0a0f02f877b62578f",
+        "local_tree": "63607f8f7f16c08987e12504262206d35b290b21",
+        "local_parent": "bd24be0eb6d39d2ada1b0769c3d0a5e5d5c601bb",
+        "remote_commit": "cc2bdbddccba533f00603a9b1be123fb094c61a0",
+        "remote_tree": "63607f8f7f16c08987e12504262206d35b290b21",
+        "remote_parent": "415f5c9e068c446c2891448549cff780978cf913",
+        "branch": "main",
+        "tree_match": true,
+        "fast_forward": true,
+        "verified_through_github_integration": true
+      }
     }
   }
 }
