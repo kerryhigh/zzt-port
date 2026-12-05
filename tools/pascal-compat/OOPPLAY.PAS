@@ -1,7 +1,7 @@
 program OopPlaySoundProbe;
 uses Crt, Video, GameVars, Oop, Game, Sounds;
 var
-	caseId, position, byteIndex, i: integer;
+	caseId, byteIndex, i: integer;
 	script: string[255];
 	output: text;
 
@@ -48,8 +48,7 @@ begin
 	Board.Stats[1].Data := @script[1];
 	Board.Stats[1].DataLen := Length(script);
 	Board.Stats[1].DataPos := 0;
-	position := 0;
-	OopExecute(1, position, 'PLAY probe');
+	OopExecute(1, Board.Stats[1].DataPos, 'PLAY probe');
 end;
 
 begin
@@ -58,7 +57,8 @@ begin
 	Rewrite(output);
 	for caseId := 1 to 6 do begin
 		SetCase(caseId);
-		Write(output, caseId, ' ', position, ' ', Board.Stats[1].Cycle,
+		Write(output, caseId, ' ', Board.Stats[1].DataPos, ' ', Board.Stats[1].DataLen,
+			' ', Board.Stats[1].Cycle,
 			' ', SoundCurrentPriority, ' ', Ord(SoundIsPlaying), ' ',
 			SoundBufferPos, ' ', SoundDurationCounter, ' ', Length(SoundBuffer),
 			' ', Ord(SoundBlockQueueing), ' ', Ord(SoundEnabled));

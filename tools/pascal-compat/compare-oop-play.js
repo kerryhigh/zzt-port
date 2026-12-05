@@ -7,7 +7,7 @@ if (!pascalPath || !wasmPath) {
 
 const lines = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
 const caseCount = 6;
-const stride = 265;
+const stride = 266;
 if (lines.length !== caseCount) {
   throw new Error(`Turbo Pascal OOP PLAY output should contain ${caseCount} rows; got ${lines.length}`);
 }
@@ -25,15 +25,15 @@ if (lines.length !== caseCount) {
 
   for (let rowIndex = 0; rowIndex < caseCount; rowIndex++) {
     const expected = lines[rowIndex].trim().split(/\s+/).map(Number);
-    if (expected.length < 10 || expected[0] !== rowIndex + 1) {
+    if (expected.length < 11 || expected[0] !== rowIndex + 1) {
       throw new Error(`Malformed Turbo Pascal OOP PLAY row ${rowIndex + 1}: ${lines[rowIndex]}`);
     }
-    const bufferLength = expected[7];
-    if (bufferLength < 0 || bufferLength > 255 || expected.length !== 10 + bufferLength) {
+    const bufferLength = expected[8];
+    if (bufferLength < 0 || bufferLength > 255 || expected.length !== 11 + bufferLength) {
       throw new Error(`Turbo Pascal OOP PLAY row ${rowIndex + 1} has invalid buffer length ${bufferLength}`);
     }
     const base = rowIndex * stride;
-    const stateFields = expected.slice(0, 10);
+    const stateFields = expected.slice(0, 11);
     for (let field = 0; field < stateFields.length; field++) {
       const actual = production[base + field];
       if (actual !== stateFields[field]) {
@@ -42,15 +42,15 @@ if (lines.length !== caseCount) {
       comparedFields++;
     }
     for (let byte = 0; byte < bufferLength; byte++) {
-      const actual = production[base + 10 + byte];
-      const wanted = expected[10 + byte];
+      const actual = production[base + 11 + byte];
+      const wanted = expected[11 + byte];
       if (actual !== wanted) {
         throw new Error(`OOP PLAY case ${rowIndex + 1} queue byte ${byte}: production ${actual}, Pascal ${wanted}`);
       }
       comparedFields++;
     }
     for (let byte = bufferLength; byte < 255; byte++) {
-      if (production[base + 10 + byte] !== -1) {
+      if (production[base + 11 + byte] !== -1) {
         throw new Error(`Production OOP PLAY case ${rowIndex + 1} has an unnormalized inactive queue byte ${byte}`);
       }
     }

@@ -98,7 +98,7 @@ static char oop_window_dispatch_lines[4][51];
 static char *oop_window_dispatch_line_ptrs[4];
 static int16_t oop_value_position_result;
 static int16_t oop_line_position_result;
-static int32_t oop_play_sound_outputs[6 * 265];
+static int32_t oop_play_sound_outputs[6 * 266];
 static int32_t oop_shoot_sound_outputs[2 * 266];
 static int16_t direction_random_values[4];
 static int direction_random_count;
@@ -2228,8 +2228,7 @@ static int32_t run_oop_play_sound_case(int case_id, const char *source,
 	int16_t initial_priority, bool initial_playing, int16_t initial_buffer_pos,
 	int16_t initial_duration, const uint8_t *initial_buffer, int16_t initial_buffer_len,
 	bool block_queueing) {
-	int16_t position = 0;
-	int32_t *out = &oop_play_sound_outputs[case_id * 265];
+	int32_t *out = &oop_play_sound_outputs[case_id * 266];
 	int i;
 	size_t source_len = strlen(source);
 	if (source_len > INT16_MAX || initial_buffer_len < 0 || initial_buffer_len > 255) return 1;
@@ -2237,6 +2236,7 @@ static int32_t run_oop_play_sound_case(int case_id, const char *source,
 	test_state.board.stat_count = 1;
 	test_state.board.stats[1].x = 10;
 	test_state.board.stats[1].y = 10;
+	test_state.board.stats[1].data_pos = 0;
 	test_state.board.stats[1].data = (char *) source;
 	test_state.board.stats[1].data_len = (int16_t) source_len;
 	zoo_sound_state_init(&test_state.sound);
@@ -2248,9 +2248,10 @@ static int32_t run_oop_play_sound_case(int case_id, const char *source,
 	test_state.sound.duration_counter = initial_duration;
 	test_state.sound.buffer_len = initial_buffer_len;
 	for (i = 0; i < initial_buffer_len; i++) test_state.sound.buffer[i] = initial_buffer[i];
-	zoo_oop_execute(&test_state, 1, &position, "PLAY probe");
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "PLAY probe");
 	*out++ = case_id + 1;
-	*out++ = position;
+	*out++ = test_state.board.stats[1].data_pos;
+	*out++ = test_state.board.stats[1].data_len;
 	*out++ = test_state.board.stats[1].cycle;
 	*out++ = test_state.sound.current_priority;
 	*out++ = test_state.sound.is_playing ? 1 : 0;
@@ -2294,12 +2295,12 @@ int32_t run_oop_play_sound_checks(void) {
 	memcpy(overflow_source + sizeof(play_prefix) - 1 + 128, play_suffix, sizeof(play_suffix));
 	result = run_oop_play_sound_case(5, overflow_source, -1, false, 0, 0, NULL, 0, false);
 	if (result) return 60 + result;
-	if (oop_play_sound_outputs[5 * 265 + 2] != 7
-		|| oop_play_sound_outputs[5 * 265 + 7] != 255
-		|| oop_play_sound_outputs[5 * 265 + 10 + 254] != 48) return 66;
+	if (oop_play_sound_outputs[5 * 266 + 3] != 7
+		|| oop_play_sound_outputs[5 * 266 + 8] != 255
+		|| oop_play_sound_outputs[5 * 266 + 11 + 254] != 48) return 66;
 	for (i = 0; i < 127; i++) {
-		if (oop_play_sound_outputs[5 * 265 + 10 + i * 2] != 48
-			|| oop_play_sound_outputs[5 * 265 + 10 + i * 2 + 1] != 1) return 67;
+		if (oop_play_sound_outputs[5 * 266 + 11 + i * 2] != 48
+			|| oop_play_sound_outputs[5 * 266 + 11 + i * 2 + 1] != 1) return 67;
 	}
 	return 0;
 }

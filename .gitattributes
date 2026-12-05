@@ -25,6 +25,7 @@ tools/compatibility/evidence/2026-12-04-e2-05-oop-then-cursor-state.out -text wh
 tools/compatibility/evidence/2026-12-05-e2-05-oop-flow-cursor-state.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-05-oop-flags-alias-state.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-05-oop-shoot-sound-alias-state.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-05-e2-05-oop-play-sound-alias-state.out -text whitespace=cr-at-eol
 *.PAS whitespace=-blank-at-eol,-blank-at-eof
 *.ZZT -text
 *.BRD -text

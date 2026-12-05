@@ -25303,6 +25303,90 @@
         "integrated_fixture_credit": 0,
         "release_blockers_closed": 0,
         "detail": "D 2/2 direct Pascal sessions with byte-identical pinned rows; DP 2/2 comparisons, 2/2 cases and 26/26 values per run; shared runtime P suite 2/2; no unexplained mismatches; AC002 remains partial."
+      },
+      {
+        "id": "2026-12-05-e2-05-oop-play-sound-alias-state",
+        "date": "2026-12-05T01:30:46Z",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "routine": "OOP.PAS::OopExecute #PLAY/SoundParse/SoundQueue; ELEMENTS.PAS::ElementObjectTick DataPos alias",
+        "evidence_class": "D+DP",
+        "result": "passed_focused_direct_pascal_production_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "unique_cases_matched": 6,
+        "cases_matched": 6,
+        "cases_total": 6,
+        "fields_matched": 343,
+        "fields_total": 343,
+        "cases_matched_per_run": 6,
+        "cases_total_per_run": 6,
+        "fields_matched_per_run": 343,
+        "fields_total_per_run": 343,
+        "cumulative_cases_matched": 12,
+        "cumulative_cases_total": 12,
+        "cumulative_fields_matched": 686,
+        "cumulative_fields_total": 686,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-05-e2-05-oop-play-sound-alias-state.out",
+          "raw_bytes": 851,
+          "raw_sha256": "7A5E4260DCD9EC4FE9B9374B8A4AF2BBAE017A5779B604BACC8B613C57333F21",
+          "rows": 6,
+          "state_fields_per_row": 11,
+          "active_queue_bytes_per_run": 277,
+          "repeated_identically_across_focused_runs": true
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue",
+          "tools/runtime-compat/oop_label.c::run_oop_play_sound_case"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-oop-play.js",
+        "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SoundPlayOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "focused_exit_code": 0,
+        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "source_revision": "a3d29f46b0687af9905f67111ac1a8c8e3737939",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-play-sound-alias-state.md",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "not used for this fixture"
+        },
+        "reference_sources": [
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/OOP.PAS",
+            "sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50"
+          },
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS",
+            "sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71"
+          }
+        ],
+        "probe_source_sha256": "E24ED0AFD953FED61F898282FF5852C9C3E843C90A10C85AB2FBC243CD226036",
+        "production_harness_source_sha256": "262A0A33F4C49541DA7F84027E6D3F0B10E9A558735EF8F07E727793B94012A3",
+        "production_comparator_sha256": "186141903925A8A5D2D30490220B822D65495D43B35C02C6ED8C48949B323934",
+        "production_wasm_sha256": "85ED74298C813DC33727CD21EB97B1487DBF3287D65EDC56C4EAD680AF3B19FA",
+        "interventions": "Each compiled-Pascal route creates a world/board, sets the existing single-object script and deterministic sound state, then calls OopExecute with Board.Stats[1].DataPos passed by reference. The probe writes output to OOPPLAY.OUT. Production runs actual zoo_oop_execute and SoundParse/SoundQueue with the matching setup, passes stats[1].data_pos by reference, and captures state/queue values. Only controlled setup and output capture are used; reference gameplay semantics and expected outputs are unchanged.",
+        "source_derived_expectations": "OOP.PAS declares the OopExecute position parameter as var and parses each #PLAY line before queuing sound; ElementObjectTick passes stat DataPos. The six rows and compared values come from direct compiled-Pascal execution.",
+        "production_only_observations": "The shared runtime compatibility suite passed 2/2 focused invocations. This is P evidence and is distinct from the D/DP comparison.",
+        "verification_limit": "Only the six existing #PLAY producer cases, including the 128-note boundary, with the object cursor aliased. This does not complete all OOP command/state combinations, integrated gameplay replay, the E2-11 clean gate, or AC002.",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "detail": "D 2/2 direct Pascal sessions with byte-identical pinned rows; DP 2/2 comparisons, 6/6 cases and 343/343 values per run; shared runtime P suite 2/2; no unexplained mismatches; AC002 remains partial."
       }
 ],
     "e2_09_editor_set_copy": {
