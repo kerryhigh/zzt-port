@@ -498,6 +498,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_centipede_rng_caller_checks', '-Wl,--export=centipede_rng_output_ptr',
 	'-Wl,--export=run_draw_surroundings_rng_caller_checks', '-Wl,--export=draw_surroundings_rng_output_ptr', '-Wl,--export=draw_surroundings_cell_output_ptr',
 	'-Wl,--export=run_draw_star_damage_check', '-Wl,--export=draw_star_damage_rng_output_ptr', '-Wl,--export=draw_star_damage_output_ptr', '-Wl,--export=draw_star_damage_cell_output_ptr',
+	'-Wl,--export=run_draw_breakable_check', '-Wl,--export=draw_breakable_rng_output_ptr', '-Wl,--export=draw_breakable_output_ptr', '-Wl,--export=draw_breakable_cell_output_ptr',
 	'-Wl,--export=run_element_draw_capture_checks', '-Wl,--export=element_draw_output_ptr',
 	'-Wl,--export=run_oop_object_tick_capture_checks', '-Wl,--export=object_tick_output_ptr',
 	'-Wl,--export=run_default_element_callback_capture_checks', '-Wl,--export=default_element_callback_output_ptr',

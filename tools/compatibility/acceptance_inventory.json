@@ -1361,7 +1361,15 @@
         "tools/pascal-compat/verify.ps1::DrawSurroundingsStarOnly",
         "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
         "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb.out",
-        "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out"
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out",
+        "tools/pascal-compat/DRAWBRK.PAS::DrawPlayerSurroundings(30,12,1)",
+        "tools/pascal-compat/compare-draw-breakable-bomb.js",
+        "tools/runtime-compat/oop_movement.c::run_draw_breakable_check",
+        "tools/runtime-compat/verify.ps1::run_draw_breakable_check",
+        "tools/pascal-compat/verify.ps1::DrawSurroundingsBreakableOnly",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb.out",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-cells.out"
       ],
       "oracle_output": {
         "door_messages": {
@@ -1866,6 +1874,61 @@
           },
           "interventions": "WorldCreate board setup; RandSeed=7; CurrentStatTicked=2; health=0 to avoid unrelated center-player effects; matching solid sentinel; SoundUninstall only to stop asynchronous DOS timer cursor advancement while retaining logical SoundQueue behavior. No Pascal gameplay semantics changed.",
           "unresolved_scope": "Other DrawPlayerSurroundings phases, text-bearing targets, board edges, integrated gameplay callers, and authentic shipped ZZT.EXE remain unverified; no E2-10 fixture or clean-suite credit."
+        },
+        "draw_surroundings_breakable_bomb_differential": {
+          "date": "2026-12-05",
+          "evidence_class": "D+DP+P+S",
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "state_fields_matched": 30,
+          "state_fields_total": 30,
+          "ordered_cell_writes_matched": 248,
+          "ordered_cell_writes_total": 248,
+          "ordered_cell_event_fields_matched": 992,
+          "ordered_cell_event_fields_total": 992,
+          "random_calls": {
+            "pascal": 1,
+            "production": 1,
+            "bound": 7,
+            "result": 3,
+            "final_seed_words": [
+              39972,
+              14395
+            ]
+          },
+          "oracle_state_output": {
+            "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb.out",
+            "bytes": 94,
+            "sha256": "B2E49A93D8D1FF7E580C3EAE96F16B565CAC548D2B99378081E5FBFA72450234"
+          },
+          "oracle_ordered_cell_output": {
+            "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-cells.out",
+            "bytes": 3140,
+            "sha256": "5A516D0092356043B0693F34351A32651B1D97A8C7ADA83C532BC23F1EEF4EEC"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 280566,
+            "sha256": "65093890C8B1B25E5A7CED3F1BF77B659CA986856FE18ADFB0FB41EC3AE0A7CE",
+            "committed": false
+          },
+          "direct_pascal_sessions": 2,
+          "direct_pascal_sessions_completed": 2,
+          "comparable_direct_pascal_sessions": 1,
+          "direct_differential_comparisons": 1,
+          "direct_differential_comparisons_passed": 1,
+          "excluded_noncomparable_differential_attempts": 1,
+          "runtime_suite_runs": 2,
+          "runtime_suite_runs_passed": 2,
+          "runtime_suite_exit_codes": [
+            0,
+            0
+          ],
+          "excluded_calibration": "First capture left Player stat Cycle/StepX/StepY uninitialized in Pascal and exposed empty sound queue cursor/stale-byte representation differences. Comparator found only those non-comparable fields; no Breakable-state difference. Both fixtures were made deterministic for the accepted run, and empty sound state compares priority/playing/length only.",
+          "source_branch": "ELEMENTS.PAS:1288; explicit E_EMPTY or E_BREAKABLE branch",
+          "interventions": "WorldCreate solid board; Player at (30,12); Breakable target at (31,12), initial color 0x44; seed 7; health zero; Player stat Cycle=1/StepX=-2/StepY=3 explicitly seeded in both fixtures; SoundUninstall only stops asynchronous timer movement while logical sound queue stays captured.",
+          "unresolved_scope": "Other DrawPlayerSurroundings branches/phases, text-bearing targets, board edges, integrated gameplay callers, and authentic shipped ZZT.EXE remain unverified; no E2-10 fixture or clean-suite credit."
         }
       },
       "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added. Focused direct compiled-Pascal/production Centipede capture also matches 11/11 tick cases (440/440 callback state fields), all 36 ordered VideoWriteText events (180/180 tuple fields), and all 11 per-case event counts; the checked-in CENTIP-TICK.EXPECTED pin matches. This supports AC003 only partially: other callbacks and the authentic shipped-binary check remain open. Supplemental Conveyor callback evidence: 7/7 direct compiled-Pascal routes, 1,015/1,015 captured output fields, and 53/53 ordered draw writes match production; the 11 callback branch-site outcomes are source-mapped. AC003 remains partial because RNG, sound, broader callback contexts, integrated interaction, and authentic shipped ZZT.EXE coverage remain open. Supplemental Duplicator/Pusher focused differential now matches 12/12 routes and 732/732 fields, including separate StepX and StepY predecessor mismatches; this remains callback-only evidence and adds no integrated gameplay credit. Supplemental D/DP field comparison: case 16 captures tile element/color, player state, stat state, sound bytes, and ordered video writes for the Breakable target route; the two focused runs match all 1,008 fields. The wider callback-state inventory and shipped-binary check remain open.",
@@ -1881,7 +1944,8 @@
         "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
-        "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md"
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md"
       ],
       "supplemental_callback_refresh": {
         "date": "2026-11-29",
@@ -15828,9 +15892,17 @@
           "tools/pascal-compat/verify.ps1::DrawSurroundingsStarOnly",
           "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
           "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb.out",
-          "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out"
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out",
+          "tools/pascal-compat/DRAWBRK.PAS::DrawPlayerSurroundings(30,12,1)",
+          "tools/pascal-compat/compare-draw-breakable-bomb.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_breakable_check",
+          "tools/runtime-compat/verify.ps1::run_draw_breakable_check",
+          "tools/pascal-compat/verify.ps1::DrawSurroundingsBreakableOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb.out",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-cells.out"
         ],
-        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE. Supplemental 2026-12-05 Star exception route: one direct Pascal/production case matched 30/30 captured state fields and 249 ordered cell writes (996 tuple fields), including the Random(7) call, stat removal/reordering, restored Breakable tile, and logical sound queue. Other phases, targets, bounds and integrated callers remain open.",
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE. Supplemental 2026-12-05 Star exception route: one direct Pascal/production case matched 30/30 captured state fields and 249 ordered cell writes (996 tuple fields), including the Random(7) call, stat removal/reordering, restored Breakable tile, and logical sound queue. Other phases, targets, bounds and integrated callers remain open. Supplemental Breakable route: one comparable direct-Pascal/production case matches 30/30 explicitly controlled state fields and 248/248 ordered writes (992 tuple fields), including the single Random(7) call and final Breakable color. One initial allocator/sound-sentinel setup attempt was excluded; other callback contexts and integrated callers remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings"
         ],
@@ -15894,6 +15966,32 @@
             },
             "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
             "verification_limit": "Supplemental route only; overall routine remains partial."
+          },
+          "breakable_bomb_initial": {
+            "evidence_class": "D+DP+P",
+            "cases": "1/1 comparable",
+            "state_fields": "30/30",
+            "ordered_cell_writes": "248/248",
+            "event_fields": "992/992",
+            "random": "one Random(7)=3; final seed 39972/14395",
+            "oracle_state_output": {
+              "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb.out",
+              "bytes": 94,
+              "sha256": "B2E49A93D8D1FF7E580C3EAE96F16B565CAC548D2B99378081E5FBFA72450234"
+            },
+            "oracle_cell_output": {
+              "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-cells.out",
+              "bytes": 3140,
+              "sha256": "5A516D0092356043B0693F34351A32651B1D97A8C7ADA83C532BC23F1EEF4EEC"
+            },
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 280566,
+              "sha256": "65093890C8B1B25E5A7CED3F1BF77B659CA986856FE18ADFB0FB41EC3AE0A7CE",
+              "committed": false
+            },
+            "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
+            "limit": "Focused route only; routine remains partial."
           }
         },
         "last_evidence_date": "2026-12-05",
@@ -32987,11 +33085,19 @@
           "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
           "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
           "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
-          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+          "tools/pascal-compat/DRAWBRK.PAS::DrawPlayerSurroundings(30,12,1)",
+          "tools/pascal-compat/compare-draw-breakable-bomb.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_breakable_check",
+          "tools/runtime-compat/verify.ps1::run_draw_breakable_check",
+          "tools/pascal-compat/verify.ps1::DrawSurroundingsBreakableOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb.out",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-cells.out"
         ],
-        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
-        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
-        "last_evidence_date": "2026-11-30",
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE. Supplemental direct compiled-Pascal/production comparison now covers an initial E_BREAKABLE at (31,12): the explicit true route matches one Random(7)=3 call, the final Breakable color, 30/30 controlled state fields, and 248/248 ordered writes (992/992 event fields). An initial uninitialized-stat/empty-sound harness capture was excluded and documented; no gameplay difference was found in that attempt.",
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
+        "last_evidence_date": "2026-12-05",
         "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
         "branch_outcome_mapping": {
           "true_case_names": [
@@ -33027,8 +33133,20 @@
             "E_PLAYER",
             "E_SOLID"
           ],
-          "initial_breakable_case": false,
-          "mapping_basis": "S maps the one in-radius Empty cell and the Solid/Player cells; output captures its Random(7) color and ordered writes. No initial Breakable case is present."
+          "initial_breakable_case": true,
+          "mapping_basis": "S maps the one in-radius Empty cell and the Solid/Player cells; output captures its Random(7) color and ordered writes. No initial Breakable case is present.",
+          "additional_true_elements": [
+            "E_BREAKABLE"
+          ],
+          "breakable_exception_routes": [
+            {
+              "case_name": "draw-breakable-bomb",
+              "element": "E_BREAKABLE",
+              "source_condition_result": true,
+              "tested_branch": "assign E_BREAKABLE; Color := $09 + Random(7); BoardDrawTile",
+              "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md"
+            }
+          ]
         },
         "oracle_output": {
           "files": [

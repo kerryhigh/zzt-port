@@ -25944,6 +25944,80 @@
         "oracle_git_blob_bytes": 86,
         "cell_oracle_git_blob_sha": "fa2803e0636f932dc2510778b9a1d972ce174a1c",
         "cell_oracle_git_blob_bytes": 3149
+      },
+      {
+        "id": "2026-12-05-e2-04-draw-breakable-bomb-differential",
+        "date": "2026-12-05",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC003",
+        "related_acceptance_cases": [
+          "E2-04-AC003"
+        ],
+        "routine": "DrawPlayerSurroundings bomb-phase initial Breakable true route at ELEMENTS.PAS:1288",
+        "source_revision": "8edc8b04ad88295f704d92a93fe1b2029220015b",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence_class": "D+DP+P+S",
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 30,
+        "fields_total": 30,
+        "ordered_cell_writes_matched": 248,
+        "ordered_cell_writes_total": 248,
+        "ordered_cell_event_fields_matched": 992,
+        "ordered_cell_event_fields_total": 992,
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "comparable_direct_pascal_sessions": 1,
+        "excluded_direct_pascal_sessions": 1,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "excluded_differential_attempts": 1,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_exit_codes": [
+          0,
+          0
+        ],
+        "unexplained_mismatches": 0,
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "acceptance_case_status": "partial",
+        "acceptance_ids_changed": [],
+        "oracle_output_file": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb.out",
+        "oracle_output_bytes": 94,
+        "oracle_output_sha256": "B2E49A93D8D1FF7E580C3EAE96F16B565CAC548D2B99378081E5FBFA72450234",
+        "ordered_cell_output_file": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-cells.out",
+        "ordered_cell_output_bytes": 3140,
+        "ordered_cell_output_sha256": "5A516D0092356043B0693F34351A32651B1D97A8C7ADA83C532BC23F1EEF4EEC",
+        "production_capture": "build/runtime-compatibility/oop_movement.wasm",
+        "production_capture_bytes": 280566,
+        "production_capture_sha256": "65093890C8B1B25E5A7CED3F1BF77B659CA986856FE18ADFB0FB41EC3AE0A7CE",
+        "production_capture_not_committed": true,
+        "direct_pascal_probe": "tools/pascal-compat/DRAWBRK.PAS::DrawPlayerSurroundings(30,12,1)",
+        "production_comparator": "tools/pascal-compat/compare-draw-breakable-bomb.js",
+        "production_harness": "tools/runtime-compat/oop_movement.c::run_draw_breakable_check",
+        "source_hashes": {
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "09D754012504974AB46CA6349B94454EE3A8220D31C4B45A838B95C7268711E8",
+          "tools/runtime-compat/oop_movement.c": "E5B354C74113C3AEFD580BC65D7F2A821445D7CDEA15054B304B661E496FED04",
+          "tools/runtime-compat/verify.ps1": "F1B603B742B90F0ECB67101AC65D196664A7075075F556A7837BD3BCC334CF8A",
+          "tools/pascal-compat/DRAWBRK.PAS": "9A6483AE704EA37921BE7B59A48EFF65319F99DA803996DBBB6FC14816EB031C",
+          "tools/pascal-compat/compare-draw-breakable-bomb.js": "6121DA69D3A1F2DD1F5E78A73DD4ACCF4D83E2D982DC783CD81E09933B4BA000",
+          "tools/pascal-compat/verify.ps1": "548CF4FBD1511BFE5E1D5EB686AC9372985DF6BF81AE23D139F7FB56D2CFAD8A"
+        },
+        "excluded_attempts_this_verification": 1,
+        "excluded_attempt_detail": "The initial direct capture left Player stat Cycle/StepX/StepY uninitialized in Pascal and used an empty sound queue with different inactive cursor/stale-byte representations. It differed only in these non-comparable fields. The accepted run seeds those irrelevant stat values identically and compares only logical empty-queue state; no Breakable tile, RNG, or draw difference was present.",
+        "direct_only_interventions": "Solid controlled board; Player at (30,12), Breakable at (31,12), seed 7, health zero, stat0 Cycle=1/StepX=-2/StepY=3 seeded on both sides. SoundUninstall stops only the asynchronous DOS timer; logical sound priority/playing/length are captured. For empty queue length 0, internal inactive cursor and bytes are excluded as representation residue.",
+        "verification_limit": "Only initial E_BREAKABLE true route of bomb phase is covered. Other DrawPlayerSurroundings branches and phases, text-bearing targets, board edges, integrated gameplay and authentic shipped ZZT.EXE remain open. No E2-10 or clean-suite credit.",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DrawSurroundingsBreakableOnly -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; proprietary, not redistributed",
+          "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
+        "result": "Final comparable D/DP route and shared runtime regression suite passed. One earlier fixture calibration attempt was excluded as non-comparable; E2-04-AC003 remains partial."
       }
     ],
     "e2_09_editor_set_copy": {
@@ -27254,6 +27328,25 @@
         "published_source_commit": "52fe4502dfefa3a370ec1f5e209530f575750022",
         "published_source_tree_sha": "b72f25c40400a3232184cf43be48d5c3dfe7edf0",
         "published_source_parent": "2e31a27a3c1f950bee92e3af417a83d1b84958ee"
+      },
+      {
+        "id": "2026-12-05-e2-04-draw-breakable-bomb-differential",
+        "date": "2026-12-05",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC003",
+        "related_acceptance_cases": [
+          "E2-04-AC003"
+        ],
+        "acceptance_case_status": "partial",
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
+        "direct_pascal_sessions_added": 1,
+        "direct_differential_comparisons_added": 1,
+        "runtime_suite_runs_added": 2,
+        "integrated_fixture_credit_added": 0,
+        "release_blocker_closed": false,
+        "source_revision": "8edc8b04ad88295f704d92a93fe1b2029220015b",
+        "worktree_changes_included_in_checkpoint": true,
+        "summary": "Verified the existing DrawPlayerSurroundings E_BREAKABLE true branch at ELEMENTS.PAS:1288. The final controlled direct-Pascal/production comparison matches one Random(7)=3 call, 30/30 seeded state fields, and 248/248 ordered writes (992/992 event fields); the shared runtime suite passes. One initial non-comparable capture exposed uninitialized Player stat bytes and the empty sound queue sentinel difference; it was excluded and documented, with no tile/RNG/draw mismatch. AC003 remains partial; no new acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure."
       }
     ],
     "e2_01_routine_inventory_audit": {
