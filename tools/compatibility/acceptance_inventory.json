@@ -29805,9 +29805,13 @@
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/pascal-compat/verify.ps1::PushableTouchOnly",
           "tools/compatibility/evidence/2026-12-04-e2-04-pushable-destructible-stat-differential.md",
-          "tools/compatibility/evidence/2026-12-04-e2-04-pushable-destructible-stat-differential.out"
+          "tools/compatibility/evidence/2026-12-04-e2-04-pushable-destructible-stat-differential.out",
+          "tools/pascal-compat/PUSHTCH.PAS::case 14 blocked recursive Player target with Solid behind; capture Player health",
+          "tools/pascal-compat/PUSHTCH.EXPECTED (14 pinned direct Pascal rows)",
+          "tools/compatibility/evidence/2026-12-04-e2-04-pushable-player-exclusion-differential.md",
+          "tools/compatibility/evidence/2026-12-04-e2-04-pushable-player-exclusion-differential.out"
         ],
-        "verification_result": "Direct compiled-Pascal and production differential: the active Bullet case 13 takes the true destructible-stat route and matches downstream DamageStat/RemoveStat, under-tile restoration, Boulder movement, sound, and writes. Open walkable routes exercise the false outcome. Two focused runs matched 13/13 routes and 806/806 fields; the shared runtime suite passed 2/2. Other destructible targets and broader stat layouts remain partial."
+        "verification_result": "Direct compiled-Pascal and production differential: case 14 makes recursive push reach the non-walkable Player, then the explicit Element <> E_PLAYER guard skips BoardDamageTile/DamageStat(0); Player position and health remain unchanged. Two focused runs matched 14/14 routes and 882/882 fields, raw Pascal output repeated byte-identically and matched the pinned 14-row expected fixture; the shared runtime compatibility suite passed 2/2. Other destructible targets, board edges, remaining pushable classes, integrated PlayerTick/GamePlayLoop movement, and the complete E2-04 inventory remain partial. No acceptance ID was added and E2-04 remains open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0914",
