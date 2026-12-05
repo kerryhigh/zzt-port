@@ -2290,7 +2290,7 @@
       "Player element metadata representation differs: Pascal mutates ElementDefs[4].Character while LibZoo uses a draw callback. The resulting Player tick glyph and virtual-cell behavior now directly match across 18 routes, all 14 CurrentTick residues, and 144/144 compared fields (E2-08-AC004 complete); broad cell, text-window, and sound coverage remains open under AC002/AC003.",
       "Editor flood-fill and .HI table semantics are now shared and directly compared; placement/paste/stat mutation side effects and other Editor.PAS state changes remain outside the platform-neutral API.",
       "F05 and F08 each counted 834 Pascal and 835 production identical-value redraws; that one-count same-value output cadence remains classified under the existing poll/render environment rule. In F05 state-transition T3, the cumulative effective-cell counter is Pascal 6003 versus production 6004 even though the complete ordered 6006-write stream and every logical-cycle counter match; this derived counter is excluded only at intermediate T checkpoints in F05/F08 and remains recorded for E2-03 transition acceptance. Undefined and process-pointer bytes follow the checklist contract.",
-      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
+      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZooÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
       "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator matched only procedure completion/success and CurrentBoard=1 (2/2 outcomes). A W/P replay on the CurrentBoard=0 truncated file matched 10,278 state fields through GameTitleLoop while staying on complete board 0. A second W/P route selected CurrentBoard=1 and opened the missing zero-length board; 36/36 defined world/game fields matched across P/C/T. Its 12-byte stale `Title screen` Pascal board-name tail and all other out-of-record state are allocator-dependent and excluded. The latter route is counted in the latest clean suite, but neither route adds E2-10 credit or closes AC001/AC003/AC004; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
       "The Pascal sidebar is emitted by GAME.PAS::SidebarClearLine as x=60-79 VideoWriteText presentation cells, while LibZoo exposes sidebar state through func_draw_sidebar update flags for the frontend. A temporary widened cell-counter trace therefore compared different capture scopes (T1 count 35 versus 5); it is classified as frontend presentation scope, excluded from clean-suite and unexplained-mismatch totals, and does not demonstrate a shared-engine behavior mismatch. See tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md.",
       "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
@@ -4873,7 +4873,7 @@
       "logical_clock": "UseSystemTimeForElapsed=false; the staged Sounds unit does not install the hardware timer vector, leaving its zero-initialized TimerTicks fixed; production uses a fixed logical clock at 0 hsec and immediate zero-duration scheduler checks.",
       "staging_interventions": [
         "Staging hooks provide deterministic input, state capture, and termination after return to the title monitor; the original GamePromptEndPlay, GamePlayLoop, and GameTitleLoop control flow is unchanged.",
-        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probe\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2s deterministic logical clock; no hardware timing output is compared.",
+        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probeÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s deterministic logical clock; no hardware timing output is compared.",
         "Production resolves the same refused and accepted prompt results at the shared API boundary, then executes the real zoo_tick scheduler and zoo_world_return_title path."
       ],
       "oracle_output": {
@@ -8072,7 +8072,7 @@
         "E2-03-AC001",
         "E2-03-AC004"
       ],
-      "routine": "GAME.PAS::GameWorldSave \u2192 WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
+      "routine": "GAME.PAS::GameWorldSave → WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
       "evidence_class": "D+DP+P",
       "result": "passed_focused_direct_pascal_and_production_callback_differential",
       "acceptance_case_status": "partial",
@@ -24888,8 +24888,7 @@
           "resolution": "added the declaration; three complete runtime-suite reruns passed",
           "compatibility_differential_run": false
         }
-      }
-    ,
+      },
       {
         "id": "2026-12-04-e2-05-oop-if-cursor-state",
         "date": "2026-12-04T23:34:53Z",
@@ -25387,8 +25386,92 @@
         "integrated_fixture_credit": 0,
         "release_blockers_closed": 0,
         "detail": "D 2/2 direct Pascal sessions with byte-identical pinned rows; DP 2/2 comparisons, 6/6 cases and 343/343 values per run; shared runtime P suite 2/2; no unexplained mismatches; AC002 remains partial."
+      },
+      {
+        "id": "2026-12-05-e2-04-pushable-transporter-chain",
+        "date": "2026-12-05",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC002",
+        "supporting_acceptance_cases": [
+          "E2-04-AC003"
+        ],
+        "routine": "ElementPushableTouch / ElementPushablePush -> ElementTransporterMove (PUSHTCH.OUT freshly compiled)",
+        "evidence_class": "D+DP+P",
+        "result": "passed_focused_direct_pascal_production_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "unique_cases_matched": 12,
+        "cases_matched": 12,
+        "cases_total": 12,
+        "fields_matched": 744,
+        "fields_total": 744,
+        "cases_matched_per_run": 12,
+        "cases_total_per_run": 12,
+        "fields_matched_per_run": 744,
+        "fields_total_per_run": 744,
+        "cumulative_cases_matched": 24,
+        "cumulative_cases_total": 24,
+        "cumulative_fields_matched": 1488,
+        "cumulative_fields_total": 1488,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-05-e2-04-pushable-transporter-chain-differential.out",
+          "raw_bytes": 2159,
+          "raw_sha256": "C3C1C428967C9AAC116C084BD21B97624BAEF4E08FC212DE9864B8C0C581CFA2",
+          "routes": 12,
+          "fields_per_route": 62,
+          "repeated_identically_across_focused_runs": true
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pushable_touch",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_push",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move",
+          "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-pushable-touch.js",
+        "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PushableTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+        "focused_exit_code": 0,
+        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "source_revision": "7c1d5a951155840f2e6fc607abe7edc872888834",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-pushable-transporter-chain-differential.md",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "27.2.12479018"
+        },
+        "reference_sources": [
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS",
+            "sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71"
+          }
+        ],
+        "probe_source_sha256": "2911243A6BC3B16AF77B730A3EE19FDB509BB60B44295E0C024A9E1E4D183280",
+        "production_harness_source_sha256": "738A0397370BCA3A5FAA1C8B28B0C259F9EC18224B46428D2F2C1291CE2E3143",
+        "production_comparator_sha256": "CB9CDE9797AF2B50B3926546E4E71FDE30630BD2B3AC672D817A8514A66B93AE",
+        "production_wasm_sha256": "766AD2F3164FFC5C278EC882AA52C102A12A91F05A1D7FEE5DF6077E30F0E779",
+        "interventions": "Each Pascal case seeds the board and transporter stats, allocates IoTmpBuf before WorldCreate, then invokes the original TouchProc with VideoWriteText replaced only by an output-capture callback. The equivalent production capture calls actual shared TouchProc implementations. Both states seed E_BOARD_EDGE at x=15 to bound failed transporter searches. No RNG, clock, or gameplay semantic hooks are used.",
+        "source_derived_expectations": "ElementPushablePush tests transporter dispatch, entry direction, reverse-facing linked destinations, walkability, and recursion in reconstructed ELEMENTS.PAS. All compared output values in this record come from direct compiled-Pascal runs.",
+        "production_only_observations": "The shared runtime compatibility suite passed 2/2 focused invocations. This is P evidence separate from the direct D/DP route comparisons.",
+        "verification_limit": "This records isolated direct callback routes only. It adds no integrated E2-10 fixture, E2-11 clean-suite credit, or acceptance/blocker closure. Destructible targets, other pushable element classes, actual board-edge interactions, and integrated PlayerTick/GamePlayLoop movement remain open.",
+        "preliminary_harness_attempt": "One initial runtime run stopped before comparison because the synthetic production board omitted a boundary tile; the same-facing linked-gate route then read beyond the initialized test board. Matching E_BOARD_EDGE setup at x=15 fixed the harness. This was not a Pascal/production behavior mismatch.",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "detail": "D 2/2 fresh Turbo Pascal sessions with identical pinned rows; DP 2/2 comparisons, 12/12 routes and 744/744 fields per run; P shared runtime suite 2/2; no unexplained mismatches. E2-04 AC002/AC003 remain partial."
       }
-],
+    ],
     "e2_09_editor_set_copy": {
       "id": "2026-12-03-e2-09-editor-set-copy-differential",
       "date": "2026-12-03T03:06:00Z",
@@ -32221,7 +32304,7 @@
         "E2-03-AC001",
         "E2-03-AC004"
       ],
-      "routine": "GAME.PAS::GameWorldSave \u2192 WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
+      "routine": "GAME.PAS::GameWorldSave → WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
       "evidence_class": "D+DP+P",
       "result": "passed_focused_direct_pascal_and_production_callback_differential",
       "acceptance_case_status": "partial",

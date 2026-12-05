@@ -120,15 +120,16 @@ static int16_t lion_random_value[3];
 #define PUSH_DUP_TICK_OUTPUT_STRIDE 69
 static int16_t pusher_tick_outputs[4 * PUSH_DUP_TICK_OUTPUT_STRIDE];
 static int16_t duplicator_tick_outputs[8 * PUSH_DUP_TICK_OUTPUT_STRIDE];
-#define PUSHABLE_TOUCH_CASE_COUNT 8
-#define PUSHABLE_TOUCH_OUTPUT_STRIDE 56
+#define PUSHABLE_TOUCH_CASE_COUNT 12
+#define PUSHABLE_TOUCH_OUTPUT_STRIDE 62
 static const uint8_t pushable_touch_elements[PUSHABLE_TOUCH_CASE_COUNT] = {
 	ZOO_E_BOULDER, ZOO_E_BOULDER, ZOO_E_BOULDER,
 	ZOO_E_SLIDER_NS, ZOO_E_SLIDER_NS, ZOO_E_SLIDER_EW, ZOO_E_SLIDER_EW,
-	ZOO_E_BOULDER,
+	ZOO_E_BOULDER, ZOO_E_BOULDER, ZOO_E_BOULDER,
+	ZOO_E_BOULDER, ZOO_E_BOULDER,
 };
-static const int16_t pushable_touch_deltas_x[PUSHABLE_TOUCH_CASE_COUNT] = { 1, 1, 1, 1, 0, 0, 1, 1 };
-static const int16_t pushable_touch_deltas_y[PUSHABLE_TOUCH_CASE_COUNT] = { 0, 0, 0, 0, 1, 1, 0, 0 };
+static const int16_t pushable_touch_deltas_x[PUSHABLE_TOUCH_CASE_COUNT] = { 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1 };
+static const int16_t pushable_touch_deltas_y[PUSHABLE_TOUCH_CASE_COUNT] = { 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0 };
 static int16_t pushable_touch_outputs[PUSHABLE_TOUCH_CASE_COUNT * PUSHABLE_TOUCH_OUTPUT_STRIDE];
 static int16_t pushable_touch_video_outputs[PUSHABLE_TOUCH_CASE_COUNT * 16];
 static int pushable_touch_cell_capture_enabled;
@@ -1532,18 +1533,32 @@ static void reset_pushable_touch_capture_state(int case_index, uint8_t element,
 	state.board.tiles[12][10].color = 0x70;
 	state.board.tiles[13][10].element = ZOO_E_EMPTY;
 	state.board.tiles[13][10].color = 0x70;
+	state.board.tiles[15][10].element = ZOO_E_BOARD_EDGE;
 	state.board.tiles[11][11].element = ZOO_E_EMPTY;
 	state.board.tiles[11][11].color = 0x70;
 	if (transporter) {
-		state.board.stat_count = 1;
+		state.board.stat_count = (case_index == 9 || case_index == 10) ? 2 : 1;
 		state.board.stats[1].x = 12;
 		state.board.stats[1].y = 10;
-		state.board.stats[1].step_x = 1;
+		state.board.stats[1].step_x = case_index == 8 ? -1 : 1;
 		state.board.stats[1].step_y = 0;
 		state.board.stats[1].under.element = ZOO_E_EMPTY;
 		state.board.stats[1].under.color = 0;
 		state.board.tiles[12][10].element = ZOO_E_TRANSPORTER;
 		state.board.tiles[12][10].color = 0x2A;
+		if (case_index == 9 || case_index == 10) {
+			state.board.stats[2].x = 13;
+			state.board.stats[2].y = 10;
+			state.board.stats[2].step_x = case_index == 9 ? -1 : 1;
+			state.board.stats[2].step_y = 0;
+			state.board.stats[2].under.element = ZOO_E_EMPTY;
+			state.board.stats[2].under.color = 0;
+			state.board.tiles[13][10].element = ZOO_E_TRANSPORTER;
+			state.board.tiles[13][10].color = 0x2A;
+		} else if (case_index == 11) {
+			state.board.tiles[13][10].element = ZOO_E_SOLID;
+			state.board.tiles[13][10].color = 0x0F;
+		}
 	}
 	if (blocked) {
 		state.board.tiles[12][10].element = ZOO_E_SOLID;
@@ -1565,7 +1580,7 @@ static void capture_pushable_touch_state(int16_t *out, int16_t case_id,
 	*out++ = delta_y;
 	*out++ = state.board.stats[0].x;
 	*out++ = state.board.stats[0].y;
-	for (x = 10; x <= 13; x++) {
+	for (x = 10; x <= 14; x++) {
 		*out++ = state.board.tiles[x][10].element;
 		*out++ = state.board.tiles[x][10].color;
 	}
@@ -1576,6 +1591,10 @@ static void capture_pushable_touch_state(int16_t *out, int16_t case_id,
 	*out++ = state.board.stats[1].y;
 	*out++ = state.board.stats[1].step_x;
 	*out++ = state.board.stats[1].step_y;
+	*out++ = state.board.stats[2].x;
+	*out++ = state.board.stats[2].y;
+	*out++ = state.board.stats[2].step_x;
+	*out++ = state.board.stats[2].step_y;
 	*out++ = state.sound.current_priority;
 	*out++ = state.sound.is_playing ? 1 : 0;
 	*out++ = state.sound.buffer_len;
@@ -1597,7 +1616,7 @@ int32_t run_pushable_touch_capture_checks(void) {
 		int16_t delta_y = pushable_touch_deltas_y[case_index];
 		bool blocked = case_index == 1;
 		bool recursive = case_index == 2;
-		bool transporter = case_index == 7;
+		bool transporter = case_index >= 7;
 		int16_t *out;
 		uint8_t element = pushable_touch_elements[case_index];
 		reset_pushable_touch_capture_state(case_index, element, blocked, recursive, transporter);

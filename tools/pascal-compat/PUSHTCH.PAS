@@ -55,6 +55,7 @@ begin
 	Board.Tiles[12][10].Color := $70;
 	Board.Tiles[13][10].Element := E_EMPTY;
 	Board.Tiles[13][10].Color := $70;
+	Board.Tiles[15][10].Element := E_BOARD_EDGE;
 	Board.Tiles[11][11].Element := E_EMPTY;
 	Board.Tiles[11][11].Color := $70;
 	if blocked then begin
@@ -78,11 +79,13 @@ var
 begin
 	Write(output, 'push-touch ', caseId, ' ', deltaX, ' ', deltaY,
 		' ', Board.Stats[0].X, ' ', Board.Stats[0].Y);
-	for x := 10 to 13 do
+	for x := 10 to 14 do
 		Write(output, ' ', Board.Tiles[x][10].Element, ' ', Board.Tiles[x][10].Color);
 	Write(output, ' ', Board.Tiles[11][11].Element, ' ', Board.Tiles[11][11].Color);
 	Write(output, ' ', Board.StatCount, ' ', Board.Stats[1].X, ' ', Board.Stats[1].Y,
 		' ', Board.Stats[1].StepX, ' ', Board.Stats[1].StepY);
+	Write(output, ' ', Board.Stats[2].X, ' ', Board.Stats[2].Y,
+		' ', Board.Stats[2].StepX, ' ', Board.Stats[2].StepY);
 	Write(output, ' ', SoundCurrentPriority, ' ', Ord(SoundIsPlaying),
 		' ', Length(SoundBuffer));
 	for j := 1 to 16 do
@@ -99,19 +102,35 @@ begin
 	Flush(output);
 end;
 
-procedure RunTransporterCase(caseId: integer);
+procedure RunTransporterCase(caseId, initialDirection: integer;
+	hasNextTransporter: boolean; nextDirection: integer; blockedExit: boolean);
 begin
 	ResetCase(false, false);
 	Board.StatCount := 1;
 	Board.Stats[1] := StatTemplateDefault;
 	Board.Stats[1].X := 12;
 	Board.Stats[1].Y := 10;
-	Board.Stats[1].StepX := 1;
+	Board.Stats[1].StepX := initialDirection;
 	Board.Stats[1].StepY := 0;
 	Board.Stats[1].Under.Element := E_EMPTY;
 	Board.Stats[1].Under.Color := 0;
 	Board.Tiles[12][10].Element := E_TRANSPORTER;
 	Board.Tiles[12][10].Color := $2A;
+	if hasNextTransporter then begin
+		Board.StatCount := 2;
+		Board.Stats[2] := StatTemplateDefault;
+		Board.Stats[2].X := 13;
+		Board.Stats[2].Y := 10;
+		Board.Stats[2].StepX := nextDirection;
+		Board.Stats[2].StepY := 0;
+		Board.Stats[2].Under.Element := E_EMPTY;
+		Board.Stats[2].Under.Color := 0;
+		Board.Tiles[13][10].Element := E_TRANSPORTER;
+		Board.Tiles[13][10].Color := $2A;
+	end else if blockedExit then begin
+		Board.Tiles[13][10].Element := E_SOLID;
+		Board.Tiles[13][10].Color := $0F;
+	end;
 	deltaX := 1;
 	deltaY := 0;
 	ElementDefs[E_BOULDER].TouchProc(11, 10, 0, deltaX, deltaY);
@@ -158,7 +177,11 @@ begin
 	RunSliderCase(5, E_SLIDER_NS, 0, 1);
 	RunSliderCase(6, E_SLIDER_EW, 0, 1);
 	RunSliderCase(7, E_SLIDER_EW, 1, 0);
-	RunTransporterCase(8);
+	RunTransporterCase(8, 1, false, 0, false);
+	RunTransporterCase(9, -1, false, 0, false);
+	RunTransporterCase(10, 1, true, -1, false);
+	RunTransporterCase(11, 1, true, 1, false);
+	RunTransporterCase(12, 1, false, 0, true);
 
 	Close(output);
 	WorldUnload;
