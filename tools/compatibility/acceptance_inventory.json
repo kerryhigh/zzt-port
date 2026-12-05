@@ -1046,7 +1046,14 @@
         "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-no-neighbor-branch.md",
-        "tools/compatibility/evidence/2026-11-30-e2-04-monitor-tick-branch-map.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-monitor-tick-branch-map.md",
+        "tools/pascal-compat/PUSHTCH.PAS::case 16 Boulder pushed east into E_BREAKABLE",
+        "tools/pascal-compat/PUSHTCH.EXPECTED (16 pinned direct Pascal rows)",
+        "tools/pascal-compat/compare-pushable-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+        "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out"
       ],
       "oracle_output": {
         "files": [
@@ -1136,7 +1143,7 @@
           "false_route": "edge-no-neighbor"
         }
       },
-      "verification_result": "Partial: seven ElementBoardEdgeTouch routes match 70/70 callback-boundary fields and 70/70 fields through the actual production BoardChange/serialized BoardClose/Open/call-stack/stat-move/transition-draw/BoardEnter path. The selected-neighbor true/false outcomes are now represented, including the zero-neighbor no-transition route. The other element definitions/callback branches, Draw/cell-write contexts, integrated gameplay fixtures, and defaults remain outstanding. No callback-wide completion or E2-10 fixture credit is claimed. ElementMonitorTick branch 1499 is mapped to 20 true and 8 false key/flag routes using reused D/DP/P evidence plus S-derived set membership; this does not complete the remaining callback inventory.",
+      "verification_result": "Partial: seven ElementBoardEdgeTouch routes match 70/70 callback-boundary fields and 70/70 fields through the actual production BoardChange/serialized BoardClose/Open/call-stack/stat-move/transition-draw/BoardEnter path. The selected-neighbor true/false outcomes are now represented, including the zero-neighbor no-transition route. The other element definitions/callback branches, Draw/cell-write contexts, integrated gameplay fixtures, and defaults remain outstanding. No callback-wide completion or E2-10 fixture credit is claimed. ElementMonitorTick branch 1499 is mapped to 20 true and 8 false key/flag routes using reused D/DP/P evidence plus S-derived set membership; this does not complete the remaining callback inventory. Supplemental D/DP callback route: the direct 16-route ElementPushableTouch matrix matches 16/16 routes and 1,008/1,008 fields in two runs. Case 16 confirms the non-walkable Breakable path with Destructible=false leaves the Boulder and tile unchanged. The full 54-element callback inventory remains partial.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -1167,7 +1174,11 @@
         "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
         "tools/pascal-compat/verify.ps1::PushableTouchOnly",
         "tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.md",
-        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.out"
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.out",
+        "tools/pascal-compat/PUSHTCH.PAS::case 16 Boulder pushed east into E_BREAKABLE",
+        "tools/pascal-compat/PUSHTCH.EXPECTED (16 pinned direct Pascal rows)",
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out"
       ],
       "oracle_output": {
         "direct_pascal_outputs": [
@@ -1205,7 +1216,7 @@
         },
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md"
       },
-      "verification_result": "Partial: the ElementDoorTouch key-presence branch now has 17/17 direct Pascal routes compared with the current production capture, including matching-key open and wrong/no-key locked outcomes; message and sound output repeat across two fresh Pascal sessions. Other distinct touch handlers and the required enemy/projectile, protected Energizer, push/shoot, board-edge, under-tile, stat-order, and integrated interactions remain open.",
+      "verification_result": "Partial: the ElementDoorTouch key-presence branch now has 17/17 direct Pascal routes compared with the current production capture, including matching-key open and wrong/no-key locked outcomes; message and sound output repeat across two fresh Pascal sessions. Other distinct touch handlers and the required enemy/projectile, protected Energizer, push/shoot, board-edge, under-tile, stat-order, and integrated interactions remain open. Supplemental triggered-touch evidence: a Boulder push into Breakable is captured as a blocked interaction; two direct Pascal/production runs match 16/16 routes and 1,008/1,008 fields. Other touch handlers, object classes, board-edge routes, and integrated movement remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1293,7 +1304,14 @@
         "tools/compatibility/evidence/2026-11-30-e2-04-message-timer-current-production-recheck.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
         "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
-        "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-shark-current-production-recheck.md",
+        "tools/pascal-compat/PUSHTCH.PAS::case 16 Boulder pushed east into E_BREAKABLE",
+        "tools/pascal-compat/PUSHTCH.EXPECTED (16 pinned direct Pascal rows)",
+        "tools/pascal-compat/compare-pushable-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+        "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out"
       ],
       "oracle_output": {
         "door_messages": {
@@ -1742,7 +1760,7 @@
           "first_six_prior_rows_unchanged": true
         }
       },
-      "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added. Focused direct compiled-Pascal/production Centipede capture also matches 11/11 tick cases (440/440 callback state fields), all 36 ordered VideoWriteText events (180/180 tuple fields), and all 11 per-case event counts; the checked-in CENTIP-TICK.EXPECTED pin matches. This supports AC003 only partially: other callbacks and the authentic shipped-binary check remain open. Supplemental Conveyor callback evidence: 7/7 direct compiled-Pascal routes, 1,015/1,015 captured output fields, and 53/53 ordered draw writes match production; the 11 callback branch-site outcomes are source-mapped. AC003 remains partial because RNG, sound, broader callback contexts, integrated interaction, and authentic shipped ZZT.EXE coverage remain open. Supplemental Duplicator/Pusher focused differential now matches 12/12 routes and 732/732 fields, including separate StepX and StepY predecessor mismatches; this remains callback-only evidence and adds no integrated gameplay credit.",
+      "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added. Focused direct compiled-Pascal/production Centipede capture also matches 11/11 tick cases (440/440 callback state fields), all 36 ordered VideoWriteText events (180/180 tuple fields), and all 11 per-case event counts; the checked-in CENTIP-TICK.EXPECTED pin matches. This supports AC003 only partially: other callbacks and the authentic shipped-binary check remain open. Supplemental Conveyor callback evidence: 7/7 direct compiled-Pascal routes, 1,015/1,015 captured output fields, and 53/53 ordered draw writes match production; the 11 callback branch-site outcomes are source-mapped. AC003 remains partial because RNG, sound, broader callback contexts, integrated interaction, and authentic shipped ZZT.EXE coverage remain open. Supplemental Duplicator/Pusher focused differential now matches 12/12 routes and 732/732 fields, including separate StepX and StepY predecessor mismatches; this remains callback-only evidence and adds no integrated gameplay credit. Supplemental D/DP field comparison: case 16 captures tile element/color, player state, stat state, sound bytes, and ordered video writes for the Breakable target route; the two focused runs match all 1,008 fields. The wider callback-state inventory and shipped-binary check remain open.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -18399,9 +18417,14 @@
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
           "tools/compatibility/evidence/2026-11-29-e2-04-pushable-transporter-branch-differential.md",
-          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-transporter-chain-differential.md"
+          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-transporter-chain-differential.md",
+          "tools/pascal-compat/PUSHTCH.PAS::case 16 Boulder pushed east into E_BREAKABLE",
+          "tools/pascal-compat/PUSHTCH.EXPECTED (16 pinned direct Pascal rows)",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.md",
+          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out"
         ],
-        "verification_result": "Partial: two fresh compiled-Pascal/production differential runs matched 12/12 routes and 744/744 fields each; shared runtime P suite passed 2/2. This includes the existing Boulder and slider routes plus wrong-way entry, reverse-facing linked-gate success, same-facing linked-gate rejection, and Solid-blocked Transporter exit. Destructible targets/damage, other pushable classes, true board-edge interactions, and integrated player movement remain open. E2-04 AC002/AC003 remain partial.",
+        "verification_result": "Partial: two fresh compiled-Pascal/production differential runs matched 16/16 routes and 1,008/1,008 fields each; the shared runtime compatibility suite passed 2/2. Routes include the earlier Boulder/slider, Transporter, active Bullet-stat, Player-exclusion, and Water cases plus case 16, a Boulder pushed into Breakable. Source initialization leaves E_BREAKABLE Destructible=false, so this push neither damages the tile nor moves the Boulder. The older active Bullet-stat case covers the BoardDamageTile/DamageStat path. Other pushable classes, true board-edge interactions, complete engine-loop movement, and the complete E2-04 inventory remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pushable_touch"
         ],
@@ -18418,23 +18441,39 @@
               "bytes": 277186,
               "sha256": "766AD2F3164FFC5C278EC882AA52C102A12A91F05A1D7FEE5DF6077E30F0E779",
               "produced_in_focused_run": "2026-12-05-e2-04-pushable-transporter-chain"
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out",
+              "bytes": 2952,
+              "sha256": "e7d3c97084bc88973ff46e6d929237ec490e9354a84ead72f5d9aac9935754b5",
+              "git_blob_sha": "243a89ecb35b8c0913a4ef4aab8e2686ef15b6fc",
+              "produced_in_focused_run": "2026-12-05-e2-04-pushable-breakable-target"
+            },
+            {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 277486,
+              "sha256": "06f585ad0b699e99e9209d24f351c64133304db9a4e9f062bdc621007abfe7ee",
+              "produced_in_focused_run": "2026-12-05-e2-04-pushable-breakable-target"
             }
           ],
-          "produced_in_focused_run": "2026-12-05-e2-04-pushable-transporter-chain",
+          "produced_in_focused_run": "2026-12-05-e2-04-pushable-breakable-target",
           "comparison_class": "D+DP",
           "metrics": {
-            "cases_matched": 12,
-            "cases_total": 12,
-            "fields_matched": 744,
-            "fields_total": 744,
-            "production_effect_capture_cases": 12,
+            "cases_matched": 16,
+            "cases_total": 16,
+            "fields_matched": 1008,
+            "fields_total": 1008,
+            "production_effect_capture_cases": 16,
             "fresh_pascal_sessions": 2,
             "differential_invocations_passed": 2,
+            "runtime_suite_runs": 2,
+            "runtime_suite_runs_passed": 2,
             "unexplained_mismatches": 0,
+            "direct_output_repeated_identically": true,
             "result": "passed"
           },
           "field_names": [
-            "case id, deltaX/deltaY, player X/Y",
+            "case id, deltaX/deltaY, player X/Y/health",
             "element/color for x=10..14 at y=10 and (11,11)",
             "StatCount and stat[1]/stat[2] X/Y/stepX/stepY",
             "sound priority, isPlaying, buffer length, and bytes 1..16",
@@ -18452,11 +18491,17 @@
             "eastward Boulder push into a west-facing Transporter (wrong-way entry)",
             "east-facing entry linked to a west-facing Transporter (reverse-facing exit succeeds)",
             "east-facing entry linked to an east-facing Transporter (same-facing exit rejects)",
-            "east-facing entry with a Solid-blocked exit"
+            "east-facing entry with a Solid-blocked exit",
+            "case 13: Boulder pushed into active destructible Bullet stat; BoardDamageTile reaches DamageStat",
+            "case 14: recursive push reaches Player; explicit Player exclusion preserves Player health",
+            "case 15: Boulder pushed east into non-empty Water and moves into the walkable target",
+            "case 16: Boulder pushed east into non-walkable Breakable; Destructible=false leaves both tiles unchanged"
           ],
-          "production_effects": "Calls actual Boulder and slider touch callbacks. Push routes reach zoo_e_transporter_move through zoo_element_push. Captures cells x=10..14, both transporter stats when present, complete sound bytes, and ordered video writes."
+          "production_effects": "Calls the actual Boulder and slider touch callbacks and shared zoo_element_push path. Case 16 captures the false Destructible outcome for Breakable; no damage or move occurs. Captures cells x=10..14 and (11,11), selected stats, all sound bytes, and ordered video writes."
         },
-        "scope_status": "shared_engine_mapping_verified_for_captured_path"
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "last_evidence_date": "2026-12-05",
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.md"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTPUSHERDRAW",
@@ -29867,9 +29912,12 @@
           "tools/pascal-compat/PUSHTCH.PAS::case 14 blocked recursive Player target with Solid behind; capture Player health",
           "tools/pascal-compat/PUSHTCH.EXPECTED (14 pinned direct Pascal rows)",
           "tools/compatibility/evidence/2026-12-04-e2-04-pushable-player-exclusion-differential.md",
-          "tools/compatibility/evidence/2026-12-04-e2-04-pushable-player-exclusion-differential.out"
+          "tools/compatibility/evidence/2026-12-04-e2-04-pushable-player-exclusion-differential.out",
+          "tools/pascal-compat/PUSHTCH.PAS::case 16 non-walkable E_BREAKABLE target with Destructible=false",
+          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.md",
+          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out"
         ],
-        "verification_result": "Direct compiled-Pascal and production differential: case 14 makes recursive push reach the non-walkable Player, then the explicit Element <> E_PLAYER guard skips BoardDamageTile/DamageStat(0); Player position and health remain unchanged. Two focused runs matched 14/14 routes and 882/882 fields, raw Pascal output repeated byte-identically and matched the pinned 14-row expected fixture; the shared runtime compatibility suite passed 2/2. Other destructible targets, board edges, remaining pushable classes, integrated PlayerTick/GamePlayLoop movement, and the complete E2-04 inventory remain partial. No acceptance ID was added and E2-04 remains open."
+        "verification_result": "Direct compiled-Pascal and production differential: case 14 makes recursive push reach the non-walkable Player, then the explicit Element <> E_PLAYER guard skips BoardDamageTile/DamageStat(0); Player position and health remain unchanged. Two focused runs matched 14/14 routes and 882/882 fields, raw Pascal output repeated byte-identically and matched the pinned 14-row expected fixture; the shared runtime compatibility suite passed 2/2. Other destructible targets, board edges, remaining pushable classes, integrated PlayerTick/GamePlayLoop movement, and the complete E2-04 inventory remain partial. No acceptance ID was added and E2-04 remains open. Case 16 additionally observes a non-walkable Breakable target whose Destructible flag is false: the compound damage condition does not call BoardDamageTile, and the Boulder remains blocked. This supplements the existing true path through the active Bullet-stat case; it does not close E2-04."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0914",
