@@ -7399,7 +7399,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "d60fc49fe27779de80819440f985b472d7c4cb25",
+    "published_revision": "b48d204471a87e033544de8d28c589f63b0bdb77",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -8117,15 +8117,15 @@
       "published_source_commit": "d60fc49fe27779de80819440f985b472d7c4cb25",
       "published_source_tree_sha": "0af691e5f6c62f2b536bd4e3818f6f23161dbfad",
       "published_source_parent": "cf4277a30890d9a7c1484be802ced5bb2cd6471d",
-      "latest_evidence_commit": "d60fc49fe27779de80819440f985b472d7c4cb25",
-      "latest_evidence_tree_sha": "0af691e5f6c62f2b536bd4e3818f6f23161dbfad",
+      "latest_evidence_commit": "b48d204471a87e033544de8d28c589f63b0bdb77",
+      "latest_evidence_tree_sha": "85638a60c16f64fa1da7453f22919c6a776375f0",
       "oracle_git_blob_sha": "279effd85ab01632d67cf109e531584e6b3ca6c4",
       "oracle_git_blob_bytes": 2764,
       "worktree_changes_included_in_checkpoint": false,
       "acceptance_case_status": "partial",
       "runtime_suite_exit_code": 0,
       "result": "15/15 routes and 945/945 fields matched in two focused runs; E2-04 remains partial",
-      "published_revision": "d60fc49fe27779de80819440f985b472d7c4cb25"
+      "published_revision": "b48d204471a87e033544de8d28c589f63b0bdb77"
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -25657,15 +25657,15 @@
         "published_source_commit": "d60fc49fe27779de80819440f985b472d7c4cb25",
         "published_source_tree_sha": "0af691e5f6c62f2b536bd4e3818f6f23161dbfad",
         "published_source_parent": "cf4277a30890d9a7c1484be802ced5bb2cd6471d",
-        "latest_evidence_commit": "d60fc49fe27779de80819440f985b472d7c4cb25",
-        "latest_evidence_tree_sha": "0af691e5f6c62f2b536bd4e3818f6f23161dbfad",
+        "latest_evidence_commit": "b48d204471a87e033544de8d28c589f63b0bdb77",
+        "latest_evidence_tree_sha": "85638a60c16f64fa1da7453f22919c6a776375f0",
         "oracle_git_blob_sha": "279effd85ab01632d67cf109e531584e6b3ca6c4",
         "oracle_git_blob_bytes": 2764,
         "worktree_changes_included_in_checkpoint": false,
         "acceptance_case_status": "partial",
         "runtime_suite_exit_code": 0,
         "result": "15/15 routes and 945/945 fields matched in two focused runs; E2-04 remains partial",
-        "published_revision": "d60fc49fe27779de80819440f985b472d7c4cb25"
+        "published_revision": "b48d204471a87e033544de8d28c589f63b0bdb77"
       }
     ],
     "e2_09_editor_set_copy": {
@@ -28425,8 +28425,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "0af691e5f6c62f2b536bd4e3818f6f23161dbfad",
-    "remote_parent": "cf4277a30890d9a7c1484be802ced5bb2cd6471d",
+    "published_tree_sha": "85638a60c16f64fa1da7453f22919c6a776375f0",
+    "remote_parent": "d60fc49fe27779de80819440f985b472d7c4cb25",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -28580,7 +28580,7 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "783d6ee31f7b4995331f0a5e2d88ef884652280e",
+    "published_local_source_commit": "37b48d22ab1061c176fdaa42e5bab0eae2a44354",
     "publication_method": "Connected @GitHub integration created and verified each published checkpoint from its exact local tree and mapped parent; branch updates were fast-forward only.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
@@ -29732,7 +29732,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "0af691e5f6c62f2b536bd4e3818f6f23161dbfad",
+    "published_local_source_tree": "85638a60c16f64fa1da7453f22919c6a776375f0",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -32378,6 +32378,15 @@
         "local_parent": "df4d02de48cc446c9c6a4a18d85c043c0e36eab4",
         "published_parent": "cf4277a30890d9a7c1484be802ced5bb2cd6471d",
         "verification": "Connected GitHub integration verified the exact eight changed blob SHAs and local tree, fetched all eight blobs, and fast-forwarded main without force."
+      },
+      {
+        "local_commit": "37b48d22ab1061c176fdaa42e5bab0eae2a44354",
+        "local_tree_sha": "85638a60c16f64fa1da7453f22919c6a776375f0",
+        "published_commit": "b48d204471a87e033544de8d28c589f63b0bdb77",
+        "published_tree_sha": "85638a60c16f64fa1da7453f22919c6a776375f0",
+        "local_parent": "783d6ee31f7b4995331f0a5e2d88ef884652280e",
+        "published_parent": "d60fc49fe27779de80819440f985b472d7c4cb25",
+        "verification": "Connected GitHub integration verified the exact local tree, fetched all four changed blobs by their expected SHA, and fast-forwarded main without force."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -32632,15 +32641,15 @@
       "published_source_commit": "d60fc49fe27779de80819440f985b472d7c4cb25",
       "published_source_tree_sha": "0af691e5f6c62f2b536bd4e3818f6f23161dbfad",
       "published_source_parent": "cf4277a30890d9a7c1484be802ced5bb2cd6471d",
-      "latest_evidence_commit": "d60fc49fe27779de80819440f985b472d7c4cb25",
-      "latest_evidence_tree_sha": "0af691e5f6c62f2b536bd4e3818f6f23161dbfad",
+      "latest_evidence_commit": "b48d204471a87e033544de8d28c589f63b0bdb77",
+      "latest_evidence_tree_sha": "85638a60c16f64fa1da7453f22919c6a776375f0",
       "oracle_git_blob_sha": "279effd85ab01632d67cf109e531584e6b3ca6c4",
       "oracle_git_blob_bytes": 2764,
       "worktree_changes_included_in_checkpoint": false,
       "acceptance_case_status": "partial",
       "runtime_suite_exit_code": 0,
       "result": "15/15 routes and 945/945 fields matched in two focused runs; E2-04 remains partial",
-      "published_revision": "d60fc49fe27779de80819440f985b472d7c4cb25"
+      "published_revision": "b48d204471a87e033544de8d28c589f63b0bdb77"
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
