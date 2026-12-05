@@ -105,7 +105,9 @@ static int32_t draw_star_damage_outputs[30];
 static int32_t draw_breakable_rng_outputs[3];
 static int32_t draw_breakable_outputs[30];
 static int32_t draw_phase2_breakable_rng_outputs[3];
+static int32_t draw_phase2_nonbreakable_rng_outputs[3];
 static int32_t draw_phase2_breakable_outputs[30];
+static int32_t draw_phase2_nonbreakable_outputs[30];
 #define DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY 512
 #define DRAW_SURROUNDINGS_CELL_CASE_COUNT 7
 #define DRAW_SURROUNDINGS_CELL_STRIDE (2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4))
@@ -113,6 +115,7 @@ static int16_t draw_surroundings_cell_outputs[DRAW_SURROUNDINGS_CELL_CASE_COUNT 
 static int16_t draw_star_damage_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
 static int16_t draw_breakable_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
 static int16_t draw_phase2_breakable_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
+static int16_t draw_phase2_nonbreakable_cell_outputs[2 + (DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4)];
 static int16_t draw_surroundings_cell_events[DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY * 4];
 static int draw_surroundings_cell_capture_enabled;
 static int draw_surroundings_cell_event_count;
@@ -3434,6 +3437,79 @@ uint32_t draw_phase2_breakable_output_ptr(void) {
 
 uint32_t draw_phase2_breakable_cell_output_ptr(void) {
 	return (uint32_t) (uintptr_t) draw_phase2_breakable_cell_outputs;
+}
+
+int32_t run_draw_phase2_nonbreakable_check(void) {
+	int32_t *out = draw_phase2_nonbreakable_outputs;
+	int16_t *cell_out = draw_phase2_nonbreakable_cell_outputs;
+	int event_index;
+
+	reset_draw_surroundings_rng_state(7);
+	state.world.info.health = 0;
+	state.sound.current_priority = -1;
+	state.current_stat_tick = 0;
+	state.board.stats[0].cycle = 1;
+	state.board.stats[0].step_x = -2;
+	state.board.stats[0].step_y = 3;
+	state.board.tiles[31][12].element = ZOO_E_SOLID;
+	state.board.tiles[31][12].color = 0x44;
+
+	draw_surroundings_cell_capture_enabled = 1;
+	zoo_draw_player_surroundings(&state, 30, 12, 2);
+	draw_surroundings_cell_capture_enabled = 0;
+
+	draw_phase2_nonbreakable_rng_outputs[0] = draw_surroundings_random_count;
+	draw_phase2_nonbreakable_rng_outputs[1] = draw_surroundings_random_count > 0
+		? draw_surroundings_random_max[0] : -1;
+	draw_phase2_nonbreakable_rng_outputs[2] = draw_surroundings_random_count > 0
+		? draw_surroundings_random_value[0] : -1;
+	*out++ = 7;
+	*out++ = draw_surroundings_random_count > 0 ? draw_surroundings_random_value[0] : -1;
+	*out++ = (int32_t) (state.random_seed & 0xFFFFu);
+	*out++ = (int32_t) (state.random_seed >> 16);
+	*out++ = state.board.stat_count;
+	*out++ = state.current_stat_tick;
+	*out++ = state.world.info.health;
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	*out++ = state.board.stats[0].cycle;
+	*out++ = state.board.stats[0].step_x;
+	*out++ = state.board.stats[0].step_y;
+	*out++ = state.board.stats[0].under.element;
+	*out++ = state.board.stats[0].under.color;
+	*out++ = state.board.tiles[31][12].element;
+	*out++ = state.board.tiles[31][12].color;
+	*out++ = state.board.tiles[32][12].element;
+	*out++ = state.board.tiles[32][12].color;
+	*out++ = state.sound.current_priority;
+	*out++ = state.sound.is_playing ? 1 : 0;
+	*out++ = state.sound.buffer_pos;
+	*out++ = state.sound.buffer_len;
+	for (event_index = 0; event_index < 8; event_index++)
+		*out++ = state.sound.buffer[event_index];
+
+	*cell_out++ = (int16_t) draw_surroundings_cell_event_count;
+	*cell_out++ = (int16_t) draw_surroundings_cell_event_overflow;
+	for (event_index = 0; event_index < draw_surroundings_cell_event_count
+		&& event_index < DRAW_SURROUNDINGS_CELL_EVENT_CAPACITY; event_index++) {
+		int event_offset = event_index * 4;
+		int field;
+		for (field = 0; field < 4; field++)
+			*cell_out++ = draw_surroundings_cell_events[event_offset + field];
+	}
+	return 0;
+}
+
+uint32_t draw_phase2_nonbreakable_rng_output_ptr(void) {
+	return (uint32_t) (uintptr_t) draw_phase2_nonbreakable_rng_outputs;
+}
+
+uint32_t draw_phase2_nonbreakable_output_ptr(void) {
+	return (uint32_t) (uintptr_t) draw_phase2_nonbreakable_outputs;
+}
+
+uint32_t draw_phase2_nonbreakable_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) draw_phase2_nonbreakable_cell_outputs;
 }
 
 static void capture_star_draws(uint8_t start_color, int16_t phases, int16_t offset) {
