@@ -16,7 +16,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | E2-01 | partial | 1/5 | 2 | 2 | 20.0% |
 | E2-02 | partial | 1/6 | 5 | 0 | 16.7% |
 | E2-03 | partial | 2/4 | 2 | 0 | 50.0% |
-| E2-04 | partial | 0/5 | 3 | 2 | 0.0% |
+| E2-04 | partial | 1/5 | 3 | 1 | 20.0% |
 | E2-05 | partial | 4/5 | 1 | 0 | 80.0% |
 | E2-06 | partial | 0/5 | 4 | 1 | 0.0% |
 | E2-07 | closed | 5/5 | 0 | 0 | 100.0% |
@@ -29,10 +29,10 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **21**; partial: **23**; pending: **11**; failing: **0**.
+- Passing/complete: **22**; partial: **23**; pending: **10**; failing: **0**.
 - Required evidence classes mapped: **55/55**; D: 43, S: 16, P: 12, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
-- Acceptance cases without an evidence classification: **11**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC004, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
+- Acceptance cases without an evidence classification: **10**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **723**; explicitly excluded adapter/presentation entries: **104**.
 - Frozen Pascal routine map: **121/223** records have a shared mapping or explicit scope decision; **102** still require one; **3** are partial. Latest source audit matched **326/326** declaration sites. This is source-inventory evidence, not behavioral verification.
 - Frozen serialized-field source map: **87/87** field rows mapped; **55** rows link to compiled-Pascal sample files and direct byte comparisons, while 31 runtime-only rows and 1 pointer-container row are explicitly classified. Sample mapping does not satisfy the per-field boundary matrix or close acceptance cases. See [`serialization_field_audit.json`](tools/compatibility/serialization_field_audit.json) and [field-map evidence](tools/compatibility/evidence/2026-12-02-e2-02-serialized-field-map.md).
@@ -605,7 +605,6 @@ Total unclassified source inventory entries: **723**; explicitly excluded: **104
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-04: E2-06 TextWindowOpenFile missing-file comparison now includes Pascal IOResult: D 4/4 fresh sessions, DP 1/1 comparator, and P 1/1 runtime suite passed. Both Pascal captures report zero lines and 103; production matches both, and the next production IOResult read clears to zero. The 10 populated-file routes, 15 line records, and 11 normalized paths still match. This resolves the comparison gap only; E2-06-AC002 remains partial, with no clean-suite or integrated-fixture credit. [evidence](tools/compatibility/evidence/2026-12-04-e2-06-text-window-missing-ioresult.md)
 - 2026-12-04: Valid TextWindowOpenFile resource precedence now has a repeated 42-byte direct Pascal capture and a matching shared-engine differential: last duplicate wins, '*' forces the matching external file, and a nonmatching resource name falls back externally. The focused runtime suite passed. Malformed resource data remains optional; no frozen acceptance case, integrated fixture, clean-suite credit, or blocker closure is claimed. [evidence](tools/compatibility/evidence/2026-12-04-e2-06-text-window-resource-precedence.md)
 - 2026-12-04: E2-06 #BIND SELF now captures logical alias identity and every byte visible through the self/cross-bound script pointers: 2 fresh direct Pascal captures repeat, and 55/55 D/DP fields match. The full regression rerun passed 178 Pascal sessions, 89/89 configured comparisons, runtime exit 0, all ten existing integrated fixtures, and zero unexplained mismatches. E2-06-AC003 remains partial; no acceptance case or blocker closed. [evidence](tools/compatibility/evidence/2026-12-04-e2-06-oop-bind-self-alias-bytes.md)
 - 2026-12-04: E2-06 BIND selector tests now compare selected target, all three stat DataLen/DataPos pairs, pairwise logical aliases, and all visible bytes: 2/2 fresh Pascal captures repeat, both DP comparisons pass 555/555 fields, and the production runtime suite exits 0. AC001-AC004 remain partial; no acceptance case, integrated fixture, clean-suite, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-04-e2-06-bind-selector-alias.md)
@@ -613,6 +612,7 @@ Total unclassified source inventory entries: **723**; explicitly excluded: **104
 - 2026-12-04: Closed the finite E2-05-AC003 parser/branch requirement by reusing its direct Pascal/production evidence: parser matrices 775/775, 524/524, 1,538/1,538; all 178 executable OOP branch rows have D+DP routes. The frozen inventory audit passed again (exit 0). No new oracle session, comparison, acceptance ID, or fixture; AC002 and E2-05 remain partial. [evidence](tools/compatibility/evidence/2026-12-04-e2-05-ac003-branch-coverage-adjudication.md)
 - 2026-12-04: Added route 14 to the existing frozen ElementPushablePush branch row. Two direct compiled-Pascal sessions and two production differentials matched 14/14 routes and 882/882 fields; pinned oracle output repeated byte-identically, with 2/2 runtime suites passing. No acceptance ID, integrated fixture, or blocker closure was added. [evidence](tools/compatibility/evidence/2026-12-04-e2-04-pushable-player-exclusion-differential.md)
 - 2026-12-05: Extended the existing PUSHTCH matrix with a Water target to cover the frozen E2-04 non-empty recursion and walkability rows. Two direct compiled-Pascal sessions and production differentials matched 15/15 routes and 945/945 fields; raw oracle output repeated byte-identically, and the runtime suite passed twice. No new acceptance ID, integrated fixture, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.md)
+- 2026-12-05: Completed AC004 by cross-referencing current-source-compatible E2-10 integrated evidence. The latest full runner record reports all 10 existing fixture IDs, 238 checkpoints, 169 logical cycles, 824,821 state fields, and zero unexplained mismatches. F02-F06 exercise the required combined element interactions. No new fixture or oracle run; E2-04 remains partial. [evidence](tools/compatibility/evidence/2026-12-05-e2-04-ac004-integrated-cross-reference.md)
 
 ## Latest E2-04 focused follow-ups
 

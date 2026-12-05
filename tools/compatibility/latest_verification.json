@@ -26862,6 +26862,19 @@
         "direct_differential_comparisons_added": 2,
         "release_blocker_closed": false,
         "summary": "Extended the existing PUSHTCH matrix with a Water target to cover the frozen E2-04 non-empty recursion and walkability rows. Two direct compiled-Pascal sessions and production differentials matched 15/15 routes and 945/945 fields; raw oracle output repeated byte-identically, and the runtime suite passed twice. No new acceptance ID, integrated fixture, or blocker closure."
+      },
+      {
+        "id": "2026-12-05-e2-04-ac004-integrated-cross-reference",
+        "date": "2026-12-05",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC004",
+        "acceptance_case_status": "complete",
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-ac004-integrated-cross-reference.md",
+        "direct_pascal_sessions_added": 0,
+        "direct_differential_comparisons_added": 0,
+        "integrated_fixture_credit_added": 0,
+        "release_blocker_closed": false,
+        "summary": "Completed AC004 by cross-referencing current-source-compatible E2-10 integrated evidence. The latest full runner record reports all 10 existing fixture IDs, 238 checkpoints, 169 logical cycles, 824,821 state fields, and zero unexplained mismatches. F02-F06 exercise the required combined element interactions. No new fixture or oracle run; E2-04 remains partial."
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -34594,6 +34607,51 @@
       "release_blockers_closed": 0,
       "remaining_scope": "AC002 owns full per-command parser/state combinations, locks, recursion, termination, malformed input, RNG/sound, and interaction cases; E2-05 remains partial.",
       "evidence": "tools/compatibility/evidence/2026-12-04-e2-05-ac003-branch-coverage-adjudication.md"
+    },
+    "e2_04_ac004_integrated_cross_reference": {
+      "date": "2026-12-05",
+      "acceptance_case": "E2-04-AC004",
+      "status": "complete",
+      "evidence_class": "DP+I",
+      "reused_runner_record": "verification.latest_attempt",
+      "runner_source_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
+      "runner_source_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+      "runner_exit_code": 0,
+      "direct_pascal_sessions": 178,
+      "configured_differentials_passed": 89,
+      "configured_differentials_total": 89,
+      "integrated_fixtures_completed": 10,
+      "integrated_fixtures_required": 10,
+      "integrated_fixture_ids": [
+        "E2-10-F01",
+        "E2-10-F02",
+        "E2-10-F03",
+        "E2-10-F04",
+        "E2-10-F05",
+        "E2-10-F06",
+        "E2-10-F07",
+        "E2-10-F08",
+        "E2-10-F09",
+        "E2-10-F10"
+      ],
+      "cross_referenced_fixtures": [
+        "E2-10-F02",
+        "E2-10-F03",
+        "E2-10-F04",
+        "E2-10-F05",
+        "E2-10-F06"
+      ],
+      "checkpoint_count": 238,
+      "state_fields_compared": 824821,
+      "logical_cycle_checkpoints": 169,
+      "unexplained_mismatches": 0,
+      "current_engine_source_matches_tested_revision": true,
+      "current_source_diff_note": "No changes to third_party/libzoo or reconstructed Pascal SRC since tested revision; only third_party/libzoo/src/ui/zoo_ui.c differs.",
+      "new_pascal_sessions": 0,
+      "new_differential_comparisons": 0,
+      "new_integrated_fixtures": 0,
+      "release_blocker_closed": false,
+      "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-ac004-integrated-cross-reference.md"
     }
   }
 }

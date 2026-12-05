@@ -2010,17 +2010,63 @@
       "blocker": "E2-04",
       "kind": "acceptance_requirement",
       "requirement": "Require combined interaction coverage from E2-10; isolated callback coverage alone cannot close this blocker.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:171",
-      "status": "pending",
-      "evidence_class": null,
-      "production_implementation": [],
-      "test_fixture": [],
-      "oracle_output": null,
-      "verification_result": "pending",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:208",
+      "status": "complete",
+      "evidence_class": "DP+I",
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick,zoo_board_change,zoo_board_enter",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::pusher,duplicator,collision,player,projectile,key,door,pickup,passage,torch,energizer,damage callbacks",
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+        "tools/runtime-compat/oop_movement.c::run_integrated_combat_key_pickup_checks,run_integrated_script_stat_order_checks,run_integrated_board_neighbor_passage_checks"
+      ],
+      "test_fixture": [
+        "E2-10-F02: tools/pascal-compat/MOTIONIN.PAS; tools/compatibility/evidence/2026-11-25-e2-10-walls-pushers-duplicators.md",
+        "E2-10-F03: tools/pascal-compat/COMBATIN.PAS; tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+        "E2-10-F04: tools/pascal-compat/STATORD.PAS; tools/compatibility/evidence/2026-11-25-e2-10-object-stat-order.md",
+        "E2-10-F05: tools/pascal-compat/BOARDPASSIN.PAS; tools/compatibility/evidence/2026-11-25-e2-10-board-neighbor-passages.md",
+        "E2-10-F06: tools/pascal-compat/DARKIN.PAS; tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+        "tools/compatibility/integrated_replay_fixture_manifest.json",
+        "tools/compatibility/latest_verification.json::verification.latest_attempt",
+        "tools/pascal-compat/compare-integrated-gameplay.js",
+        "tools/pascal-compat/verify.ps1",
+        "tools/compatibility/evidence/2026-12-05-e2-04-ac004-integrated-cross-reference.md"
+      ],
+      "oracle_output": {
+        "runner_record": "tools/compatibility/latest_verification.json::verification.latest_attempt",
+        "run_date": "2026-12-04",
+        "source_revision": "6df1574015750f72a8fea82c34757bd3acc82473",
+        "source_tree_sha": "76430b5c6f167cf48ba840edb18757738fc92aab",
+        "fixture_ids_completed": [
+          "E2-10-F01",
+          "E2-10-F02",
+          "E2-10-F03",
+          "E2-10-F04",
+          "E2-10-F05",
+          "E2-10-F06",
+          "E2-10-F07",
+          "E2-10-F08",
+          "E2-10-F09",
+          "E2-10-F10"
+        ],
+        "fixture_count": 10,
+        "checkpoint_count": 238,
+        "state_fields_matched": 824821,
+        "logical_cycle_checkpoints": 169,
+        "unexplained_mismatches": 0,
+        "per_fixture_output_hashes": "tools/compatibility/integrated_replay_fixture_manifest.json::fixtures[].verification.oracle_outputs"
+      },
+      "verification_result": "Complete by reusing the latest full Pascal runner record: exit 0, 10/10 integrated fixture IDs, 238 checkpoints, 169 logical-cycle checkpoints, 824,821 compared state fields, and zero unexplained mismatches. F02-F06 provide direct combined element interactions through the original GamePlayLoop and production zoo_tick. The tested Pascal and shared LibZoo engine source trees match current source; only an out-of-scope UI file differs. No fixture or Pascal session was added. AC004 alone is complete; E2-04 remains partial.",
       "required_evidence_classes": [
         "DP",
         "I"
-      ]
+      ],
+      "source_locations": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:GamePlayLoop",
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:pusher,duplicator,collision,player,projectile,key,door,pickup,passage,torch,energizer,damage callbacks",
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS:OopExecute"
+      ],
+      "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-ac004-integrated-cross-reference.md",
+      "last_evidence_date": "2026-12-05"
     },
     {
       "id": "E2-04-AC005",
