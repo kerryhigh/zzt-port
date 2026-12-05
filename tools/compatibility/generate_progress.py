@@ -708,13 +708,14 @@ def main() -> None:
         }
 
     engine_attempt = runner.get("latest_focused_engine_attempt", {})
-    if engine_attempt and engine_attempt.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
+    engine_attempt_date = str(engine_attempt.get("date", ""))[:10]
+    focused_run_date = str(latest_focused_run.get("date", ""))[:10]
+    # This explicit attempt record is authoritative when a focused run and the
+    # append-ordered summary list share a date; it carries the newest test/tree metadata.
+    if engine_attempt and engine_attempt_date >= focused_run_date:
         evidence_classes = engine_attempt.get("evidence_class", "D+DP")
-        latest_focused_run = {
-            "date": engine_attempt.get("date"),
-            "routine": f"{engine_attempt.get('routine', 'engine behavior')} (focused {evidence_classes})",
-            "source_revision": engine_attempt.get("source_revision"),
-        }
+        latest_focused_run = dict(engine_attempt)
+        latest_focused_run["routine"] = f"{engine_attempt.get('routine', 'engine behavior')} (focused {evidence_classes})"
 
     editor_board_info_overflow = runner.get("e2_09_editor_board_info", {}).get("overflow_route", {})
     if editor_board_info_overflow and editor_board_info_overflow.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
@@ -819,11 +820,11 @@ def main() -> None:
             ),
         }
 
-    # Several supplemental manifests record dates without a time. When their
-    # day ties the append-ordered focused run list, prefer its final entry.
+    # The explicit latest_focused_engine_attempt above wins same-day ties;
+    # append-ordered focused records replace it only when they are later dated.
     if focused_runs:
         last_focused_record = focused_runs[-1]
-        if str(last_focused_record.get("date", ""))[:10] >= str(latest_focused_run.get("date", ""))[:10]:
+        if str(last_focused_record.get("date", ""))[:10] > str(latest_focused_run.get("date", ""))[:10]:
             latest_focused_run = last_focused_record
 
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))

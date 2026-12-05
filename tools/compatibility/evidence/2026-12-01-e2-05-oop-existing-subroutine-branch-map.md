@@ -49,7 +49,7 @@ route result, and limitation. The updater is
 | `OopExecute`: 825 | `OOPFLOW.PAS` | A blocked `#GO` sets `repeatInsNextTick` and rewinds to the instruction start. |
 | `OopExecute`: 734, 855 | `OOPBD.PAS`, `OOPERR.PAS` | Successful `#BECOME` replacement and invalid-tile error route, including actual stat removal before replacement. |
 | `OopExecute`: 752 | `OOPPUT.PAS` | In-bounds `#PUT` to an empty/walkable tile. A blocked-target push route is not covered by this fixture. |
-| `OopExecute`: 802, 805 | `OOPERR.PAS`, `OOPSEND.PAS` | Unknown command fails implicit send and reaches `Bad command`; successful same-object implicit fallback from `#HELLO` to `:HELLO` is verified by the direct Pascal/production route in [the OOP SEND evidence](2026-12-05-e2-05-oop-send-cursor.md). |
+| `OopExecute`: 802, 805 | `OOPERR.PAS`, `OOPSEND.PAS` | Unknown command fails implicit send and reaches `Bad command`; same-object `#HELLO` to `:HELLO` and colon-qualified cross-object `#VILLAIN:HELLO` fallback (including a locked duplicate, sender continuation, and recipient execution) are verified by direct Pascal/production routes in [the OOP SEND evidence](2026-12-05-e2-05-oop-send-cursor.md). |
 
 The original metadata-only pass pinned these outputs from ignored verification staging:
 `2026-12-01-e2-05-oop-any.out` (738 bytes, SHA-256

@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused differential:** 2026-12-05 — `OopSend and OopExecute unknown-command implicit-label fallback (#HELLO to :HELLO), with the existing self/cross-object lock and cursor routes`; Six behavior routes; 32 final route-state values plus four diagnostic pre-state values. Three preserved raw captures compared byte-identically; the first corrected run output was not retained. The initial plain-text draft entered the interactive TextWindowSelect/InputUpdate path without a deterministic input tape and is excluded as non-comparable. No acceptance ID, E2-10 fixture, clean-suite credit, acceptance closure, or release-blocker closure; source `4342a35b1bb95c035ae0a7971a9cab4e120560c8 plus recorded worktree changes`; published [commit `4da18758b185d37b6947b0a675c232b08c02db0f`](https://github.com/kerryhigh/zzt-port/commit/4da18758b185d37b6947b0a675c232b08c02db0f); [evidence](tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md)  
+**Most recent focused differential:** 2026-12-05 — `OopSend and OopExecute unknown-command implicit-label fallback (#HELLO to :HELLO and #VILLAIN:HELLO to :HELLO), including lock filtering and sender/recipient cursors (focused D+DP+P)`; Seven behavior routes; 43 final-state values plus 12 initial-state diagnostics. The 155-byte Pascal capture repeated byte-identically in four fresh invocations. The initial plain-text draft entered the interactive TextWindowSelect/InputUpdate path without a deterministic input tape and is excluded as non-comparable. No acceptance ID, E2-10 fixture, clean-suite credit, acceptance closure, or release-blocker closure; source `19756490166a294bb3ca9329c8a9434688709a91`; published [commit `22a7efb0dd3f498a0741ae0972b2defb75b6a341`](https://github.com/kerryhigh/zzt-port/commit/22a7efb0dd3f498a0741ae0972b2defb75b6a341); [evidence](tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md)  
 **Last full regression-suite run:** 2026-12-04 — source `0d7a61b99b62e4de0f59b292298e9726ba446519` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-3` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -501,8 +501,8 @@ Total unclassified source inventory entries: **723**; explicitly excluded: **104
 
 ### Current development attempt
 
-- Focused E2-05 case `2026-12-05-e2-05-oop-implicit-label-dispatch`: 6/6 selected route; 36/36 fields matched. Direct Pascal sessions: 4/4; differential invocations: 4/4; runtime-suite executions: 4/4; unexplained mismatches: 0.
-- Source `4342a35b1bb95c035ae0a7971a9cab4e120560c8` (tree `c0c3298eb5cff9d8c29aed74b7b01d1dbe3dd14a`); published source checkpoint [`4da18758b185d37b6947b0a675c232b08c02db0f`](https://github.com/kerryhigh/zzt-port/commit/4da18758b185d37b6947b0a675c232b08c02db0f). This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Focused E2-05 case `2026-12-05-e2-05-oop-implicit-label-dispatch`: 7/7 selected route; 55/55 fields matched. Direct Pascal sessions: 4/4; differential invocations: 4/4; runtime-suite executions: 4/4; unexplained mismatches: 0.
+- Source `19756490166a294bb3ca9329c8a9434688709a91` (tree `3ffede444ab6cb67fc8912f3d036f550034f33cf`); published source checkpoint [`22a7efb0dd3f498a0741ae0972b2defb75b6a341`](https://github.com/kerryhigh/zzt-port/commit/22a7efb0dd3f498a0741ae0972b2defb75b6a341). This supplemental route does not alter clean-suite totals or close an acceptance case.
 - Evidence: [`tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md`](tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.md).
 
 ### E2-04 focused callback refresh
