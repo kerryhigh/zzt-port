@@ -26017,7 +26017,17 @@
           "python": "3.13.7"
         },
         "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-breakable-bomb-differential.md",
-        "result": "Final comparable D/DP route and shared runtime regression suite passed. One earlier fixture calibration attempt was excluded as non-comparable; E2-04-AC003 remains partial."
+        "result": "Final comparable D/DP route and shared runtime regression suite passed. One earlier fixture calibration attempt was excluded as non-comparable; E2-04-AC003 remains partial.",
+        "source_tree_sha": "775e51e572e886be9b16b1c6d7d8ded0be22d17a",
+        "published_source_commit": "f9f7c2794f1df6bf94719d048344fd84c5ec4bcf",
+        "published_source_tree_sha": "775e51e572e886be9b16b1c6d7d8ded0be22d17a",
+        "published_source_parent": "6d6f663478ed3e4e9f027fd9589ad563ddda6fdb",
+        "published_revision": "f9f7c2794f1df6bf94719d048344fd84c5ec4bcf",
+        "publication_method": "Connected GitHub integration SHA-checked all 11 changed blobs, confirmed the exact local tree, created a mapped-parent commit, advanced main with expected_sha and force=false, and fetched the published commit, evidence, report, and raw Pascal capture.",
+        "oracle_git_blob_sha": "6300430f9c291b47911195f1d3500eec6bc421f0",
+        "oracle_git_blob_bytes": 93,
+        "cell_oracle_git_blob_sha": "12c86bc1a9fbffb6dca9330c7016aeefa46c5e2f",
+        "cell_oracle_git_blob_bytes": 3139
       }
     ],
     "e2_09_editor_set_copy": {
@@ -27346,7 +27356,11 @@
         "release_blocker_closed": false,
         "source_revision": "8edc8b04ad88295f704d92a93fe1b2029220015b",
         "worktree_changes_included_in_checkpoint": true,
-        "summary": "Verified the existing DrawPlayerSurroundings E_BREAKABLE true branch at ELEMENTS.PAS:1288. The final controlled direct-Pascal/production comparison matches one Random(7)=3 call, 30/30 seeded state fields, and 248/248 ordered writes (992/992 event fields); the shared runtime suite passes. One initial non-comparable capture exposed uninitialized Player stat bytes and the empty sound queue sentinel difference; it was excluded and documented, with no tile/RNG/draw mismatch. AC003 remains partial; no new acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure."
+        "summary": "Verified the existing DrawPlayerSurroundings E_BREAKABLE true branch at ELEMENTS.PAS:1288. The final controlled direct-Pascal/production comparison matches one Random(7)=3 call, 30/30 seeded state fields, and 248/248 ordered writes (992/992 event fields); the shared runtime suite passes. One initial non-comparable capture exposed uninitialized Player stat bytes and the empty sound queue sentinel difference; it was excluded and documented, with no tile/RNG/draw mismatch. AC003 remains partial; no new acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure. Local source commit 32f6a0c75533732cce8ea518c57d45a15389fc52 (tree 775e51e572e886be9b16b1c6d7d8ded0be22d17a) is published as [GitHub commit](https://github.com/kerryhigh/zzt-port/commit/f9f7c2794f1df6bf94719d048344fd84c5ec4bcf) with mapped parent 6d6f663478ed3e4e9f027fd9589ad563ddda6fdb.",
+        "source_tree_sha": "775e51e572e886be9b16b1c6d7d8ded0be22d17a",
+        "published_source_commit": "f9f7c2794f1df6bf94719d048344fd84c5ec4bcf",
+        "published_source_tree_sha": "775e51e572e886be9b16b1c6d7d8ded0be22d17a",
+        "published_source_parent": "6d6f663478ed3e4e9f027fd9589ad563ddda6fdb"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -32953,6 +32967,15 @@
         "local_parent": "5d612f17d49ff88bb9e171d1e45a4dcd6e197cda",
         "published_parent": "2e31a27a3c1f950bee92e3af417a83d1b84958ee",
         "verification": "GitHub integration SHA-checked all 13 changed blobs, confirmed the exact local tree, fetched the published commit and its evidence/inventory/report/raw oracle files, and advanced main with expected parent and force=false."
+      },
+      {
+        "local_commit": "32f6a0c75533732cce8ea518c57d45a15389fc52",
+        "local_tree_sha": "775e51e572e886be9b16b1c6d7d8ded0be22d17a",
+        "published_commit": "f9f7c2794f1df6bf94719d048344fd84c5ec4bcf",
+        "published_tree_sha": "775e51e572e886be9b16b1c6d7d8ded0be22d17a",
+        "local_parent": "8edc8b04ad88295f704d92a93fe1b2029220015b",
+        "published_parent": "6d6f663478ed3e4e9f027fd9589ad563ddda6fdb",
+        "verification": "GitHub integration SHA-checked all 11 changed blobs including the frozen inventory, confirmed the exact local tree, fetched the commit/evidence/raw capture, and fast-forwarded main from the mapped parent with no force."
       }
     ],
     "acceptance_inventory_adjudications": [
