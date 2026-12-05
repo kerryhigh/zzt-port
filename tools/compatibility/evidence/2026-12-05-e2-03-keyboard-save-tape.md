@@ -39,6 +39,8 @@ The probe first assigns the world name `ABCDEFGHIJKLMNOPQRST`; `WorldCreate` ass
 
 Two earlier exploratory byte comparisons were excluded while aligning that setup. The first omitted the empty second board record and differed at byte 2 (`BoardCount`, Pascal file 835 bytes versus production 833). The second included the empty board but zeroed the Pascal short-string tail and first differed at byte 38. Both were non-equivalent harness states, not engine mismatches. The pinned direct output and accepted production save now match; unexplained mismatches in these focused runs: **0**.
 
+A later exploratory extension temporarily captured the post-save accepted-end-play boundary. Its exit-request field matched, but Pascal `CurrentTick=11` differed from production `CurrentTick=3`. The comparison did not normalize the timing setup: Pascal used `TickSpeed=0` and its `GamePlayLoop` polling cadence; production used `tick_speed=1`, `tick_duration=1`, `current_tick=1`, and forced elapsed cycles. This is an excluded, non-equivalent harness comparison, not evidence of an engine mismatch. The temporary probe/harness edits were reverted; no gameplay source or pinned oracle output was changed, and this adds no passing or acceptance credit.
+
 ## Artifacts and reproduction
 
 - `tools/pascal-compat/oracle-outputs/EDSTKEY.OUT`: 314 bytes; SHA-256 `52DA187DF229E0B1761B63BDB902255E03618B41B8A7879CFDA3204EB85CA74D`.
