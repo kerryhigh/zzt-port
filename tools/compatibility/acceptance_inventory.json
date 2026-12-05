@@ -1353,7 +1353,15 @@
         "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
         "tools/pascal-compat/verify.ps1::PushableTouchOnly",
         "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.md",
-        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out"
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out",
+        "tools/pascal-compat/DRAWSTAR.PAS::DrawPlayerSurroundings(30,12,1)",
+        "tools/pascal-compat/compare-draw-star-damage.js",
+        "tools/runtime-compat/oop_movement.c::run_draw_star_damage_check",
+        "tools/runtime-compat/verify.ps1::run_draw_star_damage_check",
+        "tools/pascal-compat/verify.ps1::DrawSurroundingsStarOnly",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb.out",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out"
       ],
       "oracle_output": {
         "door_messages": {
@@ -1800,6 +1808,64 @@
             "matched": true
           },
           "first_six_prior_rows_unchanged": true
+        },
+        "draw_surroundings_star_bomb_differential": {
+          "date": "2026-12-05",
+          "evidence_class": "D+DP+P",
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "state_fields_matched": 30,
+          "state_fields_total": 30,
+          "ordered_cell_writes_matched": 249,
+          "ordered_cell_writes_total": 249,
+          "ordered_cell_event_fields_matched": 996,
+          "ordered_cell_event_fields_total": 996,
+          "random_calls": {
+            "pascal": 1,
+            "production": 1,
+            "bound": 7,
+            "result": 3,
+            "final_seed_words": [
+              39972,
+              14395
+            ]
+          },
+          "oracle_state_output": {
+            "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb.out",
+            "bytes": 87,
+            "sha256": "05A6FA9E4E734CCDFF2F69EC11B37F647CDD3BAAB0B21441A2EDC0583B691B05"
+          },
+          "oracle_ordered_cell_output": {
+            "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out",
+            "bytes": 3150,
+            "sha256": "479BAAA5C31445B8579C1E033002B4363482882D0A63B49D909290C776B57878"
+          },
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 279473,
+            "sha256": "B121EC077B6A9BD68399247C9CC281F0FA752A52718ADAB52D66BC55B5366F95",
+            "committed": false
+          },
+          "direct_pascal_sessions": 1,
+          "direct_pascal_sessions_passed": 1,
+          "direct_differential_comparisons": 1,
+          "direct_differential_comparisons_passed": 1,
+          "runtime_suite_runs": 1,
+          "runtime_suite_runs_passed": 1,
+          "runtime_suite_exit_code": 0,
+          "baseline_negative_control": {
+            "old_destructible_only_condition_runtime_suite_exit_code": 0,
+            "state_fields_differing": 19,
+            "state_fields_total": 30,
+            "random_calls": 0,
+            "expected_random_calls": 1,
+            "ordered_cell_writes": 247,
+            "expected_ordered_cell_writes": 249,
+            "interpretation": "Explained negative control: it shows the existing runtime suite passed despite the missing Star exception."
+          },
+          "interventions": "WorldCreate board setup; RandSeed=7; CurrentStatTicked=2; health=0 to avoid unrelated center-player effects; matching solid sentinel; SoundUninstall only to stop asynchronous DOS timer cursor advancement while retaining logical SoundQueue behavior. No Pascal gameplay semantics changed.",
+          "unresolved_scope": "Other DrawPlayerSurroundings phases, text-bearing targets, board edges, integrated gameplay callers, and authentic shipped ZZT.EXE remain unverified; no E2-10 fixture or clean-suite credit."
         }
       },
       "verification_result": "Partial D/DP evidence: the focused callback aggregate compares 31/31 selected cases and 1,163/1,163 fields across nine callbacks; all 16 comparable focused differentials pass with zero unexplained engine differences. A separate BearTick D/DP run now matches 6/6 cases and 86/86 captured integers (80 behavioral fields plus six case identifiers), covering horizontal-first chase, aligned vertical chase, range stop, solid block, nonlethal player attack, and breakable attack. The Bear rows are supplemental and outside the nine-callback aggregate; the player route verifies health, message timer, tile color, and sound priority, while the Breakable route verifies removal and retained color. Integrated Bear interaction, remaining callback interactions, and comparison with an authentic shipped ZZT.EXE remain open. E2-04-AC003 remains partial; no acceptance ID, clean-suite, E2-10 fixture, or blocker closure is added. Focused direct compiled-Pascal/production Centipede capture also matches 11/11 tick cases (440/440 callback state fields), all 36 ordered VideoWriteText events (180/180 tuple fields), and all 11 per-case event counts; the checked-in CENTIP-TICK.EXPECTED pin matches. This supports AC003 only partially: other callbacks and the authentic shipped-binary check remain open. Supplemental Conveyor callback evidence: 7/7 direct compiled-Pascal routes, 1,015/1,015 captured output fields, and 53/53 ordered draw writes match production; the 11 callback branch-site outcomes are source-mapped. AC003 remains partial because RNG, sound, broader callback contexts, integrated interaction, and authentic shipped ZZT.EXE coverage remain open. Supplemental Duplicator/Pusher focused differential now matches 12/12 routes and 732/732 fields, including separate StepX and StepY predecessor mismatches; this remains callback-only evidence and adds no integrated gameplay credit. Supplemental D/DP field comparison: case 16 captures tile element/color, player state, stat state, sound bytes, and ordered video writes for the Breakable target route; the two focused runs match all 1,008 fields. The wider callback-state inventory and shipped-binary check remain open.",
@@ -1808,13 +1874,14 @@
         "DP"
       ],
       "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md",
-      "last_evidence_date": "2026-11-30",
+      "last_evidence_date": "2026-12-05",
       "supplemental_evidence": [
         "tools/compatibility/evidence/2026-11-29-e2-04-touch-producer-refresh.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-touch-push-differential.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-energizer-repeat-pickup.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-bomb-tick-odd-beep.md",
-        "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md"
+        "tools/compatibility/evidence/2026-11-29-e2-04-bear-tick-solid-block.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md"
       ],
       "supplemental_callback_refresh": {
         "date": "2026-11-29",
@@ -15753,9 +15820,17 @@
           "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
           "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
           "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
-          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+          "tools/pascal-compat/DRAWSTAR.PAS::DrawPlayerSurroundings(30,12,1)",
+          "tools/pascal-compat/compare-draw-star-damage.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_star_damage_check",
+          "tools/runtime-compat/verify.ps1::run_draw_star_damage_check",
+          "tools/pascal-compat/verify.ps1::DrawSurroundingsStarOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb.out",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out"
         ],
-        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE. Supplemental 2026-12-05 Star exception route: one direct Pascal/production case matched 30/30 captured state fields and 249 ordered cell writes (996 tuple fields), including the Random(7) call, stat removal/reordering, restored Breakable tile, and logical sound queue. Other phases, targets, bounds and integrated callers remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings"
         ],
@@ -15792,9 +15867,36 @@
             "events_per_case": 248,
             "event_overflow_cases": 0
           },
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+          "star_bomb_exception": {
+            "evidence_class": "D+DP+P",
+            "route": "E_STAR bomb-phase special branch",
+            "cases_matched": "1/1",
+            "state_fields": "30/30",
+            "random_calls": "1/1, Random(7)=3",
+            "ordered_cell_writes": "249/249",
+            "ordered_cell_event_fields": "996/996",
+            "oracle_state_output": {
+              "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb.out",
+              "bytes": 87,
+              "sha256": "05A6FA9E4E734CCDFF2F69EC11B37F647CDD3BAAB0B21441A2EDC0583B691B05"
+            },
+            "oracle_ordered_cell_output": {
+              "path": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out",
+              "bytes": 3150,
+              "sha256": "479BAAA5C31445B8579C1E033002B4363482882D0A63B49D909290C776B57878"
+            },
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 279473,
+              "sha256": "B121EC077B6A9BD68399247C9CC281F0FA752A52718ADAB52D66BC55B5366F95",
+              "committed": false
+            },
+            "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
+            "verification_limit": "Supplemental route only; overall routine remains partial."
+          }
         },
-        "last_evidence_date": "2026-11-30",
+        "last_evidence_date": "2026-12-05",
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
       },
       {
@@ -32774,11 +32876,19 @@
           "tools/compatibility/evidence/2026-11-28-e2-07-draw-surroundings-rng.md",
           "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
           "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
-          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
+          "tools/pascal-compat/DRAWSTAR.PAS::DrawPlayerSurroundings(30,12,1)",
+          "tools/pascal-compat/compare-draw-star-damage.js",
+          "tools/runtime-compat/oop_movement.c::run_draw_star_damage_check",
+          "tools/runtime-compat/verify.ps1::run_draw_star_damage_check",
+          "tools/pascal-compat/verify.ps1::DrawSurroundingsStarOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb.out",
+          "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out"
         ],
-        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE.",
-        "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-draw-surroundings-current-production-recheck.md",
-        "last_evidence_date": "2026-11-30",
+        "verification_result": "Partial: the current production capture matches all seven existing direct compiled-Pascal cases, 77/77 RNG fields, 1,736 ordered cell events, and 6,958 event fields. Source mapping covers the current coordinate rectangle, radial outcomes, player/solid/empty routes, and phase-1 path. The test does not compare health/message/stat/sound effects from BoardDamageTile on player stat 0, text-bearing OOP targets, phase-2 removal, other bounds, integrated callers, or the authentic shipped ZZT.EXE. Supplemental direct-Pascal/production comparison now covers the explicit non-destructible E_STAR true route in the bomb phase: one route, 30/30 state fields, and 249/249 ordered cell writes (996/996 event fields) matched. The previous destructible-only production condition fails this route; remaining callback contexts and integrated paths are still open.",
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
+        "last_evidence_date": "2026-12-05",
         "oracle_probe": "tools/pascal-compat/DRAWRNG.PAS::DrawPlayerSurroundings(30,12,1)",
         "branch_outcome_mapping": {
           "true_case_names": [
@@ -32816,7 +32926,17 @@
           ],
           "player_stat_id": 0,
           "side_effect_fields_compared": [],
-          "mapping_basis": "S maps ElementDefs[E_PLAYER].Destructible=true and the other tested types false; the probe captures cell writes but not health, message, stat, or sound effects."
+          "mapping_basis": "S maps ElementDefs[E_PLAYER].Destructible=true and the other tested types false; the probe captures cell writes but not health, message, stat, or sound effects.",
+          "star_exception_routes": [
+            {
+              "case_name": "draw-star-bomb",
+              "element": "E_STAR",
+              "element_destructible": false,
+              "source_condition_result": true,
+              "reason": "explicit (Element = E_STAR) exception",
+              "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md"
+            }
+          ]
         },
         "oracle_output": {
           "files": [

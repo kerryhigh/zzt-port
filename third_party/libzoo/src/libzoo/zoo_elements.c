@@ -1424,7 +1424,7 @@ void zoo_draw_player_surroundings(zoo_state *state, int16_t x, int16_t y, int16_
 						}
 					}
 
-					if (zoo_element_defs[tile->element].destructible) {
+					if (zoo_element_defs[tile->element].destructible || tile->element == ZOO_E_STAR) {
 						zoo_board_damage_tile(state, ix, iy);
 					}
 

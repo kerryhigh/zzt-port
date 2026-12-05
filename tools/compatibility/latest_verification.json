@@ -25858,6 +25858,82 @@
         "raw_output_storage_revision": "4342a35b1bb95c035ae0a7971a9cab4e120560c8",
         "published_raw_output_storage_revision": "4da18758b185d37b6947b0a675c232b08c02db0f",
         "publication_method": "Connected @GitHub integration created the commit from the exact local tree and mapped parent, advanced main with the expected previous head, then verified the branch tree and fetched the progress report, AC002 inventory entry, evidence, and raw oracle blob back through the integration."
+      },
+      {
+        "id": "2026-12-05-e2-04-draw-star-bomb-differential",
+        "date": "2026-12-05",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC003",
+        "related_acceptance_cases": [
+          "E2-04-AC003"
+        ],
+        "routine": "DrawPlayerSurroundings bomb-phase explicit Star exception / BoardDamageTile",
+        "source_revision": "5d612f17d49ff88bb9e171d1e45a4dcd6e197cda",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence_class": "D+DP+P",
+        "cases_matched": 1,
+        "cases_total": 1,
+        "fields_matched": 30,
+        "fields_total": 30,
+        "ordered_cell_writes_matched": 249,
+        "ordered_cell_writes_total": 249,
+        "ordered_cell_event_fields_matched": 996,
+        "ordered_cell_event_fields_total": 996,
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "runtime_suite_runs": 1,
+        "runtime_suite_runs_passed": 1,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "acceptance_case_status": "partial",
+        "acceptance_ids_changed": [],
+        "oracle_output_file": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb.out",
+        "oracle_output_bytes": 87,
+        "oracle_output_sha256": "05A6FA9E4E734CCDFF2F69EC11B37F647CDD3BAAB0B21441A2EDC0583B691B05",
+        "ordered_cell_output_file": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-cells.out",
+        "ordered_cell_output_bytes": 3150,
+        "ordered_cell_output_sha256": "479BAAA5C31445B8579C1E033002B4363482882D0A63B49D909290C776B57878",
+        "production_capture": "build/runtime-compatibility/oop_movement.wasm",
+        "production_capture_bytes": 279473,
+        "production_capture_sha256": "B121EC077B6A9BD68399247C9CC281F0FA752A52718ADAB52D66BC55B5366F95",
+        "production_capture_not_committed": true,
+        "direct_pascal_probe": "tools/pascal-compat/DRAWSTAR.PAS::DrawPlayerSurroundings(30,12,1)",
+        "production_comparator": "tools/pascal-compat/compare-draw-star-damage.js",
+        "production_harness": "tools/runtime-compat/oop_movement.c::run_draw_star_damage_check",
+        "source_hashes": {
+          "third_party/libzoo/src/libzoo/zoo_elements.c": "09D754012504974AB46CA6349B94454EE3A8220D31C4B45A838B95C7268711E8",
+          "tools/runtime-compat/oop_movement.c": "FC949BFA3DEB80659029B2B8FA25AE7CED13154C724CBA62F7714E3A137D61EC",
+          "tools/runtime-compat/verify.ps1": "F54E8CCA8C5B8FE4332E500D2CE946A861155A926AEE2FA56393F13BF2F164AD",
+          "tools/pascal-compat/DRAWSTAR.PAS": "DD89C065F0A643958E20CC732B2696E63428B4E9A90FEAB12B470188244D8CBD",
+          "tools/pascal-compat/compare-draw-star-damage.js": "F08859D6861EF15C303A98C661974CB6830F928AB455784807D1CA3F17F29EBB",
+          "tools/pascal-compat/verify.ps1": "94305A68A30E11025B75177F5D182F7F43CD0C56085C6C7081FD71BD395765F3"
+        },
+        "direct_only_interventions": "Fixed board/stat state, RandSeed=7, CurrentStatTicked=2, world health=0 to avoid unrelated center-player damage, matching solid sentinel tile, and SoundUninstall solely to prevent the asynchronous DOS timer from moving the logical sound cursor during capture. The original Pascal gameplay routines remain unmodified.",
+        "baseline_negative_control": {
+          "runtime_suite_exit_code": 0,
+          "state_fields_differing": 19,
+          "state_fields_total": 30,
+          "random_calls": 0,
+          "expected_random_calls": 1,
+          "ordered_cell_writes": 247,
+          "expected_ordered_cell_writes": 249,
+          "classification": "explained negative control; not counted as current production failure"
+        },
+        "verification_limit": "Only the explicit E_STAR exception in the bomb phase is covered. Other callback branches and phases, text-bearing targets, board edges, integrated gameplay and authentic shipped ZZT.EXE remain open. No E2-10 or clean-suite credit.",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DrawSurroundingsStarOnly -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "runtime_suite_command": "tools/runtime-compat/verify.ps1 (invoked by focused Pascal runner)",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909; proprietary, not redistributed",
+          "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
+        "result": "Direct compiled-Pascal output and production differential match; focused production runtime suite exits 0. AC003 remains partial and no blocker/fixture/clean-suite credit is added."
       }
     ],
     "e2_09_editor_set_copy": {
@@ -27145,6 +27221,25 @@
         "published_source_parent": "dfc9747a7976947f32821bc582bebe89c1d348c4",
         "direct_pascal_routes_added": 3,
         "clean_suite_credit_added": false
+      },
+      {
+        "id": "2026-12-05-e2-04-draw-star-bomb-differential",
+        "date": "2026-12-05",
+        "blocker": "E2-04",
+        "acceptance_case": "E2-04-AC003",
+        "related_acceptance_cases": [
+          "E2-04-AC003"
+        ],
+        "acceptance_case_status": "partial",
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
+        "direct_pascal_sessions_added": 1,
+        "direct_differential_comparisons_added": 1,
+        "runtime_suite_runs_added": 1,
+        "integrated_fixture_credit_added": 0,
+        "release_blocker_closed": false,
+        "source_revision": "5d612f17d49ff88bb9e171d1e45a4dcd6e197cda",
+        "worktree_changes_included_in_checkpoint": true,
+        "summary": "Added a source-exception differential for DrawPlayerSurroundings bomb damage: direct Pascal and the shared production engine match the Star route in 30/30 state fields and 249/249 ordered cell writes (996/996 fields), including Random(7), stat shift, Breakable restoration, and logical sound queue. The old destructible-only path failed 19/30 state fields and emitted 247 writes while its runtime suite still passed; this exposed the missing Star exception. Focused runtime suite passed. E2-04-AC003 stays partial; no new acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure."
       }
     ],
     "e2_01_routine_inventory_audit": {
