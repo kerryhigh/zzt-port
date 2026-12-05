@@ -99,7 +99,7 @@ static char *oop_window_dispatch_line_ptrs[4];
 static int16_t oop_value_position_result;
 static int16_t oop_line_position_result;
 static int32_t oop_play_sound_outputs[6 * 265];
-static int32_t oop_shoot_sound_outputs[2 * 265];
+static int32_t oop_shoot_sound_outputs[2 * 266];
 static int16_t direction_random_values[4];
 static int direction_random_count;
 static int16_t direction_rnd_dx;
@@ -2309,8 +2309,7 @@ uint32_t oop_play_sound_output_ptr(void) {
 }
 
 static int32_t run_oop_shoot_sound_case(int case_id, const char *source, bool succeeds) {
-	int16_t position = 0;
-	int32_t *out = &oop_shoot_sound_outputs[case_id * 265];
+	int32_t *out = &oop_shoot_sound_outputs[case_id * 266];
 	int i;
 	size_t source_len = strlen(source);
 	if (source_len > INT16_MAX) return 1;
@@ -2318,6 +2317,7 @@ static int32_t run_oop_shoot_sound_case(int case_id, const char *source, bool su
 	test_state.board.stat_count = 1;
 	test_state.board.stats[1].x = 10;
 	test_state.board.stats[1].y = 10;
+	test_state.board.stats[1].data_pos = 0;
 	test_state.board.stats[1].data = (char *) source;
 	test_state.board.stats[1].data_len = (int16_t) source_len;
 	zoo_sound_state_init(&test_state.sound);
@@ -2325,11 +2325,12 @@ static int32_t run_oop_shoot_sound_case(int case_id, const char *source, bool su
 	test_state.sound.current_priority = -1;
 	shoot_call_count = 0;
 	shoot_result = succeeds;
-	zoo_oop_execute(&test_state, 1, &position, "SHOOT sound probe");
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "SHOOT sound probe");
 	if (shoot_call_count != 1 || shoot_element != ZOO_E_BULLET) return 2;
 	if (shoot_x != 10 || shoot_y != 10 || shoot_dx != 1 || shoot_dy != 0 || shoot_param1 != 1) return 3;
 	*out++ = case_id + 1;
-	*out++ = position;
+	*out++ = test_state.board.stats[1].data_pos;
+	*out++ = test_state.board.stats[1].data_len;
 	*out++ = test_state.board.stats[1].cycle;
 	*out++ = test_state.sound.current_priority;
 	*out++ = test_state.sound.is_playing ? 1 : 0;

@@ -832,7 +832,7 @@ def main() -> None:
     latest_focused_source = latest_focused_run.get("source_revision", "not recorded")
     if latest_focused_run.get("worktree_changes_included_in_checkpoint"):
         latest_focused_source += " plus recorded worktree changes"
-    latest_focused_detail = latest_focused_run.get("detail", "")
+    latest_focused_detail = latest_focused_run.get("detail", "").rstrip().rstrip(".")
     latest_focused_detail_suffix = f"; {latest_focused_detail}" if latest_focused_detail else ""
     latest_focused_evidence = latest_focused_run.get("evidence")
     latest_focused_evidence_suffix = (

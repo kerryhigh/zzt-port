@@ -159,6 +159,24 @@ function Assert-OopFlagsAliasOracle([string]$OutputPath) {
         }
     }
 }
+function Assert-OopShootSoundAliasOracle([string]$OutputPath) {
+    $oraclePath = Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-05-e2-05-oop-shoot-sound-alias-state.out'
+    $expectedHash = 'B24200B3913D71DE15EF7C2B6E1BFF9C3BF5E83182791A1BA45AE09D5E3D1D33'
+    $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $oraclePath).Hash
+    if ($actualHash -cne $expectedHash) {
+        throw "Pinned direct-Pascal OOP #SHOOT sound alias output hash changed: $actualHash"
+    }
+    $expectedRows = [IO.File]::ReadAllLines($oraclePath)
+    $actualRows = [IO.File]::ReadAllLines($OutputPath)
+    if ($actualRows.Count -ne $expectedRows.Count) {
+        throw "Direct-Pascal OOP #SHOOT sound alias output has $($actualRows.Count) rows; pinned oracle has $($expectedRows.Count)."
+    }
+    for ($row = 0; $row -lt $expectedRows.Count; $row++) {
+        if ($actualRows[$row] -cne $expectedRows[$row]) {
+            throw "Direct-Pascal OOP #SHOOT sound alias row $($row + 1) differs from the pinned oracle."
+        }
+    }
+}
 $expectedSoundTickRows = @(
     'single 1 1 0 0 1 0',
     'odd-first 1 3 1 1 3 64', 'odd-end 2 3 0 0 3 64',
@@ -3614,6 +3632,7 @@ if ($SoundShootOnly) {
 	if (-not (Test-Path -LiteralPath $oopShootOutput -PathType Leaf)) {
 		throw "Focused OOP #SHOOT probe did not write OOPSHOT.OUT. See $stageRoot\OOPSHOOT.LOG."
 	}
+	Assert-OopShootSoundAliasOracle $oopShootOutput
 
 	Push-Location $repoRoot
 	try {

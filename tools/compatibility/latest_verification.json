@@ -25218,6 +25218,91 @@
         "integrated_fixture_credit": 0,
         "release_blockers_closed": 0,
         "detail": "D 2/2 direct Pascal sessions; DP 2/2 comparisons, 2/2 routes and 435/435 values per run; P runtime suite 2/2 passed after one documented test-reader offset correction; AC002 remains partial; no integrated-fixture or clean-suite credit."
+      },
+      {
+        "id": "2026-12-05-e2-05-oop-shoot-sound-alias-state",
+        "date": "2026-12-05T01:08:07Z",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "routine": "OOP.PAS::OopExecute #SHOOT -> BoardShoot/SoundQueue; ELEMENTS.PAS::ElementObjectTick DataPos alias",
+        "evidence_class": "D+DP",
+        "result": "passed_focused_direct_pascal_production_differential",
+        "acceptance_case_status": "partial",
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_probe_programs": 1,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "differential_exit_code": 0,
+        "unique_cases_matched": 2,
+        "cases_matched": 2,
+        "cases_total": 2,
+        "fields_matched": 26,
+        "fields_total": 26,
+        "cases_matched_per_run": 2,
+        "cases_total_per_run": 2,
+        "fields_matched_per_run": 26,
+        "fields_total_per_run": 26,
+        "cumulative_cases_matched": 4,
+        "cumulative_cases_total": 4,
+        "cumulative_fields_matched": 52,
+        "cumulative_fields_total": 52,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0,
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-05-e2-05-oop-shoot-sound-alias-state.out",
+          "raw_bytes": 61,
+          "raw_sha256": "B24200B3913D71DE15EF7C2B6E1BFF9C3BF5E83182791A1BA45AE09D5E3D1D33",
+          "rows": 2,
+          "state_fields_per_row": 11,
+          "active_queue_bytes_per_success_case": 4,
+          "blocked_case_active_queue_bytes": 0,
+          "repeated_identically_across_focused_runs": true
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue",
+          "tools/runtime-compat/oop_label.c::run_oop_shoot_sound_case"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-oop-shoot.js",
+        "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SoundShootOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "focused_exit_code": 0,
+        "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+        "source_revision": "a55658ffb61640b4be12150d90fe286b3038bdb1",
+        "worktree_changes_included_in_checkpoint": true,
+        "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-shoot-sound-alias-state.md",
+        "toolchain": {
+          "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "22.19.0",
+          "python": "3.13.7",
+          "android_ndk": "not used for this fixture"
+        },
+        "reference_sources": [
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/OOP.PAS",
+            "sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50"
+          },
+          {
+            "path": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS",
+            "sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71"
+          }
+        ],
+        "probe_source_sha256": "88B65580EC7B8D43F779280FE221F8D88646925A679E12CE7CDF5FBB5D2C630D",
+        "production_harness_source_sha256": "19D459F313DE99AF328D6058146BB04B59B21BF7A34D0108BE40F0BFF0C80AAC",
+        "production_comparator_sha256": "A5D910B000D83A4A47A911F88A60F28973916EA0003A34705A827E1F5BA33BDA",
+        "production_wasm_sha256": "D9952F7D04C3C27BEF639BBC4D68A40C712F626C6D5E725A20F37A320876A1C5",
+        "interventions": "Each direct route calls WorldCreate/BoardCreate, constructs one object and the script #SHOOT EAST/#CYCLE 7/#END, sets DataPos to zero, and invokes original OopExecute with Board.Stats[1].DataPos passed by reference. The east tile controls the existing BoardShoot outcome (empty succeeds, solid blocks); sound state is reset. The production probe executes real zoo_oop_execute with the equivalent script and a controlled BoardShoot result, then captures sound queue state. Only output capture and deterministic setup are added; no reference gameplay semantics or expected outputs were edited.",
+        "source_derived_expectations": "OOP.PAS declares OopExecute position as a var parameter and its #SHOOT branch calls SoundQueue only when BoardShoot succeeds; ElementObjectTick passes stat DataPos. These locations motivate the alias under test; compared values come from direct compiled-Pascal output.",
+        "production_only_observations": "The shared runtime compatibility suite passed 2/2 focused invocations. This is P evidence and is not a direct Pascal differential or integrated replay.",
+        "verification_limit": "Only the two existing successful/blocked #SHOOT sound-producer cases. The production shoot result is controlled; this does not verify the full BoardShoot collision matrix, complete OOP command/state matrix, integrated replay fixture, clean verification gate, or acceptance closure.",
+        "acceptance_ids_changed": [],
+        "integrated_fixture_credit": 0,
+        "release_blockers_closed": 0,
+        "detail": "D 2/2 direct Pascal sessions with byte-identical pinned rows; DP 2/2 comparisons, 2/2 cases and 26/26 values per run; shared runtime P suite 2/2; no unexplained mismatches; AC002 remains partial."
       }
 ],
     "e2_09_editor_set_copy": {
