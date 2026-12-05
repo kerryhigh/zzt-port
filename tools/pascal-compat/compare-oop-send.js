@@ -13,6 +13,8 @@ function parseRows() {
     ['X', 5],
     ['D', 4],
     ['Q', 11],
+    ['B', 4],
+    ['I', 4],
   ];
   if (lines.length !== layouts.length) {
     throw new Error(`Expected ${layouts.length} Pascal OOP SEND rows, found ${lines.length}`);
@@ -41,9 +43,9 @@ function readSigned16(bytes, offset) {
   if (result !== 0) throw new Error(`Production OOP SEND capture returned ${result}`);
 
   const pointer = exports.oop_send_capture_output_ptr();
-  const actual = new Uint8Array(exports.memory.buffer, pointer, 56);
+  const actual = new Uint8Array(exports.memory.buffer, pointer, 72);
   let outputIndex = 0;
-  const production = [4, 4, 5, 4, 11].map((count) => {
+  const production = [4, 4, 5, 4, 11, 4, 4].map((count) => {
     const row = [];
     for (let field = 0; field < count; field++) {
       row.push(readSigned16(actual, outputIndex));
@@ -58,6 +60,8 @@ function readSigned16(bytes, offset) {
     [0, 0, 1, 8, 0], // A locked duplicate is skipped; the later name match receives the label.
     [17, -1, 43, 1], // Parsed self-send redirects the aliased cursor and ends the script.
     [5, -1, 34, 0, 0, 1, 8, -1, 9, 30, 0], // Cross-send continues locally; the target starts at its label.
+    [0, 0, 29, 0], // Initial script state before implicit-label dispatch.
+    [17, -1, 29, 0], // An unknown # command successfully falls through to its same-object label.
   ];
 
   for (let row = 0; row < expected.length; row++) {
@@ -65,11 +69,11 @@ function readSigned16(bytes, offset) {
       const p = pascal[row][column];
       const c = production[row][column];
       if (p !== expected[row][column] || c !== p) {
-        throw new Error(`OOP SEND row ${row + 1}, field ${column + 1} differs: Pascal ${p}, production ${c}, expected ${expected[row][column]}`);
+        throw new Error(`OOP SEND row ${row + 1}, field ${column + 1} differs: Pascal ${p}, production ${c}, expected ${expected[row][column]}; row states: ${JSON.stringify({pascal:pascal[row],production:production[row],expected:expected[row]})}`);
       }
     }
   }
-  console.log('Turbo Pascal versus production OOP #SEND: 5 routes and 28 send/cursor/length/lock/cycle fields match.');
+  console.log('Turbo Pascal versus production OOP SEND and implicit-label fallback: 6 routes, 32 final-state fields, and 4 pre-state fields match.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

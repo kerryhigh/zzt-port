@@ -86,5 +86,16 @@ begin
 		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2, ' ', Board.Stats[2].DataPos,
 		' ', Board.Stats[2].P2, ' ', targetStartPosition, ' ', Board.Stats[3].DataPos,
 		' ', Board.Stats[3].Cycle, ' ', Board.Stats[3].DataLen, ' ', Board.Stats[3].P2);
+
+	{ An unknown command can fall through to a same-object label. }
+	FillChar(Board.Stats, SizeOf(Board.Stats), 0);
+	Board.StatCount := 1;
+	senderScript := '#HELLO' + #13 + ':HELLO' + #13 + '#CYCLE 17' + #13 + '#END' + #13;
+	InstallScript(1, senderScript);
+	WriteLn(output, 'B ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2);
+	OopExecute(1, Board.Stats[1].DataPos, 'Implicit label dispatch');
+	WriteLn(output, 'I ', Board.Stats[1].Cycle, ' ', Board.Stats[1].DataPos, ' ',
+		Board.Stats[1].DataLen, ' ', Board.Stats[1].P2);
 	Close(output);
 end.

@@ -1,11 +1,18 @@
-# E2-05 AC002: `#SEND` cursor, length, and lock state
+# E2-05 AC002: OOP send and implicit-label dispatch
 
 **Status:** supplemental evidence; AC002 remains partial.  
-**Evidence classes:** direct compiled Pascal (D), direct differential (DP), shared runtime regressions (P).
+**Evidence classes:** direct compiled Pascal (D), direct differential (DP), production runtime regressions (P).
 
-The existing five-route `OOPSEND.PAS` probe now captures script cursor, data length, and lock state alongside its send result and cycle values. The routes cover positive self-send, negative locked event send, duplicate locked/open named targets, parsed self-send through `OopExecute` with its real `DataPos` passed by reference, and parsed cross-object send followed by target execution. Production uses `zoo_oop_send` and `zoo_oop_execute` directly.
+The existing `OOPSEND.PAS` probe compares six behavior routes:
 
-Two independent focused runs passed. Each run compared all five routes and 28 values with zero unexplained mismatches. The raw compiled-Pascal output was byte-identical between runs: 80 bytes, SHA-256 `7891AD37D66A0C016DA192CE5E46150C34DF89B6E8151DED0DCB1AF9F4108304`. The shared runtime suite passed in both runs (exit code 0).
+1. Positive self-send enters a locked object's own label.
+2. Negative event-send respects that same lock.
+3. Duplicate named targets skip a locked object and reach the later open object.
+4. Parsed self `#SEND` redirects the actual by-reference `DataPos` cursor.
+5. Parsed cross-object `#SEND` leaves the sender running and executes the recipient label.
+6. An unknown `#HELLO` command implicitly sends to the same object's `:HELLO` label, then executes `#CYCLE 17` and `#END`.
+
+The compiled-Pascal output records 32 final route-state values plus four pre-state values for the sixth route. Four independent focused invocations passed all six routes and all 36 captured values, with zero differential mismatches. Each invocation also ran the shared runtime compatibility suite and exited 0. Three preserved direct-Pascal captures repeated byte-for-byte: 106 bytes, SHA-256 `820F7127C0EABA671987D047AD488F68850C7055AEF1E5D1C3D47B9B7F5EEF7A`.
 
 ```text
 S 1 7 17 1
@@ -13,11 +20,25 @@ E 0 0 17 1
 X 0 0 1 8 0
 D 17 -1 43 1
 Q 5 -1 34 0 0 1 8 -1 9 30 0
+B 0 0 29 0
+I 17 -1 29 0
 ```
 
-The exact oracle bytes are preserved in [`2026-12-05-e2-05-oop-send-cursor.out`](2026-12-05-e2-05-oop-send-cursor.out). Turbo Pascal 5.5 `TPC.EXE` SHA-256: `3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909`. DOSBox-X 2022.09.0 executable SHA-256: `B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6`. The production capture was `oop_label.wasm`, SHA-256 `3B724AE5D1DF6FE66517A1B18A4CED0EA6547D457715CA93294CD5FEC54331A2`.
+The exact direct-Pascal bytes are preserved in [`2026-12-05-e2-05-oop-send-cursor.out`](2026-12-05-e2-05-oop-send-cursor.out). The `B` row captures the initial implicit-dispatch state; `I` captures the state after the fallback label, cycle command, and end command. The production capture calls the same `zoo_oop_execute` and `zoo_oop_send` entry points used by the shared engine.
 
-Reference gameplay source was unchanged: `OOP.PAS` SHA-256 `D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50`. Probe setup selects fixed scripts and lock states, silences video output, and captures defined state after the original Pascal call. No expected gameplay values or Pascal semantics were altered.
+The first draft used plain text `GO` instead of an unknown `#` command. Pascal treated that as text output, entered `TextWindowSelect` at `OOP.PAS:843`, and called `InputUpdate`; this fixture supplied no deterministic input tape. That run is excluded, and its apparent state difference is not compatibility evidence. The corrected `#HELLO` fixture reached the intended fallback branch; all four counted Pascal/production runs passed.
+
+Reference gameplay source was not modified. `third_party/reconstruction-of-zzt/SRC/OOP.PAS` remains SHA-256 `D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50`. The production engine source was not modified. Harness artifacts for the successful runs:
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `tools/pascal-compat/OOPSEND.PAS` | 4,131 | `5E5B98CCDDF93BB2A65147EA63D5BCB0BF23ED91F87FD007CBABE8CA74AFD1BF` |
+| `tools/runtime-compat/oop_label.c` | 111,275 | `DEEFBA6456E4D5B373D3652D7FA29C94327DAD91098478766F336D8951153CE5` |
+| `tools/pascal-compat/compare-oop-send.js` | 3,189 | `42587A429AF7D02FAF59416319659E4D2AE2F40F58FC235AC5C3D658A61E41C6` |
+| `tools/pascal-compat/verify.ps1` | 554,853 | `E14672A6F4DA3D7D30019EBED436906EA0C8FC0CAB9C8640175CFD0837327B37` |
+| `build/runtime-compatibility/oop_label.wasm` | 77,494 | `073FAE3DCAF7EB117E68679D290C96976D35C0D08F0172B94233E5BBFBD1996A` |
+
+Toolchain: Borland Turbo Pascal 5.5 (`TPC.EXE` SHA-256 `3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909`, proprietary and not redistributed); DOSBox-X 2022.09.0 (executable SHA-256 `B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6`); Node.js v22.19.0; Python 3.13.7.
 
 Reproduce with:
 
@@ -25,4 +46,4 @@ Reproduce with:
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopSendCursorOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'
 ```
 
-This expands the existing `#SEND` route evidence only. It does not close the full per-command matrix or the remaining compound parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction requirements, and earns no E2-10 fixture or clean-suite credit.
+This supplements existing E2-05-AC002 evidence only. It adds no acceptance ID, closes no acceptance case or release blocker, earns no E2-10 fixture or clean-suite credit, and does not cover the full parser/state matrix, cross-object implicit-label layouts, or compound lock/recursion/termination interactions. E2-05 remains open.
