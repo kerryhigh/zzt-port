@@ -223,6 +223,14 @@ begin
 	ElementDefs[E_BOULDER].TouchProc(11, 10, 0, deltaX, deltaY);
 	PrintCase(15);
 
+	ResetCase(false, false);
+	Board.Tiles[12][10].Element := E_BREAKABLE;
+	Board.Tiles[12][10].Color := ElementDefs[E_BREAKABLE].Color;
+	deltaX := 1;
+	deltaY := 0;
+	ElementDefs[E_BOULDER].TouchProc(11, 10, 0, deltaX, deltaY);
+	PrintCase(16);
+
 	Close(output);
 	WorldUnload;
 	Dispose(IoTmpBuf);
