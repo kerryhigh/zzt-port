@@ -99,11 +99,11 @@ begin
 		EditorSaveProbeWorldSaveCalls);
 	Close(saveOutput);
 
-	{ Exercise the original in-game caller, rather than calling GameWorldSave
-	  directly. ElementPlayerTick and GameWorldSave run unchanged; the staged
-	  prompt hook provides only the deterministic filename. Match the defined
-	  WorldCreate -> BoardCreate setup used by the direct save and production
-	  serializer comparison above. }
+	{ Exercise all three prompt outcomes through the original in-game caller,
+	  rather than calling GameWorldSave directly. ElementPlayerTick and
+	  GameWorldSave run unchanged; the staged hooks provide only controlled
+	  input/prompt results. Each route starts from the same defined world/board
+	  initialization used by the direct-save and production serializer cases. }
 	WorldUnload;
 	WorldCreate;
 	BoardCreate;
@@ -114,36 +114,55 @@ begin
 	World.Info.unk1 := 0;
 	World.Info.Name := 'ORIGINAL';
 	World.Info.IsSave := true;
-	SavedGameFileName := 'OLDNAME';
-	EditorSaveProbeMode := 6;
-	EditorSaveProbePromptCalls := 0;
-	EditorSaveProbeSaveCalls := 0;
-	EditorSaveProbeWorldSaveCalls := 0;
-	EditorSaveProbeInputCalls := 0;
-	GameStateElement := E_PLAYER;
-	JustStarted := false;
-	GamePaused := false;
-	GamePlayExitRequested := false;
-	TickSpeed := 0;
-	TickTimeCounter := 0;
-	SoundTimeCheckCounter := 0;
-	TimerTicks := 0;
-	UseSystemTimeForElapsed := false;
-	SoundEnabled := false;
-	SoundIsPlaying := false;
-	SoundCurrentPriority := -1;
-	SoundBlockQueueing := false;
-	SoundBuffer := '';
-	SoundBufferPos := 1;
-	SoundDurationCounter := 1;
-	SoundDurationMultiplier := 1;
 	Assign(playerTickOutput, 'EDSTICK.OUT');
 	Rewrite(playerTickOutput);
-	GamePlayLoop(false);
-	WriteLn(playerTickOutput, 'PLAYER ', SavedGameFileName, ' ', World.Info.Name, ' ',
-		Ord(World.Info.IsSave), ' ', EditorSaveProbeSaveCalls, ' ',
-		EditorSaveProbeWorldSaveCalls, ' ', World.Info.Health, ' ',
-		Board.Stats[0].X, ' ', Board.Stats[0].Y, ' ', EditorSaveProbeInputCalls,
-		' ', Ord(GamePlayExitRequested));
+	for mode := 6 to 8 do begin
+		if mode > 6 then begin
+			WorldUnload;
+			WorldCreate;
+			BoardCreate;
+			World.BoardCount := 1;
+			World.Info.CurrentBoard := 0;
+			World.BoardLen[1] := 0;
+			World.BoardData[1] := nil;
+			World.Info.unk1 := 0;
+			World.Info.Name := 'ORIGINAL';
+			World.Info.IsSave := true;
+		end;
+		SavedGameFileName := 'OLDNAME';
+		EditorSaveProbeMode := mode;
+		EditorSaveProbePromptCalls := 0;
+		EditorSaveProbeSaveCalls := 0;
+		EditorSaveProbeWorldSaveCalls := 0;
+		EditorSaveProbeInputCalls := 0;
+		GameStateElement := E_PLAYER;
+		JustStarted := false;
+		GamePaused := false;
+		GamePlayExitRequested := false;
+		TickSpeed := 0;
+		TickTimeCounter := 0;
+		SoundTimeCheckCounter := 0;
+		TimerTicks := 0;
+		UseSystemTimeForElapsed := false;
+		SoundEnabled := false;
+		SoundIsPlaying := false;
+		SoundCurrentPriority := -1;
+		SoundBlockQueueing := false;
+		SoundBuffer := '';
+		SoundBufferPos := 1;
+		SoundDurationCounter := 1;
+		SoundDurationMultiplier := 1;
+		GamePlayLoop(false);
+		case mode of
+			6: Write(playerTickOutput, 'PLAYER-ACCEPT ');
+			7: Write(playerTickOutput, 'PLAYER-EMPTY ');
+			8: Write(playerTickOutput, 'PLAYER-CANCEL ');
+		end;
+		WriteLn(playerTickOutput, SavedGameFileName, ' ', World.Info.Name, ' ',
+			Ord(World.Info.IsSave), ' ', EditorSaveProbeSaveCalls, ' ',
+			EditorSaveProbeWorldSaveCalls, ' ', World.Info.Health, ' ',
+			Board.Stats[0].X, ' ', Board.Stats[0].Y, ' ', EditorSaveProbeInputCalls,
+			' ', Ord(GamePlayExitRequested));
+	end;
 	Close(playerTickOutput);
 end.

@@ -1320,7 +1320,7 @@ begin
 	Inc(EditorSaveProbePromptCalls);
 	case EditorSaveProbeMode of
 		1: begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
-		2, 4, 5, 6: begin InputKeyPressed := 'Y'; SidebarPromptYesNo := true; end;
+		2, 4, 5, 6, 7, 8: begin InputKeyPressed := 'Y'; SidebarPromptYesNo := true; end;
 		3: begin InputKeyPressed := KEY_ESCAPE; SidebarPromptYesNo := true; end;
 		else begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
 	end;
@@ -1341,7 +1341,7 @@ begin
 	InputDeltaX := 0;
 	InputDeltaY := 0;
 	InputShiftPressed := false;
-	if EditorSaveProbeMode = 6 then begin
+	if EditorSaveProbeMode in [6, 7, 8] then begin
 		Inc(EditorSaveProbeInputCalls);
 		if EditorSaveProbeInputCalls = 1 then
 			InputKeyPressed := 'S'
@@ -1369,6 +1369,11 @@ begin
 	end else if EditorSaveProbeMode = 6 then begin
 		filename := 'PLYSAVE';
 		InputKeyPressed := #0;
+	end else if EditorSaveProbeMode = 7 then begin
+		filename := '';
+		InputKeyPressed := #0;
+	end else if EditorSaveProbeMode = 8 then begin
+		InputKeyPressed := KEY_ESCAPE;
 	end else
 		InputKeyPressed := KEY_ESCAPE;
 end;
@@ -1447,8 +1452,18 @@ end;
                 throw "Original GamePlayLoop in-game S-key path did not produce its deterministic PLYSAVE.SAV output. See $saveStageRoot\EDSAVE.LOG."
             }
             $playerTickText = [IO.File]::ReadAllText($playerTickOutputPath) -replace "`r`n", "`n"
-            if ($playerTickText -cne "PLAYER PLYSAVE ORIGINAL 1 1 1 100 30 12 2 1`n") {
+            $expectedPlayerTickText = @(
+                'PLAYER-ACCEPT PLYSAVE ORIGINAL 1 1 1 100 30 12 2 1',
+                'PLAYER-EMPTY OLDNAME ORIGINAL 1 1 0 100 30 12 2 1',
+                'PLAYER-CANCEL OLDNAME ORIGINAL 1 1 0 100 30 12 2 1'
+            ) -join "`n"
+            $expectedPlayerTickText += "`n"
+            if ($playerTickText -cne $expectedPlayerTickText) {
                 throw "Unexpected original GamePlayLoop in-game S-key route output: $playerTickText"
+            }
+            if ((Test-Path -LiteralPath (Join-Path $saveStageRoot 'OLDNAME.SAV')) -or
+                (Test-Path -LiteralPath (Join-Path $saveStageRoot '.SAV'))) {
+                throw 'Original GamePlayLoop in-game S-key path created a save for an empty or cancelled filename.'
             }
             $saveGameRows = [IO.File]::ReadAllLines($saveGameOutputPath)
             $expectedSaveGameRows = @(
