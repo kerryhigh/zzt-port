@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-05 — `OopExecute unknown-counter nil route (OOP.PAS:677)`; The OOP.PAS:677 unknown-counter nil route matches direct compiled Pascal and the shared production engine in two focused runs: both GIVE MYSTERY and TAKE MYSTERY preserve all six counters, skip same-line #CYCLE 77, reach following #CYCLE 5, and match all 20/20 captured fields per run. The 58-byte raw Pascal output repeats byte-for-byte (SHA-256 A1AF48CFEB82DB0BC5217CB52A7E0890E630CED7515BE47DD404454875BDFF6D); both shared-runtime regression runs exited 0. E2-05-AC002 remains partial; no new acceptance ID, E2-10 fixture credit, clean-suite credit, or blocker closure; source `36932c0e21ad3219af8dabe722facefe8e8747ed plus recorded worktree changes`; published [commit `b2dff930c9a6acf781ef1cf2c76516b99827e54c`](https://github.com/kerryhigh/zzt-port/commit/b2dff930c9a6acf781ef1cf2c76516b99827e54c); [evidence](tools/compatibility/evidence/2026-12-05-e2-05-oop-unknown-counter.md)  
+**Most recent focused engine verification:** 2026-12-05 — `OopExecute conditional dispatch (#IF) and nested #SEND (OOP.PAS:641, 729-732) (focused D+DP+P)`; source `36932c0e21ad3219af8dabe722facefe8e8747ed plus recorded worktree changes`; published [commit `ef5f6e1fccc62ac2f632a72ba92386dbf2b09c9a`](https://github.com/kerryhigh/zzt-port/commit/ef5f6e1fccc62ac2f632a72ba92386dbf2b09c9a); [evidence](tools/compatibility/evidence/2026-12-05-e2-05-oop-if-send-interaction.md)  
 **Last full regression-suite run:** 2026-12-04 — source `0d7a61b99b62e4de0f59b292298e9726ba446519` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-3` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -502,9 +502,9 @@ Total unclassified source inventory entries: **723**; explicitly excluded: **104
 
 ### Current development attempt
 
-- Focused E2-05 case `2026-12-05-e2-05-oop-unknown-counter`: 2/2 selected route; 20/20 fields matched. Direct Pascal sessions: 2/2; differential invocations: 2/2; runtime-suite executions: 2/2; unexplained mismatches: 0.
-- Source `36932c0e21ad3219af8dabe722facefe8e8747ed` (tree `e460c9bc9c44c36dd045052cd83e9dc0af1d5ec6`); published source checkpoint [`b2dff930c9a6acf781ef1cf2c76516b99827e54c`](https://github.com/kerryhigh/zzt-port/commit/b2dff930c9a6acf781ef1cf2c76516b99827e54c). This supplemental route does not alter clean-suite totals or close an acceptance case.
-- Evidence: [`tools/compatibility/evidence/2026-12-05-e2-05-oop-unknown-counter.md`](tools/compatibility/evidence/2026-12-05-e2-05-oop-unknown-counter.md).
+- Focused E2-05 case `2026-12-05-e2-05-oop-if-send-interaction`: 2/2 selected route; 40/40 fields matched. Direct Pascal sessions: 2/2; differential invocations: 2/2; runtime-suite executions: 2/2; unexplained mismatches: 0.
+- Source `36932c0e21ad3219af8dabe722facefe8e8747ed` (tree `e460c9bc9c44c36dd045052cd83e9dc0af1d5ec6`); published source checkpoint [`ef5f6e1fccc62ac2f632a72ba92386dbf2b09c9a`](https://github.com/kerryhigh/zzt-port/commit/ef5f6e1fccc62ac2f632a72ba92386dbf2b09c9a). This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Evidence: [`tools/compatibility/evidence/2026-12-05-e2-05-oop-if-send-interaction.md`](tools/compatibility/evidence/2026-12-05-e2-05-oop-if-send-interaction.md).
 
 ### E2-04 focused callback refresh
 

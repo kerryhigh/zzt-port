@@ -712,7 +712,7 @@ def main() -> None:
     focused_run_date = str(latest_focused_run.get("date", ""))[:10]
     # The append-ordered differential list records order within a day. The
     # broader attempt summary wins only when it is from a later calendar day.
-    if engine_attempt and engine_attempt_date > focused_run_date:
+    if engine_attempt and engine_attempt_date and engine_attempt_date >= focused_run_date:
         evidence_classes = engine_attempt.get("evidence_class", "D+DP")
         latest_focused_run = dict(engine_attempt)
         latest_focused_run["routine"] = f"{engine_attempt.get('routine', 'engine behavior')} (focused {evidence_classes})"
