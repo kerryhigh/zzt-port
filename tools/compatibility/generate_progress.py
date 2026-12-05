@@ -342,14 +342,14 @@ def main() -> None:
             "source_revision": monitor_tick_run.get("source_revision"),
         }
     sav_header_prefix_run = runner.get("sav_header_prefix_differential", {})
-    if sav_header_prefix_run and sav_header_prefix_run.get("date", "") >= latest_focused_run.get("date", ""):
+    if sav_header_prefix_run and sav_header_prefix_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": sav_header_prefix_run.get("date"),
             "routine": ".SAV fixed-header strict-prefix WorldLoad differential",
             "source_revision": sav_header_prefix_run.get("source_revision"),
         }
     sav_body_boundary_run = runner.get("sav_body_boundary_differential", {})
-    if sav_body_boundary_run and sav_body_boundary_run.get("date", "") >= latest_focused_run.get("date", ""):
+    if sav_body_boundary_run and sav_body_boundary_run.get("date", "") > latest_focused_run.get("date", ""):
         latest_focused_run = {
             "date": sav_body_boundary_run.get("date"),
             "routine": ".SAV body-boundary WorldLoad direct-Pascal differential",
@@ -364,7 +364,7 @@ def main() -> None:
                 item.get("prefix_range", {}).get("last_bytes", -1),
             ),
         )
-        if latest_body_prefix_shard.get("date", "") >= latest_focused_run.get("date", ""):
+        if latest_body_prefix_shard.get("date", "") > latest_focused_run.get("date", ""):
             prefix_range = latest_body_prefix_shard.get("prefix_range", {})
             latest_focused_run = {
                 "date": latest_body_prefix_shard.get("date"),
@@ -383,7 +383,7 @@ def main() -> None:
                 item.get("prefix_range", {}).get("last_bytes", -1),
             ),
         )
-        if latest_zzt_prefix_shard.get("date", "") >= latest_focused_run.get("date", ""):
+        if latest_zzt_prefix_shard.get("date", "") > latest_focused_run.get("date", ""):
             prefix_range = latest_zzt_prefix_shard.get("prefix_range", {})
             latest_focused_run = {
                 "date": latest_zzt_prefix_shard.get("date"),
@@ -710,9 +710,9 @@ def main() -> None:
     engine_attempt = runner.get("latest_focused_engine_attempt", {})
     engine_attempt_date = str(engine_attempt.get("date", ""))[:10]
     focused_run_date = str(latest_focused_run.get("date", ""))[:10]
-    # This explicit attempt record is authoritative when a focused run and the
-    # append-ordered summary list share a date; it carries the newest test/tree metadata.
-    if engine_attempt and engine_attempt_date >= focused_run_date:
+    # The append-ordered differential list records order within a day. The
+    # broader attempt summary wins only when it is from a later calendar day.
+    if engine_attempt and engine_attempt_date > focused_run_date:
         evidence_classes = engine_attempt.get("evidence_class", "D+DP")
         latest_focused_run = dict(engine_attempt)
         latest_focused_run["routine"] = f"{engine_attempt.get('routine', 'engine behavior')} (focused {evidence_classes})"
@@ -821,7 +821,7 @@ def main() -> None:
         }
 
     e2_03_player_save_action = runner.get("e2_03_player_save_action_runtime", {})
-    if e2_03_player_save_action and e2_03_player_save_action.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if e2_03_player_save_action and e2_03_player_save_action.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": e2_03_player_save_action.get("date"),
             "routine": "Integrated PlayerTick S-key → shared InputUpdate → UI save route (focused P)",
@@ -838,7 +838,7 @@ def main() -> None:
         }
 
     e2_03_keyboard_save_tape = runner.get("e2_03_keyboard_save_tape_differential", {})
-    if e2_03_keyboard_save_tape and e2_03_keyboard_save_tape.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
+    if e2_03_keyboard_save_tape and e2_03_keyboard_save_tape.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": e2_03_keyboard_save_tape.get("date"),
             "routine": "GamePlayLoop S-key → original PromptString accepted/empty/Escape tapes → .SAV (focused D/DP/P)",

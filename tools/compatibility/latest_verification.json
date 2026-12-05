@@ -25933,7 +25933,17 @@
           "python": "3.13.7"
         },
         "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-draw-star-bomb-differential.md",
-        "result": "Direct compiled-Pascal output and production differential match; focused production runtime suite exits 0. AC003 remains partial and no blocker/fixture/clean-suite credit is added."
+        "result": "Direct compiled-Pascal output and production differential match; focused production runtime suite exits 0. AC003 remains partial and no blocker/fixture/clean-suite credit is added.",
+        "source_tree_sha": "b72f25c40400a3232184cf43be48d5c3dfe7edf0",
+        "published_source_commit": "52fe4502dfefa3a370ec1f5e209530f575750022",
+        "published_source_tree_sha": "b72f25c40400a3232184cf43be48d5c3dfe7edf0",
+        "published_source_parent": "2e31a27a3c1f950bee92e3af417a83d1b84958ee",
+        "published_revision": "52fe4502dfefa3a370ec1f5e209530f575750022",
+        "publication_method": "Connected GitHub integration SHA-checked all 13 changed blobs, confirmed the exact local tree, created a mapped-parent commit, advanced main with expected_sha and force=false, and fetched the published commit, evidence, inventory, report, and raw Pascal output back.",
+        "oracle_git_blob_sha": "a73c31b31a8d02e431e850484963e36274e7b3c7",
+        "oracle_git_blob_bytes": 86,
+        "cell_oracle_git_blob_sha": "fa2803e0636f932dc2510778b9a1d972ce174a1c",
+        "cell_oracle_git_blob_bytes": 3149
       }
     ],
     "e2_09_editor_set_copy": {
@@ -27239,7 +27249,11 @@
         "release_blocker_closed": false,
         "source_revision": "5d612f17d49ff88bb9e171d1e45a4dcd6e197cda",
         "worktree_changes_included_in_checkpoint": true,
-        "summary": "Added a source-exception differential for DrawPlayerSurroundings bomb damage: direct Pascal and the shared production engine match the Star route in 30/30 state fields and 249/249 ordered cell writes (996/996 fields), including Random(7), stat shift, Breakable restoration, and logical sound queue. The old destructible-only path failed 19/30 state fields and emitted 247 writes while its runtime suite still passed; this exposed the missing Star exception. Focused runtime suite passed. E2-04-AC003 stays partial; no new acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure."
+        "summary": "Added a source-exception differential for DrawPlayerSurroundings bomb damage: direct Pascal and the shared production engine match the Star route in 30/30 state fields and 249/249 ordered cell writes (996/996 fields), including Random(7), stat shift, Breakable restoration, and logical sound queue. The old destructible-only path failed 19/30 state fields and emitted 247 writes while its runtime suite still passed; this exposed the missing Star exception. Focused runtime suite passed. E2-04-AC003 stays partial; no new acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure. Local source commit f786dced8917c17719bb720be075f9e45f8bdc41 (tree b72f25c40400a3232184cf43be48d5c3dfe7edf0) is published as [GitHub commit](https://github.com/kerryhigh/zzt-port/commit/52fe4502dfefa3a370ec1f5e209530f575750022) with mapped parent 2e31a27a3c1f950bee92e3af417a83d1b84958ee.",
+        "source_tree_sha": "b72f25c40400a3232184cf43be48d5c3dfe7edf0",
+        "published_source_commit": "52fe4502dfefa3a370ec1f5e209530f575750022",
+        "published_source_tree_sha": "b72f25c40400a3232184cf43be48d5c3dfe7edf0",
+        "published_source_parent": "2e31a27a3c1f950bee92e3af417a83d1b84958ee"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -32837,6 +32851,15 @@
         "local_parent": "9246f465b5d4e9c5f344471a64781a72cd976de9",
         "published_parent": "123f3329419dfa62e049ce4d65455f142c7e5fd3",
         "verification": "Connected GitHub integration confirmed all five changed blob SHAs and the exact local tree, fetched the published commit and pinned oracle blob, then advanced main with the expected parent and no force."
+      },
+      {
+        "local_commit": "f786dced8917c17719bb720be075f9e45f8bdc41",
+        "local_tree_sha": "b72f25c40400a3232184cf43be48d5c3dfe7edf0",
+        "published_commit": "52fe4502dfefa3a370ec1f5e209530f575750022",
+        "published_tree_sha": "b72f25c40400a3232184cf43be48d5c3dfe7edf0",
+        "local_parent": "5d612f17d49ff88bb9e171d1e45a4dcd6e197cda",
+        "published_parent": "2e31a27a3c1f950bee92e3af417a83d1b84958ee",
+        "verification": "GitHub integration SHA-checked all 13 changed blobs, confirmed the exact local tree, fetched the published commit and its evidence/inventory/report/raw oracle files, and advanced main with expected parent and force=false."
       }
     ],
     "acceptance_inventory_adjudications": [
