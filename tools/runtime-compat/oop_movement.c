@@ -1105,7 +1105,7 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	} else {
 		strncpy(state.world.info.name, "ORIGINAL", sizeof(state.world.info.name) - 1);
 	}
-	strncpy(state.saved_game_filename, "SAVED", sizeof(state.saved_game_filename) - 1);
+	strncpy(state.saved_game_filename, edit ? "OLDNAME" : "SAVED", sizeof(state.saved_game_filename) - 1);
 	if (!edit) {
 		state.board.stat_count = 0;
 		state.board.stats[0].x = 10;
@@ -1194,7 +1194,7 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 		|| (expected_saves && (integrated_player_save_byte_count <= 514
 			|| strcmp(integrated_player_save_filename, edit ? "PLS.SAV" : "PLY.SAV") != 0
 			|| strcmp(state.saved_game_filename, expected_save_name) != 0))
-		|| (!expected_name && strcmp(state.saved_game_filename, "SAVED") != 0)
+		|| (!expected_name && strcmp(state.saved_game_filename, edit ? "OLDNAME" : "SAVED") != 0)
 		|| strcmp(state.world.info.name, "ORIGINAL") != 0
 		|| state.current_stat_tick != 0 || state.current_tick != 3 || state.world.info.torch_ticks != 0
 		|| state.input.key_pressed != 0 || state.input.key_buffer_count != 0
@@ -1207,9 +1207,9 @@ int32_t run_integrated_player_save_action_checks(void) {
 	memset(integrated_player_save_action_output, 0, sizeof(integrated_player_save_action_output));
 	result = integrated_player_save_case(0, false, false, false);
 	if (result != 0) return result;
-	result = integrated_player_save_case(1, false, true, false);
+	result = integrated_player_save_case(1, false, true, true);
 	if (result != 0) return result;
-	result = integrated_player_save_case(2, true, false, false);
+	result = integrated_player_save_case(2, true, false, true);
 	if (result != 0) return result;
 	result = integrated_player_save_case(3, false, false, true);
 	if (result != 0) return result;

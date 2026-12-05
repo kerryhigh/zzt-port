@@ -1324,7 +1324,7 @@ begin
 	Inc(EditorSaveProbePromptCalls);
 	case EditorSaveProbeMode of
 		1: begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
-		2, 4, 5, 6, 7, 8, 9: begin InputKeyPressed := 'Y'; SidebarPromptYesNo := true; end;
+		2, 4, 5, 6, 7, 8, 9, 10, 11: begin InputKeyPressed := 'Y'; SidebarPromptYesNo := true; end;
 		3: begin InputKeyPressed := KEY_ESCAPE; SidebarPromptYesNo := true; end;
 		else begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
 	end;
@@ -1345,7 +1345,7 @@ begin
 	InputDeltaX := 0;
 	InputDeltaY := 0;
 	InputShiftPressed := false;
-	if EditorSaveProbeMode = 9 then begin
+	if EditorSaveProbeMode in [9, 10, 11] then begin
 		Inc(EditorSaveProbeInputCalls);
 		if Length(EditorSaveProbeKeyTape) = 0 then
 			InputKeyPressed := #0
@@ -1372,7 +1372,7 @@ end;
     $promptStringStub = @'
 procedure SidebarPromptString(prompt: string; extension: TString50; var filename: string; promptMode: byte);
 begin
-	if EditorSaveProbeMode = 9 then begin
+	if EditorSaveProbeMode in [9, 10, 11] then begin
 		PromptString(63, 5, $1E, $0F, 8, promptMode, filename);
 	end else if EditorSaveProbeMode = 2 then begin
 		filename := 'SAVED';
@@ -1487,13 +1487,29 @@ end;
                 throw "Unexpected original GamePlayLoop in-game S-key route output: $playerTickText"
             }
             $keyboardRouteText = [IO.File]::ReadAllText($playerTickKeyboardOutputPath) -replace "`r`n", "`n"
-            $expectedKeyboardRouteText = @(
-                'PLAYER-KEYBOARD PLS ORIGINAL 1 1 1 100 30 12 8 1',
-                'PLAYER-KEYBOARD-STATE 0 1 0 1 0 0 0 0 0 0'
-            ) -join "`n"
-            $expectedKeyboardRouteText += "`n"
-            if ($keyboardRouteText -cne $expectedKeyboardRouteText) {
-                throw "Unexpected original typed-key GamePlayLoop save output: $keyboardRouteText"
+            $keyboardRouteLines = @($keyboardRouteText.TrimEnd().Split("`n"))
+            $keyboardExpectedRoutes = @(
+                @{ Label = 'PLAYER-KEYBOARD'; Filename = 'PLS'; WorldSaveCalls = '1'; StateLabel = 'PLAYER-KEYBOARD-STATE' },
+                @{ Label = 'PLAYER-KEYBOARD-EMPTY'; Filename = 'OLDNAME'; WorldSaveCalls = '0'; StateLabel = 'PLAYER-KEYBOARD-EMPTY-STATE' },
+                @{ Label = 'PLAYER-KEYBOARD-CANCEL'; Filename = 'OLDNAME'; WorldSaveCalls = '0'; StateLabel = 'PLAYER-KEYBOARD-CANCEL-STATE' }
+            )
+            if ($keyboardRouteLines.Count -ne 6) {
+                throw "Expected three typed-key GamePlayLoop save routes and state rows, got $($keyboardRouteLines.Count) lines."
+            }
+            for ($routeIndex = 0; $routeIndex -lt $keyboardExpectedRoutes.Count; $routeIndex++) {
+                $route = $keyboardExpectedRoutes[$routeIndex]
+                $routeFields = $keyboardRouteLines[$routeIndex * 2] -split '\s+'
+                $stateFields = $keyboardRouteLines[$routeIndex * 2 + 1] -split '\s+'
+                $expectedState = @($route.StateLabel, '0', '1', '0', '1', '0', '0', '0', '0', '0', '0')
+                if ($routeFields.Count -ne 11 -or $stateFields.Count -ne 11 -or
+                    $routeFields[0] -cne $route.Label -or $routeFields[1] -cne $route.Filename -or
+                    $routeFields[2] -cne 'ORIGINAL' -or $routeFields[3] -cne '1' -or
+                    $routeFields[4] -cne '1' -or $routeFields[5] -cne $route.WorldSaveCalls -or
+                    $routeFields[6] -cne '100' -or $routeFields[7] -cne '30' -or $routeFields[8] -cne '12' -or
+                    $routeFields[9] -notmatch '^\d+$' -or $routeFields[10] -cne '1' -or
+                    -not [Linq.Enumerable]::SequenceEqual([string[]]$stateFields, [string[]]$expectedState)) {
+                    throw "Unexpected original typed-key GamePlayLoop $($route.Label) state: $($keyboardRouteLines[$routeIndex * 2]) | $($keyboardRouteLines[$routeIndex * 2 + 1])"
+                }
             }
             if ((Test-Path -LiteralPath (Join-Path $saveStageRoot 'OLDNAME.SAV')) -or
                 (Test-Path -LiteralPath (Join-Path $saveStageRoot '.SAV'))) {

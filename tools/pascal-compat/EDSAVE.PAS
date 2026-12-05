@@ -216,5 +216,66 @@ begin
 		Board.Stats[0].Cycle, ' ', World.Info.Score, ' ', World.Info.Ammo, ' ',
 		World.Info.Gems, ' ', World.Info.Torches, ' ', World.Info.TorchTicks, ' ',
 		World.Info.EnergizerTicks);
+
+	{ Repeat the same real GamePlayLoop route with an accepted empty name and
+	  Escape. Only input bytes and output capture are controlled by the staged
+	  verifier; PlayerTick, GameWorldSave, and PromptString remain original. }
+	for mode := 10 to 11 do begin
+		World.Info.Name := 'ABCDEFGHIJKLMNOPQRST';
+		WorldUnload;
+		WorldCreate;
+		BoardCreate;
+		World.BoardCount := 1;
+		World.Info.CurrentBoard := 0;
+		World.BoardLen[1] := 0;
+		World.BoardData[1] := nil;
+		World.Info.unk1 := 0;
+		World.Info.Name := 'ORIGINAL';
+		World.Info.IsSave := true;
+		SavedGameFileName := 'OLDNAME';
+		EditorSaveProbeMode := mode;
+		if mode = 10 then
+			EditorSaveProbeKeyTape := 'S' + #8 + #8 + #8 + #8 + #8 + #8 + #8 + #8 + KEY_ENTER + 'Q'
+		else
+			EditorSaveProbeKeyTape := 'S' + KEY_ESCAPE + 'Q';
+		EditorSaveProbeSaveCalls := 0;
+		EditorSaveProbeWorldSaveCalls := 0;
+		EditorSaveProbeInputCalls := 0;
+		GameStateElement := E_PLAYER;
+		JustStarted := false;
+		GamePaused := false;
+		GamePlayExitRequested := false;
+		TickSpeed := 0;
+		TickTimeCounter := 0;
+		SoundTimeCheckCounter := 0;
+		TimerTicks := 0;
+		UseSystemTimeForElapsed := false;
+		SoundEnabled := false;
+		SoundIsPlaying := false;
+		SoundCurrentPriority := -1;
+		SoundBlockQueueing := false;
+		SoundBuffer := '';
+		SoundBufferPos := 1;
+		SoundDurationCounter := 1;
+		SoundDurationMultiplier := 1;
+		GamePlayLoop(false);
+		if mode = 10 then
+			Write(keyboardOutput, 'PLAYER-KEYBOARD-EMPTY ')
+		else
+			Write(keyboardOutput, 'PLAYER-KEYBOARD-CANCEL ');
+		WriteLn(keyboardOutput, SavedGameFileName, ' ', World.Info.Name, ' ',
+			Ord(World.Info.IsSave), ' ', EditorSaveProbeSaveCalls, ' ',
+			EditorSaveProbeWorldSaveCalls, ' ', World.Info.Health, ' ',
+			Board.Stats[0].X, ' ', Board.Stats[0].Y, ' ', EditorSaveProbeInputCalls,
+			' ', Ord(GamePlayExitRequested));
+		if mode = 10 then
+			Write(keyboardOutput, 'PLAYER-KEYBOARD-EMPTY-STATE ')
+		else
+			Write(keyboardOutput, 'PLAYER-KEYBOARD-CANCEL-STATE ');
+		WriteLn(keyboardOutput, World.Info.CurrentBoard, ' ', World.BoardCount, ' ',
+			Ord(GamePaused), ' ', Board.Stats[0].Cycle, ' ', World.Info.Score, ' ',
+			World.Info.Ammo, ' ', World.Info.Gems, ' ', World.Info.Torches, ' ',
+			World.Info.TorchTicks, ' ', World.Info.EnergizerTicks);
+	end;
 	Close(keyboardOutput);
 end.

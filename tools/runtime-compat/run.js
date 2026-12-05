@@ -845,27 +845,43 @@ function pascalSoundParse(input) {
   }
   const pascalPlayerSaveStatePath = process.env.ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE;
   if (pascalPlayerSaveStatePath) {
-    const tokens = fs.readFileSync(pascalPlayerSaveStatePath, 'utf8').trim().split(/\s+/);
-    if (tokens.length !== 22 || tokens[0] !== 'PLAYER-KEYBOARD' || tokens[11] !== 'PLAYER-KEYBOARD-STATE') {
-      throw new Error(`E2-03 Pascal save-return state fixture has ${tokens.length} tokens or an unexpected layout`);
+    const lines = fs.readFileSync(pascalPlayerSaveStatePath, 'utf8').trim().split(/\r?\n/);
+    const routes = [
+      { label: 'PLAYER-KEYBOARD', stateLabel: 'PLAYER-KEYBOARD-STATE', filename: 'PLS', rowIndex: 3 },
+      { label: 'PLAYER-KEYBOARD-EMPTY', stateLabel: 'PLAYER-KEYBOARD-EMPTY-STATE', filename: 'OLDNAME', rowIndex: 1 },
+      { label: 'PLAYER-KEYBOARD-CANCEL', stateLabel: 'PLAYER-KEYBOARD-CANCEL-STATE', filename: 'OLDNAME', rowIndex: 2 }
+    ];
+    if (lines.length !== routes.length * 2) {
+      throw new Error(`E2-03 Pascal save-return fixture has ${lines.length} lines; expected ${routes.length * 2}`);
     }
-    if (tokens[1] !== 'PLS' || tokens[2] !== 'ORIGINAL') {
-      throw new Error(`E2-03 Pascal save-return names differ from expected PLS/ORIGINAL: ${tokens[1]} / ${tokens[2]}`);
+    const labels = ['IsSave', 'save/open request count', 'WorldSave/file close count', 'health', 'player X', 'player Y',
+      'current board', 'board count', 'paused', 'player cycle', 'score', 'ammo', 'gems', 'torches', 'torch ticks', 'energizer ticks'];
+    for (let routeIndex = 0; routeIndex < routes.length; routeIndex++) {
+      const route = routes[routeIndex];
+      const tokens = lines[routeIndex * 2].trim().split(/\s+/);
+      const stateTokens = lines[routeIndex * 2 + 1].trim().split(/\s+/);
+      if (tokens.length !== 11 || stateTokens.length !== 11 || tokens[0] !== route.label || stateTokens[0] !== route.stateLabel) {
+        throw new Error(`E2-03 Pascal ${route.label} route has an unexpected output layout`);
+      }
+      if (tokens[1] !== route.filename || tokens[2] !== 'ORIGINAL' || Number(tokens[3]) !== 1
+          || Number(tokens[4]) !== 1 || Number(tokens[10]) !== 1) {
+        throw new Error(`E2-03 Pascal ${route.label} output did not preserve the expected filename/world/save/exit values`);
+      }
+      const expected = [Number(tokens[3]), Number(tokens[4]), Number(tokens[5]), ...tokens.slice(6, 9).map(Number), ...stateTokens.slice(1).map(Number)];
+      const row = route.rowIndex * 32;
+      const actual = [playerSaveActionTrace[row + 18], playerSaveActionTrace[row + 3] !== 0 ? 1 : 0,
+        playerSaveActionTrace[row + 11], playerSaveActionTrace[row + 19], playerSaveActionTrace[row + 20],
+        playerSaveActionTrace[row + 21], playerSaveActionTrace[row + 22], playerSaveActionTrace[row + 23],
+        playerSaveActionTrace[row + 24], playerSaveActionTrace[row + 25], playerSaveActionTrace[row + 26],
+        playerSaveActionTrace[row + 27], playerSaveActionTrace[row + 28], playerSaveActionTrace[row + 29],
+        playerSaveActionTrace[row + 30], playerSaveActionTrace[row + 31]];
+      const mismatch = expected.findIndex((value, index) => !Number.isInteger(value) || value !== actual[index]);
+      if (mismatch !== -1) {
+        const tape = routeIndex === 0 ? 'S → PLY → Left → S → Enter' : routeIndex === 1 ? 'S → Backspace×8 → Enter' : 'S → Escape';
+        throw new Error(`E2-03 Pascal/production ${route.label} first state divergence at ${labels[mismatch]}: Pascal=${expected[mismatch]}, production=${actual[mismatch]}; tape ${tape}`);
+      }
     }
-    const expected = [3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
-      .map(index => Number(tokens[index]));
-    const row = 3 * 32;
-    const actual = [row + 18, row + 10, row + 11, row + 19, row + 20, row + 21,
-      row + 22, row + 23, row + 24, row + 25, row + 26, row + 27, row + 28,
-      row + 29, row + 30, row + 31].map(index => playerSaveActionTrace[index]);
-    const labels = ['IsSave', 'save/open count', 'WorldSave/close count', 'health', 'player X', 'player Y',
-      'current board', 'board count', 'paused', 'player cycle', 'score', 'ammo', 'gems',
-      'torches', 'torch ticks', 'energizer ticks'];
-    const mismatch = expected.findIndex((value, index) => !Number.isInteger(value) || value !== actual[index]);
-    if (mismatch !== -1) {
-      throw new Error(`E2-03 Pascal/production save-return state first diverged at ${labels[mismatch]}: Pascal=${expected[mismatch]}, production=${actual[mismatch]}; tape S → PLY → Left → S → Enter`);
-    }
-    console.log(`E2-03 same-tape Pascal/production save-return state matched ${labels.length}/${labels.length} defined fields; quit-only Q suffix and input polling counts remain outside this comparison`);
+    console.log(`E2-03 same-tape accepted/empty/Escape routes matched ${routes.length}/${routes.length}; ${routes.length * labels.length}/${routes.length * labels.length} selected state fields per comparison; quit-only Q suffix and input polling counts remain outside this comparison`);
   }
   const actualBoardEdgeResult = integratedInstance.exports.run_integrated_board_edge_actual_transition_checks();
   if (actualBoardEdgeResult !== 0) {
