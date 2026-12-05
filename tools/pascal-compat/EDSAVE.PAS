@@ -101,10 +101,16 @@ begin
 
 	{ Exercise the original in-game caller, rather than calling GameWorldSave
 	  directly. ElementPlayerTick and GameWorldSave run unchanged; the staged
-	  prompt hook provides only the deterministic filename. }
+	  prompt hook provides only the deterministic filename. Match the defined
+	  WorldCreate -> BoardCreate setup used by the direct save and production
+	  serializer comparison above. }
 	WorldUnload;
 	WorldCreate;
+	BoardCreate;
 	World.BoardCount := 1;
+	World.Info.CurrentBoard := 0;
+	World.BoardLen[1] := 0;
+	World.BoardData[1] := nil;
 	World.Info.unk1 := 0;
 	World.Info.Name := 'ORIGINAL';
 	World.Info.IsSave := true;

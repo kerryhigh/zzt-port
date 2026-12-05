@@ -27132,17 +27132,14 @@
         "acceptance_case_status": "partial",
         "evidence": "tools/compatibility/evidence/2026-12-05-e2-03-player-loop-sav-route.md",
         "direct_pascal_sessions_added": 2,
-        "direct_differential_comparisons_added": 0,
+        "direct_differential_comparisons_added": 1,
         "runtime_suite_runs_added": 1,
         "integrated_fixture_credit_added": 0,
         "release_blocker_closed": false,
-        "summary": "Added a direct compiled-Pascal in-game save route through GamePlayLoop(false), ElementPlayerTick S, GameWorldSave, and WorldSave. Two fresh sessions repeated the same 835-byte SAV and state output; the shared runtime suite passed. This route has no production differential. Toolchain: Turbo Pascal 5.5/DOSBox-X 2022.09.0. Local source f39f31bfe5abacafa1e854e0a0f02f877b62578f (tree 63607f8f7f16c08987e12504262206d35b290b21) is published as [GitHub commit](https://github.com/kerryhigh/zzt-port/commit/cc2bdbddccba533f00603a9b1be123fb094c61a0) with matching tree and mapped parent 415f5c9e068c446c2891448549cff780978cf913. AC001/AC004 remain partial; no acceptance, integrated-fixture, or clean-suite credit.",
-        "source_revision": "f39f31bfe5abacafa1e854e0a0f02f877b62578f",
+        "summary": "Corrected the Pascal player-loop save probe to use the same WorldCreate -> BoardCreate setup as its paired fixture. Two fresh sessions repeat the route and 835-byte SAV; the exact GamePlayLoop-produced file matches production zoo_world_save 835/835. This is DP for serialized bytes only; production game-loop input dispatch and state checkpoints remain un-compared. Runtime and serializer suites pass. AC001/AC004 remain partial; no acceptance or integrated-fixture credit.",
+        "source_revision": "33987f289c6f58bffb7f04559ecfda9274a9228e",
         "source_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
-        "published_source_commit": "cc2bdbddccba533f00603a9b1be123fb094c61a0",
-        "published_source_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
-        "published_source_parent": "415f5c9e068c446c2891448549cff780978cf913",
-        "publication_method": "@GitHub integration, exact tree, fast-forward main update"
+        "serializer_suite_runs_added": 1
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -35031,24 +35028,24 @@
         "E2-03-AC004"
       ],
       "routine": "GAME.PAS::GamePlayLoop(false) -> ELEMENTS.PAS::ElementPlayerTick S branch -> GameWorldSave -> WorldSave",
-      "evidence_class": "D",
-      "result": "passed_direct_compiled_pascal_repeatability_only",
+      "evidence_class": "D+DP",
+      "result": "passed_direct_pascal_repeatability_and_production_serialized_byte_differential",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_probe_programs": 1,
       "direct_pascal_routes_added": 1,
       "direct_pascal_output_repeated_identically": true,
-      "direct_differential_comparisons": 0,
-      "differential_comparisons_passed": 0,
-      "production_differential": "not_run_for_this_route",
+      "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
+      "production_differential": "The exact direct GamePlayLoop-produced .SAV was compared 835/835 bytes with production zoo_world_save. This is a serializer-byte DP only; production GamePlayLoop input dispatch and per-tick state were not compared.",
       "pinned_oracle_output": "tools/pascal-compat/oracle-outputs/EDSTICK.OUT",
       "state_output_bytes": 45,
       "state_output_sha256": "5182B839980836955A79DBFD130DA17AB208947442CDF524D854D785E8E44A66",
       "state_output": "PLAYER PLYSAVE ORIGINAL 1 1 1 100 30 12 2 1",
       "pinned_save_output": "tools/pascal-compat/oracle-outputs/EDSTICK.SAV",
       "serialized_bytes": 835,
-      "serialized_sha256": "C7172ED0F7D2EBB12254EA570B284F0CCE63B297F1441247DFB0ADF10ACCF583",
+      "serialized_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
       "runtime_suite_runs": 1,
       "runtime_suite_runs_passed": 1,
       "runtime_suite_exit_code": 0,
@@ -35056,11 +35053,11 @@
       "clean_suite_credit_added": false,
       "release_blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-05-e2-03-player-loop-sav-route.md",
-      "source_revision": "f39f31bfe5abacafa1e854e0a0f02f877b62578f",
+      "source_revision": "33987f289c6f58bffb7f04559ecfda9274a9228e",
       "tested_worktree_changes": [
         "tools/pascal-compat/EDSAVE.PAS",
         "tools/pascal-compat/verify.ps1",
-        ".gitattributes"
+        "tools/pascal-compat/oracle-outputs/EDSTICK.SAV"
       ],
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "interventions": [
@@ -35080,22 +35077,15 @@
         "INPUT.PAS": "7B36FF4A6C3F607DB86BEF210A7ED8A924B25FAFA3ACB13C5553702CE933BCEA"
       },
       "excluded_exploration": "An exploratory title-menu tape timed out before a valid capture; it adds no passing result or comparison.",
-      "source_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
-      "published_source_commit": "cc2bdbddccba533f00603a9b1be123fb094c61a0",
-      "published_source_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
-      "published_source_parent": "415f5c9e068c446c2891448549cff780978cf913",
-      "publication": {
-        "local_commit": "f39f31bfe5abacafa1e854e0a0f02f877b62578f",
-        "local_tree": "63607f8f7f16c08987e12504262206d35b290b21",
-        "local_parent": "bd24be0eb6d39d2ada1b0769c3d0a5e5d5c601bb",
-        "remote_commit": "cc2bdbddccba533f00603a9b1be123fb094c61a0",
-        "remote_tree": "63607f8f7f16c08987e12504262206d35b290b21",
-        "remote_parent": "415f5c9e068c446c2891448549cff780978cf913",
-        "branch": "main",
-        "tree_match": true,
-        "fast_forward": true,
-        "verified_through_github_integration": true
-      }
+      "differential_exit_code": 0,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "serialized_bytes_matched": 835,
+      "serialized_bytes_total": 835,
+      "serializer_suite_runs": 1,
+      "serializer_suite_runs_passed": 1,
+      "serializer_suite_exit_code": 0,
+      "initial_probe_setup_correction": "An earlier capture omitted BoardCreate and differed at byte offset 514. That capture is excluded. The current route uses matching WorldCreate -> BoardCreate initialization; two fresh direct-Pascal sessions repeat and production serializer bytes match."
     }
   }
 }

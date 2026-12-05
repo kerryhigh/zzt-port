@@ -1556,6 +1556,7 @@ end;
         }
         $script:editorSaveChangedWorldOutput = $finalSavedWorldPath
         $script:editorGameSaveOutput = $finalSavedGamePath
+        $script:playerTickGameSaveOutput = Join-Path $stageRoot 'EDSTICK.SAV'
         return (Join-Path $stageRoot 'EDSAVE.OUT')
     } finally {
         [IO.File]::WriteAllText($stagedEditorPath, $editorOriginal, [Text.UTF8Encoding]::new($false))
@@ -2449,6 +2450,10 @@ if ($EditorSaveChangedOnly) {
             $script:editorGameSaveOutput `
             (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production in-game .SAV comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-game-save-gate.js' `
+            $script:playerTickGameSaveOutput `
+            (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Direct Pascal/production player-loop .SAV byte comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }
