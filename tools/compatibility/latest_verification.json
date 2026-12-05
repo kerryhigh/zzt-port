@@ -27136,10 +27136,13 @@
         "runtime_suite_runs_added": 1,
         "integrated_fixture_credit_added": 0,
         "release_blocker_closed": false,
-        "summary": "Corrected the Pascal player-loop save probe to use the same WorldCreate -> BoardCreate setup as its paired fixture. Two fresh sessions repeat the route and 835-byte SAV; the exact GamePlayLoop-produced file matches production zoo_world_save 835/835. This is DP for serialized bytes only; production game-loop input dispatch and state checkpoints remain un-compared. Runtime and serializer suites pass. AC001/AC004 remain partial; no acceptance or integrated-fixture credit.",
-        "source_revision": "33987f289c6f58bffb7f04559ecfda9274a9228e",
-        "source_tree_sha": "63607f8f7f16c08987e12504262206d35b290b21",
-        "serializer_suite_runs_added": 1
+        "summary": "Corrected the Pascal player-loop save probe to use the same WorldCreate -> BoardCreate setup as its paired fixture. Two fresh sessions repeat the route and 835-byte SAV; the exact GamePlayLoop-produced file matches production zoo_world_save 835/835. This is DP for serialized bytes only; production game-loop input dispatch and state checkpoints remain un-compared. Runtime and serializer suites pass. AC001/AC004 remain partial; no acceptance or integrated-fixture credit. Local source cae6b82818a64c17e3231c00527a93053ced136c (tree b084ee36a7e3a76bc6d0a9ab086f8a26f66882b9) is published as [GitHub commit](https://github.com/kerryhigh/zzt-port/commit/deea06f30dd41c62a53cab1e34a3be10968bb097) with matching tree and mapped parent 4a54b5e8ad4080a54effef9761e539cc6de0d885.",
+        "source_revision": "cae6b82818a64c17e3231c00527a93053ced136c",
+        "source_tree_sha": "b084ee36a7e3a76bc6d0a9ab086f8a26f66882b9",
+        "serializer_suite_runs_added": 1,
+        "published_source_commit": "deea06f30dd41c62a53cab1e34a3be10968bb097",
+        "published_source_tree_sha": "b084ee36a7e3a76bc6d0a9ab086f8a26f66882b9",
+        "published_source_parent": "4a54b5e8ad4080a54effef9761e539cc6de0d885"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -35053,7 +35056,7 @@
       "clean_suite_credit_added": false,
       "release_blocker_closed": false,
       "evidence": "tools/compatibility/evidence/2026-12-05-e2-03-player-loop-sav-route.md",
-      "source_revision": "33987f289c6f58bffb7f04559ecfda9274a9228e",
+      "source_revision": "cae6b82818a64c17e3231c00527a93053ced136c",
       "tested_worktree_changes": [
         "tools/pascal-compat/EDSAVE.PAS",
         "tools/pascal-compat/verify.ps1",
@@ -35085,7 +35088,24 @@
       "serializer_suite_runs": 1,
       "serializer_suite_runs_passed": 1,
       "serializer_suite_exit_code": 0,
-      "initial_probe_setup_correction": "An earlier capture omitted BoardCreate and differed at byte offset 514. That capture is excluded. The current route uses matching WorldCreate -> BoardCreate initialization; two fresh direct-Pascal sessions repeat and production serializer bytes match."
+      "initial_probe_setup_correction": "An earlier capture omitted BoardCreate and differed at byte offset 514. That capture is excluded. The current route uses matching WorldCreate -> BoardCreate initialization; two fresh direct-Pascal sessions repeat and production serializer bytes match.",
+      "source_tree_sha": "b084ee36a7e3a76bc6d0a9ab086f8a26f66882b9",
+      "published_source_commit": "deea06f30dd41c62a53cab1e34a3be10968bb097",
+      "published_source_tree_sha": "b084ee36a7e3a76bc6d0a9ab086f8a26f66882b9",
+      "published_source_parent": "4a54b5e8ad4080a54effef9761e539cc6de0d885",
+      "publication_method": "Connected @GitHub integration; exact local tree and mapped parent published to main with fast-forward only.",
+      "publication": {
+        "local_commit": "cae6b82818a64c17e3231c00527a93053ced136c",
+        "local_tree": "b084ee36a7e3a76bc6d0a9ab086f8a26f66882b9",
+        "local_parent": "33987f289c6f58bffb7f04559ecfda9274a9228e",
+        "remote_commit": "deea06f30dd41c62a53cab1e34a3be10968bb097",
+        "remote_tree": "b084ee36a7e3a76bc6d0a9ab086f8a26f66882b9",
+        "remote_parent": "4a54b5e8ad4080a54effef9761e539cc6de0d885",
+        "branch": "main",
+        "tree_match": true,
+        "fast_forward": true,
+        "verified_through_github_integration": true
+      }
     }
   }
 }
