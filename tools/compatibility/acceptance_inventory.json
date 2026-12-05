@@ -2657,7 +2657,9 @@
         "tools/compatibility/evidence/2026-12-05-e2-05-oop-unknown-counter.md",
         "tools/compatibility/evidence/2026-12-05-e2-05-oop-unknown-counter.out",
         "tools/compatibility/evidence/2026-12-05-e2-05-oop-if-send-interaction.md",
-        "tools/compatibility/evidence/2026-12-05-e2-05-oop-if-send-interaction.out"
+        "tools/compatibility/evidence/2026-12-05-e2-05-oop-if-send-interaction.out",
+        "tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.md",
+        "tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.out"
       ]
     },
     {
@@ -41871,9 +41873,10 @@
         "evidence_class": "S+D+DP",
         "test_fixture": [
           "tools/pascal-compat/OOPGIV.PAS",
-          "tools/pascal-compat/compare-oop-counter.js"
+          "tools/pascal-compat/compare-oop-counter.js",
+          "tools/pascal-compat/compare-oop-counter-nonpositive.js"
         ],
-        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OopValue=1 only; nonpositive route is not covered); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md. No probe was rerun for this cross-reference.",
+        "verification_result": "Direct compiled Pascal verifies the false OopValue > 0 route with OopValue=0 for both #GIVE HEALTH and #TAKE HEALTH. Two fresh sessions repeat the 60-byte raw output byte-identically. Each production differential matches both routes and all 20 counter/cycle/cursor/script-length fields; the shared runtime suite passes in both runs. Counters remain 91..96, Cycle=0, DataPos=-1, and DataLen=24. E2-05-AC002 remains partial; this adds no acceptance ID or blocker closure. See tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.md.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
         ],
@@ -41885,6 +41888,14 @@
             "retained_in_repository": true,
             "case_subset": "cases 1-24; six counters x GIVE/TAKE boundary values; branch route: OopValue=1 only; nonpositive route is not covered",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take-counter-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.out",
+            "size_bytes": 60,
+            "sha256": "6c65d475bdc69384a379ac1cca714cf097b3dfc65442343dd6df82ac72bdc3f6",
+            "retained_in_repository": true,
+            "case_subset": "OOPGIV.PAS cases 25-26; #GIVE HEALTH 0 and #TAKE HEALTH 0; direct Pascal OopValue=0 false route",
+            "evidence_note": "tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.md"
           }
         ],
         "production_capture": [
@@ -41893,6 +41904,14 @@
             "size_bytes": 62716,
             "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
             "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 83190,
+            "sha256": "82b6f8fec947f31cc9b49851cd3079986f9f4d37c6f0842d37cff3bc1480309b",
+            "retained_in_repository": false,
+            "capture_function": "run_oop_counter_nonpositive_capture_checks",
+            "evidence_note": "tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.md"
           }
         ],
         "comparison_result": {
@@ -41912,7 +41931,25 @@
               "fields_matched": 72,
               "fields_total": 72
             }
-          ]
+          ],
+          "supplemental_nonpositive_value_route": {
+            "result": "passed",
+            "evidence_class": "D+DP+P",
+            "direct_pascal_sessions": 2,
+            "direct_pascal_sessions_passed": 2,
+            "direct_differential_comparisons": 2,
+            "differential_comparisons_passed": 2,
+            "routes_matched": 2,
+            "routes_total": 2,
+            "fields_matched_per_run": 20,
+            "fields_total_per_run": 20,
+            "runtime_suite_runs": 2,
+            "runtime_suite_runs_passed": 2,
+            "unexplained_mismatches": 0,
+            "source_route": "OOP.PAS:679; #GIVE HEALTH 0 and #TAKE HEALTH 0 take the OopValue > 0 false route",
+            "oracle_output_sha256": "6c65d475bdc69384a379ac1cca714cf097b3dfc65442343dd6df82ac72bdc3f6",
+            "evidence": "tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.md"
+          }
         },
         "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
       },

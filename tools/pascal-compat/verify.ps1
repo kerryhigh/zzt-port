@@ -7,6 +7,7 @@ param(
     [switch]$OopFlowOnly,
     [switch]$OopSendCursorOnly,
     [switch]$OopUnknownCounterOnly,
+    [switch]$OopCounterNonpositiveOnly,
     [switch]$OopFlagsAliasOnly,
     [switch]$OopBecomeDieOnly,
     [switch]$OopZapRestoreOnly,
@@ -254,6 +255,7 @@ if ($DrawSurroundingsPhaseTwoNonBreakableOnly) { $stageName = 'pascal-compat-dra
 if ($OopFlowOnly) { $stageName = 'pascal-compat-oop-flow' }
 if ($OopSendCursorOnly) { $stageName = 'pascal-compat-oop-send-cursor' }
 if ($OopUnknownCounterOnly) { $stageName = 'pascal-compat-oop-unknown-counter' }
+if ($OopCounterNonpositiveOnly) { $stageName = 'pascal-compat-oop-counter-nonpositive' }
 if ($OopFlagsAliasOnly) { $stageName = 'pascal-compat-oop-flags-alias' }
 if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
@@ -3098,6 +3100,53 @@ if ($OopUnknownCounterOnly) {
         Pop-Location
     }
     Write-Host 'Focused unknown-counter OOP direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($OopCounterNonpositiveOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIV.PAS') -Destination (Join-Path $stageRoot 'OOPGIV.PAS')
+    Write-Host 'Compiling reconstructed Pascal and the direct OOP #GIVE/#TAKE zero-value route probe.'
+    Invoke-DosboxSession 'OOPGIVZERO-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    Invoke-DosboxSession 'OOPGIVZERO-COMPILE-RUN' @(
+        'TPC.EXE /B /EBIN /UBIN OOPGIV.PAS > OOPGIV.LOG',
+        'BIN\OOPGIV.EXE 25',
+        'BIN\OOPGIV.EXE 26'
+    ) 'max'
+    foreach ($logName in @('ENGINE.LOG', 'OOPGIV.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "Zero-value OOP counter probe did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $oopCounterRows = [Collections.Generic.List[string]]::new()
+    foreach ($caseId in @(25, 26)) {
+        $caseOutputPath = Join-Path $stageRoot ('OOPGIV{0:D2}.OUT' -f $caseId)
+        if (-not (Test-Path -LiteralPath $caseOutputPath -PathType Leaf)) {
+            throw "Direct Pascal zero-value counter case $caseId did not write its output."
+        }
+        $caseOutput = [IO.File]::ReadAllLines($caseOutputPath)
+        if ($caseOutput.Count -ne 1 -or $caseOutput[0] -notmatch ('^{0}(?:\s+-?\d+){{9}}$' -f $caseId)) {
+            throw "Unexpected direct Pascal zero-value counter case $caseId output: $([string]::Join('; ', $caseOutput))"
+        }
+        $oopCounterRows.Add($caseOutput[0])
+    }
+    $oopCounterOutput = Join-Path $stageRoot 'OOPGIVZERO.OUT'
+    [IO.File]::WriteAllLines($oopCounterOutput, $oopCounterRows, [Text.Encoding]::ASCII)
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-counter-nonpositive.js' `
+            $oopCounterOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP zero-value counter comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused zero-value OOP #GIVE/#TAKE direct Pascal and D/DP comparison passed.'
     return
 }
 
