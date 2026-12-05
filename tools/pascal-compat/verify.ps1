@@ -8,6 +8,7 @@ param(
     [switch]$OopSendCursorOnly,
     [switch]$OopUnknownCounterOnly,
     [switch]$OopMissingValueOnly,
+    [switch]$OopValueEdgeOnly,
     [switch]$OopCounterNonpositiveOnly,
     [switch]$OopFindStringBoundaryOnly,
     [switch]$OopFlagsAliasOnly,
@@ -260,6 +261,7 @@ if ($OopFlowOnly) { $stageName = 'pascal-compat-oop-flow' }
 if ($OopSendCursorOnly) { $stageName = 'pascal-compat-oop-send-cursor' }
 if ($OopUnknownCounterOnly) { $stageName = 'pascal-compat-oop-unknown-counter' }
 if ($OopMissingValueOnly) { $stageName = 'pascal-compat-oop-missing-value' }
+if ($OopValueEdgeOnly) { $stageName = 'pascal-compat-oop-value-edge' }
 if ($OopCounterNonpositiveOnly) { $stageName = 'pascal-compat-oop-counter-nonpositive' }
 if ($OopFindStringBoundaryOnly) { $stageName = 'pascal-compat-oop-find-boundary' }
 if ($OopFlagsAliasOnly) { $stageName = 'pascal-compat-oop-flags-alias' }
@@ -3207,6 +3209,61 @@ if ($OopMissingValueOnly) {
         Pop-Location
     }
     Write-Host "Focused direct-Pascal OOP empty-value output: $probeOutput"
+    Write-Host (Get-Content -LiteralPath $probeOutput -Raw).Trim()
+    return
+}
+
+if ($OopValueEdgeOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIVX.PAS') -Destination (Join-Path $stageRoot 'OOPGIVX.PAS')
+    Write-Host 'Compiling reconstructed Pascal and the direct OOP signed-looking/Integer-overflow counter probe.'
+    Invoke-DosboxSession 'OOPGIVX-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    Invoke-DosboxSession 'OOPGIVX-COMPILE' @('TPC.EXE /B /EBIN /UBIN OOPGIVX.PAS > OOPGIVX.LOG') 'max'
+    foreach ($logName in @('ENGINE.LOG', 'OOPGIVX.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "OOP numeric-edge probe did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $probeOutput = Join-Path $stageRoot 'OOPGIVX.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('OOPGIVX-RUN-A', 'OOPGIVX-RUN-B')) {
+        if (Test-Path -LiteralPath $probeOutput) { Remove-Item -LiteralPath $probeOutput -Force }
+        Invoke-DosboxSession $runName @('BIN\OOPGIVX.EXE') 'max'
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal OOP numeric-edge probe did not write OOPGIVX.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Direct Pascal OOP numeric-edge output differed across two fresh DOSBox-X sessions.'
+        }
+    }
+    $pinnedOracle = Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-05-e2-05-oop-value-edge.out'
+    if (-not (Test-Path -LiteralPath $pinnedOracle -PathType Leaf)) {
+        throw "Pinned OOP numeric-edge Pascal oracle is missing: $pinnedOracle; fresh output: $probeOutput"
+    }
+    $pinnedHash = '3DE057F0870E41FEF0C79E77766C709393ED5990B2CD0A7260CC2D6CA2F29EEB'
+    if ((Get-FileHash -LiteralPath $pinnedOracle -Algorithm SHA256).Hash -cne $pinnedHash -or
+        [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOracle))) {
+        throw 'Fresh direct Pascal OOP numeric-edge capture differs from the pinned oracle bytes.'
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-value-edge.js' `
+            $probeOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP numeric-edge comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host "Focused direct-Pascal OOP numeric-edge output: $probeOutput"
     Write-Host (Get-Content -LiteralPath $probeOutput -Raw).Trim()
     return
 }

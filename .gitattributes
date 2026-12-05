@@ -103,6 +103,7 @@ tools/compatibility/evidence/2026-12-05-e2-05-oop-counter-zero-route.out -text w
 tools/compatibility/evidence/2026-12-05-e2-05-oop-find-boundary.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-05-oop-entry-push.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-05-oop-missing-value.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-05-e2-05-oop-value-edge.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable-cells.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.out -text whitespace=cr-at-eol

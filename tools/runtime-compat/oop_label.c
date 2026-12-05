@@ -74,6 +74,7 @@ static uint8_t oop_bind_self_outputs[4 + 25 + 4 + 22];
 static int16_t oop_counter_outputs[24 * 3];
 static int16_t oop_unknown_counter_outputs[2 * 10];
 static int16_t oop_missing_value_outputs[2 * 11];
+static int16_t oop_value_edge_outputs[4 * 11];
 static int16_t oop_nonpositive_counter_outputs[2 * 10];
 static int16_t oop_char_outputs[8 * 4];
 static int16_t oop_put_outputs[8 * 10];
@@ -1171,6 +1172,60 @@ int32_t run_oop_missing_value_capture_checks(void) {
 	int case_id;
 	for (case_id = 0; case_id < 2; case_id++) {
 		int result = run_oop_missing_value_case(case_id + 1, scripts[case_id]);
+		if (result != 0) return result + case_id * 40;
+	}
+	return 0;
+}
+
+static int run_oop_value_edge_case(int case_id, const char *script) {
+	static const int16_t initial_counters[6] = { 91, 92, 93, 94, 95, 96 };
+	zoo_stat *stat;
+	int16_t *out;
+	int counter_id;
+	memset(&test_state, 0, sizeof(test_state));
+	test_state.board.stat_count = 1;
+	stat = &test_state.board.stats[1];
+	stat->x = 10;
+	stat->y = 10;
+	stat->cycle = 0;
+	stat->data = (char *) script;
+	stat->data_len = (int16_t) strlen(script);
+	stat->data_pos = 0;
+	test_state.oop_value = 321;
+	for (counter_id = 0; counter_id < 6; counter_id++)
+		*test_counter_pointer(counter_id) = initial_counters[counter_id];
+	test_state.func_draw_sidebar = test_draw_sidebar;
+	zoo_oop_execute(&test_state, 1, &stat->data_pos, "Value edge");
+	if (case_id < 1 || case_id > 4) return 90;
+	out = &oop_value_edge_outputs[(case_id - 1) * 11];
+	out[0] = (int16_t) case_id;
+	out[1] = test_state.world.info.health;
+	out[2] = test_state.world.info.ammo;
+	out[3] = test_state.world.info.gems;
+	out[4] = test_state.world.info.torches;
+	out[5] = test_state.world.info.score;
+	out[6] = test_state.world.info.board_time_sec;
+	out[7] = stat->cycle;
+	out[8] = stat->data_pos;
+	out[9] = stat->data_len;
+	out[10] = test_state.oop_value;
+	return 0;
+}
+
+uint32_t oop_value_edge_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_value_edge_outputs;
+}
+
+int32_t run_oop_value_edge_capture_checks(void) {
+	static const char *scripts[4] = {
+		"#GIVE HEALTH -5\r#CYCLE 5\r",
+		"#TAKE HEALTH -5\r#CYCLE 5\r",
+		"#GIVE HEALTH 32768\r#CYCLE 5\r",
+		"#TAKE HEALTH 32768\r#CYCLE 5\r"
+	};
+	int case_id;
+	for (case_id = 0; case_id < 4; case_id++) {
+		int result = run_oop_value_edge_case(case_id + 1, scripts[case_id]);
 		if (result != 0) return result + case_id * 40;
 	}
 	return 0;
