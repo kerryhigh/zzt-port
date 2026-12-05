@@ -883,7 +883,7 @@ static bool route_gameplay_key(WPARAM virtual_key, bool pressed) {
 	bool handled = false;
 	if (!pressed || virtual_key >= 256) return false;
 	key = uppercase_ascii(map_virtual_key(virtual_key));
-	if (key != 'Q' && key != ZOO_KEY_ESCAPE && key != 'S' && key != 'H' && key != 'F') return false;
+	if (key != 'Q' && key != ZOO_KEY_ESCAPE && key != 'H' && key != 'F') return false;
 
 	EnterCriticalSection(&g_state_lock);
 	if (g_zoo.game_state == GS_PLAY && zoo_call_empty(&g_zoo.call_stack)
@@ -902,7 +902,6 @@ static bool route_gameplay_key(WPARAM virtual_key, bool pressed) {
 					draw_confirmation_prompt("End this game? ", CONFIRM_QUIT_PLAY);
 				}
 				break;
-			case 'S': zoo_ui_save_world(&g_ui); break;
 			case 'H': open_runtime_text_file("GAME.HLP", "Playing ZZT"); break;
 			case 'F': open_runtime_text_file("ORDER.HLP", "Order form"); break;
 		}
@@ -947,9 +946,6 @@ static void process_frontend_commands(void) {
 			g_zoo.game_paused = true;
 			draw_confirmation_prompt("End this game? ", CONFIRM_QUIT_PLAY);
 		}
-	} else if (key == 'S') {
-		g_zoo.input.key_pressed = 0;
-		zoo_ui_save_world(&g_ui);
 	} else if (key == 'H') {
 		g_zoo.input.key_pressed = 0;
 		open_runtime_text_file("GAME.HLP", "Playing ZZT");
