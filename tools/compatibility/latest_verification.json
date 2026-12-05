@@ -25720,8 +25720,8 @@
           "E2-05-AC002"
         ],
         "routine": "OopSend and parsed #SEND with self/cross-object lock and cursor alias routes",
-        "source_revision": "d563b1ea4cf23c4818b3e55aa2bfd12d6308548b",
-        "worktree_changes_included_in_checkpoint": true,
+        "source_revision": "38cd68921f3c6056d2203276c37599f39c9adf58",
+        "worktree_changes_included_in_checkpoint": false,
         "evidence_class": "D+DP+P",
         "cases_matched": 5,
         "cases_total": 5,
@@ -25762,7 +25762,19 @@
         "acceptance_case_status": "partial",
         "integrated_fixture_credit": 0,
         "release_blockers_closed": 0,
-        "detail": "Five routes and 28/28 fields matched in two independent focused runs; the raw direct-Pascal output repeated byte-identically and both runtime-suite runs passed. E2-05 AC002 remains partial; no E2-10 fixture credit."
+        "detail": "Five routes and 28/28 fields matched in two independent focused runs; the raw direct-Pascal output repeated byte-identically and both runtime-suite runs passed. E2-05 AC002 remains partial; no E2-10 fixture credit.",
+        "source_tree_sha": "c4b9f2760a2e407b62f0c8f4809d61b908afa390",
+        "published_source_commit": "9f2b1a0dc5e15121c27d69ad9607f52264a8b0bd",
+        "published_source_tree_sha": "c4b9f2760a2e407b62f0c8f4809d61b908afa390",
+        "published_source_parent": "0689ea5922dc1b9843515f0ffd8e224f75b423b7",
+        "latest_evidence_commit": "9f2b1a0dc5e15121c27d69ad9607f52264a8b0bd",
+        "latest_evidence_tree_sha": "c4b9f2760a2e407b62f0c8f4809d61b908afa390",
+        "raw_output_storage_revision": "38cd68921f3c6056d2203276c37599f39c9adf58",
+        "published_raw_output_storage_revision": "9f2b1a0dc5e15121c27d69ad9607f52264a8b0bd",
+        "oracle_git_blob_sha": "7ab0f9090da3c8fa16c9da18c68f2b21937f9517",
+        "oracle_git_blob_bytes": 80,
+        "published_revision": "9f2b1a0dc5e15121c27d69ad9607f52264a8b0bd",
+        "source_revision_note": "The tested Pascal probe, comparator, production capture, and runner are in local commit 38cd68921f3c6056d2203276c37599f39c9adf58 (tree c4b9f2760a2e407b62f0c8f4809d61b908afa390). The integration commit 9f2b1a0dc5e15121c27d69ad9607f52264a8b0bd has the identical tree and mapped parent 0689ea5922dc1b9843515f0ffd8e224f75b423b7. The raw Pascal output blob is identical locally and remotely."
       }
     ],
     "e2_09_editor_set_copy": {
@@ -27007,7 +27019,12 @@
         "runtime_suite_runs_added": 2,
         "integrated_fixture_credit_added": 0,
         "release_blocker_closed": false,
-        "summary": "Extended the existing five-route #SEND probe to capture cursor, data length, and lock state. Two direct-Pascal/production runs matched 28/28 fields, the raw output repeated byte-identically, and both shared runtime-suite runs passed. No acceptance ID or E2-10 fixture was added; AC002 remains partial. The standalone WASM capture was 77,088 bytes (SHA-256 3B724AE5D1DF6FE66517A1B18A4CED0EA6547D457715CA93294CD5FEC54331A2)."
+        "summary": "Extended the existing five-route #SEND probe to capture cursor, data length, and lock state. Two direct-Pascal/production runs matched 28/28 fields, the raw output repeated byte-identically, and both shared runtime-suite runs passed. No acceptance ID or E2-10 fixture was added; AC002 remains partial. The standalone WASM capture was 77,088 bytes (SHA-256 3B724AE5D1DF6FE66517A1B18A4CED0EA6547D457715CA93294CD5FEC54331A2). Published through the GitHub integration as 9f2b1a0dc5e15121c27d69ad9607f52264a8b0bd with the same tree and mapped parent.",
+        "source_revision": "38cd68921f3c6056d2203276c37599f39c9adf58",
+        "source_tree_sha": "c4b9f2760a2e407b62f0c8f4809d61b908afa390",
+        "published_source_commit": "9f2b1a0dc5e15121c27d69ad9607f52264a8b0bd",
+        "published_source_tree_sha": "c4b9f2760a2e407b62f0c8f4809d61b908afa390",
+        "published_source_parent": "0689ea5922dc1b9843515f0ffd8e224f75b423b7"
       }
     ],
     "e2_01_routine_inventory_audit": {

@@ -832,6 +832,12 @@ def main() -> None:
     latest_focused_source = latest_focused_run.get("source_revision", "not recorded")
     if latest_focused_run.get("worktree_changes_included_in_checkpoint"):
         latest_focused_source += " plus recorded worktree changes"
+    published_focused_commit = latest_focused_run.get("published_source_commit")
+    published_focused_suffix = (
+        f"; published [commit `{published_focused_commit}`](https://github.com/kerryhigh/zzt-port/commit/{published_focused_commit})"
+        if published_focused_commit
+        else ""
+    )
     latest_focused_detail = latest_focused_run.get("detail", "").rstrip().rstrip(".")
     latest_focused_detail_suffix = f"; {latest_focused_detail}" if latest_focused_detail else ""
     latest_focused_evidence = latest_focused_run.get("evidence")
@@ -843,7 +849,7 @@ def main() -> None:
         "",
         f"**Milestone status:** {'complete' if closed == 11 and not remaining else 'in progress'}  ",
         f"**Mandatory blockers closed:** {closed}/11  ",
-        f"**Most recent focused differential:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`{latest_focused_detail_suffix}; source `{latest_focused_source}`{latest_focused_evidence_suffix}  ",
+        f"**Most recent focused differential:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`{latest_focused_detail_suffix}; source `{latest_focused_source}`{published_focused_suffix}{latest_focused_evidence_suffix}  ",
         f"**Last full regression-suite run:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}` (reused staging directories; not the E2-11 fresh-staging gate)  ",
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-inventory correction {inventory_correction_date or 'none'}; location correction {location_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",

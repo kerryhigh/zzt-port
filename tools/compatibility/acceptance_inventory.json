@@ -2265,7 +2265,11 @@
         "oop_send_output": "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.out",
         "oop_send_output_bytes": 80,
         "oop_send_output_sha256": "7891AD37D66A0C016DA192CE5E46150C34DF89B6E8151DED0DCB1AF9F4108304",
-        "oop_send_production_capture_sha256": "3B724AE5D1DF6FE66517A1B18A4CED0EA6547D457715CA93294CD5FEC54331A2"
+        "oop_send_production_capture_sha256": "3B724AE5D1DF6FE66517A1B18A4CED0EA6547D457715CA93294CD5FEC54331A2",
+        "oop_send_source_revision": "38cd68921f3c6056d2203276c37599f39c9adf58",
+        "oop_send_source_tree_sha": "c4b9f2760a2e407b62f0c8f4809d61b908afa390",
+        "oop_send_published_commit": "9f2b1a0dc5e15121c27d69ad9607f52264a8b0bd",
+        "oop_send_published_tree_sha": "c4b9f2760a2e407b62f0c8f4809d61b908afa390"
       },
       "verification_result": "Partial. Direct parser and selected command/state comparisons remain, and all 178 executable OOP branch sites now have D+DP route mappings. The complete per-command consumed-byte/cursor/state matrix and combined parser, lock, recursion, termination, malformed-input, RNG/sound, and interaction cases remain incomplete. Supplemental direct coverage now includes two compiled-Pascal #PUT push cases and a production differential matching 142/142 board/stat/parser/sound fields; the branch-route row E2-05-BR-OOP-0752 now records both true and false outcomes. This does not close the acceptance case: the complete per-command parser/state matrix and required compound interactions remain outstanding. Supplemental direct `#SHOOT` state evidence now runs four compiled-Pascal cases through real production BoardShoot: Empty, Water, Solid, and Breakable, with 248/248 cursor, tile, stat, sound-queue, and draw-count fields matched. The complete command matrix and compound interactions remain outstanding. See tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.md. Supplemental 2026-12-04 D/DP evidence passes the 55-case OopExecute #IF state matrix: 1,485/1,485 fields match with Board.Stats[1].DataPos passed by reference, and the pinned direct Pascal rows repeat identically across three focused runs. This is only the existing #IF matrix; the complete per-command cursor/state matrix and required compound cases remain open. Supplemental direct D/DP evidence also exercises the #IF THEN separator with Board.Stats[1].DataPos aliased: two true/false cases match 54/54 state fields in each of two focused runs, including pinned byte-identical direct Pascal output. The broader command/state matrix and required compound cases remain open. Supplemental direct D/DP evidence now covers the eleven existing IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY flow cases through the real aliased DataPos field: 297/297 selected state fields matched in each of two focused runs, with the second run byte-matching the pinned direct-Pascal output. The shared runtime suite passed both runs (P). The complete command/state matrix and compound cases remain outstanding; AC002 remains partial. Supplemental direct D/DP evidence now passes the two existing flag-map routes with Board.Stats[1].DataPos aliased: the 420 map bytes, seven lookup results, and four cursor/stat fields per route match 435/435 values in each of two focused runs. The shared runtime suite passed both runs (P); its full-table offset assertion was updated after the output layout grew. This adds no acceptance case and leaves the complete OOP command/state matrix open. Supplemental direct D/DP evidence passes the two existing #SHOOT success/blocked sound-producer routes with Board.Stats[1].DataPos aliased: 26/26 cursor/stat/cycle/sound/active-queue values matched in each of two focused runs, with byte-identical pinned direct-Pascal output. The shared production runtime suite passed 2/2 runs (P). This adds no acceptance ID and no integrated-replay credit; AC002 remains partial. Supplemental D/DP evidence now runs the six existing #PLAY producer routes with Board.Stats[1].DataPos aliased: 343/343 cursor, length, cycle, sound-state, and active-queue values match in each of two focused runs, including the 128-note boundary, with byte-identical pinned Pascal output. The shared runtime suite passed 2/2 runs (P). This adds no acceptance ID, integrated-replay credit, or clean-suite credit; AC002 remains partial. Supplemental 2026-12-05 #SEND state capture adds five routes and matches 28/28 cursor, length, lock, result, and cycle fields in two fresh direct-Pascal/production runs; raw output repeats identically and both shared runtime-suite runs pass. AC002 remains partial.",
       "required_evidence_classes": [
@@ -51909,11 +51913,13 @@
           "path": "tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.out",
           "bytes": 80,
           "sha256": "7891AD37D66A0C016DA192CE5E46150C34DF89B6E8151DED0DCB1AF9F4108304",
-          "source_revision": "worktree based on d563b1ea4cf23c4818b3e55aa2bfd12d6308548b; exact source file hashes recorded in evidence",
-          "source_tree_sha": "721abc67c9a72ab61b63a7417ff33090bd38416f",
+          "source_revision": "38cd68921f3c6056d2203276c37599f39c9adf58",
+          "source_tree_sha": "c4b9f2760a2e407b62f0c8f4809d61b908afa390",
           "clean_run": "2026-12-05-e2-05-oop-send-cursor-focused",
           "pinned_exact_bytes": true,
-          "retained_in_repository": true
+          "retained_in_repository": true,
+          "published_source_revision": "9f2b1a0dc5e15121c27d69ad9607f52264a8b0bd",
+          "published_source_tree_sha": "c4b9f2760a2e407b62f0c8f4809d61b908afa390"
         },
         "production_capture": {
           "path": "build/runtime-compatibility/oop_label.wasm",
