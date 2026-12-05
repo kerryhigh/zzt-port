@@ -1261,9 +1261,9 @@ function Invoke-EditorClearBoardProbe {
 }
 
 function Invoke-EditorSaveChangedProbe {
-    # Keep the reference source untouched. InputUpdate is fixed to Q, prompt
-    # adapters supply deterministic outcomes, and the original
-    # EditorAskSaveChanged -> GameWorldSave -> WorldSave path remains compiled.
+    # Keep the reference source untouched. A staged deterministic input tape and
+    # prompt adapters supply only environmental inputs; the original EditorLoop,
+    # GamePlayLoop, ElementPlayerTick, GameWorldSave, and WorldSave remain compiled.
     $saveStageRoot = Join-Path $stageRoot 'EDSAVECLEAN'
     $saveStageSource = Join-Path $saveStageRoot 'SRC'
     $saveStageBin = Join-Path $saveStageRoot 'BIN'
@@ -1282,14 +1282,16 @@ function Invoke-EditorSaveChangedProbe {
     $stagedEditorPath = Join-Path $saveStageSource 'EDITOR.PAS'
     $stagedGamePath = Join-Path $saveStageSource 'GAME.PAS'
     $stagedVarsPath = Join-Path $saveStageSource 'GAMEVARS.PAS'
+    $stagedInputPath = Join-Path $saveStageSource 'INPUT.PAS'
     $editorOriginal = [IO.File]::ReadAllText($stagedEditorPath)
     $gameOriginal = [IO.File]::ReadAllText($stagedGamePath)
     $varsOriginal = [IO.File]::ReadAllText($stagedVarsPath)
+    $inputOriginal = [IO.File]::ReadAllText($stagedInputPath)
 
     $varsAnchor = "`t`tLoadedGameFileName: TString50;"
     if (-not $varsOriginal.Contains($varsAnchor)) { throw 'Could not locate LoadedGameFileName for EDSAVE controlled setup.' }
     $stagedVars = $varsOriginal.Replace($varsAnchor,
-        $varsAnchor + "`r`n`t`tEditorSaveProbeMode: integer;`r`n`t`tEditorSaveProbePromptCalls: integer;`r`n`t`tEditorSaveProbeSaveCalls: integer;`r`n`t`tEditorSaveProbeWorldSaveCalls: integer;")
+        $varsAnchor + "`r`n`t`tEditorSaveProbeMode: integer;`r`n`t`tEditorSaveProbePromptCalls: integer;`r`n`t`tEditorSaveProbeSaveCalls: integer;`r`n`t`tEditorSaveProbeWorldSaveCalls: integer;`r`n`t`tEditorSaveProbeInputCalls: integer;")
 
     $editorLoopIndex = $editorOriginal.LastIndexOf('procedure EditorLoop;', [StringComparison]::Ordinal)
     if ($editorLoopIndex -lt 0) { throw 'Could not locate EditorLoop for EDSAVE.' }
@@ -1318,7 +1320,7 @@ begin
 	Inc(EditorSaveProbePromptCalls);
 	case EditorSaveProbeMode of
 		1: begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
-		2, 4, 5: begin InputKeyPressed := 'Y'; SidebarPromptYesNo := true; end;
+		2, 4, 5, 6: begin InputKeyPressed := 'Y'; SidebarPromptYesNo := true; end;
 		3: begin InputKeyPressed := KEY_ESCAPE; SidebarPromptYesNo := true; end;
 		else begin InputKeyPressed := 'N'; SidebarPromptYesNo := false; end;
 	end;
@@ -1326,6 +1328,31 @@ end;
 
 '@
     $stagedGame = $gameOriginal.Substring(0, $yesNoIndex) + $yesNoStub + $gameOriginal.Substring($yesNoEnd)
+
+    $inputUsesAnchor = 'uses Dos, Crt, Keys, Sounds;'
+    if (-not $inputOriginal.Contains($inputUsesAnchor)) { throw 'Could not locate Input implementation uses clause for EDSAVE deterministic tape.' }
+    $inputOriginal = $inputOriginal.Replace($inputUsesAnchor, 'uses Dos, Crt, Keys, Sounds, GameVars;')
+    $inputUpdateIndex = $inputOriginal.LastIndexOf('procedure InputUpdate;', [StringComparison]::Ordinal)
+    $inputNextIndex = if ($inputUpdateIndex -ge 0) { $inputOriginal.IndexOf('function InputInitMouse:', $inputUpdateIndex, [StringComparison]::Ordinal) } else { -1 }
+    if ($inputUpdateIndex -lt 0 -or $inputNextIndex -lt 0) { throw 'Could not bound InputUpdate for EDSAVE deterministic input tape.' }
+    $inputUpdateStub = @'
+procedure InputUpdate;
+begin
+	InputDeltaX := 0;
+	InputDeltaY := 0;
+	InputShiftPressed := false;
+	if EditorSaveProbeMode = 6 then begin
+		Inc(EditorSaveProbeInputCalls);
+		if EditorSaveProbeInputCalls = 1 then
+			InputKeyPressed := 'S'
+		else
+			InputKeyPressed := 'Q';
+	end else
+		InputKeyPressed := #0;
+end;
+
+'@
+    $stagedInput = $inputOriginal.Substring(0, $inputUpdateIndex) + $inputUpdateStub + $inputOriginal.Substring($inputNextIndex)
 
     $promptStringIndex = $stagedGame.LastIndexOf('procedure SidebarPromptString(', [StringComparison]::Ordinal)
     $promptStringEnd = if ($promptStringIndex -ge 0) { $stagedGame.IndexOf('procedure PauseOnError;', $promptStringIndex, [StringComparison]::Ordinal) } else { -1 }
@@ -1338,6 +1365,9 @@ begin
 		InputKeyPressed := #0;
 	end else if EditorSaveProbeMode = 5 then begin
 		filename := '';
+		InputKeyPressed := #0;
+	end else if EditorSaveProbeMode = 6 then begin
+		filename := 'PLYSAVE';
 		InputKeyPressed := #0;
 	end else
 		InputKeyPressed := KEY_ESCAPE;
@@ -1355,9 +1385,11 @@ end;
     if ($worldSaveRoutineIndex -lt 0 -or $worldSaveBeginIndex -lt 0) { throw 'Could not locate original WorldSave body for call-count instrumentation.' }
     $stagedGame = $stagedGame.Insert($worldSaveBeginIndex + 'begin'.Length, "`r`n`t`tInc(EditorSaveProbeWorldSaveCalls);")
 
+
     [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText($stagedVarsPath, $stagedVars, [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($stagedInputPath, $stagedInput, [Text.UTF8Encoding]::new($false))
     try {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDSAVE.PAS') -Destination (Join-Path $saveStageRoot 'EDSAVE.PAS')
         $probeExe = Join-Path $saveStageBin 'EDSAVE.EXE'
@@ -1370,7 +1402,11 @@ end;
         $savedGamePath = Join-Path $saveStageRoot 'SAVED.SAV'
         $emptySavedGamePath = Join-Path $saveStageRoot 'EMPTY.SAV'
         $cancelledSavedGamePath = Join-Path $saveStageRoot 'CANCEL.SAV'
+        $playerTickOutputPath = Join-Path $saveStageRoot 'EDSTICK.OUT'
+        $playerTickSavePath = Join-Path $saveStageRoot 'PLYSAVE.SAV'
         $firstSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.FIRST.SAV'
+        $firstPlayerTickOutputPath = Join-Path $stageRoot 'EDSTICK.FIRST.OUT'
+        $firstPlayerTickSavePath = Join-Path $stageRoot 'EDSTICK.FIRST.SAV'
         $finalSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.SAV'
         $saveGameOutputPath = Join-Path $saveStageRoot 'SAVEGAME.OUT'
         $firstSaveGameOutputPath = Join-Path $stageRoot 'SAVEGAME.FIRST.OUT'
@@ -1381,6 +1417,8 @@ end;
             Remove-Item -LiteralPath $savedGamePath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $emptySavedGamePath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $cancelledSavedGamePath -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $playerTickOutputPath -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $playerTickSavePath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $saveGameOutputPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $probeExe -Force -ErrorAction SilentlyContinue
             Write-Host "Compiling and running direct Turbo Pascal EditorAskSaveChanged probe: $sessionName"
@@ -1403,6 +1441,15 @@ end;
                 (Get-Item -LiteralPath $savedGamePath).Length -le 514) {
                 throw "Original GameWorldSave did not produce the accepted-mode SAVED.SAV file. See $saveStageRoot\EDSAVE.LOG."
             }
+            if (-not (Test-Path -LiteralPath $playerTickOutputPath -PathType Leaf) -or
+                -not (Test-Path -LiteralPath $playerTickSavePath -PathType Leaf) -or
+                (Get-Item -LiteralPath $playerTickSavePath).Length -le 514) {
+                throw "Original GamePlayLoop in-game S-key path did not produce its deterministic PLYSAVE.SAV output. See $saveStageRoot\EDSAVE.LOG."
+            }
+            $playerTickText = [IO.File]::ReadAllText($playerTickOutputPath) -replace "`r`n", "`n"
+            if ($playerTickText -cne "PLAYER PLYSAVE ORIGINAL 1 1 1 100 30 12 2 1`n") {
+                throw "Unexpected original GamePlayLoop in-game S-key route output: $playerTickText"
+            }
             $saveGameRows = [IO.File]::ReadAllLines($saveGameOutputPath)
             $expectedSaveGameRows = @(
                 'ACCEPT SAVED ORIGINAL 1 1 1',
@@ -1421,6 +1468,8 @@ end;
                 Copy-Item -LiteralPath $savedWorldPath -Destination $firstSavedWorldPath -Force
                 Copy-Item -LiteralPath $savedGamePath -Destination $firstSavedGamePath -Force
                 Copy-Item -LiteralPath $saveGameOutputPath -Destination $firstSaveGameOutputPath -Force
+                Copy-Item -LiteralPath $playerTickOutputPath -Destination $firstPlayerTickOutputPath -Force
+                Copy-Item -LiteralPath $playerTickSavePath -Destination $firstPlayerTickSavePath -Force
             } else {
                 $first = [IO.File]::ReadAllBytes($firstOutput)
                 $second = [IO.File]::ReadAllBytes($probeOutput)
@@ -1441,6 +1490,16 @@ end;
                 $secondSaveGameOutput = [IO.File]::ReadAllBytes($saveGameOutputPath)
                 if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstSaveGameOutput, [byte[]]$secondSaveGameOutput)) {
                     throw 'Original GameWorldSave .SAV state output differed across two fresh DOSBox-X sessions.'
+                }
+                $firstPlayerTickOutput = [IO.File]::ReadAllBytes($firstPlayerTickOutputPath)
+                $secondPlayerTickOutput = [IO.File]::ReadAllBytes($playerTickOutputPath)
+                if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstPlayerTickOutput, [byte[]]$secondPlayerTickOutput)) {
+                    throw 'Original ElementPlayerTick S-key output differed across two fresh DOSBox-X sessions.'
+                }
+                $firstPlayerTickSave = [IO.File]::ReadAllBytes($firstPlayerTickSavePath)
+                $secondPlayerTickSave = [IO.File]::ReadAllBytes($playerTickSavePath)
+                if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstPlayerTickSave, [byte[]]$secondPlayerTickSave)) {
+                    throw 'Original ElementPlayerTick S-key .SAV bytes differed across two fresh DOSBox-X sessions.'
                 }
             }
         }
@@ -1477,6 +1536,24 @@ end;
         Copy-Item -LiteralPath $savedWorldPath -Destination $finalSavedWorldPath -Force
         Copy-Item -LiteralPath $savedGamePath -Destination $finalSavedGamePath -Force
         Copy-Item -LiteralPath $saveGameOutputPath -Destination (Join-Path $stageRoot 'SAVEGAME.OUT') -Force
+        Copy-Item -LiteralPath $playerTickOutputPath -Destination (Join-Path $stageRoot 'EDSTICK.OUT') -Force
+        Copy-Item -LiteralPath $playerTickSavePath -Destination (Join-Path $stageRoot 'EDSTICK.SAV') -Force
+        $pinnedPlayerTickOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDSTICK.OUT'
+        $pinnedPlayerTickSave = Join-Path $PSScriptRoot 'oracle-outputs\EDSTICK.SAV'
+        if (-not (Test-Path -LiteralPath $pinnedPlayerTickOutput -PathType Leaf) -or
+            -not (Test-Path -LiteralPath $pinnedPlayerTickSave -PathType Leaf)) {
+            throw 'Pinned direct-Pascal ElementPlayerTick S-key output is missing.'
+        }
+        $actualPlayerTickText = [IO.File]::ReadAllText((Join-Path $stageRoot 'EDSTICK.OUT')) -replace "`r`n", "`n"
+        $pinnedPlayerTickText = [IO.File]::ReadAllText($pinnedPlayerTickOutput) -replace "`r`n", "`n"
+        if ($actualPlayerTickText -cne $pinnedPlayerTickText) {
+            throw 'Direct Pascal ElementPlayerTick S-key output differs from the pinned oracle capture.'
+        }
+        if (-not [Linq.Enumerable]::SequenceEqual(
+            [byte[]][IO.File]::ReadAllBytes((Join-Path $stageRoot 'EDSTICK.SAV')),
+            [byte[]][IO.File]::ReadAllBytes($pinnedPlayerTickSave))) {
+            throw 'Direct Pascal ElementPlayerTick S-key .SAV bytes differ from the pinned oracle capture.'
+        }
         $script:editorSaveChangedWorldOutput = $finalSavedWorldPath
         $script:editorGameSaveOutput = $finalSavedGamePath
         return (Join-Path $stageRoot 'EDSAVE.OUT')
@@ -1484,6 +1561,7 @@ end;
         [IO.File]::WriteAllText($stagedEditorPath, $editorOriginal, [Text.UTF8Encoding]::new($false))
         [IO.File]::WriteAllText($stagedGamePath, $gameOriginal, [Text.UTF8Encoding]::new($false))
         [IO.File]::WriteAllText($stagedVarsPath, $varsOriginal, [Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText($stagedInputPath, $inputOriginal, [Text.UTF8Encoding]::new($false))
     }
 }
 

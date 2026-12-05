@@ -1,5 +1,5 @@
 program EditorAskSaveChangedProbe;
-uses Crt, Video, GameVars, Game, Editor;
+uses Crt, Video, GameVars, Game, Editor, Elements, Input, Sounds;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
@@ -8,6 +8,7 @@ end;
 var
 	output: text;
 	saveOutput: text;
+	playerTickOutput: text;
 	mode, i, fileNameLength: integer;
 begin
 	VideoWriteText := QuietWrite;
@@ -97,4 +98,46 @@ begin
 		Ord(World.Info.IsSave), ' ', EditorSaveProbeSaveCalls, ' ',
 		EditorSaveProbeWorldSaveCalls);
 	Close(saveOutput);
+
+	{ Exercise the original in-game caller, rather than calling GameWorldSave
+	  directly. ElementPlayerTick and GameWorldSave run unchanged; the staged
+	  prompt hook provides only the deterministic filename. }
+	WorldUnload;
+	WorldCreate;
+	World.BoardCount := 1;
+	World.Info.unk1 := 0;
+	World.Info.Name := 'ORIGINAL';
+	World.Info.IsSave := true;
+	SavedGameFileName := 'OLDNAME';
+	EditorSaveProbeMode := 6;
+	EditorSaveProbePromptCalls := 0;
+	EditorSaveProbeSaveCalls := 0;
+	EditorSaveProbeWorldSaveCalls := 0;
+	EditorSaveProbeInputCalls := 0;
+	GameStateElement := E_PLAYER;
+	JustStarted := false;
+	GamePaused := false;
+	GamePlayExitRequested := false;
+	TickSpeed := 0;
+	TickTimeCounter := 0;
+	SoundTimeCheckCounter := 0;
+	TimerTicks := 0;
+	UseSystemTimeForElapsed := false;
+	SoundEnabled := false;
+	SoundIsPlaying := false;
+	SoundCurrentPriority := -1;
+	SoundBlockQueueing := false;
+	SoundBuffer := '';
+	SoundBufferPos := 1;
+	SoundDurationCounter := 1;
+	SoundDurationMultiplier := 1;
+	Assign(playerTickOutput, 'EDSTICK.OUT');
+	Rewrite(playerTickOutput);
+	GamePlayLoop(false);
+	WriteLn(playerTickOutput, 'PLAYER ', SavedGameFileName, ' ', World.Info.Name, ' ',
+		Ord(World.Info.IsSave), ' ', EditorSaveProbeSaveCalls, ' ',
+		EditorSaveProbeWorldSaveCalls, ' ', World.Info.Health, ' ',
+		Board.Stats[0].X, ' ', Board.Stats[0].Y, ' ', EditorSaveProbeInputCalls,
+		' ', Ord(GamePlayExitRequested));
+	Close(playerTickOutput);
 end.
