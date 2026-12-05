@@ -1160,7 +1160,14 @@
         "tools/pascal-compat/compare-door-message.js",
         "tools/pascal-compat/compare-door-sound.js",
         "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
-        "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md"
+        "tools/compatibility/evidence/2026-11-30-e2-04-door-touch-key-branch.md",
+        "tools/pascal-compat/PUSHTCH.PAS::case 15 Boulder pushed east into Water",
+        "tools/pascal-compat/PUSHTCH.EXPECTED (15 pinned direct Pascal rows)",
+        "tools/pascal-compat/compare-pushable-touch.js",
+        "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
+        "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.md",
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.out"
       ],
       "oracle_output": {
         "direct_pascal_outputs": [
@@ -29783,9 +29790,14 @@
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-transporter-branch-differential.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-transporter-branch-differential.md",
+          "tools/pascal-compat/PUSHTCH.PAS::case 15 Boulder pushed east into Water",
+          "tools/pascal-compat/PUSHTCH.EXPECTED (15 pinned direct Pascal rows)",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.md",
+          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.out"
         ],
-        "verification_result": "Partial: Empty bypass and non-empty recursion outcomes are represented by open, Solid, recursive Boulder, and Transporter targets; other target classes remain open."
+        "verification_result": "Direct compiled-Pascal/production route 15 uses Water as a non-empty recursive target; the Water tile and Boulder remain unchanged. Two fresh focused runs matched 15/15 routes and 945/945 fields, with byte-identical Pascal output and 2/2 runtime-suite passes. Open, Solid, recursive Boulder, Transporter, and Water targets are represented; other target classes and broader gameplay interaction remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0907",
@@ -29831,9 +29843,14 @@
           "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
           "tools/runtime-compat/run.js",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-transporter-branch-differential.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-pushable-transporter-branch-differential.md",
+          "tools/pascal-compat/PUSHTCH.PAS::case 15 Boulder pushed east into Water",
+          "tools/pascal-compat/PUSHTCH.EXPECTED (15 pinned direct Pascal rows)",
+          "tools/pascal-compat/verify.ps1::PushableTouchOnly",
+          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.md",
+          "tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.out"
         ],
-        "verification_result": "Partial: walkable Empty targets and non-walkable Solid/Transporter targets were compared; other walkable element classes remain open."
+        "verification_result": "Direct compiled-Pascal/production route 15 uses Water as a non-empty target and matches the source walkability decision: Water and Boulder remain unchanged. Two fresh focused runs matched 15/15 routes and 945/945 fields, with byte-identical Pascal output and 2/2 runtime-suite passes. Other walkable element classes and integrated movement remain open."
       },
       {
         "id": "E2-04-BR-ELEMENTS-0923",
