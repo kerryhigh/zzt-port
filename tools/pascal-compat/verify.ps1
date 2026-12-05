@@ -7,6 +7,7 @@ param(
     [switch]$OopFlowOnly,
     [switch]$OopSendCursorOnly,
     [switch]$OopUnknownCounterOnly,
+    [switch]$OopMissingValueOnly,
     [switch]$OopCounterNonpositiveOnly,
     [switch]$OopFindStringBoundaryOnly,
     [switch]$OopFlagsAliasOnly,
@@ -258,6 +259,7 @@ if ($DrawSurroundingsPhaseTwoNonBreakableOnly) { $stageName = 'pascal-compat-dra
 if ($OopFlowOnly) { $stageName = 'pascal-compat-oop-flow' }
 if ($OopSendCursorOnly) { $stageName = 'pascal-compat-oop-send-cursor' }
 if ($OopUnknownCounterOnly) { $stageName = 'pascal-compat-oop-unknown-counter' }
+if ($OopMissingValueOnly) { $stageName = 'pascal-compat-oop-missing-value' }
 if ($OopCounterNonpositiveOnly) { $stageName = 'pascal-compat-oop-counter-nonpositive' }
 if ($OopFindStringBoundaryOnly) { $stageName = 'pascal-compat-oop-find-boundary' }
 if ($OopFlagsAliasOnly) { $stageName = 'pascal-compat-oop-flags-alias' }
@@ -3151,6 +3153,61 @@ if ($OopUnknownCounterOnly) {
         Pop-Location
     }
     Write-Host 'Focused unknown-counter OOP direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($OopMissingValueOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIVM.PAS') -Destination (Join-Path $stageRoot 'OOPGIVM.PAS')
+    Write-Host 'Compiling reconstructed Pascal and the direct OOP #GIVE/#TAKE empty-value branch probe.'
+    Invoke-DosboxSession 'OOPGIVM-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    Invoke-DosboxSession 'OOPGIVM-COMPILE' @('TPC.EXE /B /EBIN /UBIN OOPGIVM.PAS > OOPGIVM.LOG') 'max'
+    foreach ($logName in @('ENGINE.LOG', 'OOPGIVM.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "Empty-value OOP probe did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $probeOutput = Join-Path $stageRoot 'OOPGIVM.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('OOPGIVM-RUN-A', 'OOPGIVM-RUN-B')) {
+        if (Test-Path -LiteralPath $probeOutput) { Remove-Item -LiteralPath $probeOutput -Force }
+        Invoke-DosboxSession $runName @('BIN\OOPGIVM.EXE') 'max'
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal empty-value OOP probe did not write OOPGIVM.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Direct Pascal OOP empty-value output differed across two fresh DOSBox-X sessions.'
+        }
+    }
+    $pinnedOracle = Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-05-e2-05-oop-missing-value.out'
+    $pinnedHash = 'E43E3D85CA522C712C0FCBEAB67C9C5DC808F7C05B9280946ADCF4A867D7F34B'
+    if (-not (Test-Path -LiteralPath $pinnedOracle -PathType Leaf)) {
+        throw "Pinned OOP empty-value Pascal oracle is missing: $pinnedOracle"
+    }
+    if ((Get-FileHash -LiteralPath $pinnedOracle -Algorithm SHA256).Hash -cne $pinnedHash -or
+        [Convert]::ToBase64String([IO.File]::ReadAllBytes($probeOutput)) -ne
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedOracle))) {
+        throw 'Fresh direct Pascal OOP empty-value capture differs from the pinned oracle bytes.'
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-missing-value.js' `
+            $probeOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP empty-value comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host "Focused direct-Pascal OOP empty-value output: $probeOutput"
+    Write-Host (Get-Content -LiteralPath $probeOutput -Raw).Trim()
     return
 }
 
