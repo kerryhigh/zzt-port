@@ -97,6 +97,7 @@ tools/compatibility/evidence/2026-12-04-e2-04-pushable-player-exclusion-differen
 tools/compatibility/evidence/2026-12-05-e2-04-pushable-water-target-differential.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-05-oop-send-cursor.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-05-e2-05-oop-unknown-counter.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable-cells.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.out -text whitespace=cr-at-eol

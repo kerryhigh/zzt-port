@@ -261,6 +261,10 @@ function pascalSoundParse(input) {
   if (oopCounterResult !== 0) throw new Error(`OOP counter-overflow check returned ${oopCounterResult}`);
   console.log('ZZT-OOP GIVE/TAKE: signed 16-bit boundaries for all six counters and same-line flow match Pascal');
 
+  const oopUnknownCounterResult = oopInstance.exports.run_oop_unknown_counter_capture_checks();
+  if (oopUnknownCounterResult !== 0) throw new Error(`OOP unknown-counter nil-route check returned ${oopUnknownCounterResult}`);
+  console.log('ZZT-OOP GIVE/TAKE: unknown counter names preserve all counters and continue to the following script line');
+
   const oopZapRestoreResult = oopInstance.exports.run_oop_zap_restore_checks();
   if (oopZapRestoreResult !== 0) throw new Error(`OOP ZAP/RESTORE check returned ${oopZapRestoreResult}`);
   console.log('ZZT-OOP ZAP/RESTORE: directives mutate labels in place and restore repeated zapped labels');

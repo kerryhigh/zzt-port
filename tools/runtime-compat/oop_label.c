@@ -71,6 +71,7 @@ static uint8_t oop_any_outputs[(ZOO_MAX_ELEMENT + 1) * 2];
 static int16_t oop_bind_selector_outputs[OOP_BIND_SELECTOR_CASES * OOP_BIND_SELECTOR_OUTPUT_STRIDE];
 static uint8_t oop_bind_self_outputs[4 + 25 + 4 + 22];
 static int16_t oop_counter_outputs[24 * 3];
+static int16_t oop_unknown_counter_outputs[2 * 10];
 static int16_t oop_char_outputs[8 * 4];
 static int16_t oop_put_outputs[8 * 10];
 static int16_t oop_place_tile_outputs[261 * 8];
@@ -84,6 +85,7 @@ static uint8_t oop_send_capture_outputs[158];
 static int16_t oop_flow_outputs[11 * OOP_FLOW_ROW_FIELDS];
 static int16_t oop_random_walk_outputs[6 * 11];
 static int oop_counter_output_count;
+static int oop_unknown_counter_output_count;
 static char oop_any_name[64];
 static uint8_t oop_value_input[64];
 static uint8_t oop_line_input[320];
@@ -1051,6 +1053,64 @@ int32_t run_oop_counter_overflow_checks(void) {
 			return 3 + counter_id * 4;
 		if (run_oop_counter_case(take_scripts[counter_id], counter_id, 1, 0, 0))
 			return 4 + counter_id * 4;
+	}
+	return 0;
+}
+
+static int run_oop_unknown_counter_case(int case_id, const char *script) {
+	static const int16_t initial_counters[6] = { 91, 92, 93, 94, 95, 96 };
+	zoo_stat *stat;
+	int16_t *out;
+	int counter_id;
+	int script_length = (int) strlen(script);
+	memset(&test_state, 0, sizeof(test_state));
+	test_state.board.stat_count = 1;
+	stat = &test_state.board.stats[1];
+	stat->x = 10;
+	stat->y = 10;
+	stat->cycle = 0;
+	stat->data = (char *) script;
+	stat->data_len = (int16_t) script_length;
+	stat->data_pos = 0;
+	for (counter_id = 0; counter_id < 6; counter_id++) {
+		*test_counter_pointer(counter_id) = initial_counters[counter_id];
+	}
+	test_state.func_draw_sidebar = test_draw_sidebar;
+	zoo_oop_execute(&test_state, 1, &stat->data_pos, "Unknown counter");
+	if (oop_unknown_counter_output_count >= 2) return 90;
+	out = &oop_unknown_counter_outputs[oop_unknown_counter_output_count * 10];
+	out[0] = (int16_t) case_id;
+	out[1] = test_state.world.info.health;
+	out[2] = test_state.world.info.ammo;
+	out[3] = test_state.world.info.gems;
+	out[4] = test_state.world.info.torches;
+	out[5] = test_state.world.info.score;
+	out[6] = test_state.world.info.board_time_sec;
+	out[7] = stat->cycle;
+	out[8] = stat->data_pos;
+	out[9] = stat->data_len;
+	oop_unknown_counter_output_count++;
+	for (counter_id = 0; counter_id < 6; counter_id++) {
+		if (*test_counter_pointer(counter_id) != initial_counters[counter_id]) return 20 + counter_id;
+	}
+	if (stat->cycle != 5) return 30;
+	return 0;
+}
+
+uint32_t oop_unknown_counter_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_unknown_counter_outputs;
+}
+
+int32_t run_oop_unknown_counter_capture_checks(void) {
+	static const char *scripts[2] = {
+		"#GIVE MYSTERY 9 #CYCLE 77\r#CYCLE 5\r",
+		"#TAKE MYSTERY 9 #CYCLE 77\r#CYCLE 5\r"
+	};
+	int case_id;
+	oop_unknown_counter_output_count = 0;
+	for (case_id = 0; case_id < 2; case_id++) {
+		int result = run_oop_unknown_counter_case(case_id + 1, scripts[case_id]);
+		if (result != 0) return result + (case_id * 40);
 	}
 	return 0;
 }

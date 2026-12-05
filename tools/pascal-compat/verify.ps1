@@ -6,6 +6,7 @@ param(
     [switch]$OopThenOnly,
     [switch]$OopFlowOnly,
     [switch]$OopSendCursorOnly,
+    [switch]$OopUnknownCounterOnly,
     [switch]$OopFlagsAliasOnly,
     [switch]$OopBecomeDieOnly,
     [switch]$OopZapRestoreOnly,
@@ -252,6 +253,7 @@ if ($DrawSurroundingsPhaseTwoOnly) { $stageName = 'pascal-compat-draw-phase2-bre
 if ($DrawSurroundingsPhaseTwoNonBreakableOnly) { $stageName = 'pascal-compat-draw-phase2-nonbreakable' }
 if ($OopFlowOnly) { $stageName = 'pascal-compat-oop-flow' }
 if ($OopSendCursorOnly) { $stageName = 'pascal-compat-oop-send-cursor' }
+if ($OopUnknownCounterOnly) { $stageName = 'pascal-compat-oop-unknown-counter' }
 if ($OopFlagsAliasOnly) { $stageName = 'pascal-compat-oop-flags-alias' }
 if ($BindReuseOnly) { $stageName = 'pascal-compat-bind-reuse' }
 if ($BindOrderOnly) { $stageName = 'pascal-compat-bind-order' }
@@ -757,6 +759,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPANYPRB.PAS') -Destination (J
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDSEL.PAS') -Destination (Join-Path $stageRoot 'BINDSEL.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINDWIN.PAS') -Destination (Join-Path $stageRoot 'BINDWIN.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIV.PAS') -Destination (Join-Path $stageRoot 'OOPGIV.PAS')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIVU.PAS') -Destination (Join-Path $stageRoot 'OOPGIVU.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPCHAR.PAS') -Destination (Join-Path $stageRoot 'OOPCHAR.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPPUT.PAS') -Destination (Join-Path $stageRoot 'OOPPUT.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPPUSH.PAS') -Destination (Join-Path $stageRoot 'OOPPUSH.PAS')
@@ -3048,6 +3051,53 @@ if ($OopSendCursorOnly) {
         Pop-Location
     }
     Write-Host 'Focused OOP SEND cursor, lock, length, and control-flow comparison passed.'
+    return
+}
+
+if ($OopUnknownCounterOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIVU.PAS') -Destination (Join-Path $stageRoot 'OOPGIVU.PAS')
+    Write-Host 'Compiling reconstructed Pascal and the direct OOP #GIVE/#TAKE unknown-counter nil-route probe.'
+    Invoke-DosboxSession 'OOPGIVU-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    Invoke-DosboxSession 'OOPGIVU-COMPILE-RUN' @(
+        'TPC.EXE /B /EBIN /UBIN OOPGIVU.PAS > OOPGIVU.LOG',
+        'BIN\OOPGIVU.EXE 1',
+        'BIN\OOPGIVU.EXE 2'
+    ) 'max'
+    foreach ($logName in @('ENGINE.LOG', 'OOPGIVU.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "Unknown-counter OOP probe did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+    $oopUnknownRows = [Collections.Generic.List[string]]::new()
+    for ($caseId = 1; $caseId -le 2; $caseId++) {
+        $caseOutputPath = Join-Path $stageRoot ('OOPGU{0:D2}.OUT' -f $caseId)
+        if (-not (Test-Path -LiteralPath $caseOutputPath -PathType Leaf)) {
+            throw "Direct Pascal unknown-counter case $caseId did not write its output."
+        }
+        $caseOutput = [IO.File]::ReadAllLines($caseOutputPath)
+        if ($caseOutput.Count -ne 1 -or $caseOutput[0] -notmatch ('^{0}(?:\s+-?\d+){{9}}$' -f $caseId)) {
+            throw "Unexpected direct Pascal unknown-counter case $caseId output: $([string]::Join('; ', $caseOutput))"
+        }
+        $oopUnknownRows.Add($caseOutput[0])
+    }
+    $oopUnknownOutput = Join-Path $stageRoot 'OOPGIVU.OUT'
+    [IO.File]::WriteAllLines($oopUnknownOutput, $oopUnknownRows, [Text.Encoding]::ASCII)
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-oop-unknown-counter.js' `
+            $oopUnknownOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP unknown-counter comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused unknown-counter OOP direct Pascal and D/DP comparison passed.'
     return
 }
 
@@ -6486,6 +6536,27 @@ for ($caseId = 1; $caseId -le 24; $caseId++) {
 }
 [IO.File]::WriteAllLines((Join-Path $stageRoot 'OOPGIV.OUT'), $oopGiveRows, [Text.Encoding]::ASCII)
 
+Write-Host 'Compiling and running direct Turbo Pascal unknown OOP #GIVE/#TAKE counter cases: OOPGIVUPRB'
+$oopUnknownCommands = @(
+    'TPC.EXE /B /EBIN /UBIN OOPGIVU.PAS > OOPGIVU.LOG',
+    'BIN\OOPGIVU.EXE 1',
+    'BIN\OOPGIVU.EXE 2'
+)
+Invoke-DosboxSession 'OOPGIVUPRB' $oopUnknownCommands 'max'
+$oopUnknownRows = [Collections.Generic.List[string]]::new()
+for ($caseId = 1; $caseId -le 2; $caseId++) {
+    $caseOutputPath = Join-Path $stageRoot ('OOPGU{0:D2}.OUT' -f $caseId)
+    if (-not (Test-Path -LiteralPath $caseOutputPath -PathType Leaf)) {
+        throw "Turbo Pascal unknown-counter OOP case $caseId did not create its output file."
+    }
+    $caseOutput = [IO.File]::ReadAllLines($caseOutputPath)
+    if ($caseOutput.Count -ne 1 -or $caseOutput[0] -notmatch ('^{0}(?:\s+-?\d+){{9}}$' -f $caseId)) {
+        throw "Unexpected Turbo Pascal unknown-counter OOP case $caseId output: $([string]::Join('; ', $caseOutput))"
+    }
+    $oopUnknownRows.Add($caseOutput[0])
+}
+[IO.File]::WriteAllLines((Join-Path $stageRoot 'OOPGIVU.OUT'), $oopUnknownRows, [Text.Encoding]::ASCII)
+
 Write-Host 'Compiling and running direct Turbo Pascal OOP #CHAR boundary cases: OOPCHARPRB'
 $oopCharCommands = [Collections.Generic.List[string]]::new()
 $oopCharCommands.Add('TPC.EXE /B /EBIN /UBIN OOPCHAR.PAS > OOPCHAR.LOG')
@@ -8773,6 +8844,10 @@ try {
         (Join-Path $stageRoot 'OOPGIV.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP #GIVE/#TAKE comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-oop-unknown-counter.js' `
+        (Join-Path $stageRoot 'OOPGIVU.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production OOP unknown-counter comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-oop-char.js' `
         (Join-Path $stageRoot 'OOPCHAR.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_label.wasm')
