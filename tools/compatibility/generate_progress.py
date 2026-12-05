@@ -824,16 +824,16 @@ def main() -> None:
     if e2_03_player_save_action and e2_03_player_save_action.get("date", "")[:10] >= latest_focused_run.get("date", "")[:10]:
         latest_focused_run = {
             "date": e2_03_player_save_action.get("date"),
-            "routine": "PlayerTick S-key save action and shared UI prompt suspension (focused P)",
+            "routine": "Integrated PlayerTick S-key → shared InputUpdate → UI save route (focused P)",
             "source_revision": e2_03_player_save_action.get("source_revision"),
             "published_source_commit": e2_03_player_save_action.get("published_source_commit"),
             "evidence": e2_03_player_save_action.get("evidence"),
             "detail": (
                 f"P runtime suite {e2_03_player_save_action.get('runtime_suite_runs_passed', 'not recorded')}/{e2_03_player_save_action.get('runtime_suite_runs', 'not recorded')} passed (exit {e2_03_player_save_action.get('runtime_suite_exit_code', 'not recorded')}); "
-                f"player action yields and resumes once, and shared prompt checks accepted, empty, Escape, and accepted-name persistence; "
+                f"production replay covers S → typed PLY → Left → S → Enter saving PLS.SAV, plus empty and Escape no-file routes; player continuation resumes once and prompt keys are consumed; "
                 f"toolchain NDK {e2_03_player_save_action.get('toolchain', {}).get('ndk', 'not recorded')}, Node {e2_03_player_save_action.get('toolchain', {}).get('node', 'not recorded')}; "
-                f"Windows adapter source forwarding S through zoo_ui_input_key built successfully with existing CTest {e2_03_player_save_action.get('windows_frontend_adapter', {}).get('ctest_passed', 'not recorded')}/{e2_03_player_save_action.get('windows_frontend_adapter', {}).get('ctest_total', 'not recorded')} after published checkpoint `{e2_03_player_save_action.get('windows_frontend_adapter', {}).get('published_source_commit', 'not recorded')}`; this is platform build evidence with no live key smoke or engine acceptance credit; "
-                f"no new D/DP comparison, integrated-fixture credit, clean-suite credit, acceptance closure, or blocker closure; AC001/AC004 remain partial"
+                f"Windows CTest {e2_03_player_save_action.get('current_source_builds', {}).get('windows', {}).get('ctest_passed', 'not recorded')}/{e2_03_player_save_action.get('current_source_builds', {}).get('windows', {}).get('ctest_total', 'not recorded')} and Android build {e2_03_player_save_action.get('current_source_builds', {}).get('android', {}).get('status', 'not recorded')}; no live frontend/device smoke; "
+                f"same-key-tape Pascal differential pending; existing D/DP outputs remain separate; no E2-10 fixture or clean-suite credit, acceptance closure, or blocker closure; AC001/AC004 remain partial"
             ),
         }
 

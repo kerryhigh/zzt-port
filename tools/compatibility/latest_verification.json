@@ -2290,7 +2290,7 @@
       "Player element metadata representation differs: Pascal mutates ElementDefs[4].Character while LibZoo uses a draw callback. The resulting Player tick glyph and virtual-cell behavior now directly match across 18 routes, all 14 CurrentTick residues, and 144/144 compared fields (E2-08-AC004 complete); broad cell, text-window, and sound coverage remains open under AC002/AC003.",
       "Editor flood-fill and .HI table semantics are now shared and directly compared; placement/paste/stat mutation side effects and other Editor.PAS state changes remain outside the platform-neutral API.",
       "F05 and F08 each counted 834 Pascal and 835 production identical-value redraws; that one-count same-value output cadence remains classified under the existing poll/render environment rule. In F05 state-transition T3, the cumulative effective-cell counter is Pascal 6003 versus production 6004 even though the complete ordered 6006-write stream and every logical-cycle counter match; this derived counter is excluded only at intermediate T checkpoints in F05/F08 and remains recorded for E2-03 transition acceptance. Undefined and process-pointer bytes follow the checklist contract.",
-      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZooÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
+      "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZoo\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
       "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator matched only procedure completion/success and CurrentBoard=1 (2/2 outcomes). A W/P replay on the CurrentBoard=0 truncated file matched 10,278 state fields through GameTitleLoop while staying on complete board 0. A second W/P route selected CurrentBoard=1 and opened the missing zero-length board; 36/36 defined world/game fields matched across P/C/T. Its 12-byte stale `Title screen` Pascal board-name tail and all other out-of-record state are allocator-dependent and excluded. The latter route is counted in the latest clean suite, but neither route adds E2-10 credit or closes AC001/AC003/AC004; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
       "The Pascal sidebar is emitted by GAME.PAS::SidebarClearLine as x=60-79 VideoWriteText presentation cells, while LibZoo exposes sidebar state through func_draw_sidebar update flags for the frontend. A temporary widened cell-counter trace therefore compared different capture scopes (T1 count 35 versus 5); it is classified as frontend presentation scope, excluded from clean-suite and unexplained-mismatch totals, and does not demonstrate a shared-engine behavior mismatch. See tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md.",
       "The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.",
@@ -4873,7 +4873,7 @@
       "logical_clock": "UseSystemTimeForElapsed=false; the staged Sounds unit does not install the hardware timer vector, leaving its zero-initialized TimerTicks fixed; production uses a fixed logical clock at 0 hsec and immediate zero-duration scheduler checks.",
       "staging_interventions": [
         "Staging hooks provide deterministic input, state capture, and termination after return to the title monitor; the original GamePromptEndPlay, GamePlayLoop, and GameTitleLoop control flow is unchanged.",
-        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probeÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s deterministic logical clock; no hardware timing output is compared.",
+        "The existing Pascal staging copy disables hardware interrupt installation for the sound timer and uses the direct probe\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u20ac\u017e\u00c2\u00a2s deterministic logical clock; no hardware timing output is compared.",
         "Production resolves the same refused and accepted prompt results at the shared API boundary, then executes the real zoo_tick scheduler and zoo_world_return_title path."
       ],
       "oracle_output": {
@@ -35160,14 +35160,14 @@
         "E2-03-AC004"
       ],
       "evidence_class": "P",
-      "result": "passed_production_only_player_tick_and_shared_ui_save_action_assertions",
+      "result": "passed_integrated_production_player_tick_shared_ui_prompt_route",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions_this_followup": 0,
       "direct_differential_comparisons_this_followup": 0,
       "reused_direct_pascal_sessions": 2,
       "reused_pascal_production_serialized_comparisons": 1,
-      "runtime_suite_runs": 2,
-      "runtime_suite_runs_passed": 2,
+      "runtime_suite_runs": 3,
+      "runtime_suite_runs_passed": 3,
       "runtime_suite_exit_code": 0,
       "player_tick_assertions": [
         "production zoo_tick invokes the player S branch and yields RETURN_NEXT_FRAME with a state-2 continuation",
@@ -35179,16 +35179,16 @@
         "SAVED plus Enter writes once; empty plus Enter and Escape perform no file operation and retain the filename",
         "accepted PLYSAVE becomes the next default and opens PLYSAVE.SAV"
       ],
-      "test_boundary": "Player loop and shared UI consumer are verified in separate production harnesses; UI action is injected by the harness, and video/file operations are stubbed. This is not an integrated player-to-UI differential.",
+      "test_boundary": "The new integrated production harness runs actual zoo_tick, PlayerTick, zoo_ui_tick, the string-prompt callback, zoo_input_update, and zoo_world_save. It stubs video and captures bytes in an in-memory IO driver. The focused Pascal probe separately injects prompt outcomes and does not use the same typed-key tape; no same-tape D/DP comparison or E2-10 fixture credit is claimed.",
       "integrated_fixture_credit_added": 0,
       "clean_suite_credit_added": false,
       "release_blocker_closed": false,
-      "source_revision": "2d5e98d279810a6211ebed80418367299c43719a",
-      "source_tree_sha": "3f13cbdfe965aaaaf62146dafe5f512c3fca97fa",
-      "published_source_commit": "13211adfa18c32bf93b77675a6ed526ad5e24759",
-      "published_tree_sha": "3f13cbdfe965aaaaf62146dafe5f512c3fca97fa",
-      "parent_local_revision": "165eff97146e145e5fca242996de257bb8fb4511",
-      "parent_published_revision": "fcb2b8fe14d6d71f1e427c057a9a19adcd7ed9c6",
+      "source_revision": "3036195382c54ab3d45c83df8253c17dfcde4754",
+      "source_tree_sha": "e855480c857379b0155808aa5130075264bde3dc",
+      "published_source_commit": "0b05293763ca927d01e49fda1b34a7d9f020f980",
+      "published_tree_sha": "e855480c857379b0155808aa5130075264bde3dc",
+      "parent_local_revision": "0f78e5fde8f6a7a28a64fef26c6c8ca6a998abbd",
+      "parent_published_revision": "c2dd3d228c0138131eec26b1a8992904cc11d54e",
       "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
       "android_build": {
         "status": "passed",
@@ -35199,7 +35199,8 @@
         ],
         "engine_acceptance_credit": 0,
         "device_smoke": false,
-        "runs": 2
+        "runs": 3,
+        "last_source_revision": "3036195382c54ab3d45c83df8253c17dfcde4754"
       },
       "windows_frontend_adapter": {
         "status": "passed_build_and_existing_ctest",
@@ -35227,7 +35228,108 @@
         "gradle": "8.11.1",
         "java": "17.0.20.1"
       },
-      "note": "Two final full runtime-suite runs passed after all implementation and harness changes. Three earlier invocations stopped before completion due to harness setup errors (one compile declaration issue and two unresolved unused UI import issues); no production compatibility assertion failed in those attempts. Existing direct D prompt outcomes and the 835/835-byte serializer DP are reused from the linked player-loop save-route evidence. No integrated-fixture, clean-suite, acceptance-closure, or blocker-closure credit."
+      "note": "Three completed full runtime verification runs are recorded (3/3 passed); the latest run was after adding and includes the Left-edit path. The two earlier completed runs preceded that final Left-edit case. Three earlier invocations stopped before completion due to harness setup errors (one compile declaration issue and two unresolved unused UI import issues); no production compatibility assertion failed. Existing direct Pascal D prompt outcomes and the separate 835/835-byte serializer DP are reused; neither is a differential for the integrated typed-key tape. Windows build and CTest passed 3/3; Android assembleDebug passed for arm64-v8a and x86_64. No device or live GUI/key smoke, same-tape Pascal differential, E2-10 fixture credit, clean-suite credit, acceptance closure, or blocker closure.",
+      "integrated_production_route": {
+        "evidence_class": "P",
+        "components_exercised": [
+          "zoo_tick",
+          "zoo_e_player_tick",
+          "zoo_ui_tick",
+          "zoo_ui_prompt_string_cb",
+          "zoo_input_update",
+          "zoo_world_save",
+          "production serializer"
+        ],
+        "input_tape": [
+          "s",
+          "P",
+          "L",
+          "Y",
+          "ZOO_KEY_LEFT",
+          "S",
+          "ZOO_KEY_ENTER"
+        ],
+        "cases": [
+          {
+            "case": "accepted-name",
+            "saved_filename": "PLY.SAV",
+            "open_count": 1,
+            "serialized_bytes": 839
+          },
+          {
+            "case": "empty-accepted-name",
+            "backspaces": 8,
+            "file_open_count": 0,
+            "previous_name_preserved": true
+          },
+          {
+            "case": "escape-cancel",
+            "file_open_count": 0,
+            "previous_name_preserved": true
+          },
+          {
+            "case": "left-edit",
+            "typed": "PLY",
+            "left_key_deletes_last_character": true,
+            "typed_suffix": "S",
+            "saved_filename": "PLS.SAV",
+            "file_open_count": 1
+          }
+        ],
+        "post_prompt_input": {
+          "key_pressed": 0,
+          "key_buffer_count": 0
+        },
+        "player_continuation_resumed_once": true,
+        "serialized_bytes_differential": "not performed; 839-byte production capture is not compared to the separate 835-byte Pascal fixture",
+        "integrated_fixture_credit_added": 0
+      },
+      "current_source_builds": {
+        "source_revision": "3036195382c54ab3d45c83df8253c17dfcde4754",
+        "source_tree_sha": "e855480c857379b0155808aa5130075264bde3dc",
+        "published_source_commit": "0b05293763ca927d01e49fda1b34a7d9f020f980",
+        "published_tree_sha": "e855480c857379b0155808aa5130075264bde3dc",
+        "android": {
+          "status": "passed",
+          "command": "$env:GRADLE_USER_HOME=build/gradle-user-home; .\\gradlew.bat :app:assembleDebug",
+          "abis": [
+            "arm64-v8a",
+            "x86_64"
+          ],
+          "exit_code": 0,
+          "device_smoke": false,
+          "engine_acceptance_credit": 0,
+          "warnings": [
+            "Clang ignored the existing GCC optimize pragma",
+            "the existing prompt callback result variable is unused"
+          ]
+        },
+        "windows": {
+          "status": "passed",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+          "exit_code": 0,
+          "ctest_passed": 3,
+          "ctest_total": 3,
+          "live_gui_or_keyboard_smoke": false,
+          "engine_acceptance_credit": 0,
+          "warnings": [
+            "four size_t-to-int conversion warnings in zoo_ui_prompt.c"
+          ]
+        }
+      },
+      "source_derived_expectations": [
+        {
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::PromptString",
+          "location": "559-627",
+          "rule": "Each prompt iteration calls InputReadWaitKey; printable input is accepted only for bytes #32 through #127, Left or Backspace deletes the final character, and Escape restores the old buffer."
+        },
+        {
+          "source": "third_party/reconstruction-of-zzt/SRC/INPUT.PAS::InputReadWaitKey",
+          "location": "384-390",
+          "rule": "InputReadWaitKey repeats InputUpdate until InputKeyPressed is nonzero."
+        }
+      ],
+      "pascal_keyboard_tape_differential": "not run; the direct Pascal probe injects prompt outcomes at the prompt boundary and does not process the integrated PLY/Left/S/Enter key tape"
     }
   }
 }

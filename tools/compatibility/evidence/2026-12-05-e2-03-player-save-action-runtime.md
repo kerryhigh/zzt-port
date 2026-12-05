@@ -1,6 +1,6 @@
 # E2-03 — Production player S-key save action
 
-**Result:** focused production regressions passed. E2-03-AC001 and E2-03-AC004 remain **partial**; no acceptance case, integrated fixture, clean-suite gate, or blocker was closed.
+**Result:** focused production regressions and the integrated production save-input replay passed. E2-03-AC001 and E2-03-AC004 remain **partial**; no acceptance case, E2-10 fixture, clean-suite gate, or blocker was closed.
 
 ## Compatibility gap and implementation
 
@@ -16,22 +16,28 @@ The actual production `zoo_tick` and player callback verify that:
 - Further ticks remain suspended while the request is pending: the stat cursor and torch timer do not advance.
 - Resolving the request resumes after the save branch exactly once: the stat cursor advances once and the torch timer decrements once.
 
-In a separate harness, the shared UI route verifies that:
+The shared UI route and the integrated replay verify that:
 
 - The shared UI consumes the request and opens the actual string prompt callback.
 - `SAVED` writes once; empty acceptance and Escape perform no file operation and retain the prior filename; a separately asserted accepted `PLYSAVE` becomes the next save name and opens `PLYSAVE.SAV`.
+- The integrated production loop begins with the real player `S` key path, enters the shared prompt, processes typed `PLY`, Left, `S`, and Enter through `zoo_ui_input_key` and shared `zoo_input_update`, then writes `PLS.SAV` through `zoo_world_save`.
+- Separate integrated cases accept an empty name after Backspace input and cancel with Escape; neither opens a file, and both preserve the previous filename.
+- After prompt completion, the shared input buffer has no queued key and `key_pressed` is zero; the player continuation resumes once and normal tick timing continues.
 
-The UI harness stubs video and file boundaries. Its injected action request tests the shared UI consumer; the actual player-loop test separately exercises the production `zoo_tick`. These are production regressions, not one combined engine/UI replay or a direct differential of the production player loop.
+The integrated replay uses actual production `zoo_tick`, player callback, UI tick, prompt callback, input update, and serializer code. It stubs video and captures file output in an in-memory IO driver. The accepted `PLY` route writes one 839-byte file; the edited `PLS` route verifies the saved filename and shared prompt editing. These are P regressions: no serialized byte match or Pascal differential is claimed for the 839-byte fixture.
 
 ## Direct Pascal evidence and remaining comparison
 
-The already-published direct Pascal probe in [`2026-12-05-e2-03-player-loop-sav-route.md`](2026-12-05-e2-03-player-loop-sav-route.md) ran two fresh DOSBox-X sessions. Its three `GamePlayLoop(false) -> ElementPlayerTick S -> GameWorldSave` outcomes repeated identically, and the accepted `.SAV` matched production serialization at 835/835 bytes. That is D for the prompt outcomes and DP for the accepted serialized bytes. The new player-loop assertions above are P only: production key dispatch, per-tick state, and the whole player-to-UI sequence have not yet been compared field by field with Pascal. AC001 and AC004 therefore remain partial.
+The already-published direct Pascal probe in [`2026-12-05-e2-03-player-loop-sav-route.md`](2026-12-05-e2-03-player-loop-sav-route.md) ran two fresh DOSBox-X sessions. Its three `GamePlayLoop(false) -> ElementPlayerTick S -> GameWorldSave` outcomes repeated identically, and its accepted `.SAV` matched the separate production serializer fixture at 835/835 bytes. That is D for those instrumented route outcomes and DP for that 835-byte fixture. The compiled probe supplied the prompt result at its existing boundary; it did not run the same `PLY`, Left, `S`, Enter byte tape as the new replay.
+
+The expected typed-key behavior is source-derived from `GAME.PAS::PromptString` calling `InputReadWaitKey` on each iteration and `INPUT.PAS::InputReadWaitKey` calling `InputUpdate`. The new replay verifies that production consumes its shared Pascal-quirk input buffer while the prompt is active and does not replay the name into gameplay. This is not direct compiled-Pascal evidence for the same input tape. The production-only 839-byte file is not compared against the separate 835-byte DP fixture. AC001 and AC004 therefore remain partial.
 
 ## Verification
 
-- `powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1`: exit 0 on two final runs after the last code and harness changes. The suite includes the player action timing assertions and the shared prompt callback comparisons.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1`: exit 0 on three final full runs after the implementation and harness changes. The latest run includes the integrated typed-key player-to-UI save replay.
 - Three earlier suite attempts stopped before completion due to harness setup errors: one compile attempt hit the freestanding test header's missing `strcpy` declaration, then two runs hit unresolved unused UI imports. Those were corrected; no production compatibility assertion failed. They are not counted as mismatches.
-- `:app:assembleDebug`: succeeded for Android `arm64-v8a` and `x86_64` after the shared API change. This is a platform build check only; it earns no Engine 2.0 acceptance credit, and no device smoke was run.
+- `:app:assembleDebug`: succeeded for Android `arm64-v8a` and `x86_64` after the prompt-input change. This is a platform build check only; it earns no Engine 2.0 acceptance credit, and no device smoke was run. Clang reported the existing unsupported optimize pragma and the prompt callback's unused callback-result variable.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1`: native x64 executable built and CTest passed 3/3 after the prompt-input change. MSVC emitted four `size_t`-to-`int` conversion warnings in the prompt source. No live window or keyboard smoke was run.
 - Toolchain: Android NDK `27.2.12479018`, bundled Clang `18.0.3`, Node.js `v22.19.0`, Gradle `8.11.1`, and JVM `17.0.20.1`.
 
 ## Windows adapter integration check
@@ -44,7 +50,7 @@ The Win32 frontend no longer intercepts in-game `S` to open a frontend-owned pro
 
 ## Source checkpoint
 
-- Local implementation commit: `2d5e98d279810a6211ebed80418367299c43719a`, tree `3f13cbdfe965aaaaf62146dafe5f512c3fca97fa`, parent `165eff97146e145e5fca242996de257bb8fb4511`.
-- Published through the connected GitHub integration as [`13211adfa18c32bf93b77675a6ed526ad5e24759`](https://github.com/kerryhigh/zzt-port/commit/13211adfa18c32bf93b77675a6ed526ad5e24759), with the same tree and the mapped prior remote commit as parent. The `main` ref and commit tree were read back through the integration.
+- Local implementation commit: `3036195382c54ab3d45c83df8253c17dfcde4754`, tree `e855480c857379b0155808aa5130075264bde3dc`, parent `0f78e5fde8f6a7a28a64fef26c6c8ca6a998abbd`.
+- Published through the connected GitHub integration as [`0b05293763ca927d01e49fda1b34a7d9f020f980`](https://github.com/kerryhigh/zzt-port/commit/0b05293763ca927d01e49fda1b34a7d9f020f980), with the same tree and mapped parent `c2dd3d228c0138131eec26b1a8992904cc11d54e`. All five changed source/test blobs matched their local Git object IDs; `main`, the commit tree, and the prompt source file were read back through the integration.
 
 No acceptance IDs were added and the frozen inventory denominator is unchanged.
