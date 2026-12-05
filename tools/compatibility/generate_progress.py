@@ -832,6 +832,7 @@ def main() -> None:
                 f"P runtime suite {e2_03_player_save_action.get('runtime_suite_runs_passed', 'not recorded')}/{e2_03_player_save_action.get('runtime_suite_runs', 'not recorded')} passed (exit {e2_03_player_save_action.get('runtime_suite_exit_code', 'not recorded')}); "
                 f"player action yields and resumes once, and shared prompt checks accepted, empty, Escape, and accepted-name persistence; "
                 f"toolchain NDK {e2_03_player_save_action.get('toolchain', {}).get('ndk', 'not recorded')}, Node {e2_03_player_save_action.get('toolchain', {}).get('node', 'not recorded')}; "
+                f"Windows adapter source forwarding S through zoo_ui_input_key built successfully with existing CTest {e2_03_player_save_action.get('windows_frontend_adapter', {}).get('ctest_passed', 'not recorded')}/{e2_03_player_save_action.get('windows_frontend_adapter', {}).get('ctest_total', 'not recorded')} after published checkpoint `{e2_03_player_save_action.get('windows_frontend_adapter', {}).get('published_source_commit', 'not recorded')}`; this is platform build evidence with no live key smoke or engine acceptance credit; "
                 f"no new D/DP comparison, integrated-fixture credit, clean-suite credit, acceptance closure, or blocker closure; AC001/AC004 remain partial"
             ),
         }

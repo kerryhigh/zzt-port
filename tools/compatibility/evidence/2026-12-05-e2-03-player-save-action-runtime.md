@@ -34,6 +34,14 @@ The already-published direct Pascal probe in [`2026-12-05-e2-03-player-loop-sav-
 - `:app:assembleDebug`: succeeded for Android `arm64-v8a` and `x86_64` after the shared API change. This is a platform build check only; it earns no Engine 2.0 acceptance credit, and no device smoke was run.
 - Toolchain: Android NDK `27.2.12479018`, bundled Clang `18.0.3`, Node.js `v22.19.0`, Gradle `8.11.1`, and JVM `17.0.20.1`.
 
+## Windows adapter integration check
+
+The Win32 frontend no longer intercepts in-game `S` to open a frontend-owned prompt. For that key, `WM_KEYDOWN` falls through `send_key` to `zoo_ui_input_key`, which calls `zoo_input_key_press`; the frontend's `zoo_ui_tick`/`zoo_tick` loop then uses the shared player action and shared save prompt. `zoo_ui_input_key` also records a UI key event, but the ordinary in-game `S` event is not a UI command and is not consumed as one. The title-screen speed shortcut remains in the title route.
+
+- `powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1`: Release x64 build succeeded and existing CTest checks passed 3/3 after the adapter change.
+- The source path was inspected and the frontend was compiled; there was no live Windows key injection, GUI smoke, or interactive save test. This is platform integration evidence only, with zero Engine 2.0 acceptance credit.
+- Adapter checkpoint: local `da4367b5267336eb35a95f9e7be27d2de4db990a` (tree `59a8eefe79851921541bcf743a93efa97dcfc270`), published through @GitHub as [`3172f2f932fc1fdf8252fe78e2d19d9de6b43e5f`](https://github.com/kerryhigh/zzt-port/commit/3172f2f932fc1fdf8252fe78e2d19d9de6b43e5f) with the mapped preceding remote checkpoint as parent.
+
 ## Source checkpoint
 
 - Local implementation commit: `2d5e98d279810a6211ebed80418367299c43719a`, tree `3f13cbdfe965aaaaf62146dafe5f512c3fca97fa`, parent `165eff97146e145e5fca242996de257bb8fb4511`.

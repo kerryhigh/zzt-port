@@ -35201,6 +35201,22 @@
         "device_smoke": false,
         "runs": 2
       },
+      "windows_frontend_adapter": {
+        "status": "passed_build_and_existing_ctest",
+        "source_revision": "da4367b5267336eb35a95f9e7be27d2de4db990a",
+        "source_tree_sha": "59a8eefe79851921541bcf743a93efa97dcfc270",
+        "published_source_commit": "3172f2f932fc1fdf8252fe78e2d19d9de6b43e5f",
+        "published_tree_sha": "59a8eefe79851921541bcf743a93efa97dcfc270",
+        "key_route": "WM_KEYDOWN -> send_key -> zoo_ui_input_key -> zoo_input_key_press -> shared zoo_tick/ElementPlayerTick; pending save action is consumed by shared zoo_ui_tick",
+        "route_basis": "Inspected route_gameplay_key to confirm in-game S is not intercepted; zoo_ui_input_key queues the pressed key into zoo->input and the UI queue does not consume it as a gameplay command.",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
+        "build_exit_code": 0,
+        "ctest_passed": 3,
+        "ctest_total": 3,
+        "engine_acceptance_credit": 0,
+        "live_key_smoke": false,
+        "verification_scope": "Native frontend build and existing CTest checks only; no live key injection or GUI smoke."
+      },
       "evidence": "tools/compatibility/evidence/2026-12-05-e2-03-player-save-action-runtime.md",
       "toolchain": {
         "runtime_harness": "Android NDK 27.2.12479018 bundled Clang 18.0.3 targeting WebAssembly; Node.js v22.19.0",
