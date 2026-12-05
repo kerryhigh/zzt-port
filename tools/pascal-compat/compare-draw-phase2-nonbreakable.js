@@ -35,7 +35,7 @@ if (!Number.isInteger(expectedEventCount) || expectedEventCount < 0
     env: new Proxy({}, { get: () => () => 0 })
   });
   const status = instance.exports.run_draw_phase2_nonbreakable_check();
-  if (status !== 0) throw new Error(`Production DrawPlayerSurroundings Breakable capture returned ${status}`);
+  if (status !== 0) throw new Error(`Production DrawPlayerSurroundings non-Breakable capture returned ${status}`);
 
   const rngPointer = instance.exports.draw_phase2_nonbreakable_rng_output_ptr();
   const rng = new Int32Array(instance.exports.memory.buffer, rngPointer, 3);
