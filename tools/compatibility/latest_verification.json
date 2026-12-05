@@ -7399,7 +7399,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "09ebcdda298c763030b5cf8d2acacd2d31abf5f6",
+    "published_revision": "93d7ce56369bb01345dc69d03e1dc82b4744a572",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -8064,65 +8064,92 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "id": "2026-12-04-e2-03-in-game-sav-save-route",
-      "date": "2026-12-04",
-      "blocker": "E2-03",
-      "acceptance_case": "E2-03-AC001",
-      "related_acceptance_cases": [
-        "E2-03-AC001",
-        "E2-03-AC004"
+      "id": "2026-12-05-e2-04-pushable-transporter-chain",
+      "date": "2026-12-05",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC002",
+      "supporting_acceptance_cases": [
+        "E2-04-AC003"
       ],
-      "routine": "GAME.PAS::GameWorldSave → WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
+      "routine": "ElementPushableTouch / ElementPushablePush -> ElementTransporterMove (PUSHTCH.OUT freshly compiled)",
       "evidence_class": "D+DP+P",
-      "result": "passed_focused_direct_pascal_and_production_callback_differential",
+      "result": "passed_focused_direct_pascal_production_differential",
       "acceptance_case_status": "partial",
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_probe_programs": 1,
-      "direct_pascal_routes_added": 3,
       "direct_pascal_output_repeated_identically": true,
       "direct_differential_comparisons": 2,
       "differential_comparisons_passed": 2,
       "differential_exit_code": 0,
-      "cases_matched": 3,
-      "cases_total": 3,
-      "serialized_bytes_matched": 835,
-      "serialized_bytes_total": 835,
-      "pinned_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVESAV.SAV",
-      "oracle_output_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
-      "state_output": "ACCEPT SAVED ORIGINAL 1 1 1\nEMPTY EMPTY ORIGINAL 1 1 0\nESCAPE CANCEL ORIGINAL 1 1 0",
-      "state_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-      "runtime_suite_runs": 1,
-      "runtime_suite_runs_passed": 1,
+      "unique_cases_matched": 12,
+      "cases_matched": 12,
+      "cases_total": 12,
+      "fields_matched": 744,
+      "fields_total": 744,
+      "cases_matched_per_run": 12,
+      "cases_total_per_run": 12,
+      "fields_matched_per_run": 744,
+      "fields_total_per_run": 744,
+      "cumulative_cases_matched": 24,
+      "cumulative_cases_total": 24,
+      "cumulative_fields_matched": 1488,
+      "cumulative_fields_total": 1488,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
       "runtime_suite_exit_code": 0,
-      "serializer_suite_runs": 1,
-      "serializer_suite_runs_passed": 1,
-      "serializer_suite_exit_code": 0,
       "unexplained_mismatches": 0,
-      "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
-      "source_revision": "656275549f68e802cea5afd7803cd26cab7aa64a",
+      "oracle_output": {
+        "path": "tools/compatibility/evidence/2026-12-05-e2-04-pushable-transporter-chain-differential.out",
+        "raw_bytes": 2159,
+        "raw_sha256": "C3C1C428967C9AAC116C084BD21B97624BAEF4E08FC212DE9864B8C0C581CFA2",
+        "routes": 12,
+        "fields_per_route": 62,
+        "repeated_identically_across_focused_runs": true
+      },
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pushable_touch",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_push",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_move",
+        "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks"
+      ],
+      "production_comparator": "tools/pascal-compat/compare-pushable-touch.js",
+      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PushableTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "focused_exit_code": 0,
+      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+      "source_revision": "d00a7af3ba78c2fe4c0c82d63f22e81d8d207323",
       "worktree_changes_included_in_checkpoint": false,
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
-      "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename, accepted-empty value, and Escape only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
+      "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-pushable-transporter-chain-differential.md",
       "toolchain": {
-        "turbo_pascal": "Borland Turbo Pascal 5.5 (external TPC.EXE/TURBO.TPL)",
-        "dosbox_x_file_version": "2022.09.0",
-        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-        "node": "v22.19.0",
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "22.19.0",
         "python": "3.13.7",
         "android_ndk": "27.2.12479018"
       },
-      "note": "Accepted filename, accepted-empty filename, and Escape outcomes were compared in the actual production callback against repeated direct Pascal output; the accepted SAV also matches 835/835 bytes. Focused route only: no ElementPlayerTick/GamePlayLoop entry, no integrated fixture, no E2-11 clean-suite credit, and no blocker closure. E2-03-AC001 and AC004 remain partial.",
-      "source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-      "published_source_commit": "2e3ae0635ee7f39d0522f8bae9028674af8fbc00",
-      "published_source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-      "published_source_parent": "18dc7b261f81aeb2183ed534db300531c4794db9",
-      "save_prompt_routes_matched": 3,
-      "save_prompt_routes_total": 3,
-      "pinned_prompt_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT",
-      "prompt_oracle_output_bytes": 84,
-      "prompt_oracle_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"
+      "reference_sources": [
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS",
+          "sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71"
+        }
+      ],
+      "probe_source_sha256": "2911243A6BC3B16AF77B730A3EE19FDB509BB60B44295E0C024A9E1E4D183280",
+      "production_harness_source_sha256": "738A0397370BCA3A5FAA1C8B28B0C259F9EC18224B46428D2F2C1291CE2E3143",
+      "production_comparator_sha256": "CB9CDE9797AF2B50B3926546E4E71FDE30630BD2B3AC672D817A8514A66B93AE",
+      "production_wasm_sha256": "766AD2F3164FFC5C278EC882AA52C102A12A91F05A1D7FEE5DF6077E30F0E779",
+      "interventions": "Each Pascal case seeds the board and transporter stats, allocates IoTmpBuf before WorldCreate, then invokes the original TouchProc with VideoWriteText replaced only by an output-capture callback. The equivalent production capture calls actual shared TouchProc implementations. Both states seed E_BOARD_EDGE at x=15 to bound failed transporter searches. No RNG, clock, or gameplay semantic hooks are used.",
+      "source_derived_expectations": "ElementPushablePush tests transporter dispatch, entry direction, reverse-facing linked destinations, walkability, and recursion in reconstructed ELEMENTS.PAS. All compared output values in this record come from direct compiled-Pascal runs.",
+      "production_only_observations": "The shared runtime compatibility suite passed 2/2 focused invocations. This is P evidence separate from the direct D/DP route comparisons.",
+      "verification_limit": "This records isolated direct callback routes only. It adds no integrated E2-10 fixture, E2-11 clean-suite credit, or acceptance/blocker closure. Destructible targets, other pushable element classes, actual board-edge interactions, and integrated PlayerTick/GamePlayLoop movement remain open.",
+      "preliminary_harness_attempt": "One initial runtime run stopped before comparison because the synthetic production board omitted a boundary tile; the same-facing linked-gate route then read beyond the initialized test board. Matching E_BOARD_EDGE setup at x=15 fixed the harness. This was not a Pascal/production behavior mismatch.",
+      "acceptance_ids_changed": [],
+      "integrated_fixture_credit": 0,
+      "release_blockers_closed": 0,
+      "detail": "D 2/2 fresh Turbo Pascal sessions with identical pinned rows; DP 2/2 comparisons, 12/12 routes and 744/744 fields per run; P shared runtime suite 2/2; no unexplained mismatches. E2-04 AC002/AC003 remain partial.",
+      "source_tree_sha": "aab99fa99aaaedbe2465dd200f5a28eb933e5841",
+      "published_source_commit": "93d7ce56369bb01345dc69d03e1dc82b4744a572",
+      "published_source_tree_sha": "aab99fa99aaaedbe2465dd200f5a28eb933e5841",
+      "published_source_parent": "cead0ebc22adb679a80b3424342ec7025a11213d"
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -25441,8 +25468,8 @@
         "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PushableTouchOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
         "focused_exit_code": 0,
         "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
-        "source_revision": "7c1d5a951155840f2e6fc607abe7edc872888834",
-        "worktree_changes_included_in_checkpoint": true,
+        "source_revision": "d00a7af3ba78c2fe4c0c82d63f22e81d8d207323",
+        "worktree_changes_included_in_checkpoint": false,
         "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-pushable-transporter-chain-differential.md",
         "toolchain": {
           "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
@@ -25469,7 +25496,11 @@
         "acceptance_ids_changed": [],
         "integrated_fixture_credit": 0,
         "release_blockers_closed": 0,
-        "detail": "D 2/2 fresh Turbo Pascal sessions with identical pinned rows; DP 2/2 comparisons, 12/12 routes and 744/744 fields per run; P shared runtime suite 2/2; no unexplained mismatches. E2-04 AC002/AC003 remain partial."
+        "detail": "D 2/2 fresh Turbo Pascal sessions with identical pinned rows; DP 2/2 comparisons, 12/12 routes and 744/744 fields per run; P shared runtime suite 2/2; no unexplained mismatches. E2-04 AC002/AC003 remain partial.",
+        "source_tree_sha": "aab99fa99aaaedbe2465dd200f5a28eb933e5841",
+        "published_source_commit": "93d7ce56369bb01345dc69d03e1dc82b4744a572",
+        "published_source_tree_sha": "aab99fa99aaaedbe2465dd200f5a28eb933e5841",
+        "published_source_parent": "cead0ebc22adb679a80b3424342ec7025a11213d"
       }
     ],
     "e2_09_editor_set_copy": {
@@ -28205,8 +28236,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "8f5b77e3964cf12aec1a6a963b76710999798cb5",
-    "remote_parent": "499736cade2f561025e8f877a533093535f05cc6",
+    "published_tree_sha": "aab99fa99aaaedbe2465dd200f5a28eb933e5841",
+    "remote_parent": "cead0ebc22adb679a80b3424342ec7025a11213d",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -28360,7 +28391,7 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "d8bf629ef16ad2ec2a453b6db71c0bbd64d577b7",
+    "published_local_source_commit": "d00a7af3ba78c2fe4c0c82d63f22e81d8d207323",
     "publication_method": "Connected @GitHub integration created and verified each published checkpoint from its exact local tree and mapped parent; branch updates were fast-forward only.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
@@ -29512,7 +29543,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "8f5b77e3964cf12aec1a6a963b76710999798cb5",
+    "published_local_source_tree": "aab99fa99aaaedbe2465dd200f5a28eb933e5841",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -32095,6 +32126,15 @@
         "local_parent": "a3d29f46b0687af9905f67111ac1a8c8e3737939",
         "published_parent": "499736cade2f561025e8f877a533093535f05cc6",
         "verification": "Connected @GitHub integration verified matching tree and mapped parent; main advanced without force. The progress report, evidence note, and raw Pascal output were fetched back and their blob SHAs matched."
+      },
+      {
+        "local_commit": "d00a7af3ba78c2fe4c0c82d63f22e81d8d207323",
+        "local_tree_sha": "aab99fa99aaaedbe2465dd200f5a28eb933e5841",
+        "published_commit": "93d7ce56369bb01345dc69d03e1dc82b4744a572",
+        "published_tree_sha": "aab99fa99aaaedbe2465dd200f5a28eb933e5841",
+        "local_parent": "7c1d5a951155840f2e6fc607abe7edc872888834",
+        "published_parent": "cead0ebc22adb679a80b3424342ec7025a11213d",
+        "verification": "Connected @GitHub integration verified the exact local tree and mapped parent; main advanced fast-forward without force. The progress report, acceptance inventory, verification record, evidence note, and raw Pascal output were fetched back and their blob SHAs matched."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -32181,7 +32221,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md",
       "limitations": "Only the affirmative EditorLoop Z route with one deterministic state is compared. Decline/cancel behavior, other editor mutations, and full .HI behavior remain open."
     },
-    "published_parent": "499736cade2f561025e8f877a533093535f05cc6",
+    "published_parent": "cead0ebc22adb679a80b3424342ec7025a11213d",
     "e2_01_editor_board_select": {
       "id": "e2-01-editor-board-select",
       "date": "2026-12-03",
@@ -32296,65 +32336,32 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-04-e2-03-in-game-sav-save-route",
-      "date": "2026-12-04",
-      "blocker": "E2-03",
-      "acceptance_case": "E2-03-AC001",
+      "id": "2026-12-05-e2-04-pushable-transporter-chain",
+      "date": "2026-12-05",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC002",
       "related_acceptance_cases": [
-        "E2-03-AC001",
-        "E2-03-AC004"
+        "E2-04-AC002",
+        "E2-04-AC003"
       ],
-      "routine": "GAME.PAS::GameWorldSave → WorldSave accepted/empty/Escape .SAV routes; zoo_ui_save_world_cb",
+      "routine": "ElementPushableTouch / ElementPushablePush -> ElementTransporterMove (PUSHTCH.OUT freshly compiled)",
       "evidence_class": "D+DP+P",
-      "result": "passed_focused_direct_pascal_and_production_callback_differential",
-      "acceptance_case_status": "partial",
+      "cases_matched": 12,
+      "cases_total": 12,
+      "fields_matched": 744,
+      "fields_total": 744,
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
-      "direct_pascal_probe_programs": 1,
-      "direct_pascal_routes_added": 3,
-      "direct_pascal_output_repeated_identically": true,
       "direct_differential_comparisons": 2,
       "differential_comparisons_passed": 2,
-      "differential_exit_code": 0,
-      "cases_matched": 3,
-      "cases_total": 3,
-      "serialized_bytes_matched": 835,
-      "serialized_bytes_total": 835,
-      "pinned_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVESAV.SAV",
-      "oracle_output_sha256": "B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192",
-      "state_output": "ACCEPT SAVED ORIGINAL 1 1 1\nEMPTY EMPTY ORIGINAL 1 1 0\nESCAPE CANCEL ORIGINAL 1 1 0",
-      "state_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-      "runtime_suite_runs": 1,
-      "runtime_suite_runs_passed": 1,
-      "runtime_suite_exit_code": 0,
-      "serializer_suite_runs": 1,
-      "serializer_suite_runs_passed": 1,
-      "serializer_suite_exit_code": 0,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
       "unexplained_mismatches": 0,
-      "evidence": "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
-      "source_revision": "656275549f68e802cea5afd7803cd26cab7aa64a",
-      "worktree_changes_included_in_checkpoint": false,
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
-      "intervention": "Clean reconstructed sources copied to EDSAVECLEAN; deterministic accepted filename, accepted-empty value, and Escape only at staged SidebarPromptString; count-only instrumentation at GameWorldSave/WorldSave entry; no Pascal save semantics changed.",
-      "toolchain": {
-        "turbo_pascal": "Borland Turbo Pascal 5.5 (external TPC.EXE/TURBO.TPL)",
-        "dosbox_x_file_version": "2022.09.0",
-        "dosbox_x_executable_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-        "node": "v22.19.0",
-        "python": "3.13.7",
-        "android_ndk": "27.2.12479018"
-      },
-      "note": "Accepted filename, accepted-empty filename, and Escape outcomes were compared in the actual production callback against repeated direct Pascal output; the accepted SAV also matches 835/835 bytes. Focused route only: no ElementPlayerTick/GamePlayLoop entry, no integrated fixture, no E2-11 clean-suite credit, and no blocker closure. E2-03-AC001 and AC004 remain partial.",
-      "source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-      "published_source_commit": "2e3ae0635ee7f39d0522f8bae9028674af8fbc00",
-      "published_source_tree_sha": "1c3889995ff3add6570d517e22918ac6511d731a",
-      "published_source_parent": "18dc7b261f81aeb2183ed534db300531c4794db9",
-      "save_prompt_routes_matched": 3,
-      "save_prompt_routes_total": 3,
-      "pinned_prompt_oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT",
-      "prompt_oracle_output_bytes": 84,
-      "prompt_oracle_output_sha256": "7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15",
-      "runtime_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1"
+      "source_revision": "d00a7af3ba78c2fe4c0c82d63f22e81d8d207323",
+      "source_tree_sha": "aab99fa99aaaedbe2465dd200f5a28eb933e5841",
+      "published_source_commit": "93d7ce56369bb01345dc69d03e1dc82b4744a572",
+      "evidence": "tools/compatibility/evidence/2026-12-05-e2-04-pushable-transporter-chain-differential.md",
+      "worktree_changes_included_in_checkpoint": false
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
