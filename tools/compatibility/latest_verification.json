@@ -27971,6 +27971,24 @@
         "date": "2026-12-07",
         "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md",
         "summary": "E2-09 EditorAppendBoard stale title tail: two fresh Pascal sessions repeated the 1,154-byte save; shared production matched all 1,154 bytes, and runtime and serializer suites passed. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker closure. GitHub publication remains blocked by the connector's 50,000-byte blob limit."
+      },
+      {
+        "id": "2026-12-07-e2-01-element-callback-routine-mappings",
+        "date": "2026-12-07",
+        "summary": "Reconciled 21 Pascal element routine rows with existing shared implementations, fixtures, and direct callback evidence. The routine inventory now has 152/223 mapped or explicitly scoped; 71 remain. The 326/326 declaration audit and six audit regression checks pass. No new behavioral evidence or acceptance closure.",
+        "evidence": "tools/compatibility/evidence/2026-12-07-e2-01-element-callback-routine-mappings.md"
+      },
+      {
+        "id": "2026-12-07-e2-02-zzt-prefix-shard-27",
+        "date": "2026-12-07",
+        "summary": "E2-02 .ZZT WorldLoad prefix shard 13312-13823: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 13,824/26,465 total prefixes covered; 12,641 remain. No acceptance or blocker closure.",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md"
+      },
+      {
+        "id": "2026-12-07-e2-02-zzt-prefix-shard-28",
+        "date": "2026-12-07",
+        "summary": "E2-02 .ZZT WorldLoad prefix shard 13824-14335: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 14,336/26,465 total prefixes covered; 12,129 remain. No acceptance or blocker closure.",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -32084,38 +32102,38 @@
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-body-boundaries.md"
     },
     "e2_01_routine_inventory_audit_latest": {
-      "id": "2026-12-07-e2-01-routine-inventory-refresh",
-      "date": "2026-12-07T10:16:39Z",
+      "id": "2026-12-07-e2-01-element-callback-routine-mappings",
+      "date": "2026-12-07T22:44:37Z",
       "blocker": "E2-01",
       "acceptance_case": "E2-01-AC001",
       "evidence_class": "S",
-      "result": "passed_for_source_declaration_and_scope_inventory_reconciliation",
+      "result": "passed source routine and existing callback mapping audit; acceptance remains partial",
       "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
+      "audit_tests_command": "python tools/compatibility/test_routine_inventory_audit.py",
       "exit_code": 0,
-      "source_revision": "c7fbb70925b6c03a4aea811c5cfcda470b3565bf",
-      "source_tree_sha": "055e9b21d9cf660e673a301942d42714df6dd216",
-      "worktree_inventory_changes_included": true,
+      "audit_tests_passed": 6,
+      "audit_tests_total": 6,
+      "source_revision": "cb8891c10dc99bdbabc3eedce8266a5832ada4b8",
+      "source_tree_sha": "df9af334c32c0b82834a14cf8230312f49e6c42c",
       "inventory_revision": "engine-2.0-initial-freeze-correction-3",
       "source_units": 11,
       "inventory_routine_records": 223,
       "pascal_declaration_sites": 326,
       "matched_declaration_sites": 326,
-      "records_with_scope_decision": 131,
-      "scope_mapping_still_required": 92,
+      "records_with_scope_decision": 152,
+      "scope_mapping_still_required": 71,
       "partially_mapped_records": 4,
+      "reused_element_callback_mappings": 21,
+      "callback_mapping_errors": 0,
       "missing_inventory_declarations": 0,
       "stale_inventory_locations": 0,
       "redundant_source_location_references": 0,
-      "e2_09_editor_routine_records": 27,
-      "e2_09_editor_routines_in_scope": 19,
-      "e2_09_editor_presentation_exclusions": 8,
-      "e2_09_previously_unclassified_rows_reconciled": 10,
       "pascal_oracle_invoked": false,
       "production_gameplay_invoked": false,
       "clean_suite_credit": false,
       "integrated_fixture_credit": false,
-      "evidence": "tools/compatibility/evidence/2026-12-07-e2-01-routine-inventory-refresh.md",
-      "machine_evidence": "tools/compatibility/evidence/2026-12-07-e2-01-routine-inventory-refresh.json",
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-01-element-callback-routine-mappings.md",
+      "machine_evidence": "tools/compatibility/evidence/2026-12-07-e2-01-element-callback-routine-mappings.json",
       "source_sha256": {
         "third_party/reconstruction-of-zzt/SRC/ZZT.PAS": "a7a836cacae96ed3b3657331114d55afd8d429cfd2f4084fac03762c6e2102ec",
         "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS": "95f0f75261840f15297465e23a40f7c7df592292c810a53a4faa144ac318e1e0",
@@ -32129,7 +32147,7 @@
         "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a",
         "third_party/reconstruction-of-zzt/SRC/VIDEO.PAS": "79becdf46717af20002048c916a4f6274027f8ff6825dfebb0f012e778e601cc"
       },
-      "verification_limit": "S-only source inventory audit. It does not compile or execute Pascal, invoke production gameplay, run direct differentials, or close E2-01-AC001. The frozen acceptance denominator remains unchanged."
+      "verification_limit": "The 21 callback links reuse existing D/DP evidence. This audit does not run Pascal, production gameplay, or new differentials; selected behavior routes and E2-01-AC001 remain partial. No acceptance status changed."
     },
     "e2_01_editor_append_board": {
       "id": "2026-12-03-e2-01-shared-editor-append-board-save",
@@ -37283,6 +37301,54 @@
       "publication_status": "GitHub connector truncates uploaded blobs above 50,000 decoded bytes; assistance requested",
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md",
       "verification_limit": "One controlled title-memory and allocator history; prompt drawing and physical input not exercised. E2-09-AC002 remains partial; reused focused staging does not satisfy the E2-11 gate."
+    },
+    "e2_01_routine_inventory_audit_before_callback_reconciliation": {
+      "id": "2026-12-07-e2-01-routine-inventory-refresh",
+      "date": "2026-12-07T10:16:39Z",
+      "blocker": "E2-01",
+      "acceptance_case": "E2-01-AC001",
+      "evidence_class": "S",
+      "result": "passed_for_source_declaration_and_scope_inventory_reconciliation",
+      "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
+      "exit_code": 0,
+      "source_revision": "c7fbb70925b6c03a4aea811c5cfcda470b3565bf",
+      "source_tree_sha": "055e9b21d9cf660e673a301942d42714df6dd216",
+      "worktree_inventory_changes_included": true,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-3",
+      "source_units": 11,
+      "inventory_routine_records": 223,
+      "pascal_declaration_sites": 326,
+      "matched_declaration_sites": 326,
+      "records_with_scope_decision": 131,
+      "scope_mapping_still_required": 92,
+      "partially_mapped_records": 4,
+      "missing_inventory_declarations": 0,
+      "stale_inventory_locations": 0,
+      "redundant_source_location_references": 0,
+      "e2_09_editor_routine_records": 27,
+      "e2_09_editor_routines_in_scope": 19,
+      "e2_09_editor_presentation_exclusions": 8,
+      "e2_09_previously_unclassified_rows_reconciled": 10,
+      "pascal_oracle_invoked": false,
+      "production_gameplay_invoked": false,
+      "clean_suite_credit": false,
+      "integrated_fixture_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-01-routine-inventory-refresh.md",
+      "machine_evidence": "tools/compatibility/evidence/2026-12-07-e2-01-routine-inventory-refresh.json",
+      "source_sha256": {
+        "third_party/reconstruction-of-zzt/SRC/ZZT.PAS": "a7a836cacae96ed3b3657331114d55afd8d429cfd2f4084fac03762c6e2102ec",
+        "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS": "95f0f75261840f15297465e23a40f7c7df592292c810a53a4faa144ac318e1e0",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+        "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+        "third_party/reconstruction-of-zzt/SRC/INPUT.PAS": "7b36ff4a6c3f607db86bef210a7ed8a924b25fafa3acb13c5553702ce933bcea",
+        "third_party/reconstruction-of-zzt/SRC/KEYS.PAS": "6bd5176158956f69a1a33be087c12fbb51fa97c52ed7640e1ead34860e292173",
+        "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS": "9a24453f13ea86cf832719f204bef135b41a0fd6fed4c1d80657551516406378",
+        "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a",
+        "third_party/reconstruction-of-zzt/SRC/VIDEO.PAS": "79becdf46717af20002048c916a4f6274027f8ff6825dfebb0f012e778e601cc"
+      },
+      "verification_limit": "S-only source inventory audit. It does not compile or execute Pascal, invoke production gameplay, run direct differentials, or close E2-01-AC001. The frozen acceptance denominator remains unchanged."
     }
   }
 }
