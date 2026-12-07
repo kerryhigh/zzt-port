@@ -1299,12 +1299,21 @@ def main() -> None:
             if focused_published_commit else
             f"publication pending: {engine_attempt.get('publication_status', 'not recorded')}"
         )
+        focused_toolchain = engine_attempt.get("toolchain", {})
+        focused_toolchain_summary = (
+            f"TP {focused_toolchain.get('turbo_pascal', 'not recorded').split(';')[0]}; "
+            f"DOSBox-X {focused_toolchain.get('dosbox_x', 'not recorded').split(';')[0]}; "
+            f"Android NDK/Clang {focused_toolchain.get('android_ndk_wasm_harness', 'not recorded').split(';')[0]}; "
+            f"Node {focused_toolchain.get('node', 'not recorded')}; "
+            f"Python {focused_toolchain.get('python', 'not recorded')}"
+        )
         lines.extend([
             "",
             "### Current development attempt",
             "",
             f"- Focused {engine_attempt.get('blocker', 'engine')} case `{engine_attempt.get('id', 'not recorded')}`: {engine_attempt.get('cases_matched', 'not recorded')}/{engine_attempt.get('cases_total', 'not recorded')} selected route; {focused_measure}. Direct Pascal sessions: {engine_attempt.get('direct_pascal_sessions_passed', 'not recorded')}/{engine_attempt.get('direct_pascal_sessions', 'not recorded')}; differential invocations: {engine_attempt.get('differential_comparisons_passed', 'not recorded')}/{engine_attempt.get('direct_differential_comparisons', 'not recorded')}; runtime-suite executions: {engine_attempt.get('runtime_suite_runs_passed', 'not recorded')}/{engine_attempt.get('runtime_suite_runs', 'not recorded')}; unexplained mismatches: {engine_attempt.get('unexplained_mismatches', 'not recorded')}.",
             f"- Source `{engine_attempt.get('source_revision', 'not recorded')}` (tree `{engine_attempt.get('source_tree_sha', 'not recorded')}`); {focused_publication_note}. This supplemental route does not alter clean-suite totals or close an acceptance case.",
+            f"- Toolchain: {focused_toolchain_summary}. Binary hashes and the exact command are in `tools/compatibility/latest_verification.json`.",
             f"- Evidence: [`{engine_attempt.get('evidence', 'evidence path not recorded')}`]({engine_attempt.get('evidence', 'evidence path not recorded')}).",
         ])
     elif star_tick_attempt:

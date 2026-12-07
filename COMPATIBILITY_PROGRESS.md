@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-07 — `OopExecute #BECOME TIGER through OopPlaceTile dynamic stat creation (OOP.PAS:430) (focused D+S+DP+P)`; source `9c7a4bd692928d1ef7d74bc405d80d4022b0deea`; [evidence](tools/compatibility/evidence/2026-12-07-e2-05-oop-dynamic-become.md)  
+**Most recent focused engine verification:** 2026-12-07 — `EditorAppendBoard at MAX_BOARD through original EditorLoop dispatch (focused D+DP+P)`; D 2/2 repeated fresh DOSBox-X captures; DP 58/58 before/after snapshot fields; runtime and serializer suites passed; no acceptance, integrated-fixture, clean-suite, or blocker closure; source `cdd7b461f33f05706c6b8ea7bbd4cca5d5ca2428 plus recorded worktree changes`; [evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-max-noop.md)  
 **Last full regression-suite run:** 2026-12-07 — source `fd9b71b5311807f8eeed8418abe37d4844f4c856` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-3` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -423,6 +423,7 @@ Total unclassified source inventory entries: **713**; explicitly excluded: **110
 - The reconstructed Turbo Pascal 5.5 ColorNames[0] door/key message discrepancy is now reproduced in two fresh DOSBox-X sessions and matches shared production byte-for-byte (17 door branches / 1,054 message fields; two Black-key branches / 126 fields; door callback/sound capture 391/391). The captured 46-byte alias comes from an out-of-range array read and is compiler/link-layout dependent; an authentic shipped ZZT.EXE has not been run, so that original-binary comparison remains an E2-04-AC003 open question, not a current production differential. See tools/compatibility/evidence/2026-11-29-e2-04-black-colorname-alias.md.
 - Malformed OOP #CHANGE error paths can continue with uninitialized Pascal local tile bytes after OopParseTile rejects a tile name; observed tile mutations can therefore depend on stack/allocation history. Production initializes these locals to EMPTY to avoid C undefined reads, while preserving earlier successful parses within an execution. The focused 2026-11-30 comparison excludes those mutation values and PIT cursor/duration; stable error/message/timer/script/queued-sound fields match. This is an environment-dependent limitation, not an unexplained comparable mismatch. See tools/compatibility/evidence/2026-11-30-e2-05-oop-errors-differential.md.
 - At WorldSave -> BoardClose allocation failure, reconstructed Pascal halts the DOS process with runtime error 203. The shared engine latches terminal ZOO_ERROR_NOMEM and prevents further save, world-play, tick, or game-start operations on that state; cleanup remains available. The library does not terminate its host process, so its caller must treat this state as fatal. This bounded host-process difference is documented and accepted for AC006; there is no post-halt DP state and no unexplained engine mismatch.
+- The shared zoo_editor_append_board API returns ZOO_ERROR_INVAL at MAX_BOARD, whereas original Pascal EditorAppendBoard is void and silently returns. The deterministic board state and absence of BoardClose match; API return equivalence is not claimed because Pascal has no corresponding value. This is an API mapping distinction, not an observed DOS gameplay mismatch. See tools/compatibility/evidence/2026-12-07-e2-09-editor-append-max-noop.md.
 
 ## Latest verification record
 
@@ -519,9 +520,10 @@ Total unclassified source inventory entries: **713**; explicitly excluded: **110
 
 ### Current development attempt
 
-- Focused E2-05 case `2026-12-07-e2-05-oop-dynamic-become`: 3/3 selected route; 36/36 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
-- Source `9c7a4bd692928d1ef7d74bc405d80d4022b0deea` (tree `05b7f79e58a189d7792e856ecc54671af61d49bb`); publication pending: not recorded. This supplemental route does not alter clean-suite totals or close an acceptance case.
-- Evidence: [`tools/compatibility/evidence/2026-12-07-e2-05-oop-dynamic-become.md`](tools/compatibility/evidence/2026-12-07-e2-05-oop-dynamic-become.md).
+- Focused E2-09 case `2026-12-07-e2-09-editor-append-max-noop`: 1/1 selected route; 58/58 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
+- Source `cdd7b461f33f05706c6b8ea7bbd4cca5d5ca2428` (tree `d070838a3d0c6a16ff39bf3dec93f34a1c407ca3`); publication pending: blocked: connected GitHub create_blob truncates blob content above 50,000 bytes; no branch ref was advanced; assistance requested. This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Android NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in `tools/compatibility/latest_verification.json`.
+- Evidence: [`tools/compatibility/evidence/2026-12-07-e2-09-editor-append-max-noop.md`](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-max-noop.md).
 
 ### E2-04 focused callback refresh
 
@@ -623,7 +625,6 @@ Total unclassified source inventory entries: **713**; explicitly excluded: **110
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-05: initial pinned run: OopValueEdgeOnly passed the inventory audit, repeated four signed-looking/overflow OopExecute routes byte-identically, matched 4/4 routes and 44/44 fields in one production comparison, and passed the shared runtime suite. No unexplained mismatch, acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure; AC002 remains partial. [evidence](tools/compatibility/evidence/2026-12-05-e2-05-oop-value-edge.md)
 - 2026-12-05: post-inventory rerun: OopValueEdgeOnly passed the inventory audit, repeated four signed-looking/overflow OopExecute routes byte-identically, matched 4/4 routes and 44/44 fields in one production comparison, and passed the shared runtime suite. No unexplained mismatch, acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure; AC002 remains partial. [evidence](tools/compatibility/evidence/2026-12-05-e2-05-oop-value-edge.md)
 - 2026-12-07: E2-09 EditorEditBoardInfo malformed Val('12x') route matches direct Pascal: 2/2 fresh oracle sessions and 8/8 parser/state fields; the reused-stage full suite, Windows CTest, and Android build pass. E2-09-AC002 remains partial; GitHub publication is pending an integration large-blob limit. [evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-malformed-val.md)
 - 2026-12-07: E2-09-AC004 complete: moved flood-fill mode selection into shared LibZoo; Android delegates to the shared API, and the Pascal/runtime harness no longer extracts Android mutation helpers. Four direct Pascal maps, the 182-session/89-comparison reused-stage suite, and both platform builds passed. E2-09 remains partial; no E2-11 clean-staging credit. [evidence](tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md)
@@ -631,6 +632,7 @@ Total unclassified source inventory entries: **713**; explicitly excluded: **110
 - 2026-12-07: E2-09 frozen editor routine inventory reconciled: all 27 entries now have explicit source-scope classifications (19 in-scope, 8 UI/presentation exclusions); 10 previously unclassified rows now carry existing scope and route evidence. The 326/326 declaration audit passes; 92 of 223 routines across the engine still need scope decisions. No acceptance case or blocker closed. [evidence](tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md)
 - 2026-12-07: E2-01 source inventory refresh: 326/326 declaration sites match 223 frozen routine records; 131 have a scope/mapping decision, 92 remain pending, and 4 mapped records are partial. E2-09 editor rows are classified 27/27 (19 in-scope, 8 UI/presentation exclusions). Source-only; no acceptance case or blocker closed. [evidence](tools/compatibility/evidence/2026-12-07-e2-01-routine-inventory-refresh.md)
 - 2026-12-07: E2-05 dynamic #BECOME TIGER now uses the real production StatAdd/tile-damage dependencies in the harness; two direct Pascal captures repeat byte-identically and the 3-route comparison matches 36/36 fields. Runtime suite passed; E2-05-AC002 remains partial with no new acceptance ID, integrated fixture, clean-suite credit, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-07-e2-05-oop-dynamic-become.md)
+- 2026-12-07: E2-09 EditorAppendBoard at MAX_BOARD passed: two fresh Pascal captures repeat byte-identically, 58/58 Pascal/production fields match, and focused runtime/serializer suites pass. The shared API return code has no Pascal equivalent; state/no-close behavior matches. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker closure. GitHub publication is blocked by the connector 50,000-byte blob limit. [evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-max-noop.md)
 
 ## Latest E2-04 focused follow-ups
 
