@@ -14484,11 +14484,13 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:254"
         ],
         "production_implementation": [],
-        "test_fixture": [],
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Explicit E2-09 presentation/input adapter exclusion from the source-scope audit: Yes/No display formatter only; board-info state changes are handled by the shared semantic update. This is S scope evidence only, not behavioral coverage.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORAPPENDBOARD",
@@ -14558,11 +14560,13 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:172"
         ],
         "production_implementation": [],
-        "test_fixture": [],
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Explicit E2-09 presentation/input adapter exclusion from the source-scope audit: Draws the editor border, sidebar/title and transition. Presentation adapter only. This is S scope evidence only, not behavioral coverage.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORDRAWSIDEBAR",
@@ -14573,11 +14577,13 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:89"
         ],
         "production_implementation": [],
-        "test_fixture": [],
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Explicit E2-09 presentation/input adapter exclusion from the source-scope audit: Writes editor labels, colors, patterns and clipboard preview. Presentation adapter only. This is S scope evidence only, not behavioral coverage.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORDRAWTILEANDNEIGHBORSAT",
@@ -14588,11 +14594,13 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:145"
         ],
         "production_implementation": [],
-        "test_fixture": [],
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Explicit E2-09 presentation/input adapter exclusion from the source-scope audit: Calls board tile drawing for one cell and in-bounds neighbors. Presentation adapter only. This is S scope evidence only, not behavioral coverage.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITBOARDINFO",
@@ -14661,12 +14669,39 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:396"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat_text",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_copy_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDPARM.PAS",
+          "tools/pascal-compat/EDDIR.PAS",
+          "tools/pascal-compat/EDBOARD.PAS",
+          "tools/pascal-compat/EDTEXT.PAS",
+          "tools/pascal-compat/compare-editor-stat-settings.js",
+          "tools/pascal-compat/compare-editor-stat-direction.js",
+          "tools/pascal-compat/compare-editor-stat-board.js",
+          "tools/pascal-compat/compare-editor-stat-text.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_update_stat_checks",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_update_stat_direction_checks",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_update_stat_board_checks",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_update_stat_text_checks",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-settings.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-direction.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-passage-board-selection.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDPARM.OUT",
+          "tools/pascal-compat/oracle-outputs/EDDIR.OUT",
+          "tools/pascal-compat/oracle-outputs/EDBOARD.OUT",
+          "tools/pascal-compat/oracle-outputs/EDTEXT.OUT"
+        ],
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Source audit maps the selected EditorEditStat parameter, text and clipboard routes to shared LibZoo mutation APIs. Direct compiled-Pascal EditorLoop probes cover selected Tiger, Duplicator, Passage and Scroll paths; production comparisons pass on the captured fields, with runtime regressions. This is partial route coverage: other elements/parameter combinations, selector cancellation, append interactions and full integrated editor flow remain open.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path; remaining_settings_and_cancel_paths_partial"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOREDITSTATSETTINGS",
@@ -14707,12 +14742,31 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:352"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_begin",
+          "third_party/libzoo/src/libzoo/zoo_window.c::zoo_window_edit_key",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat_text"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDTEXT.PAS",
+          "tools/pascal-compat/EDTBRCH.PAS",
+          "tools/pascal-compat/compare-editor-stat-text.js",
+          "tools/pascal-compat/compare-text-window-edit-limits.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_update_stat_text_checks",
+          "tools/runtime-compat/editor_flood_fill.c::run_text_window_edit_checks",
+          "tools/runtime-compat/editor_flood_fill.c::run_text_window_edit_branch_checks",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-shared.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-branches.md"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDTEXT.OUT",
+          "tools/pascal-compat/oracle-outputs/EDTBRCH.OUT"
+        ],
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Source audit maps Scroll text editing to the shared text-window edit state machine and zoo_editor_update_stat_text. Direct nested Pascal routes compare replacement bytes, branch tapes, CP437, and configured line/character boundaries. Other element-specific text prompts, cancellation variants and remaining editor integration stay partial.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path; editing_and_limit_routes_partial"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORFLOODFILL",
@@ -14749,12 +14803,22 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:39",
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1071"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_get_board_name"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDGNAME.PAS",
+          "tools/pascal-compat/compare-editor-board-name.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_get_board_name_checks",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-board-name.md"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDGNAME.OUT"
+        ],
+        "evidence_class": "D+S+DP+P",
+        "verification_result": "The source audit maps the shared getter. Two fresh direct-Pascal sessions repeat the pinned title/current/inactive-board capture and the configured differential matches 26/26 deterministic fields. Production-only checks cover Pascal backing-record copies and safe invalid buffers. Short-string tails and malformed inputs remain pending.",
+        "scope_status": "shared_mapping_present; direct_Pascal_and_D_DP_verified_for_captured_routes; malformed_and_tail_edges_pending"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORLOOP",
@@ -14765,12 +14829,42 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:32",
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:71"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_clear_board",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_place_tile",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill",
+          "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_transfer",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save"
+        ],
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md",
+          "tools/pascal-compat/EDAPPEND.PAS",
+          "tools/pascal-compat/EDBINFO.PAS",
+          "tools/pascal-compat/EDPARM.PAS",
+          "tools/pascal-compat/EDBOARD.PAS",
+          "tools/pascal-compat/EDTEXT.PAS",
+          "tools/pascal-compat/EDSAVE.PAS",
+          "tools/pascal-compat/BRDXFER.PAS",
+          "tools/pascal-compat/EDCOPY.PAS",
+          "tools/pascal-compat/EDITORFL.PAS",
+          "tools/pascal-compat/verify.ps1::EDCLR staged direct EditorLoop capture"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
+          "tools/pascal-compat/oracle-outputs/EDBINFO.OUT",
+          "tools/pascal-compat/oracle-outputs/EDPARM.OUT",
+          "tools/pascal-compat/oracle-outputs/EDBOARD.OUT",
+          "tools/pascal-compat/oracle-outputs/EDTEXT.OUT",
+          "tools/pascal-compat/oracle-outputs/EDCLR.OUT",
+          "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+          "tools/pascal-compat/oracle-outputs/EDCOPY.OUT"
+        ],
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Source audit classifies EditorLoop as mixed orchestration, not a one-to-one shared engine routine. Captured state routes map to the listed shared editor and world APIs; rendering, prompts and physical input remain frontend adapters. The dispatcher still has uncovered and failure/history routes; this mapping does not claim exhaustive D/DP coverage.",
+        "scope_status": "mixed_dispatcher; selected_shared_state_routes_mapped; remaining_routes_pending"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOROPENEDITTEXTWINDOW",
@@ -14782,11 +14876,13 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:1003"
         ],
         "production_implementation": [],
-        "test_fixture": [],
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Explicit E2-09 presentation/input adapter exclusion from the source-scope audit: Displays editor key instructions and opens the text-window editor. The legend/input adapter is excluded here; shared text-window editing remains in E2-06. This is S scope evidence only, not behavioral coverage.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORPLACETILE",
@@ -14970,11 +15066,13 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:158"
         ],
         "production_implementation": [],
-        "test_fixture": [],
+        "test_fixture": [
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md"
+        ],
         "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "evidence_class": "S",
+        "verification_result": "Explicit E2-09 presentation/input adapter exclusion from the source-scope audit: Writes editor mode, color and cursor markers in the sidebar. Presentation adapter only. This is S scope evidence only, not behavioral coverage.",
+        "scope_status": "excluded_presentation_adapter"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-HIGHSCORESADD",
