@@ -142,6 +142,17 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
       || boardInfoAppend[15] !== 255 || boardInfoAppend[18] !== 0 || boardInfoAppend[19] !== 1) {
     throw new Error('Shared board-info neighbor-append state differs: ' + boardInfoAppend.join(','));
   }
+  const boardInfoCancelResult = instance.exports.run_editor_board_info_neighbor_cancel_probe();
+  if (boardInfoCancelResult !== 0) {
+    throw new Error('Shared board-info neighbor-cancel production checks failed: ' + boardInfoCancelResult);
+  }
+  const boardInfoCancelPointer = instance.exports.editor_board_info_neighbor_cancel_output_ptr();
+  const boardInfoCancel = Array.from(new Int32Array(
+    instance.exports.memory.buffer, boardInfoCancelPointer, 11));
+  const expectedBoardInfoCancel = [2, 1, 3, 0, 3, 0, 1, 1, 1, 0, 0];
+  if (boardInfoCancel.some((value, index) => value !== expectedBoardInfoCancel[index])) {
+    throw new Error('Shared board-info neighbor-cancel state differs: ' + boardInfoCancel.join(','));
+  }
   const clearBoardResult = instance.exports.run_editor_clear_board_checks();
   if (clearBoardResult !== 0) {
     throw new Error('Shared editor clear-board production checks failed: ' + clearBoardResult);

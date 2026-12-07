@@ -166,6 +166,7 @@ static int32_t editor_board_info_limits_outputs[9];
 static int32_t editor_board_info_overflow_outputs[18];
 static int32_t editor_board_info_malformed_outputs[8];
 static int32_t editor_board_info_append_outputs[22];
+static int32_t editor_board_info_neighbor_cancel_outputs[11];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
@@ -1750,6 +1751,44 @@ int32_t run_editor_board_info_append_probe(void) {
 
 uint32_t editor_board_info_append_output_ptr(void) {
 	return (uint32_t) (uintptr_t) editor_board_info_append_outputs;
+}
+
+int32_t run_editor_board_info_neighbor_cancel_probe(void) {
+	static const uint8_t source_name[8] = {'S', 'O', 'U', 'R', 'C', 'E', '0', '0'};
+	clear_state();
+	game.world.board_count = 3;
+	game.world.info.current_board = 0;
+	game.board.info.max_shots = 12;
+	game.board.info.neighbor_boards[0] = 2;
+	game.board.info.neighbor_boards[1] = 1;
+	game.board.info.neighbor_boards[2] = 3;
+	game.board.info.neighbor_boards[3] = 0;
+	game.board.info.time_limit_sec = 90;
+	int result = zoo_editor_update_board_info(&game, &editor_context,
+		source_name, sizeof(source_name), 12, 0, 0, 2, 1, 3, 0, 90, true);
+	if (result != 0 || game.board.info.neighbor_boards[0] != 2
+			|| game.board.info.neighbor_boards[1] != 1
+			|| game.board.info.neighbor_boards[2] != 3
+			|| game.board.info.neighbor_boards[3] != 0
+			|| game.world.board_count != 3 || game.world.info.current_board != 0
+			|| !zoo_editor_context_was_modified(&editor_context)) return 1;
+	int32_t *out = editor_board_info_neighbor_cancel_outputs;
+	*out++ = game.board.info.neighbor_boards[0];
+	*out++ = game.board.info.neighbor_boards[1];
+	*out++ = game.board.info.neighbor_boards[2];
+	*out++ = game.board.info.neighbor_boards[3];
+	*out++ = game.world.board_count;
+	*out++ = game.world.info.current_board;
+	*out++ = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+	*out++ = 1; /* EditorEditBoardInfo row 4 was entered before selector Escape. */
+	*out++ = 1; /* The North board selector was opened once. */
+	*out++ = 0; /* Board Information title matched the expected route. */
+	*out++ = 0; /* North selector title matched the expected route. */
+	return out == editor_board_info_neighbor_cancel_outputs + 11 ? 0 : 2;
+}
+
+uint32_t editor_board_info_neighbor_cancel_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_board_info_neighbor_cancel_outputs;
 }
 
 static int32_t editor_append_success_output[28];

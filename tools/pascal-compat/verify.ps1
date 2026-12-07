@@ -8123,6 +8123,34 @@ $editorInfoCapture = @'
 			TextWindowProbeBoardInfoStep, ' ', TextWindowProbeBoardInfoSelectorStep, ' ',
 			Ord(TextWindowProbeBoardInfoWrongTitle), ' ', Ord(TextWindowProbeBoardInfoWrongSelectorTitle));
 		Close(editorBoardInfoProbeFile);
+		World.BoardCount := 3;
+		World.Info.CurrentBoard := 0;
+		Board.Name := 'SOURCE00';
+		Board.Info.MaxShots := 12;
+		Board.Info.IsDark := false;
+		Board.Info.ReenterWhenZapped := false;
+		Board.Info.TimeLimitSec := 90;
+		Board.Info.NeighborBoards[0] := 2;
+		Board.Info.NeighborBoards[1] := 1;
+		Board.Info.NeighborBoards[2] := 3;
+		Board.Info.NeighborBoards[3] := 0;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 18;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoSelectorStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		TextWindowProbeBoardInfoWrongSelectorTitle := false;
+		EditorEditBoardInfo;
+		Assign(editorBoardInfoProbeFile, 'EDBNCAN.OUT');
+		Rewrite(editorBoardInfoProbeFile);
+		WriteLn(editorBoardInfoProbeFile, Board.Info.NeighborBoards[0], ' ',
+			Board.Info.NeighborBoards[1], ' ', Board.Info.NeighborBoards[2], ' ',
+			Board.Info.NeighborBoards[3], ' ', World.BoardCount, ' ',
+			World.Info.CurrentBoard, ' ', Ord(wasModified), ' ',
+			TextWindowProbeBoardInfoStep, ' ', TextWindowProbeBoardInfoSelectorStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle), ' ',
+			Ord(TextWindowProbeBoardInfoWrongSelectorTitle));
+		Close(editorBoardInfoProbeFile);
 		Exit;
 '@
 $stagedEditor = $stagedEditor.Insert($editorInfoCallEnd, $editorInfoCapture)
@@ -8253,6 +8281,24 @@ $boardInfoInputHook = @'
 						TextWindowProbeBoardInfoStep := TextWindowProbeBoardInfoStep + 1;
 					end else begin
 						InputUpdate;
+					end;
+				end else if TextWindowProbeBoardInfoMode = 18 then begin
+					InputDeltaX := 0;
+					InputDeltaY := 0;
+					InputShiftPressed := false;
+					if Title = 'Board Information' then begin
+						if TextWindowProbeBoardInfoStep = 0 then begin
+							if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
+							LinePos := 4;
+							InputKeyPressed := KEY_ENTER;
+							TextWindowProbeBoardInfoStep := 1;
+						end else begin
+							InputUpdate;
+						end;
+					end else begin
+						if Title <> '       Board '#24 then TextWindowProbeBoardInfoWrongSelectorTitle := true;
+						InputKeyPressed := KEY_ESCAPE;
+						TextWindowProbeBoardInfoSelectorStep := TextWindowProbeBoardInfoSelectorStep + 1;
 					end;
 				end else if TextWindowProbeBoardInfoMode = 16 then begin
 					InputDeltaX := 0;
@@ -8392,6 +8438,8 @@ $editorBoardValPath = Join-Path $stageRoot 'EDBVAL.OUT'
 $editorBoardValFirstHash = (Get-FileHash -LiteralPath $editorBoardValPath -Algorithm SHA256).Hash
 $editorBoardAppendPath = Join-Path $stageRoot 'EDBAPP.OUT'
 $editorBoardAppendFirstHash = (Get-FileHash -LiteralPath $editorBoardAppendPath -Algorithm SHA256).Hash
+$editorBoardNeighborCancelPath = Join-Path $stageRoot 'EDBNCAN.OUT'
+$editorBoardNeighborCancelFirstHash = (Get-FileHash -LiteralPath $editorBoardNeighborCancelPath -Algorithm SHA256).Hash
 Write-Host 'Repeating the compiled Pascal EditorEditBoardInfo capture in a fresh DOSBox-X session: EDBINFO'
 Invoke-DosboxSession 'EDBINFO-REPEAT' @('BIN\EDBINFO.EXE') 'max'
 $editorBoardCancelSecondHash = (Get-FileHash -LiteralPath $editorBoardCancelPath -Algorithm SHA256).Hash
@@ -8399,6 +8447,7 @@ $editorBoardLimitsSecondHash = (Get-FileHash -LiteralPath $editorBoardLimitsPath
 $editorBoardOverflowSecondHash = (Get-FileHash -LiteralPath $editorBoardOverflowPath -Algorithm SHA256).Hash
 $editorBoardValSecondHash = (Get-FileHash -LiteralPath $editorBoardValPath -Algorithm SHA256).Hash
 $editorBoardAppendSecondHash = (Get-FileHash -LiteralPath $editorBoardAppendPath -Algorithm SHA256).Hash
+$editorBoardNeighborCancelSecondHash = (Get-FileHash -LiteralPath $editorBoardNeighborCancelPath -Algorithm SHA256).Hash
 if ($editorBoardCancelFirstHash -ne $editorBoardCancelSecondHash) {
     throw "Fresh compiled-Pascal board-info cancel captures differ: $editorBoardCancelFirstHash vs $editorBoardCancelSecondHash."
 }
@@ -8413,6 +8462,18 @@ if ($editorBoardValFirstHash -ne $editorBoardValSecondHash) {
 }
 if ($editorBoardAppendFirstHash -ne $editorBoardAppendSecondHash) {
     throw "Fresh compiled-Pascal board-info append captures differ: $editorBoardAppendFirstHash vs $editorBoardAppendSecondHash."
+}
+if ($editorBoardNeighborCancelFirstHash -ne $editorBoardNeighborCancelSecondHash) {
+    throw "Fresh compiled-Pascal board-info neighbor-cancel captures differ: $editorBoardNeighborCancelFirstHash vs $editorBoardNeighborCancelSecondHash."
+}
+$editorBoardNeighborCancelOraclePath = Join-Path $PSScriptRoot 'oracle-outputs\EDBNCAN.OUT'
+if (-not (Test-Path -LiteralPath $editorBoardNeighborCancelOraclePath -PathType Leaf)) {
+    throw 'The pinned direct Pascal EDBNCAN output is missing.'
+}
+$editorBoardNeighborCancelNormalized = [IO.File]::ReadAllText($editorBoardNeighborCancelPath).Replace("`r`n", "`n")
+$editorBoardNeighborCancelOracle = [IO.File]::ReadAllText($editorBoardNeighborCancelOraclePath)
+if ($editorBoardNeighborCancelNormalized -cne $editorBoardNeighborCancelOracle) {
+    throw 'Direct Pascal EDBNCAN output differs from the pinned DOS capture after line-ending normalization.'
 }
 Write-Host "Direct Pascal EDBCAN captures repeat identically in two fresh DOSBox-X sessions: $editorBoardCancelSecondHash"
 Write-Host "Direct Pascal EDBLIM captures repeat identically in two fresh DOSBox-X sessions: $editorBoardLimitsSecondHash"
@@ -8433,6 +8494,7 @@ if (-not (Test-Path -LiteralPath $editorBoardAppendOraclePath -PathType Leaf) -o
     throw 'Direct Pascal EDBAPP output differs from the pinned raw DOS capture.'
 }
 Write-Host "Direct Pascal EDBAPP captures repeat identically in two fresh DOSBox-X sessions: $editorBoardAppendSecondHash"
+Write-Host "Direct Pascal EDBNCAN captures repeat identically in two fresh DOSBox-X sessions: raw $editorBoardNeighborCancelSecondHash; pin $((Get-FileHash -LiteralPath $editorBoardNeighborCancelOraclePath -Algorithm SHA256).Hash)"
 [IO.File]::WriteAllText($stagedTxtWindPath, $textWindowSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedGamePathForBoardInfo, $gameSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
@@ -8489,6 +8551,7 @@ $expectedOutputs = [ordered]@{
     'EDBLIM.OUT' = @('255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0')
     'EDBAPP.OUT' = @('4 4 4 4 0 0 8 65 80 80 69 78 68 69 68 255 0 0 0 1 4 31 1 1 0 0')
     'EDBVAL.OUT' = @('0 123 1 3 2 0 37 0 0 3 2 0')
+    'EDBNCAN.OUT' = @('2 1 3 0 3 0 1 1 1 0 0')
     'EDBOOR.OUT' = @(
         '0 0 1 2 0 255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0',
         ' 255 0 1 2 0 37 -7937 0 2 0'
@@ -9248,7 +9311,8 @@ try {
         (Join-Path $stageRoot 'EDBLIM.OUT') `
         (Join-Path $stageRoot 'EDBOOR.OUT') `
         (Join-Path $stageRoot 'EDBAPP.OUT') `
-        (Join-Path $stageRoot 'EDBVAL.OUT')
+        (Join-Path $stageRoot 'EDBVAL.OUT') `
+        (Join-Path $stageRoot 'EDBNCAN.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditBoardInfo comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-clear-board.js' `
         (Join-Path $stageRoot 'EDCLR.OUT') `

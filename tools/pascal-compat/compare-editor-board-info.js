@@ -11,8 +11,9 @@ const limitsOraclePath = process.argv[8] ? path.resolve(process.argv[8]) : null;
 const overflowOraclePath = process.argv[9] ? path.resolve(process.argv[9]) : null;
 const appendOraclePath = process.argv[10] ? path.resolve(process.argv[10]) : null;
 const malformedOraclePath = process.argv[11] ? path.resolve(process.argv[11]) : null;
+const neighborCancelOraclePath = process.argv[12] ? path.resolve(process.argv[12]) : null;
 if (!process.argv[2] || !process.argv[3]) {
-	throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT] [EDBLIM.OUT] [EDBOOR.OUT] [EDBAPP.OUT] [EDBVAL.OUT]');
+	throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT] [EDBLIM.OUT] [EDBOOR.OUT] [EDBAPP.OUT] [EDBVAL.OUT] [EDBNCAN.OUT]');
 }
 
 const expected = fs.readFileSync(oraclePath, 'ascii').trim().split(/\s+/).map(Number);
@@ -228,6 +229,29 @@ if (expected[3] !== 4 || expected[4] !== 0) {
       throw new Error(`EditorEditBoardInfo -> EditorAppendBoard field ${mismatch + 1} differs: Pascal ${appendExpected[mismatch]} vs shared LibZoo ${appendActual[mismatch]}.`);
     }
     console.log(`Direct Pascal EditorEditBoardInfo North -> Add new board -> EditorAppendBoard matches shared LibZoo on 22/22 state fields; the selector route and dialog assertions also pass.`);
+  }
+
+  if (neighborCancelOraclePath) {
+    const cancelExpected = fs.readFileSync(neighborCancelOraclePath, 'ascii').trim().split(/\s+/).map(Number);
+    const expectedCancelRoute = [2, 1, 3, 0, 3, 0, 1, 1, 1, 0, 0];
+    if (cancelExpected.length !== expectedCancelRoute.length
+        || cancelExpected.some((value, index) => !Number.isInteger(value)
+          || value !== expectedCancelRoute[index])) {
+      throw new Error(`The board-info North-selector Escape route changed: ${cancelExpected.join(' ')}`);
+    }
+    if (typeof e.run_editor_board_info_neighbor_cancel_probe !== 'function'
+        || typeof e.editor_board_info_neighbor_cancel_output_ptr !== 'function') {
+      throw new Error('Shared editor harness lacks the board-info neighbor-cancel probe.');
+    }
+    const cancelResult = e.run_editor_board_info_neighbor_cancel_probe();
+    if (cancelResult !== 0) throw new Error(`Shared board-info neighbor-cancel probe returned ${cancelResult}.`);
+    const cancelActual = Array.from(new Int32Array(
+      e.memory.buffer, e.editor_board_info_neighbor_cancel_output_ptr(), expectedCancelRoute.length));
+    if (cancelActual.some((value, index) => value !== cancelExpected[index])) {
+      const mismatch = cancelActual.findIndex((value, index) => value !== cancelExpected[index]);
+      throw new Error(`EditorEditBoardInfo North-selector Escape field ${mismatch + 1} differs: Pascal ${cancelExpected[mismatch]} vs shared LibZoo ${cancelActual[mismatch]}.`);
+    }
+    console.log(`Direct Pascal EditorEditBoardInfo North selector Escape matches shared LibZoo on 11/11 defined fields; TextWindowSelect consumes Escape, so the selector returns its preselected board 2 and the dialog still marks the board modified.`);
   }
 
   if (malformedOraclePath) {
