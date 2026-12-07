@@ -38854,9 +38854,15 @@
           "tools/pascal-compat/OOPPUT.PAS",
           "tools/pascal-compat/compare-oop-put.js",
           "tools/pascal-compat/OOPCHG.PAS",
-          "tools/pascal-compat/compare-oop-change.js"
+          "tools/pascal-compat/compare-oop-change.js",
+          "tools/pascal-compat/OOPBD.PAS",
+          "tools/pascal-compat/compare-oop-become-die.js",
+          "tools/pascal-compat/verify.ps1::OopBecomeDieOnly",
+          "tools/runtime-compat/oop_label.c::run_oop_dynamic_become_checks",
+          "tools/runtime-compat/extract_oop_damage.py",
+          "tools/runtime-compat/verify.ps1::oop_label.wasm"
         ],
-        "verification_result": "Mapped existing direct Pascal and production differential evidence for the observed route: Static SOLID takes Cycle < 0; dynamic-element stat allocation remains unverified here. See tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-command-cross-reference.md, tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. Route-level cross-reference only; no probe was rerun.",
+        "verification_result": "Supplemental direct-Pascal/production coverage now exercises both OopPlaceTile routes: the existing static SOLID Cycle < 0 case and dynamic TIGER Cycle >= 0 stat allocation. The dynamic route matched 22 fields in two byte-identical fresh DOSBox-X captures and the three-route comparison matched 36/36 fields. E2-05-AC002 remains partial; this adds no acceptance ID, integrated fixture, clean-suite credit, or blocker closure. See tools/compatibility/evidence/2026-12-07-e2-05-oop-dynamic-become.md.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_place_tile"
         ],
@@ -38876,6 +38882,14 @@
             "retained_in_repository": true,
             "case_subset": "one #CHANGE EMPTY SOLID full-board map",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          },
+          {
+            "path": "tools/pascal-compat/oracle-outputs/OOPBD.OUT",
+            "size_bytes": 93,
+            "sha256": "E25AD6A366C28E560E529ED6887AA679874280D38EBF94BC2F0F9D01A8D0F89A",
+            "retained_in_repository": true,
+            "case_subset": "case 3; #BECOME TIGER dynamic stat creation; cases 1-2 retained in same 93-byte trace",
+            "evidence_note": "tools/compatibility/evidence/2026-12-07-e2-05-oop-dynamic-become.md"
           }
         ],
         "production_capture": [
@@ -38884,6 +38898,13 @@
             "size_bytes": 62716,
             "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
             "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 88333,
+            "sha256": "94955C95CFF03E9ED57E7B10C81AD9B31A8B2101EA983BC74D3869D759A51059",
+            "retained_in_repository": false,
+            "case_subset": "source-linked zoo_oop_execute, zoo_stat_add, zoo_stat_get_id, zoo_board_damage_tile, zoo_board_damage_stat and zoo_stat_remove; captured 3-route differential"
           }
         ],
         "comparison_result": {
@@ -38891,7 +38912,7 @@
           "direct_pascal": true,
           "direct_differential": true,
           "source_mapping": true,
-          "route_limit": "Static SOLID takes Cycle < 0; dynamic-element stat allocation remains unverified here.",
+          "route_limit": "Static SOLID Cycle < 0 and dynamic TIGER Cycle >= 0 routes are directly compared. This does not exhaust dynamic element classes, allocation histories, or integrated OOP interactions.",
           "evidence_groups": [
             {
               "group": "put",
@@ -38914,10 +38935,24 @@
               "scope": "All 1,586 cells and element/color fields; repeated FindTileOnBoard matches through final no-match termination. Static SOLID placement only.",
               "fields_matched": 3172,
               "fields_total": 3172
+            },
+            {
+              "group": "dynamic-become-tiger",
+              "result": "passed_fresh_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 1,
+              "cases_total": 1,
+              "fields_matched": 22,
+              "fields_total": 22,
+              "scope": "OopExecute #BECOME TIGER routes through real OopPlaceTile and source-extracted StatAdd/stat lookup/tile damage; new stat element, color, cycle, coordinates, template defaults, under tile, cursor, and player coordinates.",
+              "sessions": 2,
+              "output_repeated_identically": true,
+              "evidence": "tools/compatibility/evidence/2026-12-07-e2-05-oop-dynamic-become.md"
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-existing-subroutine-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-07-e2-05-oop-dynamic-become.md"
       },
       {
         "id": "E2-05-BR-OOP-0449",
