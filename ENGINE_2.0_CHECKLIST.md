@@ -8,7 +8,7 @@ Engine 2.0 means a stable, platform-independent implementation of the original Z
 
 This is a finite checklist. Close the blockers in [Release blockers](#release-blockers) and the final verification gate. Add a new mandatory requirement only when new evidence demonstrates a material compatibility defect; place other discoveries in [Optional future investigations](#optional-future-investigations). Do not expand this milestone for speculative completeness.
 
-The frozen machine-readable acceptance inventory contains 54 stable case IDs. Supplemental implementation checkboxes and evidence notes may track work within those cases, but they do not add release criteria; `COMPATIBILITY_PROGRESS.md` counts only the frozen inventory.
+The frozen machine-readable acceptance inventory contains 55 stable case IDs. The original 54-case freeze gained E2-02-AC006 after direct evidence revealed a material BoardClose allocation-failure discrepancy. Supplemental implementation checkboxes and evidence notes may track work within those cases, but they do not add release criteria; `COMPATIBILITY_PROGRESS.md` counts only the frozen inventory.
 
 ## Scope
 
@@ -354,6 +354,7 @@ Scope note: `GamePrintRegisterMessage` is called by `ZZT.PAS` after `SoundUninst
 
 - [x] Supplemental direct D/DP/P North-neighbor cancellation route through `EditorEditBoardInfo` → `EditorSelectBoard` → `TextWindowSelect`: Escape clears the key and sets `TextWindowRejected`, so `EditorSelectBoard` ignores rejection and returns the prior selected line. Starting with North=2 preserves North=2 and the board-info dialog marks the edit dirty. Two fresh compiled-Pascal captures repeat; the shared LibZoo post-selector state matches 11/11 fields, and the production regression plus the 2026-12-07 full reused-stage suite pass. This adds evidence to existing E2-09 cases only; AC001/AC002/AC005 remain partial and no integrated-fixture credit is added. See [North selector cancellation evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-board-info-neighbor-cancel.md).
 - [x] Supplemental D/DP/P maximum-board `EditorAppendBoard` limit: the original `EditorLoop` dispatch invokes the unchanged Pascal routine at `World.BoardCount=MAX_BOARD`; two fresh DOSBox-X captures repeat, and all 58 before/after Pascal/production snapshot fields match. The original procedure silently returns; the shared API reports `ZOO_ERROR_INVAL`, so equivalence is claimed only for unchanged board state and no `BoardClose` call. E2-09-AC002 and the routine row remain partial; no acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure is added. See [maximum-board no-op evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-max-noop.md).
+- [x] Supplemental D/DP/P stale title tail: two fresh compiled-Pascal `EditorAppendBoard` and `WorldSave` sessions repeated a 1,154-byte save seeded with `0xC7` title bytes. The shared append and save path matched all 1,154 bytes, including the newly created board's `NEW` title and 47 retained tail bytes. E2-09-AC002 and the routine row remain partial; no acceptance ID, integrated fixture, clean-suite credit, or blocker closure is added. See [stale title tail evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md).
 
 ### E2-10 — Integrated gameplay replay corpus — [x]
 
