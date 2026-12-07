@@ -16,6 +16,9 @@ const pascalMissingTrailingOpenFixturePath = missingTrailingOpenOption >= 0 ? pr
 const editorAppendSaveOption = process.argv.indexOf('--pascal-editor-append-save');
 const pascalEditorAppendSaveOutputPath = editorAppendSaveOption >= 0 ? process.argv[editorAppendSaveOption + 1] : null;
 const pascalEditorAppendSaveFixturePath = editorAppendSaveOption >= 0 ? process.argv[editorAppendSaveOption + 2] : null;
+const editorAppendTailSaveOption = process.argv.indexOf('--pascal-editor-append-tail-save');
+const pascalEditorAppendTailSaveOutputPath = editorAppendTailSaveOption >= 0 ? process.argv[editorAppendTailSaveOption + 1] : null;
+const pascalEditorAppendTailSaveFixturePath = editorAppendTailSaveOption >= 0 ? process.argv[editorAppendTailSaveOption + 2] : null;
 const editorSaveGateOption = process.argv.indexOf('--pascal-editor-save-gate');
 const pascalEditorSaveGateOutputPath = editorSaveGateOption >= 0 ? process.argv[editorSaveGateOption + 1] : null;
 if (shortLengthOption >= 0 && (!pascalShortLengthOutputPath || !pascalShortLengthFixturePath)) {
@@ -32,6 +35,9 @@ if (missingTrailingOpenOption >= 0 && (!pascalMissingTrailingOpenOutputPath || !
 }
 if (editorAppendSaveOption >= 0 && (!pascalEditorAppendSaveOutputPath || !pascalEditorAppendSaveFixturePath)) {
   throw new Error('Usage: run.js <world_roundtrip.wasm> [--pascal-editor-append-save EDAPPSAV.ZZT PINNED_EDAPPSAV.ZZT]');
+}
+if (editorAppendTailSaveOption >= 0 && (!pascalEditorAppendTailSaveOutputPath || !pascalEditorAppendTailSaveFixturePath)) {
+  throw new Error('Usage: run.js <world_roundtrip.wasm> [--pascal-editor-append-tail-save EDAPTASV.ZZT PINNED_EDAPTASV.ZZT]');
 }
 if (editorSaveGateOption >= 0 && !pascalEditorSaveGateOutputPath) {
   throw new Error('Usage: run.js <world_roundtrip.wasm> [--pascal-editor-save-gate SAVED.ZZT]');
@@ -87,6 +93,28 @@ function parseBoard(bytes, start) {
       throw new Error(`Direct Pascal/production EditorAppendBoard .ZZT save mismatch at byte ${firstDifference}; lengths Pascal=${pascalSave.length}, production=${productionSave.length}; context Pascal=${pascalSave.subarray(start, end).toString('hex')}, production=${productionSave.subarray(start, end).toString('hex')}.`);
     }
     console.log(`Direct Pascal/production EditorAppendBoard/BoardClose/WorldSave .ZZT bytes match exactly (${pascalSave.length} bytes).`);
+  }
+  if (pascalEditorAppendTailSaveOutputPath) {
+    const pascalSave = fs.readFileSync(path.resolve(pascalEditorAppendTailSaveOutputPath));
+    const pinnedPascalSave = fs.readFileSync(path.resolve(pascalEditorAppendTailSaveFixturePath));
+    if (!pascalSave.equals(pinnedPascalSave)) {
+      let at = 0;
+      while (at < Math.min(pascalSave.length, pinnedPascalSave.length)
+          && pascalSave[at] === pinnedPascalSave[at]) at++;
+      throw new Error(`Regenerated Pascal EditorAppendBoard stale-title-tail .ZZT differs from the pinned oracle at byte ${at}; regenerated=${pascalSave.length}, pinned=${pinnedPascalSave.length}.`);
+    }
+    const saveResult = run_editor_append_worldsave(1);
+    if (saveResult !== 0) throw new Error(`Production EditorAppendBoard stale-title-tail WorldSave returned ${saveResult}`);
+    const productionSave = Buffer.from(new Uint8Array(memory.buffer, output_ptr(), output_len()).slice());
+    let firstDifference = 0;
+    while (firstDifference < Math.min(pascalSave.length, productionSave.length)
+        && pascalSave[firstDifference] === productionSave[firstDifference]) firstDifference++;
+    if (pascalSave.length !== productionSave.length || firstDifference !== pascalSave.length) {
+      const start = Math.max(0, firstDifference - 8);
+      const end = Math.min(Math.max(pascalSave.length, productionSave.length), firstDifference + 9);
+      throw new Error(`Direct Pascal/production EditorAppendBoard stale-title-tail .ZZT mismatch at byte ${firstDifference}; lengths Pascal=${pascalSave.length}, production=${productionSave.length}; context Pascal=${pascalSave.subarray(start, end).toString('hex')}, production=${productionSave.subarray(start, end).toString('hex')}.`);
+    }
+    console.log(`Direct Pascal/production EditorAppendBoard stale-title-tail WorldSave bytes match exactly (${pascalSave.length} bytes).`);
   }
   if (pascalEditorSaveGateOutputPath) {
     const pascalSave = fs.readFileSync(path.resolve(pascalEditorSaveGateOutputPath));

@@ -2484,12 +2484,23 @@ if ($EditorAppendOnly) {
         (Get-Item -LiteralPath $appendMaxOutput).Length -eq 0) {
         throw "Direct Pascal maximum-board append probe did not write EDAPPMX.OUT. See $stageRoot\EDAPPEND-RUN.LOG."
     }
+    $appendTailSaveOutput = Join-Path $stageRoot 'EDAPTASV.ZZT'
+    if (-not (Test-Path -LiteralPath $appendTailSaveOutput -PathType Leaf) -or
+        (Get-Item -LiteralPath $appendTailSaveOutput).Length -lt 514) {
+        throw "Direct Pascal EditorAppendBoard stale-title-tail WorldSave did not write a complete EDAPTASV.ZZT file. See $stageRoot\EDAPPEND-RUN.LOG."
+    }
     $appendMaxFirstHash = (Get-FileHash -LiteralPath $appendMaxOutput -Algorithm SHA256).Hash
+    $appendTailFirstHash = (Get-FileHash -LiteralPath $appendTailSaveOutput -Algorithm SHA256).Hash
     Invoke-DosboxSession 'EDAPPEND-RUN-REPEAT' @('BIN\EDAPPEND.EXE')
     $appendMaxRepeatHash = (Get-FileHash -LiteralPath $appendMaxOutput -Algorithm SHA256).Hash
     if ($appendMaxRepeatHash -ne $appendMaxFirstHash) {
         throw "Direct Pascal maximum-board append snapshots varied across fresh DOSBox-X sessions: $appendMaxFirstHash versus $appendMaxRepeatHash."
     }
+    $appendTailRepeatHash = (Get-FileHash -LiteralPath $appendTailSaveOutput -Algorithm SHA256).Hash
+    if ($appendTailRepeatHash -ne $appendTailFirstHash) {
+        throw "Direct Pascal stale-title-tail EditorAppendBoard saves varied across fresh DOSBox-X sessions: $appendTailFirstHash versus $appendTailRepeatHash."
+    }
+    Write-Host "Direct Pascal stale-title-tail EditorAppendBoard saves repeated identically: SHA-256 $appendTailRepeatHash."
     $cleanCloseOutput = Join-Path $stageRoot 'EDAPCLOS.OUT'
     if (-not (Test-Path -LiteralPath $cleanCloseOutput -PathType Leaf) -or
         (Get-Item -LiteralPath $cleanCloseOutput).Length -eq 0) {
@@ -2500,7 +2511,6 @@ if ($EditorAppendOnly) {
         (Get-Item -LiteralPath $appendSaveOutput).Length -lt 514) {
         throw "Direct Pascal EditorAppendBoard WorldSave did not write a complete EDAPPSAV.ZZT file. See $stageRoot\EDAPPEND-RUN.LOG."
     }
-
     # Reuse the real EditorLoop and BoardClose routines after WorldUnload ->
     # WorldCreate leaves a freed higher-board descriptor in Pascal's array.
     [IO.File]::WriteAllText($stagedEditorPath, $historyEditor, [Text.UTF8Encoding]::new($false))
@@ -2546,7 +2556,9 @@ if ($EditorAppendOnly) {
             (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPHIST.OUT') `
             (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPCLOS.OUT')
         if ($LASTEXITCODE -ne 0) { throw "Direct Pascal append allocator-history comparison failed with exit code $LASTEXITCODE." }
-        & (Join-Path $repoRoot 'tools\serializer-compat\verify.ps1') -PascalEditorAppendSaveOutput $appendSaveOutput
+        & (Join-Path $repoRoot 'tools\serializer-compat\verify.ps1') `
+            -PascalEditorAppendSaveOutput $appendSaveOutput `
+            -PascalEditorAppendTailSaveOutput $appendTailSaveOutput
         if ($LASTEXITCODE -ne 0) { throw "Pascal/production EditorAppendBoard full .ZZT save comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location

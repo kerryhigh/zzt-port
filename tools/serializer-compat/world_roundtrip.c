@@ -232,7 +232,7 @@ int run_game_save_roundtrip(uint32_t input_len) {
     return 0;
 }
 
-int run_editor_append_worldsave(void) {
+int run_editor_append_worldsave(uint32_t seed_title_tail) {
     static const uint8_t board_name[3] = {'N', 'E', 'W'};
     zoo_io_handle out_handle;
     int16_t new_board = -1;
@@ -244,6 +244,14 @@ int run_editor_append_worldsave(void) {
     memset(output_data, 0, sizeof(output_data));
 
     zoo_world_create(&state);
+    if (seed_title_tail > 1) return -109;
+    if (seed_title_tail) {
+        memset(state.board.io_name_data, 0xC7, sizeof(state.board.io_name_data));
+        state.board.io_name_length = (uint8_t) sizeof(state.board.io_name_data);
+        state.board.io_name_valid = true;
+        memset(state.board.name, 0xC7, sizeof(state.board.name) - 1);
+        state.board.name[sizeof(state.board.name) - 1] = '\0';
+    }
     ret = zoo_editor_append_board(&state, board_name, sizeof(board_name), &new_board);
     if (ret != 0) return ret;
     if (new_board != 1 || state.world.board_count != 1

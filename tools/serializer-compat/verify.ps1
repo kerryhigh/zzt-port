@@ -9,6 +9,7 @@ param(
     [string]$PascalMissingTrailingOpenOutput,
     [string]$PascalMissingTrailingOpenFixture,
     [string]$PascalEditorAppendSaveOutput,
+    [string]$PascalEditorAppendTailSaveOutput,
     [string]$PascalEditorSaveGateOutput
 )
 
@@ -121,6 +122,16 @@ if ($PascalEditorAppendSaveOutput) {
         throw "Pinned Pascal EditorAppendBoard .ZZT oracle fixture is missing: $pinnedPascalEditorAppendSave"
     }
     $runArgs += @('--pascal-editor-append-save', $PascalEditorAppendSaveOutput, $pinnedPascalEditorAppendSave)
+}
+if ($PascalEditorAppendTailSaveOutput) {
+    if (-not (Test-Path -LiteralPath $PascalEditorAppendTailSaveOutput -PathType Leaf)) {
+        throw "Pascal EditorAppendBoard stale-title-tail save output is missing: $PascalEditorAppendTailSaveOutput"
+    }
+    $pinnedPascalEditorAppendTailSave = Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPTASV.ZZT'
+    if (-not (Test-Path -LiteralPath $pinnedPascalEditorAppendTailSave -PathType Leaf)) {
+        throw "Pinned Pascal EditorAppendBoard stale-title-tail oracle fixture is missing: $pinnedPascalEditorAppendTailSave"
+    }
+    $runArgs += @('--pascal-editor-append-tail-save', $PascalEditorAppendTailSaveOutput, $pinnedPascalEditorAppendTailSave)
 }
 if ($PascalEditorSaveGateOutput) {
     if (-not (Test-Path -LiteralPath $PascalEditorSaveGateOutput -PathType Leaf)) {

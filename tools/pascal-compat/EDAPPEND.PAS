@@ -56,6 +56,28 @@ begin
 		Length(Board.Info.Message), ' ', Board.Tiles[0][0].Element);
 	Close(output);
 
+	{ Seed the existing short-string payload before BoardCreate assigns an
+	  empty title. The Pascal assignment changes the length byte while leaving
+	  the unused title tail intact; the subsequent append title changes only its
+	  prefix. The complete save is compared against shared production output. }
+	WorldUnload;
+	FillChar(World.BoardData, SizeOf(World.BoardData), 0);
+	FillChar(World.BoardLen, SizeOf(World.BoardLen), 0);
+	WorldCreate;
+	for i := 1 to 50 do
+		Board.Name[i] := Chr($C7);
+	Board.Name[0] := #50;
+	EditorLoop;
+	WorldSave('EDAPTASV', '.ZZT');
+
+	{ Release the tail-seeded world before the existing zero-tail probe. }
+	WorldUnload;
+	FillChar(World.BoardData, SizeOf(World.BoardData), 0);
+	FillChar(World.BoardLen, SizeOf(World.BoardLen), 0);
+	FillChar(Board.Name, SizeOf(Board.Name), 0);
+	WorldCreate;
+	EditorLoop;
+
 	{ At MAX_BOARD the original routine silently does nothing, including no
 	  BoardClose. Compare stable board state before and after the direct call. }
 	BoardCreate;
