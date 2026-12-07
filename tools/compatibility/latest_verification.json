@@ -5,10 +5,10 @@
   ],
   "verification": {
     "date": "2026-12-07",
-    "root_revision": "cdb90e07f5b084fdbb8f3d73c4d24f361d125a46",
+    "root_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "2026-12-07 full compatibility regression passed in reused staging: 182 direct Turbo Pascal 5.5 sessions (72 standard plus 110 standalone/fixture), 89/89 configured Pascal-production comparisons including EDBVAL (8/8 malformed-Val fields), runtime compatibility exit 0, all ten existing integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles), and zero unexplained comparable mismatches. This does not satisfy the E2-11 fresh-staging final gate.",
+    "pascal_suite_result": "2026-12-07 full compatibility regression passed on local source commit 01baa6c533a447d631bee93328ef89ec24ffbaad (tree ee17bc9ea95c853a84f14db77f877b7aa21db993) in reused staging: 182 direct Turbo Pascal 5.5 sessions (72 standard plus 110 standalone/fixture), 89/89 configured Pascal-production comparisons, runtime compatibility exit 0, all ten existing integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles), and zero unexplained comparable mismatches. This does not satisfy the E2-11 fresh-staging final gate.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
     "brd_short_read_probe": {
@@ -241,20 +241,20 @@
       "node": "v22.19.0",
       "python": "3.13.7",
       "msbuild": "17.14.19+164abd434; Visual Studio 2022 v143 x64",
-      "windows_build": "Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, Release x64; ZZT.exe and smoke/test targets built; CTest 3/3 passed on the E2-09 malformed-Val implementation tree.",
-      "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018 / Clang 18.0.3; :app:assembleDebug passed for arm64-v8a and x86_64 on the E2-09 malformed-Val implementation tree."
+      "windows_build": "Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, Release x64; ZZT.exe and smoke/test targets built; CTest 3/3 passed on the shared-editor implementation tree.",
+      "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018 / Clang 18.0.3; :app:assembleDebug passed for arm64-v8a and x86_64 on the shared-editor implementation tree."
     },
     "direct_pascal": {
       "sessions": 182,
       "standard_programs": 72,
       "standalone_sessions": 110,
-      "session_result": "182 direct Turbo Pascal 5.5 probe sessions passed on local source commit 231138da65b0e029aca23549a26b86c4ac363e00 (tree 8f3b61f9d064089abcfd0ef3437cc29c26f4c418): 72 standard probes plus 110 standalone and fixture sessions. Existing staging was reused; this is not the E2-11 fresh-staging final gate."
+      "session_result": "182 direct Turbo Pascal 5.5 probe sessions passed on local source commit 01baa6c533a447d631bee93328ef89ec24ffbaad (tree ee17bc9ea95c853a84f14db77f877b7aa21db993): 72 standard probes plus 110 standalone and fixture sessions. Existing staging was reused; this is not the E2-11 fresh-staging final gate."
     },
     "direct_differential_comparisons": {
       "configured": 89,
       "passed": 89,
       "failed": 0,
-      "result": "89/89 configured direct Pascal-to-production comparison invocations passed on local source commit 231138da65b0e029aca23549a26b86c4ac363e00 (tree 8f3b61f9d064089abcfd0ef3437cc29c26f4c418); all ten existing E2-10 integrated fixtures passed in the same reused-stage run; no unexplained comparable mismatch."
+      "result": "89/89 configured direct Pascal-to-production comparison invocations passed on local source commit 01baa6c533a447d631bee93328ef89ec24ffbaad (tree ee17bc9ea95c853a84f14db77f877b7aa21db993); all ten existing E2-10 integrated fixtures passed in the same reused-stage run; no unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2301,7 +2301,7 @@
     "known_discrepancies": [
       "Short-payload .BRD editor import directly reaches BoardCreate and matches eight selected production board/player fields. A controlled SHORTHD.BRD one-byte 03 EditorTransferBoard run now captures the reopened prior board with visible BoardLen 259 and cleared neighbor links; production matches eight selected state fields, board-name bytes, and all four neighbor values. Prior uncontrolled allocator attempts remain recorded but are not counted. Other allocator histories, untouched suffix behavior, and the broader truncation/error boundary matrix remain open; see tools/compatibility/evidence/2026-11-27-e2-02-short-header-controlled-reopen.md.",
       "Player element metadata representation differs: Pascal mutates ElementDefs[4].Character while LibZoo uses a draw callback. The resulting Player tick glyph and virtual-cell behavior now directly match across 18 routes, all 14 CurrentTick residues, and 144/144 compared fields (E2-08-AC004 complete); broad cell, text-window, and sound coverage remains open under AC002/AC003.",
-      "Editor flood-fill and .HI table semantics are now shared and directly compared; placement/paste/stat mutation side effects and other Editor.PAS state changes remain outside the platform-neutral API.",
+      "Editor flood-fill, tile placement, copy/paste, board clear, and board-change semantics are exercised through shared LibZoo APIs; E2-09 remains partial because the full Editor.PAS operation/file-state inventory and its remaining direct comparisons are incomplete. .HI table and .BRD codec semantics also use shared modules.",
       "F05 and F08 each counted 834 Pascal and 835 production identical-value redraws; that one-count same-value output cadence remains classified under the existing poll/render environment rule. In F05 state-transition T3, the cumulative effective-cell counter is Pascal 6003 versus production 6004 even though the complete ordered 6006-write stream and every logical-cycle counter match; this derived counter is excluded only at intermediate T checkpoints in F05/F08 and remains recorded for E2-03 transition acceptance. Undefined and process-pointer bytes follow the checklist contract.",
       "Title malformed-restore comparison: Pascal World.BoardLen[0] is 319 while LibZooÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s augmented private board buffer is 327. This implementation-specific internal size is excluded from equality; the refusal result and remaining 3,385 comparable world/board/stat/tile fields match, and external .ZZT/.SAV bytes are checked by the serializer suite.",
       "E2-02 FULLLOAD.PAS directly observed zero-length GetMem pointer presence of 1/0 for missing boards 1/15 in three matching DOSBox-X sessions, while production stores NULL/NULL. Seven deterministic WorldLoad fields and the complete 1,135-byte current-board record matched. A supplemental D-only MISSOPEN.PAS diagnostic called original BoardOpen(1) in five controlled run-only DOSBox-X 2026.10.01 histories; all returned and set CurrentBoard=1. A separate D/DP control comparator matched only procedure completion/success and CurrentBoard=1 (2/2 outcomes). A W/P replay on the CurrentBoard=0 truncated file matched 10,278 state fields through GameTitleLoop while staying on complete board 0. A second W/P route selected CurrentBoard=1 and opened the missing zero-length board; 36/36 defined world/game fields matched across P/C/T. Its 12-byte stale `Title screen` Pascal board-name tail and all other out-of-record state are allocator-dependent and excluded. The latter route is counted in the latest clean suite, but neither route adds E2-10 credit or closes AC001/AC003/AC004; see tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md.",
@@ -2327,7 +2327,7 @@
       "Opening an absent zero-length board reads beyond the Pascal serialized allocation. A narrow direct BoardOpen(1)/production zoo_board_open(1) control comparison now matches completion/success and CurrentBoard=1; the five sampled heap values remain outside the portable contract, and the full GameTitleLoop/BoardChange route remains untested.",
       "Malformed/truncated ZZT.DAT headers, invalid resource offsets, and a matched but unreadable embedded payload competing with a same-name external file remain untested. Valid duplicate, forced-external, and unmatched-fallback routes are directly verified; malformed-resource behavior has no frozen acceptance case and is optional."
     ],
-    "recent_progress": "E2-06 #BIND SELF now captures logical alias identity and every byte visible through the self/cross-bound script pointers: 2 fresh direct Pascal captures repeat, and 55/55 D/DP fields match. The full regression rerun passed 178 Pascal sessions, 89/89 configured comparisons, runtime exit 0, all ten existing integrated fixtures, and zero unexplained mismatches. E2-06-AC003 remains partial; no acceptance case or blocker closed. Supplemental 2026-12-05 E2-04 phase-two Breakable true-route evidence: direct compiled Pascal and shared production match 21/21 observable fields and 247/247 ordered cell writes; no RNG calls. The focused runtime suite exited 0 twice. The frozen branch site is mapped; the false route, integrated callers, and authentic executable comparison remain open. AC003 stays partial.",
+    "recent_progress": "E2-09-AC004 complete: moved flood-fill mode selection into shared LibZoo; Android delegates to the shared API, and the Pascal/runtime harness no longer extracts Android mutation helpers. Four direct Pascal maps, the 182-session/89-comparison reused-stage suite, and both platform builds passed. E2-09 remains partial; no E2-11 clean-staging credit.",
     "high_score_differential": {
       "production": "third_party/libzoo/src/libzoo/zoo_high_scores.c",
       "comparison_unit": "entire 1,590-byte THighScoreList record/output",
@@ -5909,7 +5909,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "8f3b61f9d064089abcfd0ef3437cc29c26f4c418",
+    "source_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5968,8 +5968,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "231138da65b0e029aca23549a26b86c4ac363e00",
-    "verified_tree_sha": "8f3b61f9d064089abcfd0ef3437cc29c26f4c418",
+    "local_source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+    "verified_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -8089,29 +8089,37 @@
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-08-message-row-cell-events.md"
     },
     "current_development_attempt": {
-      "id": "2026-12-07-e2-09-editor-malformed-val",
+      "id": "2026-12-07-e2-09-shared-editor-engine-path",
       "date": "2026-12-07",
       "blocker": "E2-09",
-      "acceptance_case": "E2-09-AC002",
-      "routine": "EditorEditBoardInfo malformed numeric Val input on rows 2 and 9",
-      "evidence_class": "D+DP+P",
-      "source_revision": "cdb90e07f5b084fdbb8f3d73c4d24f361d125a46",
-      "source_tree_sha": "1abef162ac7f6e727c316c2cf7549f26e9e973eb",
-      "worktree_changes_included_in_checkpoint": false,
-      "cases_matched": 2,
-      "cases_total": 2,
-      "fields_matched": 8,
-      "fields_total": 8,
-      "direct_pascal_sessions": 2,
-      "direct_pascal_sessions_passed": 2,
+      "acceptance_case": "E2-09-AC004",
+      "routine": "EditorFloodFill and editor mutations through platform-neutral LibZoo APIs",
+      "evidence_class": "D+S+DP+P",
+      "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+      "source_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
+      "worktree_changes_included_in_checkpoint": true,
+      "cases_matched": 4,
+      "cases_total": 4,
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
       "runtime_suite_exit_code": 0,
-      "unexplained_mismatches": 0,
-      "publication_status": "the connected GitHub integration returned a blob for only the first 40,000 bytes of the 597,878-byte tools/pascal-compat/verify.ps1 object; no branch ref was advanced and the complete checkpoint tree was not published",
-      "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-malformed-val.md",
       "runtime_suite_runs": 1,
-      "runtime_suite_runs_passed": 1
+      "runtime_suite_runs_passed": 1,
+      "full_regression_runner_exit_code": 0,
+      "full_regression_direct_pascal_sessions": 182,
+      "full_regression_configured_comparisons": "89/89",
+      "integrated_fixtures_completed": "10/10",
+      "integrated_checkpoints": 238,
+      "integrated_state_fields": 824821,
+      "integrated_logical_cycles": 169,
+      "unexplained_mismatches": 0,
+      "windows_build": "Release x64; CTest 3/3; exit 0",
+      "android_build": "assembleDebug arm64-v8a+x86_64; exit 0",
+      "publication_status": "the connected @GitHub integration truncates a required large blob at 40,000 bytes; no branch ref was advanced for this checkpoint. Continue local work until the authorized integration can publish the complete tree",
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md",
+      "note": "All four existing direct Pascal flood-fill maps pass through the direct shared LibZoo harness. No acceptance case, fixture, or blocker was added; E2-09 remains partial and this reused-stage run is not the E2-11 fresh-staging gate."
     },
     "e2_08_sound_queue_matrix_differential": {
       "date": "2026-11-29",
@@ -9330,28 +9338,33 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "6cd1b750297c4025bb3aabdfb53d11467252758e",
-      "verified_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
-      "local_source_commit": "6cd1b750297c4025bb3aabdfb53d11467252758e",
-      "published_revision": "2a3865c4ea2d1d9a255f3a6ba18b0308421edf4f",
-      "published_tree_sha": "b34bb2d3c2455d24bf68d586a5d26f7e71f4ddb8",
+      "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+      "verified_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
+      "local_source_commit": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+      "published_revision": null,
+      "published_tree_sha": null,
+      "publication_status": "the connected @GitHub integration truncates a required large blob at 40,000 bytes; no branch ref was advanced for this checkpoint. Continue local work until the authorized integration can publish the complete tree",
       "android": {
-        "source_revision": "6cd1b750297c4025bb3aabdfb53d11467252758e",
+        "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
         "exit_code": 0,
         "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-        "artifact_bytes": 840062,
-        "artifact_sha256": "0286FE6D86E5EA4E371CDDB30618F55D3D9F2CEF929AF1EF1087130DF27941F4",
+        "artifact_bytes": 842158,
+        "artifact_sha256": "966B1DB2F455DB80022B7AA92F6554D6D34801A2AD7A8BFB200E48E2054E5A3F",
         "native_abis": [
           "arm64-v8a",
           "x86_64"
         ],
         "device_tested": false,
-        "command": ".\\gradlew.bat assembleDebug",
+        "command": ".\\gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug",
         "gradle": "8.11.1",
-        "ndk": "27.2.12479018"
+        "ndk": "27.2.12479018",
+        "warnings": [
+          "Android metrics settings file was not writable.",
+          "Installed SDK processing tools reported an SDK XML version mismatch."
+        ]
       },
       "windows": {
-        "source_revision": "6cd1b750297c4025bb3aabdfb53d11467252758e",
+        "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
         "configuration": "Release x64",
         "exit_code": 0,
         "ctest_passed": 3,
@@ -9362,10 +9375,11 @@
           "win32_pcm_pascal_drum_timing"
         ],
         "artifact": "build/windows-stage1/Release/ZZT.exe",
-        "artifact_bytes": 145408,
-        "artifact_sha256": "790AA08154BB180A38FF064E8613E189F13CA88EE4A5631DB8A4574032DDD5B7",
+        "artifact_bytes": 145920,
+        "artifact_sha256": "9FCFEB925A87C8D48A4654D9AF01CE5D2433DDAD73F4A43CB30D1B8A73882530",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
-        "compiler": "Visual Studio 2022 MSBuild 17.14.19; MSVC 19.44.35215"
+        "compiler": "Visual Studio 2022 MSBuild 17.14.19",
+        "windows_sdk": "10.0.26100.0"
       }
     },
     "e2_04_touch_callback_revalidation": {
@@ -27811,6 +27825,11 @@
         "date": "2026-12-07",
         "summary": "E2-09 EditorEditBoardInfo malformed Val('12x') route matches direct Pascal: 2/2 fresh oracle sessions and 8/8 parser/state fields; the reused-stage full suite, Windows CTest, and Android build pass. E2-09-AC002 remains partial; GitHub publication is pending an integration large-blob limit.",
         "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-malformed-val.md"
+      },
+      {
+        "date": "2026-12-07",
+        "summary": "E2-09-AC004 complete: moved flood-fill mode selection into shared LibZoo; Android delegates to the shared API, and the Pascal/runtime harness no longer extracts Android mutation helpers. Four direct Pascal maps, the 182-session/89-comparison reused-stage suite, and both platform builds passed. E2-09 remains partial; no E2-11 clean-staging credit.",
+        "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -33003,7 +33022,7 @@
         "python": "3.13.7"
       }
     },
-    "tree_sha": "1abef162ac7f6e727c316c2cf7549f26e9e973eb",
+    "tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
     "published_checkpoints": [
       {
         "local_commit": "b54e0ff9f0884a5a690526f7b3c591b8260d43b5",
@@ -33754,29 +33773,37 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-07-e2-09-editor-malformed-val",
+      "id": "2026-12-07-e2-09-shared-editor-engine-path",
       "date": "2026-12-07",
       "blocker": "E2-09",
-      "acceptance_case": "E2-09-AC002",
-      "routine": "EditorEditBoardInfo malformed numeric Val input on rows 2 and 9",
-      "evidence_class": "D+DP+P",
-      "source_revision": "cdb90e07f5b084fdbb8f3d73c4d24f361d125a46",
-      "source_tree_sha": "1abef162ac7f6e727c316c2cf7549f26e9e973eb",
-      "worktree_changes_included_in_checkpoint": false,
-      "cases_matched": 2,
-      "cases_total": 2,
-      "fields_matched": 8,
-      "fields_total": 8,
-      "direct_pascal_sessions": 2,
-      "direct_pascal_sessions_passed": 2,
+      "acceptance_case": "E2-09-AC004",
+      "routine": "EditorFloodFill and editor mutations through platform-neutral LibZoo APIs",
+      "evidence_class": "D+S+DP+P",
+      "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+      "source_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
+      "worktree_changes_included_in_checkpoint": true,
+      "cases_matched": 4,
+      "cases_total": 4,
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
       "direct_differential_comparisons": 1,
       "differential_comparisons_passed": 1,
       "runtime_suite_exit_code": 0,
-      "unexplained_mismatches": 0,
-      "publication_status": "the connected GitHub integration returned a blob for only the first 40,000 bytes of the 597,878-byte tools/pascal-compat/verify.ps1 object; no branch ref was advanced and the complete checkpoint tree was not published",
-      "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-malformed-val.md",
       "runtime_suite_runs": 1,
-      "runtime_suite_runs_passed": 1
+      "runtime_suite_runs_passed": 1,
+      "full_regression_runner_exit_code": 0,
+      "full_regression_direct_pascal_sessions": 182,
+      "full_regression_configured_comparisons": "89/89",
+      "integrated_fixtures_completed": "10/10",
+      "integrated_checkpoints": 238,
+      "integrated_state_fields": 824821,
+      "integrated_logical_cycles": 169,
+      "unexplained_mismatches": 0,
+      "windows_build": "Release x64; CTest 3/3; exit 0",
+      "android_build": "assembleDebug arm64-v8a+x86_64; exit 0",
+      "publication_status": "the connected @GitHub integration truncates a required large blob at 40,000 bytes; no branch ref was advanced for this checkpoint. Continue local work until the authorized integration can publish the complete tree",
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md",
+      "note": "All four existing direct Pascal flood-fill maps pass through the direct shared LibZoo harness. No acceptance case, fixture, or blocker was added; E2-09 remains partial and this reused-stage run is not the E2-11 fresh-staging gate."
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -35250,8 +35277,8 @@
       "integrated_logical_cycle_total": 169,
       "integrated_cycle_field_total": 587560,
       "unexplained_comparable_mismatches": 0,
-      "source_revision": "cdb90e07f5b084fdbb8f3d73c4d24f361d125a46",
-      "source_tree_sha": "1abef162ac7f6e727c316c2cf7549f26e9e973eb",
+      "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+      "source_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
       "published_revision": null,
       "published_tree_sha": null,
       "raw_oracle_storage_revision": "cdb90e07f5b084fdbb8f3d73c4d24f361d125a46",
@@ -35259,10 +35286,10 @@
       "clean_suite_credit": false,
       "final_release_gate_satisfied": false,
       "no_new_integrated_fixture": true,
-      "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-malformed-val.md",
-      "note": "Full runner passed on the local implementation tree after adding the direct malformed-Val probe and shared parser comparison. It reused staging and adds no acceptance-case, fixture, blocker-closure, or E2-11 final-gate credit. GitHub publication is pending because the connected integration truncated a required large blob; remote main was not advanced.",
-      "tested_source_revision": "cdb90e07f5b084fdbb8f3d73c4d24f361d125a46",
-      "publication_status": "the connected GitHub integration returned a blob for only the first 40,000 bytes of the 597,878-byte tools/pascal-compat/verify.ps1 object; no branch ref was advanced and the complete checkpoint tree was not published"
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md",
+      "note": "Full reused-stage runner passed on the local shared-editor implementation tree: 182 direct Pascal sessions, 89/89 configured comparisons, runtime exit 0, and all ten frozen integrated fixtures. The editor flood-fill differential harness now calls shared LibZoo APIs directly, not extracted Android helpers. No new acceptance case or fixture was added; this is not E2-11 fresh-staging credit. GitHub publication remains pending because the authorized integration truncates required large blobs.",
+      "tested_source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+      "publication_status": "the connected @GitHub integration truncates a required large blob at 40,000 bytes; no branch ref was advanced for this checkpoint. Continue local work until the authorized integration can publish the complete tree"
     },
     "e2_09_editor_append_title_retry": {
       "id": "2026-12-04-e2-09-editor-append-title-retry",
