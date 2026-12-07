@@ -40,10 +40,12 @@
       "test_fixture": [
         "tools/compatibility/audit_pascal_routine_inventory.py",
         "tools/compatibility/evidence/2026-11-30-e2-01-routine-inventory-audit.md",
-        "tools/compatibility/evidence/2026-12-03-e2-01-boardchange-routine-mapping.md"
+        "tools/compatibility/evidence/2026-12-03-e2-01-boardchange-routine-mapping.md",
+        "tools/compatibility/test_routine_inventory_audit.py",
+        "tools/compatibility/evidence/2026-12-07-e2-01-element-callback-routine-mappings.md"
       ],
       "oracle_output": null,
-      "verification_result": "Partial source inventory evidence. The 2026-12-04 source audit matches 326/326 Pascal declaration sites across 223 routine records, with zero missing, stale, or redundant source locations. Current routine audit: 121/223 records have a production mapping or explicit scope decision; 102 still require a mapping or adapter/out-of-engine decision; 3 mappings remain partial. The source-location correction updates EditorAppendBoard to EDITOR.PAS:51-67 and changes no acceptance IDs or scope. The audit is source-derived (S): it invokes neither the compiled Pascal oracle nor production gameplay and does not add direct Pascal sessions, differential comparisons, acceptance closure, integrated fixture, clean-suite credit, or blocker closure. E2-01-AC001 remains partial. See tools/compatibility/evidence/2026-12-04-e2-01-routine-inventory-audit.md.",
+      "verification_result": "Partial source inventory evidence. The 2026-12-04 source audit matches 326/326 Pascal declaration sites across 223 routine records, with zero missing, stale, or redundant source locations. The 2026-12-04 routine audit recorded 121/223 mapped or scoped, 102 awaiting mapping or scope, and 3 partial mappings. The source-location correction updates EditorAppendBoard to EDITOR.PAS:51-67 and changes no acceptance IDs or scope. The audit is source-derived (S): it invokes neither the compiled Pascal oracle nor production gameplay and does not add direct Pascal sessions, differential comparisons, acceptance closure, integrated fixture, clean-suite credit, or blocker closure. E2-01-AC001 remains partial. See tools/compatibility/evidence/2026-12-04-e2-01-routine-inventory-audit.md. The 2026-12-07 element-callback reconciliation links 21 existing routine rows to their existing shared functions, fixtures, and direct callback evidence. The current inventory has 152/223 routine records mapped or explicitly scoped and 71 still awaiting decisions; captured routes retain their existing partial behavior limits. The mapping audit and six audit regression checks pass. This adds no Pascal probe, differential, integrated fixture, acceptance status, or blocker closure. See tools/compatibility/evidence/2026-12-07-e2-01-element-callback-routine-mappings.md.",
       "required_evidence_classes": [
         "S",
         "P"
@@ -10693,12 +10695,92 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1060"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/ITEMDIF.PAS",
+          "tools/pascal-compat/compare-item-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_item_touch_capture_checks",
+          "tools/pascal-compat/verify.ps1::ItemTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
+          "tools/pascal-compat/ITEMMSG.PAS",
+          "tools/pascal-compat/compare-item-message.js",
+          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks",
+          "tools/pascal-compat/COMBATIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::combat-keys-pickups",
+          "tools/compatibility/integrated_replay_fixture_manifest.json::E2-10-F03",
+          "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
+          "bytes": 235,
+          "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 158,
+          "production_fields_total": 158,
+          "case_names": [
+            "ammo",
+            "ammo-overflow",
+            "ammo-message",
+            "ammo-repeat"
+          ],
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 200606,
+            "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
+          },
+          "additional_oracle_output": {
+            "probe": "tools/pascal-compat/ITEMMSG.PAS",
+            "direct_pascal_file": "build/pascal-compat-verification/ITEMMSG.OUT",
+            "bytes": 792,
+            "sha256": "5B11E90AE9200045ECE1DB93F939BF2042880D1DF09DA5E3448322B53FF6B491",
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 200606,
+              "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
+            },
+            "comparison_class": "D+DP",
+            "probe_cases_matched": 4,
+            "probe_cases_total": 4,
+            "probe_fields_matched": 212,
+            "probe_fields_total": 212,
+            "case_names": [
+              "ammo-message",
+              "ammo-repeat"
+            ],
+            "fields_matched": 120,
+            "fields_total": 120
+          },
+          "integrated_evidence": {
+            "fixture_id": "E2-10-F03",
+            "evidence_class": "I",
+            "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+            "latest_clean_runner_date": "2026-11-28",
+            "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+            "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+            "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+            "checkpoints": 12,
+            "state_fields_matched": 41158,
+            "sound_events_matched": 7,
+            "sound_fields_matched": 186,
+            "ordered_cell_writes_matched": 664,
+            "cell_write_fields_matched": 2656,
+            "generated_save_stable_bytes_matched": 558,
+            "roundtrip_stable_bytes_matched": 876,
+            "comparable_differences": 0,
+            "cross_reference_only": true,
+            "fixture_credit_added_by_focused_probe": 0
+          }
+        },
+        "evidence_class": "D+DP+I",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTAMMOTOUCH and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTAMMOTOUCH",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ammo_touch",
+        "callback_mapping_fixture": "tools/pascal-compat/ITEMDIF.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBEARTICK",
@@ -10749,8 +10831,8 @@
           }
         },
         "evidence_class": "D+DP+S",
-        "verification_result": "Partial: the 2026-11-30 current-production recheck reused the existing direct compiled-Pascal output and matched 6/6 BearTick cases and 86/86 captured integers. All five frozen branch rows now have source-mapped route outcomes. Movement capture is limited to position/tile fields; lethal attack, integrated interaction, and authentic shipped ZZT.EXE comparison remain open.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "verification_result": "Partial: the 2026-11-30 current-production recheck reused the existing direct compiled-Pascal output and matched 6/6 BearTick cases and 86/86 captured integers. All five frozen branch rows now have source-mapped route outcomes. Movement capture is limited to position/tile fields; lethal attack, integrated interaction, and authentic shipped ZZT.EXE comparison remain open. Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTBEARTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
         "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md",
         "last_evidence_date": "2026-11-30",
         "current_production_recheck": {
@@ -10893,7 +10975,10 @@
             }
           },
           "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-bear-current-production-recheck.md"
-        }
+        },
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTBEARTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_bear_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/BEARPROBE.PAS::ElementBearTick"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBLINKWALLDRAW",
@@ -11617,7 +11702,9 @@
           "tools/pascal-compat/compare-conveyor-tick.js",
           "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
           "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md",
+          "tools/pascal-compat/CONVPRB.PAS",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
         ],
         "oracle_output": {
           "conveyor_tick_branch_matrix": {
@@ -11643,9 +11730,12 @@
           }
         },
         "evidence_class": "D+DP",
-        "verification_result": "Partial: 1/1 direct compiled-Pascal routes and 145/145 captured fields match production, with 9 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
-        "last_evidence_date": "2026-11-30"
+        "verification_result": "Partial: 1/1 direct compiled-Pascal routes and 145/145 captured fields match production, with 9 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open. Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTCONVEYORCCWTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "last_evidence_date": "2026-11-30",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTCONVEYORCCWTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_ccw_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/CONVPRB.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORCWDRAW",
@@ -11745,7 +11835,9 @@
           "tools/pascal-compat/compare-conveyor-tick.js",
           "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
           "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md",
+          "tools/pascal-compat/CONVPRB.PAS",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
         ],
         "oracle_output": {
           "conveyor_tick_branch_matrix": {
@@ -11781,9 +11873,12 @@
           }
         },
         "evidence_class": "D+DP",
-        "verification_result": "Partial: 6/6 direct compiled-Pascal routes and 870/870 captured fields match production, with 44 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
-        "last_evidence_date": "2026-11-30"
+        "verification_result": "Partial: 6/6 direct compiled-Pascal routes and 870/870 captured fields match production, with 44 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open. Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTCONVEYORCWTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "last_evidence_date": "2026-11-30",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTCONVEYORCWTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_conveyor_cw_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/CONVPRB.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTCONVEYORTICK",
@@ -11804,7 +11899,9 @@
           "tools/pascal-compat/compare-conveyor-tick.js",
           "tools/pascal-compat/verify.ps1::ConveyorTickOnly",
           "tools/runtime-compat/oop_movement.c::run_conveyor_tick_capture_checks",
-          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-conveyor-branch-matrix.md",
+          "tools/pascal-compat/CONVPRB.PAS",
+          "tools/compatibility/evidence/2026-11-29-e2-04-slime-star-tiger-conveyor-pusher-duplicator-cross-reference.md"
         ],
         "oracle_output": {
           "conveyor_tick_branch_matrix": {
@@ -11842,9 +11939,12 @@
           }
         },
         "evidence_class": "D+DP",
-        "verification_result": "Partial: 7/7 direct compiled-Pascal routes and 1015/1015 captured fields match production, with 53 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
-        "last_evidence_date": "2026-11-30"
+        "verification_result": "Partial: 7/7 direct compiled-Pascal routes and 1015/1015 captured fields match production, with 53 ordered draw writes. Other caller contexts, RNG/sound output, integrated gameplay, and the authentic shipped ZZT.EXE comparison remain open. Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTCONVEYORTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "last_evidence_date": "2026-11-30",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTCONVEYORTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_conveyor_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/CONVPRB.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTDAMAGINGTOUCH",
@@ -11912,8 +12012,11 @@
           "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-damaging-touch-differential.md"
         },
         "evidence_class": "D+DP+P",
-        "verification_result": "Partial: the direct compiled-Pascal DAMAGE.PAS Bear-touch case matches the production ElementDamagingTouch callback in one focused differential, 20/20 fields. The runtime suite passed. Other damaging element mappings, source-stat arrangements, energizer behavior, boundaries, and integrated interactions remain open.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "verification_result": "Partial: the direct compiled-Pascal DAMAGE.PAS Bear-touch case matches the production ElementDamagingTouch callback in one focused differential, 20/20 fields. The runtime suite passed. Other damaging element mappings, source-stat arrangements, energizer behavior, boundaries, and integrated interactions remain open. Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTDAMAGINGTOUCH and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTDAMAGINGTOUCH",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_damaging_touch",
+        "callback_mapping_fixture": "tools/pascal-compat/DAMAGE.PAS::ElementDefs[E_BEAR].TouchProc"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTDEFAULTDRAW",
@@ -11923,12 +12026,37 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:57"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DEFCB.PAS::ElementDefs[E_EMPTY].TickProc/TouchProc/DrawProc",
+          "tools/pascal-compat/compare-default-element-callbacks.js",
+          "tools/runtime-compat/oop_movement.c::run_default_element_callback_capture_checks",
+          "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-default-callbacks/DEFCB.OUT",
+          "bytes": 44,
+          "sha256": "7dc4e7183adebf1a0a04e47474bbc5cc0f111d54f812e2948404900a226b2c89",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 13,
+          "production_fields_total": 13,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          }
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTDEFAULTDRAW and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTDEFAULTDRAW",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_draw",
+        "callback_mapping_fixture": "tools/pascal-compat/DEFCB.PAS::ElementDefs[E_EMPTY].TickProc/TouchProc/DrawProc"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTDEFAULTTICK",
@@ -11938,12 +12066,37 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:49"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DEFCB.PAS::ElementDefs[E_EMPTY].TickProc/TouchProc/DrawProc",
+          "tools/pascal-compat/compare-default-element-callbacks.js",
+          "tools/runtime-compat/oop_movement.c::run_default_element_callback_capture_checks",
+          "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-default-callbacks/DEFCB.OUT",
+          "bytes": 44,
+          "sha256": "7dc4e7183adebf1a0a04e47474bbc5cc0f111d54f812e2948404900a226b2c89",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 13,
+          "production_fields_total": 13,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          }
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTDEFAULTTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTDEFAULTTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/DEFCB.PAS::ElementDefs[E_EMPTY].TickProc/TouchProc/DrawProc"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTDEFAULTTOUCH",
@@ -11953,12 +12106,37 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:53"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DEFCB.PAS::ElementDefs[E_EMPTY].TickProc/TouchProc/DrawProc",
+          "tools/pascal-compat/compare-default-element-callbacks.js",
+          "tools/runtime-compat/oop_movement.c::run_default_element_callback_capture_checks",
+          "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-default-callbacks/DEFCB.OUT",
+          "bytes": 44,
+          "sha256": "7dc4e7183adebf1a0a04e47474bbc5cc0f111d54f812e2948404900a226b2c89",
+          "matched_cases": 1,
+          "total_cases": 1,
+          "production_fields_matched": 13,
+          "production_fields_total": 13,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          }
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTDEFAULTTOUCH and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTDEFAULTTOUCH",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_touch",
+        "callback_mapping_fixture": "tools/pascal-compat/DEFCB.PAS::ElementDefs[E_EMPTY].TickProc/TouchProc/DrawProc"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTDOORTOUCH",
@@ -12139,10 +12317,13 @@
           "cases_total": 8
         },
         "evidence_class": "D+DP+S",
-        "verification_result": "Partial: direct Pascal/production comparison matches 8/8 Duplicator cases and 488/488 fields; focused routes cover cooldown, Object stat copy, Boulder tile copy without a stat, stat-count limits, Player stat index 0, blocked Solid target, and player-touch continuation. Ordered display writes and integrated gameplay remain open.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "verification_result": "Partial: direct Pascal/production comparison matches 8/8 Duplicator cases and 488/488 fields; focused routes cover cooldown, Object stat copy, Boulder tile copy without a stat, stat-count limits, Player stat index 0, blocked Solid target, and player-touch continuation. Ordered display writes and integrated gameplay remain open. Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTDUPLICATORTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
         "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-11-30",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTDUPLICATORTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/PUSHDUP.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTENERGIZERTOUCH",
@@ -12267,12 +12448,92 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1074"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/ITEMDIF.PAS",
+          "tools/pascal-compat/compare-item-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_item_touch_capture_checks",
+          "tools/pascal-compat/verify.ps1::ItemTouchOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ammo-gem-touch.md",
+          "tools/pascal-compat/ITEMMSG.PAS",
+          "tools/pascal-compat/compare-item-message.js",
+          "tools/runtime-compat/oop_movement.c::run_item_touch_message_capture_checks",
+          "tools/pascal-compat/COMBATIN.PAS",
+          "tools/pascal-compat/compare-integrated-gameplay.js::combat-keys-pickups",
+          "tools/compatibility/integrated_replay_fixture_manifest.json::E2-10-F03",
+          "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/ITEMDIF.OUT",
+          "bytes": 235,
+          "sha256": "F6DB9A73571E92A30BF286E87C276A15A1D55AFD0EFD35555186D3B3CA901875",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 130,
+          "production_fields_total": 130,
+          "case_names": [
+            "gem",
+            "gem-overflow",
+            "gem-message",
+            "gem-repeat"
+          ],
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 200606,
+            "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
+          },
+          "additional_oracle_output": {
+            "probe": "tools/pascal-compat/ITEMMSG.PAS",
+            "direct_pascal_file": "build/pascal-compat-verification/ITEMMSG.OUT",
+            "bytes": 792,
+            "sha256": "5B11E90AE9200045ECE1DB93F939BF2042880D1DF09DA5E3448322B53FF6B491",
+            "production_capture": {
+              "path": "build/runtime-compatibility/oop_movement.wasm",
+              "bytes": 200606,
+              "sha256": "02CBDAAD9FC00ED182D5BCF910D8EB8CCA178C654C0B01AE3834CE3BA63697A0"
+            },
+            "comparison_class": "D+DP",
+            "probe_cases_matched": 4,
+            "probe_cases_total": 4,
+            "probe_fields_matched": 212,
+            "probe_fields_total": 212,
+            "case_names": [
+              "gem-message",
+              "gem-repeat"
+            ],
+            "fields_matched": 92,
+            "fields_total": 92
+          },
+          "integrated_evidence": {
+            "fixture_id": "E2-10-F03",
+            "evidence_class": "I",
+            "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-combat-keys-pickups.md",
+            "latest_clean_runner_date": "2026-11-28",
+            "source_revision": "b2a2b55c65dc13aa8858b9e0afd6f86c0090682b",
+            "source_tree_sha": "9052a861b47fd9446bd1e6e0a5c2ce7ade5a2017",
+            "scenario": "RFRRRRR runs the actual GamePlayLoop and production zoo_tick; collects Gem then Ammo after key/door/Lion interaction; first-use flags are reset true by WorldCreate.",
+            "checkpoints": 12,
+            "state_fields_matched": 41158,
+            "sound_events_matched": 7,
+            "sound_fields_matched": 186,
+            "ordered_cell_writes_matched": 664,
+            "cell_write_fields_matched": 2656,
+            "generated_save_stable_bytes_matched": 558,
+            "roundtrip_stable_bytes_matched": 876,
+            "comparable_differences": 0,
+            "cross_reference_only": true,
+            "fixture_credit_added_by_focused_probe": 0
+          }
+        },
+        "evidence_class": "D+DP+I",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTGEMTOUCH and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTGEMTOUCH",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_gem_touch",
+        "callback_mapping_fixture": "tools/pascal-compat/ITEMDIF.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTINVISIBLETOUCH",
@@ -12319,12 +12580,33 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1042"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_KEY].TouchProc (Black first pickup and duplicate)",
+          "tools/runtime-compat/oop_movement.c::run_black_key_message_capture_checks",
+          "tools/pascal-compat/compare-black-key-message.js",
+          "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_KEY].TouchProc (indices 0..7, first pickup and duplicate)",
+          "tools/runtime-compat/oop_movement.c::run_key_touch_message_capture_checks",
+          "tools/pascal-compat/compare-key-touch-message.js",
+          "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_KEY].TouchProc sound queue capture (all 16 routes)",
+          "tools/pascal-compat/compare-key-touch-message.js::SoundBuffer[1..20] D/DP comparison"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-door-sound/BLKKEY.OUT",
+          "bytes": 415,
+          "sha256": "AED5CF6403DC524122B86800A4A723471F79126FA4452B10968A9461CD8A2B20",
+          "repeat_sessions": 2,
+          "branches_matched": 2,
+          "production_fields_matched": 126
+        },
+        "evidence_class": "D+DP+S",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTKEYTOUCH and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTKEYTOUCH",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_key_touch",
+        "callback_mapping_fixture": "tools/pascal-compat/DOORPRB.PAS::ElementDefs[E_KEY].TouchProc (Black first pickup and duplicate)"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTLINEDRAW",
@@ -12683,12 +12965,41 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:932"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OBJTIK.PAS",
+          "tools/pascal-compat/compare-object-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_tick_capture_checks",
+          "tools/pascal-compat/OBJTOUCH.PAS",
+          "tools/pascal-compat/compare-object-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_touch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OBJTIK.OUT",
+          "bytes": 93,
+          "sha256": "cb1acb548a3d304badb6d95ce64a5beb062cad42309a052c63b50a134ec937e4",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 36,
+          "production_fields_total": 36,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTOBJECTTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTOBJECTTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/OBJTIK.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTOBJECTTOUCH",
@@ -12698,12 +13009,41 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:954"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OBJTIK.PAS",
+          "tools/pascal-compat/compare-object-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_tick_capture_checks",
+          "tools/pascal-compat/OBJTOUCH.PAS",
+          "tools/pascal-compat/compare-object-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_oop_object_touch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md"
+        ],
+        "oracle_output": {
+          "path": "build/pascal-compat-verification/OBJTOUCH.OUT",
+          "bytes": 74,
+          "sha256": "cab4b9425e4eb23d40a8d67e7a56cda4ed1749fdc08f2424abae86c7b549e4fc",
+          "matched_cases": 4,
+          "total_cases": 4,
+          "production_fields_matched": 32,
+          "production_fields_total": 32,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-object-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTOBJECTTOUCH and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTOBJECTTOUCH",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_object_touch",
+        "callback_mapping_fixture": "tools/pascal-compat/OBJTOUCH.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTPASSAGETOUCH",
@@ -12833,10 +13173,13 @@
           }
         },
         "evidence_class": "D+DP+P+I",
-        "verification_result": "Partial: existing E2-10-F05 still supplies integrated D/DP/I evidence (15 checkpoints and six logical cycles; zero state, sound, ordered-cell-write, or stable-save mismatches; the separately classified 834/835 same-value redraw difference remains). A fresh direct PASSAGE.PAS callback comparison matched 1/1 route and 47/47 board, transition, delta, and sound fields, and the production runtime suite passed. Other passage colors, no-match behavior, boundaries, destination states, and broader interactions remain open.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "verification_result": "Partial: existing E2-10-F05 still supplies integrated D/DP/I evidence (15 checkpoints and six logical cycles; zero state, sound, ordered-cell-write, or stable-save mismatches; the separately classified 834/835 same-value redraw difference remains). A fresh direct PASSAGE.PAS callback comparison matched 1/1 route and 47/47 board, transition, delta, and sound fields, and the production runtime suite passed. Other passage colors, no-match behavior, boundaries, destination states, and broader interactions remain open. Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTPASSAGETOUCH and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
         "oracle_probe": "tools/pascal-compat/PASSAGE.PAS::ElementDefs[E_PASSAGE].TouchProc",
-        "last_evidence_date": "2026-11-29"
+        "last_evidence_date": "2026-11-29",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTPASSAGETOUCH",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_passage_touch",
+        "callback_mapping_fixture": "tools/pascal-compat/PASSAGE.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTPLAYERTICK",
@@ -13139,10 +13482,13 @@
           "cases_total": 4
         },
         "evidence_class": "D+DP+S",
-        "verification_result": "Partial: direct Pascal/production comparison matches 4/4 Pusher cases and 244/244 fields across recursive chain, Solid-blocked chain, StepX-mismatching predecessor, and matching-StepX/mismatching-StepY predecessor. Ordered display writes and integrated gameplay remain open.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion",
+        "verification_result": "Partial: direct Pascal/production comparison matches 4/4 Pusher cases and 244/244 fields across recursive chain, Solid-blocked chain, StepX-mismatching predecessor, and matching-StepX/mismatching-StepY predecessor. Ordered display writes and integrated gameplay remain open. Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTPUSHERTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
         "oracle_probe": "tools/pascal-compat/PUSHDUP.PAS",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-11-30",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTPUSHERTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_pusher_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/PUSHDUP.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTRUFFIANTICK",
@@ -13152,12 +13498,50 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:131"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick",
+          "tools/pascal-compat/compare-ruffian-tick.js",
+          "tools/runtime-compat/oop_movement.c::run_ruffian_tick_capture_checks",
+          "tools/pascal-compat/verify.ps1::RuffianTickOnly",
+          "tools/compatibility/evidence/2026-11-29-e2-04-ruffian-tick-branches.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-ruffian-tick/RUFFIAN.OUT",
+          "bytes": 1353,
+          "sha256": "D61731D5D5FAD1F5AAE9F9380C1C575E429B1D8CE6ECAECD78DA92D13177184F",
+          "matched_cases": 8,
+          "total_cases": 8,
+          "production_fields_matched": 272,
+          "production_fields_total": 272,
+          "behavior_fields_matched": 264,
+          "behavior_fields_total": 264,
+          "case_identifier_fields": 8,
+          "case_names": [
+            "wake",
+            "move-retain",
+            "move-stop",
+            "sleep",
+            "wake-random",
+            "blocked",
+            "player-attack",
+            "unaligned-move"
+          ],
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 196843,
+            "sha256": "59B768B03FA9F1319CF64DCD0DF49C5855D5059CE72ABF86B1B291E390A498D8"
+          }
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTRUFFIANTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTRUFFIANTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_ruffian_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/RUFFPRB.PAS::ElementRuffianTick"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTSCROLLTICK",
@@ -13200,12 +13584,56 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1021"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_scroll_touch"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/SCROLLTH.PAS",
+          "tools/pascal-compat/compare-scroll-touch.js",
+          "tools/runtime-compat/oop_movement.c::run_scroll_touch_capture_checks",
+          "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_outputs": [
+            {
+              "path": "build/pascal-compat-verification/SCROLLTH.OUT",
+              "bytes": 313,
+              "sha256": "b855e2aec16ebbe9e26ee074e73db4896f62b7e4ecd4a3f6d2e89e994899a31c"
+            },
+            {
+              "path": "build/pascal-compat-verification/SCROLLCE.OUT",
+              "bytes": 212997,
+              "sha256": "ea6e0cf491b95c7025155f09659578721090a15670b188bd48a90a8ddf878df2"
+            },
+            {
+              "path": "build/pascal-compat-verification/SCROLLSC.OUT",
+              "bytes": 29293,
+              "sha256": "d78f8db3a6040a62e14785c95532681cadaa84c17b50fef34a92738835dfeab2"
+            }
+          ],
+          "matched_cases": 2,
+          "total_cases": 2,
+          "ordered_cell_events_matched": 9782,
+          "ordered_cell_events_total": 9782,
+          "ordered_cell_event_fields_matched": 39128,
+          "ordered_cell_event_fields_total": 39128,
+          "final_screen_bytes_matched": 8000,
+          "final_screen_bytes_total": 8000,
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-scroll-callback-cross-reference.md",
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite"
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTSCROLLTOUCH and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTSCROLLTOUCH",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_scroll_touch",
+        "callback_mapping_fixture": "tools/pascal-compat/SCROLLTH.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTSHARKTICK",
@@ -13414,8 +13842,11 @@
           "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-slime-touch-differential.md"
         },
         "evidence_class": "D+DP+P",
-        "verification_result": "Partial: the existing compiled-Pascal DAMAGE.PAS Slime-touch case matches the production callback in one fresh direct comparison, 19/19 fields: health, player/tile attributes, message length, stat removal, complete sound queue/priority, and touch deltas. The runtime suite passed. Other Slime contexts, source-stat arrangements, and integrated interactions remain open; the two DamageStat routes are not counted as additional SlimeTouch differentials.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "verification_result": "Partial: the existing compiled-Pascal DAMAGE.PAS Slime-touch case matches the production callback in one fresh direct comparison, 19/19 fields: health, player/tile attributes, message length, stat removal, complete sound queue/priority, and touch deltas. The runtime suite passed. Other Slime contexts, source-stat arrangements, and integrated interactions remain open; the two DamageStat routes are not counted as additional SlimeTouch differentials. Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTSLIMETOUCH and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTSLIMETOUCH",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_touch",
+        "callback_mapping_fixture": "tools/pascal-compat/DAMAGE.PAS::ElementDefs[E_SLIME].TouchProc"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTSPINNINGGUNDRAW",
@@ -13726,12 +14157,42 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:659"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_draw"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/pascal-compat/verify.ps1::DRAWPRB/compare-element-draw",
+          "tools/compatibility/evidence/2026-11-29-e2-04-star-transporter-draw-cross-reference.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/DRAWPRB.OUT",
+          "bytes": 1702,
+          "sha256": "63e3664e6e6927296612723f1d4250646e506e440bf658afa58b76b0cba82895",
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-star-transporter-draw-cross-reference.md",
+          "cases_matched": 16,
+          "cases_total": 16,
+          "production_fields_matched": 16,
+          "production_fields_total": 16,
+          "case_names": [
+            "four directions x four phases"
+          ]
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTTRANSPORTERDRAW and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTTRANSPORTERDRAW",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_draw",
+        "callback_mapping_fixture": "tools/pascal-compat/DRAWPRB.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTTRANSPORTERMOVE",
@@ -13806,12 +14267,42 @@
         "source_location": [
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:653"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_tick"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/pascal-compat/verify.ps1::DRAWPRB/compare-element-draw",
+          "tools/compatibility/evidence/2026-11-29-e2-04-star-transporter-draw-cross-reference.md"
+        ],
+        "oracle_output": {
+          "direct_pascal_file": "build/pascal-compat-verification/DRAWPRB.OUT",
+          "bytes": 1702,
+          "sha256": "63e3664e6e6927296612723f1d4250646e506e440bf658afa58b76b0cba82895",
+          "comparison_class": "D+DP",
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 207058,
+            "sha256": "0ee2df9bf172a693e4f0e189555847f8c68eead1206df0a1e5b278aa600e5049"
+          },
+          "produced_in_clean_run": "2026-11-29-c785d2a-clean-suite",
+          "evidence": "tools/compatibility/evidence/2026-11-29-e2-04-star-transporter-draw-cross-reference.md",
+          "cases_matched": 16,
+          "cases_total": 16,
+          "production_fields_matched": 112,
+          "production_fields_total": 112,
+          "case_names": [
+            "four directions x four phases"
+          ]
+        },
+        "evidence_class": "D+DP",
+        "verification_result": "Source routine mapping reconciled with existing E2-04-CALLBACK-ELEMENTTRANSPORTERTICK and its existing compiled-Pascal/production evidence. Only the callback routes described there are covered; this mapping adds no new probe, differential, integrated-fixture, acceptance-case, or blocker closure.",
+        "scope_status": "shared_engine_mapping_verified_for_selected_callback_paths",
+        "callback_cross_reference": "E2-04-CALLBACK-ELEMENTTRANSPORTERTICK",
+        "callback_mapping_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_tick",
+        "callback_mapping_fixture": "tools/pascal-compat/DRAWPRB.PAS"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTTRANSPORTERTOUCH",

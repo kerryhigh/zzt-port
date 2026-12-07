@@ -192,10 +192,54 @@ def main() -> int:
             for path in row["test_fixture"]:
                 if not (ROOT / path).is_file():
                     input_scope_errors.append(f"{row.get('id')}: missing fixture {path}")
+
+    # These are links between two frozen inventories, not new test results.
+    # Verify the shared symbol and a fixture still resolve before counting a
+    # source routine as mapped by an existing element-callback record.
+    callback_rows = {
+        row["id"]: row for row in inventory["source_inventory"]["element_callback_routines"]
+    }
+    callback_mapping_rows = [row for row in inventory_rows if row.get("callback_cross_reference")]
+    callback_mapping_errors = []
+    for row in callback_mapping_rows:
+        row_id = row.get("id", row.get("symbol", "unknown"))
+        callback = callback_rows.get(row["callback_cross_reference"])
+        if not callback or callback.get("symbol") != row.get("symbol"):
+            callback_mapping_errors.append(f"{row_id}: missing or mismatched callback record")
+            continue
+        if not set(row.get("source_location", [])).intersection(callback.get("source_location", [])):
+            callback_mapping_errors.append(f"{row_id}: callback source location differs")
+        if row.get("scope_status") != "shared_engine_mapping_verified_for_selected_callback_paths":
+            callback_mapping_errors.append(f"{row_id}: unexpected mapping status")
+        if (not {"D", "DP"}.issubset(set((row.get("evidence_class") or "").split("+")))
+                or not {"D", "DP"}.issubset(set((callback.get("evidence_class") or "").split("+")))
+                or not row.get("oracle_output") or not callback.get("oracle_output")):
+            callback_mapping_errors.append(f"{row_id}: direct evidence class or oracle reference missing")
+        implementation = row.get("callback_mapping_implementation", "")
+        resolved_implementation = False
+        if (implementation in row.get("production_implementation", [])
+                and implementation in callback.get("production_implementation", [])
+                and implementation.count("::") == 1):
+            path, symbol = implementation.split("::")
+            source_path = ROOT / path
+            if (path.startswith("third_party/libzoo/") and source_path.is_file()
+                    and re.fullmatch(r"[A-Za-z_]\w*", symbol)
+                    and re.search(r"\b" + re.escape(symbol) + r"\s*\(",
+                                  source_path.read_text(encoding="utf-8"))):
+                resolved_implementation = True
+        if not resolved_implementation:
+            callback_mapping_errors.append(f"{row_id}: selected shared implementation does not resolve")
+        fixture = row.get("callback_mapping_fixture", "")
+        fixture_path = fixture.split("::")[0].split(" -")[0].split(" (")[0]
+        if (fixture not in row.get("test_fixture", [])
+                or fixture not in callback.get("test_fixture", [])
+                or not (ROOT / fixture_path).is_file()):
+            callback_mapping_errors.append(f"{row_id}: selected callback fixture does not resolve")
     report = {
         "audit": "reconstructed_pascal_routine_inventory",
         "result": "passed"
         if not missing and not stale and not video_adapter_errors and not input_scope_errors
+        and not callback_mapping_errors
         else "failed",
         "inventory_revision": inventory.get("inventory_revision"),
         "source_units": len(SOURCE_UNITS),
@@ -217,6 +261,8 @@ def main() -> int:
         "captured_shared_input_update_boundaries": len(input_boundary_rows)
         - len(input_scope_errors),
         "input_boundary_scope_errors": input_scope_errors,
+        "reused_element_callback_mappings": len(callback_mapping_rows),
+        "element_callback_mapping_errors": callback_mapping_errors,
         "per_unit": per_unit,
         "source_sha256": hashes,
     }
