@@ -491,6 +491,16 @@
           ],
           "verification_result": "Two fresh Pascal sessions agreed; after the shared-engine fix, 16/16 normalized fields match. Case remains partial.",
           "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md"
+        },
+        {
+          "id": "2026-12-07-e2-02-negative-nonnull-alias",
+          "evidence_class": "D+DP",
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "test_fixture": "tools/pascal-compat/NNEGZERO.PAS",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/NNEGZERO.OUT",
+          "verification_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md"
         }
       ]
     },
@@ -740,6 +750,16 @@
           ],
           "verification_result": "Two fresh Pascal sessions agreed; after the shared-engine fix, 16/16 normalized fields match. Case remains partial.",
           "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md"
+        },
+        {
+          "id": "2026-12-07-e2-02-negative-nonnull-alias",
+          "evidence_class": "D+DP",
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "test_fixture": "tools/pascal-compat/NNEGZERO.PAS",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/NNEGZERO.OUT",
+          "verification_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md"
         }
       ]
     },
@@ -792,6 +812,16 @@
           ],
           "verification_result": "Two fresh Pascal sessions agreed; after the shared-engine fix, 16/16 normalized fields match. Case remains partial.",
           "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md"
+        },
+        {
+          "id": "2026-12-07-e2-02-negative-nonnull-alias",
+          "evidence_class": "D+DP",
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "test_fixture": "tools/pascal-compat/NNEGZERO.PAS",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/NNEGZERO.OUT",
+          "verification_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md"
         }
       ]
     },

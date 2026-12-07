@@ -81,6 +81,7 @@ param(
     [switch]$BoardPrepareOnly,
     [switch]$BoardZeroAliasOnly,
     [switch]$NegativeZeroAliasOnly,
+    [switch]$NegativeNonNullAliasOnly,
     [switch]$EditorAppendOnly,
     [switch]$EditorSetCopyOnly,
     [switch]$EditorClearBoardOnly,
@@ -283,6 +284,7 @@ if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
 if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
 if ($NegativeZeroAliasOnly) { $stageName = 'pascal-compat-negative-zero-alias' }
+if ($NegativeNonNullAliasOnly) { $stageName = 'pascal-compat-negative-nonnull-alias' }
 if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
 if ($EditorBoardSelectOnly) { $stageName = 'pascal-compat-editor-board-select' }
 if ($EditorStatSettingsOnly) { $stageName = 'pascal-compat-editor-stat-settings' }
@@ -734,6 +736,7 @@ $probeFiles = @(
     @{ Source = 'BRDALI.PAS'; DosName = 'BRDALI.PAS'; Program = 'BRDALI'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ZCLSALI.PAS'; DosName = 'ZCLSALI.PAS'; Program = 'ZCLSALI'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ZNEGZERO.PAS'; DosName = 'ZNEGZERO.PAS'; Program = 'ZNEGZERO'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'NNEGZERO.PAS'; DosName = 'NNEGZERO.PAS'; Program = 'NNEGZERO'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDDEC.PAS'; DosName = 'BOARDDEC.PAS'; Program = 'BOARDDEC'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDRLE.PAS'; DosName = 'BOARDRLE.PAS'; Program = 'BOARDRLE'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'WORLDTIT.PAS'; DosName = 'WORLDTIT.PAS'; Program = 'WORLDTIT'; CompileFlags = '/B /EBIN /UBIN' },
@@ -5986,6 +5989,47 @@ if ($StatBoardChangeOnly) {
         Pop-Location
     }
     Write-Host 'Focused direct Pascal repeat and D/DP BoardChange shared-script cleanup/reload comparison passed.'
+    return
+}
+
+if ($NegativeNonNullAliasOnly) {
+    Write-Host 'Compiling the original Pascal engine for the non-nil zero-length alias chain.'
+    Invoke-DosboxSession 'NNEGZERO-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    if ([IO.File]::ReadAllText((Join-Path $stageRoot 'ENGINE.LOG')) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation failed. See $stageRoot\ENGINE.LOG."
+    }
+    Invoke-DosboxSession 'NNEGZERO-COMPILE' @('TPC.EXE /B /EBIN /UBIN NNEGZERO.PAS > NNEGZERO.LOG')
+    if ([IO.File]::ReadAllText((Join-Path $stageRoot 'NNEGZERO.LOG')) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal probe compilation failed. See $stageRoot\NNEGZERO.LOG."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "NNEGZERO-DP-$sessionIndex" @('BIN\NNEGZERO.EXE')
+        foreach ($name in @('NNEGZERO.OUT', 'NNEGZERO.BRD', 'NNEGCAN.BRD')) {
+            $capture = Join-Path $stageRoot $name
+            if (-not (Test-Path -LiteralPath $capture -PathType Leaf)) { throw "Pascal session $sessionIndex did not write $name." }
+            $copyName = if ($name -eq 'NNEGCAN.BRD') { "NNEGCAN$sessionIndex.BRD" } else { "NNEGZER$sessionIndex.$([IO.Path]::GetExtension($name).TrimStart('.'))" }
+            Copy-Item -LiteralPath $capture -Destination (Join-Path $stageRoot $copyName) -Force
+        }
+    }
+    $first = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'NNEGZER1.OUT'))
+    $second = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'NNEGZER2.OUT'))
+    if ([Convert]::ToBase64String($first) -cne [Convert]::ToBase64String($second)) {
+        throw 'Fresh Pascal non-nil alias state captures differ.'
+    }
+    Push-Location $repoRoot
+    try {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File 'tools/serializer-compat/verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Serializer verification failed: $LASTEXITCODE." }
+        foreach ($sessionIndex in 1..2) {
+            & node 'tools/pascal-compat/compare-negative-nonnull-alias.js' `
+                (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') `
+                (Join-Path $stageRoot "NNEGZER$sessionIndex.BRD") `
+                (Join-Path $stageRoot "NNEGZER$sessionIndex.OUT") `
+                (Join-Path $stageRoot "NNEGCAN$sessionIndex.BRD")
+            if ($LASTEXITCODE -ne 0) { throw "Pascal/production non-nil alias differential failed: $LASTEXITCODE." }
+        }
+    } finally { Pop-Location }
+    Write-Host 'Focused direct Pascal repeat and non-nil zero-length alias differential passed.'
     return
 }
 
