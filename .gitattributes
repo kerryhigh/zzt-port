@@ -3,6 +3,7 @@
 *.PAS -text
 tools/pascal-compat/oracle-outputs/ZNEGZERO.OUT -text whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/NNEGZERO.OUT -text whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/FWDZERO.OUT -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-11-30-e2-05-oop-directions.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out -text whitespace=cr-at-eol

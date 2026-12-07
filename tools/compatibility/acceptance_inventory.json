@@ -504,6 +504,16 @@
           "previous_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
           "fix_source_revision": "94eff1293202c002033e9d980934b3bed5969feb",
           "published_fix_commit": "e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8"
+        },
+        {
+          "id": "2026-12-07-e2-02-forward-zero-alias",
+          "evidence_class": "D+DP",
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "test_fixture": "tools/pascal-compat/FWDZERO.PAS",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/FWDZERO.OUT",
+          "verification_result": "Failing: Pascal accepts a forward reference to a controlled nil/zero prior stat; shared production returns -2. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md"
         }
       ]
     },
@@ -766,6 +776,16 @@
           "previous_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
           "fix_source_revision": "94eff1293202c002033e9d980934b3bed5969feb",
           "published_fix_commit": "e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8"
+        },
+        {
+          "id": "2026-12-07-e2-02-forward-zero-alias",
+          "evidence_class": "D+DP",
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "test_fixture": "tools/pascal-compat/FWDZERO.PAS",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/FWDZERO.OUT",
+          "verification_result": "Failing: Pascal accepts a forward reference to a controlled nil/zero prior stat; shared production returns -2. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md"
         }
       ]
     },
@@ -831,6 +851,16 @@
           "previous_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
           "fix_source_revision": "94eff1293202c002033e9d980934b3bed5969feb",
           "published_fix_commit": "e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8"
+        },
+        {
+          "id": "2026-12-07-e2-02-forward-zero-alias",
+          "evidence_class": "D+DP",
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "test_fixture": "tools/pascal-compat/FWDZERO.PAS",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/FWDZERO.OUT",
+          "verification_result": "Failing: Pascal accepts a forward reference to a controlled nil/zero prior stat; shared production returns -2. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md"
         }
       ]
     },
