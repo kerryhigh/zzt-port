@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 
-const [pascalOutput, oracleOutput, wasmPath] = process.argv.slice(2);
-if (!pascalOutput || !oracleOutput || !wasmPath) {
-  throw new Error('Usage: node compare-editor-append.js EDAPPEND.OUT oracle-outputs/EDAPPEND.OUT editor_flood_fill.wasm');
+const [pascalOutput, oracleOutput, wasmPath, maxOutputPath, maxOraclePath] = process.argv.slice(2);
+if (!pascalOutput || !oracleOutput || !wasmPath || !maxOutputPath || !maxOraclePath) {
+  throw new Error('Usage: node compare-editor-append.js EDAPPEND.OUT oracle-outputs/EDAPPEND.OUT editor_flood_fill.wasm EDAPPMX.OUT oracle-outputs/EDAPPMX.OUT');
 }
 
 (async () => {
@@ -31,7 +31,30 @@ if (!pascalOutput || !oracleOutput || !wasmPath) {
       throw new Error(`EditorAppendBoard field ${index} differs: Pascal ${pascal[index]}, production ${production[index]}`);
     }
   }
-  console.log(`Direct Turbo Pascal versus production EditorAppendBoard matched all ${pascal.length} state fields.`);
+
+  const maxRows = fs.readFileSync(maxOutputPath, 'ascii').trim().split(/\r?\n/);
+  const maxPinned = fs.readFileSync(maxOraclePath, 'ascii').trim();
+  if (maxRows.join('\n') !== maxPinned.replace(/\r\n/g, '\n')) {
+    throw new Error(`Direct Pascal maximum-board append capture differs from its pinned oracle: ${JSON.stringify(maxRows)}`);
+  }
+  if (maxRows.length !== 2) throw new Error(`EDAPPMX.OUT has ${maxRows.length} rows; expected before/after snapshots.`);
+  const maxPascal = maxRows.map((line) => line.trim().split(/\s+/).map(Number));
+  if (maxPascal.some((row) => row.length !== 29 || row.some((value) => !Number.isInteger(value)))) {
+    throw new Error(`EDAPPMX.OUT snapshot width mismatch: ${maxPascal.map((row) => row.length).join(',')}`);
+  }
+  const maxExpected = maxPascal.flat();
+  const maxPointer = exports.editor_append_max_output_ptr();
+  const maxProduction = Array.from(new Int32Array(exports.memory.buffer, maxPointer, 58));
+  const maxMismatch = maxExpected.findIndex((value, index) => value !== maxProduction[index]);
+  if (maxMismatch !== -1) {
+    const row = Math.floor(maxMismatch / 29);
+    const column = maxMismatch % 29;
+    throw new Error(`Maximum-board append snapshot differs at row ${row}, field ${column}: Pascal=${maxExpected[maxMismatch]}, production=${maxProduction[maxMismatch]}`);
+  }
+  if (maxExpected.slice(1, 29).some((value, index) => value !== maxExpected[index + 30])) {
+    throw new Error('Pascal EditorAppendBoard changed a captured field at MAX_BOARD; expected a no-op.');
+  }
+  console.log(`Direct Turbo Pascal versus production EditorAppendBoard matched ${pascal.length}/${pascal.length} append fields and 58/58 maximum-board snapshot fields.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

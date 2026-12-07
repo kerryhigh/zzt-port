@@ -113,6 +113,7 @@
         "tools/runtime-compat/editor-flood-fill-smoke.js",
         "tools/pascal-compat/EDAPPEND.PAS",
         "tools/pascal-compat/compare-editor-append.js",
+    "tools/runtime-compat/editor_flood_fill.c::run_editor_append_board_checks MAX_BOARD route",
         "tools/pascal-compat/EDAPHIST.PAS",
         "tools/pascal-compat/compare-editor-append-history.js",
         "tools/serializer-compat/world_roundtrip.c",
@@ -127,6 +128,7 @@
         "build/pascal-compat-investigation/EDSTAT.OUT (reused D output)",
         "Direct Pascal high-score load/rank/insert/save outputs documented in existing E2-09 source inventory and latest_verification.json",
         "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT",
+    "tools/pascal-compat/oracle-outputs/EDAPPMX.OUT",
         "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT",
         "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT",
         "tools/pascal-compat/oracle-outputs/EDAPPSAV.ZZT",
@@ -14531,10 +14533,11 @@
           "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT",
           "tools/pascal-compat/oracle-outputs/EDAPCLOS.OUT",
           "tools/pascal-compat/oracle-outputs/EDAPPSAV.ZZT",
-          "EDAPPEND.OUT empty-title retry route; raw 67-byte DOS capture SHA-256 18FFB7C9FC73BC827F9249580D38F4437D07D68B0033F16E459346341AA081DB; normalized checked-in pin SHA-256 89ABFAE52BEF0404AAF185752DB76A10986A3B4FC81ABB5AAD20F32F924B4F99."
+    "EDAPPEND.OUT empty-title retry route; raw 67-byte DOS capture SHA-256 18FFB7C9FC73BC827F9249580D38F4437D07D68B0033F16E459346341AA081DB; normalized checked-in pin SHA-256 89ABFAE52BEF0404AAF185752DB76A10986A3B4FC81ABB5AAD20F32F924B4F99.",
+    "EDAPPMX.OUT maximum-board no-op route; 142 raw bytes repeated in two fresh DOSBox-X sessions; SHA-256 38A84D9168A9BD64D5CAB20B930011B899D210C74A099C79D35FF37FB96A26CA; 58/58 direct Pascal/production snapshot fields match."
         ],
         "evidence_class": "S+D+DP+P",
-        "verification_result": "Shared zoo_editor_append_board and BoardCreate path; direct compiled Pascal EditorLoop append matches 28/28 fields. Actual Pascal WorldSave and shared production append/WorldSave/BoardClose/BoardOpen/world-write path match the pinned full 1,154-byte .ZZT oracle byte-for-byte. The separate saved-game allocator-history probe remains D-only at 3/3 sessions and matches the clean Pascal 319-byte BoardClose control. The mutation comparator uses a BoardClose stub; the full save comparator does not. Supplemental empty-title retry evidence runs the original Pascal repeat loop with an empty result followed by NEW: two fresh Pascal sessions repeat the 67-byte capture, and two shared-engine comparisons match 28/28 final fields per run. Runtime, allocator-history, and serializer checks pass twice. The deterministic prompt hook uses BoardCreate TimeLimitSec as a temporary sentinel and restores its default; prompt drawing and physical input are not exercised. Other allocator histories and production allocation-failure behavior remain open.",
+    "verification_result": "Shared zoo_editor_append_board and BoardCreate path; direct compiled Pascal EditorLoop append matches 28/28 fields. Actual Pascal WorldSave and shared production append/WorldSave/BoardClose/BoardOpen/world-write path match the pinned full 1,154-byte .ZZT oracle byte-for-byte. The separate saved-game allocator-history probe remains D-only at 3/3 sessions and matches the clean Pascal 319-byte BoardClose control. Supplemental maximum-board no-op route invokes the original Pascal EditorAppendBoard with World.BoardCount=MAX_BOARD: two fresh captures repeat byte-identically and all 58 before/after Pascal/production snapshot fields match. Production returns ZOO_ERROR_INVAL for a rejected append while the original Pascal procedure is void; only state and close-call equivalence are compared. This covers one zero-initialized save, one controlled allocator history, empty-title retry, and maximum-board no-op, not general .ZZT serialization or all production allocator histories. The mutation comparator uses a BoardClose stub; the full save comparator does not. The deterministic prompt hook uses BoardCreate TimeLimitSec as a temporary sentinel and restores its default; prompt drawing and physical input are not exercised. Other allocator histories and production allocation-failure behavior remain open.",
         "scope_status": "shared_mapping_present; direct_Pascal_and_limited_D_DP_verified; edge_semantics_pending"
       },
       {

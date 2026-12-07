@@ -2444,7 +2444,22 @@ if ($EditorAppendOnly) {
         'end;'
     ) -join "`r`n"
     $stagedEditor = $stagedEditor.Replace($promptAnchor, $appendPromptReplacement)
-    $replacement = "`t`tif World.BoardCount = 0 then begin`r`n`t`t`tEditorAppendBoard;`r`n`t`t`tExit;`r`n`t`tend;"
+    $historyReplacement = @'
+		if World.BoardCount = 0 then begin
+			EditorAppendBoard;
+			Exit;
+		end;
+'@
+    $historyEditor = [regex]::Replace($stagedEditor, $appendBranchPattern, $historyReplacement, 1)
+    $replacement = @'
+		if World.BoardCount = 0 then begin
+			EditorAppendBoard;
+			Exit;
+		end else if World.BoardCount = MAX_BOARD then begin
+			EditorAppendBoard;
+			Exit;
+		end;
+'@
     $stagedEditor = [regex]::Replace($stagedEditor, $appendBranchPattern, $replacement, 1)
     [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDAPPEND.PAS') -Destination (Join-Path $stageRoot 'EDAPPEND.PAS')
@@ -2464,6 +2479,17 @@ if ($EditorAppendOnly) {
     if (-not (Test-Path -LiteralPath $appendOutput -PathType Leaf)) {
         throw "Direct Pascal EditorAppendBoard probe did not write EDAPPEND.OUT. See $stageRoot\EDAPPEND-RUN.LOG."
     }
+    $appendMaxOutput = Join-Path $stageRoot 'EDAPPMX.OUT'
+    if (-not (Test-Path -LiteralPath $appendMaxOutput -PathType Leaf) -or
+        (Get-Item -LiteralPath $appendMaxOutput).Length -eq 0) {
+        throw "Direct Pascal maximum-board append probe did not write EDAPPMX.OUT. See $stageRoot\EDAPPEND-RUN.LOG."
+    }
+    $appendMaxFirstHash = (Get-FileHash -LiteralPath $appendMaxOutput -Algorithm SHA256).Hash
+    Invoke-DosboxSession 'EDAPPEND-RUN-REPEAT' @('BIN\EDAPPEND.EXE')
+    $appendMaxRepeatHash = (Get-FileHash -LiteralPath $appendMaxOutput -Algorithm SHA256).Hash
+    if ($appendMaxRepeatHash -ne $appendMaxFirstHash) {
+        throw "Direct Pascal maximum-board append snapshots varied across fresh DOSBox-X sessions: $appendMaxFirstHash versus $appendMaxRepeatHash."
+    }
     $cleanCloseOutput = Join-Path $stageRoot 'EDAPCLOS.OUT'
     if (-not (Test-Path -LiteralPath $cleanCloseOutput -PathType Leaf) -or
         (Get-Item -LiteralPath $cleanCloseOutput).Length -eq 0) {
@@ -2477,6 +2503,7 @@ if ($EditorAppendOnly) {
 
     # Reuse the real EditorLoop and BoardClose routines after WorldUnload ->
     # WorldCreate leaves a freed higher-board descriptor in Pascal's array.
+    [IO.File]::WriteAllText($stagedEditorPath, $historyEditor, [Text.UTF8Encoding]::new($false))
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDAPHIST.PAS') -Destination (Join-Path $stageRoot 'EDAPHIST.PAS')
     Write-Host 'Compiling the direct Turbo Pascal append allocator-history probe: EDAPHIST'
     Invoke-DosboxSession 'EDAPHIST-COMPILE' @(
@@ -2507,7 +2534,9 @@ if ($EditorAppendOnly) {
         & node 'tools/pascal-compat/compare-editor-append.js' `
             $appendOutput `
             (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPPEND.OUT') `
-            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm')
+            (Join-Path $repoRoot 'build\runtime-compatibility\editor_flood_fill.wasm') `
+            $appendMaxOutput `
+            (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\EDAPPMX.OUT')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorAppendBoard comparison failed with exit code $LASTEXITCODE." }
         & node 'tools/pascal-compat/compare-editor-append-history.js' `
             $cleanCloseOutput `
