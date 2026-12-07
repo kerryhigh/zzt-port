@@ -1111,8 +1111,14 @@ def main() -> None:
             )
     regression_attempt = runner.get("latest_regression_runner_attempt", {})
     if regression_attempt:
+        published_regression = regression_attempt.get("published_revision")
+        publication_note = (
+            f"published checkpoint [`{published_regression}`](https://github.com/kerryhigh/zzt-port/commit/{published_regression})"
+            if published_regression else
+            f"publication pending: {regression_attempt.get('publication_status', 'not recorded')}"
+        )
         lines.append(
-            f"- Latest compatibility regression rerun ({regression_attempt.get('date', 'date not recorded')}): {regression_attempt.get('direct_pascal_sessions_passed', 'not recorded')} direct Pascal sessions, {regression_attempt.get('configured_differentials_passed', 'not recorded')}/{regression_attempt.get('configured_differentials_passed', 0) + regression_attempt.get('configured_differentials_failed', 0)} comparisons, runtime exit {regression_attempt.get('runtime_compatibility_exit_code', 'not recorded')}, and {regression_attempt.get('integrated_fixtures_completed', 'not recorded')}/10 existing integrated fixtures. This reused existing staging directories and does not satisfy the E2-11 fresh-staging final gate. Source `{regression_attempt.get('source_revision', 'not recorded')}` (tree `{regression_attempt.get('source_tree_sha', 'not recorded')}`); published checkpoint [`{regression_attempt.get('published_revision', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{regression_attempt.get('published_revision', 'not recorded')})."
+            f"- Latest compatibility regression rerun ({regression_attempt.get('date', 'date not recorded')}): {regression_attempt.get('direct_pascal_sessions_passed', 'not recorded')} direct Pascal sessions, {regression_attempt.get('configured_differentials_passed', 'not recorded')}/{regression_attempt.get('configured_differentials_passed', 0) + regression_attempt.get('configured_differentials_failed', 0)} comparisons, runtime exit {regression_attempt.get('runtime_compatibility_exit_code', 'not recorded')}, and {regression_attempt.get('integrated_fixtures_completed', 'not recorded')}/10 existing integrated fixtures. This reused existing staging directories and does not satisfy the E2-11 fresh-staging final gate. Source `{regression_attempt.get('source_revision', 'not recorded')}` (tree `{regression_attempt.get('source_tree_sha', 'not recorded')}`); {publication_note}."
         )
     full_attempt = runner.get("latest_full_runner_attempt", {})
     output_diagnostic = full_attempt.get("post_fix_output_manifest_diagnostic", {})
@@ -1166,7 +1172,7 @@ def main() -> None:
                 "### Supplemental E2-09 board-info legal numeric limits",
                 "",
                 f"- Direct compiled-Pascal output repeated identically in {limits_route.get('direct_pascal_sessions_passed', 'not recorded')}/{limits_route.get('direct_pascal_sessions', 'not recorded')} fresh DOSBox-X sessions; {limits_route.get('differential_comparisons_passed', 'not recorded')}/{limits_route.get('direct_differential_comparisons', 'not recorded')} production comparisons matched {limits_route.get('cases_matched', 'not recorded')}/{limits_route.get('cases_total', 'not recorded')} routes and {limits_route.get('fields_matched', 'not recorded')}/{limits_route.get('fields_total', 'not recorded')} state fields.",
-                f"- Verified legal endpoints: `MaxShots={limits_route.get('max_shots_max', 'not recorded')}`, `TimeLimitSec={limits_route.get('time_limit_min', 'not recorded')}/{limits_route.get('time_limit_max', 'not recorded')}`. Input-step/title assertions: {limits_route.get('direct_only_assertions_passed', 'not recorded')}/{limits_route.get('direct_only_assertions_total', 'not recorded')}; focused runtime exit {limits_route.get('runtime_suite_exit_code', 'not recorded')}; full regression exit {limits_route.get('full_runner_exit_code', 'not recorded')}. Malformed numeric strings and broader editor integration remain open. E2-09-AC002 remains partial; no acceptance, new integrated-fixture, clean-suite, or blocker closure credit.",
+                f"- Verified legal endpoints: `MaxShots={limits_route.get('max_shots_max', 'not recorded')}`, `TimeLimitSec={limits_route.get('time_limit_min', 'not recorded')}/{limits_route.get('time_limit_max', 'not recorded')}`. Input-step/title assertions: {limits_route.get('direct_only_assertions_passed', 'not recorded')}/{limits_route.get('direct_only_assertions_total', 'not recorded')}; focused runtime exit {limits_route.get('runtime_suite_exit_code', 'not recorded')}; full regression exit {limits_route.get('full_runner_exit_code', 'not recorded')}. Other malformed numeric strings and broader editor integration remain open. E2-09-AC002 remains partial; no acceptance, new integrated-fixture, clean-suite, or blocker closure credit.",
                 f"- Raw DOS capture: {limits_route.get('oracle_output_size_bytes', 'not recorded')} bytes, SHA-256 `{limits_route.get('oracle_output_sha256', 'not recorded')}`. Evidence: [`{limits_route.get('evidence', 'evidence path not recorded')}`]({limits_route.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-numeric-limits.md')}).",
             ])
         overflow_route = editor_board_info.get("overflow_route", {})
@@ -1205,6 +1211,16 @@ def main() -> None:
                 f"- Toolchain: Turbo Pascal {append_route.get('toolchain', {}).get('turbo_pascal', 'not recorded')}; DOSBox-X {append_route.get('toolchain', {}).get('dosbox_x', 'not recorded')}; Node {append_route.get('toolchain', {}).get('node', 'not recorded')}; Python {append_route.get('toolchain', {}).get('python', 'not recorded')}; NDK/Clang {append_route.get('toolchain', {}).get('android_ndk', 'not recorded')} / {append_route.get('toolchain', {}).get('clang', 'not recorded')} (shared WASM harness).",
                 f"- E2-09-AC002 remains partial; no acceptance, integrated-fixture, full-runner, clean-suite, or blocker-closure credit. Evidence: [`{append_route.get('evidence', 'evidence path not recorded')}`]({append_route.get('evidence', 'tools/compatibility/evidence/2026-12-06-e2-09-board-info-append-route.md')}).",
                 f"- Tested local source `{append_route.get('source_revision', 'not recorded')}` (tree `{append_route.get('source_tree_sha', 'not recorded')}`); published code checkpoint [`{append_route.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{append_route.get('published_source_commit', 'not recorded')}).",
+            ])
+        malformed_val_route = editor_board_info.get("malformed_val_route", {})
+        if malformed_val_route:
+            lines.extend([
+                "",
+                "### Supplemental E2-09 malformed numeric Val input",
+                "",
+                f"- Direct compiled-Pascal output repeated identically in {malformed_val_route.get('direct_pascal_sessions_passed', 'not recorded')}/{malformed_val_route.get('direct_pascal_sessions', 'not recorded')} fresh DOSBox-X sessions; the focused D/DP comparison matched {malformed_val_route.get('fields_matched', 'not recorded')}/{malformed_val_route.get('fields_total', 'not recorded')} parser/state/dirty fields, and the runtime suite exited {malformed_val_route.get('runtime_suite_exit_code', 'not recorded')}. `Val('12x')` reports position {malformed_val_route.get('error_position', 'not recorded')} and clears its destination to zero; row-2 and row-9 dirty-flag outcomes are preserved.",
+                f"- The full reused-stage runner passed with {malformed_val_route.get('full_runner_direct_pascal_sessions', 'not recorded')} direct Pascal sessions, {malformed_val_route.get('full_runner_configured_differentials_passed', 'not recorded')}/{malformed_val_route.get('full_runner_configured_differentials_total', 'not recorded')} comparisons, and {malformed_val_route.get('full_runner_integrated_fixtures', 'not recorded')}/10 existing fixtures. This does not satisfy E2-11. Other malformed `Val` forms remain open; E2-09-AC002 remains partial and no acceptance, fixture, or blocker closure is credited.",
+                f"- Raw DOS output: {malformed_val_route.get('oracle_output_bytes', 'not recorded')} bytes, SHA-256 `{malformed_val_route.get('oracle_output_sha256', 'not recorded')}`. Evidence: [`{malformed_val_route.get('evidence', 'evidence path not recorded')}`](tools/compatibility/evidence/2026-12-07-e2-09-editor-malformed-val.md).",
             ])
     editor_append_title_retry = runner.get("e2_09_editor_append_title_retry", {})
     if editor_append_title_retry:
@@ -1277,12 +1293,18 @@ def main() -> None:
             )
         else:
             focused_measure = "field-level totals not emitted"
+        focused_published_commit = engine_attempt.get("published_source_commit")
+        focused_publication_note = (
+            f"published source checkpoint [`{focused_published_commit}`](https://github.com/kerryhigh/zzt-port/commit/{focused_published_commit})"
+            if focused_published_commit else
+            f"publication pending: {engine_attempt.get('publication_status', 'not recorded')}"
+        )
         lines.extend([
             "",
             "### Current development attempt",
             "",
             f"- Focused {engine_attempt.get('blocker', 'engine')} case `{engine_attempt.get('id', 'not recorded')}`: {engine_attempt.get('cases_matched', 'not recorded')}/{engine_attempt.get('cases_total', 'not recorded')} selected route; {focused_measure}. Direct Pascal sessions: {engine_attempt.get('direct_pascal_sessions_passed', 'not recorded')}/{engine_attempt.get('direct_pascal_sessions', 'not recorded')}; differential invocations: {engine_attempt.get('differential_comparisons_passed', 'not recorded')}/{engine_attempt.get('direct_differential_comparisons', 'not recorded')}; runtime-suite executions: {engine_attempt.get('runtime_suite_runs_passed', 'not recorded')}/{engine_attempt.get('runtime_suite_runs', 'not recorded')}; unexplained mismatches: {engine_attempt.get('unexplained_mismatches', 'not recorded')}.",
-            f"- Source `{engine_attempt.get('source_revision', 'not recorded')}` (tree `{engine_attempt.get('source_tree_sha', 'not recorded')}`); published source checkpoint [`{engine_attempt.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{engine_attempt.get('published_source_commit', 'not recorded')}). This supplemental route does not alter clean-suite totals or close an acceptance case.",
+            f"- Source `{engine_attempt.get('source_revision', 'not recorded')}` (tree `{engine_attempt.get('source_tree_sha', 'not recorded')}`); {focused_publication_note}. This supplemental route does not alter clean-suite totals or close an acceptance case.",
             f"- Evidence: [`{engine_attempt.get('evidence', 'evidence path not recorded')}`]({engine_attempt.get('evidence', 'evidence path not recorded')}).",
         ])
     elif star_tick_attempt:
