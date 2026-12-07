@@ -100,7 +100,6 @@
         "tools/pascal-compat/EDPLACE.PAS",
         "tools/pascal-compat/EDSTAT.PAS",
         "tools/runtime-compat/editor_flood_fill.c",
-        "tools/runtime-compat/extract_editor_flood_fill.py",
         "tools/runtime-compat/extract_stat_mutation.py",
         "tools/runtime-compat/extract_board_change.py",
         "tools/runtime-compat/extract_pascal_string_helpers.py",
@@ -8849,7 +8848,6 @@
       "evidence_class": "D+DP+P+S",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_flood_fill",
-        "app/src/main/cpp/native-lib.c:editor_flood_fill_apply",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_place_tile",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_copy_tile",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_paste_tile",
@@ -9121,12 +9119,10 @@
       "kind": "acceptance_requirement",
       "requirement": "Ensure the implementation exercised is the platform-neutral production implementation from E2-01, not an Android-specific helper extracted into a test harness.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:211",
-      "status": "partial",
+      "status": "complete",
       "evidence_class": "D+DP+P+S",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_editor.c:zoo_editor_flood_fill",
-        "app/src/main/cpp/native-lib.c:editor_flood_fill_apply",
-        "app/src/main/cpp/native-lib.c:Java_com_kerry_zzt_ZztNative_editorFloodFill",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c:shared .HI table semantics",
         "third_party/libzoo/src/libzoo/zoo_editor_brd.c:shared .BRD codec",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_place_tile",
@@ -9143,7 +9139,6 @@
       ],
       "test_fixture": [
         "tools/runtime-compat/editor_flood_fill.c",
-        "tools/runtime-compat/extract_editor_flood_fill.py",
         "tools/pascal-compat/compare-editor-flood-fill.js",
         "tools/highscore-compat/high_scores_wasm.c",
         "tools/highscore-compat/verify.js",
@@ -9203,11 +9198,12 @@
         "tools/pascal-compat/compare-editor-help-file.js",
         "tools/runtime-compat/window_file.c::run_editor_help_file_workflow_checks",
         "tools/runtime-compat/window-file-smoke.js",
-        "tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-workflow.md"
+        "tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-workflow.md",
+        "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md"
       ],
       "oracle_output": [
         "Direct compiled-Pascal outputs: EDITORFL.OUT, EDFLDOVR.OUT, EDFLDQ17.OUT, EDFLDFUL.OUT",
-        "Production harness compiles third_party/libzoo/src/libzoo/zoo_editor.c and invokes it through the Android JNI adapter.",
+        "Production runtime harness calls shared LibZoo editor APIs directly; no Android JNI mutation helper is extracted.",
         "16 direct Pascal/.HI byte comparisons pass; editor board-mutation inventory remains incomplete.",
         "tools/pascal-compat/oracle-outputs/EDCOPY.OUT (copied-stat capture; 24 fields match, source script byte remains 65 after copy byte 0 changes to 204)",
         "tools/pascal-compat/oracle-outputs/EDPARM.OUT (28 bytes; SHA-256 614d0bd439997986f1f8a262de2a0981c01285b136520d1ff5bebb4318f30551; direct EditorLoop -> EditorEditStat -> EditorEditStatSettings capture)",
@@ -9223,7 +9219,7 @@
         "tools/pascal-compat/oracle-outputs/EDHLP.OUT",
         "EDHLP.OUT: five raw bytes 58 41 5A 0D 0A (XAZ + DOS CRLF); SHA-256 01C9191B91257CC84C2E95E122849E534675E865FA35B17E964353D68B0FB248; four fresh direct Pascal sessions across two focused runs; each production comparison matched all five bytes."
       ],
-      "verification_result": "Partial: .HI table behavior runs through shared LibZoo and passes 16 direct Pascal comparisons; .BRD is shared. Remaining editor state mutations and UI-only exclusions still need their source mapping and direct evidence. Focused 2026-12-03 evidence adds the actual nested EditorPlaceTile copied-stat route and matches 24/24 copied-stat fields against shared LibZoo; its controlled input represents the post-EditorEditStat clipboard state. The full editor operation inventory remains partial. Supplemental focused D/DP/P evidence confirms the exercised behavior is shared third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat: its production harness passed the return and ten field assertions and matched the direct compiled-Pascal capture. This covers one Tiger settings route only; remaining editor paths stay partial. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit is added. Supplemental S/D/DP/P evidence exercises shared third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_stat for Duplicator P2 and direction caching, comparing its production result with the original EditorLoop path. The test harness supplies the source-derived Duplicator parameter metadata; it does not verify the linked full element-definition table. Other editor routes remain partial; no acceptance, clean-suite, integrated-fixture, or blocker-closure credit is added. Supplemental 2026-12-03 P/DP evidence exercises shared zoo_editor_update_stat for the captured Passage P3 route; the focused regression passed four recorded runtime-suite executions and matched each of two Pascal comparisons. Other editor operations and adapter boundaries remain partial. Supplemental 2026-12-03 D/S/DP/P evidence exercises the original nested EditorLoop Scroll program-text replacement path. The output repeated identically in two fresh compiled-Pascal sessions; the focused production comparison matched all five text-length/byte fields, and the production runtime suite passed. This is one text-replacement route only; E2-09-AC002 and AC004 remain partial. No acceptance ID, clean-suite, integrated-fixture, or blocker-closure credit is added. See tools/compatibility/evidence/2026-12-03-e2-09-editor-stat-text.md. Supplemental 2026-12-03 D/S/DP/P TextWindowEdit branch tape: two fresh sessions repeated the pinned EDTBRCH.OUT; shared production matched 3/3 final length/byte fields and the production allocator regression recorded 3 allocations/releases. Runtime compatibility passed. This is final-state capture without per-key cursor checkpoints; no acceptance ID, integrated fixture, clean-suite, or blocker closure is added. See tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-branches.md. Supplemental 2026-12-03 direct compiled-Pascal TextWindowEdit capacity evidence: Enter at 1,023 lines creates line 1,024; Enter at 1,024 lines is ignored. Two fresh sessions repeat the pinned EDTLMAX.OUT; shared LibZoo matches 14/14 selected fields across the two cases, and the focused runtime suite exits 0. This verifies one line-count boundary only; broader editor mutation coverage remains partial. No acceptance status, integrated fixture, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-line-limit.md. Supplemental 2026-12-03 D/S/DP/P per-key TextWindowEdit trace: two fresh compiled-Pascal sessions repeat EDTKEYS.OUT, and the shared implementation matches 23/23 key checkpoints and 4,807/4,807 cursor/mode/document fields. The trace exposed a missing source-ordered cursor-to-line-end clamp before each input read; the shared editor now applies that clamp. The initial mismatch is explained and fixed. This is one tape, not complete editor coverage; AC002, AC004, and AC005 remain partial. No integrated-fixture, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-key-checkpoints.md. Supplemental 2026-12-03 D/S/DP/P evidence verifies the original 50-column TextWindowEdit line limit: insert after 41 bytes reaches 42; insert at 42 bytes is refused; overwrite mode replaces the final byte. Four fresh Turbo Pascal 5.5/DOSBox-X sessions across two successful focused invocations repeated the pin, and both direct Pascal/shared-engine comparisons matched 135/135 fields. The focused runtime suite passed twice. The source-derived limit remains TextWindowWidth-8, and the code under test is the platform-independent shared zoo_window_edit_key. This selected boundary evidence leaves AC002 and AC004 partial; it changes no acceptance ID, integrated fixture, clean-suite, or blocker status. The initial fixture draft accidentally made multiple lines and was corrected before the passing runs; it exposed no engine mismatch. See tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-character-limit.md. Supplemental 2026-12-03 D/S/DP/P evidence runs the original TextWindowEdit routine on an empty text state with Escape. The direct trace records the temporary blank line before cleanup and zero lines afterward; four fresh Pascal sessions across two runs repeat the pin. Both direct Pascal/shared-engine comparisons match the final line-count field 1/1, and the runtime suite passes twice. Production-only assertions confirm begin [one empty line] then Escape [zero lines, inactive]. This route leaves AC002 and AC004 partial; it adds no acceptance ID, integrated fixture, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-empty-escape.md. Supplemental 2026-12-03 D/S/DP/P CP437-byte evidence runs the original TextWindowEdit on existing bytes 0x80, 0x82, and 0xFF, inserts 0xFF between the first two, and exits with Escape. The final byte sequence is 0x80, 0xFF, 0x82, 0xFF. Four fresh Pascal sessions across two runs repeat the pin; both direct Pascal/shared-engine comparisons match all six line-count/length/byte fields, and both runtime-suite executions pass. This is one insertion route only; AC002, AC004, and AC005 remain partial. No acceptance ID, integrated fixture, clean suite, or blocker-closure credit is added. See tools/compatibility/evidence/2026-12-03-e2-09-text-window-edit-cp437.md. Supplemental 2026-12-03 D/S/DP/P evidence exercises one successful external-file EditorEditHelpFile route. Four fresh compiled-Pascal sessions across two focused runs repeated EDHLP.OUT; each direct Pascal/shared LibZoo comparison matched 5/5 saved bytes (10/10 observations total), and production asserted exactly one TEST.HLP read and one write with the expected modes. The runtime suite passed once independently and in both focused runs. The complete editor prompt/file/error matrix remains open. No acceptance status, integrated fixture, clean-suite, or blocker-closure credit is added. See tools/compatibility/evidence/2026-12-03-e2-09-editor-help-file-workflow.md.",
+      "verification_result": "Complete: the production flood-fill and editor mutation probes now invoke platform-neutral LibZoo APIs directly. The Android entry point delegates to zoo_editor_flood_fill; the runtime harness no longer extracts Android placement/fill helpers. Four direct compiled-Pascal flood maps and the configured Pascal/production comparison passed; the full reused-stage run passed 182 direct Pascal sessions, 89/89 configured comparisons, runtime exit 0, and all ten existing integrated fixtures. This closes only AC004; broader editor mutations remain open and this run earns no E2-11 clean-staging credit. See tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md.",
       "required_evidence_classes": [
         "P",
         "DP"
@@ -14704,8 +14700,7 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:588"
         ],
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill",
-          "app/src/main/cpp/native-lib.c::editor_flood_fill_apply"
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"
         ],
         "test_fixture": [
           "tools/pascal-compat/EDITORFL.PAS",
@@ -60168,8 +60163,7 @@
           "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS:588"
         ],
         "production_implementation": [
-          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill",
-          "app/src/main/cpp/native-lib.c::editor_flood_fill_apply"
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"
         ],
         "test_fixture": [
           "tools/pascal-compat/EDPLACE.PAS",

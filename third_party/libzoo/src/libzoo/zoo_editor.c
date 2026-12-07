@@ -497,11 +497,15 @@ int zoo_editor_update_stat_text(zoo_state *state, int16_t x, int16_t y,
     return 0;
 }
 
-int zoo_editor_flood_fill(zoo_state *state, int16_t x, int16_t y,
-        zoo_editor_flood_fill_apply_fn apply, void *context) {
-    if (state == NULL || apply == NULL
+int zoo_editor_flood_fill(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, uint8_t element, uint8_t cursor_color,
+        bool use_clipboard, bool pattern_color) {
+    if (state == NULL || context == NULL
             || x < 1 || x > ZOO_BOARD_WIDTH
-            || y < 1 || y > ZOO_BOARD_HEIGHT) {
+            || y < 1 || y > ZOO_BOARD_HEIGHT
+            || element > ZOO_MAX_ELEMENT
+            || (!use_clipboard && element == ZOO_E_PLAYER)
+            || (use_clipboard && !zoo_editor_context_has_clipboard(context))) {
         return ZOO_ERROR_INVAL;
     }
 
@@ -519,7 +523,10 @@ int zoo_editor_flood_fill(zoo_state *state, int16_t x, int16_t y,
         int16_t cell_x = x;
         int16_t cell_y = y;
         zoo_tile before = state->board.tiles[cell_x][cell_y];
-        int result = apply(state, cell_x, cell_y, context);
+        int result = use_clipboard
+                ? zoo_editor_paste_tile(state, context, cell_x, cell_y)
+                : zoo_editor_place_tile(state, context, cell_x, cell_y,
+                        element, cursor_color, pattern_color);
         if (result < 0) return result;
 
         zoo_tile after = state->board.tiles[cell_x][cell_y];

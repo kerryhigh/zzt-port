@@ -276,8 +276,6 @@ void zoo_stat_add(zoo_state *state, int16_t tx, int16_t ty, uint8_t element,
 #include "zoo_board_create_production.inc"
 #include "zoo_board_change_production.inc"
 #include "zoo_board_prepare_adapter.inc"
-#include "editor_placement_production.inc"
-#include "editor_flood_fill_production.inc"
 
 static void clear_state(void) {
 	unsigned char *bytes = (unsigned char *) &game;
@@ -395,8 +393,8 @@ int32_t run_editor_fill_case(int32_t case_id) {
 		return -1;
 	}
 
-	int32_t changed = Java_com_kerry_zzt_ZztNative_editorFloodFill(NULL, NULL,
-		start_x, start_y, ZOO_E_SOLID, 0x0E, JNI_FALSE, JNI_TRUE);
+	int32_t changed = zoo_editor_flood_fill(&game, &editor_context,
+		start_x, start_y, ZOO_E_SOLID, 0x0E, false, true);
 	snapshot_board();
 	return changed;
 }
@@ -432,7 +430,8 @@ int32_t run_editor_placement_checks(void) {
 	game.board.stats[0].y = 1;
 	set_tile(30, 12, ZOO_E_SOLID, 0x0F);
 	editor_was_modified = false;
-	result = editor_place_pattern_element(30, 12, ZOO_E_NORMAL, 0x0E);
+	result = zoo_editor_place_tile(&game, &editor_context, 30, 12,
+		ZOO_E_NORMAL, 0x0E, true);
 	capture_editor_placement(0, result, 30, 12);
 	if (result != 0 || game.board.tiles[30][12].element != ZOO_E_NORMAL
 		|| game.board.tiles[30][12].color != 0x0E || !editor_was_modified) return 1;
@@ -441,7 +440,8 @@ int32_t run_editor_placement_checks(void) {
 	game.board.stats[0].y = 12;
 	set_tile(31, 12, ZOO_E_PLAYER, 0x0F);
 	editor_was_modified = false;
-	result = editor_place_pattern_element(31, 12, ZOO_E_NORMAL, 0x0E);
+	result = zoo_editor_place_tile(&game, &editor_context, 31, 12,
+		ZOO_E_NORMAL, 0x0E, true);
 	capture_editor_placement(5, result, 31, 12);
 	if (result != 1 || game.board.tiles[31][12].element != ZOO_E_PLAYER
 		|| game.board.tiles[31][12].color != 0x0F || !editor_was_modified) return 2;
@@ -454,7 +454,7 @@ int32_t run_editor_placement_checks(void) {
 	editor_clipboard_tile.element = ZOO_E_WATER;
 	editor_clipboard_tile.color = 0x7F;
 	editor_was_modified = false;
-	result = editor_paste_tile(32, 12);
+	result = zoo_editor_paste_tile(&game, &editor_context, 32, 12);
 	capture_editor_placement(10, result, 32, 12);
 	if (result != 0 || game.board.tiles[32][12].element != ZOO_E_WATER
 		|| game.board.tiles[32][12].color != 0x7F || !editor_was_modified) return 3;
@@ -467,7 +467,7 @@ int32_t run_editor_placement_checks(void) {
 	editor_clipboard_tile.element = ZOO_E_WATER;
 	editor_clipboard_tile.color = 0x17;
 	editor_was_modified = false;
-	result = editor_paste_tile(34, 12);
+	result = zoo_editor_paste_tile(&game, &editor_context, 34, 12);
 	capture_editor_placement(15, result, 34, 12);
 	if (result != 1 || game.board.tiles[34][12].element != ZOO_E_SOLID
 		|| game.board.tiles[34][12].color != 0x0F || editor_was_modified
@@ -496,7 +496,7 @@ int32_t run_editor_placement_checks(void) {
 	editor_clipboard_stat.data_len = 0;
 	editor_clipboard_stat.data_pos = 3;
 	editor_was_modified = false;
-	result = editor_paste_tile(35, 12);
+	result = zoo_editor_paste_tile(&game, &editor_context, 35, 12);
 	capture_editor_placement(20, result, 35, 12);
 	zoo_stat *pasted = &game.board.stats[1];
 	editor_placement_outputs[25] = pasted->x;
@@ -550,7 +550,7 @@ int32_t run_editor_placement_checks(void) {
 		|| game.board.stats[1].data == (char *) editor_paste_script_data
 		|| game.board.stats[1].data_len != sizeof(editor_paste_script_data)) return 6;
 	editor_was_modified = false;
-	result = Java_com_kerry_zzt_ZztNative_editorCopyTile(NULL, NULL, 31, 12);
+	result = zoo_editor_copy_tile(&game, &editor_context, 31, 12);
 	if (result != 0 || !editor_clipboard_valid || !editor_clipboard_has_stat
 		|| editor_clipboard_stat.data != game.board.stats[1].data
 		|| editor_clipboard_stat.data_len != sizeof(editor_paste_script_data)
@@ -559,7 +559,7 @@ int32_t run_editor_placement_checks(void) {
 		|| editor_clipboard_stat.data[2] != '\0' || editor_clipboard_stat.data[3] != 'Z') return 7;
 	game.board.stats[1].data[0] = 'B';
 	if (editor_clipboard_stat.data[0] != 'B') return 8;
-	result = editor_paste_tile(36, 12);
+	result = zoo_editor_paste_tile(&game, &editor_context, 36, 12);
 	capture_editor_placement(44, result, 36, 12);
 	pasted = &game.board.stats[2];
 	editor_placement_outputs[49] = pasted->x;
@@ -589,7 +589,7 @@ int32_t run_editor_placement_checks(void) {
 		|| pasted->data[0] != 'B' || pasted->data[1] != '\r'
 		|| pasted->data[2] != '\0' || pasted->data[3] != 'Z') return 9;
 	free_count_before_clear = editor_free_count;
-	editor_clipboard_clear();
+	zoo_editor_context_clear_clipboard(&editor_context);
 	if (editor_free_count != free_count_before_clear || editor_clipboard_valid
 		|| editor_clipboard_has_stat || pasted->data[0] != 'B'
 		|| pasted->data[1] != '\r' || pasted->data[2] != '\0'
@@ -605,11 +605,12 @@ int32_t run_editor_set_copy_checks(void) {
 	set_tile(31, 12, ZOO_E_PLAYER, 0x0F);
 	set_tile(32, 12, ZOO_E_SOLID, 0x0F);
 
-	int result = editor_place_pattern_element(30, 12, ZOO_E_NORMAL, 0xFF);
+	int result = zoo_editor_place_tile(&game, &editor_context, 30, 12,
+		ZOO_E_NORMAL, 0xFF, true);
 	if (result != 0) return 1;
-	result = Java_com_kerry_zzt_ZztNative_editorCopyTile(NULL, NULL, 30, 12);
+	result = zoo_editor_copy_tile(&game, &editor_context, 30, 12);
 	if (result != 0) return 2;
-	result = editor_paste_tile(32, 12);
+	result = zoo_editor_paste_tile(&game, &editor_context, 32, 12);
 	if (result != 0) return 3;
 
 	editor_set_copy_outputs[0] = game.board.tiles[30][12].element;
@@ -1912,13 +1913,13 @@ int32_t run_editor_clear_board_checks(void) {
 	}
 
 	editor_clear_capture_enabled = true;
-	int result = Java_com_kerry_zzt_ZztNative_editorClearBoard(NULL, NULL);
+	int result = zoo_editor_clear_board(&game);
 	editor_clear_capture_enabled = false;
 	if (result != 0 || editor_clear_remove_count != 3
 			|| editor_clear_remove_ids[0] != 3
 			|| editor_clear_remove_ids[1] != 2
 			|| editor_clear_remove_ids[2] != 1
-			|| editor_clear_draw_count != 1) return 2;
+			|| editor_clear_draw_count != 0) return 2;
 	if (game.board.stat_count != 0 || game.current_stat_tick != 1
 			|| game.error_value != 0 || game.world.info.score != 4321
 			|| game.board.stats[0].x != ZOO_BOARD_WIDTH / 2
@@ -1931,12 +1932,6 @@ int32_t run_editor_clear_board_checks(void) {
 			|| game.board.info.max_shots != 255
 			|| game.board.info.is_dark || game.board.info.reenter_when_zapped) return 3;
 
-	clear_state();
-	game.board.stat_count = 1;
-	editor_active = false;
-	if (Java_com_kerry_zzt_ZztNative_editorClearBoard(NULL, NULL) != ZOO_ERROR_INVAL
-			|| game.board.stat_count != 1 || editor_clear_remove_count != 0
-			|| editor_clear_draw_count != 0) return 4;
 	return 0;
 }
 
@@ -2032,6 +2027,11 @@ int32_t editor_clear_board_output_ptr(void) {
 	return (int32_t) (uintptr_t) editor_clear_board_output;
 }
 
+static int editor_switch_board_shared(int16_t board_id) {
+	zoo_board_change(&game, board_id);
+	return game.error_value;
+}
+
 int32_t run_editor_switch_board_checks(void) {
 	clear_state();
 	game.world.board_count = 2;
@@ -2040,13 +2040,13 @@ int32_t run_editor_switch_board_checks(void) {
 	game.board.stats[0].y = 9;
 	set_tile(15, 9, ZOO_E_WATER, 0x17);
 	editor_switch_capture_enabled = true;
-	int result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 2);
+	int result = editor_switch_board_shared(2);
 	editor_switch_capture_enabled = false;
 	if (result != 0 || editor_switch_close_calls != 1 || editor_switch_open_calls != 1
 			|| editor_switch_close_tile_element != ZOO_E_PLAYER
 			|| editor_switch_close_tile_color != zoo_element_defs[ZOO_E_PLAYER].color
 			|| editor_switch_requested_board != 2 || editor_switch_opened_board != 2
-			|| game.world.info.current_board != 2 || editor_clear_draw_count != 1) return 1;
+			|| game.world.info.current_board != 2 || editor_clear_draw_count != 0) return 1;
 
 	clear_state();
 	game.world.board_count = 1;
@@ -2055,12 +2055,12 @@ int32_t run_editor_switch_board_checks(void) {
 	game.board.stats[0].y = 10;
 	set_tile(10, 10, ZOO_E_EMPTY, 0x07);
 	editor_switch_capture_enabled = true;
-	result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 1);
+	result = editor_switch_board_shared(1);
 	editor_switch_capture_enabled = false;
 	if (result != 0 || editor_switch_close_calls != 1 || editor_switch_open_calls != 1
 			|| editor_switch_close_tile_element != ZOO_E_PLAYER
 			|| editor_switch_requested_board != 1 || editor_switch_opened_board != 1
-			|| editor_clear_draw_count != 1) return 2;
+			|| editor_clear_draw_count != 0) return 2;
 
 	clear_state();
 	game.world.board_count = 1;
@@ -2069,18 +2069,18 @@ int32_t run_editor_switch_board_checks(void) {
 	game.board.stats[0].y = 10;
 	set_tile(10, 10, ZOO_E_EMPTY, 0x07);
 	editor_switch_capture_enabled = true;
-	result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 2);
+	result = editor_switch_board_shared(2);
 	editor_switch_capture_enabled = false;
 	if (result != 0 || editor_switch_close_calls != 1 || editor_switch_open_calls != 1
 			|| editor_switch_requested_board != 2 || editor_switch_opened_board != 0
-			|| game.world.info.current_board != 0 || editor_clear_draw_count != 1) return 3;
+			|| game.world.info.current_board != 0 || editor_clear_draw_count != 0) return 3;
 
 	clear_state();
 	game.world.board_count = 1;
 	game.world.info.current_board = 0;
 	editor_switch_close_error = ZOO_ERROR_INVAL;
 	editor_switch_capture_enabled = true;
-	result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 1);
+	result = editor_switch_board_shared(1);
 	editor_switch_capture_enabled = false;
 	if (result != ZOO_ERROR_INVAL || editor_switch_close_calls != 1 || editor_switch_open_calls != 0
 			|| game.error_value != ZOO_ERROR_INVAL || editor_clear_draw_count != 0) return 4;
@@ -2090,7 +2090,7 @@ int32_t run_editor_switch_board_checks(void) {
 	game.world.info.current_board = 0;
 	editor_switch_open_error = ZOO_ERROR_INVAL;
 	editor_switch_capture_enabled = true;
-	result = Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, 1);
+	result = editor_switch_board_shared(1);
 	editor_switch_capture_enabled = false;
 	if (result != ZOO_ERROR_INVAL || editor_switch_close_calls != 1 || editor_switch_open_calls != 1
 			|| editor_switch_requested_board != 1 || game.error_value != ZOO_ERROR_INVAL
@@ -2098,8 +2098,6 @@ int32_t run_editor_switch_board_checks(void) {
 
 	clear_state();
 	game.world.board_count = 1;
-	if (Java_com_kerry_zzt_ZztNative_editorSwitchBoard(NULL, NULL, INT16_MAX + 1)
-			!= ZOO_ERROR_INVAL || editor_switch_close_calls != 0 || editor_switch_open_calls != 0) return 6;
 	return 0;
 }
 

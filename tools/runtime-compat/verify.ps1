@@ -44,8 +44,6 @@ $boardEdgeFunction = Join-Path $buildDir 'board_edge_production.inc'
 $editorFloodWasm = Join-Path $buildDir 'editor_flood_fill.wasm'
 $boardCloseOomWasm = Join-Path $buildDir 'board_close_oom.wasm'
 $editorWindowLimitsWasm = Join-Path $buildDir 'text_window_edit_limits.wasm'
-$editorFloodFunction = Join-Path $buildDir 'editor_flood_fill_production.inc'
-$editorPlacementFunction = Join-Path $buildDir 'editor_placement_production.inc'
 $boardCreateFunction = Join-Path $buildDir 'zoo_board_create_production.inc'
 $pascalStringHelpersFunction = Join-Path $buildDir 'zoo_pascal_string_helpers.inc'
 $statAddFunction = Join-Path $buildDir 'zoo_stat_add_production.inc'
@@ -84,8 +82,6 @@ $boardShootSource = Join-Path $PSScriptRoot 'board_shoot.c'
 $oopMovementSource = Join-Path $PSScriptRoot 'oop_movement.c'
 $boardEdgeSource = Join-Path $PSScriptRoot 'board_edge.c'
 $boardEdgeExtractor = Join-Path $PSScriptRoot 'extract_board_edge.py'
-$editorFloodExtractor = Join-Path $PSScriptRoot 'extract_editor_flood_fill.py'
-$editorPlacementExtractor = Join-Path $PSScriptRoot 'extract_editor_placement.py'
 $pascalStringHelpersExtractor = Join-Path $PSScriptRoot 'extract_pascal_string_helpers.py'
 $statAddExtractor = Join-Path $PSScriptRoot 'extract_stat_add.py'
 $boardCreateExtractor = Join-Path $PSScriptRoot 'extract_board_create.py'
@@ -752,12 +748,6 @@ $editorFloodArgs = @(
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_window.c'),
     '-o', $editorFloodWasm
 )
-& $python.Source $editorFloodExtractor `
-    (Join-Path $repoRoot 'app\src\main\cpp\native-lib.c') $editorFloodFunction
-if ($LASTEXITCODE -ne 0) { throw "Android editorFloodFill extraction failed with exit code $LASTEXITCODE." }
-& $python.Source $editorPlacementExtractor `
-    (Join-Path $repoRoot 'app\src\main\cpp\native-lib.c') $editorPlacementFunction
-if ($LASTEXITCODE -ne 0) { throw "Android editor placement helper extraction failed with exit code $LASTEXITCODE." }
 & $python.Source $pascalStringHelpersExtractor `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game_io.c') $pascalStringHelpersFunction
 if ($LASTEXITCODE -ne 0) { throw "Pascal-compatible string helper extraction failed with exit code $LASTEXITCODE." }

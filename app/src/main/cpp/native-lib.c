@@ -920,24 +920,6 @@ Java_com_kerry_zzt_ZztNative_editorPlaceText(JNIEnv *env, jclass clazz, jint x, 
     return result;
 }
 
-typedef struct editor_flood_fill_context {
-    bool use_clipboard;
-    bool use_pattern_color;
-    uint8_t element;
-    uint8_t cursor_color;
-} editor_flood_fill_context;
-
-static int editor_flood_fill_apply(zoo_state *state, int16_t x, int16_t y,
-        void *opaque_context) {
-    (void) state;
-    editor_flood_fill_context *context = (editor_flood_fill_context *) opaque_context;
-    if (context->use_clipboard) return editor_paste_tile(x, y);
-    if (context->use_pattern_color) {
-        return editor_place_pattern_element(x, y, context->element, context->cursor_color);
-    }
-    return editor_place_element(x, y, context->element, context->cursor_color);
-}
-
 JNIEXPORT jint JNICALL
 Java_com_kerry_zzt_ZztNative_editorFloodFill(JNIEnv *env, jclass clazz, jint x, jint y,
         jint element, jint cursor_color, jboolean use_clipboard, jboolean use_pattern_color) {
@@ -949,14 +931,9 @@ Java_com_kerry_zzt_ZztNative_editorFloodFill(JNIEnv *env, jclass clazz, jint x, 
         return ZOO_ERROR_INVAL;
     }
 
-    editor_flood_fill_context context = {
-        use_clipboard != JNI_FALSE,
-        use_pattern_color == JNI_TRUE,
-        (uint8_t) element,
-        (uint8_t) cursor_color
-    };
-    return zoo_editor_flood_fill(&game, (int16_t) x, (int16_t) y,
-            editor_flood_fill_apply, &context);
+    return zoo_editor_flood_fill(&game, &editor_context, (int16_t) x, (int16_t) y,
+            (uint8_t) element, (uint8_t) cursor_color,
+            use_clipboard != JNI_FALSE, use_pattern_color == JNI_TRUE);
 }
 
 JNIEXPORT jint JNICALL

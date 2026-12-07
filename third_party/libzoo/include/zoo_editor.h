@@ -76,19 +76,14 @@ int zoo_editor_update_stat_text(zoo_state *state, int16_t x, int16_t y,
         const uint8_t *replacement, int32_t length);
 
 /*
- * Apply the platform-specific editor placement operation to one cell.
- * Return zero when applied, a positive value when the operation refuses the
- * cell, or a negative ZOO_ERROR_* value on failure.
- */
-typedef int (*zoo_editor_flood_fill_apply_fn)(zoo_state *state, int16_t x,
-        int16_t y, void *context);
-
-/*
  * Fill the connected component containing (x, y), preserving the original
- * ZZT editor's 256-entry byte-indexed queue and traversal order.
+ * ZZT editor's 256-entry byte-indexed queue and traversal order. The tile
+ * mutation is selected by the original editor mode: clipboard paste, normal
+ * placement, or pattern-color placement.
  * The return value is the number of applied tile changes, or ZOO_ERROR_*.
  */
-int zoo_editor_flood_fill(zoo_state *state, int16_t x, int16_t y,
-        zoo_editor_flood_fill_apply_fn apply, void *context);
+int zoo_editor_flood_fill(zoo_state *state, zoo_editor_context *context,
+        int16_t x, int16_t y, uint8_t element, uint8_t cursor_color,
+        bool use_clipboard, bool pattern_color);
 
 #endif
