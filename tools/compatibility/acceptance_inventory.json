@@ -477,7 +477,22 @@
           "source_tree_sha": "65b666e72e559115628494e046c41816ac5efab8",
           "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-pascal-zzt-missing-trailing-boards.md"
         }
-      }
+      },
+      "supplemental_evidence": [
+        {
+          "id": "2026-12-07-e2-02-negative-zero-alias",
+          "evidence_class": "D+DP",
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "test_fixture": "tools/pascal-compat/ZNEGZERO.PAS",
+          "oracle_output": [
+            "tools/pascal-compat/oracle-outputs/ZNEGZERO.BRD",
+            "tools/pascal-compat/oracle-outputs/ZNEGZERO.OUT"
+          ],
+          "verification_result": "Two fresh Pascal sessions agreed; after the shared-engine fix, 16/16 normalized fields match. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md"
+        }
+      ]
     },
     {
       "id": "E2-02-AC003",
@@ -711,6 +726,21 @@
       "source_locations": [
         "tools/pascal-compat/HILOADPRB.PAS:45-59 (source probe around original HighScoresLoad)",
         "third_party/libzoo/src/libzoo/zoo_high_scores.c::zoo_high_score_table_load"
+      ],
+      "supplemental_evidence": [
+        {
+          "id": "2026-12-07-e2-02-negative-zero-alias",
+          "evidence_class": "D+DP",
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "test_fixture": "tools/pascal-compat/ZNEGZERO.PAS",
+          "oracle_output": [
+            "tools/pascal-compat/oracle-outputs/ZNEGZERO.BRD",
+            "tools/pascal-compat/oracle-outputs/ZNEGZERO.OUT"
+          ],
+          "verification_result": "Two fresh Pascal sessions agreed; after the shared-engine fix, 16/16 normalized fields match. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md"
+        }
       ]
     },
     {
@@ -748,6 +778,21 @@
       "required_evidence_classes": [
         "D",
         "DP"
+      ],
+      "supplemental_evidence": [
+        {
+          "id": "2026-12-07-e2-02-negative-zero-alias",
+          "evidence_class": "D+DP",
+          "source": "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "test_fixture": "tools/pascal-compat/ZNEGZERO.PAS",
+          "oracle_output": [
+            "tools/pascal-compat/oracle-outputs/ZNEGZERO.BRD",
+            "tools/pascal-compat/oracle-outputs/ZNEGZERO.OUT"
+          ],
+          "verification_result": "Two fresh Pascal sessions agreed; after the shared-engine fix, 16/16 normalized fields match. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md"
+        }
       ]
     },
     {

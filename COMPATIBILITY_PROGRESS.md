@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-07 — `EditorAppendBoard stale title tail via EditorLoop, BoardClose and WorldSave (focused D+DP+P)`; Two fresh Pascal sessions repeated the pinned 1,154-byte save; shared production matched every byte. Runtime and serializer suites passed. AC002 remains partial; no acceptance or blocker closure; source `a6c31e0665af2b0c393c83dd411ecb77d6db0978`; [evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md)  
+**Most recent focused engine verification:** 2026-12-07 — `Pascal BoardOpen backward DataLen aliases to a nil zero-length stat (focused D+DP+P)`; Before the fix production returned -2; after the fix two fresh Pascal captures and 16 normalized production fields match. Android and Windows builds pass. No acceptance or blocker closure; source `7ad930f906f48bb5ea95d69b95c626ae91ef87d1`; [evidence](tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md)  
 **Last full regression-suite run:** 2026-12-07 — source `fd9b71b5311807f8eeed8418abe37d4844f4c856` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-3` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -520,10 +520,10 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ### Current development attempt
 
-- Focused E2-09 case `2026-12-07-e2-09-editor-append-stale-title-tail`: 1/1 selected route; 1154/1154 serialized bytes matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
-- Source `a6c31e0665af2b0c393c83dd411ecb77d6db0978` (tree `fc818d48bfa564a45c46acb051f038f505f32e68`); publication pending: GitHub connector truncates uploaded blobs above 50,000 decoded bytes; assistance requested. This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Focused E2-02 case `2026-12-07-e2-02-negative-zero-alias`: 1/1 selected route; 16/16 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
+- Source `7ad930f906f48bb5ea95d69b95c626ae91ef87d1` (tree `24d1e00ad2837651a26b740b6be88f748192e801`); publication pending: GitHub connector truncates uploaded blobs above 50,000 decoded bytes; assistance requested. This supplemental route does not alter clean-suite totals or close an acceptance case.
 - Toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Android NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in `tools/compatibility/latest_verification.json`.
-- Evidence: [`tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md`](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md).
+- Evidence: [`tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md`](tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md).
 
 ### E2-04 focused callback refresh
 
@@ -625,7 +625,6 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-07: E2-01 source inventory refresh: 326/326 declaration sites match 223 frozen routine records; 131 have a scope/mapping decision, 92 remain pending, and 4 mapped records are partial. E2-09 editor rows are classified 27/27 (19 in-scope, 8 UI/presentation exclusions). Source-only; no acceptance case or blocker closed. [evidence](tools/compatibility/evidence/2026-12-07-e2-01-routine-inventory-refresh.md)
 - 2026-12-07: E2-05 dynamic #BECOME TIGER now uses the real production StatAdd/tile-damage dependencies in the harness; two direct Pascal captures repeat byte-identically and the 3-route comparison matches 36/36 fields. Runtime suite passed; E2-05-AC002 remains partial with no new acceptance ID, integrated fixture, clean-suite credit, or blocker closure. [evidence](tools/compatibility/evidence/2026-12-07-e2-05-oop-dynamic-become.md)
 - 2026-12-07: E2-09 EditorAppendBoard at MAX_BOARD passed: two fresh Pascal captures repeat byte-identically, 58/58 Pascal/production fields match, and focused runtime/serializer suites pass. The shared API return code has no Pascal equivalent; state/no-close behavior matches. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker closure. GitHub publication is blocked by the connector 50,000-byte blob limit. [evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-max-noop.md)
 - 2026-12-07: E2-09 EditorAppendBoard stale title tail: two fresh Pascal sessions repeated the 1,154-byte save; shared production matched all 1,154 bytes, and runtime and serializer suites passed. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker closure. GitHub publication remains blocked by the connector's 50,000-byte blob limit. [evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md)
@@ -633,6 +632,7 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 - 2026-12-07: E2-02 .ZZT WorldLoad prefix shard 13312-13823: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 13,824/26,465 total prefixes covered; 12,641 remain. No acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
 - 2026-12-07: E2-02 .ZZT WorldLoad prefix shard 13824-14335: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 14,336/26,465 total prefixes covered; 12,129 remain. No acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
 - 2026-12-07: E2-02 .ZZT WorldLoad prefix shard 14336-14847: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 14,848/26,465 total prefixes covered; 11,617 remain. No acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
+- 2026-12-07: E2-02 shared BoardOpen now accepts an earlier nil zero-length script and a two-link negative DataLen alias chain: 16/16 fields match two fresh Pascal sessions. Serializer/runtime regressions, Android builds and 3/3 Windows CTest checks passed. Other alias histories remain open. [evidence](tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md)
 
 ## Latest E2-04 focused follow-ups
 

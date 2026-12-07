@@ -10,9 +10,9 @@ Engine 2.0 covers shared world and board state, gameplay timing, element and obj
 
 ## Current status
 
-Engine 2.0 is still in progress. The frozen acceptance inventory contains 54 cases; E2-07 and E2-10 are the only closed blockers (2 of 11). See [COMPATIBILITY_PROGRESS.md](COMPATIBILITY_PROGRESS.md) for the generated blocker totals, evidence counts, known mismatches, and pending work.
+Engine 2.0 is still in progress. The frozen acceptance inventory contains 55 cases; E2-07 and E2-10 are the only closed blockers (2 of 11). See [COMPATIBILITY_PROGRESS.md](COMPATIBILITY_PROGRESS.md) for the generated blocker totals, evidence counts, known mismatches, and pending work.
 
-The latest clean Turbo Pascal 5.5/DOSBox-X run passed on 2026-12-03: 174 direct Pascal sessions, 83/83 pinned outputs, 89/89 configured Pascal-to-production comparisons, and all ten integrated fixtures (238 checkpoints and 824,821 state fields), with zero unexplained comparable mismatches. The new direct E2-01 EditorClearBoard probe matched 40/40 captured fields; E2-01-AC003 remains partial because other editor mutations and `.HI` semantics are not fully verified. A passing suite is evidence, not a claim of complete compatibility.
+The latest full Turbo Pascal 5.5/DOSBox-X regression passed on 2026-12-07 in reused staging: 182 direct Pascal sessions, 89/89 configured Pascal-to-production comparisons, and all ten integrated fixtures (238 checkpoints and 824,821 state fields), with zero unexplained comparable mismatches. The latest clean run passed on 2026-12-04; neither run satisfies the final E2-11 release gate. A passing suite is evidence, not a claim of complete compatibility.
 
 Android retains its portrait 60×25 playfield; Windows presents the DOS 80×25 grid. Both frontends use the shared engine. Device testing remains pending where noted by the platform checklists and is outside the Engine 2.0 compatibility gate.
 
