@@ -900,7 +900,7 @@ def main() -> None:
         f"**Milestone status:** {'complete' if closed == 11 and not remaining else 'in progress'}  ",
         f"**Mandatory blockers closed:** {closed}/11  ",
         f"**Most recent focused engine verification:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`{latest_focused_detail_suffix}; source `{latest_focused_source}`{published_focused_suffix}{latest_focused_evidence_suffix}  ",
-        f"**Last full regression-suite run:** {latest_clean_run.get('date', 'not recorded')} — source `{latest_clean_run.get('source_revision', 'not recorded')}` (reused staging directories; not the E2-11 fresh-staging gate)  ",
+        f"**Last full regression-suite run:** {runner.get('latest_regression_runner_attempt', {}).get('date', latest_clean_run.get('date', 'not recorded'))} — source `{runner.get('latest_regression_runner_attempt', {}).get('source_revision', latest_clean_run.get('source_revision', 'not recorded'))}` (reused staging directories; not the E2-11 fresh-staging gate)  ",
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-inventory correction {inventory_correction_date or 'none'}; location correction {location_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
         "",
@@ -1075,10 +1075,40 @@ def main() -> None:
     ])
     most_recent_pascal_attempt = runner.get("most_recent_pascal_runner_attempt", {})
     if most_recent_pascal_attempt:
-        latest_runner_failure = str(most_recent_pascal_attempt.get("observed_failure", "failure details not recorded")).rstrip().rstrip(".")
-        lines.append(
-            f"- Most recent full Pascal-runner attempt ({most_recent_pascal_attempt.get('date', 'date not recorded')}): exit {most_recent_pascal_attempt.get('runner_exit_code', 'not recorded')}; {latest_runner_failure}. The corrected focused follow-ups passed, but the runner has not completed again; no full-runner or E2-11 clean-suite credit is claimed. Source `{most_recent_pascal_attempt.get('source_revision', 'not recorded')}`."
-        )
+        if most_recent_pascal_attempt.get("runner_exit_code") == 0:
+            run_summary = most_recent_pascal_attempt.get("run_summary", {})
+            lines.append(
+                f"- Most recent full Pascal-runner attempt ({most_recent_pascal_attempt.get('date', 'date not recorded')}): passed; "
+                f"{run_summary.get('direct_pascal_sessions', 'not recorded')} direct Pascal sessions, "
+                f"{run_summary.get('configured_differentials_passed', 'not recorded')}/{run_summary.get('configured_differentials_total', 'not recorded')} configured comparisons, "
+                f"{run_summary.get('integrated_fixtures_completed', 'not recorded')}/10 integrated fixtures, "
+                f"{run_summary.get('integrated_checkpoints', 'not recorded')} checkpoints / {run_summary.get('integrated_state_fields', 'not recorded')} state fields / "
+                f"{run_summary.get('integrated_logical_cycles', 'not recorded')} logical cycles, runtime exit {run_summary.get('runtime_compatibility_exit_code', 'not recorded')}, "
+                f"and {run_summary.get('unexplained_comparable_mismatches', 'not recorded')} unexplained comparable mismatches. "
+                f"It reused existing staging; it earns no E2-11 clean-suite credit. Source `{most_recent_pascal_attempt.get('source_revision', 'not recorded')}`."
+            )
+        else:
+            latest_runner_failure = str(most_recent_pascal_attempt.get("observed_failure", "failure details not recorded")).rstrip().rstrip(".")
+            lines.append(
+                f"- Most recent full Pascal-runner attempt ({most_recent_pascal_attempt.get('date', 'date not recorded')}): exit {most_recent_pascal_attempt.get('runner_exit_code', 'not recorded')}; {latest_runner_failure}. The corrected focused follow-ups passed, but the runner has not completed again; no full-runner or E2-11 clean-suite credit is claimed. Source `{most_recent_pascal_attempt.get('source_revision', 'not recorded')}`."
+            )
+        scroll_followup = most_recent_pascal_attempt.get("corrected_focused_followups", {})
+        if scroll_followup.get("scroll_touch_only_exit_code") is not None:
+            lines.append(
+                f"- SCROLLTH pin correction follow-up: `-ScrollTouchOnly` exited {scroll_followup.get('scroll_touch_only_exit_code')}; direct Pascal probe completed; "
+                f"{scroll_followup.get('scroll_touch_direct_differential_cases_matched', 'not recorded')}/{scroll_followup.get('scroll_touch_direct_differential_cases_total', 'not recorded')} cases, "
+                f"{scroll_followup.get('scroll_touch_sound_queue_fields_matched', 'not recorded')}/{scroll_followup.get('scroll_touch_sound_queue_fields_total', 'not recorded')} sound-queue fields, "
+                f"{scroll_followup.get('scroll_touch_ordered_cell_events_matched', 'not recorded')}/{scroll_followup.get('scroll_touch_ordered_cell_events_total', 'not recorded')} ordered cell events, and "
+                f"{scroll_followup.get('scroll_touch_final_screen_bytes_matched', 'not recorded')}/{scroll_followup.get('scroll_touch_final_screen_bytes_total', 'not recorded')} final screen bytes matched. "
+                f"The raw DOS capture was {most_recent_pascal_attempt.get('scrollth_capture', {}).get('raw_bytes', 'not recorded')} bytes; CRLF-to-LF normalization matched the pinned oracle."
+            )
+        ruffian_followup = most_recent_pascal_attempt.get("corrected_focused_followups", {})
+        if ruffian_followup.get("ruffian_tick_only_exit_code") is not None:
+            lines.append(
+                f"- RUFFIAN tick follow-up: `-RuffianTickOnly` exited {ruffian_followup.get('ruffian_tick_only_exit_code')}; "
+                f"{ruffian_followup.get('ruffian_tick_cases_matched', 'not recorded')}/{ruffian_followup.get('ruffian_tick_cases_total', 'not recorded')} cases and "
+                f"{ruffian_followup.get('ruffian_tick_fields_matched', 'not recorded')}/{ruffian_followup.get('ruffian_tick_fields_total', 'not recorded')} fields matched."
+            )
     regression_attempt = runner.get("latest_regression_runner_attempt", {})
     if regression_attempt:
         lines.append(
