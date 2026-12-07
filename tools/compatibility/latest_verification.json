@@ -5,10 +5,10 @@
   ],
   "verification": {
     "date": "2026-12-07",
-    "root_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+    "root_revision": "fd9b71b5311807f8eeed8418abe37d4844f4c856",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "2026-12-07 full compatibility regression passed on local source commit 01baa6c533a447d631bee93328ef89ec24ffbaad (tree ee17bc9ea95c853a84f14db77f877b7aa21db993) in reused staging: 182 direct Turbo Pascal 5.5 sessions (72 standard plus 110 standalone/fixture), 89/89 configured Pascal-production comparisons, runtime compatibility exit 0, all ten existing integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles), and zero unexplained comparable mismatches. This does not satisfy the E2-11 fresh-staging final gate.",
+    "pascal_suite_result": "2026-12-07 full compatibility regression passed on local source commit fd9b71b5311807f8eeed8418abe37d4844f4c856 (tree 6999faf8b21cce5b44a9df4b95d8180d08f40b84) in reused staging: 182 direct Turbo Pascal 5.5 sessions (72 standard plus 110 standalone/fixture), 89/89 configured Pascal-production comparisons, runtime compatibility exit 0, all ten existing integrated fixtures (238 checkpoints / 824,821 state fields / 169 logical cycles), and zero unexplained comparable mismatches. The North-selector Escape route EDBNCAN.OUT repeated in two fresh DOSBox-X sessions and matched 11/11 shared-state fields. This reused-stage result does not satisfy the E2-11 fresh-staging final gate.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
     "brd_short_read_probe": {
@@ -248,13 +248,13 @@
       "sessions": 182,
       "standard_programs": 72,
       "standalone_sessions": 110,
-      "session_result": "182 direct Turbo Pascal 5.5 probe sessions passed on local source commit 01baa6c533a447d631bee93328ef89ec24ffbaad (tree ee17bc9ea95c853a84f14db77f877b7aa21db993): 72 standard probes plus 110 standalone and fixture sessions. Existing staging was reused; this is not the E2-11 fresh-staging final gate."
+      "session_result": "182 direct Turbo Pascal 5.5 sessions passed on local source commit fd9b71b5311807f8eeed8418abe37d4844f4c856 (tree 6999faf8b21cce5b44a9df4b95d8180d08f40b84): 72 standard probes plus 110 standalone and fixture sessions, including two fresh EDBNCAN captures. Existing staging was reused; this is not the E2-11 fresh-staging final gate."
     },
     "direct_differential_comparisons": {
       "configured": 89,
       "passed": 89,
       "failed": 0,
-      "result": "89/89 configured direct Pascal-to-production comparison invocations passed on local source commit 01baa6c533a447d631bee93328ef89ec24ffbaad (tree ee17bc9ea95c853a84f14db77f877b7aa21db993); all ten existing E2-10 integrated fixtures passed in the same reused-stage run; no unexplained comparable mismatch."
+      "result": "89/89 configured direct Pascal-to-production comparison invocations passed on local source commit fd9b71b5311807f8eeed8418abe37d4844f4c856 (tree 6999faf8b21cce5b44a9df4b95d8180d08f40b84); all ten existing E2-10 integrated fixtures passed in the same reused-stage run; the EDBNCAN route matched 11/11 fields and was counted within, not in addition to, the configured total; no unexplained comparable mismatch."
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -5909,7 +5909,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
+    "source_tree_sha": "6999faf8b21cce5b44a9df4b95d8180d08f40b84",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -5968,8 +5968,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
-    "verified_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
+    "local_source_revision": "fd9b71b5311807f8eeed8418abe37d4844f4c856",
+    "verified_tree_sha": "6999faf8b21cce5b44a9df4b95d8180d08f40b84",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -27830,6 +27830,12 @@
         "date": "2026-12-07",
         "summary": "E2-09-AC004 complete: moved flood-fill mode selection into shared LibZoo; Android delegates to the shared API, and the Pascal/runtime harness no longer extracts Android mutation helpers. Four direct Pascal maps, the 182-session/89-comparison reused-stage suite, and both platform builds passed. E2-09 remains partial; no E2-11 clean-staging credit.",
         "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md"
+      },
+      {
+        "date": "2026-12-07",
+        "summary": "E2-09 North-selector Escape: two fresh compiled-Pascal captures repeat; shared board-info state matches 11/11 fields; full reused-stage runner passes (182 sessions, 89/89 comparisons, 10/10 integrated fixtures). E2-09 remains partial; no E2-11 clean-staging credit.",
+        "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-board-info-neighbor-cancel.md",
+        "id": "2026-12-07-e2-09-editor-board-info-neighbor-cancel"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -33773,37 +33779,51 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-07-e2-09-shared-editor-engine-path",
+      "id": "2026-12-07-e2-09-editor-board-info-neighbor-cancel",
       "date": "2026-12-07",
       "blocker": "E2-09",
-      "acceptance_case": "E2-09-AC004",
-      "routine": "EditorFloodFill and editor mutations through platform-neutral LibZoo APIs",
+      "acceptance_case": "E2-09-AC002",
+      "related_acceptance_cases": [
+        "E2-09-AC001",
+        "E2-09-AC002",
+        "E2-09-AC005"
+      ],
+      "routine": "EditorEditBoardInfo North-neighbor Escape through EditorSelectBoard and TextWindowSelect",
       "evidence_class": "D+S+DP+P",
-      "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
-      "source_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
-      "worktree_changes_included_in_checkpoint": true,
-      "cases_matched": 4,
-      "cases_total": 4,
-      "direct_pascal_sessions": 4,
-      "direct_pascal_sessions_passed": 4,
+      "result": "passed supplemental direct Pascal and shared-state comparison; acceptance cases remain partial",
+      "acceptance_case_status": "partial",
+      "cases_matched": 1,
+      "cases_total": 1,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_sha256": "85F224FCAA69F7727F331452622B10260E2D2B2491D51EC5AFC0CFEAD6F979F3",
       "direct_differential_comparisons": 1,
-      "differential_comparisons_passed": 1,
-      "runtime_suite_exit_code": 0,
+      "direct_differential_comparisons_passed": 1,
+      "direct_comparison_included_in_configured_total": true,
+      "fields_matched": 11,
+      "fields_total": 11,
       "runtime_suite_runs": 1,
       "runtime_suite_runs_passed": 1,
-      "full_regression_runner_exit_code": 0,
-      "full_regression_direct_pascal_sessions": 182,
-      "full_regression_configured_comparisons": "89/89",
-      "integrated_fixtures_completed": "10/10",
-      "integrated_checkpoints": 238,
-      "integrated_state_fields": 824821,
-      "integrated_logical_cycles": 169,
+      "runtime_suite_exit_code": 0,
+      "full_compatibility_suite_exit_code": 0,
       "unexplained_mismatches": 0,
-      "windows_build": "Release x64; CTest 3/3; exit 0",
-      "android_build": "assembleDebug arm64-v8a+x86_64; exit 0",
-      "publication_status": "the connected @GitHub integration truncates a required large blob at 40,000 bytes; no branch ref was advanced for this checkpoint. Continue local work until the authorized integration can publish the complete tree",
-      "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md",
-      "note": "All four existing direct Pascal flood-fill maps pass through the direct shared LibZoo harness. No acceptance case, fixture, or blocker was added; E2-09 remains partial and this reused-stage run is not the E2-11 fresh-staging gate."
+      "pascal_result": "2 1 3 0 3 0 1 1 1 0 0",
+      "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDBNCAN.OUT",
+      "oracle_output_sha256": "A7C0C6486BDBBC25340E8FD1BA8EA494D382ADD9C8779577646DF3CB1E4D24C8",
+      "direct_pascal_probe": "tools/pascal-compat/EDBINFO.PAS mode 18; original EditorEditBoardInfo, EditorSelectBoard, and TextWindowSelect",
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
+      "production_comparator": "tools/pascal-compat/compare-editor-board-info.js",
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-board-info-neighbor-cancel.md",
+      "source_revision": "fd9b71b5311807f8eeed8418abe37d4844f4c856",
+      "source_tree_sha": "6999faf8b21cce5b44a9df4b95d8180d08f40b84",
+      "worktree_changes_included_in_checkpoint": false,
+      "toolchain": {
+        "pascal": "Borland Turbo Pascal 5.5",
+        "dosbox_x": "2022.09.0",
+        "node": "v22.19.0"
+      },
+      "detail": "D repeated in two fresh DOSBox-X sessions. TextWindowSelect consumes Escape, so EditorSelectBoard returns the preselected neighbor board 2; the board-info dialog still marks modified. The shared production API final-state comparison matches 11/11 defined fields. Full reused-stage suite passed; no E2-10 fixture or E2-11 clean-staging credit."
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -35277,8 +35297,8 @@
       "integrated_logical_cycle_total": 169,
       "integrated_cycle_field_total": 587560,
       "unexplained_comparable_mismatches": 0,
-      "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
-      "source_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
+      "source_revision": "fd9b71b5311807f8eeed8418abe37d4844f4c856",
+      "source_tree_sha": "6999faf8b21cce5b44a9df4b95d8180d08f40b84",
       "published_revision": null,
       "published_tree_sha": null,
       "raw_oracle_storage_revision": "cdb90e07f5b084fdbb8f3d73c4d24f361d125a46",
@@ -35289,7 +35309,10 @@
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md",
       "note": "Full reused-stage runner passed on the local shared-editor implementation tree: 182 direct Pascal sessions, 89/89 configured comparisons, runtime exit 0, and all ten frozen integrated fixtures. The editor flood-fill differential harness now calls shared LibZoo APIs directly, not extracted Android helpers. No new acceptance case or fixture was added; this is not E2-11 fresh-staging credit. GitHub publication remains pending because the authorized integration truncates required large blobs.",
       "tested_source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
-      "publication_status": "the connected @GitHub integration truncates a required large blob at 40,000 bytes; no branch ref was advanced for this checkpoint. Continue local work until the authorized integration can publish the complete tree"
+      "publication_status": "local checkpoint committed; publication uses the connected GitHub integration and remains pending",
+      "root_revision": "fd9b71b5311807f8eeed8418abe37d4844f4c856",
+      "verified_tree_sha": "6999faf8b21cce5b44a9df4b95d8180d08f40b84",
+      "new_direct_capture": "EDBNCAN.OUT; two fresh captures repeat, 11/11 shared-state fields match; included in 182-session/89-comparison totals"
     },
     "e2_09_editor_append_title_retry": {
       "id": "2026-12-04-e2-09-editor-append-title-retry",
@@ -36802,7 +36825,93 @@
         "oracle_output_bytes": 64,
         "oracle_output_sha256": "2C05AC0E329960D0F18BF93475F608CE26017E8995EC7E43D9E30D0270A1ECB7",
         "evidence": "tools/compatibility/evidence/2026-12-06-e2-09-board-info-append-route.md"
+      },
+      {
+        "id": "2026-12-07-e2-09-shared-editor-engine-path",
+        "date": "2026-12-07",
+        "blocker": "E2-09",
+        "acceptance_case": "E2-09-AC004",
+        "routine": "EditorFloodFill and editor mutations through platform-neutral LibZoo APIs",
+        "evidence_class": "D+S+DP+P",
+        "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+        "source_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
+        "worktree_changes_included_in_checkpoint": true,
+        "cases_matched": 4,
+        "cases_total": 4,
+        "direct_pascal_sessions": 4,
+        "direct_pascal_sessions_passed": 4,
+        "direct_differential_comparisons": 1,
+        "differential_comparisons_passed": 1,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_runs": 1,
+        "runtime_suite_runs_passed": 1,
+        "full_regression_runner_exit_code": 0,
+        "full_regression_direct_pascal_sessions": 182,
+        "full_regression_configured_comparisons": "89/89",
+        "integrated_fixtures_completed": "10/10",
+        "integrated_checkpoints": 238,
+        "integrated_state_fields": 824821,
+        "integrated_logical_cycles": 169,
+        "unexplained_mismatches": 0,
+        "windows_build": "Release x64; CTest 3/3; exit 0",
+        "android_build": "assembleDebug arm64-v8a+x86_64; exit 0",
+        "publication_status": "the connected @GitHub integration truncates a required large blob at 40,000 bytes; no branch ref was advanced for this checkpoint. Continue local work until the authorized integration can publish the complete tree",
+        "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md",
+        "note": "All four existing direct Pascal flood-fill maps pass through the direct shared LibZoo harness. No acceptance case, fixture, or blocker was added; E2-09 remains partial and this reused-stage run is not the E2-11 fresh-staging gate."
       }
-    ]
+    ],
+    "e2_09_editor_board_info_neighbor_cancel": {
+      "id": "2026-12-07-e2-09-editor-board-info-neighbor-cancel",
+      "date": "2026-12-07",
+      "blocker": "E2-09",
+      "acceptance_case": "E2-09-AC002",
+      "related_acceptance_cases": [
+        "E2-09-AC001",
+        "E2-09-AC002",
+        "E2-09-AC005"
+      ],
+      "routine": "EditorEditBoardInfo row-4 North-selector Escape through EditorSelectBoard and TextWindowSelect",
+      "evidence_class": "D+S+DP+P",
+      "result": "passed_supplemental_direct_pascal_production_route; acceptance cases remain partial",
+      "acceptance_case_status": "partial",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_sha256": "85F224FCAA69F7727F331452622B10260E2D2B2491D51EC5AFC0CFEAD6F979F3",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "direct_comparison_included_in_configured_total": true,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 11,
+      "fields_total": 11,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "full_compatibility_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "pascal_result": "2 1 3 0 3 0 1 1 1 0 0",
+      "oracle_output": {
+        "file": "tools/pascal-compat/oracle-outputs/EDBNCAN.OUT",
+        "normalized_ascii_bytes": 21,
+        "normalized_sha256": "A7C0C6486BDBBC25340E8FD1BA8EA494D382ADD9C8779577646DF3CB1E4D24C8",
+        "meaning": "North/South/West/East=2/1/3/0; BoardCount=3; CurrentBoard=0; modified=1; board-info row and selector route each executed once; both titles matched."
+      },
+      "direct_pascal_probe": "tools/pascal-compat/EDBINFO.PAS; staged mode 18 invokes original EditorEditBoardInfo, EditorSelectBoard, and TextWindowSelect",
+      "pascal_source_sha256": {
+        "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+        "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a"
+      },
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_update_board_info",
+      "production_comparator": "tools/pascal-compat/compare-editor-board-info.js",
+      "production_capture": "tools/runtime-compat/editor_flood_fill.c::run_editor_board_info_neighbor_cancel_probe",
+      "direct_only_interventions": "Staging supplies deterministic Enter/Enter/Escape keys at the existing input boundary, asserts the Board Information and North selector titles and route-step counts, and suppresses only text-window open/close animation delays. No reference selection, mutation, or dirty-flag semantics were changed.",
+      "full_runner_result": "182 direct Turbo Pascal 5.5 sessions; 89/89 configured comparisons; runtime exit 0; ten existing integrated fixtures, 238 checkpoints, 824,821 state fields, 169 logical cycles; zero unexplained mismatches. EDBNCAN is included in these totals.",
+      "verification_limit": "The production comparison begins from the selected board returned by the original selector and tests shared board-info state; it does not compare DOS selector presentation or hardware input. No E2-10 fixture credit or E2-11 clean-staging gate is claimed.",
+      "source_revision": "fd9b71b5311807f8eeed8418abe37d4844f4c856",
+      "source_tree_sha": "6999faf8b21cce5b44a9df4b95d8180d08f40b84",
+      "worktree_changes_included_in_checkpoint": true,
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-board-info-neighbor-cancel.md"
+    }
   }
 }
