@@ -499,8 +499,11 @@
           "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
           "test_fixture": "tools/pascal-compat/NNEGZERO.PAS",
           "oracle_output": "tools/pascal-compat/oracle-outputs/NNEGZERO.OUT",
-          "verification_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
-          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md"
+          "verification_result": "After the shared-engine fix, two fresh Pascal sessions match 16/16 state fields and 432/432 BoardClose bytes. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md",
+          "previous_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
+          "fix_source_revision": "94eff1293202c002033e9d980934b3bed5969feb",
+          "published_fix_commit": "e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8"
         }
       ]
     },
@@ -758,8 +761,11 @@
           "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
           "test_fixture": "tools/pascal-compat/NNEGZERO.PAS",
           "oracle_output": "tools/pascal-compat/oracle-outputs/NNEGZERO.OUT",
-          "verification_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
-          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md"
+          "verification_result": "After the shared-engine fix, two fresh Pascal sessions match 16/16 state fields and 432/432 BoardClose bytes. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md",
+          "previous_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
+          "fix_source_revision": "94eff1293202c002033e9d980934b3bed5969feb",
+          "published_fix_commit": "e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8"
         }
       ]
     },
@@ -820,8 +826,11 @@
           "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
           "test_fixture": "tools/pascal-compat/NNEGZERO.PAS",
           "oracle_output": "tools/pascal-compat/oracle-outputs/NNEGZERO.OUT",
-          "verification_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
-          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md"
+          "verification_result": "After the shared-engine fix, two fresh Pascal sessions match 16/16 state fields and 432/432 BoardClose bytes. Case remains partial.",
+          "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md",
+          "previous_result": "Failing: two Pascal sessions preserve non-nil aliases; shared engine clears them. 13/16 fields match. Case remains partial.",
+          "fix_source_revision": "94eff1293202c002033e9d980934b3bed5969feb",
+          "published_fix_commit": "e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8"
         }
       ]
     },

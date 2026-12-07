@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-07 — `Pascal BoardOpen backward DataLen aliases to a nil zero-length stat (focused D+DP+P)`; Before the fix production returned -2; after the fix two fresh Pascal captures and 16 normalized production fields match. Android and Windows builds pass. No acceptance or blocker closure; source `7ad930f906f48bb5ea95d69b95c626ae91ef87d1`; published [commit `7b5271d51b4f6e0e6c89a133537f71226d91985d`](https://github.com/kerryhigh/zzt-port/commit/7b5271d51b4f6e0e6c89a133537f71226d91985d); [evidence](tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md)  
+**Most recent focused engine verification:** 2026-12-07 — `Pascal BoardOpen/BoardClose non-nil zero-length DataLen alias chain (focused D+DP+P)`; The formerly failing non-nil zero-length alias case now matches 16/16 Pascal state fields and 432/432 BoardClose bytes. Runtime ownership tests and platform builds pass; no acceptance or blocker closure; source `94eff1293202c002033e9d980934b3bed5969feb`; published [commit `e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8`](https://github.com/kerryhigh/zzt-port/commit/e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8); [evidence](tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md)  
 **Last full regression-suite run:** 2026-12-07 — source `7ad930f906f48bb5ea95d69b95c626ae91ef87d1` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-3` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -394,7 +394,6 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ### Mandatory remaining work
 
-- Resolve and reverify the confirmed E2-02 non-nil zero-length DataLen alias mismatch without comparing physical host addresses or relying on undefined behavior.
 - E2-02: complete the remaining .ZZT/.SAV/.BRD/.HI valid, malformed, truncation, serialization, and round-trip matrix; the 289-prefix .BRD sweep and trailing-data/save-reopen subcases are supplemental only.
 - E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.
 - E2-02: complete the frozen byte/error boundary matrix for all four formats, including per-field serialization cases, applicable truncation boundaries, returned errors, reset/preservation, and untouched-buffer suffix comparisons. The six-case empty/one-byte-header and 0-3-byte-payload EditorTransferBoard matrix, five-value signed .BRD and nine-field .SAV boundary differentials, .BRD stat counts 0/1/149/150 (10,660 payload bytes matched) and .SAV/.ZZT WorldSave board counts 0/1/99/100 (8 full files / 467,992 bytes matched), strings, Boolean/reserved records, and one shared-script DataLen=-2 alias record (2,025 bytes matched), .SAV Boolean/reserved records, embedded NUL and CP437 00/80/82/FF bytes in all 13 WorldSave strings per .SAV/.ZZT file, including all ten flags, and .SAV/.ZZT stale-tail records covering four strings each (26,465 bytes matched per file), now have D/DP evidence; keep E2-02 open until the remaining frozen matrix passes.
@@ -414,7 +413,6 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ## Known discrepancies and unresolved questions
 
-- OPEN E2-02: a non-nil zero-length script source with two negative DataLen aliases remains non-nil in compiled Pascal, but the shared BoardOpen currently clears the three pointers. Two fresh Pascal captures reproduce the mismatch; pointer nullness differs in three of 16 fields. See tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md.
 - Short-payload .BRD editor import directly reaches BoardCreate and matches eight selected production board/player fields. A controlled SHORTHD.BRD one-byte 03 EditorTransferBoard run now captures the reopened prior board with visible BoardLen 259 and cleared neighbor links; production matches eight selected state fields, board-name bytes, and all four neighbor values. Prior uncontrolled allocator attempts remain recorded but are not counted. Other allocator histories, untouched suffix behavior, and the broader truncation/error boundary matrix remain open; see tools/compatibility/evidence/2026-11-27-e2-02-short-header-controlled-reopen.md.
 - Player element metadata representation differs: Pascal mutates ElementDefs[4].Character while LibZoo uses a draw callback. The resulting Player tick glyph and virtual-cell behavior now directly match across 18 routes, all 14 CurrentTick residues, and 144/144 compared fields (E2-08-AC004 complete); broad cell, text-window, and sound coverage remains open under AC002/AC003.
 - Editor flood-fill, tile placement, copy/paste, board clear, and board-change semantics are exercised through shared LibZoo APIs; E2-09 remains partial because the full Editor.PAS operation/file-state inventory and its remaining direct comparisons are incomplete. .HI table and .BRD codec semantics also use shared modules.
@@ -522,10 +520,10 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ### Current development attempt
 
-- Focused E2-02 case `2026-12-07-e2-02-negative-zero-alias`: 1/1 selected route; 16/16 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
-- Source `7ad930f906f48bb5ea95d69b95c626ae91ef87d1` (tree `24d1e00ad2837651a26b740b6be88f748192e801`); published source checkpoint [`7b5271d51b4f6e0e6c89a133537f71226d91985d`](https://github.com/kerryhigh/zzt-port/commit/7b5271d51b4f6e0e6c89a133537f71226d91985d). This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Focused E2-02 case `2026-12-07-e2-02-negative-nonnull-alias-fix`: 1/1 selected route; 16/16 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
+- Source `94eff1293202c002033e9d980934b3bed5969feb` (tree `f9d6d77861bffda98823b938e0ec04b229c3075b`); published source checkpoint [`e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8`](https://github.com/kerryhigh/zzt-port/commit/e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8). This supplemental route does not alter clean-suite totals or close an acceptance case.
 - Toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Android NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in `tools/compatibility/latest_verification.json`.
-- Evidence: [`tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md`](tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md).
+- Evidence: [`tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md`](tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md).
 
 ### E2-04 focused callback refresh
 
@@ -627,14 +625,14 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-07: E2-09 EditorAppendBoard stale title tail: two fresh Pascal sessions repeated the 1,154-byte save; shared production matched all 1,154 bytes, and runtime and serializer suites passed. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker closure. The matching checkpoint was subsequently published through the GitHub integration. [evidence](tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md)
 - 2026-12-07: Reconciled 21 Pascal element routine rows with existing shared implementations, fixtures, and direct callback evidence. The routine inventory now has 152/223 mapped or explicitly scoped; 71 remain. The 326/326 declaration audit and six audit regression checks pass. No new behavioral evidence or acceptance closure. [evidence](tools/compatibility/evidence/2026-12-07-e2-01-element-callback-routine-mappings.md)
 - 2026-12-07: E2-02 .ZZT WorldLoad prefix shard 13312-13823: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 13,824/26,465 total prefixes covered; 12,641 remain. No acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
 - 2026-12-07: E2-02 .ZZT WorldLoad prefix shard 13824-14335: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 14,336/26,465 total prefixes covered; 12,129 remain. No acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
 - 2026-12-07: E2-02 .ZZT WorldLoad prefix shard 14336-14847: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 14,848/26,465 total prefixes covered; 11,617 remain. No acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
 - 2026-12-07: E2-02 shared BoardOpen now accepts an earlier nil zero-length script and a two-link negative DataLen alias chain: 16/16 fields match two fresh Pascal sessions. Serializer/runtime regressions, Android builds and 3/3 Windows CTest checks passed. Other alias histories remain open. [evidence](tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md)
 - 2026-12-07: Published twelve queued checkpoints through the connected GitHub integration and verified each local tree, mapped parent and non-force main update. Large UTF-8 files use the integration's create_tree content route; local-to-remote provenance is recorded. [evidence](tools/compatibility/evidence/2026-12-07-github-checkpoints.md)
-- 2026-12-07: Full reused-stage regression passed: 183 Pascal sessions and 10/10 integrated fixtures (238 checkpoints / 824,821 state fields). A subsequent non-nil zero-length alias probe exposed an open three-field mismatch; it was not in that run. [evidence](tools/compatibility/evidence/2026-12-07-alias-full-regression.md)
+- 2026-12-07: Full reused-stage regression passed: 183 Pascal sessions and 10/10 integrated fixtures (238 checkpoints / 824,821 state fields). A later non-nil alias mismatch was found and fixed by focused verification; the fix was not in that run. [evidence](tools/compatibility/evidence/2026-12-07-alias-full-regression.md)
+- 2026-12-07: E2-02 non-nil zero-length alias mismatch fixed: two fresh Pascal sessions match 16/16 state fields and 432/432 BoardClose bytes. Opaque identity lifecycle, editor cleanup, #BIND ownership, runtime/serializer and platform build regressions pass. Broader aliases remain open. [evidence](tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md)
 
 ## Latest E2-04 focused follow-ups
 
