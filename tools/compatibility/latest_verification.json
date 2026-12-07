@@ -27963,14 +27963,14 @@
       {
         "id": "2026-12-07-e2-09-editor-append-max-noop",
         "date": "2026-12-07",
-        "summary": "E2-09 EditorAppendBoard at MAX_BOARD passed: two fresh Pascal captures repeat byte-identically, 58/58 Pascal/production fields match, and focused runtime/serializer suites pass. The shared API return code has no Pascal equivalent; state/no-close behavior matches. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker closure. GitHub publication is blocked by the connector 50,000-byte blob limit.",
+        "summary": "E2-09 EditorAppendBoard at MAX_BOARD passed: two fresh Pascal captures repeat byte-identically, 58/58 Pascal/production fields match, and focused runtime/serializer suites pass. The shared API return code has no Pascal equivalent; state/no-close behavior matches. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker closure. The matching checkpoint was subsequently published through the GitHub integration.",
         "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-append-max-noop.md"
       },
       {
         "id": "2026-12-07-e2-09-editor-append-stale-title-tail",
         "date": "2026-12-07",
         "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md",
-        "summary": "E2-09 EditorAppendBoard stale title tail: two fresh Pascal sessions repeated the 1,154-byte save; shared production matched all 1,154 bytes, and runtime and serializer suites passed. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker closure. GitHub publication remains blocked by the connector's 50,000-byte blob limit."
+        "summary": "E2-09 EditorAppendBoard stale title tail: two fresh Pascal sessions repeated the 1,154-byte save; shared production matched all 1,154 bytes, and runtime and serializer suites passed. AC002 remains partial; no acceptance, integrated-fixture, clean-suite, or blocker closure. The matching checkpoint was subsequently published through the GitHub integration."
       },
       {
         "id": "2026-12-07-e2-01-element-callback-routine-mappings",
@@ -28001,6 +28001,12 @@
         "date": "2026-12-07",
         "summary": "E2-02 shared BoardOpen now accepts an earlier nil zero-length script and a two-link negative DataLen alias chain: 16/16 fields match two fresh Pascal sessions. Serializer/runtime regressions, Android builds and 3/3 Windows CTest checks passed. Other alias histories remain open.",
         "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md"
+      },
+      {
+        "id": "2026-12-07-github-checkpoints",
+        "date": "2026-12-07",
+        "summary": "Published twelve queued checkpoints through the connected GitHub integration and verified each local tree, mapped parent and non-force main update. Large UTF-8 files use the integration's create_tree content route; local-to-remote provenance is recorded.",
+        "evidence": "tools/compatibility/evidence/2026-12-07-github-checkpoints.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -34005,10 +34011,12 @@
       "acceptance_ids_changed": [],
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "GitHub connector truncates uploaded blobs above 50,000 decoded bytes; assistance requested",
+      "publication_status": "published through the connected GitHub integration; local and remote trees match",
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md",
       "verification_limit": "Nil source and two backward links only; non-nil zero-length, self, forward, out-of-range and other allocator histories remain open.",
-      "detail": "Before the fix production returned -2; after the fix two fresh Pascal captures and 16 normalized production fields match. Android and Windows builds pass. No acceptance or blocker closure."
+      "detail": "Before the fix production returned -2; after the fix two fresh Pascal captures and 16 normalized production fields match. Android and Windows builds pass. No acceptance or blocker closure.",
+      "published_source_commit": "7b5271d51b4f6e0e6c89a133537f71226d91985d",
+      "published_source_tree_sha": "24d1e00ad2837651a26b740b6be88f748192e801"
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -35484,17 +35492,17 @@
       "unexplained_comparable_mismatches": 0,
       "source_revision": "fd9b71b5311807f8eeed8418abe37d4844f4c856",
       "source_tree_sha": "6999faf8b21cce5b44a9df4b95d8180d08f40b84",
-      "published_revision": null,
-      "published_tree_sha": null,
+      "published_revision": "a71475d0a21948935f223b2ae96b392efe9278c2",
+      "published_tree_sha": "6999faf8b21cce5b44a9df4b95d8180d08f40b84",
       "raw_oracle_storage_revision": "cdb90e07f5b084fdbb8f3d73c4d24f361d125a46",
       "published_raw_oracle_storage_commit": null,
       "clean_suite_credit": false,
       "final_release_gate_satisfied": false,
       "no_new_integrated_fixture": true,
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-shared-editor-engine-path.md",
-      "note": "Full reused-stage runner passed on the local shared-editor implementation tree: 182 direct Pascal sessions, 89/89 configured comparisons, runtime exit 0, and all ten frozen integrated fixtures. The editor flood-fill differential harness now calls shared LibZoo APIs directly, not extracted Android helpers. No new acceptance case or fixture was added; this is not E2-11 fresh-staging credit. GitHub publication remains pending because the authorized integration truncates required large blobs.",
+      "note": "Full reused-stage runner passed on the local shared-editor implementation tree: 182 direct Pascal sessions, 89/89 configured comparisons, runtime exit 0, and all ten frozen integrated fixtures. The editor flood-fill differential harness now calls shared LibZoo APIs directly, not extracted Android helpers. No new acceptance case or fixture was added; this is not E2-11 fresh-staging credit. The matching source tree is published through the connected GitHub integration.",
       "tested_source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
-      "publication_status": "local checkpoint committed; publication uses the connected GitHub integration and remains pending",
+      "publication_status": "published through the connected GitHub integration; local and remote trees match",
       "root_revision": "fd9b71b5311807f8eeed8418abe37d4844f4c856",
       "verified_tree_sha": "6999faf8b21cce5b44a9df4b95d8180d08f40b84",
       "new_direct_capture": "EDBNCAN.OUT; two fresh captures repeat, 11/11 shared-state fields match; included in 182-session/89-comparison totals"
@@ -36593,11 +36601,13 @@
       "acceptance_ids_changed": [],
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "GitHub connector truncates uploaded blobs above 50,000 decoded bytes; assistance requested",
+      "publication_status": "published through the connected GitHub integration; local and remote trees match",
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md",
       "verification_limit": "One controlled title-memory and allocator history; prompt drawing and physical input not exercised. E2-09-AC002 remains partial; reused focused staging does not satisfy the E2-11 gate.",
       "differential_comparisons_passed": 1,
-      "detail": "Two fresh Pascal sessions repeated the pinned 1,154-byte save; shared production matched every byte. Runtime and serializer suites passed. AC002 remains partial; no acceptance or blocker closure."
+      "detail": "Two fresh Pascal sessions repeated the pinned 1,154-byte save; shared production matched every byte. Runtime and serializer suites passed. AC002 remains partial; no acceptance or blocker closure.",
+      "published_source_commit": "e1268268871e67075bf9ed1c4460eac2c5c8d70b",
+      "published_source_tree_sha": "fc818d48bfa564a45c46acb051f038f505f32e68"
     },
     "previous_full_runner_attempt": {
       "date": "2026-12-04",
@@ -37263,10 +37273,12 @@
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
       "release_blockers_closed": 0,
-      "publication_status": "blocked: connected GitHub create_blob truncates blob content above 50,000 bytes; no branch ref was advanced; assistance requested",
+      "publication_status": "published through the connected GitHub integration; local and remote trees match",
       "truncated_orphan_blob_sha": "c78fc7d996a0bb1b5b281c89b39e22d4e1d97cdb",
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-append-max-noop.md",
-      "verification_limit": "One deterministic MAX_BOARD no-op path only. No prompt UI or physical input, allocation failure, broader allocator history, integrated fixture, or E2-11 clean-staging credit."
+      "verification_limit": "One deterministic MAX_BOARD no-op path only. No prompt UI or physical input, allocation failure, broader allocator history, integrated fixture, or E2-11 clean-staging credit.",
+      "published_source_commit": "ebf5d80fa812afbc7ce72dbcd9879fdb541baa11",
+      "published_source_tree_sha": "d070838a3d0c6a16ff39bf3dec93f34a1c407ca3"
     },
     "e2_09_editor_append_stale_title_tail": {
       "id": "2026-12-07-e2-09-editor-append-stale-title-tail",
@@ -37326,9 +37338,11 @@
       "acceptance_ids_changed": [],
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "GitHub connector truncates uploaded blobs above 50,000 decoded bytes; assistance requested",
+      "publication_status": "published through the connected GitHub integration; local and remote trees match",
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-append-stale-title-tail.md",
-      "verification_limit": "One controlled title-memory and allocator history; prompt drawing and physical input not exercised. E2-09-AC002 remains partial; reused focused staging does not satisfy the E2-11 gate."
+      "verification_limit": "One controlled title-memory and allocator history; prompt drawing and physical input not exercised. E2-09-AC002 remains partial; reused focused staging does not satisfy the E2-11 gate.",
+      "published_source_commit": "e1268268871e67075bf9ed1c4460eac2c5c8d70b",
+      "published_source_tree_sha": "fc818d48bfa564a45c46acb051f038f505f32e68"
     },
     "e2_01_routine_inventory_audit_before_callback_reconciliation": {
       "id": "2026-12-07-e2-01-routine-inventory-refresh",
@@ -37436,10 +37450,12 @@
       "acceptance_ids_changed": [],
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "GitHub connector truncates uploaded blobs above 50,000 decoded bytes; assistance requested",
+      "publication_status": "published through the connected GitHub integration; local and remote trees match",
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md",
       "verification_limit": "Nil source and two backward links only; non-nil zero-length, self, forward, out-of-range and other allocator histories remain open.",
-      "detail": "Before the fix production returned -2; after the fix two fresh Pascal captures and 16 normalized production fields match. Android and Windows builds pass. No acceptance or blocker closure."
+      "detail": "Before the fix production returned -2; after the fix two fresh Pascal captures and 16 normalized production fields match. Android and Windows builds pass. No acceptance or blocker closure.",
+      "published_source_commit": "7b5271d51b4f6e0e6c89a133537f71226d91985d",
+      "published_source_tree_sha": "24d1e00ad2837651a26b740b6be88f748192e801"
     }
   }
 }

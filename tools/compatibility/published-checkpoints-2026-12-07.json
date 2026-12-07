@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-07",
+  "repository": "https://github.com/kerryhigh/zzt-port",
+  "method": "Connected GitHub integration: exact Git tree per local checkpoint, connector-generated commit with mapped parent, non-force branch update, and independent ancestry verification.",
+  "base_remote_commit": "45959bd2c2cb958a78bcd8df5eeae2a5f44eb5df",
+  "checkpoints": [
+    {
+      "local": "cdd7b461f33f05706c6b8ea7bbd4cca5d5ca2428",
+      "remote": "ebf5d80fa812afbc7ce72dbcd9879fdb541baa11",
+      "tree": "d070838a3d0c6a16ff39bf3dec93f34a1c407ca3",
+      "remote_parent": "45959bd2c2cb958a78bcd8df5eeae2a5f44eb5df",
+      "subject": "test(E2-09): verify max-board append no-op"
+    },
+    {
+      "local": "beca3dec8fe0514998d12ddaf3d5689aa2a9db17",
+      "remote": "8c45d2012ab0d541edcf57cd95f24366e1b96ce4",
+      "tree": "f76aade94237ede1acff2001605006b950c5ad92",
+      "remote_parent": "ebf5d80fa812afbc7ce72dbcd9879fdb541baa11",
+      "subject": "docs(E2-09): record max-board verification progress"
+    },
+    {
+      "local": "a6c31e0665af2b0c393c83dd411ecb77d6db0978",
+      "remote": "e1268268871e67075bf9ed1c4460eac2c5c8d70b",
+      "tree": "fc818d48bfa564a45c46acb051f038f505f32e68",
+      "remote_parent": "8c45d2012ab0d541edcf57cd95f24366e1b96ce4",
+      "subject": "test(E2-09): verify stale append title tails"
+    },
+    {
+      "local": "cc1fe3660338d85327cd2e111a09df549044dbfe",
+      "remote": "422f2c62760e2e9f769b9762e6a0e59ee753e63b",
+      "tree": "6dc2c5d8c2cc69ef8cbcea46f702708af3188be8",
+      "remote_parent": "e1268268871e67075bf9ed1c4460eac2c5c8d70b",
+      "subject": "docs(E2-09): record append title-tail differential"
+    },
+    {
+      "local": "cb8891c10dc99bdbabc3eedce8266a5832ada4b8",
+      "remote": "39e827c5f547d29db9d637bf25a59c15c30eb9f5",
+      "tree": "df9af334c32c0b82834a14cf8230312f49e6c42c",
+      "remote_parent": "422f2c62760e2e9f769b9762e6a0e59ee753e63b",
+      "subject": "audit(E2-01): link existing element callback evidence"
+    },
+    {
+      "local": "c3b86a11be0237de5de4dba7583af198021339e6",
+      "remote": "daf20f79ff46475fc3719df4a89ab613cadc6295",
+      "tree": "a5a85a4c6d4ecf20cefa9cb585bc7b8d5fd8bb07",
+      "remote_parent": "39e827c5f547d29db9d637bf25a59c15c30eb9f5",
+      "subject": "test(E2-02): verify ZZT prefixes 13312 through 13823"
+    },
+    {
+      "local": "c52f50289dbb73e539f5de0b17b01b1476f766fb",
+      "remote": "98a0986c70063d2d78458e5c76da62e682dd4e1a",
+      "tree": "589faed0494a48bef1b404bba4f6f68a7a2925c2",
+      "remote_parent": "daf20f79ff46475fc3719df4a89ab613cadc6295",
+      "subject": "test(E2-02): verify ZZT prefixes 13824 through 14335"
+    },
+    {
+      "local": "328efa40840425f4238b13892d01ded466a672d6",
+      "remote": "a57f0b5780846c9c77b5d199c86ae445650f14d6",
+      "tree": "474a88bc1500992fab450cc3d9780a8f8c18341c",
+      "remote_parent": "98a0986c70063d2d78458e5c76da62e682dd4e1a",
+      "subject": "docs(E2-01,E2-02): update compatibility progress"
+    },
+    {
+      "local": "1c0b9f2a180286dc4d44db21f7b05995f8040ef1",
+      "remote": "ec30adfccad6a6e1a8af0e04672a747b8fa5e393",
+      "tree": "7dc6ce05a5f7d91dfa07be42eee199da8776e27a",
+      "remote_parent": "a57f0b5780846c9c77b5d199c86ae445650f14d6",
+      "subject": "test(E2-02): verify ZZT file prefix shard 29"
+    },
+    {
+      "local": "f6a2095c02fa7c2294514f63838f001b2b70626a",
+      "remote": "7e8e07cb0f8643ff5c92cfe2903e6538c757c043",
+      "tree": "45e82e58180d112ecbdae482456f3dfdf76ca002",
+      "remote_parent": "ec30adfccad6a6e1a8af0e04672a747b8fa5e393",
+      "subject": "fix(E2-02): load backward aliases to empty scripts"
+    },
+    {
+      "local": "7ad930f906f48bb5ea95d69b95c626ae91ef87d1",
+      "remote": "7b5271d51b4f6e0e6c89a133537f71226d91985d",
+      "tree": "24d1e00ad2837651a26b740b6be88f748192e801",
+      "remote_parent": "7e8e07cb0f8643ff5c92cfe2903e6538c757c043",
+      "subject": "test(E2-02): preserve Pascal alias capture bytes"
+    },
+    {
+      "local": "b543508e2debb8a975673a078b890336d12be92d",
+      "remote": "ba2ee88a26a5a731d4524f560e936afe33781f16",
+      "tree": "c21644b0b5c6004eaf2b48b449ff83d4ae15612d",
+      "remote_parent": "7b5271d51b4f6e0e6c89a133537f71226d91985d",
+      "subject": "docs(E2-02): record negative-to-zero alias evidence"
+    }
+  ]
+}
+

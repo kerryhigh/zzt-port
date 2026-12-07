@@ -1,0 +1,7 @@
+# Connected GitHub checkpoint publication
+
+The twelve local checkpoints from `cdd7b461f33f05706c6b8ea7bbd4cca5d5ca2428` through `b543508e2debb8a975673a078b890336d12be92d` were published in order to [kerryhigh/zzt-port](https://github.com/kerryhigh/zzt-port). The [machine-readable mapping](../published-checkpoints-2026-12-07.json) records each local commit, connector-created commit, identical tree, and remote parent.
+
+The connected GitHub integration's `create_blob` operation truncated large decoded inputs. Its `create_tree` operation accepts inline UTF-8 content and produced exact Git object hashes for 60,001-byte and 3,100,000-byte controls. Text files were uploaded through that operation; small binary files used `create_blob` with base64. For each checkpoint, the resulting tree SHA was checked against the local Git tree before creating a commit. Each commit contains its original message and a `Local checkpoint` trailer, points to the previously verified connector commit, and was advanced on `main` without force. A separate first-parent walk verified all twelve trees, trailers and parents back to the previously published head `45959bd2c2cb958a78bcd8df5eeae2a5f44eb5df`.
+
+Connector commits use the authenticated integration identity and therefore have different commit SHAs from local commits. The mapped trees and ordered ancestry are identical; no remote credential, alternate authentication route, browser, or Git network command was used. The small control objects were unreferenced Git objects and never appeared on a branch.
