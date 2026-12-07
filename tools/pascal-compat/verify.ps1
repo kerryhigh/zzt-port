@@ -80,6 +80,7 @@ param(
     [switch]$BoardEdgeOnly,
     [switch]$BoardPrepareOnly,
     [switch]$BoardZeroAliasOnly,
+    [switch]$NegativeZeroAliasOnly,
     [switch]$EditorAppendOnly,
     [switch]$EditorSetCopyOnly,
     [switch]$EditorClearBoardOnly,
@@ -281,6 +282,7 @@ if ($StatRemoveOnly) { $stageName = 'pascal-compat-stat-remove' }
 if ($StatMoveOnly) { $stageName = 'pascal-compat-stat-move' }
 if ($BoardPrepareOnly) { $stageName = 'pascal-compat-board-prepare' }
 if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
+if ($NegativeZeroAliasOnly) { $stageName = 'pascal-compat-negative-zero-alias' }
 if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
 if ($EditorBoardSelectOnly) { $stageName = 'pascal-compat-editor-board-select' }
 if ($EditorStatSettingsOnly) { $stageName = 'pascal-compat-editor-stat-settings' }
@@ -731,6 +733,7 @@ $probeFiles = @(
     @{ Source = 'BOARDENC.PAS'; DosName = 'BOARDENC.PAS'; Program = 'BOARDENC'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BRDALI.PAS'; DosName = 'BRDALI.PAS'; Program = 'BRDALI'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'ZCLSALI.PAS'; DosName = 'ZCLSALI.PAS'; Program = 'ZCLSALI'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'ZNEGZERO.PAS'; DosName = 'ZNEGZERO.PAS'; Program = 'ZNEGZERO'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDDEC.PAS'; DosName = 'BOARDDEC.PAS'; Program = 'BOARDDEC'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDRLE.PAS'; DosName = 'BOARDRLE.PAS'; Program = 'BOARDRLE'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'WORLDTIT.PAS'; DosName = 'WORLDTIT.PAS'; Program = 'WORLDTIT'; CompileFlags = '/B /EBIN /UBIN' },
@@ -5986,6 +5989,46 @@ if ($StatBoardChangeOnly) {
     return
 }
 
+if ($NegativeZeroAliasOnly) {
+    Write-Host 'Compiling the original Pascal engine for the negative-to-zero DataLen alias chain.'
+    Invoke-DosboxSession 'ZNEGZERO-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    if ([IO.File]::ReadAllText((Join-Path $stageRoot 'ENGINE.LOG')) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation failed. See $stageRoot\ENGINE.LOG."
+    }
+    Invoke-DosboxSession 'ZNEGZERO-COMPILE' @('TPC.EXE /B /EBIN /UBIN ZNEGZERO.PAS > ZNEGZERO.LOG')
+    if ([IO.File]::ReadAllText((Join-Path $stageRoot 'ZNEGZERO.LOG')) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal probe compilation failed. See $stageRoot\ZNEGZERO.LOG."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "ZNEGZERO-DP-$sessionIndex" @('BIN\ZNEGZERO.EXE')
+        foreach ($extension in @('OUT', 'BRD')) {
+            $capture = Join-Path $stageRoot "ZNEGZERO.$extension"
+            if (-not (Test-Path -LiteralPath $capture -PathType Leaf)) {
+                throw "Pascal session $sessionIndex did not write ZNEGZERO.$extension."
+            }
+            Copy-Item -LiteralPath $capture -Destination (Join-Path $stageRoot "ZNEGZER$sessionIndex.$extension") -Force
+        }
+    }
+    foreach ($extension in @('OUT', 'BRD')) {
+        $first = [IO.File]::ReadAllBytes((Join-Path $stageRoot "ZNEGZER1.$extension"))
+        $second = [IO.File]::ReadAllBytes((Join-Path $stageRoot "ZNEGZER2.$extension"))
+        if ([Convert]::ToBase64String($first) -cne [Convert]::ToBase64String($second)) {
+            throw "Fresh Pascal negative-to-zero alias $extension captures differ."
+        }
+    }
+    Push-Location $repoRoot
+    try {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File 'tools/serializer-compat/verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Serializer verification failed: $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-negative-zero-alias.js' `
+            (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') `
+            (Join-Path $stageRoot 'ZNEGZER1.BRD') (Join-Path $stageRoot 'ZNEGZER1.OUT')
+        if ($LASTEXITCODE -ne 0) { throw "Pascal/production negative-to-zero alias differential failed: $LASTEXITCODE." }
+    } finally { Pop-Location }
+    Write-Host 'Focused direct Pascal repeat and negative-to-zero alias differential passed.'
+    return
+}
+
 if ($BoardZeroAliasOnly) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ZCLSALI.PAS') -Destination (Join-Path $stageRoot 'ZCLSALI.PAS')
     Write-Host 'Compiling the reconstructed Pascal engine for the focused zero-length BoardClose/BoardOpen/BoardChange alias trace.'
@@ -6706,7 +6749,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -9199,6 +9242,11 @@ if (-not (Test-Path -LiteralPath (Join-Path $stageRoot 'BRDALI.OUT') -PathType L
 if (-not (Test-Path -LiteralPath (Join-Path $stageRoot 'ZCLSALI.OUT') -PathType Leaf)) {
     throw "Direct Pascal zero-length BoardClose/BoardOpen alias probe did not write ZCLSALI.OUT. See $stageRoot\ZCLSALI.LOG."
 }
+foreach ($negativeZeroFixture in @('ZNEGZERO.OUT', 'ZNEGZERO.BRD')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $negativeZeroFixture) -PathType Leaf)) {
+        throw "Direct Pascal negative-to-zero alias probe did not write $negativeZeroFixture."
+    }
+}
 foreach ($signedFixture in @('SIG0.BRD', 'SIG1.BRD', 'SIG2.BRD', 'SIG3.BRD', 'SIG4.BRD')) {
     if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $signedFixture) -PathType Leaf)) {
         throw "BoardClose signed-field probe did not write $signedFixture. See $stageRoot\BOARDENC.LOG."
@@ -9264,6 +9312,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal BoardClose/BoardOpen .BRD shared/chained-DataLen alias differential failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-pascal-zero-close-alias.js' $stageRoot (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') (Join-Path $stageRoot 'ZCLSALI.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal zero-length BoardClose/BoardOpen alias differential failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-negative-zero-alias.js' (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') (Join-Path $stageRoot 'ZNEGZERO.BRD') (Join-Path $stageRoot 'ZNEGZERO.OUT')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal negative-to-zero alias differential failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-brd-transfer.js' `
         $stageRoot `
         (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm')

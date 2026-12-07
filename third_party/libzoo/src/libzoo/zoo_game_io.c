@@ -550,7 +550,10 @@ static int zoo_io_board_read_internal(zoo_io_handle *h, zoo_board *board, bool e
 				return ZOO_ERROR_INVAL;
 
 			source_stat = &board->stats[source_stat_id];
-			if (source_stat->data_len <= 0 || source_stat->data == NULL)
+			// BoardOpen also resolves a backward reference to an empty script:
+			// its length and pointer are copied just like a nonempty script.
+			if (source_stat->data_len < 0 ||
+					(source_stat->data_len > 0 && source_stat->data == NULL))
 				return ZOO_ERROR_INVAL;
 
 			stat->data = source_stat->data;

@@ -54,6 +54,34 @@ int run_roundtrip(uint32_t input_len) {
     return 0;
 }
 
+/* Feed the original Pascal-generated .BRD payload through the real BoardOpen. */
+int run_negative_zero_alias(uint32_t input_len) {
+    uint16_t board_len;
+    int i, ret;
+    if (input_len < 2 || input_len > FIXTURE_CAP) return -90;
+    board_len = (uint16_t) (input_data[0] | (input_data[1] << 8));
+    if ((uint32_t) board_len + 2 != input_len) return -91;
+    heap_used = 0;
+    output_size = 0;
+    memset(&state, 0, sizeof(state));
+    state.world.board_data[0] = input_data + 2;
+    state.world.board_len[0] = board_len;
+    state.world.board_external[0] = true;
+    ret = zoo_board_open(&state, 0);
+    if (ret != 0) return ret;
+    output_data[output_size++] = (uint8_t) state.world.info.current_board;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    for (i = 1; i <= 3; i++) {
+        output_data[output_size++] = state.board.stats[i].x;
+        output_data[output_size++] = state.board.stats[i].y;
+        output_data[output_size++] = (uint8_t) state.board.stats[i].data_len;
+        output_data[output_size++] = state.board.stats[i].data != NULL;
+    }
+    output_data[output_size++] = state.board.stats[1].data == state.board.stats[2].data;
+    output_data[output_size++] = state.board.stats[2].data == state.board.stats[3].data;
+    return 0;
+}
+
 int run_zero_length_board_reopen_alias(void) {
     static char zero_source = 'Z';
     zoo_stat zero_template;

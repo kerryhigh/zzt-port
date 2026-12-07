@@ -55,7 +55,7 @@ $clangArgs = @(
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-I', $buildDir,
-    '-Wl,--no-entry', '-Wl,--export=input_ptr', '-Wl,--export=output_ptr', '-Wl,--export=output_len',
+    '-Wl,--no-entry', '-Wl,--export=input_ptr', '-Wl,--export=output_ptr', '-Wl,--export=output_len', '-Wl,--export=run_negative_zero_alias',
     '-Wl,--export=run_roundtrip', '-Wl,--export=run_zero_length_board_reopen_alias', '-Wl,--export=run_signed_serialization_codec', '-Wl,--export=run_pascal_boardclose_worldsave', '-Wl,--export=run_game_save_roundtrip', '-Wl,--export=run_editor_append_worldsave', '-Wl,--export=run_world_signed_field_read', '-Wl,--export=run_game_signed_world_save', '-Wl,--export=run_world_read', '-Wl,--export=run_world_load_sav_header_prefix', '-Wl,--export=run_world_read_preserves_tail', '-Wl,--export=run_world_read_title_only', '-Wl,--export=run_world_load_missing_trailing', '-Wl,--export=run_world_load_missing_trailing_open', '-Wl,--export=run_world_load_partial_length', '-Wl,--export=run_world_load_short_payload', '-Wl,--export=run_world_load_unsigned_board_length', '-Wl,--export=run_flag_save_roundtrip', '-Wl,--export=run_repeated_pstring_assignment_roundtrip', '-Wl,--export=run_pstring_matches_pascal_checks', '-Wl,--export=run_world_reset_string_roundtrip', '-Wl,--export=run_board_roundtrip',
     '-Wl,--export=run_zero_count_rle', '-Wl,--export=run_final_rle_overrun', '-Wl,--export=run_board_rle_count',
     '-Wl,--export=run_board_rle_writer_boundary',
@@ -150,3 +150,7 @@ if ($PascalEditorSaveGateOutput) {
 }
 & $node.Source (Join-Path $PSScriptRoot 'run.js') @runArgs
 if ($LASTEXITCODE -ne 0) { throw "Serializer compatibility checks failed with exit code $LASTEXITCODE." }
+& $node.Source (Join-Path $repoRoot 'tools\pascal-compat\compare-negative-zero-alias.js') `
+    $wasm (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\ZNEGZERO.BRD') `
+    (Join-Path $repoRoot 'tools\pascal-compat\oracle-outputs\ZNEGZERO.OUT')
+if ($LASTEXITCODE -ne 0) { throw "Pinned Pascal negative-to-zero alias differential failed with exit code $LASTEXITCODE." }
