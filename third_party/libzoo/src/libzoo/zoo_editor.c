@@ -129,6 +129,49 @@ static int16_t pascal_integer_to_int16(int value) {
     return (int16_t) signed_value;
 }
 
+int zoo_editor_parse_pascal_val(const uint8_t *text, int32_t length,
+        int32_t *out_value) {
+    if (out_value == NULL || length < 0 || (length > 0 && text == NULL)) {
+        return ZOO_ERROR_INVAL;
+    }
+
+    *out_value = 0;
+    if (length == 0) return 1;
+
+    int32_t position = 0;
+    bool negative = false;
+    if (text[position] == '+' || text[position] == '-') {
+        negative = text[position] == '-';
+        position++;
+    }
+    if (position == length) return length + 1;
+
+    uint64_t magnitude = 0;
+    const uint64_t limit = negative
+            ? (uint64_t) INT32_MAX + UINT64_C(1)
+            : (uint64_t) INT32_MAX;
+    for (; position < length; position++) {
+        uint8_t byte = text[position];
+        if (byte < '0' || byte > '9') return position + 1;
+        uint32_t digit = (uint32_t) (byte - '0');
+        if (magnitude > (limit - digit) / UINT64_C(10)) {
+            return position + 1;
+        }
+        magnitude = magnitude * UINT64_C(10) + digit;
+    }
+
+    if (negative) {
+        if (magnitude == (uint64_t) INT32_MAX + UINT64_C(1)) {
+            *out_value = INT32_MIN;
+        } else {
+            *out_value = -(int32_t) magnitude;
+        }
+    } else {
+        *out_value = (int32_t) magnitude;
+    }
+    return 0;
+}
+
 int zoo_editor_update_board_info(zoo_state *state, zoo_editor_context *context,
         const uint8_t *name, int32_t name_length, int max_shots, int is_dark,
         int reenter_when_zapped, int north, int south, int west, int east,

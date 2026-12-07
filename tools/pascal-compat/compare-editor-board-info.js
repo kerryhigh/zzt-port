@@ -10,8 +10,9 @@ const cancelOraclePath = process.argv[7] ? path.resolve(process.argv[7]) : null;
 const limitsOraclePath = process.argv[8] ? path.resolve(process.argv[8]) : null;
 const overflowOraclePath = process.argv[9] ? path.resolve(process.argv[9]) : null;
 const appendOraclePath = process.argv[10] ? path.resolve(process.argv[10]) : null;
+const malformedOraclePath = process.argv[11] ? path.resolve(process.argv[11]) : null;
 if (!process.argv[2] || !process.argv[3]) {
-	throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT] [EDBLIM.OUT] [EDBOOR.OUT]');
+	throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT] [EDBLIM.OUT] [EDBOOR.OUT] [EDBAPP.OUT] [EDBVAL.OUT]');
 }
 
 const expected = fs.readFileSync(oraclePath, 'ascii').trim().split(/\s+/).map(Number);
@@ -227,6 +228,34 @@ if (expected[3] !== 4 || expected[4] !== 0) {
       throw new Error(`EditorEditBoardInfo -> EditorAppendBoard field ${mismatch + 1} differs: Pascal ${appendExpected[mismatch]} vs shared LibZoo ${appendActual[mismatch]}.`);
     }
     console.log(`Direct Pascal EditorEditBoardInfo North -> Add new board -> EditorAppendBoard matches shared LibZoo on 22/22 state fields; the selector route and dialog assertions also pass.`);
+  }
+
+  if (malformedOraclePath) {
+    const malformedExpected = fs.readFileSync(malformedOraclePath, 'ascii').trim().split(/\s+/).map(Number);
+    const directMalformedTape = [0, 123, 1, 3, 2, 0, 37, 0, 0, 3, 2, 0];
+    if (malformedExpected.length !== directMalformedTape.length
+        || malformedExpected.some((value, index) => !Number.isInteger(value)
+          || value !== directMalformedTape[index])) {
+      throw new Error(`The malformed board-info Val routes or input tape changed: ${malformedExpected.join(' ')}`);
+    }
+    if (typeof e.zoo_editor_parse_pascal_val !== 'function'
+        || typeof e.run_editor_board_info_malformed_probe !== 'function'
+        || typeof e.editor_board_info_malformed_output_ptr !== 'function') {
+      throw new Error('Shared editor harness lacks the Turbo Pascal Val behavior probe.');
+    }
+    const malformedResult = e.run_editor_board_info_malformed_probe();
+    if (malformedResult !== 0) throw new Error(`Shared malformed board-info Val probe returned ${malformedResult}.`);
+    const malformedActual = Array.from(new Int32Array(
+      e.memory.buffer, e.editor_board_info_malformed_output_ptr(), 8));
+    const directMalformedState = [
+      malformedExpected[3], malformedExpected[0], malformedExpected[1], malformedExpected[2],
+      malformedExpected[9], malformedExpected[6], malformedExpected[7], malformedExpected[8],
+    ];
+    if (malformedActual.some((value, index) => value !== directMalformedState[index])) {
+      const mismatch = malformedActual.findIndex((value, index) => value !== directMalformedState[index]);
+      throw new Error(`Direct Pascal malformed Val field ${mismatch} differs from shared LibZoo: ${directMalformedState[mismatch]} vs ${malformedActual[mismatch]}.`);
+    }
+    console.log(`Direct Pascal EditorEditBoardInfo malformed numeric input matches shared LibZoo: Val('12x') reports error position 3 and assigns zero; row-2 dirty state and row-9 clean state match (${malformedActual.length}/8 fields).`);
   }
 })().catch((error) => {
   console.error(error.message);

@@ -28,6 +28,12 @@ bool zoo_editor_context_was_modified(const zoo_editor_context *context);
 bool zoo_editor_context_has_clipboard(const zoo_editor_context *context);
 bool zoo_editor_context_clipboard_has_stat(const zoo_editor_context *context);
 
+/* Reproduce Turbo Pascal Val for an editor numeric prompt. Returns zero when
+   the whole decimal string is valid, a positive 1-based error position for
+   malformed/overflow input, or ZOO_ERROR_INVAL for an invalid API call. The
+   Pascal destination is zeroed when Val reports an error. */
+int zoo_editor_parse_pascal_val(const uint8_t *text, int32_t length,
+        int32_t *out_value);
 int zoo_editor_update_board_info(zoo_state *state, zoo_editor_context *context,
         const uint8_t *name, int32_t name_length, int max_shots, int is_dark,
         int reenter_when_zapped, int north, int south, int west, int east,

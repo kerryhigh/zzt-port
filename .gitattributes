@@ -88,6 +88,7 @@ tools/pascal-compat/oracle-outputs/EDHLMDG.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/TWDAT.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBTITL.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBCAN.OUT -text -eol whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/EDBVAL.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBLIM.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBOOR.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBAPP.OUT -text -eol whitespace=cr-at-eol

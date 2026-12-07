@@ -164,6 +164,7 @@ static int32_t editor_board_info_title_outputs[60];
 static int32_t editor_board_info_cancel_outputs[4];
 static int32_t editor_board_info_limits_outputs[9];
 static int32_t editor_board_info_overflow_outputs[18];
+static int32_t editor_board_info_malformed_outputs[8];
 static int32_t editor_board_info_append_outputs[22];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
@@ -1649,6 +1650,45 @@ int32_t run_editor_board_info_overflow_probe(void) {
 	editor_board_info_overflow_outputs[16] = game.board.info.time_limit_sec;
 	editor_board_info_overflow_outputs[17] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
 	return 0;
+}
+
+int32_t run_editor_board_info_malformed_probe(void) {
+	static const uint8_t name[4] = {'P', 'R', 'O', 'B'};
+	static const uint8_t malformed[3] = {'1', '2', 'x'};
+	clear_state();
+	int32_t parsed_value = 37;
+	int error_position = zoo_editor_parse_pascal_val(malformed,
+			(int32_t) sizeof(malformed), &parsed_value);
+	if (error_position != 3 || parsed_value != 0) return 1;
+	game.board.info.max_shots = 37;
+	game.board.info.time_limit_sec = 123;
+	int result = zoo_editor_update_board_info(&game, &editor_context, name, 4,
+			parsed_value, 0, 0, 0, 0, 0, 0, 123, true);
+	if (result != 0) return 2;
+	editor_board_info_malformed_outputs[0] = error_position;
+	editor_board_info_malformed_outputs[1] = game.board.info.max_shots;
+	editor_board_info_malformed_outputs[2] = game.board.info.time_limit_sec;
+	editor_board_info_malformed_outputs[3] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+
+	zoo_editor_context_reset_modified(&editor_context);
+	parsed_value = -123;
+	error_position = zoo_editor_parse_pascal_val(malformed,
+			(int32_t) sizeof(malformed), &parsed_value);
+	if (error_position != 3 || parsed_value != 0) return 3;
+	game.board.info.max_shots = 37;
+	game.board.info.time_limit_sec = -123;
+	result = zoo_editor_update_board_info(&game, &editor_context, name, 4,
+			37, 0, 0, 0, 0, 0, 0, parsed_value, false);
+	if (result != 0) return 4;
+	editor_board_info_malformed_outputs[4] = error_position;
+	editor_board_info_malformed_outputs[5] = game.board.info.max_shots;
+	editor_board_info_malformed_outputs[6] = game.board.info.time_limit_sec;
+	editor_board_info_malformed_outputs[7] = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+	return 0;
+}
+
+uint32_t editor_board_info_malformed_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_board_info_malformed_outputs;
 }
 
 uint32_t editor_board_info_overflow_output_ptr(void) {

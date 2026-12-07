@@ -739,6 +739,8 @@ $editorFloodArgs = @(
     '-Wl,--export=run_editor_board_info_cancel_probe', '-Wl,--export=editor_board_info_cancel_output_ptr',
     '-Wl,--export=run_editor_board_info_limits_probe', '-Wl,--export=editor_board_info_limits_output_ptr',
     '-Wl,--export=run_editor_board_info_overflow_probe', '-Wl,--export=editor_board_info_overflow_output_ptr',
+    '-Wl,--export=run_editor_board_info_malformed_probe', '-Wl,--export=editor_board_info_malformed_output_ptr',
+    '-Wl,--export=zoo_editor_parse_pascal_val',
     '-Wl,--export=run_editor_board_info_append_probe', '-Wl,--export=editor_board_info_append_output_ptr',
     '-Wl,--export=editor_append_success_output_ptr',
     '-Wl,--export=run_editor_get_board_name_checks', '-Wl,--export=editor_board_name_output_ptr',
