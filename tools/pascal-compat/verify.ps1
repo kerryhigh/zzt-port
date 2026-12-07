@@ -853,6 +853,36 @@ function Invoke-DosboxSession([string]$Name, [string[]]$Commands, [string]$Cycle
     }
 }
 
+function Invoke-OopFlagsPascalProbe {
+    Invoke-DosboxSession 'OOPFLAGS-COMPILE' @('TPC.EXE /B /EBIN /UBIN OOPFLAGS.PAS > OOPFLAGS.LOG') 'max'
+    $compileLog = Join-Path $stageRoot 'OOPFLAGS.LOG'
+    if (-not (Test-Path -LiteralPath $compileLog -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal OOP flag alias probe compilation failed. See $compileLog."
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'OOPFLAGS.EXE') -PathType Leaf)) {
+        throw "Turbo Pascal did not produce BIN\OOPFLAGS.EXE. See $compileLog."
+    }
+    $outputPath = Join-Path $stageRoot 'OOPFLAGS.OUT'
+    $captures = [Collections.Generic.List[byte[]]]::new()
+    foreach ($runName in @('OOPFLAGS-RUN-A', 'OOPFLAGS-RUN-B')) {
+        if (Test-Path -LiteralPath $outputPath -PathType Leaf) {
+            Remove-Item -LiteralPath $outputPath -Force
+        }
+        Invoke-DosboxSession $runName @('BIN\OOPFLAGS.EXE') 'max'
+        if (-not (Test-Path -LiteralPath $outputPath -PathType Leaf)) {
+            throw "Direct Turbo Pascal OOP flag alias probe did not write OOPFLAGS.OUT in $runName."
+        }
+        $captures.Add([IO.File]::ReadAllBytes($outputPath))
+    }
+    if ([Convert]::ToBase64String($captures[0]) -cne [Convert]::ToBase64String($captures[1])) {
+        throw 'Direct Turbo Pascal OOP flag alias captures differ across two fresh DOSBox-X sessions.'
+    }
+    Assert-OopFlagsAliasOracle $outputPath
+    Write-Host 'Direct Turbo Pascal OOP flag alias capture repeated byte-identically and matches all pinned rows.'
+    return $outputPath
+}
+
 function Invoke-EditorBoardNameProbe {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDGNAME.PAS') -Destination (Join-Path $stageRoot 'EDGNAME.PAS')
     Invoke-DosboxSession 'EDGNAME-COMPILE' @(
@@ -3366,11 +3396,8 @@ if ($OopFlagsAliasOnly) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPFLAGS.PAS') -Destination (Join-Path $stageRoot 'OOPFLAGS.PAS')
     Write-Host 'Compiling the reconstructed Pascal engine and direct OOP flag-table cursor/state probe.'
     Invoke-DosboxSession 'OOPFLAGS-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
-    Invoke-DosboxSession 'OOPFLAGS-COMPILE-RUN' @(
-        'TPC.EXE /B /EBIN /UBIN OOPFLAGS.PAS > OOPFLAGS.LOG',
-        'BIN\OOPFLAGS.EXE'
-    ) '5000'
-    foreach ($logName in @('ENGINE.LOG', 'OOPFLAGS.LOG')) {
+    $oopFlagsAliasOutput = Invoke-OopFlagsPascalProbe
+    foreach ($logName in @('ENGINE.LOG')) {
         $logPath = Join-Path $stageRoot $logName
         if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
             throw "OOP flag alias probe did not write $logName."
@@ -3379,11 +3406,6 @@ if ($OopFlagsAliasOnly) {
             throw "Turbo Pascal reported a compile error. See $logPath."
         }
     }
-    $oopFlagsAliasOutput = Join-Path $stageRoot 'OOPFLAGS.OUT'
-    if (-not (Test-Path -LiteralPath $oopFlagsAliasOutput -PathType Leaf)) {
-        throw "Direct Turbo Pascal OOP flag alias probe did not write OOPFLAGS.OUT. See $stageRoot\OOPFLAGS-COMPILE-RUN.LOG."
-    }
-    Assert-OopFlagsAliasOracle $oopFlagsAliasOutput
     Push-Location $repoRoot
     try {
         & '.\tools\runtime-compat\verify.ps1'
@@ -6678,12 +6700,15 @@ foreach ($probe in $probeFiles) {
                 throw 'Direct Pascal #BIND SELF alias and visible script bytes differed across two fresh DOSBox-X sessions.'
             }
             $pinnedBindSelfOutput = Join-Path $PSScriptRoot 'oracle-outputs\BINDPROB.OUT'
-            if (-not (Test-Path -LiteralPath $pinnedBindSelfOutput -PathType Leaf) -or
-                [Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedBindSelfOutput)) -ne
-                [Convert]::ToBase64String($secondBindSelfCapture)) {
+            if (-not (Test-Path -LiteralPath $pinnedBindSelfOutput -PathType Leaf)) {
                 throw 'Direct Pascal #BIND SELF alias and script-byte capture differs from the pinned oracle output.'
             }
-            Write-Host 'Direct Pascal #BIND SELF logical alias and script-byte capture repeated identically in two fresh DOSBox-X sessions.'
+            $pinnedBindSelfText = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($pinnedBindSelfOutput))
+            $secondBindSelfText = [Text.Encoding]::ASCII.GetString($secondBindSelfCapture).Replace("`r`n", "`n")
+            if ($pinnedBindSelfText -cne $secondBindSelfText) {
+                throw 'Direct Pascal #BIND SELF alias and script-byte values differ from the pinned oracle output.'
+            }
+            Write-Host 'Direct Pascal #BIND SELF capture repeated byte-identically; values match the pinned output after DOS CRLF/repository LF normalization.'
         }
     } else {
         Invoke-DosboxSession $baseName @($compile, "BIN\$($probe.Program).EXE") '3000'
@@ -6968,15 +6993,7 @@ if (-not (Test-Path -LiteralPath $oopChangeOutput -PathType Leaf)) {
 }
 
 Write-Host 'Compiling and running direct Turbo Pascal OOP flag storage cases: OOPFLAGPRB'
-Invoke-DosboxSession 'OOPFLAGPRB' @(
-    'TPC.EXE /B /EBIN /UBIN OOPFLAGS.PAS > OOPFLAGS.LOG',
-    'BIN\OOPFLAGS.EXE'
-)
-$oopFlagsOutput = Join-Path $stageRoot 'OOPFLAGS.OUT'
-if (-not (Test-Path -LiteralPath $oopFlagsOutput -PathType Leaf)) {
-    throw 'Turbo Pascal OOP flag probe did not create OOPFLAGS.OUT.'
-}
-Assert-OopFlagsAliasOracle $oopFlagsOutput
+$oopFlagsOutput = Invoke-OopFlagsPascalProbe
 
 Write-Host 'Compiling and running direct Turbo Pascal OOP #SEND lock and target-iteration cases: OOPSENDPRB'
 Invoke-DosboxSession 'OOPSEND-COMPILE' @('TPC.EXE /B /EBIN /UBIN OOPSEND.PAS > OOPSEND.LOG') 'max'
@@ -7818,7 +7835,19 @@ if (-not $stagedEditor.Contains($editorDirtyVarAnchor)) {
     throw 'Could not locate EditorLoop dirty-state declaration for EDBINFO capture.'
 }
 $stagedEditor = $stagedEditor.Replace($editorDirtyVarAnchor,
-    $editorDirtyVarAnchor + "`r`n`t`teditorBoardInfoProbeFile: text;")
+    $editorDirtyVarAnchor + "`r`n`t`teditorBoardInfoProbeFile: text;`r`n`t`teditorBoardInfoAppendNorth: integer;")
+$neighborAppendPattern = '(?m)^(?<indent>[ \t]*)if Board\.Info\.NeighborBoards\[state\.LinePos - 4\] > World\.BoardCount then\r?\n(?<bodyIndent>[ \t]*)EditorAppendBoard;'
+$neighborAppendMatch = [regex]::Match($stagedEditor, $neighborAppendPattern)
+if (-not $neighborAppendMatch.Success) {
+    throw 'Could not locate EditorEditBoardInfo neighbor-to-append branch for EDBAPP capture.'
+}
+$neighborAppendIndent = $neighborAppendMatch.Groups['bodyIndent'].Value
+$neighborAppendReplacement = $neighborAppendMatch.Groups['indent'].Value +
+    'if Board.Info.NeighborBoards[state.LinePos - 4] > World.BoardCount then begin' + "`r`n" +
+    $neighborAppendIndent + 'editorBoardInfoAppendNorth := Board.Info.NeighborBoards[state.LinePos - 4];' + "`r`n" +
+    $neighborAppendIndent + 'EditorAppendBoard;' + "`r`n" +
+    $neighborAppendMatch.Groups['indent'].Value + 'end;'
+$stagedEditor = $stagedEditor.Remove($neighborAppendMatch.Index, $neighborAppendMatch.Length).Insert($neighborAppendMatch.Index, $neighborAppendReplacement)
 $editorInfoCallIndex = $stagedEditor.LastIndexOf($editorFillCallAnchor, [StringComparison]::Ordinal)
 if ($editorInfoCallIndex -lt 0) { throw 'Could not locate EditorLoop state setup for EDBINFO.' }
 $editorInfoCallEnd = $editorInfoCallIndex + $editorFillCallAnchor.Length
@@ -8038,6 +8067,37 @@ $editorInfoCapture = @'
 			Ord(wasModified), ' ', TextWindowProbeBoardInfoStep, ' ',
 			Ord(TextWindowProbeBoardInfoWrongTitle));
 		Close(editorBoardInfoProbeFile);
+		Board.Name := 'SOURCE00';
+		Board.Info.MaxShots := 12;
+		Board.Info.IsDark := false;
+		Board.Info.ReenterWhenZapped := false;
+		Board.Info.TimeLimitSec := 0;
+		Board.Info.NeighborBoards[0] := 3;
+		Board.Info.NeighborBoards[1] := 0;
+		Board.Info.NeighborBoards[2] := 0;
+		Board.Info.NeighborBoards[3] := 0;
+		World.Info.CurrentBoard := 0;
+		wasModified := false;
+		TextWindowProbeBoardInfoMode := 16;
+		TextWindowProbeBoardInfoStep := 0;
+		TextWindowProbeBoardInfoSelectorStep := 0;
+		TextWindowProbeBoardInfoWrongTitle := false;
+		TextWindowProbeBoardInfoWrongSelectorTitle := false;
+		editorBoardInfoAppendNorth := 0;
+		EditorEditBoardInfo;
+		Assign(editorBoardInfoProbeFile, 'EDBAPP.OUT');
+		Rewrite(editorBoardInfoProbeFile);
+		Write(editorBoardInfoProbeFile, editorBoardInfoAppendNorth, ' ', World.BoardCount, ' ',
+			World.Info.CurrentBoard, ' ', editorBoardInfoAppendNorth, ' ', World.BoardLen[4], ' ',
+			Board.StatCount, ' ', Length(Board.Name));
+		for i := 1 to Length(Board.Name) do
+			Write(editorBoardInfoProbeFile, ' ', Ord(Board.Name[i]));
+		WriteLn(editorBoardInfoProbeFile, ' ', Board.Info.MaxShots, ' ', Ord(Board.Info.IsDark), ' ',
+			Ord(Board.Info.ReenterWhenZapped), ' ', Board.Info.TimeLimitSec, ' ', Ord(wasModified), ' ',
+			Board.Tiles[30][12].Element, ' ', Board.Tiles[30][12].Color, ' ',
+			TextWindowProbeBoardInfoStep, ' ', TextWindowProbeBoardInfoSelectorStep, ' ',
+			Ord(TextWindowProbeBoardInfoWrongTitle), ' ', Ord(TextWindowProbeBoardInfoWrongSelectorTitle));
+		Close(editorBoardInfoProbeFile);
 		Exit;
 '@
 $stagedEditor = $stagedEditor.Insert($editorInfoCallEnd, $editorInfoCapture)
@@ -8160,6 +8220,25 @@ $boardInfoInputHook = @'
 					end else begin
 						InputUpdate;
 					end;
+				end else if TextWindowProbeBoardInfoMode = 16 then begin
+					InputDeltaX := 0;
+					InputDeltaY := 0;
+					InputShiftPressed := false;
+					if Title = 'Board Information' then begin
+						if TextWindowProbeBoardInfoStep = 0 then begin
+							if Title <> 'Board Information' then TextWindowProbeBoardInfoWrongTitle := true;
+							LinePos := 4;
+							InputKeyPressed := KEY_ENTER;
+							TextWindowProbeBoardInfoStep := 1;
+						end else begin
+							InputUpdate;
+						end;
+					end else begin
+						if Title <> '       Board '#24 then TextWindowProbeBoardInfoWrongSelectorTitle := true;
+						LinePos := 5;
+						InputKeyPressed := KEY_ENTER;
+						TextWindowProbeBoardInfoSelectorStep := TextWindowProbeBoardInfoSelectorStep + 1;
+					end;
 				end else if (TextWindowProbeBoardInfoMode = 4) or (TextWindowProbeBoardInfoMode = 5)
 					or (TextWindowProbeBoardInfoMode = 6) or (TextWindowProbeBoardInfoMode = 7)
 					or (TextWindowProbeBoardInfoMode = 8) or (TextWindowProbeBoardInfoMode = 9)
@@ -8234,7 +8313,12 @@ if (-not $stagedGameForBoardInfo.Contains($boardInfoPopupPromptAnchor)) {
     throw 'Could not locate PopupPromptString input for deterministic EDBINFO board-title entry.'
 }
 $boardInfoPopupPromptHook = @'
-if question = 'New title for board:' then
+if question = 'Room''s Title:' then
+	if TextWindowProbeBoardInfoMode = 16 then
+		buffer := 'APPENDED'
+	else
+		buffer := 'WRONG'
+else if question = 'New title for board:' then
 	buffer := 'N'
 else
 	buffer := 'WRONG';
@@ -8250,22 +8334,29 @@ if (-not $stagedGameForBoardInfo.Contains($boardInfoPromptRedrawAnchor)) {
 $stagedGameForBoardInfo = $stagedGameForBoardInfo.Replace($boardInfoPromptRedrawAnchor, "if question <> 'New title for board:' then BoardDrawTile(x + 1, y + 1);")
 [IO.File]::WriteAllText($stagedGamePathForBoardInfo, $stagedGameForBoardInfo, [Text.UTF8Encoding]::new($false))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDBINFO.PAS') -Destination (Join-Path $stageRoot 'EDBINFO.PAS')
-Write-Host 'Compiling and running direct Pascal EditorEditBoardInfo title, numeric, toggle, time-limit, and neighbor routes: EDBINFO'
-Invoke-DosboxSession 'EDBINFO' @(
-    'TPC.EXE /B /EBIN /ISRC /USRC EDBINFO.PAS > EDBINFO.LOG',
-    'BIN\EDBINFO.EXE'
-) 'max'
+Write-Host 'Compiling the direct Pascal EditorEditBoardInfo title, numeric, toggle, time-limit, and neighbor routes: EDBINFO'
+Invoke-DosboxSession 'EDBINFO-COMPILE' @('TPC.EXE /B /EBIN /ISRC /USRC EDBINFO.PAS > EDBINFO.LOG') 'max'
+$editorBoardInfoCompileLog = Join-Path $stageRoot 'EDBINFO.LOG'
+if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'EDBINFO.EXE') -PathType Leaf) -or
+    [IO.File]::ReadAllText($editorBoardInfoCompileLog) -match 'Error\s+\d+:') {
+    throw "Turbo Pascal EditorEditBoardInfo probe compilation failed. See $editorBoardInfoCompileLog."
+}
+Write-Host 'Running the compiled EditorEditBoardInfo routes in a fresh DOSBox-X session: EDBINFO'
+Invoke-DosboxSession 'EDBINFO' @('BIN\EDBINFO.EXE') 'max'
 $editorBoardCancelPath = Join-Path $stageRoot 'EDBCAN.OUT'
 $editorBoardCancelFirstHash = (Get-FileHash -LiteralPath $editorBoardCancelPath -Algorithm SHA256).Hash
 $editorBoardLimitsPath = Join-Path $stageRoot 'EDBLIM.OUT'
 $editorBoardLimitsFirstHash = (Get-FileHash -LiteralPath $editorBoardLimitsPath -Algorithm SHA256).Hash
 $editorBoardOverflowPath = Join-Path $stageRoot 'EDBOOR.OUT'
 $editorBoardOverflowFirstHash = (Get-FileHash -LiteralPath $editorBoardOverflowPath -Algorithm SHA256).Hash
+$editorBoardAppendPath = Join-Path $stageRoot 'EDBAPP.OUT'
+$editorBoardAppendFirstHash = (Get-FileHash -LiteralPath $editorBoardAppendPath -Algorithm SHA256).Hash
 Write-Host 'Repeating the compiled Pascal EditorEditBoardInfo capture in a fresh DOSBox-X session: EDBINFO'
 Invoke-DosboxSession 'EDBINFO-REPEAT' @('BIN\EDBINFO.EXE') 'max'
 $editorBoardCancelSecondHash = (Get-FileHash -LiteralPath $editorBoardCancelPath -Algorithm SHA256).Hash
 $editorBoardLimitsSecondHash = (Get-FileHash -LiteralPath $editorBoardLimitsPath -Algorithm SHA256).Hash
 $editorBoardOverflowSecondHash = (Get-FileHash -LiteralPath $editorBoardOverflowPath -Algorithm SHA256).Hash
+$editorBoardAppendSecondHash = (Get-FileHash -LiteralPath $editorBoardAppendPath -Algorithm SHA256).Hash
 if ($editorBoardCancelFirstHash -ne $editorBoardCancelSecondHash) {
     throw "Fresh compiled-Pascal board-info cancel captures differ: $editorBoardCancelFirstHash vs $editorBoardCancelSecondHash."
 }
@@ -8275,9 +8366,20 @@ if ($editorBoardLimitsFirstHash -ne $editorBoardLimitsSecondHash) {
 if ($editorBoardOverflowFirstHash -ne $editorBoardOverflowSecondHash) {
     throw "Fresh compiled-Pascal board-info overflow captures differ: $editorBoardOverflowFirstHash vs $editorBoardOverflowSecondHash."
 }
+if ($editorBoardAppendFirstHash -ne $editorBoardAppendSecondHash) {
+    throw "Fresh compiled-Pascal board-info append captures differ: $editorBoardAppendFirstHash vs $editorBoardAppendSecondHash."
+}
 Write-Host "Direct Pascal EDBCAN captures repeat identically in two fresh DOSBox-X sessions: $editorBoardCancelSecondHash"
 Write-Host "Direct Pascal EDBLIM captures repeat identically in two fresh DOSBox-X sessions: $editorBoardLimitsSecondHash"
 Write-Host "Direct Pascal EDBOOR captures repeat identically in two fresh DOSBox-X sessions: $editorBoardOverflowSecondHash"
+$editorBoardAppendOraclePath = Join-Path $PSScriptRoot 'oracle-outputs\EDBAPP.OUT'
+$editorBoardAppendOracleHash = '2C05AC0E329960D0F18BF93475F608CE26017E8995EC7E43D9E30D0270A1ECB7'
+if (-not (Test-Path -LiteralPath $editorBoardAppendOraclePath -PathType Leaf) -or
+    (Get-FileHash -LiteralPath $editorBoardAppendOraclePath -Algorithm SHA256).Hash -cne $editorBoardAppendOracleHash -or
+    $editorBoardAppendSecondHash -cne $editorBoardAppendOracleHash) {
+    throw 'Direct Pascal EDBAPP output differs from the pinned raw DOS capture.'
+}
+Write-Host "Direct Pascal EDBAPP captures repeat identically in two fresh DOSBox-X sessions: $editorBoardAppendSecondHash"
 [IO.File]::WriteAllText($stagedTxtWindPath, $textWindowSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedEditorPath, $editorSourceOriginal, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($stagedGamePathForBoardInfo, $gameSourceForBoardInfoProbe, [Text.UTF8Encoding]::new($false))
@@ -8332,6 +8434,7 @@ $expectedOutputs = [ordered]@{
     'EDBTITL.OUT' = @('1 78 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 1 37 1 1 2 3 0 1 321 1 0')
     'EDBCAN.OUT' = @('37 1 2 0 321 0 2 0')
     'EDBLIM.OUT' = @('255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0')
+    'EDBAPP.OUT' = @('4 4 4 4 0 0 8 65 80 80 69 78 68 69 68 255 0 0 0 1 4 31 1 1 0 0')
     'EDBOOR.OUT' = @(
         '0 0 1 2 0 255 0 1 2 0 255 -32768 0 2 0 255 32767 0 2 0',
         ' 255 0 1 2 0 37 -7937 0 2 0'
@@ -9080,7 +9183,8 @@ try {
         (Join-Path $stageRoot 'EDBTITL.OUT') `
         (Join-Path $stageRoot 'EDBCAN.OUT') `
         (Join-Path $stageRoot 'EDBLIM.OUT') `
-        (Join-Path $stageRoot 'EDBOOR.OUT')
+        (Join-Path $stageRoot 'EDBOOR.OUT') `
+        (Join-Path $stageRoot 'EDBAPP.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo EditorEditBoardInfo comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-clear-board.js' `
         (Join-Path $stageRoot 'EDCLR.OUT') `

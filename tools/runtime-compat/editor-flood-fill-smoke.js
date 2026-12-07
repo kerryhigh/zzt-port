@@ -127,6 +127,21 @@ if (!wasmPath) throw new Error('Usage: node editor-flood-fill-smoke.js editor_fl
   if (appendBoardResult !== 0) {
     throw new Error('Shared editor append-board production checks failed: ' + appendBoardResult);
   }
+  const boardInfoAppendResult = instance.exports.run_editor_board_info_append_probe();
+  if (boardInfoAppendResult !== 0) {
+    throw new Error('Shared board-info neighbor-append production checks failed: ' + boardInfoAppendResult);
+  }
+  const boardInfoAppendPointer = instance.exports.editor_board_info_append_output_ptr();
+  const boardInfoAppend = Array.from(new Int32Array(
+    instance.exports.memory.buffer, boardInfoAppendPointer, 22));
+  const appendedTitle = [65, 80, 80, 69, 78, 68, 69, 68];
+  if (boardInfoAppend[0] !== 4 || boardInfoAppend[1] !== 4 || boardInfoAppend[2] !== 4
+      || boardInfoAppend[3] !== 4 || boardInfoAppend[4] !== 0 || boardInfoAppend[5] !== 0
+      || boardInfoAppend[6] !== 8
+      || appendedTitle.some((value, index) => boardInfoAppend[7 + index] !== value)
+      || boardInfoAppend[15] !== 255 || boardInfoAppend[18] !== 0 || boardInfoAppend[19] !== 1) {
+    throw new Error('Shared board-info neighbor-append state differs: ' + boardInfoAppend.join(','));
+  }
   const clearBoardResult = instance.exports.run_editor_clear_board_checks();
   if (clearBoardResult !== 0) {
     throw new Error('Shared editor clear-board production checks failed: ' + clearBoardResult);

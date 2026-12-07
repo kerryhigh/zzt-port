@@ -9,6 +9,7 @@ const titleOraclePath = process.argv[6] ? path.resolve(process.argv[6]) : null;
 const cancelOraclePath = process.argv[7] ? path.resolve(process.argv[7]) : null;
 const limitsOraclePath = process.argv[8] ? path.resolve(process.argv[8]) : null;
 const overflowOraclePath = process.argv[9] ? path.resolve(process.argv[9]) : null;
+const appendOraclePath = process.argv[10] ? path.resolve(process.argv[10]) : null;
 if (!process.argv[2] || !process.argv[3]) {
 	throw new Error('Usage: compare-editor-board-info.js <EDBINFO.OUT> <editor_flood_fill.wasm> [EDBTIME.OUT] [EDBNEI.OUT] [EDBTITL.OUT] [EDBCAN.OUT] [EDBLIM.OUT] [EDBOOR.OUT]');
 }
@@ -198,6 +199,34 @@ if (expected[3] !== 4 || expected[4] !== 0) {
       throw new Error(`Direct Pascal board-info overflow differs from shared LibZoo at field ${mismatch}: ${directOverflowState[mismatch]} vs ${overflowActual[mismatch]}.`);
     }
     console.log(`Direct Pascal EditorEditBoardInfo numeric overflow wraps to the declared Pascal widths and matches shared LibZoo (${overflowActual.length}/18 state fields); two-step/title checks passed in six routes, including the maximum eight-digit prompt value.`);
+  }
+
+  if (appendOraclePath) {
+    const appendExpected = fs.readFileSync(appendOraclePath, 'ascii').trim().split(/\s+/).map(Number);
+    const appendedName = Buffer.from('APPENDED', 'ascii');
+    if (appendExpected.length !== 26 || appendExpected.some((value) => !Number.isInteger(value))) {
+      throw new Error(`Malformed board-info neighbor-append capture: ${appendExpected.join(' ')}`);
+    }
+    if (appendExpected[0] !== 4 || appendExpected[1] !== 4 || appendExpected[2] !== 4
+        || appendExpected[3] !== 4 || appendExpected[4] !== 0 || appendExpected[5] !== 0
+        || appendExpected[6] !== appendedName.length
+        || appendedName.some((byte, index) => appendExpected[7 + index] !== byte)
+        || appendExpected.slice(22).some((value, index) => value !== [1, 1, 0, 0][index])) {
+      throw new Error(`Board-info Add-new-board selector, title, or routed field changed: ${appendExpected.join(' ')}`);
+    }
+    if (typeof e.run_editor_board_info_append_probe !== 'function'
+        || typeof e.editor_board_info_append_output_ptr !== 'function') {
+      throw new Error('Shared editor harness lacks the board-info neighbor-append probe.');
+    }
+    const appendResult = e.run_editor_board_info_append_probe();
+    if (appendResult !== 0) throw new Error(`Shared board-info neighbor-append probe returned ${appendResult}.`);
+    const appendActual = Array.from(new Int32Array(
+      e.memory.buffer, e.editor_board_info_append_output_ptr(), 22));
+    if (appendActual.some((value, index) => value !== appendExpected[index])) {
+      const mismatch = appendActual.findIndex((value, index) => value !== appendExpected[index]);
+      throw new Error(`EditorEditBoardInfo -> EditorAppendBoard field ${mismatch + 1} differs: Pascal ${appendExpected[mismatch]} vs shared LibZoo ${appendActual[mismatch]}.`);
+    }
+    console.log(`Direct Pascal EditorEditBoardInfo North -> Add new board -> EditorAppendBoard matches shared LibZoo on 22/22 state fields; the selector route and dialog assertions also pass.`);
   }
 })().catch((error) => {
   console.error(error.message);

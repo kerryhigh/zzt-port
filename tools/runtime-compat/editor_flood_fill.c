@@ -164,6 +164,7 @@ static int32_t editor_board_info_title_outputs[60];
 static int32_t editor_board_info_cancel_outputs[4];
 static int32_t editor_board_info_limits_outputs[9];
 static int32_t editor_board_info_overflow_outputs[18];
+static int32_t editor_board_info_append_outputs[22];
 static int16_t editor_update_stat_direction_outputs[11];
 static int16_t editor_update_stat_board_outputs[11];
 static int16_t editor_update_stat_text_outputs[6];
@@ -1657,6 +1658,59 @@ uint32_t editor_board_info_overflow_output_ptr(void) {
 static int editor_append_close_calls;
 static int editor_append_open_calls;
 static int editor_append_fail_close_call;
+static void reset_editor_append_calls(void);
+
+int32_t run_editor_board_info_append_probe(void) {
+	static const uint8_t source_name[8] = {'S', 'O', 'U', 'R', 'C', 'E', '0', '0'};
+	static const uint8_t appended_name[8] = {'A', 'P', 'P', 'E', 'N', 'D', 'E', 'D'};
+	clear_state();
+	reset_editor_append_calls();
+	game.world.board_count = 3;
+	game.world.info.current_board = 0;
+	int result = zoo_editor_update_board_info(&game, &editor_context,
+			source_name, 8, 12, 0, 0, 4, 0, 0, 0, 0, true);
+	if (result != 0 || game.board.info.neighbor_boards[0] != 4
+			|| !zoo_editor_context_was_modified(&editor_context)) return 1;
+	int north_before_append = game.board.info.neighbor_boards[0];
+	int16_t new_board = -1;
+	result = zoo_editor_append_board(&game, appended_name, 8, &new_board);
+	if (result != 0 || new_board != 4 || editor_append_close_calls != 1
+			|| editor_append_open_calls != 0 || game.world.board_count != 4
+			|| game.world.info.current_board != 4 || game.world.board_len[4] != 0
+			|| game.world.board_data[4] != NULL || game.world.board_external[4]
+			|| game.board.info.max_shots != 255 || game.board.info.is_dark
+			|| game.board.info.reenter_when_zapped || game.board.info.time_limit_sec != 0
+			|| game.board.stat_count != 0) return 2;
+	if (game.board.io_name_length != 8 || !game.board.io_name_valid) return 3;
+	for (int i = 0; i < 8; i++) {
+		if ((uint8_t) game.board.name[i] != appended_name[i]
+				|| game.board.io_name_data[i] != appended_name[i]) return 4;
+	}
+	if (game.board.tiles[30][12].element != ZOO_E_PLAYER
+			|| game.board.tiles[30][12].color != zoo_element_defs[ZOO_E_PLAYER].color) return 5;
+	int32_t *out = editor_board_info_append_outputs;
+	*out++ = north_before_append;
+	*out++ = game.world.board_count;
+	*out++ = game.world.info.current_board;
+	*out++ = new_board;
+	*out++ = game.world.board_len[4];
+	*out++ = game.board.stat_count;
+	*out++ = game.board.io_name_length;
+	for (int i = 0; i < 8; i++) *out++ = (uint8_t) game.board.name[i];
+	*out++ = game.board.info.max_shots;
+	*out++ = game.board.info.is_dark ? 1 : 0;
+	*out++ = game.board.info.reenter_when_zapped ? 1 : 0;
+	*out++ = game.board.info.time_limit_sec;
+	*out++ = zoo_editor_context_was_modified(&editor_context) ? 1 : 0;
+	*out++ = game.board.tiles[30][12].element;
+	*out++ = game.board.tiles[30][12].color;
+	return out == editor_board_info_append_outputs + 22 ? 0 : 6;
+}
+
+uint32_t editor_board_info_append_output_ptr(void) {
+	return (uint32_t) (uintptr_t) editor_board_info_append_outputs;
+}
+
 static int32_t editor_append_success_output[28];
 
 int zoo_board_close(zoo_state *state) {
