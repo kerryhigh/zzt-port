@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-05 — `OopReadValue signed-looking/Integer-overflow routes through OopExecute (OOP.PAS:81-104,679) (focused D+DP+P)`; source `d7dbd606e81f9af1ececaa632d24f5f38c59ab5c`; published [commit `067da20b7ac1d1788d52ef0d4f8f06bb58ee81f6`](https://github.com/kerryhigh/zzt-port/commit/067da20b7ac1d1788d52ef0d4f8f06bb58ee81f6); [evidence](tools/compatibility/evidence/2026-12-05-e2-05-oop-value-edge.md)  
+**Most recent focused engine verification:** 2026-12-06 — `EditorEditBoardInfo North -> Add new board -> EditorSelectBoard -> EditorAppendBoard (focused D+S+DP+P)`; source `fbf661281a14d7627fa0f68a6e6a48fa9686d21b`; published [commit `94566240e6cf4ca8b4aeeadd1ea19f5edde02ef8`](https://github.com/kerryhigh/zzt-port/commit/94566240e6cf4ca8b4aeeadd1ea19f5edde02ef8); [evidence](tools/compatibility/evidence/2026-12-06-e2-09-board-info-append-route.md)  
 **Last full regression-suite run:** 2026-12-04 — source `0d7a61b99b62e4de0f59b292298e9726ba446519` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-3` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
@@ -434,6 +434,7 @@ Total unclassified source inventory entries: **723**; explicitly excluded: **104
 - Last completed full Pascal suite exit code: 0; command recorded: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'`.
 - Recorded clean-stage runner checkpoint (2026-12-04): passed; no failure reported. Its historical clean-run record is retained separately from the later regression rerun.
 - Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).
+- Most recent full Pascal-runner attempt (2026-12-06): exit 1; The full runner stopped at the EDBINFO compile-and-run DOSBox-X session watchdog (30 seconds) before producing the capture/comparator result. This is a runner timing/harness issue, not a Pascal-versus-production mismatch. The corrected focused follow-ups passed, but the runner has not completed again; no full-runner or E2-11 clean-suite credit is claimed. Source `fbf661281a14d7627fa0f68a6e6a48fa9686d21b`.
 - Latest compatibility regression rerun (2026-12-04): 178 direct Pascal sessions, 89/89 comparisons, runtime exit 0, and 10/10 existing integrated fixtures. This reused existing staging directories and does not satisfy the E2-11 fresh-staging final gate. Source `6df1574015750f72a8fea82c34757bd3acc82473` (tree `76430b5c6f167cf48ba840edb18757738fc92aab`); published checkpoint [`78b146c04aab32a9cbd8dacb12c4dbdd5466fcfc`](https://github.com/kerryhigh/zzt-port/commit/78b146c04aab32a9cbd8dacb12c4dbdd5466fcfc).
 
 ### Supplemental E2-09 board-info numeric/toggle differential
@@ -473,6 +474,14 @@ Total unclassified source inventory entries: **723**; explicitly excluded: **104
 - The full reused-stage runner passed with 178 direct Pascal sessions, 89/89 configured comparisons, 10/10 existing fixtures (238 checkpoints / 824821 fields / 169 cycles), and 0 unexplained comparable mismatches. Malformed `Val` strings and broader editor integration remain open; AC002 stays partial, with no acceptance, integrated-fixture, clean-suite, or blocker closure credit.
 - Pinned raw DOS capture: 85 bytes, SHA-256 `65C43DCE0C1F5101D8140899836FA22B47B001306AB2CAAAA02263F94BF66EE1`. Evidence: [`tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-integer-wrap.md`](tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-integer-wrap.md).
 
+### Supplemental E2-09 board-info Add new board route
+
+- Direct compiled-Pascal output repeated in 2/2 fresh DOSBox-X sessions; 1/1 production comparison matched 22/22 shared state fields and 4/4 staged title/input assertions. Runtime suite: 1/1 passed (exit 0).
+- Raw oracle: 64 DOS bytes, SHA-256 `2C05AC0E329960D0F18BF93475F608CE26017E8995EC7E43D9E30D0270A1ECB7`. This compares the original nested EditorEditBoardInfo -> EditorSelectBoard -> EditorAppendBoard result with shared `zoo_editor_update_board_info`/`zoo_editor_append_board`; the production harness sets the selected state directly and does not emulate the editor UI loop.
+- Toolchain: Turbo Pascal 5.5; DOSBox-X 2022.09.0; Node v22.19.0; Python 3.13.7; NDK/Clang 27.2.12479018 / 18.0.3 (shared WASM harness).
+- E2-09-AC002 remains partial; no acceptance, integrated-fixture, full-runner, clean-suite, or blocker-closure credit. Evidence: [`tools/compatibility/evidence/2026-12-06-e2-09-board-info-append-route.md`](tools/compatibility/evidence/2026-12-06-e2-09-board-info-append-route.md).
+- Tested local source `fbf661281a14d7627fa0f68a6e6a48fa9686d21b` (tree `edd3de0e7d2c1b0d729983aa291c9d955a393054`); published code checkpoint [`94566240e6cf4ca8b4aeeadd1ea19f5edde02ef8`](https://github.com/kerryhigh/zzt-port/commit/94566240e6cf4ca8b4aeeadd1ea19f5edde02ef8).
+
 ### Supplemental E2-09 EditorAppendBoard empty-title retry
 
 - Direct compiled-Pascal capture repeated identically in 2/2 fresh Turbo Pascal/DOSBox-X sessions; 2/2 focused comparisons matched the final append state (28/28 fields per comparison). Runtime, allocator-history, and serializer suites passed 2/2 focused runs.
@@ -502,9 +511,9 @@ Total unclassified source inventory entries: **723**; explicitly excluded: **104
 
 ### Current development attempt
 
-- Focused E2-05 case `2026-12-05-e2-05-oop-value-edge-inventory-rerun`: 4/4 selected route; 44/44 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
-- Source `d7dbd606e81f9af1ececaa632d24f5f38c59ab5c` (tree `20ceb91603b252c69b23a487d6156dcb5e637dfc`); published source checkpoint [`067da20b7ac1d1788d52ef0d4f8f06bb58ee81f6`](https://github.com/kerryhigh/zzt-port/commit/067da20b7ac1d1788d52ef0d4f8f06bb58ee81f6). This supplemental route does not alter clean-suite totals or close an acceptance case.
-- Evidence: [`tools/compatibility/evidence/2026-12-05-e2-05-oop-value-edge.md`](tools/compatibility/evidence/2026-12-05-e2-05-oop-value-edge.md).
+- Focused E2-09 case `2026-12-06-e2-09-editor-board-info-neighbor-append`: 1/1 selected route; 22/22 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
+- Source `fbf661281a14d7627fa0f68a6e6a48fa9686d21b` (tree `edd3de0e7d2c1b0d729983aa291c9d955a393054`); published source checkpoint [`94566240e6cf4ca8b4aeeadd1ea19f5edde02ef8`](https://github.com/kerryhigh/zzt-port/commit/94566240e6cf4ca8b4aeeadd1ea19f5edde02ef8). This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Evidence: [`tools/compatibility/evidence/2026-12-06-e2-09-board-info-append-route.md`](tools/compatibility/evidence/2026-12-06-e2-09-board-info-append-route.md).
 
 ### E2-04 focused callback refresh
 

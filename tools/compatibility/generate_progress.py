@@ -854,6 +854,21 @@ def main() -> None:
             ),
         }
 
+    editor_board_append = runner.get("e2_09_editor_board_info", {}).get("append_route", {})
+    if editor_board_append and editor_board_append.get("date", "")[:10] > latest_focused_run.get("date", "")[:10]:
+        latest_focused_run = {
+            "date": editor_board_append.get("date"),
+            "routine": "EditorEditBoardInfo North -> Add new board -> EditorAppendBoard (focused D/DP/P)",
+            "source_revision": editor_board_append.get("source_revision"),
+            "published_source_commit": editor_board_append.get("published_source_commit"),
+            "evidence": editor_board_append.get("evidence"),
+            "detail": (
+                f"D {editor_board_append.get('direct_pascal_sessions_passed', 'not recorded')}/{editor_board_append.get('direct_pascal_sessions', 'not recorded')} fresh Pascal sessions repeated the raw capture; "
+                f"DP {editor_board_append.get('differential_comparisons_passed', 'not recorded')}/{editor_board_append.get('direct_differential_comparisons', 'not recorded')} comparison matched {editor_board_append.get('fields_matched', 'not recorded')}/{editor_board_append.get('fields_total', 'not recorded')} shared state fields plus {editor_board_append.get('controlled_oracle_assertions_matched', 'not recorded')}/{editor_board_append.get('controlled_oracle_assertions_total', 'not recorded')} title/input assertions; "
+                f"P runtime suite {editor_board_append.get('runtime_suite_runs_passed', 'not recorded')}/{editor_board_append.get('runtime_suite_runs', 'not recorded')} passed; AC002 remains partial with no acceptance, integrated-fixture, clean-suite, or blocker-closure credit"
+            ),
+        }
+
     # The explicit latest_focused_engine_attempt above wins same-day ties;
     # append-ordered focused records replace it only when they are later dated.
     if focused_runs:
@@ -1058,6 +1073,12 @@ def main() -> None:
         f"- Recorded clean-stage runner checkpoint ({runner.get('latest_full_runner_attempt', {}).get('date', 'date not recorded')}): {runner.get('latest_full_runner_attempt', {}).get('status', 'not recorded')}; {runner.get('latest_full_runner_attempt', {}).get('observed_failure') or 'no failure reported'}. Its historical clean-run record is retained separately from the later regression rerun.",
         f"- Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).",
     ])
+    most_recent_pascal_attempt = runner.get("most_recent_pascal_runner_attempt", {})
+    if most_recent_pascal_attempt:
+        latest_runner_failure = str(most_recent_pascal_attempt.get("observed_failure", "failure details not recorded")).rstrip().rstrip(".")
+        lines.append(
+            f"- Most recent full Pascal-runner attempt ({most_recent_pascal_attempt.get('date', 'date not recorded')}): exit {most_recent_pascal_attempt.get('runner_exit_code', 'not recorded')}; {latest_runner_failure}. The corrected focused follow-ups passed, but the runner has not completed again; no full-runner or E2-11 clean-suite credit is claimed. Source `{most_recent_pascal_attempt.get('source_revision', 'not recorded')}`."
+        )
     regression_attempt = runner.get("latest_regression_runner_attempt", {})
     if regression_attempt:
         lines.append(
@@ -1142,6 +1163,18 @@ def main() -> None:
                 f"- Production-only runtime assertion (not a Pascal differential): {overflow_route.get('production_only_observations', 'not recorded')}",
                 f"- The full reused-stage runner passed with {overflow_route.get('full_runner_direct_pascal_sessions', 'not recorded')} direct Pascal sessions, {overflow_route.get('full_runner_configured_differentials_passed', 'not recorded')}/{overflow_route.get('full_runner_configured_differentials_passed', 0) + overflow_route.get('full_runner_configured_differentials_failed', 0)} configured comparisons, {overflow_route.get('integrated_fixtures_completed', 'not recorded')}/10 existing fixtures ({overflow_route.get('integrated_checkpoint_total', 'not recorded')} checkpoints / {overflow_route.get('integrated_state_field_total', 'not recorded')} fields / {overflow_route.get('integrated_logical_cycle_total', 'not recorded')} cycles), and {overflow_route.get('unexplained_mismatches', 'not recorded')} unexplained comparable mismatches. Malformed `Val` strings and broader editor integration remain open; AC002 stays partial, with no acceptance, integrated-fixture, clean-suite, or blocker closure credit.",
                 f"- Pinned raw DOS capture: {overflow_route.get('oracle_output_size_bytes', 'not recorded')} bytes, SHA-256 `{overflow_route.get('oracle_output_sha256', 'not recorded')}`. Evidence: [`{overflow_route.get('evidence', 'evidence path not recorded')}`]({overflow_route.get('evidence', 'tools/compatibility/evidence/2026-12-04-e2-09-editor-board-info-integer-wrap.md')}).",
+            ])
+        append_route = editor_board_info.get("append_route", {})
+        if append_route:
+            lines.extend([
+                "",
+                "### Supplemental E2-09 board-info Add new board route",
+                "",
+                f"- Direct compiled-Pascal output repeated in {append_route.get('direct_pascal_sessions_passed', 'not recorded')}/{append_route.get('direct_pascal_sessions', 'not recorded')} fresh DOSBox-X sessions; {append_route.get('differential_comparisons_passed', 'not recorded')}/{append_route.get('direct_differential_comparisons', 'not recorded')} production comparison matched {append_route.get('fields_matched', 'not recorded')}/{append_route.get('fields_total', 'not recorded')} shared state fields and {append_route.get('controlled_oracle_assertions_matched', 'not recorded')}/{append_route.get('controlled_oracle_assertions_total', 'not recorded')} staged title/input assertions. Runtime suite: {append_route.get('runtime_suite_runs_passed', 'not recorded')}/{append_route.get('runtime_suite_runs', 'not recorded')} passed (exit {append_route.get('runtime_suite_exit_code', 'not recorded')}).",
+                f"- Raw oracle: {append_route.get('oracle_output_raw_bytes', 'not recorded')} DOS bytes, SHA-256 `{append_route.get('oracle_output_sha256', 'not recorded')}`. This compares the original nested EditorEditBoardInfo -> EditorSelectBoard -> EditorAppendBoard result with shared `zoo_editor_update_board_info`/`zoo_editor_append_board`; the production harness sets the selected state directly and does not emulate the editor UI loop.",
+                f"- Toolchain: Turbo Pascal {append_route.get('toolchain', {}).get('turbo_pascal', 'not recorded')}; DOSBox-X {append_route.get('toolchain', {}).get('dosbox_x', 'not recorded')}; Node {append_route.get('toolchain', {}).get('node', 'not recorded')}; Python {append_route.get('toolchain', {}).get('python', 'not recorded')}; NDK/Clang {append_route.get('toolchain', {}).get('android_ndk', 'not recorded')} / {append_route.get('toolchain', {}).get('clang', 'not recorded')} (shared WASM harness).",
+                f"- E2-09-AC002 remains partial; no acceptance, integrated-fixture, full-runner, clean-suite, or blocker-closure credit. Evidence: [`{append_route.get('evidence', 'evidence path not recorded')}`]({append_route.get('evidence', 'tools/compatibility/evidence/2026-12-06-e2-09-board-info-append-route.md')}).",
+                f"- Tested local source `{append_route.get('source_revision', 'not recorded')}` (tree `{append_route.get('source_tree_sha', 'not recorded')}`); published code checkpoint [`{append_route.get('published_source_commit', 'not recorded')}`](https://github.com/kerryhigh/zzt-port/commit/{append_route.get('published_source_commit', 'not recorded')}).",
             ])
     editor_append_title_retry = runner.get("e2_09_editor_append_title_retry", {})
     if editor_append_title_retry:
