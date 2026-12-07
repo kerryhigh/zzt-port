@@ -59,7 +59,7 @@ static size_t editor_visible_string_length(const char *value, size_t capacity) {
 void zoo_editor_brd_free(zoo_board *board) {
     for (int i = 0; i <= board->stat_count; i++) {
         char *data = board->stats[i].data;
-        if (data == NULL) continue;
+        if (data == NULL || board->stats[i].data_is_opaque) continue;
         bool shared_before = false;
         for (int j = 0; j < i; j++) {
             if (board->stats[j].data == data) {
@@ -167,8 +167,9 @@ int zoo_editor_brd_parse(const uint8_t *bytes, size_t length, zoo_board *board) 
         } else if (stat->data_len < 0) {
             int reference = -((int) stat->data_len);
             if (reference >= i || reference < 0) return ZOO_ERROR_INVAL;
-            stat->data = board->stats[reference].data;
-            stat->data_len = board->stats[reference].data_len;
+            zoo_io_resolve_stat_alias(stat, &board->stats[reference], true);
+        } else {
+            zoo_io_restore_zero_pointer(board, i);
         }
     }
     return 0;

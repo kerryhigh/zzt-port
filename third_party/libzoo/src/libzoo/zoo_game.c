@@ -266,6 +266,7 @@ void zoo_board_data_heap_reset(zoo_board *board) {
 			board->stats[i].data_len = 0;
 			board->stats[i].data_in_heap = false;
 			board->stats[i].data_heap_offset = 0;
+			board->stats[i].data_is_opaque = false;
 		}
 	}
 }
@@ -343,6 +344,7 @@ void zoo_board_create(zoo_state *state) {
 	state->board.stats[0].under.color = 0x00;
 	state->board.stats[0].data = NULL;
 	state->board.stats[0].data_len = 0;
+	state->board.stats[0].data_is_opaque = false;
 }
 
 void zoo_reset_message_flags(zoo_state *state) {
@@ -558,6 +560,7 @@ void zoo_stat_add(zoo_state *state, int16_t tx, int16_t ty, uint8_t element, int
 		stat->data_reuse_order = 0;
 		stat->data_in_heap = false;
 		stat->data_heap_offset = 0;
+		stat->data_is_opaque = false;
 
 		if (stat_template->data != NULL) {
 			char *source_copy = NULL;

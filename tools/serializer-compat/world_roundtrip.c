@@ -14,11 +14,13 @@ static uint8_t world_save_data[FIXTURE_CAP];
 static uint8_t heap_data[HEAP_CAP];
 static size_t heap_used;
 static size_t output_size;
+static int track_frees, invalid_free_count, heap_free_count;
 static zoo_world world;
 static zoo_state state;
 static zoo_board test_board;
 const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
-    [ZOO_E_PLAYER] = { .color = 0x1F }
+    [ZOO_E_PLAYER] = { .color = 0x1F },
+    [ZOO_E_OBJECT] = { .param_text_name = "Program" }
 };
 void *memcpy(void *dest, const void *src, size_t count) { unsigned char *d = dest; const unsigned char *s = src; size_t i; for (i = 0; i < count; ++i) d[i] = s[i]; return dest; }
 void *memset(void *dest, int value, size_t count) { unsigned char *d = dest; size_t i; for (i = 0; i < count; ++i) d[i] = (unsigned char)value; return dest; }
@@ -27,7 +29,13 @@ size_t strnlen(const char *str, size_t maxlen) { size_t n = 0; while (n < maxlen
 int strncmp(const char *left, const char *right, size_t count) { size_t i; for (i = 0; i < count; ++i) { unsigned char a = (unsigned char)left[i], b = (unsigned char)right[i]; if (a != b || a == 0) return (int)a - (int)b; } return 0; }
 char *strncpy(char *dest, const char *src, size_t count) { size_t i = 0; while (i < count && src[i] != 0) { dest[i] = src[i]; ++i; } while (i < count) dest[i++] = 0; return dest; }
 void *malloc(size_t size) { size_t at = (heap_used + 7u) & ~(size_t)7u; if (size > HEAP_CAP - at) return NULL; heap_used = at + size; return heap_data + at; }
-void free(void *ptr) { (void)ptr; }
+void free(void *ptr) {
+    if (track_frees && ptr != NULL) {
+        uintptr_t value = (uintptr_t) ptr, first = (uintptr_t) heap_data;
+        if (value < first || value >= first + HEAP_CAP) invalid_free_count++;
+        else heap_free_count++;
+    }
+}
 void *realloc(void *ptr, size_t size) { void *next = malloc(size); if (next != NULL && ptr != NULL) memcpy(next, ptr, size); return next; }
 uint32_t input_ptr(void) { return (uint32_t)(uintptr_t)input_data; }
 uint32_t output_ptr(void) { return (uint32_t)(uintptr_t)output_data; }
@@ -120,6 +128,55 @@ int run_negative_nonnull_alias(uint32_t input_len) {
     output_data[output_size++] = (uint8_t) (board_len >> 8);
     memcpy(output_data + output_size, state.world.board_data[0], board_len);
     output_size += board_len;
+    return 0;
+}
+
+/* Production-only checks for token ownership, distinct DOS identities and
+   preservation through external and internal BoardClose/BoardOpen paths. */
+int run_opaque_alias_safety(uint32_t input_len) {
+    static const uint8_t replacement[] = {'Q'};
+    zoo_stat template;
+    int ret, i;
+    track_frees = 0;
+    invalid_free_count = heap_free_count = 0;
+    ret = run_negative_nonnull_alias(input_len);
+    if (ret != 0) return ret;
+    for (i = 1; i <= 3; i++) if (!state.board.stats[i].data_is_opaque) return -101;
+    if (zoo_board_open(&state, 0) != 0 || zoo_board_close(&state) != 0 || zoo_board_open(&state, 0) != 0) return -102;
+    if (!state.board.stats[1].data_is_opaque ||
+            state.board.stats[1].data != state.board.stats[2].data ||
+            state.board.stats[2].data != state.board.stats[3].data) return -103;
+    template = state.board.stats[1];
+    zoo_stat_add(&state, 13, 10, ZOO_E_OBJECT, 0x2B, 4, &template);
+    if (state.board.stat_count != 4 || state.board.stats[4].data == NULL ||
+            state.board.stats[4].data_is_opaque) return -104;
+    state.board.stats[2].data = state.board.stats[3].data = NULL;
+    state.board.stats[2].data_is_opaque = state.board.stats[3].data_is_opaque = false;
+    track_frees = 1;
+    ret = zoo_editor_update_stat_text(&state, 10, 10, replacement, 1);
+    if (ret != 0 || invalid_free_count != 0 || state.board.stats[1].data_is_opaque ||
+            state.board.stats[1].data_len != 1 || state.board.stats[1].data[0] != 'Q') return -105;
+    zoo_stat_free(&state.board.stats[1]);
+    if (invalid_free_count != 0 || heap_free_count != 1) return -106;
+    track_frees = 0;
+    memset(&test_board, 0, sizeof(test_board));
+    ret = zoo_editor_brd_import_record(input_data, input_len, &test_board);
+    if (ret != 0 || !test_board.stats[1].data_is_opaque ||
+            test_board.stats[1].data != test_board.stats[2].data ||
+            test_board.stats[2].data != test_board.stats[3].data) return -107;
+    track_frees = 1;
+    zoo_editor_brd_free(&test_board);
+    if (invalid_free_count != 0) return -108;
+    track_frees = 0;
+    memset(&test_board, 0, sizeof(test_board));
+    test_board.stats[1].io_data_pointer[0] = 1;
+    test_board.stats[2].io_data_pointer[0] = 1;
+    test_board.stats[3].io_data_pointer[0] = 2;
+    for (i = 1; i <= 4; i++) zoo_io_restore_zero_pointer(&test_board, i);
+    if (test_board.stats[1].data == NULL || test_board.stats[3].data == NULL ||
+            test_board.stats[1].data != test_board.stats[2].data ||
+            test_board.stats[1].data == test_board.stats[3].data ||
+            test_board.stats[4].data != NULL) return -109;
     return 0;
 }
 

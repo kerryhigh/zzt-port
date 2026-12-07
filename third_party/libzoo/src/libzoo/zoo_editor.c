@@ -492,6 +492,7 @@ int zoo_editor_update_stat_text(zoo_state *state, int16_t x, int16_t y,
     stat->data_len = (int16_t) length;
     stat->data_in_heap = false;
     stat->data_heap_offset = 0;
+    stat->data_is_opaque = false;
     stat->data_reuse_pending = false;
     stat->data_reuse_order = 0;
     return 0;

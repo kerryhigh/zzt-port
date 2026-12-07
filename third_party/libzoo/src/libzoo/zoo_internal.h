@@ -71,6 +71,8 @@ char *zoo_board_data_heap_alloc(zoo_board *board, uint32_t size, uint32_t *offse
 void zoo_board_data_heap_release(zoo_board *board, char *data, uint32_t reuse_order);
 void zoo_board_data_heap_mark_allocated(zoo_board *board, uint32_t offset, uint32_t size);
 void zoo_board_data_heap_reset(zoo_board *board);
+void zoo_io_restore_zero_pointer(zoo_board *board, int stat_id);
+void zoo_io_resolve_stat_alias(zoo_stat *stat, const zoo_stat *source, bool external);
 void zoo_io_world_info_clear_pascal_strings(zoo_world_info *info);
 void zoo_io_pstring_assign_pascal(char *text, size_t max_length, uint8_t *raw_data,
 	uint8_t *raw_length, bool *raw_valid, const char *value, size_t value_length);

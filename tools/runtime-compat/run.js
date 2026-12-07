@@ -684,6 +684,9 @@ function pascalSoundParse(input) {
   if (playerTimeLimitResult !== 0) throw new Error(`Timed-board player tick check returned ${playerTimeLimitResult}`);
   const bindReuseResult = oopMovementInstance.exports.run_oop_bind_reuse_addstat_checks();
   if (bindReuseResult !== 0) throw new Error(`OOP #BIND AddStat reuse check returned ${bindReuseResult}`);
+	const bindOpaqueResult = oopMovementInstance.exports.run_oop_bind_opaque_target_checks();
+	if (bindOpaqueResult !== 0) throw new Error(`OOP #BIND opaque zero-length target check returned ${bindOpaqueResult}`);
+	console.log('ZZT-OOP #BIND ALL: a zero-length opaque target retains pointer identity and ownership metadata');
 	console.log('ZZT-OOP BIND: AddStat matches eleven measured allocation sizes, contiguous tail splits, stale-alias bytes, and the 26/27/28-byte reuse transition');
   const statRemoveResult = oopMovementInstance.exports.run_oop_stat_remove_alias_checks();
   if (statRemoveResult !== 0) throw new Error(`Stat removal shared-script check returned ${statRemoveResult}`);

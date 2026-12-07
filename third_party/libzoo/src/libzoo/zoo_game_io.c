@@ -423,6 +423,36 @@ static int zoo_io_board_write_internal(zoo_io_handle *h, zoo_board *board, bool 
 	return 0;
 }
 
+/* Retain a DOS zero-length pointer's nullness and equality without turning
+   its serialized address into a host pointer or dereferencing it. */
+void zoo_io_restore_zero_pointer(zoo_board *board, int stat_id) {
+	zoo_stat *stat = &board->stats[stat_id];
+	static const uint8_t nil_pointer[4] = {0, 0, 0, 0};
+	int i;
+	if (memcmp(stat->io_data_pointer, nil_pointer, sizeof(nil_pointer)) == 0) return;
+	for (i = 0; i < stat_id; i++) {
+		zoo_stat *prior = &board->stats[i];
+		if (prior->data_len == 0 && prior->data_is_opaque &&
+				memcmp(prior->io_data_pointer, stat->io_data_pointer, sizeof(nil_pointer)) == 0) {
+			stat->data = prior->data;
+			stat->data_is_opaque = true;
+			return;
+		}
+	}
+	stat->data = (char *) stat->io_data_pointer;
+	stat->data_is_opaque = true;
+}
+
+void zoo_io_resolve_stat_alias(zoo_stat *stat, const zoo_stat *source, bool external) {
+	stat->data = source->data;
+	stat->data_len = source->data_len;
+	stat->data_in_heap = source->data_in_heap;
+	stat->data_heap_offset = source->data_heap_offset;
+	stat->data_is_opaque = source->data_is_opaque;
+	if (external && source->data_len == 0)
+		memcpy(stat->io_data_pointer, source->io_data_pointer, sizeof(stat->io_data_pointer));
+}
+
 int zoo_io_board_write(zoo_io_handle *h, zoo_board *board) {
 	return zoo_io_board_write_internal(h, board, true);
 }
@@ -556,10 +586,9 @@ static int zoo_io_board_read_internal(zoo_io_handle *h, zoo_board *board, bool e
 					(source_stat->data_len > 0 && source_stat->data == NULL))
 				return ZOO_ERROR_INVAL;
 
-			stat->data = source_stat->data;
-			stat->data_len = source_stat->data_len;
-			stat->data_in_heap = source_stat->data_in_heap;
-			stat->data_heap_offset = source_stat->data_heap_offset;
+			zoo_io_resolve_stat_alias(stat, source_stat, external);
+		} else if (external) {
+			zoo_io_restore_zero_pointer(board, ix);
 		}
 	}
 
@@ -622,6 +651,7 @@ static int zoo_board_close_internal(zoo_state *state, bool external) {
 				(char *) &state->world.board_zero_data_group[board_id][zero_data_groups[ix] - 1];
 			state->board.stats[ix].data_in_heap = false;
 			state->board.stats[ix].data_heap_offset = 0;
+			state->board.stats[ix].data_is_opaque = true;
 		}
 	}
 
@@ -658,6 +688,20 @@ int zoo_board_open(zoo_state *state, int16_t board_id) {
 
 	ret = zoo_io_board_read_internal(&handle, &state->board, state->world.board_external[board_id]);
 	if (ret) return ret;
+	if (state->world.board_external[board_id]) {
+		uint8_t groups[ZOO_MAX_STAT + 2] = {0};
+		for (int i = 0; i <= state->board.stat_count; i++) {
+			if (state->board.stats[i].data_len == 0 && state->board.stats[i].data != NULL) {
+				int j;
+				for (j = 0; j < i; j++) {
+					if (state->board.stats[j].data_len == 0 &&
+							state->board.stats[j].data == state->board.stats[i].data) break;
+				}
+				groups[i] = j < i ? groups[j] : (uint8_t) (i + 1);
+			}
+		}
+		memcpy(state->world.board_zero_data_group[board_id], groups, sizeof(groups));
+	}
 	for (int i = 0; i <= state->board.stat_count; i++) {
 		if (state->board.stats[i].data_len == 0) {
 			uint8_t group = state->world.board_zero_data_group[board_id][i];
@@ -666,6 +710,7 @@ int zoo_board_open(zoo_state *state, int16_t board_id) {
 				: NULL;
 			state->board.stats[i].data_in_heap = false;
 			state->board.stats[i].data_heap_offset = 0;
+			state->board.stats[i].data_is_opaque = group != 0;
 		}
 	}
 

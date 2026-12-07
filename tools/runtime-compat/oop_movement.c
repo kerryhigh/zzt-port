@@ -7670,6 +7670,34 @@ static int32_t check_oop_bind_tail_case(uint32_t request_size, uint32_t case_ind
 	return 0;
 }
 
+int32_t run_oop_bind_opaque_target_checks(void) {
+	static char script[] = "#BIND ALL\r#END\r";
+	uint32_t offset;
+	int16_t position = 0;
+	reset_movement_state("");
+	memset(&state.board.stats[1], 0, sizeof(zoo_stat) * 2);
+	state.board.stat_count = 2;
+	state.board.stats[1].x = 10;
+	state.board.stats[1].y = 10;
+	state.board.stats[1].data = (char *) &state.world.board_zero_data_group[0][0];
+	state.board.stats[1].data_is_opaque = true;
+	state.board.stats[2].x = 11;
+	state.board.stats[2].y = 10;
+	state.board.stats[2].data = zoo_board_data_heap_alloc(&state.board, sizeof(script) - 1, &offset);
+	if (state.board.stats[2].data == NULL) return 1;
+	memcpy(state.board.stats[2].data, script, sizeof(script) - 1);
+	state.board.stats[2].data_len = sizeof(script) - 1;
+	state.board.stats[2].data_in_heap = true;
+	state.board.stats[2].data_heap_offset = offset;
+	state.board.tiles[10][10].element = ZOO_E_OBJECT;
+	state.board.tiles[11][10].element = ZOO_E_OBJECT;
+	zoo_oop_execute(&state, 2, &position, "Bind opaque zero-length target");
+	if (state.board.stats[2].data != state.board.stats[1].data ||
+			state.board.stats[2].data_len != 0 || !state.board.stats[2].data_is_opaque ||
+			state.board.stats[2].data_in_heap) return 2;
+	return 0;
+}
+
 int32_t run_oop_bind_reuse_addstat_checks(void) {
 	static char bind_source_one[] = "#BIND TARGET\r#CYCLE 5\r#END\r";
 	static char bind_source_two[] = "#BIND TARGET\r#CYCLE 5\r#END\r";

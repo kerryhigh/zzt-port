@@ -52,6 +52,10 @@ async function main() {
     let i = 0; while (i < Math.min(board.length, canonical.length) && board[i] === canonical[i]) i++;
     throw new Error(`Canonical BoardClose byte ${i}: Pascal=${canonical[i]}, production=${board[i]}; lengths ${canonical.length}/${board.length}.`);
   }
+  new Uint8Array(e.memory.buffer, e.input_ptr(), fixture.length).set(fixture);
+  const safety = e.run_opaque_alias_safety(fixture.length);
+  if (safety !== 0) throw new Error(`Production opaque-pointer lifecycle/safety regression returned ${safety}.`);
   console.log(`Pascal non-nil zero-length alias chain matched ${expected.length} state fields and ${canonical.length}/${canonical.length} BoardClose bytes.`);
+  console.log('Production token regression: distinct identities, board reopen, editor replacement and .BRD cleanup avoid invalid frees.');
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

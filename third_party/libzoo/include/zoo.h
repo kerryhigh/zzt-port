@@ -305,6 +305,9 @@ typedef struct {
 	// Runtime-only location for object code stored in the board's Pascal-style heap.
 	bool data_in_heap;
 	uint32_t data_heap_offset;
+	// Runtime-only token for a non-nil DOS pointer whose data length is zero.
+	// It represents identity only and is never owned or dereferenced.
+	bool data_is_opaque;
 } zoo_stat;
 
 typedef struct {

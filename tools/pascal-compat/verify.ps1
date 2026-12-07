@@ -6793,7 +6793,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -9291,6 +9291,11 @@ foreach ($negativeZeroFixture in @('ZNEGZERO.OUT', 'ZNEGZERO.BRD')) {
         throw "Direct Pascal negative-to-zero alias probe did not write $negativeZeroFixture."
     }
 }
+foreach ($negativeNonNullFixture in @('NNEGZERO.OUT', 'NNEGZERO.BRD', 'NNEGCAN.BRD')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $negativeNonNullFixture) -PathType Leaf)) {
+        throw "Direct Pascal non-nil zero-length alias probe did not write $negativeNonNullFixture."
+    }
+}
 foreach ($signedFixture in @('SIG0.BRD', 'SIG1.BRD', 'SIG2.BRD', 'SIG3.BRD', 'SIG4.BRD')) {
     if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $signedFixture) -PathType Leaf)) {
         throw "BoardClose signed-field probe did not write $signedFixture. See $stageRoot\BOARDENC.LOG."
@@ -9358,6 +9363,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal zero-length BoardClose/BoardOpen alias differential failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-negative-zero-alias.js' (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') (Join-Path $stageRoot 'ZNEGZERO.BRD') (Join-Path $stageRoot 'ZNEGZERO.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal negative-to-zero alias differential failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-negative-nonnull-alias.js' (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') (Join-Path $stageRoot 'NNEGZERO.BRD') (Join-Path $stageRoot 'NNEGZERO.OUT') (Join-Path $stageRoot 'NNEGCAN.BRD')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal non-nil zero-length alias differential failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-editor-brd-transfer.js' `
         $stageRoot `
         (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm')

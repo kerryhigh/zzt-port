@@ -34,7 +34,7 @@
 #define oop_word_cmp(c) strncmp(state->oop_word, (c), sizeof(state->oop_word) - 1)
 
 void zoo_stat_free(zoo_stat *stat) {
-	if (!stat->data_in_heap && !platform_is_rom_ptr(stat->data))
+	if (!stat->data_in_heap && !stat->data_is_opaque && !platform_is_rom_ptr(stat->data))
 		free(stat->data);
 
 #ifdef ZOO_USE_LABEL_CACHE
@@ -1104,6 +1104,7 @@ ReadCommand:
 						stat->data_len = state->board.stats[bind_stat_id].data_len;
 						stat->data_in_heap = state->board.stats[bind_stat_id].data_in_heap;
 						stat->data_heap_offset = state->board.stats[bind_stat_id].data_heap_offset;
+						stat->data_is_opaque = state->board.stats[bind_stat_id].data_is_opaque;
 #ifdef ZOO_USE_LABEL_CACHE
 						stat->label_cache = state->board.stats[bind_stat_id].label_cache;
 						stat->label_cache_size = state->board.stats[bind_stat_id].label_cache_size;
