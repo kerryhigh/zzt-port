@@ -8886,11 +8886,20 @@ if ($transporterOracleHash -cne '145AC5FE9C769E77D60CC1DBB0E9C8E131D4BFD32EAC2F1
 $expectedOutputs['TRANSPRT.OUT'] = @([IO.File]::ReadAllLines($transporterOracle))
 
 # This direct compiled-Pascal capture was independently repeated in two fresh
-# DOSBox-X sessions and is pinned by the E2-08 evidence record.
+# DOSBox-X sessions and is pinned by the E2-08 evidence record. The checked-in
+# oracle is LF-normalized by Git, while the direct DOS capture uses CRLF.
 $scrollTouchOracle = Join-Path $PSScriptRoot 'oracle-outputs\SCROLLTH.OUT'
-$scrollTouchOracleHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $scrollTouchOracle).Hash
-if ($scrollTouchOracleHash -cne '452CA9BBF44FA961CD12868CFD05CB102AF0CE176283F15735891C882CA7E24B') {
-    throw "Pinned direct-Pascal SCROLLTH oracle hash changed: $scrollTouchOracleHash"
+$scrollTouchOracleText = [IO.File]::ReadAllText($scrollTouchOracle).Replace("`r`n", "`n")
+$scrollTouchHasher = [Security.Cryptography.SHA256]::Create()
+try {
+    $scrollTouchOracleHash = [BitConverter]::ToString(
+        $scrollTouchHasher.ComputeHash([Text.Encoding]::ASCII.GetBytes($scrollTouchOracleText))
+    ).Replace('-', '')
+} finally {
+    $scrollTouchHasher.Dispose()
+}
+if ($scrollTouchOracleHash -cne '20F51D7EDA2528242CC8B24609AEE4EBEC681CCC449606CEBED9975076773B16') {
+    throw "Pinned LF-normalized direct-Pascal SCROLLTH oracle hash changed: $scrollTouchOracleHash"
 }
 $expectedOutputs['SCROLLTH.OUT'] = @([IO.File]::ReadAllLines($scrollTouchOracle))
 
