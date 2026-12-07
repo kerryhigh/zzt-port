@@ -4823,7 +4823,7 @@ if ($LionTickOnly) {
 if ($RuffianTickOnly) {
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'RUFFPRB.PAS') -Destination (Join-Path $stageRoot 'RUFFPRB.PAS')
 	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Ruffian-tick probe.'
-	Invoke-DosboxSession 'RUFFIAN-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	Invoke-DosboxSession 'RUFFIAN-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG') 'max'
 	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
 	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
 	if ($engineLogText -match 'Error\s+\d+:') {

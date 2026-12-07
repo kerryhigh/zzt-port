@@ -7444,10 +7444,18 @@ static int check_player_save_action_tick(void) {
 
 	zoo_game_resolve_action(&state);
 	tick_result = zoo_tick(&state);
+	if (tick_result != RETURN_IMMEDIATE
+		|| state.game_action_requested != ZOO_GAME_ACTION_NONE
+		|| state.call_stack.call != NULL || state.current_stat_tick != 0
+		|| state.world.info.torch_ticks != 1 || state.input.key_pressed != 's') {
+		test_enable_production_callstack = false;
+		return 3;
+	}
+	tick_result = zoo_tick(&state);
 	test_enable_production_callstack = false;
 	if (tick_result != RETURN_NEXT_CYCLE || state.game_action_requested != ZOO_GAME_ACTION_NONE
 		|| state.call_stack.call != NULL || state.current_stat_tick != 1
-		|| state.world.info.torch_ticks != 1 || state.input.key_pressed != 's') return 3;
+		|| state.world.info.torch_ticks != 1 || state.input.key_pressed != 's') return 4;
 	return 0;
 }
 

@@ -109,9 +109,45 @@ function compareTimedBoardProbe(instance) {
 
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
-  const instance = await WebAssembly.instantiate(module, {
-    env: new Proxy({}, { get: () => () => 0 })
+  let memory = null;
+  let heapPointer = 0;
+  const allocations = new Map();
+  const allocate = (requestedSize) => {
+    const size = requestedSize >>> 0;
+    const pointer = heapPointer;
+    const end = pointer + size;
+    const stackFloor = memory.buffer.byteLength - 1024 * 1024;
+    if (size === 0 || end > stackFloor) return 0;
+    heapPointer = (end + 7) & ~7;
+    new Uint8Array(memory.buffer, pointer, size).fill(0);
+    allocations.set(pointer, size);
+    return pointer;
+  };
+  const env = new Proxy({}, {
+    get(_target, name) {
+      if (name === 'malloc') return allocate;
+      if (name === 'free') return (pointer) => { allocations.delete(pointer >>> 0); };
+      if (name === 'realloc') return (pointer, requestedSize) => {
+        const oldPointer = pointer >>> 0;
+        const oldSize = allocations.get(oldPointer) ?? 0;
+        const newPointer = allocate(requestedSize);
+        if (newPointer !== 0 && oldPointer !== 0) {
+          new Uint8Array(memory.buffer, newPointer, Math.min(oldSize, requestedSize >>> 0))
+            .set(new Uint8Array(memory.buffer, oldPointer, Math.min(oldSize, requestedSize >>> 0)));
+          allocations.delete(oldPointer);
+        }
+        return newPointer;
+      };
+      return () => 0;
+    }
   });
+  const instance = await WebAssembly.instantiate(module, { env });
+  memory = instance.exports.memory;
+  const heapBase = instance.exports.__heap_base;
+  if (!(heapBase instanceof WebAssembly.Global)) {
+    throw new Error('Production player-tick WASM does not export __heap_base for deterministic allocation.');
+  }
+  heapPointer = (Number(heapBase.value) + 7) & ~7;
   const status = instance.exports.run_player_tick_capture_checks();
   if (status !== 0) throw new Error(`Production player-tick capture returned ${status}`);
 
@@ -155,5 +191,5 @@ function compareTimedBoardProbe(instance) {
   ];
   for (const probe of probes) compareProbe(instance, probe);
   compareTimedBoardProbe(instance);
-  console.log('Turbo Pascal versus production player ticks: movement, open and blocked paused moves, the following neutral player tick, five shooting cases, pause/sound keys, both death cases, and all 16 timed-board countdown checkpoints match field-for-field.');
+  console.log('Turbo Pascal versus production player ticks: movement, open and blocked paused moves, the following neutral player tick, five shooting cases, pause/sound keys, both death cases, and all 16 timed-board countdown checkpoints match field-for-field using a deterministic WASM call-stack allocator.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });
