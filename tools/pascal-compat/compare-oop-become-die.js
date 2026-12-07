@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const lines = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-if (lines.length !== 2) throw new Error(`Expected 2 Pascal #BECOME/#DIE rows, found ${lines.length}`);
+if (lines.length !== 3) throw new Error(`Expected 3 Pascal #BECOME/#DIE rows, found ${lines.length}`);
 
 (async () => {
   const module = await WebAssembly.compile(fs.readFileSync(wasmPath));
@@ -33,7 +33,27 @@ if (lines.length !== 2) throw new Error(`Expected 2 Pascal #BECOME/#DIE rows, fo
     }
   }
 
-  console.log(`Turbo Pascal versus production OOP #BECOME/#DIE: 2/2 command cases and ${fields}/14 state fields matched.`);
+  const dynamicExpected = lines[2].trim().split(/\s+/).map(Number);
+  if (dynamicExpected.length !== 22 || dynamicExpected[0] !== 3
+      || dynamicExpected.some((value) => !Number.isInteger(value))) {
+    throw new Error(`Malformed Pascal dynamic #BECOME row: ${lines[2]}`);
+  }
+  if (typeof instance.exports.run_oop_dynamic_become_checks !== 'function'
+      || typeof instance.exports.oop_dynamic_become_output_ptr !== 'function') {
+    throw new Error('Production OOP harness lacks the dynamic #BECOME stat-allocation probe.');
+  }
+  const dynamicResult = instance.exports.run_oop_dynamic_become_checks();
+  if (dynamicResult !== 0) throw new Error(`Production dynamic #BECOME check returned ${dynamicResult}`);
+  const dynamicPointer = instance.exports.oop_dynamic_become_output_ptr();
+  const dynamicActual = new Int32Array(instance.exports.memory.buffer, dynamicPointer, dynamicExpected.length);
+  for (let field = 0; field < dynamicExpected.length; field++) {
+    if (dynamicActual[field] !== dynamicExpected[field]) {
+      throw new Error(`Dynamic #BECOME field ${field + 1} differs: production ${dynamicActual[field]}, Pascal ${dynamicExpected[field]}`);
+    }
+    fields++;
+  }
+
+  console.log(`Turbo Pascal versus production OOP #BECOME/#DIE: 3/3 command routes and ${fields}/36 tile/stat/cursor fields matched, including dynamic Tiger stat allocation.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

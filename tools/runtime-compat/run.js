@@ -257,6 +257,10 @@ function pascalSoundParse(input) {
   if (oopBecomeDieResult !== 0) throw new Error(`OOP BECOME/DIE command check returned ${oopBecomeDieResult}`);
   console.log('ZZT-OOP BECOME/DIE: Pascal-derived tile, color, stat removal, cursor, and player-position assertions passed');
 
+  const oopDynamicBecomeResult = oopInstance.exports.run_oop_dynamic_become_checks();
+  if (oopDynamicBecomeResult !== 0) throw new Error(`OOP dynamic BECOME stat-allocation check returned ${oopDynamicBecomeResult}`);
+  console.log('ZZT-OOP BECOME: a dynamic Tiger target allocates and initializes its source-ordered stat');
+
   const oopCounterResult = oopInstance.exports.run_oop_counter_overflow_checks();
   if (oopCounterResult !== 0) throw new Error(`OOP counter-overflow check returned ${oopCounterResult}`);
   console.log('ZZT-OOP GIVE/TAKE: signed 16-bit boundaries for all six counters and same-line flow match Pascal');

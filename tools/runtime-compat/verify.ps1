@@ -47,6 +47,7 @@ $editorWindowLimitsWasm = Join-Path $buildDir 'text_window_edit_limits.wasm'
 $boardCreateFunction = Join-Path $buildDir 'zoo_board_create_production.inc'
 $pascalStringHelpersFunction = Join-Path $buildDir 'zoo_pascal_string_helpers.inc'
 $statAddFunction = Join-Path $buildDir 'zoo_stat_add_production.inc'
+$oopDamageFunction = Join-Path $buildDir 'oop_damage_production.inc'
 $transporterWasm = Join-Path $buildDir 'transporter.wasm'
 $transporterMoveFunction = Join-Path $buildDir 'transporter_move_production.inc'
 $transporterTouchFunction = Join-Path $buildDir 'transporter_touch_production.inc'
@@ -270,6 +271,12 @@ if ($LASTEXITCODE -ne 0) { throw "Production stat-move extraction failed with ex
 & $python.Source (Join-Path $PSScriptRoot 'extract_stat_mutation.py') `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $statMutationFunction
 if ($LASTEXITCODE -ne 0) { throw "Production stat-mutation extraction failed with exit code $LASTEXITCODE." }
+& $python.Source $statAddExtractor `
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $statAddFunction
+if ($LASTEXITCODE -ne 0) { throw "Production stat-add extraction failed with exit code $LASTEXITCODE." }
+& $python.Source (Join-Path $PSScriptRoot 'extract_oop_damage.py') `
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $oopDamageFunction
+if ($LASTEXITCODE -ne 0) { throw "Production OOP tile-damage dependency extraction failed with exit code $LASTEXITCODE." }
 & $python.Source $boardPrepareExtractor `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $boardPrepareAdapterFunction
 if ($LASTEXITCODE -ne 0) { throw "Production board-prepare adapter extraction failed with exit code $LASTEXITCODE." }
@@ -285,6 +292,7 @@ $oopArgs = @(
 	'-Wl,--export=run_oop_if_condition_checks', '-Wl,--export=oop_if_output_ptr',
 	'-Wl,--export=run_oop_then_separator_checks', '-Wl,--export=oop_then_output_ptr',
 	'-Wl,--export=run_oop_become_die_checks', '-Wl,--export=oop_become_die_output_ptr',
+	'-Wl,--export=run_oop_dynamic_become_checks', '-Wl,--export=oop_dynamic_become_output_ptr',
 	'-Wl,--export=run_oop_any_element_check', '-Wl,--export=oop_any_name_ptr',
 	'-Wl,--export=oop_any_output_ptr',
 	'-Wl,--export=run_oop_counter_overflow_checks',
@@ -752,9 +760,6 @@ $editorFloodArgs = @(
 & $python.Source $pascalStringHelpersExtractor `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game_io.c') $pascalStringHelpersFunction
 if ($LASTEXITCODE -ne 0) { throw "Pascal-compatible string helper extraction failed with exit code $LASTEXITCODE." }
-& $python.Source $statAddExtractor `
-    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $statAddFunction
-if ($LASTEXITCODE -ne 0) { throw "Production stat-add extraction failed with exit code $LASTEXITCODE." }
 & $python.Source $boardCreateExtractor `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $boardCreateFunction
 if ($LASTEXITCODE -ne 0) { throw "Production board-create extraction failed with exit code $LASTEXITCODE." }

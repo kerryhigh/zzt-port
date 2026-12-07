@@ -3705,6 +3705,17 @@ if ($OopBecomeDieOnly) {
         'TPC.EXE /B /EBIN /UBIN OOPBD.PAS > OOPBD.LOG',
         'BIN\OOPBD.EXE'
     ) '5000'
+    $oopBecomeDieOutput = Join-Path $stageRoot 'OOPBD.OUT'
+    $oopBecomeDieFirstOutput = Join-Path $stageRoot 'OOPBD-FIRST.OUT'
+    $oopBecomeDiePinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\OOPBD.OUT'
+    if (-not (Test-Path -LiteralPath $oopBecomeDiePinnedOutput -PathType Leaf)) {
+        throw "Pinned direct Pascal OOP BECOME/DIE output is missing: $oopBecomeDiePinnedOutput"
+    }
+    if (-not (Test-Path -LiteralPath $oopBecomeDieOutput -PathType Leaf)) {
+        throw "Direct Turbo Pascal OOP BECOME/DIE probe did not write OOPBD.OUT. See $stageRoot\OOPBD-COMPILE-RUN.LOG."
+    }
+    Copy-Item -LiteralPath $oopBecomeDieOutput -Destination $oopBecomeDieFirstOutput
+    Invoke-DosboxSession 'OOPBD-REPEAT' @('BIN\OOPBD.EXE') '5000'
     foreach ($logName in @('ENGINE.LOG', 'OOPBD.LOG')) {
         $logPath = Join-Path $stageRoot $logName
         if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
@@ -3714,20 +3725,33 @@ if ($OopBecomeDieOnly) {
             throw "Turbo Pascal reported a compile error. See $logPath."
         }
     }
-    $oopBecomeDieOutput = Join-Path $stageRoot 'OOPBD.OUT'
     if (-not (Test-Path -LiteralPath $oopBecomeDieOutput -PathType Leaf)) {
         throw "Direct Turbo Pascal OOP BECOME/DIE probe did not write OOPBD.OUT. See $stageRoot\OOPBD-COMPILE-RUN.LOG."
     }
     $oopBecomeDieRows = [IO.File]::ReadAllLines($oopBecomeDieOutput)
-    if ($oopBecomeDieRows.Count -ne 2) {
-        throw "Direct Turbo Pascal OOP BECOME/DIE probe wrote $($oopBecomeDieRows.Count) cases; expected 2."
+    if ($oopBecomeDieRows.Count -ne 3) {
+        throw "Direct Turbo Pascal OOP BECOME/DIE probe wrote $($oopBecomeDieRows.Count) cases; expected 3."
     }
     for ($caseId = 1; $caseId -le 2; $caseId++) {
         if ($oopBecomeDieRows[$caseId - 1] -notmatch ('^{0}(?:\s+-?\d+){{6}}$' -f $caseId)) {
             throw "Unexpected Turbo Pascal OOP BECOME/DIE case $caseId output: $($oopBecomeDieRows[$caseId - 1])"
         }
     }
-    Write-Host "Direct compiled-Pascal OOP BECOME/DIE probe captured $($oopBecomeDieRows.Count)/2 cases in $oopBecomeDieOutput."
+    $oopDynamicBecomeFields = $oopBecomeDieRows[2].Trim() -split '\s+'
+    $oopDynamicBecomeNonNumericFields = @($oopDynamicBecomeFields | Where-Object { $_ -notmatch '^-?\d+$' })
+    if (($oopDynamicBecomeFields.Count -ne 22) -or ($oopDynamicBecomeFields[0] -ne '3') -or ($oopDynamicBecomeNonNumericFields.Count -ne 0)) {
+        throw "Unexpected Turbo Pascal dynamic OOP BECOME case output: $($oopBecomeDieRows[2])"
+    }
+    $oopBecomeDieFirstBytes = [IO.File]::ReadAllBytes($oopBecomeDieFirstOutput)
+    $oopBecomeDieSecondBytes = [IO.File]::ReadAllBytes($oopBecomeDieOutput)
+    if ((Convert-BytesToHexString $oopBecomeDieFirstBytes) -cne (Convert-BytesToHexString $oopBecomeDieSecondBytes)) {
+        throw 'Direct Turbo Pascal OOP BECOME/DIE output differs between two fresh DOSBox-X sessions.'
+    }
+    $oopBecomeDiePinnedBytes = [IO.File]::ReadAllBytes($oopBecomeDiePinnedOutput)
+    if ((Convert-BytesToHexString $oopBecomeDieSecondBytes) -cne (Convert-BytesToHexString $oopBecomeDiePinnedBytes)) {
+        throw "Direct Turbo Pascal OOP BECOME/DIE output differs from its pinned oracle: $oopBecomeDiePinnedOutput"
+    }
+    Write-Host "Direct compiled-Pascal OOP BECOME/DIE probe captured $($oopBecomeDieRows.Count)/3 routes in two byte-identical fresh sessions."
     Push-Location $repoRoot
     try {
         & '.\tools\runtime-compat\verify.ps1'
@@ -3739,7 +3763,7 @@ if ($OopBecomeDieOnly) {
     } finally {
         Pop-Location
     }
-    Write-Host 'Focused OOP BECOME/DIE direct Pascal and D/DP comparison passed.'
+    Write-Host 'Focused OOP BECOME/DIE direct Pascal and D/DP comparison passed, including dynamic stat allocation.'
     return
 }
 

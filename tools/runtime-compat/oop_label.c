@@ -1,5 +1,7 @@
 #include <stddef.h>
+#include <stdlib.h>
 #include <stdint.h>
+#include <string.h>
 #include <zoo.h>
 #include "../../third_party/libzoo/src/libzoo/zoo_random.h"
 #include "../../third_party/libzoo/src/libzoo/zoo_internal.h"
@@ -8,6 +10,8 @@ int strncmp(const char *left, const char *right, size_t count);
 
 #include "zoo_stat_move_production.inc"
 #include "zoo_stat_mutation_production.inc"
+#include "zoo_stat_add_production.inc"
+#include "oop_damage_production.inc"
 #include "../../third_party/libzoo/src/libzoo/zoo_game_io.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_oop.c"
 #include "../../third_party/libzoo/src/libzoo/zoo_sound.c"
@@ -52,9 +56,18 @@ const zoo_element_def zoo_element_defs[ZOO_MAX_ELEMENT + 1] = {
 	[ZOO_E_SPINNING_GUN] = {.oop_strip_name = "SPINNINGGUN"},
 	[40] = {.oop_strip_name = "PUSHER"},
 	[41] = {.oop_strip_name = "LION"},
-	[42] = {.oop_strip_name = "TIGER"},
+	[42] = {.color = 0x0B, .cycle = 2, .oop_strip_name = "TIGER"},
 	[44] = {.oop_strip_name = "HEAD"},
 	[45] = {.oop_strip_name = "SEGMENT"}
+};
+
+// Mirror zoo_game.c's production default stat record used by StatAdd.
+const zoo_stat zoo_stat_template_default = {
+	0, 0, 0, 0,
+	0, 0, 0, 0,
+	-1, -1,
+	{ 0, 0 },
+	NULL, 0, 0
 };
 
 static zoo_state test_state;
@@ -62,6 +75,7 @@ static zoo_state test_state;
 static int32_t oop_if_outputs[55 * OOP_IF_STATE_FIELDS];
 static int32_t oop_then_outputs[2 * OOP_IF_STATE_FIELDS];
 static int16_t oop_become_die_outputs[2 * 7];
+static int32_t oop_dynamic_become_outputs[22];
 #define OOP_ZAP_RESTORE_SOURCE "#ZAP FOO\r#IDLE\r:FOO\r:FOO\r'FOO\r#RESTORE FOO\r#IDLE\r#END\r"
 static int16_t oop_zap_restore_outputs[2 * (1 + 3 + sizeof(OOP_ZAP_RESTORE_SOURCE) - 1)];
 static int16_t oop_find_boundary_outputs[4 * 3];
@@ -851,6 +865,77 @@ int32_t run_oop_become_die_checks(void) {
 
 uint32_t oop_become_die_output_ptr(void) {
 	return (uint32_t) (uintptr_t) oop_become_die_outputs;
+}
+
+int32_t run_oop_dynamic_become_checks(void) {
+	static char source[] = "#BECOME TIGER\r";
+	static const int32_t expected[22] = {
+		3, ZOO_E_TIGER, 11, 1, 14, 10, 10, 2, 0, 0, 0, 0, 0,
+		-1, -1, 0, 0, 1, ZOO_E_EMPTY, 0, ZOO_BOARD_WIDTH / 2, ZOO_BOARD_HEIGHT / 2
+	};
+	int16_t position = 0;
+	zoo_stat *stat;
+	int32_t *out = oop_dynamic_become_outputs;
+	int i;
+
+	memset(&test_state, 0, sizeof(test_state));
+	test_state.board.stat_count = 1;
+	test_state.board.stats[0].x = ZOO_BOARD_WIDTH / 2;
+	test_state.board.stats[0].y = ZOO_BOARD_HEIGHT / 2;
+	test_state.board.stats[0].cycle = 1;
+	test_state.board.stats[0].under.element = ZOO_E_EMPTY;
+	test_state.board.tiles[ZOO_BOARD_WIDTH / 2][ZOO_BOARD_HEIGHT / 2].element = ZOO_E_PLAYER;
+	test_state.board.tiles[ZOO_BOARD_WIDTH / 2][ZOO_BOARD_HEIGHT / 2].color = 0x1F;
+
+	stat = &test_state.board.stats[1];
+	stat->x = 10;
+	stat->y = 10;
+	stat->cycle = 3;
+	stat->p1 = 77;
+	stat->p2 = 2;
+	stat->follower = -1;
+	stat->leader = -1;
+	stat->under = test_state.board.tiles[10][10];
+	stat->data = source;
+	stat->data_pos = 0;
+	stat->data_len = (int16_t) (sizeof(source) - 1);
+	test_state.board.tiles[10][10].element = ZOO_E_OBJECT;
+	test_state.board.tiles[10][10].color = 0x2A;
+	zoo_sound_state_init(&test_state.sound);
+	zoo_oop_execute(&test_state, 1, &position, "dynamic BECOME probe");
+
+	stat = &test_state.board.stats[1];
+	*out++ = 3;
+	*out++ = test_state.board.tiles[10][10].element;
+	*out++ = test_state.board.tiles[10][10].color;
+	*out++ = test_state.board.stat_count;
+	*out++ = position;
+	*out++ = stat->x;
+	*out++ = stat->y;
+	*out++ = stat->cycle;
+	*out++ = stat->step_x;
+	*out++ = stat->step_y;
+	*out++ = stat->p1;
+	*out++ = stat->p2;
+	*out++ = stat->p3;
+	*out++ = stat->follower;
+	*out++ = stat->leader;
+	*out++ = stat->data_len;
+	*out++ = stat->data_pos;
+	*out++ = stat->data == NULL ? 1 : 0;
+	*out++ = stat->under.element;
+	*out++ = stat->under.color;
+	*out++ = test_state.board.stats[0].x;
+	*out++ = test_state.board.stats[0].y;
+
+	for (i = 0; i < 22; i++) {
+		if (oop_dynamic_become_outputs[i] != expected[i]) return i + 1;
+	}
+	return 0;
+}
+
+uint32_t oop_dynamic_become_output_ptr(void) {
+	return (uint32_t) (uintptr_t) oop_dynamic_become_outputs;
 }
 
 int32_t run_oop_then_separator_checks(void) {
@@ -2890,6 +2975,7 @@ int run_oop_tile_parser_checks(void) {
 	if (run_oop_tile_case("EMPTY", true, ZOO_E_EMPTY, 0, false) != 0) return 1;
 	if (run_oop_tile_case("SOLID", true, ZOO_E_SOLID, 0, false) != 0) return 2;
 	if (run_oop_tile_case("SPINNINGGUN", true, ZOO_E_SPINNING_GUN, 0, false) != 0) return 3;
+	if (run_oop_tile_case("TIGER", true, ZOO_E_TIGER, 0, false) != 0) return 13;
 	if (run_oop_tile_case("blue empty", true, ZOO_E_EMPTY, 9, false) != 0) return 4;
 	if (run_oop_tile_case("GREEN EMPTY", true, ZOO_E_EMPTY, 10, false) != 0) return 5;
 	if (run_oop_tile_case("CYAN EMPTY", true, ZOO_E_EMPTY, 11, false) != 0) return 6;
