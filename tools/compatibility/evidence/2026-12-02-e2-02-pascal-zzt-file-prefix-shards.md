@@ -1,6 +1,6 @@
 # E2-02 consecutive `.ZZT` file-prefix shards
 
-**Status:** supplemental D/DP evidence only; E2-02 remains open at 0/5 acceptance cases. No acceptance IDs were added, no clean-suite credit was claimed, and no integrated-replay credit was claimed.
+**Status:** supplemental D/DP evidence only; E2-02 remains open at 1/6 acceptance cases. No acceptance IDs were added by these shards, no clean-suite credit was claimed, and no integrated-replay credit was claimed. The separately documented BoardClose allocation-failure case E2-02-AC006 is complete.
 
 **Source fixture:** original Pascal `WorldLoad('DEMO', '.ZZT', false)` followed by original `WorldSave('HDWORLD', '.ZZT')`; 26,465 bytes, SHA-256 `b54610b5a52b125fa3083f38f6beec1cf2178655575fc0d60e999e2659253831`. Per-shard engine-source and verification-harness revisions and file hashes are in `serialization_fixture_manifest.json`.
 
@@ -112,11 +112,15 @@ The twenty-fifth consecutive 512 prefixes matched in two fresh DOSBox-X captures
 
 The twenty-sixth consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **6,684,416** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. Source and harness revision: `00de1f855ecb123a5f4efb9c128c98c0d43acea4`.
 
+## Shard 27: prefixes 13312-13823
+
+The twenty-seventh consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **6,946,560** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. Source and harness revision: `cc1fe3660338d85327cd2e111a09df549044dbfe`.
+
 ## Oracle and environment controls
 
 The only oracle source intervention was the existing staged `GAME.PAS` DisplayIOError acknowledgement hook, which lets unattended malformed-file probes return. `WorldLoad`, `WorldUnload`, `BlockRead`, and serialization semantics were compiled from the untouched reconstructed source. The probe seeded the eight `Board.Stats[0]` fields left uninitialized by `BoardCreate` to match the production harness's controlled allocation. Numeric pointers and out-of-record allocator contents are not compared.
 
-Turbo Pascal 5.5 compiler SHA-256: `3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909`; runtime SHA-256: `98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949`. DOSBox-X executable SHA-256: `b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6`. The production WebAssembly harness SHA-256 was `4bd2164a38d1277d8de24efe9b0ba276a73dd1c6dcbc5c31d9ed538351e1f383a` for shards 1-7. It was rebuilt from the shared engine at revision `1ef1f14fb4c8670d88b93d5f56d34ab606f2f156` before shard 8; all subsequent shards recorded here use SHA-256 `dc71d6bc0563509ba66149e3e5d6fed5dedd66c2838333da256593e3804b28a8`. Each per-shard manifest entry records its exact harness hash. The per-run verifier, comparator, probe, reference-source hashes, and session records are captured in the manifest.
+Turbo Pascal 5.5 compiler SHA-256: `3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909`; runtime SHA-256: `98d24b53817139cb83b7f4ed2723de103772af93a43c9e1e9d8d6d01298b6949`. DOSBox-X executable SHA-256: `b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6`. The production WebAssembly harness SHA-256 was `4bd2164a38d1277d8de24efe9b0ba276a73dd1c6dcbc5c31d9ed538351e1f383a` for shards 1-7. It was rebuilt from the shared engine at revision `1ef1f14fb4c8670d88b93d5f56d34ab606f2f156` before shard 8; shards 8-26 used SHA-256 `dc71d6bc0563509ba66149e3e5d6fed5dedd66c2838333da256593e3804b28a8`. Shard 27 used the rebuilt serializer harness with SHA-256 `970ecc6bbda9ac920e45883cedb5ab0a37955653af1ac26974d6c208ae491c4b`. Each per-shard manifest entry records its exact harness hash. The per-run verifier, comparator, probe, reference-source hashes, and session records are captured in the manifest.
 
 ## Reproduction
 
@@ -129,4 +133,4 @@ python tools\compatibility\generate_progress.py
 
 ## Remaining work
 
-The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first twenty-six shards verify **13,312/26,465**; **13,153** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
+The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first twenty-seven shards verify **13,824/26,465**; **12,641** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
