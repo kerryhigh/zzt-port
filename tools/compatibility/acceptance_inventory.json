@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-5",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-6",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -869,7 +869,7 @@
       "blocker": "E2-02",
       "kind": "acceptance_requirement",
       "requirement": "At the WorldSave to BoardClose serialization allocation boundary, two fresh direct Pascal sessions must halt with runtime error 203 before rewriting the destination; two production allocator-injection runs must exercise the actual zoo_world_save path, write zero bytes, and establish a nonrecoverable shared-engine outcome that prevents further save or gameplay calls. Compare only state observable before Pascal halts; do not require DOS segment:offset or host pointer equality.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:188",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:196",
       "status": "complete",
       "evidence_class": "D+S+P",
       "source_location": [
@@ -911,7 +911,7 @@
       "blocker": "E2-02",
       "kind": "acceptance_requirement",
       "requirement": "For a serialized .BRD stat with DataLen=-statIndex and a zero Data pointer word, original BoardOpen preserves the stat's nil Data and negative DataLen self-assignment. Two fresh direct Pascal sessions must repeat byte-identical captures; production must match the full signed DataLen, nilness, coordinates, and alias relations; production .BRD import must preserve the controlled state. Controlled nonzero self-pointer identity is covered by AC008; unknown allocator history and out-of-range offsets retain their separate guards.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:191",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:190",
       "status": "complete",
       "evidence_class": "D+DP+P",
       "source_location": [
@@ -982,11 +982,51 @@
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-nonnil-alias.md"
     },
     {
+      "id": "E2-02-AC009",
+      "blocker": "E2-02",
+      "kind": "acceptance_requirement",
+      "requirement": "For a source-produced .BRD with stat 1 DataLen=-2, stat 2 DataLen=0, and a nonzero target pointer word emitted from a controlled live GetMem allocation, original BoardOpen preserves the nonnil zero-length forward alias identity. Two fresh compiled-Pascal sessions must repeat the normalized board and state; exclude only the four numeric DOS pointer bytes from equality and independently require each raw pointer word to be nonzero. Production zoo_board_open and shared .BRD editor import must match all defined state fields and alias topology with controlled opaque identities, without interpreting or dereferencing the DOS word. Preserve rejection of unrelated preexisting nonnil forward targets, heap-cleared/unknown histories, and out-of-range aliases.",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:193",
+      "status": "complete",
+      "evidence_class": "D+DP+P",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardClose:152-214",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen:216-268",
+        "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::TStat"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_board_read_internal",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_restore_zero_pointer",
+        "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_parse"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/FWDNNIL.PAS",
+        "tools/pascal-compat/compare-forward-nonnil-alias.js",
+        "tools/serializer-compat/world_roundtrip.c::run_forward_nonnull_alias",
+        "tools/serializer-compat/world_roundtrip.c::run_editor_brd_forward_nonnull_alias",
+        "tools/serializer-compat/world_roundtrip.c::run_forward_alias_safety",
+        "tools/pascal-compat/verify.ps1::-ForwardNonNullAliasOnly",
+        "tools/serializer-compat/verify.ps1"
+      ],
+      "oracle_output": [
+        "tools/pascal-compat/oracle-outputs/FWDNNIL.BRD (four DOS pointer bytes normalized to zero)",
+        "tools/pascal-compat/oracle-outputs/FWDNNIL.OUT"
+      ],
+      "verification_result": "Complete D/DP/P for this finite case: two fresh Turbo Pascal 5.5/DOSBox-X sessions repeated the direct output and all deterministic .BRD bytes after excluding only the nonzero four-byte DOS allocation address. Each production BoardOpen comparison matched 18/18 normalized fields and each shared .BRD editor import comparison matched 17/17 fields. The complete serializer suite passed, including rejection guards for unrelated nonnil/heap-cleared forward targets and out-of-range aliases. This case adds no E2-10 or E2-11 credit; E2-02 remains partial.",
+      "required_evidence_classes": [
+        "D",
+        "DP",
+        "P"
+      ],
+      "addition_basis": "A direct Pascal BoardOpen probe accepted stat 1 DataLen=-2 using stat 2's controlled live zero-length pointer, while production returned a nil alias. This is a material mismatch within the existing E2-02 serialized-alias scope, so one finite case was added.",
+      "evidence": "tools/compatibility/evidence/2026-12-08-e2-02-forward-nonnil-alias.md"
+    },
+    {
       "id": "E2-03-AC001",
       "blocker": "E2-03",
       "kind": "acceptance_requirement",
       "requirement": "Compare direct Pascal and production transitions for initial world load, title-to-play, board entry/change, passages, death, restore, pause/resume, save/return, quit/abort, malformed-load failure, and retry. Include both successful and refused/blocked transitions.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:165",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:202",
       "status": "partial",
       "evidence_class": "D+DP+P",
       "production_implementation": [
@@ -1462,7 +1502,7 @@
       "blocker": "E2-04",
       "kind": "acceptance_requirement",
       "requirement": "Preserve and compare RNG call order, signed wrap, sound bytes/priority, tile element/color, stat order/fields, under-tile, deltas, messages/flags, and draw writes for each callback case.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:170",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:315",
       "status": "partial",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -2460,7 +2500,7 @@
       "blocker": "E2-04",
       "kind": "acceptance_requirement",
       "requirement": "Require combined interaction coverage from E2-10; isolated callback coverage alone cannot close this blocker.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:208",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:217",
       "status": "complete",
       "evidence_class": "DP+I",
       "production_implementation": [
@@ -2542,7 +2582,7 @@
       "blocker": "E2-05",
       "kind": "acceptance_requirement",
       "requirement": "Enumerate every command token, alias, conditional operator, direction/tile token, and parser error path from `OOP.PAS`; tests must fail if source dispatch inventory changes without new oracle rows.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:176",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:247",
       "status": "complete",
       "evidence_class": "S+D+DP",
       "production_implementation": [
@@ -2588,7 +2628,7 @@
       "blocker": "E2-05",
       "kind": "acceptance_requirement",
       "requirement": "Directly compare each command/alias's consumed bytes/cursor, `DataPos`, stats, tiles, flags, counters, messages, RNG/sounds, and control-flow result. Include empty/long line, CR/LF/NUL/high-byte, case, numeric boundaries/overflow, malformed values, same-line trailing text, missing/duplicate labels, lock states, and bounded termination/recursion cases actually defined by the Pascal program.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:177",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:248",
       "status": "partial",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -2871,7 +2911,7 @@
       "blocker": "E2-05",
       "kind": "acceptance_requirement",
       "requirement": "Retain existing direct parser counts and edge tests; add missing command branches, not redundant copies of passing probes.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:178",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:249",
       "status": "complete",
       "evidence_class": "S+D+DP",
       "production_implementation": [
@@ -2940,7 +2980,7 @@
       "blocker": "E2-05",
       "kind": "acceptance_requirement",
       "requirement": "Run scripts with multiple interacting objects and real cycles in E2-10.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:179",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:250",
       "status": "complete",
       "evidence_class": "D+DP+I",
       "production_implementation": [
@@ -2980,7 +3020,7 @@
       "blocker": "E2-05",
       "kind": "acceptance_requirement",
       "requirement": "100% of the source command/alias dispatch inventory has direct Pascal coverage and a production comparison; all source-defined error/edge paths are represented; no unclassified command remains.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:236",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:262",
       "status": "complete",
       "evidence_class": "S+D+DP",
       "production_implementation": [
@@ -3024,7 +3064,7 @@
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
       "requirement": "Compare `AddStat`, `RemoveStat`, `MoveStat`, board preparation, board cleanup, and all `#BIND` selectors under controlled source-faithful startup allocation and free histories.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:184",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:286",
       "status": "partial",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -4068,7 +4108,7 @@
       "id": "E2-06-AC002",
       "blocker": "E2-06",
       "kind": "acceptance_requirement",
-      "requirement": "Include allocation request sizes 0, 1, 26–70, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
+      "requirement": "Include allocation request sizes 0, 1, 26\u201370, 255, and every observed script/text-window allocation boundary; exercise single and adjacent frees, multiple free blocks, first-fit/reuse order, repeated binds, self/cross-object aliases, source/recipient removal, and board change/unload.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:185",
       "status": "partial",
       "evidence_class": "D+DP",
@@ -6664,8 +6704,8 @@
       "id": "E2-07-AC001",
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
-      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0–255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:206",
+      "requirement": "For the engine's normalized input queue, directly compare empty, one-byte, every buffer-length boundary 0\u2013255, wrap/shift, repeated identical keys, and mixed-byte sequences including extended-key and CP437 bytes. Assert consumed-byte order and exact residual buffer.",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:83",
       "status": "complete",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -6695,7 +6735,7 @@
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
       "requirement": "Exercise all input-to-engine actions that are part of the shared core, including fire/shoot tap, direction, pause, menu decision, and reset after death; exclude keyboard layout, Android touch, Win32 messages, and host key-repeat timing.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:207",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:84",
       "status": "complete",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -6787,7 +6827,7 @@
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
       "requirement": "Inventory every Pascal `Random` call site. Compare the PRNG primitive over a fixed documented seed vector including zero, wrap/high-bit and existing gameplay seeds; compare every call site's `Random(n)` range, call order, resulting RNG state, and gameplay decision against direct Pascal probes with identical initial seed.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:208",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:306",
       "status": "complete",
       "evidence_class": "D+DP+I+S",
       "production_implementation": [
@@ -7329,7 +7369,7 @@
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
       "requirement": "Exercise existing tick speed/clock cases plus any unresolved timer callers surfaced by the call-site inventory. Use injected BIOS time and logical ticks.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:209",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:307",
       "status": "complete",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -7416,7 +7456,7 @@
       "blocker": "E2-07",
       "kind": "acceptance_requirement",
       "requirement": "100% input mutation paths and RNG call sites accounted, exact queue/residual bytes and seeded random decisions match, and no OS event timing is used as a substitute for logical semantics.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:81,210",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:308",
       "status": "complete",
       "evidence_class": "D+S+DP",
       "production_implementation": [
@@ -7494,7 +7534,7 @@
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
       "requirement": "Add a platform-neutral capture of engine-emitted virtual cells/events at Pascal `VideoWriteText`/game draw boundaries. Do not capture window-client pixels or a platform raster.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:217",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:313",
       "status": "complete",
       "evidence_class": "D+S+DP",
       "production_implementation": [
@@ -7519,8 +7559,8 @@
       "id": "E2-08-AC002",
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
-      "requirement": "Cover the 80×25 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:218",
+      "requirement": "Cover the 80\u00d725 logical cell coordinate/attribute range wherever shared engine code writes it; compare CP437 character byte, foreground/background/blink bits, write order, and restored underlying cells for gameplay draw, `DrawPlayerSurroundings`, message rows, Scroll/text-window title/body, label jump, append, and close/restore.",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:115",
       "status": "partial",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -8907,7 +8947,7 @@
       "blocker": "E2-08",
       "kind": "acceptance_requirement",
       "requirement": "Check the element-4 Player callback difference against resulting logical cell writes; the metadata waiver alone is insufficient.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:E2-08 Player callback item",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:322",
       "status": "complete",
       "evidence_class": "D+DP",
       "production_implementation": [
@@ -8949,7 +8989,7 @@
       "blocker": "E2-09",
       "kind": "acceptance_requirement",
       "requirement": "Inventory all state/file operations in `EDITOR.PAS`, excluding menu drawing, prompts, physical key handling, and editor cursor presentation. Cover board create/append/select/delete, board properties, tile/place/fill, object/stat add/remove, copy/paste/script aliasing, `.BRD` import/export, and save/dirty-state effects where present in the reconstructed source.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:208",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:132",
       "status": "partial",
       "evidence_class": "S+D+DP+P",
       "production_implementation": [
@@ -9042,7 +9082,7 @@
       "blocker": "E2-09",
       "kind": "acceptance_requirement",
       "requirement": "Compare each operation's board/world state and bytes against direct Pascal. Retain the existing four fill maps and placement/copy probes; add only uncovered mutation branches and malformed/limit cases.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:310",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:329",
       "status": "partial",
       "evidence_class": "D+DP+P+S",
       "production_implementation": [
@@ -9356,7 +9396,7 @@
       "blocker": "E2-09",
       "kind": "acceptance_requirement",
       "requirement": "Ensure the implementation exercised is the platform-neutral production implementation from E2-01, not an Android-specific helper extracted into a test harness.",
-      "checklist_location": "ENGINE_2.0_CHECKLIST.md:211",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:352",
       "status": "complete",
       "evidence_class": "D+DP+P+S",
       "production_implementation": [
@@ -9683,7 +9723,7 @@
       "id": "E2-10-AC004",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "Compare world and board fields, all 60×25 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
+      "requirement": "Compare world and board fields, all 60\u00d725 playable cells plus every source-defined border/sentinel cell, stats and order, script bytes/cursors/aliases, flags/counters/timers/RNG state, ordered effective logical cell changes (with identical-value repeats separately counted under the explicit cadence rule), sound event queue, return/error result, and generated file bytes. Apply only the explicit nondeterminism rules above.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:228",
       "status": "complete",
       "evidence_class": "DP",
@@ -9733,7 +9773,7 @@
       "id": "E2-10-AC005",
       "blocker": "E2-10",
       "kind": "acceptance_requirement",
-      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as “visual only” when engine state/events differ.",
+      "requirement": "all 10 fixtures finish deterministically under their tapes with zero unexplained per-checkpoint differences. Any mismatch is triaged as a compatibility defect or an explicitly justified environment-dependent case; it cannot be waived as \u201cvisual only\u201d when engine state/events differ.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:229",
       "status": "complete",
       "evidence_class": "I",
@@ -18669,7 +18709,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves tick/health/tile canaries unchanged immediately after tick; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_tick"
         ],
@@ -18707,7 +18747,7 @@
           "tools/pascal-compat/verify.ps1::DefaultCallbacksOnly",
           "tools/compatibility/evidence/2026-11-29-e2-04-default-element-callbacks.md"
         ],
-        "verification_result": "Direct D/DP invocation through Empty’s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
+        "verification_result": "Direct D/DP invocation through Empty\u2019s callback table leaves both deltas and tick/health/tile canaries unchanged immediately after touch; all 13 callback-boundary fields match.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_default_touch"
         ],
@@ -61915,7 +61955,7 @@
     ]
   },
   "summary": {
-    "acceptance_cases": 57,
+    "acceptance_cases": 58,
     "routines": 223,
     "element_callbacks": 58,
     "branch_sites": 991,
@@ -61935,7 +61975,7 @@
     "oop_bind_selectors": 3,
     "oop_parser_error_paths": 9
   },
-  "change_policy": "Frozen finite acceptance scope. Corrections 1 and 3 correct source inventory accounting/locations without changing acceptance IDs. Correction 2 adds E2-02-AC006 after direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Correction 4 adds only E2-02-AC007 after a direct Pascal differential established a material controlled nil self-alias discrepancy in .BRD BoardOpen. Future mandatory additions remain limited to newly demonstrated material compatibility defects. Correction 5 adds only E2-02-AC008 after direct Pascal/production evidence demonstrated a controlled nonnil self-alias mismatch; future mandatory additions remain limited to newly demonstrated material compatibility defects.",
+  "change_policy": "Frozen finite acceptance scope. Corrections 1 and 3 correct source inventory accounting/locations without changing acceptance IDs. Correction 2 adds E2-02-AC006 after direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Correction 4 adds only E2-02-AC007 after a direct Pascal differential established a material controlled nil self-alias discrepancy in .BRD BoardOpen. Future mandatory additions remain limited to newly demonstrated material compatibility defects. Correction 5 adds only E2-02-AC008 after direct Pascal/production evidence demonstrated a controlled nonnil self-alias mismatch; future mandatory additions remain limited to newly demonstrated material compatibility defects. Correction 6 adds only E2-02-AC009 after a direct Pascal differential established a controlled nonnil forward-alias mismatch in .BRD BoardOpen; future mandatory additions remain limited to newly demonstrated material compatibility defects.",
   "source_inventory_correction": {
     "revision": "engine-2.0-initial-freeze-correction-1",
     "date": "2026-11-30",
@@ -61988,5 +62028,17 @@
     "case_count_before": 56,
     "case_count_after": 57,
     "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-nonnil-alias.md"
+  },
+  "acceptance_inventory_correction_4": {
+    "revision": "engine-2.0-initial-freeze-correction-6",
+    "previous_revision": "engine-2.0-initial-freeze-correction-5",
+    "date": "2026-12-08",
+    "reason": "Two fresh direct-Pascal captures and production BoardOpen/.BRD import comparisons established a controlled nonnil zero-length forward-alias mismatch within existing E2-02 serialization scope. One finite case was added; no subsystem or feature scope changed.",
+    "added_case_ids": [
+      "E2-02-AC009"
+    ],
+    "case_count_before": 57,
+    "case_count_after": 58,
+    "evidence": "tools/compatibility/evidence/2026-12-08-e2-02-forward-nonnil-alias.md"
   }
 }
