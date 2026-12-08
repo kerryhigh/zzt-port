@@ -10,9 +10,11 @@ Engine 2.0 covers shared world and board state, gameplay timing, element and obj
 
 ## Current status
 
-Engine 2.0 is still in progress. The frozen acceptance inventory contains 55 cases; E2-07 and E2-10 are the only closed blockers (2 of 11). See [COMPATIBILITY_PROGRESS.md](COMPATIBILITY_PROGRESS.md) for the generated blocker totals, evidence counts, known mismatches, and pending work.
+Engine 2.0 is still in progress. The frozen inventory has 58 acceptance cases: 26 complete, 22 partial, 10 pending, and none failing. E2-07 and E2-10 are the only closed blockers (2 of 11). E2-02 remains partial after the focused AC009 fix for a controlled nonnil forward `.BRD` script alias. The [generated progress report](COMPATIBILITY_PROGRESS.md) has current blocker counts, evidence classes, known differences, and remaining work.
 
-The latest completed full Turbo Pascal 5.5/DOSBox-X regression passed on 2026-12-07 in reused staging: 183 direct Pascal sessions, the configured Pascal-to-production comparisons, and all ten integrated fixtures (238 checkpoints and 824,821 state fields). A later focused probe found and verified a fix for a non-nil zero-length script-pointer mismatch; that fix was not covered by the completed full run. The latest clean run passed on 2026-12-04; neither run satisfies the final E2-11 release gate. A passing suite is evidence, not a claim of complete compatibility.
+The latest full Turbo Pascal 5.5/DOSBox-X compatibility run, on 2026-12-08 at source `41d1afed344bc18a43d9c5fe084ab2f11b729c17`, passed 190 direct Pascal sessions (78 standard probes and 112 standalone/fixture sessions), 94/94 configured differential routes, and 96/96 actual comparison executions. All ten integrated gameplay fixtures passed: 238 checkpoints, 824,821 state fields, 169 logical cycles, and 587,560 per-cycle fields; there were zero unexplained comparable mismatches. The run reused staging, so it does not meet E2-11's fresh-staging release gate.
+
+The AC009 direct differential passes in two fresh Pascal sessions: production BoardOpen matches 18/18 fields and shared `.BRD` editor import matches 17/17 fields per capture. The focused serializer suite passes. The Windows x64 build and CTest pass 3/3; Android debug and androidTest builds pass for arm64-v8a and x86_64. No Android device or emulator smoke was run. The supplemental `.ZZT` strict-prefix matrix now verifies 15,360/26,465 prefixes; 11,105 remain, and this matrix adds no acceptance-case or blocker-closure credit.
 
 Android retains its portrait 60×25 playfield; Windows presents the DOS 80×25 grid. Both frontends use the shared engine. Device testing remains pending where noted by the platform checklists and is outside the Engine 2.0 compatibility gate.
 
