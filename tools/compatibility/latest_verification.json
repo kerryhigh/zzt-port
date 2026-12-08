@@ -26556,6 +26556,75 @@
         "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-instruction-cap.md",
         "published_revision": "10a254cb930a90a6faabffdc745d036105316dbb",
         "published_source_tree_sha": "f52eabe8f079435a0faff4b8bffe9bebef577ee7"
+      },
+      {
+        "id": "2026-12-08-e2-05-oop-flow-locked-self-send",
+        "date": "2026-12-08",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "related_acceptance_cases": [
+          "E2-05-AC002"
+        ],
+        "routine": "OopExecute #LOCK then positive self-label #SEND under the instruction cap (OOP.PAS:508,823)",
+        "source_revision": "7367582163989a82c19e87f39862790f31555953",
+        "source_tree_sha": "24ef9b59360a6426e153119a0e617d6f6eb342e2",
+        "production_engine_revision": "41d1afed344bc18a43d9c5fe084ab2f11b729c17",
+        "worktree_changes_included_in_checkpoint": false,
+        "published_source_commit": "61d7f9ffc8665ac002f1ca47bfa5847c56036c04",
+        "published_source_tree_sha": "24ef9b59360a6426e153119a0e617d6f6eb342e2",
+        "published_revision": "61d7f9ffc8665ac002f1ca47bfa5847c56036c04",
+        "evidence_class": "D+DP+P",
+        "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+        "acceptance_case_status": "partial",
+        "cases_matched": 15,
+        "cases_total": 15,
+        "fields_matched": 405,
+        "fields_total": 405,
+        "fields_matched_per_run": 405,
+        "fields_total_per_run": 405,
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_differential_comparisons": 2,
+        "differential_comparisons_passed": 2,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "oracle_output": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-locked-self-send.out",
+        "oracle_output_sha256": "7b85012dcf9b6a3a052ca999026b1ce1b8adc276d5903495d6640a5f2427d90a",
+        "unlocked_loop_score_after_each_execution": [
+          17,
+          33
+        ],
+        "locked_loop_p2_after_each_execution": [
+          1,
+          1
+        ],
+        "locked_loop_score_after_each_execution": [
+          16,
+          33
+        ],
+        "locked_loop_data_pos_after_each_execution": [
+          5,
+          26
+        ],
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "pascal_oop_source_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "production_wasm_sha256": "2644DE629940E2ED04C4531AB5BC58EC189D2D76ECADEB453F7CF51B17C35928",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "oracle_intervention": "Deterministic fixture setup and display suppression only. Production reset initializes the no-op sidebar callback used by OOP #GIVE. Preserved Pascal gameplay source was untouched.",
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "acceptance_case_closure_credit": 0,
+        "blocker_closure_credit": 0,
+        "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-locked-self-send.md"
       }
     ],
     "e2_09_editor_set_copy": {
@@ -28202,6 +28271,22 @@
         "integrated_fixture_credit": 0,
         "blocker_closure_credit": 0,
         "published_source_commit": "10a254cb930a90a6faabffdc745d036105316dbb"
+      },
+      {
+        "id": "2026-12-08-e2-05-oop-flow-locked-self-send",
+        "date": "2026-12-08",
+        "summary": "Supplemental E2-05 AC002 locked self-label #SEND passed twice: 15/15 cases, 405/405 fields per run, 2/2 runtime suites; lock state P2=1 persists and AC002 remains partial.",
+        "source_revision": "7367582163989a82c19e87f39862790f31555953",
+        "published_source_commit": "61d7f9ffc8665ac002f1ca47bfa5847c56036c04",
+        "acceptance_case_ids": [
+          "E2-05-AC002"
+        ],
+        "evidence_class": "D+DP+P",
+        "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-locked-self-send.md",
+        "acceptance_inventory_changes": "No acceptance case added or closed; frozen scope unchanged.",
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": 0,
+        "blocker_closure_credit": 0
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -34114,27 +34199,30 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-08-e2-05-oop-flow-instruction-cap",
+      "id": "2026-12-08-e2-05-oop-flow-locked-self-send",
       "date": "2026-12-08",
       "blocker": "E2-05",
       "acceptance_case": "E2-05-AC002",
       "related_acceptance_cases": [
         "E2-05-AC002"
       ],
-      "routine": "OopExecute bounded self-label #SEND loop (OOP.PAS:823)",
-      "source_revision": "a268359ad5d47fe3df2d708a68e29fec556a5415",
-      "source_tree_sha": "f52eabe8f079435a0faff4b8bffe9bebef577ee7",
+      "routine": "OopExecute #LOCK then positive self-label #SEND under the instruction cap (OOP.PAS:508,823)",
+      "source_revision": "7367582163989a82c19e87f39862790f31555953",
+      "source_tree_sha": "24ef9b59360a6426e153119a0e617d6f6eb342e2",
       "production_engine_revision": "41d1afed344bc18a43d9c5fe084ab2f11b729c17",
       "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "61d7f9ffc8665ac002f1ca47bfa5847c56036c04",
+      "published_source_tree_sha": "24ef9b59360a6426e153119a0e617d6f6eb342e2",
+      "published_revision": "61d7f9ffc8665ac002f1ca47bfa5847c56036c04",
       "evidence_class": "D+DP+P",
       "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
       "acceptance_case_status": "partial",
-      "cases_matched": 13,
-      "cases_total": 13,
-      "fields_matched": 351,
-      "fields_total": 351,
-      "fields_matched_per_run": 351,
-      "fields_total_per_run": 351,
+      "cases_matched": 15,
+      "cases_total": 15,
+      "fields_matched": 405,
+      "fields_total": 405,
+      "fields_matched_per_run": 405,
+      "fields_total_per_run": 405,
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_differential_comparisons": 2,
@@ -34143,16 +34231,23 @@
       "runtime_suite_runs_passed": 2,
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
-      "oracle_output": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-instruction-cap.out",
-      "oracle_output_sha256": "b3536d8b269fab955f02e0bce01bb1ce146c3eaebc0cc8677b19d2fc63f984d9",
-      "bounded_self_label_commands_per_execution": 33,
-      "bounded_self_label_score_after_each_execution": [
+      "oracle_output": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-locked-self-send.out",
+      "oracle_output_sha256": "7b85012dcf9b6a3a052ca999026b1ce1b8adc276d5903495d6640a5f2427d90a",
+      "unlocked_loop_score_after_each_execution": [
         17,
         33
       ],
-      "bounded_self_label_data_pos_after_each_execution": [
-        21,
-        0
+      "locked_loop_p2_after_each_execution": [
+        1,
+        1
+      ],
+      "locked_loop_score_after_each_execution": [
+        16,
+        33
+      ],
+      "locked_loop_data_pos_after_each_execution": [
+        5,
+        26
       ],
       "toolchain": {
         "turbo_pascal": "Borland Turbo Pascal 5.5",
@@ -34163,16 +34258,14 @@
         "python": "3.13.7"
       },
       "pascal_oop_source_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
-      "production_wasm_sha256": "46D2DEBFB4A8C4C5B1980675267B461073099EC78BF7F8AE8E1CE0EEAE84F913",
+      "production_wasm_sha256": "2644DE629940E2ED04C4531AB5BC58EC189D2D76ECADEB453F7CF51B17C35928",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "oracle_intervention": "Deterministic fixture setup and display suppression only. Production reset initializes the no-op sidebar callback used by OOP #GIVE. Preserved Pascal gameplay source was untouched.",
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
       "acceptance_case_closure_credit": 0,
       "blocker_closure_credit": 0,
-      "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-instruction-cap.md",
-      "published_source_commit": "10a254cb930a90a6faabffdc745d036105316dbb",
-      "published_source_tree_sha": "f52eabe8f079435a0faff4b8bffe9bebef577ee7"
+      "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-locked-self-send.md"
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",

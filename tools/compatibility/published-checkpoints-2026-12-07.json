@@ -227,6 +227,24 @@
       "remote_parent": "4db025ba38e762bf3b2a95f1f006d941ba5ea82c",
       "subject": "test(E2-05): cover OOP self-label instruction cap",
       "verification": "The connected GitHub integration verified all six uploaded blob SHAs, the exact local tree and mapped parent, advanced main without force, and independently fetched the pinned 13-row Pascal oracle and evidence."
+    },
+    {
+      "local": "43db1755dd857e1ff8357cb7c8671c0069a2a9e0",
+      "remote": "e4042cede042450ab98181526752a07a169c70b4",
+      "tree": "39ffc0cc5aebfe756a67b133f676aa1d52eb6867",
+      "local_parent": "a268359ad5d47fe3df2d708a68e29fec556a5415",
+      "remote_parent": "10a254cb930a90a6faabffdc745d036105316dbb",
+      "subject": "docs(E2-05): record OOP instruction cap evidence",
+      "verification": "The connected GitHub integration verified the exact local tree and mapped parent, advanced main without force, and fetched the generated compatibility progress report."
+    },
+    {
+      "local": "7367582163989a82c19e87f39862790f31555953",
+      "remote": "61d7f9ffc8665ac002f1ca47bfa5847c56036c04",
+      "tree": "24ef9b59360a6426e153119a0e617d6f6eb342e2",
+      "local_parent": "43db1755dd857e1ff8357cb7c8671c0069a2a9e0",
+      "remote_parent": "e4042cede042450ab98181526752a07a169c70b4",
+      "subject": "test(E2-05): verify locked self-label loop",
+      "verification": "The connected GitHub integration verified all six uploaded blob SHAs, the exact local tree and mapped parent, advanced main without force, and fetched the new direct-Pascal output and evidence."
     }
   ]
 }
