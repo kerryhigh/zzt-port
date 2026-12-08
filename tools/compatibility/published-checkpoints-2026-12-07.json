@@ -110,6 +110,15 @@
       "remote_parent": "39e8ab95487a5dd071bedb525c480d800bb4492c",
       "subject": "fix(E2-02): preserve controlled nil self aliases",
       "verification": "GitHub integration confirmed main at the new connector commit; tree exactly matches local, parent maps to prior published checkpoint, and main advanced without force."
+    },
+    {
+      "local": "b6db4378d0002a9347bd0de7895fa06d31a66e06",
+      "remote": "c7182dceee12ef8a764f76f5bd40b633e8b5dc3d",
+      "tree": "9bdadc2c494dcea8010ccc8fd6b16663ae88fccb",
+      "local_parent": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
+      "remote_parent": "a7a9bd6544845319429df6c41314f38bc0d27faa",
+      "subject": "docs(E2-02): record AC007 and regression results",
+      "verification": "GitHub integration confirmed the public progress report and SELZERO probe are accessible; exact commit tree and expected parent verified on main."
     }
   ]
 }
