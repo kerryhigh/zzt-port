@@ -308,6 +308,9 @@ typedef struct {
 	// Runtime-only token for a non-nil DOS pointer whose data length is zero.
 	// It represents identity only and is never owned or dereferenced.
 	bool data_is_opaque;
+	// A board heap reset discarded the pointer and length of a prior stat.
+	// Null fields must not then be mistaken for a known nil Pascal pointer.
+	bool data_cleared_by_heap_reset;
 } zoo_stat;
 
 typedef struct {

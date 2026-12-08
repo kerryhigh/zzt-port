@@ -59,7 +59,7 @@ function parseBoard(bytes, start) {
     run_world_load_missing_trailing_open, run_board_roundtrip, run_zero_count_rle, run_final_rle_overrun, run_board_rle_writer_boundary,
     run_editor_brd_roundtrip, run_editor_brd_record_roundtrip, run_editor_brd_zero_count_rle,
     run_editor_brd_reject_truncated, run_shared_stat_data_alias, run_editor_append_worldsave,
-    run_editor_save_gate_worldsave } = instance.exports;
+    run_editor_save_gate_worldsave, run_forward_alias_safety } = instance.exports;
   function roundTrip(input, expected, label, log = true) {
     new Uint8Array(memory.buffer, input_ptr(), input.length).set(input);
     const rc = run_roundtrip(input.length);
@@ -621,4 +621,9 @@ function parseBoard(bytes, start) {
     throw new Error(`Shared stat-data alias bytes differ from Pascal: ${aliasBoard.stats.map(stat => stat.dataLen).join(',')}`);
   }
   console.log('Shared stat data: later OOP records serialize DataLen=-1, then reload to the earlier stat’s identical pointer and payload');
+  const forwardAliasFixture = fs.readFileSync(path.join(__dirname, '..', 'pascal-compat', 'oracle-outputs', 'FWDZERO.BRD'));
+  new Uint8Array(memory.buffer, input_ptr(), forwardAliasFixture.length).set(forwardAliasFixture);
+  const forwardAliasSafety = run_forward_alias_safety(forwardAliasFixture.length);
+  if (forwardAliasSafety !== 0) throw new Error(`Forward alias production safety checks returned ${forwardAliasSafety}`);
+  console.log('Forward nil alias: real BoardOpen and .BRD import accept the seeded nil target; direct heap-reset, BoardClose/Open, non-nil, self, and out-of-range states remain guarded');
 })().catch(error => { console.error(error); process.exitCode = 99; });

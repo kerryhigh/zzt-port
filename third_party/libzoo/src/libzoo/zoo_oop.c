@@ -1105,6 +1105,7 @@ ReadCommand:
 						stat->data_in_heap = state->board.stats[bind_stat_id].data_in_heap;
 						stat->data_heap_offset = state->board.stats[bind_stat_id].data_heap_offset;
 						stat->data_is_opaque = state->board.stats[bind_stat_id].data_is_opaque;
+						stat->data_cleared_by_heap_reset = state->board.stats[bind_stat_id].data_cleared_by_heap_reset;
 #ifdef ZOO_USE_LABEL_CACHE
 						stat->label_cache = state->board.stats[bind_stat_id].label_cache;
 						stat->label_cache_size = state->board.stats[bind_stat_id].label_cache_size;

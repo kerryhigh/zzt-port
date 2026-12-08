@@ -166,7 +166,11 @@ int zoo_editor_brd_parse(const uint8_t *bytes, size_t length, zoo_board *board) 
             if (!editor_brd_read(&reader, stat->data, (size_t) stat->data_len)) return ZOO_ERROR_INVAL;
         } else if (stat->data_len < 0) {
             int reference = -((int) stat->data_len);
-            if (reference >= i || reference < 0) return ZOO_ERROR_INVAL;
+            if (reference <= 0 || reference > stat_count || reference == i) return ZOO_ERROR_INVAL;
+            if (reference > i &&
+                    (board->stats[reference].data_len != 0 || board->stats[reference].data != NULL ||
+                     board->stats[reference].data_cleared_by_heap_reset))
+                return ZOO_ERROR_INVAL;
             zoo_io_resolve_stat_alias(stat, &board->stats[reference], true);
         } else {
             zoo_io_restore_zero_pointer(board, i);

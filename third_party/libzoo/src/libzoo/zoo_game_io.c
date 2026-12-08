@@ -449,8 +449,13 @@ void zoo_io_resolve_stat_alias(zoo_stat *stat, const zoo_stat *source, bool exte
 	stat->data_in_heap = source->data_in_heap;
 	stat->data_heap_offset = source->data_heap_offset;
 	stat->data_is_opaque = source->data_is_opaque;
-	if (external && source->data_len == 0)
-		memcpy(stat->io_data_pointer, source->io_data_pointer, sizeof(stat->io_data_pointer));
+	stat->data_cleared_by_heap_reset = source->data_cleared_by_heap_reset;
+	if (external && source->data_len == 0) {
+		if (source->data == NULL)
+			memset(stat->io_data_pointer, 0, sizeof(stat->io_data_pointer));
+		else
+			memcpy(stat->io_data_pointer, source->io_data_pointer, sizeof(stat->io_data_pointer));
+	}
 }
 
 int zoo_io_board_write(zoo_io_handle *h, zoo_board *board) {
@@ -576,10 +581,14 @@ static int zoo_io_board_read_internal(zoo_io_handle *h, zoo_board *board, bool e
 			int source_stat_id = -(int) stat->data_len;
 			zoo_stat *source_stat;
 
-			if (source_stat_id <= 0 || source_stat_id >= ix)
+			if (source_stat_id <= 0 || source_stat_id > board->stat_count || source_stat_id == ix)
 				return ZOO_ERROR_INVAL;
 
 			source_stat = &board->stats[source_stat_id];
+			if (source_stat_id > ix &&
+					(source_stat->data_len != 0 || source_stat->data != NULL ||
+					 source_stat->data_cleared_by_heap_reset))
+				return ZOO_ERROR_INVAL;
 			// BoardOpen also resolves a backward reference to an empty script:
 			// its length and pointer are copied just like a nonempty script.
 			if (source_stat->data_len < 0 ||
@@ -652,6 +661,7 @@ static int zoo_board_close_internal(zoo_state *state, bool external) {
 			state->board.stats[ix].data_in_heap = false;
 			state->board.stats[ix].data_heap_offset = 0;
 			state->board.stats[ix].data_is_opaque = true;
+			state->board.stats[ix].data_cleared_by_heap_reset = false;
 		}
 	}
 

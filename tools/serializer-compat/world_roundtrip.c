@@ -90,6 +90,132 @@ int run_negative_zero_alias(uint32_t input_len) {
     return 0;
 }
 
+static int use_forward_zero_fixture(zoo_state *target, const uint8_t *fixture, uint32_t input_len) {
+    uint16_t board_len;
+    if (input_len < 2 || input_len > FIXTURE_CAP) return -90;
+    board_len = (uint16_t) (fixture[0] | (fixture[1] << 8));
+    if ((uint32_t) board_len + 2 != input_len) return -91;
+    memset(target, 0, sizeof(*target));
+    target->world.board_data[0] = (uint8_t *) (fixture + 2);
+    target->world.board_len[0] = board_len;
+    target->world.board_external[0] = true;
+    return 0;
+}
+
+static int forward_zero_stat_data_length_offset(const uint8_t *fixture, uint32_t input_len,
+        int target_stat, size_t *offset_out) {
+    size_t offset = 2 + 51;
+    uint32_t cells = 0;
+    uint16_t board_len;
+    int16_t stat_count;
+    if (input_len < 2) return -1;
+    board_len = (uint16_t) (fixture[0] | (fixture[1] << 8));
+    if ((uint32_t) board_len + 2 != input_len) return -1;
+    while (cells < ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT) {
+        uint8_t count;
+        if (offset + 3 > input_len) return -1;
+        count = fixture[offset];
+        cells += count == 0 ? 256u : count;
+        offset += 3;
+    }
+    offset += 86;
+    if (offset + 2 > input_len) return -1;
+    stat_count = (int16_t) (fixture[offset] | (fixture[offset + 1] << 8));
+    offset += 2;
+    if (target_stat < 0 || target_stat > stat_count) return -1;
+    for (int i = 0; i <= stat_count; i++) {
+        int16_t data_len;
+        if (offset + 33 > input_len) return -1;
+        data_len = (int16_t) (fixture[offset + 23] | (fixture[offset + 24] << 8));
+        if (i == target_stat) {
+            *offset_out = offset + 23;
+            return 0;
+        }
+        offset += 33;
+        if (data_len > 0) offset += (size_t) data_len;
+        if (offset > input_len) return -1;
+    }
+    return -1;
+}
+
+/* Production-only safety checks for nil forward references and states that
+   only look nil because the engine discarded their earlier heap storage. */
+int run_forward_alias_safety(uint32_t input_len) {
+    static char nonnull_zero_data = 'N';
+    uint32_t offset;
+    size_t data_len_offset;
+    int ret;
+
+    ret = run_negative_zero_alias(input_len);
+    if (ret != 0 || state.board.stat_count != 3 ||
+            state.board.stats[1].data_len != 0 || state.board.stats[2].data_len != 0 ||
+            state.board.stats[3].data_len != 0 || state.board.stats[1].data != NULL ||
+            state.board.stats[2].data != NULL || state.board.stats[3].data != NULL)
+        return -101;
+
+    memset(&test_board, 0, sizeof(test_board));
+    ret = zoo_editor_brd_import_record(input_data, input_len, &test_board);
+    if (ret != 0 || test_board.stat_count != 3 || test_board.stats[1].data != NULL ||
+            test_board.stats[2].data != NULL || test_board.stats[3].data != NULL)
+        return -102;
+    zoo_editor_brd_free(&test_board);
+
+    ret = use_forward_zero_fixture(&state, input_data, input_len);
+    if (ret != 0) return ret;
+    state.board.stats[2].data = zoo_board_data_heap_alloc(&state.board, 1, &offset);
+    if (state.board.stats[2].data == NULL) return -103;
+    state.board.stats[2].data_len = 1;
+    state.board.stats[2].data_in_heap = true;
+    state.board.stats[2].data_heap_offset = offset;
+    ret = zoo_board_open(&state, 0);
+    if (ret != ZOO_ERROR_INVAL || !state.board.stats[2].data_cleared_by_heap_reset ||
+            state.board.stats[2].data != NULL || state.board.stats[2].data_len != 0)
+        return -104;
+
+    ret = run_negative_zero_alias(input_len);
+    if (ret != 0) return -105;
+    state.board.stats[2].data = zoo_board_data_heap_alloc(&state.board, 1, &offset);
+    if (state.board.stats[2].data == NULL) return -106;
+    state.board.stats[2].data[0] = 'X';
+    state.board.stats[2].data_len = 1;
+    state.board.stats[2].data_in_heap = true;
+    state.board.stats[2].data_heap_offset = offset;
+    ret = zoo_board_close(&state);
+    if (ret != 0 || !state.board.stats[2].data_cleared_by_heap_reset ||
+            state.board.stats[2].data != NULL || state.board.stats[2].data_len != 0)
+        return -107;
+    state.world.board_data[0] = input_data + 2;
+    state.world.board_len[0] = (uint16_t) (input_data[0] | (input_data[1] << 8));
+    state.world.board_external[0] = true;
+    if (zoo_board_open(&state, 0) != ZOO_ERROR_INVAL ||
+            !state.board.stats[2].data_cleared_by_heap_reset)
+        return -108;
+
+    ret = use_forward_zero_fixture(&state, input_data, input_len);
+    if (ret != 0) return ret;
+    state.board.stats[2].data = &nonnull_zero_data;
+    state.board.stats[2].data_is_opaque = true;
+    if (zoo_board_open(&state, 0) != ZOO_ERROR_INVAL) return -109;
+
+    if (forward_zero_stat_data_length_offset(input_data, input_len, 1, &data_len_offset) != 0)
+        return -110;
+    memcpy(world_save_data, input_data, input_len);
+    world_save_data[data_len_offset] = 0xFF;
+    world_save_data[data_len_offset + 1] = 0xFF;
+    ret = use_forward_zero_fixture(&state, world_save_data, input_len);
+    if (ret != 0 || zoo_board_open(&state, 0) != ZOO_ERROR_INVAL) return -111;
+    memset(&test_board, 0, sizeof(test_board));
+    if (zoo_editor_brd_import_record(world_save_data, input_len, &test_board) != ZOO_ERROR_INVAL)
+        return -112;
+
+    memcpy(world_save_data, input_data, input_len);
+    world_save_data[data_len_offset] = 0xFC;
+    world_save_data[data_len_offset + 1] = 0xFF;
+    ret = use_forward_zero_fixture(&state, world_save_data, input_len);
+    if (ret != 0 || zoo_board_open(&state, 0) != ZOO_ERROR_INVAL) return -113;
+    return 0;
+}
+
 /* Capture the actual external BoardOpen and BoardClose for a non-nil
    zero-length source and negative aliases, including the emitted record. */
 int run_negative_nonnull_alias(uint32_t input_len) {
