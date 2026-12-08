@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-4",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-5",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -910,7 +910,7 @@
       "id": "E2-02-AC007",
       "blocker": "E2-02",
       "kind": "acceptance_requirement",
-      "requirement": "For a serialized .BRD stat with DataLen=-statIndex and a zero Data pointer word, original BoardOpen preserves the stat's nil Data and negative DataLen self-assignment. Two fresh direct Pascal sessions must repeat byte-identical captures; production must match the full signed DataLen, nilness, coordinates, and alias relations; production .BRD import must preserve the controlled state. Nonzero self-pointer/unknown allocator states and out-of-range offsets retain their separate guards.",
+      "requirement": "For a serialized .BRD stat with DataLen=-statIndex and a zero Data pointer word, original BoardOpen preserves the stat's nil Data and negative DataLen self-assignment. Two fresh direct Pascal sessions must repeat byte-identical captures; production must match the full signed DataLen, nilness, coordinates, and alias relations; production .BRD import must preserve the controlled state. Controlled nonzero self-pointer identity is covered by AC008; unknown allocator history and out-of-range offsets retain their separate guards.",
       "checklist_location": "ENGINE_2.0_CHECKLIST.md:191",
       "status": "complete",
       "evidence_class": "D+DP+P",
@@ -940,6 +940,46 @@
       ],
       "addition_basis": "Direct D/DP evidence exposed an observable Pascal acceptance versus production ZOO_ERROR_INVAL (-2), a material compatibility defect in the existing E2-02 serialized alias scope.",
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md"
+    },
+    {
+      "id": "E2-02-AC008",
+      "blocker": "E2-02",
+      "kind": "acceptance_requirement",
+      "requirement": "For a source-produced .BRD whose stat 1 has DataLen=-1 and a nonzero pointer word emitted from a controlled live GetMem allocation, original BoardOpen must preserve successful load, non-nil Data identity, and signed length -1. Two fresh compiled-Pascal sessions must repeat every deterministic board/state byte; numeric DOS pointer bytes are excluded from equality and must independently be nonzero. Production zoo_board_open and .BRD editor import must match the signed length, coordinates, non-nilness, and opaque self-identity without treating the DOS word as a host pointer or dereferencing it. Keep heap-cleared/unknown histories, nonnil forward targets, and out-of-range references under their existing guards.",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:192",
+      "status": "complete",
+      "evidence_class": "D+DP+P",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardClose:152-214",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen:216-268",
+        "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS::TStat"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_board_read_internal",
+        "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_parse",
+        "third_party/libzoo/include/zoo.h::zoo_stat.data_is_opaque"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/SELNNIL.PAS",
+        "tools/pascal-compat/compare-self-nonnil-alias.js",
+        "tools/serializer-compat/world_roundtrip.c::run_self_nonnull_alias",
+        "tools/serializer-compat/world_roundtrip.c::run_editor_brd_self_nonnull_alias",
+        "tools/serializer-compat/world_roundtrip.c::run_forward_alias_safety",
+        "tools/pascal-compat/verify.ps1::-SelfNonNullAliasOnly",
+        "tools/serializer-compat/verify.ps1"
+      ],
+      "oracle_output": [
+        "tools/pascal-compat/oracle-outputs/SELNNIL.BRD (four DOS pointer bytes normalized to zero)",
+        "tools/pascal-compat/oracle-outputs/SELNNIL.OUT"
+      ],
+      "verification_result": "Passed: two fresh direct Pascal sessions repeat after excluding only the four numeric DOS pointer bytes; each capture matches the pinned normalized .BRD and state output. Production BoardOpen matches 11/11 normalized fields and .BRD editor import matches 10/10 opaque-identity fields per capture. Serializer P guards pass for accepted controlled nonnil self identity and retained rejection of cleared/unknown, nonnil forward, and out-of-range histories.",
+      "required_evidence_classes": [
+        "D",
+        "DP",
+        "P"
+      ],
+      "addition_basis": "Direct D/DP evidence demonstrated that original BoardOpen accepts a controlled live nonnil self-pointer while the production loader and .BRD editor parser returned ZOO_ERROR_INVAL (-2), a material defect within the existing E2-02 serialized-alias scope.",
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-nonnil-alias.md"
     },
     {
       "id": "E2-03-AC001",
@@ -61875,7 +61915,7 @@
     ]
   },
   "summary": {
-    "acceptance_cases": 56,
+    "acceptance_cases": 57,
     "routines": 223,
     "element_callbacks": 58,
     "branch_sites": 991,
@@ -61895,7 +61935,7 @@
     "oop_bind_selectors": 3,
     "oop_parser_error_paths": 9
   },
-  "change_policy": "Frozen finite acceptance scope. Corrections 1 and 3 correct source inventory accounting/locations without changing acceptance IDs. Correction 2 adds E2-02-AC006 after direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Correction 4 adds only E2-02-AC007 after a direct Pascal differential established a material controlled nil self-alias discrepancy in .BRD BoardOpen. Future mandatory additions remain limited to newly demonstrated material compatibility defects.",
+  "change_policy": "Frozen finite acceptance scope. Corrections 1 and 3 correct source inventory accounting/locations without changing acceptance IDs. Correction 2 adds E2-02-AC006 after direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Correction 4 adds only E2-02-AC007 after a direct Pascal differential established a material controlled nil self-alias discrepancy in .BRD BoardOpen. Future mandatory additions remain limited to newly demonstrated material compatibility defects. Correction 5 adds only E2-02-AC008 after direct Pascal/production evidence demonstrated a controlled nonnil self-alias mismatch; future mandatory additions remain limited to newly demonstrated material compatibility defects.",
   "source_inventory_correction": {
     "revision": "engine-2.0-initial-freeze-correction-1",
     "date": "2026-11-30",
@@ -61936,5 +61976,17 @@
     "case_count_before": 55,
     "case_count_after": 56,
     "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md"
+  },
+  "acceptance_inventory_correction_3": {
+    "revision": "engine-2.0-initial-freeze-correction-5",
+    "previous_revision": "engine-2.0-initial-freeze-correction-4",
+    "date": "2026-12-07",
+    "reason": "Two fresh direct-Pascal captures and production BoardOpen/.BRD import comparisons showed that original BoardOpen accepts a controlled live nonnil DataLen=-1 self-reference while production previously rejected it with ZOO_ERROR_INVAL (-2). Numeric DOS pointer bytes are excluded under the established nondeterminism contract; one finite case is added within the existing E2-02 alias scope.",
+    "added_case_ids": [
+      "E2-02-AC008"
+    ],
+    "case_count_before": 56,
+    "case_count_after": 57,
+    "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-nonnil-alias.md"
   }
 }

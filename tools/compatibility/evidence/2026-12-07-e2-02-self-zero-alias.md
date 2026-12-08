@@ -12,7 +12,7 @@ Two fresh Turbo Pascal 5.5 / DOSBox-X sessions produced byte-identical board and
 
 The direct comparator [`compare-self-zero-alias.js`](../../pascal-compat/compare-self-zero-alias.js) exercises the real production `zoo_board_open` path and compares full signed 16-bit `DataLen` values, coordinates, nilness, and alias relations: **19/19 normalized fields matched for each of two fresh Pascal captures**. The serializer regression also exercises the production `.BRD` import path and confirms it preserves the same nil pointer and negative length.
 
-The shared loader now accepts an in-range self-reference only when the copied stat has a nil data pointer, zero serialized pointer bytes, and no cleared/unknown heap history. It preserves the Pascal self-assignment result instead of resolving the reference to a host address. The `.BRD` editor parser uses the same controlled rule. Production-only guards continue to reject nonzero self-pointer words, heap-cleared/unknown states, nonnil forward targets, and out-of-range references. These guards are P evidence; Pascal equivalence is established by the D/DP captures above.
+The shared loader preserves this nil self-assignment without resolving a DOS pointer to a host address. The `.BRD` editor parser uses the same controlled rule. Controlled nonzero self-pointer identity is covered separately by [AC008](2026-12-07-e2-02-self-nonnil-alias.md); production-only guards still reject heap-cleared/unknown histories, nonnil forward targets, and out-of-range references. These guards are P evidence; Pascal equivalence for AC007 is established by the D/DP captures above.
 
 Verification commands:
 
@@ -25,4 +25,4 @@ Both focused commands passed. The full reused-stage Pascal/production regression
 
 The Windows Release x64 build and CTest passed (3/3). Android `assembleDebug` and `assembleAndroidTest` passed offline; no device/emulator test was run. Toolchain versions remain recorded in [`latest_verification.json`](../latest_verification.json); proprietary Turbo Pascal binaries are not distributed.
 
-This case closes only the deterministic nil self-reference. Nonzero DOS pointer bytes and allocator-dependent self-alias histories remain outside this case; the remaining `.ZZT`, `.SAV`, `.BRD`, and `.HI` matrix remains open. It adds one evidence-driven acceptance case (E2-02-AC007) and does not close E2-02.
+This case closes only the controlled nil self-reference. Nonzero DOS pointer bytes and other allocator-dependent self-alias histories remain outside AC007; the remaining `.ZZT`, `.SAV`, `.BRD`, and `.HI` matrix remains open. It adds one evidence-driven acceptance case (E2-02-AC007) and does not close E2-02.

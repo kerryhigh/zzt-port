@@ -119,6 +119,15 @@
       "remote_parent": "a7a9bd6544845319429df6c41314f38bc0d27faa",
       "subject": "docs(E2-02): record AC007 and regression results",
       "verification": "GitHub integration confirmed the public progress report and SELZERO probe are accessible; exact commit tree and expected parent verified on main."
+    },
+    {
+      "local": "900892b54788d91f6397f1bd15a19fe796f34c2f",
+      "remote": "a6aa5527db041e976cdd1c0d88d435971d5934b3",
+      "tree": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
+      "local_parent": "7886adef56babed6184e0408cfc37c900ddc2ed0",
+      "remote_parent": "728fd796f020531d407dddaab3799deaf68fffe4",
+      "subject": "fix(E2-02): preserve controlled nonnil self aliases",
+      "verification": "GitHub integration confirmed all 11 uploaded blob object IDs, exact tree, mapped parent, non-force main advancement, and probe fetch."
     }
   ]
 }

@@ -5,10 +5,10 @@
   ],
   "verification": {
     "date": "2026-12-07",
-    "root_revision": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
+    "root_revision": "900892b54788d91f6397f1bd15a19fe796f34c2f",
     "libzoo_local_commit": "e5d2fe7",
     "failing_acceptance_cases": 0,
-    "pascal_suite_result": "2026-12-07 reused-stage full compatibility regression passed at local source 176e5a8b1dead90690555594d4a2e89b37f8aa99 (tree 2748cc1389549914044f185651bca61538fdc8b8): 186 Pascal sessions (76 standard plus 110 standalone/fixture), 92/92 configured direct differential routes, exit 0; all ten E2-10 integrated fixtures passed (238 checkpoints, 824,821 state fields, 169 logical cycles / 587,560 cycle fields). Zero unexplained comparable mismatches. Not the E2-11 clean release gate.",
+    "pascal_suite_result": "2026-12-07 reused-stage full compatibility regression passed at local source 900892b54788d91f6397f1bd15a19fe796f34c2f (tree e6a5d25ff653ae65bbc2299c302f632ed962b59d): 187 Pascal sessions (77 standard plus 110 standalone/fixture), 93/93 configured direct differential routes and 94/94 actual comparator executions, exit 0; all ten E2-10 integrated fixtures passed (238 checkpoints, 824,821 state fields, 169 logical cycles / 587,560 cycle fields). Zero unexplained comparable mismatches. Not the E2-11 clean release gate.",
     "pascal_exit_code": 0,
     "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
     "brd_short_read_probe": {
@@ -245,16 +245,19 @@
       "android_gradle": "Gradle 8.11.1 offline; Android NDK 27.2.12479018 / Clang 18.0.3; :app:assembleDebug and :app:assembleAndroidTest succeeded against local tree 2748cc1389549914044f185651bca61538fdc8b8; no device/emulator smoke."
     },
     "direct_pascal": {
-      "sessions": 186,
-      "standard_programs": 76,
+      "sessions": 187,
+      "standard_programs": 77,
       "standalone_sessions": 110,
-      "session_result": "186 direct Turbo Pascal 5.5 sessions passed on local source commit 176e5a8b1dead90690555594d4a2e89b37f8aa99 (tree 2748cc1389549914044f185651bca61538fdc8b8): 76 standard probes plus 110 standalone and fixture sessions. The existing Pascal staging directory was reused; this is not the E2-11 fresh-staging final gate."
+      "session_result": "187 direct Turbo Pascal 5.5 sessions passed on local source commit 900892b54788d91f6397f1bd15a19fe796f34c2f (tree e6a5d25ff653ae65bbc2299c302f632ed962b59d): 77 standard probes plus 110 standalone and fixture sessions. The existing Pascal staging directory was reused; this is not the E2-11 fresh-staging final gate."
     },
     "direct_differential_comparisons": {
-      "configured": 92,
-      "passed": 92,
+      "configured": 93,
+      "passed": 93,
       "failed": 0,
-      "result": "92/92 configured direct Pascal-to-production differential routes passed on local source commit 176e5a8b1dead90690555594d4a2e89b37f8aa99 (tree 2748cc1389549914044f185651bca61538fdc8b8), including the SELZERO controlled nil self-reference route once. The two-capture focused repeat is not counted twice. All ten existing E2-10 fixtures passed in the same reused-stage run; no unexplained comparable mismatch."
+      "result": "93/93 unique configured direct Pascal-to-production comparator routes passed on local source commit 900892b54788d91f6397f1bd15a19fe796f34c2f (tree e6a5d25ff653ae65bbc2299c302f632ed962b59d); both fresh SELNNIL captures were compared, for 94/94 actual comparator executions. The two captures are required repeatability evidence for one acceptance route and are reported separately. All ten E2-10 fixtures passed in the same reused-stage run; no unexplained comparable mismatch.",
+      "executions": 94,
+      "executions_passed": 94,
+      "execution_failures": 0
     },
     "evidence_case_counts": {
       "source_derived_expectations": 256,
@@ -2550,10 +2553,10 @@
     "latest_attempt": {
       "date": "2026-12-07",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
-      "source_revision": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
+      "source_revision": "900892b54788d91f6397f1bd15a19fe796f34c2f",
       "full_pascal_runner_exit_code": 0,
-      "direct_pascal_sessions_passed": 186,
-      "configured_differentials_passed": 92,
+      "direct_pascal_sessions_passed": 187,
+      "configured_differentials_passed": 93,
       "configured_differentials_failed": 0,
       "failure": null,
       "staging_boundary_intervention": "BRDXFER uses original ZZT {$M 49152,163840,655360} memory limits. Staged EDITOR.PAS supplies prompt values and, only for SHORTHD, allocates a 60,000-byte sink before import then frees it just after BoardClose within the original EditorTransferBoard routine to control allocator reuse. Staged GAME.PAS substitutes only the post-Escape state at the TextWindowSelect acknowledgement boundary. The original file reads, IOResult behavior, DisplayIOError to acknowledgement, BoardOpen, and editor cleanup remain. The controlled short-header output is included among the 150 manifest-counted sessions (the runner printed 149 before its count formula was corrected). WORLDSAV additionally copies serialized board 0 into unique Pascal allocations for board IDs 1..100 before the WorldSave count-boundary cases, because the original save frees and replaces its current board buffer. WORLDSAV also writes ZZT files from the same raw Boolean Move values used by the SAV cases; production checks raw IsSave/Keys bytes and the reserved pattern without normalizing them. WORLDSAV additionally writes CP437.ZZT with raw 80/82/FF bytes in the world name, first flag, current board name, and message; the original WorldSave routine writes the file without gameplay hooks. WORLDSAV additionally writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true, each containing raw 80/82/FF bytes in the world name, first flag, current board name, and message; both are emitted by the original WorldSave routine. WORLDSAV writes CP437.ZZT with IsSave=false and CP437.SAV with IsSave=true; both files contain embedded NUL and CP437 bytes 00/80/82/FF in the world name, all ten flags, current board name, and message, produced by the original WorldSave routine. TITLEIN mode T writes a 511-byte .SAV and runs the original GameTitleLoop R path; the staged TextWindow hook injects Escape only at the existing error-dialog acknowledgement. SHORTLEN.PAS initializes board 1 with prior length 0x0100 and an allocated buffer, then calls original WorldLoad with the generated one-byte-short length fixture. The production wrapper seeds equivalent state and receives the exact Pascal-generated PARTLEN.ZZT; only output capture is added. FULLLOAD.PAS initializes BoardData[1..MAX_BOARD] to nil, runs the unmodified original WorldLoad on the generated FULLFILE.ZZT, and captures deterministic state plus pointer-presence flags; no Pascal gameplay routine is patched. FULLLOAD.PAS additionally captures the full Pascal BoardClose board-0 record. The production comparator calls zoo_world_load then zoo_world_save and compares the external board-0 record from the saved world; LibZoo's private internal buffer is not treated as a DOS file record. REGMSG adds a staging-only WriteLn capture after the original GamePrintRegisterMessage Random(4) expression; the direct probe sets EntryCount=0 so no DOS resource-file/display/key-wait behavior is substituted or exercised. RANDTIM.PAS controls only the DOS guest clock using original Dos.SetTime, captures GetTime before and after compiled System.Randomize, and does not modify Randomize or gameplay semantics. The production side calls the shared DOS-time conversion helper. Clock quantization is observed and recorded; independently sampled host/guest instants are not compared. EDCLEAR is compiled in a separate fresh clean source copy; deterministic staging supplies Z at InputUpdate and Y at the existing SidebarPromptYesNo wait point and captures with VideoWriteText stub. The original Pascal mutation branch remains unchanged.",
@@ -3639,7 +3642,7 @@
       "unexplained_comparable_mismatches": 0,
       "session_count_correction": "Current full rerun includes SELZERO.PAS in the standard probe set: 186 sessions total (76 standard plus 110 standalone/fixture). All ten existing integrated fixtures were rerun. This reused existing build/staging directories and is not the E2-11 clean fresh-staging final gate.",
       "local_source_revision": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
-      "source_tree_sha": "2748cc1389549914044f185651bca61538fdc8b8",
+      "source_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
       "partial_length_world_differential": {
         "fields_compared": 6,
         "fields_matched": 6,
@@ -4137,7 +4140,10 @@
         "result": "Val('12x') reports 3 and clears its destination; both row-specific dirty outcomes match.",
         "evidence": "tools/compatibility/evidence/2026-12-07-e2-09-editor-malformed-val.md"
       },
-      "publication_status": "published through connected GitHub integration with exact local tree and mapped parent"
+      "publication_status": "published through connected GitHub integration with exact local tree and mapped parent",
+      "actual_comparator_executions": 94,
+      "actual_comparator_executions_passed": 94,
+      "integrated_cycle_fields_compared": 587560
     },
     "command_redaction_note": "The verification used an external DOSBox-X executable; the public record omits the user-specific absolute path and records its version and SHA-256.",
     "integrated_f08_fixture": {
@@ -5959,7 +5965,7 @@
       "integrated_fixture_count": "10/10",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-sav-short-header.md"
     },
-    "source_tree_sha": "2748cc1389549914044f185651bca61538fdc8b8",
+    "source_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
     "zzt_partial_length_word_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -6018,8 +6024,8 @@
       "source_tree_sha": "0b64b4d565f56894e44305e1715b87776f9c7a99",
       "evidence": "tools/compatibility/evidence/2026-11-27-e2-02-pascal-zzt-partial-length.md"
     },
-    "local_source_revision": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
-    "verified_tree_sha": "2748cc1389549914044f185651bca61538fdc8b8",
+    "local_source_revision": "900892b54788d91f6397f1bd15a19fe796f34c2f",
+    "verified_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
     "zzt_short_payload_differential": {
       "acceptance_cases": [
         "E2-02-AC001",
@@ -7474,7 +7480,7 @@
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-timer-boundary.md",
       "remaining_limitation": "Gameplay-wide sound producer ordering and other E2-08 AC003 timing/duration cases remain open; device audio output is excluded."
     },
-    "published_revision": "a7a9bd6544845319429df6c41314f38bc0d27faa",
+    "published_revision": "a6aa5527db041e976cdd1c0d88d435971d5934b3",
     "resolved_compatibility_questions": [
       {
         "question": "For a valid ResourceDataHeader, how does TextWindowOpenFile choose between an embedded and external .HLP file?",
@@ -28104,6 +28110,12 @@
         "date": "2026-12-07",
         "summary": "E2-02-AC007 added after direct Pascal exposed a controlled nil self-alias acceptance mismatch. Two Pascal sessions repeat byte-identically; production matches 19/19 fields each and serializer guards pass. Full reused-stage regression: 186 Pascal sessions, 92/92 direct routes, 10/10 integrated fixtures, zero unexplained mismatches. Windows CTest 3/3 and Android debug/androidTest builds pass; no device test. Published on zzt-port; E2-02 remains partial and E2-11 clean gate remains pending.",
         "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md"
+      },
+      {
+        "id": "2026-12-07-e2-02-self-nonnil-alias",
+        "date": "2026-12-07",
+        "summary": "E2-02-AC008 preserves controlled nonnil self-pointer identity as an opaque token in BoardOpen and editor import. Two fresh Pascal captures matched; full reused-stage suite passed 187 Pascal sessions, 93 routes / 94 executions, and 10 integrated fixtures. Windows CTest 3/3 and Android build targets 2/2 pass; no device smoke. E2-02 remains partial; E2-11 remains pending.",
+        "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-nonnil-alias.md"
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -29667,8 +29679,8 @@
         "python": "Python 3.13.7"
       }
     },
-    "published_tree_sha": "2748cc1389549914044f185651bca61538fdc8b8",
-    "remote_parent": "39e8ab95487a5dd071bedb525c480d800bb4492c",
+    "published_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
+    "remote_parent": "728fd796f020531d407dddaab3799deaf68fffe4",
     "oop_dynamic_token_inventory_audit": {
       "date": "2026-11-30",
       "blocker": "E2-05",
@@ -29822,8 +29834,8 @@
       "published_local_source_commit": "06a6541f5ba88dcda7b0e70096ec6654b9685ae2",
       "publication_method": "Published through the connected @GitHub integration using an expected-SHA fast-forward. Remote tree exactly matched local tree c863acec5a7754628bd3ef7097ef7576e72e9f02; remote parent was 08730efcccd8514dedcf09851d899017a82c1e85; local source commit 06a6541f5ba88dcda7b0e70096ec6654b9685ae2 (local parent 665ce3e5ecae8f4b651389de0deda71141dc33f6)."
     },
-    "published_local_source_commit": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
-    "publication_method": "Connected GitHub integration; exact tree SHA verified, connector commit parent mapped to the prior remote checkpoint, and main updated without force.",
+    "published_local_source_commit": "900892b54788d91f6397f1bd15a19fe796f34c2f",
+    "publication_method": "Connected GitHub integration: exact Git tree per local checkpoint, connector-generated commit with mapped parent, non-force branch update, and independent ancestry/source-file verification.",
     "e2_05_oop_then_and_production_command_cross_reference": {
       "date": "2026-12-01",
       "result": "passed",
@@ -30974,7 +30986,7 @@
       "remaining_limitation": "OOP #PLAY input stops at NUL by source design. Gameplay-wide sound producer ordering and remaining E2-08 AC003 coverage stay open.",
       "evidence": "tools/compatibility/evidence/2026-12-01-e2-08-sound-parse-embedded-nul.md"
     },
-    "published_local_source_tree": "2748cc1389549914044f185651bca61538fdc8b8",
+    "published_local_source_tree": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
     "publication_verified_through_github_integration": true,
     "stat_remove_alias_differential": {
       "id": "2026-12-02-e2-06-stat-remove-alias",
@@ -33300,7 +33312,7 @@
         "python": "3.13.7"
       }
     },
-    "tree_sha": "2748cc1389549914044f185651bca61538fdc8b8",
+    "tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
     "published_checkpoints": [
       {
         "local_commit": "b54e0ff9f0884a5a690526f7b3c591b8260d43b5",
@@ -33868,6 +33880,15 @@
         "local_parent": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
         "published_parent": "a7a9bd6544845319429df6c41314f38bc0d27faa",
         "verification": "GitHub integration fetched main and the COMPATIBILITY_PROGRESS.md and SELZERO.PAS files; exact tree and mapped parent match."
+      },
+      {
+        "local_commit": "900892b54788d91f6397f1bd15a19fe796f34c2f",
+        "local_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
+        "published_commit": "a6aa5527db041e976cdd1c0d88d435971d5934b3",
+        "published_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
+        "local_parent": "7886adef56babed6184e0408cfc37c900ddc2ed0",
+        "published_parent": "728fd796f020531d407dddaab3799deaf68fffe4",
+        "verification": "Connected GitHub integration verified each uploaded blob SHA, exact tree and mapped parent, advanced main without force, then fetched the new SELNNIL.PAS probe from main."
       }
     ],
     "acceptance_inventory_adjudications": [
@@ -35610,10 +35631,10 @@
       "status": "passed; reused-stage full regression; not the E2-11 fresh-staging gate",
       "runner_exit_code": 0,
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
-      "direct_pascal_sessions_passed": 186,
-      "standard_programs": 76,
+      "direct_pascal_sessions_passed": 187,
+      "standard_programs": 77,
       "standalone_sessions": 110,
-      "configured_differentials_passed": 92,
+      "configured_differentials_passed": 93,
       "configured_differentials_failed": 0,
       "runtime_compatibility_exit_code": 0,
       "post_pin_runtime_suite_runs_passed": 1,
@@ -35635,12 +35656,12 @@
       "integrated_logical_cycle_total": 169,
       "integrated_cycle_field_total": 587560,
       "unexplained_comparable_mismatches": 0,
-      "source_revision": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
-      "source_tree_sha": "2748cc1389549914044f185651bca61538fdc8b8",
-      "published_revision": "a7a9bd6544845319429df6c41314f38bc0d27faa",
-      "published_tree_sha": "2748cc1389549914044f185651bca61538fdc8b8",
-      "local_parent": "434dccee108c5f67d5e2c5fe333722043b2c1bad",
-      "published_parent": "39e8ab95487a5dd071bedb525c480d800bb4492c",
+      "source_revision": "900892b54788d91f6397f1bd15a19fe796f34c2f",
+      "source_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
+      "published_revision": "a6aa5527db041e976cdd1c0d88d435971d5934b3",
+      "published_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
+      "local_parent": "7886adef56babed6184e0408cfc37c900ddc2ed0",
+      "published_parent": "728fd796f020531d407dddaab3799deaf68fffe4",
       "raw_oracle_storage_revision": "cdb90e07f5b084fdbb8f3d73c4d24f361d125a46",
       "published_raw_oracle_storage_commit": null,
       "clean_suite_credit": false,
@@ -35664,7 +35685,10 @@
         "android_gradle": "8.11.1",
         "android_ndk": "27.2.12479018",
         "windows_compiler": "Visual Studio 2022 MSBuild 17.14.19"
-      }
+      },
+      "actual_comparator_executions": 94,
+      "actual_comparator_executions_passed": 94,
+      "publication_verified_through_github_integration": true
     },
     "e2_09_editor_append_title_retry": {
       "id": "2026-12-04-e2-09-editor-append-title-retry",
@@ -36957,15 +36981,17 @@
       "status": "passed_full_reused_stage_compatibility_runner",
       "runner_exit_code": 0,
       "console_exit_code_captured": true,
-      "source_revision": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
-      "source_tree_sha": "2748cc1389549914044f185651bca61538fdc8b8",
+      "source_revision": "900892b54788d91f6397f1bd15a19fe796f34c2f",
+      "source_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
       "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
       "observed_failure": null,
-      "cause": "The latest full reused-stage regression includes the controlled nil self-alias fix and its SELZERO direct differential.",
+      "cause": "The latest full reused-stage regression includes E2-02-AC008 controlled nonnil self-alias captures and production BoardOpen/editor-import comparisons.",
       "run_summary": {
-        "direct_pascal_sessions": 186,
-        "configured_differentials_passed": 92,
-        "configured_differentials_total": 92,
+        "direct_pascal_sessions": 187,
+        "configured_differentials_passed": 93,
+        "configured_differentials_total": 93,
+        "actual_comparator_executions_passed": 94,
+        "actual_comparator_executions_total": 94,
         "integrated_fixtures_completed": 10,
         "integrated_checkpoints": 238,
         "integrated_state_fields": 824821,
@@ -36978,15 +37004,15 @@
       "full_runner_rerun_after_self_zero_alias_fix": true,
       "integrated_fixture_credit_added": 0,
       "acceptance_case_closure_credit": [
-        "E2-02-AC007"
+        "E2-02-AC008"
       ],
       "blocker_closure_credit": 0,
       "clean_suite_credit": false,
       "final_release_gate_satisfied": false,
       "publication_verified_through_github_integration": true,
-      "published_revision": "a7a9bd6544845319429df6c41314f38bc0d27faa",
-      "published_tree_sha": "2748cc1389549914044f185651bca61538fdc8b8",
-      "published_parent": "39e8ab95487a5dd071bedb525c480d800bb4492c",
+      "published_revision": "a6aa5527db041e976cdd1c0d88d435971d5934b3",
+      "published_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
+      "published_parent": "728fd796f020531d407dddaab3799deaf68fffe4",
       "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md",
       "publication_status": "connected integration verified exact tree, mapped parent, and non-force main update",
       "log": "build/e2-self-zero-alias-full-regression.log",
@@ -37001,7 +37027,8 @@
         "android_assemble_debug_and_test_exit_code": 0,
         "windows_ctest_passed": 3,
         "windows_ctest_total": 3
-      }
+      },
+      "local_parent": "7886adef56babed6184e0408cfc37c900ddc2ed0"
     },
     "previous_pascal_runner_attempts": [
       {
@@ -38120,6 +38147,60 @@
       "publication_status": "the connected GitHub integration returned a blob for only the first 40,000 bytes of the 597,878-byte tools/pascal-compat/verify.ps1 object; no branch ref was advanced and the complete checkpoint tree was not published",
       "log": "build/e2-forward-alias-full-regression.log",
       "log_sha256": "D1E0FE5541FBC1FA1D7F36ACC8AADEBF7D0DA862497A6AFD3CF6C9484E9A2FAE"
+    },
+    "e2_02_self_nonnull_alias": {
+      "date": "2026-12-07",
+      "acceptance_case": "E2-02-AC008",
+      "status": "complete_case_blocker_partial",
+      "evidence_class": "D+DP+P",
+      "source_revision": "900892b54788d91f6397f1bd15a19fe796f34c2f",
+      "source_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
+      "published_source_commit": "a6aa5527db041e976cdd1c0d88d435971d5934b3",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "comparison_captures": 2,
+      "board_open_fields_matched": 22,
+      "board_open_fields_total": 22,
+      "editor_import_fields_matched": 20,
+      "editor_import_fields_total": 20,
+      "production_board_open_comparisons": 2,
+      "production_editor_import_comparisons": 2,
+      "production_guard_matrix": "controlled nonnil self accepted in BoardOpen and editor import; heap-cleared/unknown history, nonnil forward targets, and out-of-range targets remain rejected",
+      "full_suite_pascal_sessions": 187,
+      "full_suite_configured_routes": 93,
+      "full_suite_direct_comparison_executions": 94,
+      "full_suite_direct_comparison_executions_passed": 94,
+      "integrated_fixtures_required": 10,
+      "integrated_fixtures_completed": 10,
+      "integrated_checkpoints": 238,
+      "integrated_state_fields": 824821,
+      "integrated_logical_cycles": 169,
+      "integrated_cycle_state_fields": 587560,
+      "unexplained_mismatches": 0,
+      "full_suite_exit_code": 0,
+      "full_suite_staging": "reused; no E2-11 clean-staging credit",
+      "windows_build_exit_code": 0,
+      "windows_ctest_passed": 3,
+      "windows_ctest_total": 3,
+      "windows_artifact": "build/windows-x64/Release/ZZT.exe",
+      "windows_artifact_bytes": 147456,
+      "windows_artifact_sha256": "C46FB5CA7280CB5C07CB4053F5BC48A88325C2FFF6FBF0D8E1AC0C73518E835F",
+      "android_builds_passed": 2,
+      "android_builds_total": 2,
+      "device_smoke_passed": false,
+      "android_debug_apk_bytes": 847782,
+      "android_debug_apk_sha256": "C09C7E3386BE0D9EF782E9B4B6F8F59559FF1D6FD341D4644BACB71A51E3477C",
+      "android_test_apk_bytes": 67144,
+      "android_test_apk_sha256": "68E04CC2F2C2883442C141C7310F18F21C5FBA4DD2A95977B2912CB8ED743FFA",
+      "toolchain_summary": "Turbo Pascal 5.5 (external); DOSBox-X 2022.09.0 (external); Node v22.19.0; Python 3.13.7; Visual Studio 2022 MSBuild 17.14.19 / MSVC v143 x64; Gradle 8.11.1; Android NDK 27.2.12479018 / Clang 18.0.3",
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-nonnil-alias.md",
+      "focused_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SelfNonNullAliasOnly -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "focused_exit_code": 0,
+      "full_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe'",
+      "full_suite_log": "build/e2-02-self-nonnil-full-regression.log",
+      "full_suite_log_sha256": "40B94A36FCE57BA23480F7E53F2B306BC9011B85E72AF5C16097A031ED9D25C8",
+      "published_tree_sha": "e6a5d25ff653ae65bbc2299c302f632ed962b59d",
+      "published_parent": "728fd796f020531d407dddaab3799deaf68fffe4"
     }
   }
 }
