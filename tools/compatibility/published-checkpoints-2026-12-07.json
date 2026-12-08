@@ -209,6 +209,24 @@
       "remote_parent": "cb71fc435ab2678ebe3a4ad7e167c03520479a20",
       "subject": "docs(verification): record shared-engine platform builds",
       "verification": "The connected GitHub integration verified all six exact local Git blob SHAs, the exact checkpoint tree, and mapped parent; advanced main without force and fetched the README, progress report, and platform evidence."
+    },
+    {
+      "local": "7ba6f6c173d4d1105753a02d66c190feaed392f7",
+      "remote": "4db025ba38e762bf3b2a95f1f006d941ba5ea82c",
+      "tree": "d42b799fa3171324b527c74c328b6d05e1a1ae7a",
+      "local_parent": "8ed20210059b29ad65676807a07d012350e26527",
+      "remote_parent": "16af4748c4f064224e57d2ef351351fcc4ac8125",
+      "subject": "docs(github): map platform build publication",
+      "verification": "The connected GitHub integration verified the exact local tree and mapped parent, advanced main without force, and fetched the updated publication ledger."
+    },
+    {
+      "local": "a268359ad5d47fe3df2d708a68e29fec556a5415",
+      "remote": "10a254cb930a90a6faabffdc745d036105316dbb",
+      "tree": "f52eabe8f079435a0faff4b8bffe9bebef577ee7",
+      "local_parent": "7ba6f6c173d4d1105753a02d66c190feaed392f7",
+      "remote_parent": "4db025ba38e762bf3b2a95f1f006d941ba5ea82c",
+      "subject": "test(E2-05): cover OOP self-label instruction cap",
+      "verification": "The connected GitHub integration verified all six uploaded blob SHAs, the exact local tree and mapped parent, advanced main without force, and independently fetched the pinned 13-row Pascal oracle and evidence."
     }
   ]
 }
