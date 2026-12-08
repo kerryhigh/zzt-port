@@ -155,6 +155,24 @@
       "remote_parent": "5bc0e12cf50e8925566a7731be00cd3d6280e1ca",
       "subject": "docs(E2-02): record AC009 verification evidence",
       "verification": "Connected GitHub integration verified all changed blob SHAs, exact tree and mapped parent, advanced main without force, and fetched the published progress report, checklist and evidence."
+    },
+    {
+      "local": "cbd526c0bf3a0251f51c6abcb6bcb9479c195d18",
+      "remote": "da56a62014a726a6d0efdc0af30edde2aaf6e960",
+      "tree": "8a128e32125d4716cdd470b395143f8d698dcae4",
+      "local_parent": "1d279349217a71f3d4f12a677fa17f7eafac0d66",
+      "remote_parent": "8cf19bb5787fe6ee358656e4ca2b5fd57f66140a",
+      "subject": "docs(github): map AC009 publication checkpoints",
+      "verification": "Connected GitHub integration verified exact local and published tree and mapped parent; advanced main without force."
+    },
+    {
+      "local": "2c6ee08da2e202578d468964ae52199f700974b4",
+      "remote": "b0b1efffeffbcc6c47c89a11a45b48c87f8170fa",
+      "tree": "9ba263aa0eb6e54bc79a598fd10edecdb266e5cc",
+      "local_parent": "cbd526c0bf3a0251f51c6abcb6bcb9479c195d18",
+      "remote_parent": "da56a62014a726a6d0efdc0af30edde2aaf6e960",
+      "subject": "test(E2-02): record ZZT prefix shard 30",
+      "verification": "Connected GitHub integration verified all uploaded blob SHAs, exact tree and mapped parent, advanced main without force, and fetched the updated progress range."
     }
   ]
 }
