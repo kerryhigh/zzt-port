@@ -200,6 +200,15 @@
       "remote_parent": "10c0fce53571f4e0472086ba7f7fe4c93619eb2f",
       "subject": "docs(github): map README status publication",
       "verification": "The connected GitHub integration returned the main branch commit; commit metadata confirmed the exact local tree and mapped parent."
+    },
+    {
+      "local": "8ed20210059b29ad65676807a07d012350e26527",
+      "remote": "16af4748c4f064224e57d2ef351351fcc4ac8125",
+      "tree": "d3f378f8e79d79e42422bbee49189b4a24ccc7c5",
+      "local_parent": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
+      "remote_parent": "cb71fc435ab2678ebe3a4ad7e167c03520479a20",
+      "subject": "docs(verification): record shared-engine platform builds",
+      "verification": "The connected GitHub integration verified all six exact local Git blob SHAs, the exact checkpoint tree, and mapped parent; advanced main without force and fetched the README, progress report, and platform evidence."
     }
   ]
 }
