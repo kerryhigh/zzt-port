@@ -101,6 +101,15 @@
       "tree": "a3571f35999fc15095e9df222b83d441f008bd1b",
       "remote_parent": "d66de3d541fc6f9ff0e6de3c20b51df665c5f74c",
       "subject": "docs(E2-02): record verified forward nil alias"
+    },
+    {
+      "local": "176e5a8b1dead90690555594d4a2e89b37f8aa99",
+      "remote": "a7a9bd6544845319429df6c41314f38bc0d27faa",
+      "tree": "2748cc1389549914044f185651bca61538fdc8b8",
+      "local_parent": "434dccee108c5f67d5e2c5fe333722043b2c1bad",
+      "remote_parent": "39e8ab95487a5dd071bedb525c480d800bb4492c",
+      "subject": "fix(E2-02): preserve controlled nil self aliases",
+      "verification": "GitHub integration confirmed main at the new connector commit; tree exactly matches local, parent maps to prior published checkpoint, and main advanced without force."
     }
   ]
 }

@@ -2,9 +2,9 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-07 — `Pascal BoardOpen/BoardClose non-nil zero-length DataLen alias chain (focused D+DP+P)`; The formerly failing non-nil zero-length alias case now matches 16/16 Pascal state fields and 432/432 BoardClose bytes. Runtime ownership tests and platform builds pass; no acceptance or blocker closure; source `94eff1293202c002033e9d980934b3bed5969feb`; published [commit `e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8`](https://github.com/kerryhigh/zzt-port/commit/e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8); [evidence](tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md)  
-**Last full regression-suite run:** 2026-12-07 — source `28350adeb1adf274f33fe5d5980ac1b4220fbf1b` (reused staging directories; not the E2-11 fresh-staging gate)  
-**Frozen inventory:** revision `engine-2.0-initial-freeze-correction-3` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
+**Most recent focused engine verification:** 2026-12-07 — `GAME.PAS::BoardOpen self DataLen alias to a serialized nil pointer (focused D+DP+P)`; The old production rejection was -2. The controlled nil-pointer self-assignment now preserves the negative signed DataLen and nil Data exactly. E2-02 remains open for the rest of the file/error/alias boundary matrix; source `176e5a8b1dead90690555594d4a2e89b37f8aa99`; published [commit `a7a9bd6544845319429df6c41314f38bc0d27faa`](https://github.com/kerryhigh/zzt-port/commit/a7a9bd6544845319429df6c41314f38bc0d27faa); [evidence](tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md)  
+**Last full regression-suite run:** 2026-12-07 — source `176e5a8b1dead90690555594d4a2e89b37f8aa99` (reused staging directories; not the E2-11 fresh-staging gate)  
+**Frozen inventory:** revision `engine-2.0-initial-freeze-correction-4` (acceptance scope frozen 2026-12-04; source-inventory correction 2026-11-30; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
 
 Counts below are generated from the frozen checklist inventory and the latest recorded verification run. Checklist completion markers do not close a release blocker until the blocker pass gate and clean rerun pass.
@@ -14,7 +14,7 @@ Counts below are generated from the frozen checklist inventory and the latest re
 | Blocker | Status | Complete / total acceptance cases | Partial | Pending | Checklist coverage |
 |---|---:|---:|---:|---:|---:|
 | E2-01 | partial | 1/5 | 2 | 2 | 20.0% |
-| E2-02 | partial | 1/6 | 5 | 0 | 16.7% |
+| E2-02 | partial | 2/7 | 5 | 0 | 28.6% |
 | E2-03 | partial | 2/4 | 2 | 0 | 50.0% |
 | E2-04 | partial | 1/5 | 3 | 1 | 20.0% |
 | E2-05 | partial | 4/5 | 1 | 0 | 80.0% |
@@ -29,8 +29,8 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Acceptance case status
 
-- Passing/complete: **23**; partial: **22**; pending: **10**; failing: **0**.
-- Required evidence classes mapped: **55/55**; D: 43, S: 16, P: 12, DP: 49, I: 10 cases (categories can overlap; required evidence is not a passing result).
+- Passing/complete: **24**; partial: **22**; pending: **10**; failing: **0**.
+- Required evidence classes mapped: **56/56**; D: 44, S: 16, P: 13, DP: 50, I: 10 cases (categories can overlap; required evidence is not a passing result).
 - Acceptance cases missing or invalid required evidence classes: **0**; IDs: none.
 - Acceptance cases without an evidence classification: **10**; IDs: E2-01-AC004, E2-01-AC005, E2-04-AC005, E2-06-AC005, E2-08-AC005, E2-11-AC001, E2-11-AC002, E2-11-AC003, E2-11-AC004, E2-11-AC005.
 - Unclassified source inventory entries: **701**; explicitly excluded adapter/presentation entries: **110**.
@@ -43,7 +43,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 
 ## Evidence inventory
 
-- Direct compiled-Pascal probe sessions in the last completed full suite: **185** (75 standard programs; 110 standalone sessions).
+- Direct compiled-Pascal probe sessions in the last completed full suite: **186** (76 standard programs; 110 standalone sessions).
 - Focused E2-03 typed-key player-save route (2026-12-05): D 4/4 compiled-Pascal sessions, including 2/2 fresh-session repeatability and 2/2 pinned-output sessions; DP 835/835 exact save bytes in 2/2 replays, plus 3/3 prompt outcomes and 48/48 selected state fields per replay in 2/2 replays; P runtime 2/2 and serializer 2/2. 2 earlier exploratory comparisons were excluded as non-equivalent harness setup; unexplained mismatches: 0. The trailing Pascal-only quit suffix and full state aftermath remain open. No acceptance status, integrated fixture, or clean-suite count changed. See [`2026-12-05-e2-03-keyboard-save-tape.md`](tools/compatibility/evidence/2026-12-05-e2-03-keyboard-save-tape.md).
 - Focused E2-02-AC006 verification (2026-12-04): D 2/2 fresh Pascal sessions; S source-order expectation recorded; P 2/2 injected runtime-suite runs; DP 0 because Pascal halts before any post-failure return state. The shared engine terminal latch blocks further save, world-play, tick, and game-start operations; host-process exit remains the caller's responsibility. Unexplained production mismatches: 0. Local source `668ac8c2ad79b4f42fe56f5c534745a29c6cf5cf` (tree `47dda9366029381268497cdaaa561649ea4e8ffe`); published mirror [`ff6eb18ee2caa30dc9a6b25ea6919b59923244fc`](https://github.com/kerryhigh/zzt-port/commit/ff6eb18ee2caa30dc9a6b25ea6919b59923244fc). Toolchain: Turbo Pascal 5.5; DOSBox-X 2022.09.0; Android NDK 30.0.16248370 / Clang 21.0.0; Node v22.19.0. [Evidence](tools/compatibility/evidence/2026-12-04-e2-02-boardclose-oom.md).
 - Supplemental EditorAppendBoard evidence: **1** direct Pascal session; **2** D/DP comparisons, **28/28** append-state fields, and **1154/1154** complete .ZZT bytes match the pinned Pascal output (SHA-256 `7583AED4B8E35C33F8B9AD84525D8BE7F3267366D51C6B4ED33E5C021FC1028F`; zero differences); plus 7 P-only assertions. The 28-field mutation comparator uses a BoardClose stub; the full save comparison invokes production BoardClose/WorldSave with no close/save stubs. Focused toolchain: TP 5.5, DOSBox-X 2026.10.01, Node v22.19.0, NDK 27.2.12479018. This focused evidence is separate from the last clean-suite totals and adds no acceptance closure.
@@ -51,7 +51,7 @@ A percentage is shown only for a finite checklist-case denominator. Source enume
 - Supplemental missing-board `BoardOpen` evidence: **5/5** direct Pascal runs returned under controlled heap fills; the separate Pascal/production control comparison matched **2/2** defined outcomes. Both are outside clean-suite totals; out-of-record heap bytes are excluded, with no acceptance closure.
 - Supplemental missing-trailing-board title route: **10278/10278** state fields matched across 3 title/play/return checkpoints; 0 differences. This route starts on complete board 0. The earlier focused capture used DOSBox-X file version 2022.09.0; the same route is included in the latest clean suite as one direct session and one comparison. It adds no E2-10 fixture or acceptance closure. See [`2026-11-28-e2-02-missing-trailing-title-route.md`](tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md).
 - Supplemental missing-current-board title route: **36/36** defined fields matched across 3 P/C/T checkpoints; 0 differences. It selects absent CurrentBoard=1, opens the zero-length record, plays one paused cycle, and returns to title. The clean suite includes one direct session and one comparison. Pascal's stale board-name bytes and all out-of-record state are excluded as allocator-dependent. No E2-10 fixture or acceptance status is closed. See [`2026-11-28-e2-02-missing-current-board-title-route.md`](tools/compatibility/evidence/2026-11-28-e2-02-missing-current-board-title-route.md).
-- Direct Pascal-to-production differential invocations in the last completed full suite: **91/91** passed; failed: **0**; last complete result: **91/91 configured direct Pascal-to-production differential routes passed on local source commit 28350adeb1adf274f33fe5d5980ac1b4220fbf1b (tree 9e320ba88dacc0f8726ead207a2e8d415592eca7); this includes the newly added controlled FWDZERO forward-nil case once. The focused two-session repeat was not counted twice. All ten existing E2-10 integrated fixtures passed in the same reused-stage run; no unexplained comparable mismatch**.
+- Direct Pascal-to-production differential invocations in the last completed full suite: **92/92** passed; failed: **0**; last complete result: **92/92 configured direct Pascal-to-production differential routes passed on local source commit 176e5a8b1dead90690555594d4a2e89b37f8aa99 (tree 2748cc1389549914044f185651bca61538fdc8b8), including the SELZERO controlled nil self-reference route once. The two-capture focused repeat is not counted twice. All ten existing E2-10 fixtures passed in the same reused-stage run; no unexplained comparable mismatch**.
 - Direct Player tick/cell-write differential for E2-08-AC004: **144/144** fields across 18 routes; phase residues **14/14**; result: passed (D+DP; included in the direct suite totals and not counted as an E2-10 fixture). See [`2026-11-28-e2-08-player-tick-draw.md`](tools/compatibility/evidence/2026-11-28-e2-08-player-tick-draw.md).
 - E2-08-AC001 capture boundary: scope_classified_not_engine_mismatch; exploratory x<80 trace 145 writes (136 at x>=60), first widened-count divergence 35 versus 5 at T1. Classified as sidebar presentation scope and explicitly excluded from clean-suite totals, acceptance pass counts, and unexplained mismatches. See [`2026-11-28-e2-08-platform-neutral-cell-capture.md`](tools/compatibility/evidence/2026-11-28-e2-08-platform-neutral-cell-capture.md).
 - Direct `.HI` Pascal-to-shared-engine byte comparisons: **1606/1606** passed (1 save, 1598 load/reset, 7 insertion cases); source-model rows: **256**.
@@ -394,7 +394,7 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ### Mandatory remaining work
 
-- E2-02: verify remaining .ZZT/.SAV/.BRD/.HI valid, malformed, truncation, serialization, and round-trip cases. The controlled forward DataLen reference to a previously nil/zero stat is resolved; self, nonnil/unknown, out-of-range, and allocator-history variants remain open.
+- E2-02: verify remaining .ZZT/.SAV/.BRD/.HI valid, malformed, truncation, serialization, and round-trip cases. The controlled forward DataLen reference to a previously nil/zero stat is resolved; other self references with nonzero/unknown pointer words, nonnil/unknown, out-of-range, and allocator-history variants remain open.
 - E2-02: complete the remaining .ZZT/.SAV/.BRD/.HI valid, malformed, truncation, serialization, and round-trip matrix; the 289-prefix .BRD sweep and trailing-data/save-reopen subcases are supplemental only.
 - E2-01: complete source-to-shared-engine routine mapping; centralize remaining editor mutations and normalize source inventory scope exclusions.
 - E2-02: complete the frozen byte/error boundary matrix for all four formats, including per-field serialization cases, applicable truncation boundaries, returned errors, reset/preservation, and untouched-buffer suffix comparisons. The six-case empty/one-byte-header and 0-3-byte-payload EditorTransferBoard matrix, five-value signed .BRD and nine-field .SAV boundary differentials, .BRD stat counts 0/1/149/150 (10,660 payload bytes matched) and .SAV/.ZZT WorldSave board counts 0/1/99/100 (8 full files / 467,992 bytes matched), strings, Boolean/reserved records, and one shared-script DataLen=-2 alias record (2,025 bytes matched), .SAV Boolean/reserved records, embedded NUL and CP437 00/80/82/FF bytes in all 13 WorldSave strings per .SAV/.ZZT file, including all ten flags, and .SAV/.ZZT stale-tail records covering four strings each (26,465 bytes matched per file), now have D/DP evidence; keep E2-02 open until the remaining frozen matrix passes.
@@ -428,18 +428,16 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ## Latest verification record
 
-- Last completed full Pascal-runner record: exit code 0; passed; full reused-stage compatibility regression, not the E2-11 clean-staging gate.
+- Last completed full Pascal-runner record: exit code 0; passed; full reused-stage regression; not the E2-11 clean-staging gate.
 - Latest integrated Pascal differential `E2-10-F10`: exit 0; 24015 snapshot fields, 0 logical sound events, 29 ordered playfield cell writes, 610/610 generated-save stable bytes, and 858/858 loaded-file round-trip stable bytes matched.
 - Toolchain: Borland Turbo Pascal 5.5 (TPC.EXE and TURBO.TPL; excluded from repository); DOSBox-X 2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6; external tool, not redistributed.
-- Platform build toolchains: Windows: Visual Studio 2022 MSBuild 17.14.19, Windows SDK 10.0.26100.0, Release x64; build succeeded and CTest 3/3 passed on source tree 9e320ba88dacc0f8726ead207a2e8d415592eca7; Android: Gradle 8.11.1 offline; Android NDK 27.2.12479018 / Clang 18.0.3; :app:assembleDebug and :app:assembleAndroidTest succeeded on source tree 9e320ba88dacc0f8726ead207a2e8d415592eca7; no device/emulator smoke this run.
-- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `28350adeb1adf274f33fe5d5980ac1b4220fbf1b`; published GitHub mirror: [`d66de3d541fc6f9ff0e6de3c20b51df665c5f74c`](https://github.com/kerryhigh/zzt-port/commit/d66de3d541fc6f9ff0e6de3c20b51df665c5f74c).
+- Platform build toolchains: Windows: Visual Studio 2022 MSBuild 17.14.19, Release x64; native build succeeded and CTest 3/3 passed against local tree 2748cc1389549914044f185651bca61538fdc8b8; Android: Gradle 8.11.1 offline; Android NDK 27.2.12479018 / Clang 18.0.3; :app:assembleDebug and :app:assembleAndroidTest succeeded against local tree 2748cc1389549914044f185651bca61538fdc8b8; no device/emulator smoke.
+- Source revision: LibZoo baseline `7fb3e89a8467e66a4b8cbc290c708b9fa5290886`; local LibZoo overlay `e5d2fe7`; Pascal source hashes in the manifest; tested local root revision: `176e5a8b1dead90690555594d4a2e89b37f8aa99`; published GitHub mirror: [`a7a9bd6544845319429df6c41314f38bc0d27faa`](https://github.com/kerryhigh/zzt-port/commit/a7a9bd6544845319429df6c41314f38bc0d27faa).
 - Last completed full Pascal suite exit code: 0; command recorded: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DosboxExecutable 'C:\DOSBox-X\dosbox-x.exe'`.
 - Recorded clean-stage runner checkpoint (2026-12-04): passed; no failure reported. Its historical clean-run record is retained separately from the later regression rerun.
 - Run record: [`latest_verification.json`](tools/compatibility/latest_verification.json).
-- Most recent full Pascal-runner attempt (2026-12-07): passed; 185 direct Pascal sessions, 91/91 configured comparisons, 10/10 integrated fixtures, 238 checkpoints / 824821 state fields / 169 logical cycles, runtime exit 0, and 0 unexplained comparable mismatches. It reused existing staging; it earns no E2-11 clean-suite credit. Source `28350adeb1adf274f33fe5d5980ac1b4220fbf1b`.
-- SCROLLTH pin correction follow-up: `-ScrollTouchOnly` exited 0; direct Pascal probe completed; 2/2 cases, 522/522 sound-queue fields, 9782/9782 ordered cell events, and 8000/8000 final screen bytes matched. The raw DOS capture was not recorded bytes; CRLF-to-LF normalization matched the pinned oracle.
-- RUFFIAN tick follow-up: `-RuffianTickOnly` exited 0; 8/8 cases and 272/272 fields matched.
-- Latest compatibility regression rerun (2026-12-07): 185 direct Pascal sessions, 91/91 comparisons, runtime exit 0, and 10/10 existing integrated fixtures. This reused existing staging directories and does not satisfy the E2-11 fresh-staging final gate. Source `28350adeb1adf274f33fe5d5980ac1b4220fbf1b` (tree `9e320ba88dacc0f8726ead207a2e8d415592eca7`); published checkpoint [`d66de3d541fc6f9ff0e6de3c20b51df665c5f74c`](https://github.com/kerryhigh/zzt-port/commit/d66de3d541fc6f9ff0e6de3c20b51df665c5f74c).
+- Most recent full Pascal-runner attempt (2026-12-07): passed; 186 direct Pascal sessions, 92/92 configured comparisons, 10/10 integrated fixtures, 238 checkpoints / 824821 state fields / 169 logical cycles, runtime exit 0, and 0 unexplained comparable mismatches. It reused existing staging; it earns no E2-11 clean-suite credit. Source `176e5a8b1dead90690555594d4a2e89b37f8aa99`.
+- Latest compatibility regression rerun (2026-12-07): 186 direct Pascal sessions, 92/92 comparisons, runtime exit 0, and 10/10 existing integrated fixtures. This reused existing staging directories and does not satisfy the E2-11 fresh-staging final gate. Source `176e5a8b1dead90690555594d4a2e89b37f8aa99` (tree `2748cc1389549914044f185651bca61538fdc8b8`); published checkpoint [`a7a9bd6544845319429df6c41314f38bc0d27faa`](https://github.com/kerryhigh/zzt-port/commit/a7a9bd6544845319429df6c41314f38bc0d27faa).
 
 ### Supplemental E2-09 board-info numeric/toggle differential
 
@@ -521,10 +519,10 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ### Current development attempt
 
-- Focused E2-02 case `2026-12-07-e2-02-negative-nonnull-alias-fix`: 1/1 selected route; 16/16 fields matched. Direct Pascal sessions: 2/2; differential invocations: 1/1; runtime-suite executions: 1/1; unexplained mismatches: 0.
-- Source `94eff1293202c002033e9d980934b3bed5969feb` (tree `f9d6d77861bffda98823b938e0ec04b229c3075b`); published source checkpoint [`e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8`](https://github.com/kerryhigh/zzt-port/commit/e1dd4fd326ef5dc32cf48f0451c160c043fe7fa8). This supplemental route does not alter clean-suite totals or close an acceptance case.
-- Toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Android NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in `tools/compatibility/latest_verification.json`.
-- Evidence: [`tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md`](tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md).
+- Focused E2-02 case `2026-12-07-e2-02-self-zero-alias`: 1/1 selected route; 19/19 fields matched. Direct Pascal sessions: 2/2; differential invocations: 2/2; runtime-suite executions: 1/1; unexplained mismatches: 0.
+- Source `176e5a8b1dead90690555594d4a2e89b37f8aa99` (tree `2748cc1389549914044f185651bca61538fdc8b8`); published source checkpoint [`a7a9bd6544845319429df6c41314f38bc0d27faa`](https://github.com/kerryhigh/zzt-port/commit/a7a9bd6544845319429df6c41314f38bc0d27faa). This verifies and closes `E2-02-AC007` only; it does not close blocker `E2-02` or earn clean-suite credit.
+- Toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Android NDK/Clang 27.2.12479018 / Clang 18.0.3; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in `tools/compatibility/latest_verification.json`.
+- Evidence: [`tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md`](tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md).
 
 ### E2-04 focused callback refresh
 
@@ -626,7 +624,6 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-07: E2-02 .ZZT WorldLoad prefix shard 13312-13823: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 13,824/26,465 total prefixes covered; 12,641 remain. No acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
 - 2026-12-07: E2-02 .ZZT WorldLoad prefix shard 13824-14335: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 14,336/26,465 total prefixes covered; 12,129 remain. No acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
 - 2026-12-07: E2-02 .ZZT WorldLoad prefix shard 14336-14847: 512/512 prefixes and 1,733,120/1,733,120 comparable fields match in two fresh Pascal captures; no unexplained differences. 14,848/26,465 total prefixes covered; 11,617 remain. No acceptance or blocker closure. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
 - 2026-12-07: E2-02 shared BoardOpen now accepts an earlier nil zero-length script and a two-link negative DataLen alias chain: 16/16 fields match two fresh Pascal sessions. Serializer/runtime regressions, Android builds and 3/3 Windows CTest checks passed. Other alias histories remain open. [evidence](tools/compatibility/evidence/2026-12-07-e2-02-negative-zero-alias.md)
@@ -634,6 +631,7 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 - 2026-12-07: Full reused-stage regression passed: 183 Pascal sessions and 10/10 integrated fixtures (238 checkpoints / 824,821 state fields). A later non-nil alias mismatch was found and fixed by focused verification; the fix was not in that run. [evidence](tools/compatibility/evidence/2026-12-07-alias-full-regression.md)
 - 2026-12-07: E2-02 non-nil zero-length alias mismatch fixed: two fresh Pascal sessions match 16/16 state fields and 432/432 BoardClose bytes. Opaque identity lifecycle, editor cleanup, #BIND ownership, runtime/serializer and platform build regressions pass. Broader aliases remain open. [evidence](tools/compatibility/evidence/2026-12-07-e2-02-negative-nonnull-alias.md)
 - 2026-12-07: New controlled Pascal forward-alias probe: stat 1 DataLen=-2 loads when the prior stat 2 is nil/zero, but shared production returns -2. Two fresh Pascal sessions agree; this existing E2-02 case remains open. [evidence](tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md)
+- 2026-12-07: E2-02-AC007 added after direct Pascal exposed a controlled nil self-alias acceptance mismatch. Two Pascal sessions repeat byte-identically; production matches 19/19 fields each and serializer guards pass. Full reused-stage regression: 186 Pascal sessions, 92/92 direct routes, 10/10 integrated fixtures, zero unexplained mismatches. Windows CTest 3/3 and Android debug/androidTest builds pass; no device test. Published on zzt-port; E2-02 remains partial and E2-11 clean gate remains pending. [evidence](tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md)
 
 ## Latest E2-04 focused follow-ups
 
