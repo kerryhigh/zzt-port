@@ -128,6 +128,15 @@
       "remote_parent": "728fd796f020531d407dddaab3799deaf68fffe4",
       "subject": "fix(E2-02): preserve controlled nonnil self aliases",
       "verification": "GitHub integration confirmed all 11 uploaded blob object IDs, exact tree, mapped parent, non-force main advancement, and probe fetch."
+    },
+    {
+      "local": "7bd82586ef41d22c346dc0127bc15d98d43fc04b",
+      "remote": "7aa21f96eaaeaa50b6c872fdf085a5a6fb386b95",
+      "tree": "23b3de808ea6e5f94361d05e782af8915d643300",
+      "local_parent": "900892b54788d91f6397f1bd15a19fe796f34c2f",
+      "remote_parent": "a6aa5527db041e976cdd1c0d88d435971d5934b3",
+      "subject": "docs(E2-02): record AC008 verification progress",
+      "verification": "GitHub integration confirmed exact tree and mapped parent, updated main without force, and fetched the current checklist, report, and evidence excerpts."
     }
   ]
 }

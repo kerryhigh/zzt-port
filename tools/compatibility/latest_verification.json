@@ -33889,6 +33889,15 @@
         "local_parent": "7886adef56babed6184e0408cfc37c900ddc2ed0",
         "published_parent": "728fd796f020531d407dddaab3799deaf68fffe4",
         "verification": "Connected GitHub integration verified each uploaded blob SHA, exact tree and mapped parent, advanced main without force, then fetched the new SELNNIL.PAS probe from main."
+      },
+      {
+        "local_commit": "7bd82586ef41d22c346dc0127bc15d98d43fc04b",
+        "local_tree_sha": "23b3de808ea6e5f94361d05e782af8915d643300",
+        "published_commit": "7aa21f96eaaeaa50b6c872fdf085a5a6fb386b95",
+        "published_tree_sha": "23b3de808ea6e5f94361d05e782af8915d643300",
+        "local_parent": "900892b54788d91f6397f1bd15a19fe796f34c2f",
+        "published_parent": "a6aa5527db041e976cdd1c0d88d435971d5934b3",
+        "verification": "GitHub integration fetched the commit and main ref, verified exact tree and mapped parent, and fetched COMPATIBILITY_PROGRESS.md, ENGINE_2.0_CHECKLIST.md, and AC008 evidence from main."
       }
     ],
     "acceptance_inventory_adjudications": [
