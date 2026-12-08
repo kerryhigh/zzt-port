@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-3",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-4",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -905,6 +905,41 @@
         "S",
         "P"
       ]
+    },
+    {
+      "id": "E2-02-AC007",
+      "blocker": "E2-02",
+      "kind": "acceptance_requirement",
+      "requirement": "For a serialized .BRD stat with DataLen=-statIndex and a zero Data pointer word, original BoardOpen preserves the stat's nil Data and negative DataLen self-assignment. Two fresh direct Pascal sessions must repeat byte-identical captures; production must match the full signed DataLen, nilness, coordinates, and alias relations; production .BRD import must preserve the controlled state. Nonzero self-pointer/unknown allocator states and out-of-range offsets retain their separate guards.",
+      "checklist_location": "ENGINE_2.0_CHECKLIST.md:191",
+      "status": "complete",
+      "evidence_class": "D+DP+P",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS::BoardOpen:216-268"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_board_read_internal",
+        "third_party/libzoo/src/libzoo/zoo_editor_brd.c::zoo_editor_brd_parse"
+      ],
+      "test_fixture": [
+        "tools/pascal-compat/SELZERO.PAS",
+        "tools/pascal-compat/compare-self-zero-alias.js",
+        "tools/serializer-compat/world_roundtrip.c::run_self_zero_alias",
+        "tools/pascal-compat/verify.ps1::-SelfZeroAliasOnly",
+        "tools/serializer-compat/verify.ps1"
+      ],
+      "oracle_output": [
+        "tools/pascal-compat/oracle-outputs/SELZERO.BRD",
+        "tools/pascal-compat/oracle-outputs/SELZERO.OUT"
+      ],
+      "verification_result": "Passed: two fresh Pascal outputs byte-identical; production BoardOpen matched 19/19 normalized fields for each; serializer P guards passed for production .BRD importer and rejection of uncontrolled pointer/offset cases.",
+      "required_evidence_classes": [
+        "D",
+        "DP",
+        "P"
+      ],
+      "addition_basis": "Direct D/DP evidence exposed an observable Pascal acceptance versus production ZOO_ERROR_INVAL (-2), a material compatibility defect in the existing E2-02 serialized alias scope.",
+      "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md"
     },
     {
       "id": "E2-03-AC001",
@@ -61840,7 +61875,7 @@
     ]
   },
   "summary": {
-    "acceptance_cases": 55,
+    "acceptance_cases": 56,
     "routines": 223,
     "element_callbacks": 58,
     "branch_sites": 991,
@@ -61860,7 +61895,7 @@
     "oop_bind_selectors": 3,
     "oop_parser_error_paths": 9
   },
-  "change_policy": "Frozen finite acceptance scope. Correction 1 completed source-inventory accounting without changing acceptance IDs. Correction 2 adds only E2-02-AC006 after repeatable direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Correction 3 corrects the EditorAppendBoard source location without changing acceptance IDs. Future mandatory additions remain limited to newly demonstrated material compatibility defects.",
+  "change_policy": "Frozen finite acceptance scope. Corrections 1 and 3 correct source inventory accounting/locations without changing acceptance IDs. Correction 2 adds E2-02-AC006 after direct-Pascal and production evidence established a material BoardClose allocation-failure discrepancy. Correction 4 adds only E2-02-AC007 after a direct Pascal differential established a material controlled nil self-alias discrepancy in .BRD BoardOpen. Future mandatory additions remain limited to newly demonstrated material compatibility defects.",
   "source_inventory_correction": {
     "revision": "engine-2.0-initial-freeze-correction-1",
     "date": "2026-11-30",
@@ -61889,5 +61924,17 @@
     "reason": "The frozen EditorAppendBoard routine row incorrectly associated GAME.PAS:278-287 with that symbol and listed its declaration both as a point and a body span. Source inspection and the declaration audit show the routine is declared in EDITOR.PAS:51 with body span 51-67; correcting the location changes no acceptance IDs, scope, or verification status.",
     "acceptance_case_ids_changed": [],
     "evidence": "tools/compatibility/evidence/2026-12-04-e2-01-routine-inventory-audit.md"
+  },
+  "acceptance_inventory_correction_2": {
+    "revision": "engine-2.0-initial-freeze-correction-4",
+    "previous_revision": "engine-2.0-initial-freeze-correction-3",
+    "date": "2026-12-07",
+    "reason": "Two fresh compiled-Pascal captures and production BoardOpen/.BRD import comparisons showed that original BoardOpen accepts a controlled DataLen=-1 nil self-reference while the prior implementation rejected it with ZOO_ERROR_INVAL (-2). This material defect adds one finite case within the existing E2-02 serialized-alias scope.",
+    "added_case_ids": [
+      "E2-02-AC007"
+    ],
+    "case_count_before": 55,
+    "case_count_after": 56,
+    "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-self-zero-alias.md"
   }
 }

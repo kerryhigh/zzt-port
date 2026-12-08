@@ -102,6 +102,30 @@ static int use_forward_zero_fixture(zoo_state *target, const uint8_t *fixture, u
     return 0;
 }
 
+/* Preserve the complete signed Pascal DataLen for a self-alias differential. */
+int run_self_zero_alias(uint32_t input_len) {
+    int i, ret;
+    uint16_t data_len;
+    ret = use_forward_zero_fixture(&state, input_data, input_len);
+    if (ret != 0) return ret;
+    ret = zoo_board_open(&state, 0);
+    if (ret != 0) return ret;
+    output_size = 0;
+    output_data[output_size++] = (uint8_t) state.world.info.current_board;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    for (i = 1; i <= 3; i++) {
+        output_data[output_size++] = state.board.stats[i].x;
+        output_data[output_size++] = state.board.stats[i].y;
+        data_len = (uint16_t) state.board.stats[i].data_len;
+        output_data[output_size++] = (uint8_t) data_len;
+        output_data[output_size++] = (uint8_t) (data_len >> 8);
+        output_data[output_size++] = state.board.stats[i].data != NULL;
+    }
+    output_data[output_size++] = state.board.stats[1].data == state.board.stats[2].data;
+    output_data[output_size++] = state.board.stats[2].data == state.board.stats[3].data;
+    return 0;
+}
+
 static int forward_zero_stat_data_length_offset(const uint8_t *fixture, uint32_t input_len,
         int target_stat, size_t *offset_out) {
     size_t offset = 2 + 51;
@@ -203,16 +227,28 @@ int run_forward_alias_safety(uint32_t input_len) {
     world_save_data[data_len_offset] = 0xFF;
     world_save_data[data_len_offset + 1] = 0xFF;
     ret = use_forward_zero_fixture(&state, world_save_data, input_len);
-    if (ret != 0 || zoo_board_open(&state, 0) != ZOO_ERROR_INVAL) return -111;
+    if (ret != 0 || zoo_board_open(&state, 0) != 0 ||
+            state.board.stats[1].data != NULL || state.board.stats[1].data_len != -1)
+        return -111;
     memset(&test_board, 0, sizeof(test_board));
-    if (zoo_editor_brd_import_record(world_save_data, input_len, &test_board) != ZOO_ERROR_INVAL)
-        return -112;
+    ret = zoo_editor_brd_import_record(world_save_data, input_len, &test_board);
+    if (ret != 0) return -112;
+    if (test_board.stats[1].data != NULL) return -115;
+    if (test_board.stats[1].data_len != -1) return -116;
+    zoo_editor_brd_free(&test_board);
+
+    memcpy(world_save_data, input_data, input_len);
+    world_save_data[data_len_offset] = 0xFF;
+    world_save_data[data_len_offset + 1] = 0xFF;
+    world_save_data[data_len_offset - 6] = 1;
+    ret = use_forward_zero_fixture(&state, world_save_data, input_len);
+    if (ret != 0 || zoo_board_open(&state, 0) != ZOO_ERROR_INVAL) return -113;
 
     memcpy(world_save_data, input_data, input_len);
     world_save_data[data_len_offset] = 0xFC;
     world_save_data[data_len_offset + 1] = 0xFF;
     ret = use_forward_zero_fixture(&state, world_save_data, input_len);
-    if (ret != 0 || zoo_board_open(&state, 0) != ZOO_ERROR_INVAL) return -113;
+    if (ret != 0 || zoo_board_open(&state, 0) != ZOO_ERROR_INVAL) return -114;
     return 0;
 }
 

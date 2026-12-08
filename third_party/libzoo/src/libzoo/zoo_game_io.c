@@ -575,16 +575,26 @@ static int zoo_io_board_read_internal(zoo_io_handle *h, zoo_board *board, bool e
 			}
 #endif
 		} else if (stat->data_len < 0) {
-			// Pascal stores shared object code as a negative reference to an
-			// earlier stat. Keep that aliasing behavior, but reject malformed
-			// indices before they can read outside the stats already loaded.
+			// Pascal stores shared object code as a negative stat reference.
+			// Keep controlled nil self/forward references without interpreting
+			// a serialized DOS pointer as a host address.
 			int source_stat_id = -(int) stat->data_len;
 			zoo_stat *source_stat;
+			static const uint8_t nil_pointer[4] = {0, 0, 0, 0};
 
-			if (source_stat_id <= 0 || source_stat_id > board->stat_count || source_stat_id == ix)
+			if (source_stat_id <= 0 || source_stat_id > board->stat_count)
 				return ZOO_ERROR_INVAL;
 
 			source_stat = &board->stats[source_stat_id];
+			if (source_stat_id == ix) {
+				// BoardOpen first copies this TStat, then assigns Data and DataLen
+				// from Board.Stats[ix] itself. With a serialized nil pointer, those
+				// Pascal self-assignments leave nil and the negative length intact.
+				if (source_stat->data != NULL || source_stat->data_cleared_by_heap_reset ||
+						memcmp(source_stat->io_data_pointer, nil_pointer, sizeof(nil_pointer)) != 0)
+					return ZOO_ERROR_INVAL;
+				continue;
+			}
 			if (source_stat_id > ix &&
 					(source_stat->data_len != 0 || source_stat->data != NULL ||
 					 source_stat->data_cleared_by_heap_reset))

@@ -166,7 +166,17 @@ int zoo_editor_brd_parse(const uint8_t *bytes, size_t length, zoo_board *board) 
             if (!editor_brd_read(&reader, stat->data, (size_t) stat->data_len)) return ZOO_ERROR_INVAL;
         } else if (stat->data_len < 0) {
             int reference = -((int) stat->data_len);
-            if (reference <= 0 || reference > stat_count || reference == i) return ZOO_ERROR_INVAL;
+            if (reference <= 0 || reference > stat_count) return ZOO_ERROR_INVAL;
+            if (reference == i) {
+                static const uint8_t nil_pointer[4] = {0, 0, 0, 0};
+                /* Pascal copies the stat first, then self-assigns Data and
+                   DataLen. A controlled nil pointer leaves both fields as
+                   serialized, including the negative DataLen. */
+                if (stat->data != NULL || stat->data_cleared_by_heap_reset ||
+                        memcmp(stat->io_data_pointer, nil_pointer, sizeof(nil_pointer)) != 0)
+                    return ZOO_ERROR_INVAL;
+                continue;
+            }
             if (reference > i &&
                     (board->stats[reference].data_len != 0 || board->stats[reference].data != NULL ||
                      board->stats[reference].data_cleared_by_heap_reset))

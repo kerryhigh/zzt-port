@@ -16,7 +16,7 @@ node tools/pascal-compat/compare-forward-zero-alias.js build/serializer-compatib
 
 Result: **16/16 normalized state fields match**. This directly verifies the controlled in-bounds forward-to-known-nil case. The implementation tracks when the engine has definitely reset a stat to nil, rather than treating every zero-length or unknown target as nil.
 
-Production-only regression guards (P evidence) also cover the `.BRD` parser and actual `BoardClose` → `BoardOpen` history, and retain rejection for self references, targets beyond the serialized stat count, nonnil targets, and cleared/unknown targets after heap reset. These guards are production checks; they are not Pascal behavior evidence.
+Production-only regression guards (P evidence) also cover the `.BRD` parser and actual `BoardClose` → `BoardOpen` history, and retain rejection for uncontrolled self references with nonzero or unknown pointer words, targets beyond the serialized stat count, nonnil targets, and cleared/unknown targets after heap reset. The controlled nil self-reference is covered separately by AC007. These guards are production checks; they are not Pascal behavior evidence.
 
 ## Full regression and platform builds
 
@@ -26,4 +26,4 @@ The Windows Release x64 build and CTest passed (3/3). The Android debug and andr
 
 ## Remaining scope
 
-This result resolves only the controlled in-bounds forward alias to a previously nil, zero-length target. Self references, nonnil or unknown targets, out-of-range offsets, other allocator histories, and the remaining valid/malformed `.ZZT`, `.SAV`, `.BRD`, and `.HI` serialization matrix remain in E2-02. No acceptance IDs were added, no integrated fixture was added, and no release blocker was closed by this case alone.
+This result resolves only the controlled in-bounds forward alias to a previously nil, zero-length target. Other self references with nonzero or unknown pointer words, nonnil or unknown targets, out-of-range offsets, other allocator histories, and the remaining valid/malformed `.ZZT`, `.SAV`, `.BRD`, and `.HI` serialization matrix remain in E2-02. No acceptance IDs were added, no integrated fixture was added, and no release blocker was closed by this case alone.
