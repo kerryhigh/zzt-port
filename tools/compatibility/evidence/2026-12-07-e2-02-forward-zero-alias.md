@@ -1,13 +1,29 @@
-# E2-02: forward DataLen reference to a seeded empty stat
+# E2-02: forward `DataLen` reference to a seeded empty stat
 
-**Status: known mismatch.** Two fresh Turbo Pascal 5.5 sessions compiled from the reconstructed reference accept a board whose stat 1 has `DataLen=-2` while the previously existing stat 2 is explicitly nil and zero-length. Original `BoardOpen` copies that controlled state, then reads stat 2's own record. The shared engine at local checkpoint `94eff1293202c002033e9d980934b3bed5969feb` instead rejects the same board with `ZOO_ERROR_INVAL (-2)` before producing a comparable state.
+**Status: verified for this controlled history; E2-02 remains partial.** Direct compiled-Pascal evidence and a direct differential now agree for the in-bounds forward reference from stat 1 to the previously seeded nil, zero-length stat 2. The shared engine change is in local source commit `28350adeb1adf274f33fe5d5980ac1b4220fbf1b`, tree `9e320ba88dacc0f8726ead207a2e8d415592eca7`, published as connector commit [`d66de3d`](https://github.com/kerryhigh/zzt-port/commit/d66de3d541fc6f9ff0e6de3c20b51df665c5f74c).
 
-The probe [`FWDZERO.PAS`](../../pascal-compat/FWDZERO.PAS) calls original `WorldCreate`, `AddStat`, `BoardClose` and `BoardOpen`. It verifies the old stat 2 pointer and length are nil/zero, changes only stat 1's serialized `DataLen` word to `-2`, and suppresses video output. Two fresh DOSBox-X captures were byte-identical. The resulting Pascal state has three stats, zero script lengths, nil pointers, and equal nil aliases. No host pointer values or unspecified allocator bytes are compared.
+## Direct Pascal and production comparison (D + DP)
 
-The source-produced board fixture [`FWDZERO.BRD`](../../pascal-compat/oracle-outputs/FWDZERO.BRD) is 432 bytes, SHA-256 `49ba9eae8eaf1f9b0c7c729fa974278e1322afdb7a08c762f6b9990e4917a85d`; the 46-byte [`FWDZERO.OUT`](../../pascal-compat/oracle-outputs/FWDZERO.OUT) SHA-256 is `8378176519a6a25a5917d1de7bece3fcff49e5bcb05252837d514d458c771c84`. The comparator uses the actual shared `zoo_board_open` with equivalent initially nil stat state:
+The probe [`FWDZERO.PAS`](../../pascal-compat/FWDZERO.PAS) calls original `WorldCreate`, `AddStat`, `BoardClose`, and `BoardOpen`. It verifies stat 2 starts nil with length zero, changes only stat 1's serialized `DataLen` word to `-2`, then checks the opened state. Two fresh Turbo Pascal 5.5 / DOSBox-X sessions produced byte-identical captures. Pascal accepts the board and reports three stats with nil pointers, zero lengths, and equal nil aliases; no numeric pointer values or unspecified allocator bytes are compared.
+
+The source-produced board fixture [`FWDZERO.BRD`](../../pascal-compat/oracle-outputs/FWDZERO.BRD) is 432 bytes, SHA-256 `49ba9eae8eaf1f9b0c7c729fa974278e1322afdb7a08c762f6b9990e4917a85d`; the 46-byte [`FWDZERO.OUT`](../../pascal-compat/oracle-outputs/FWDZERO.OUT) SHA-256 is `8378176519a6a25a5917d1de7bece3fcff49e5bcb05252837d514d458c771c84`.
+
+The comparator uses the production `zoo_board_open` path with equivalent known-nil initial stat state:
 
 ```powershell
 node tools/pascal-compat/compare-forward-zero-alias.js build/serializer-compatibility/world_roundtrip.wasm tools/pascal-compat/oracle-outputs/FWDZERO.BRD tools/pascal-compat/oracle-outputs/FWDZERO.OUT
 ```
 
-The command currently fails with error `-2`, as expected. Build the production harness first with `tools/serializer-compat/verify.ps1`. This is a controlled in-bounds forward-reference history; other prior stat states, self references, out-of-range references, and allocator-dependent stale pointers are not assumed equivalent. The case belongs to the existing E2-02 malformed and alias coverage; it adds no acceptance ID or blocker closure.
+Result: **16/16 normalized state fields match**. This directly verifies the controlled in-bounds forward-to-known-nil case. The implementation tracks when the engine has definitely reset a stat to nil, rather than treating every zero-length or unknown target as nil.
+
+Production-only regression guards (P evidence) also cover the `.BRD` parser and actual `BoardClose` → `BoardOpen` history, and retain rejection for self references, targets beyond the serialized stat count, nonnil targets, and cleared/unknown targets after heap reset. These guards are production checks; they are not Pascal behavior evidence.
+
+## Full regression and platform builds
+
+The reused-stage full compatibility regression passed on this source tree with exit code 0: **185 direct Pascal sessions** (75 standard probes plus 110 standalone and fixture sessions), **91/91 configured direct differential routes**, and all **10/10 E2-10 integrated fixtures**. The replay comparison covered 238 checkpoints, 824,821 state fields, and 169 logical-cycle checkpoints / 587,560 cycle fields, with zero unexplained mismatches. Full log: `build/e2-forward-alias-full-regression.log`, SHA-256 `D1E0FE5541FBC1FA1D7F36ACC8AADEBF7D0DA862497A6AFD3CF6C9484E9A2FAE`. Staging was reused, so this is not the E2-11 clean release gate.
+
+The Windows Release x64 build and CTest passed (3/3). The Android debug and androidTest targets built offline for the configured architectures. No Android device or emulator smoke was run in this verification.
+
+## Remaining scope
+
+This result resolves only the controlled in-bounds forward alias to a previously nil, zero-length target. Self references, nonnil or unknown targets, out-of-range offsets, other allocator histories, and the remaining valid/malformed `.ZZT`, `.SAV`, `.BRD`, and `.HI` serialization matrix remain in E2-02. No acceptance IDs were added, no integrated fixture was added, and no release blocker was closed by this case alone.

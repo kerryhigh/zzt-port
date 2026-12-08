@@ -512,7 +512,7 @@
           "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
           "test_fixture": "tools/pascal-compat/FWDZERO.PAS",
           "oracle_output": "tools/pascal-compat/oracle-outputs/FWDZERO.OUT",
-          "verification_result": "Failing: Pascal accepts a forward reference to a controlled nil/zero prior stat; shared production returns -2. Case remains partial.",
+          "verification_result": "Passed: two fresh direct Pascal captures are byte-identical; the shared zoo_board_open comparison matches all 16 normalized fields for the controlled in-bounds forward reference to a known nil/zero stat. Production-only guards retain rejection for self, out-of-range, nonnil, and cleared/unknown targets. Broader E2-02 cases remain open.",
           "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md"
         }
       ]
@@ -784,7 +784,7 @@
           "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
           "test_fixture": "tools/pascal-compat/FWDZERO.PAS",
           "oracle_output": "tools/pascal-compat/oracle-outputs/FWDZERO.OUT",
-          "verification_result": "Failing: Pascal accepts a forward reference to a controlled nil/zero prior stat; shared production returns -2. Case remains partial.",
+          "verification_result": "Passed: two fresh direct Pascal captures are byte-identical; the shared zoo_board_open comparison matches all 16 normalized fields for the controlled in-bounds forward reference to a known nil/zero stat. Production-only guards retain rejection for self, out-of-range, nonnil, and cleared/unknown targets. Broader E2-02 cases remain open.",
           "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md"
         }
       ]
@@ -859,7 +859,7 @@
           "production_implementation": "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
           "test_fixture": "tools/pascal-compat/FWDZERO.PAS",
           "oracle_output": "tools/pascal-compat/oracle-outputs/FWDZERO.OUT",
-          "verification_result": "Failing: Pascal accepts a forward reference to a controlled nil/zero prior stat; shared production returns -2. Case remains partial.",
+          "verification_result": "Passed: two fresh direct Pascal captures are byte-identical; the shared zoo_board_open comparison matches all 16 normalized fields for the controlled in-bounds forward reference to a known nil/zero stat. Production-only guards retain rejection for self, out-of-range, nonnil, and cleared/unknown targets. Broader E2-02 cases remain open.",
           "evidence": "tools/compatibility/evidence/2026-12-07-e2-02-forward-zero-alias.md"
         }
       ]

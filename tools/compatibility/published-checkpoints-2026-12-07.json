@@ -87,7 +87,13 @@
       "tree": "c21644b0b5c6004eaf2b48b449ff83d4ae15612d",
       "remote_parent": "7b5271d51b4f6e0e6c89a133537f71226d91985d",
       "subject": "docs(E2-02): record negative-to-zero alias evidence"
+    },
+    {
+      "local": "28350adeb1adf274f33fe5d5980ac1b4220fbf1b",
+      "remote": "d66de3d541fc6f9ff0e6de3c20b51df665c5f74c",
+      "tree": "9e320ba88dacc0f8726ead207a2e8d415592eca7",
+      "remote_parent": "ae432cb38578ad57b216faac77c35385fc94f54b",
+      "subject": "fix(E2-02): preserve controlled forward nil aliases"
     }
   ]
 }
-
