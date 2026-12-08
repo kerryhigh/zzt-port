@@ -154,6 +154,66 @@ int run_self_nonnull_alias(uint32_t input_len) {
     return 0;
 }
 
+/* Capture a controlled forward alias to a zero-length stat carrying a
+   non-nil serialized DOS pointer. The pointer is identity data, never a host
+   address to dereference. */
+int run_forward_nonnull_alias(uint32_t input_len) {
+    int ret;
+    int i;
+    ret = use_forward_zero_fixture(&state, input_data, input_len);
+    if (ret != 0) return ret;
+    ret = zoo_board_open(&state, 0);
+    if (ret != 0) return ret;
+    if (state.board.stat_count != 3) return -120;
+    output_size = 0;
+    output_data[output_size++] = (uint8_t) state.world.info.current_board;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    output_data[output_size++] = (uint8_t) (state.board.stat_count >> 8);
+    for (i = 1; i <= 2; i++) {
+        zoo_stat *stat = &state.board.stats[i];
+        uint16_t data_len = (uint16_t) stat->data_len;
+        output_data[output_size++] = stat->x;
+        output_data[output_size++] = stat->y;
+        output_data[output_size++] = (uint8_t) data_len;
+        output_data[output_size++] = (uint8_t) (data_len >> 8);
+        output_data[output_size++] = stat->data != NULL;
+        output_data[output_size++] = stat->data_is_opaque;
+    }
+    output_data[output_size++] = memcmp(state.board.stats[2].io_data_pointer, "\0\0\0\0", 4) != 0;
+    output_data[output_size++] = state.board.stats[1].data == state.board.stats[2].data;
+    output_data[output_size++] = state.board.stats[2].data == (char *) state.board.stats[2].io_data_pointer;
+    return 0;
+}
+
+int run_editor_brd_forward_nonnull_alias(uint32_t input_len) {
+    int ret;
+    int i;
+    if (input_len < 2 || input_len > FIXTURE_CAP) return -90;
+    heap_used = 0;
+    output_size = 0;
+    memset(&test_board, 0, sizeof(test_board));
+    ret = zoo_editor_brd_import_record(input_data, input_len, &test_board);
+    if (ret != 0) return ret;
+    if (test_board.stat_count != 3) return -121;
+    output_data[output_size++] = (uint8_t) test_board.stat_count;
+    output_data[output_size++] = (uint8_t) (test_board.stat_count >> 8);
+    for (i = 1; i <= 2; i++) {
+        zoo_stat *stat = &test_board.stats[i];
+        uint16_t data_len = (uint16_t) stat->data_len;
+        output_data[output_size++] = stat->x;
+        output_data[output_size++] = stat->y;
+        output_data[output_size++] = (uint8_t) data_len;
+        output_data[output_size++] = (uint8_t) (data_len >> 8);
+        output_data[output_size++] = stat->data != NULL;
+        output_data[output_size++] = stat->data_is_opaque;
+    }
+    output_data[output_size++] = memcmp(test_board.stats[2].io_data_pointer, "\0\0\0\0", 4) != 0;
+    output_data[output_size++] = test_board.stats[1].data == test_board.stats[2].data;
+    output_data[output_size++] = test_board.stats[2].data == (char *) test_board.stats[2].io_data_pointer;
+    zoo_editor_brd_free(&test_board);
+    return 0;
+}
+
 static int forward_zero_stat_data_length_offset(const uint8_t *fixture, uint32_t input_len,
         int target_stat, size_t *offset_out) {
     size_t offset = 2 + 51;

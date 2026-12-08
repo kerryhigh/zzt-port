@@ -83,6 +83,7 @@ param(
     [switch]$NegativeZeroAliasOnly,
     [switch]$NegativeNonNullAliasOnly,
     [switch]$ForwardZeroAliasOnly,
+    [switch]$ForwardNonNullAliasOnly,
     [switch]$SelfZeroAliasOnly,
     [switch]$SelfNonNullAliasOnly,
     [switch]$EditorAppendOnly,
@@ -289,6 +290,7 @@ if ($BoardZeroAliasOnly) { $stageName = 'pascal-compat-board-zero-alias' }
 if ($NegativeZeroAliasOnly) { $stageName = 'pascal-compat-negative-zero-alias' }
 if ($NegativeNonNullAliasOnly) { $stageName = 'pascal-compat-negative-nonnull-alias' }
 if ($ForwardZeroAliasOnly) { $stageName = 'pascal-compat-forward-zero-alias' }
+if ($ForwardNonNullAliasOnly) { $stageName = 'pascal-compat-forward-nonnull-alias' }
 if ($SelfZeroAliasOnly) { $stageName = 'pascal-compat-self-zero-alias' }
 if ($SelfNonNullAliasOnly) { $stageName = 'pascal-compat-self-nonnull-alias' }
 if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
@@ -744,6 +746,7 @@ $probeFiles = @(
     @{ Source = 'ZNEGZERO.PAS'; DosName = 'ZNEGZERO.PAS'; Program = 'ZNEGZERO'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'NNEGZERO.PAS'; DosName = 'NNEGZERO.PAS'; Program = 'NNEGZERO'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'FWDZERO.PAS'; DosName = 'FWDZERO.PAS'; Program = 'FWDZERO'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'FWDNNIL.PAS'; DosName = 'FWDNNIL.PAS'; Program = 'FWDNNIL'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'SELZERO.PAS'; DosName = 'SELZERO.PAS'; Program = 'SELZERO'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'SELNNIL.PAS'; DosName = 'SELNNIL.PAS'; Program = 'SELNNIL'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDDEC.PAS'; DosName = 'BOARDDEC.PAS'; Program = 'BOARDDEC'; CompileFlags = '/B /EBIN /UBIN' },
@@ -6084,6 +6087,73 @@ if ($SelfNonNullAliasOnly) {
     return
 }
 
+if ($ForwardNonNullAliasOnly) {
+    Write-Host 'Compiling the original Pascal for a forward alias to a controlled live zero-length stat.'
+    Invoke-DosboxSession 'FWDNNIL-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    if ([IO.File]::ReadAllText((Join-Path $stageRoot 'ENGINE.LOG')) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation failed. See $stageRoot\ENGINE.LOG."
+    }
+    Invoke-DosboxSession 'FWDNNIL-COMPILE' @('TPC.EXE /B /EBIN /UBIN FWDNNIL.PAS > FWDNNIL.LOG')
+    if ([IO.File]::ReadAllText((Join-Path $stageRoot 'FWDNNIL.LOG')) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal probe compilation failed. See $stageRoot\FWDNNIL.LOG."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "FWDNNIL-DP-$sessionIndex" @('BIN\FWDNNIL.EXE')
+        foreach ($extension in @('OUT', 'BRD')) {
+            $capture = Join-Path $stageRoot "FWDNNIL.$extension"
+            if (-not (Test-Path -LiteralPath $capture -PathType Leaf)) {
+                throw "Pascal session $sessionIndex did not write FWDNNIL.$extension."
+            }
+            Copy-Item -LiteralPath $capture -Destination (Join-Path $stageRoot "FWDNNI$sessionIndex.$extension") -Force
+        }
+    }
+    $firstOut = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'FWDNNI1.OUT'))
+    $secondOut = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'FWDNNI2.OUT'))
+    if ([Convert]::ToBase64String($firstOut) -cne [Convert]::ToBase64String($secondOut)) {
+        throw 'Fresh direct-Pascal forward non-nil alias output captures differ.'
+    }
+    $normalizedBoards = @()
+    foreach ($sessionIndex in 1..2) {
+        $bytes = [IO.File]::ReadAllBytes((Join-Path $stageRoot "FWDNNI$sessionIndex.BRD"))
+        $offset = 2 + 51
+        $cells = 0
+        while ($cells -lt 1500) {
+            if ($offset + 3 -gt $bytes.Length) { throw 'Truncated FWDNNIL RLE map.' }
+            $count = [int]$bytes[$offset]
+            if ($count -eq 0) { $count = 256 }
+            $cells += $count
+            $offset += 3
+        }
+        if ($cells -ne 1500 -or $offset + 86 + 2 -gt $bytes.Length) { throw 'Malformed FWDNNIL board.' }
+        $statCountOffset = $offset + 86
+        if ([BitConverter]::ToInt16($bytes, $statCountOffset) -ne 3) { throw 'Expected three FWDNNIL object stats.' }
+        $targetPointerOffset = $statCountOffset + 2 + (2 * 33) + 17
+        if (($bytes[$targetPointerOffset..($targetPointerOffset + 3)] | Where-Object { $_ -ne 0 }).Count -eq 0) {
+            throw 'Pascal BoardClose did not retain the live target pointer word.'
+        }
+        $normalized = [byte[]]$bytes.Clone()
+        [Array]::Clear($normalized, $targetPointerOffset, 4)
+        $normalizedBoards += ,$normalized
+    }
+    if ([Convert]::ToBase64String($normalizedBoards[0]) -cne [Convert]::ToBase64String($normalizedBoards[1])) {
+        throw 'Fresh direct-Pascal forward non-nil alias boards differ outside the controlled pointer word.'
+    }
+    Push-Location $repoRoot
+    try {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File 'tools/serializer-compat/verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Serializer verification failed: $LASTEXITCODE." }
+        foreach ($sessionIndex in 1..2) {
+            & node 'tools/pascal-compat/compare-forward-nonnil-alias.js' `
+                (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') `
+                (Join-Path $stageRoot "FWDNNI$sessionIndex.BRD") `
+                (Join-Path $stageRoot "FWDNNI$sessionIndex.OUT")
+            if ($LASTEXITCODE -ne 0) { throw "Pascal/production forward non-nil alias differential failed in capture $sessionIndex with exit code $LASTEXITCODE." }
+        }
+    } finally { Pop-Location }
+    Write-Host 'Two direct Pascal captures and BoardOpen/.BRD editor comparisons passed after pointer normalization.'
+    return
+}
+
 if ($ForwardZeroAliasOnly) {
     Write-Host 'Compiling the original Pascal engine for a negative DataLen alias to a previously seeded nil stat.'
     Invoke-DosboxSession 'FWDZERO-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
@@ -6928,7 +6998,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'SELZERO', 'SELNNIL')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'FWDNNIL', 'SELZERO', 'SELNNIL')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -6960,15 +7030,16 @@ foreach ($probe in $probeFiles) {
         # and run inside the long batch its output stayed empty, while the
         # focused direct-Pascal/production run captured all seven routes.
         # All are clock-independent.
-        if ($probe.Program -eq 'SELNNIL') {
+        if ($probe.Program -in @('SELNNIL', 'FWDNNIL')) {
+            $capturePrefix = if ($probe.Program -eq 'SELNNIL') { 'SELNNI' } else { 'FWDNNI' }
             foreach ($sessionIndex in 1..2) {
-                Invoke-DosboxSession "SELNNIL-DP-$sessionIndex" @("BIN\$($probe.Program).EXE") 'max'
+                Invoke-DosboxSession "$($probe.Program)-DP-$sessionIndex" @("BIN\$($probe.Program).EXE") 'max'
                 foreach ($extension in @('OUT', 'BRD')) {
-                    $capture = Join-Path $stageRoot "SELNNIL.$extension"
+                    $capture = Join-Path $stageRoot "$($probe.Program).$extension"
                     if (-not (Test-Path -LiteralPath $capture -PathType Leaf)) {
-                        throw "Pascal session $sessionIndex did not write SELNNIL.$extension."
+                        throw "Pascal session $sessionIndex did not write $($probe.Program).$extension."
                     }
-                    Copy-Item -LiteralPath $capture -Destination (Join-Path $stageRoot "SELNNI$sessionIndex.$extension") -Force
+                    Copy-Item -LiteralPath $capture -Destination (Join-Path $stageRoot "$capturePrefix$sessionIndex.$extension") -Force
                 }
             }
         } elseif ($probe.Program -eq 'CENTIPR') {
@@ -9442,7 +9513,7 @@ foreach ($negativeNonNullFixture in @('NNEGZERO.OUT', 'NNEGZERO.BRD', 'NNEGCAN.B
         throw "Direct Pascal non-nil zero-length alias probe did not write $negativeNonNullFixture."
     }
 }
-foreach ($aliasFixture in @('FWDZERO.OUT', 'FWDZERO.BRD', 'SELZERO.OUT', 'SELZERO.BRD', 'SELNNIL.OUT', 'SELNNIL.BRD')) {
+foreach ($aliasFixture in @('FWDZERO.OUT', 'FWDZERO.BRD', 'FWDNNI1.OUT', 'FWDNNI1.BRD', 'FWDNNI2.OUT', 'FWDNNI2.BRD', 'SELZERO.OUT', 'SELZERO.BRD', 'SELNNIL.OUT', 'SELNNIL.BRD')) {
     if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $aliasFixture) -PathType Leaf)) {
         throw "Direct Pascal nil-alias probe did not write $aliasFixture."
     }
@@ -9526,6 +9597,13 @@ try {
             (Join-Path $stageRoot "SELNNI$sessionIndex.BRD") `
             (Join-Path $stageRoot "SELNNI$sessionIndex.OUT")
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal non-nil self-alias differential failed in capture $sessionIndex with exit code $LASTEXITCODE." }
+    }
+    foreach ($sessionIndex in 1..2) {
+        & node 'tools/pascal-compat/compare-forward-nonnil-alias.js' `
+            (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') `
+            (Join-Path $stageRoot "FWDNNI$sessionIndex.BRD") `
+            (Join-Path $stageRoot "FWDNNI$sessionIndex.OUT")
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal forward non-nil alias differential failed in capture $sessionIndex with exit code $LASTEXITCODE." }
     }
     & node 'tools/pascal-compat/compare-editor-brd-transfer.js' `
         $stageRoot `
@@ -10658,6 +10736,6 @@ if ($stageName -eq 'pascal-compat-verification') {
 	$playerMoveSoundProbeCount = 1
 }
 
-$directProbeCount = $probeFiles.Count + 109 + $playerMoveSoundProbeCount # Includes isolated PlayerMS; BRDALI; short-header BRDXFER; EDBINFO/EDBTIME/EDBNEI/EDBTITL/EDBCAN including the fresh EDBINFO repeat; EDCLR, EDBSEL; fresh BINDTAIL N0; six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
+$directProbeCount = $probeFiles.Count + 111 + $playerMoveSoundProbeCount # Includes two extra fresh FWDNNIL compile/run sessions; isolated PlayerMS; BRDALI; short-header BRDXFER; EDBINFO/EDBTIME/EDBNEI/EDBTITL/EDBCAN including the fresh EDBINFO repeat; EDCLR, EDBSEL; fresh BINDTAIL N0; six-case OOPRND and TRNTBL; refused-abort replay; MISSLOAD; title-P reload and title-W/P play; missing-board W/P routes; empty/short SAV refusals; ABORTLP/ABORTREF; BIOS/PIT; and TIMLIM sessions.
 Write-Host "Direct Pascal 5.5 probe sessions passed: $directProbeCount ($($probeFiles.Count) standard probes plus standalone compile/run and fixture sessions, including PLAYERMS, TIMLIM, SOUNDCNT, REGMSG, OOPRND, TRNTBL, ABORTLP/ABORTREF, and MISSLOAD-COMPILE/RUN)."
 Write-Host "Pascal oracle and production compatibility suites passed. Staging output: $stageRoot"

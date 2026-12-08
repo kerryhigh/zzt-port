@@ -74,6 +74,7 @@ void zoo_editor_brd_free(zoo_board *board) {
 int zoo_editor_brd_parse(const uint8_t *bytes, size_t length, zoo_board *board) {
     editor_brd_reader reader = {bytes, length, 0};
     uint8_t name_raw[51];
+    int16_t forward_alias[ZOO_MAX_STAT + 2] = {0};
     if (!editor_brd_read(&reader, name_raw, sizeof(name_raw))) return ZOO_ERROR_INVAL;
     memset(board, 0, sizeof(*board));
     board->io_name_valid = true;
@@ -186,8 +187,19 @@ int zoo_editor_brd_parse(const uint8_t *bytes, size_t length, zoo_board *board) 
                      board->stats[reference].data_cleared_by_heap_reset))
                 return ZOO_ERROR_INVAL;
             zoo_io_resolve_stat_alias(stat, &board->stats[reference], true);
+            if (reference > i) forward_alias[i] = (int16_t) reference;
         } else {
             zoo_io_restore_zero_pointer(board, i);
+        }
+    }
+    /* Match BoardOpen for forward references whose later zero-length record
+       preserves a non-nil DOS pointer as a controlled opaque identity. */
+    for (int i = stat_count; i > 0; i--) {
+        int reference = forward_alias[i];
+        if (reference > i) {
+            zoo_stat *source = &board->stats[reference];
+            if (source->data_len == 0 && source->data != NULL && source->data_is_opaque)
+                zoo_io_resolve_stat_alias(&board->stats[i], source, true);
         }
     }
     return 0;

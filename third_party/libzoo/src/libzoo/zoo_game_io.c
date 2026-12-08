@@ -464,6 +464,7 @@ int zoo_io_board_write(zoo_io_handle *h, zoo_board *board) {
 
 static int zoo_io_board_read_internal(zoo_io_handle *h, zoo_board *board, bool external) {
 	int ix, iy;
+	int16_t forward_alias[ZOO_MAX_STAT + 2] = {0};
 	zoo_rle_tile rle;
 	zoo_stat *stat;
 #ifdef ZOO_USE_ROM_POINTERS
@@ -577,7 +578,8 @@ static int zoo_io_board_read_internal(zoo_io_handle *h, zoo_board *board, bool e
 		} else if (stat->data_len < 0) {
 			// Pascal stores shared object code as a negative stat reference.
 			// Keep controlled nil self/forward references without interpreting
-			// a serialized DOS pointer as a host address.
+			// a serialized DOS pointer as a host address. A forward alias can be
+			// upgraded to a non-nil zero-length identity after its target is read.
 			int source_stat_id = -(int) stat->data_len;
 			zoo_stat *source_stat;
 			static const uint8_t nil_pointer[4] = {0, 0, 0, 0};
@@ -610,8 +612,24 @@ static int zoo_io_board_read_internal(zoo_io_handle *h, zoo_board *board, bool e
 				return ZOO_ERROR_INVAL;
 
 			zoo_io_resolve_stat_alias(stat, source_stat, external);
+			if (source_stat_id > ix)
+				forward_alias[ix] = (int16_t) source_stat_id;
 		} else if (external) {
 			zoo_io_restore_zero_pointer(board, ix);
+		}
+	}
+
+	/* A forward alias initially observes the target's old, nil stat contents.
+	   If the later record carries a controlled non-nil zero-length DOS pointer,
+	   BoardOpen's resulting alias has that same opaque identity. Resolve in
+	   reverse order so chains inherit the already-resolved target identity. */
+	for (ix = board->stat_count; ix > 0; ix--) {
+		int source_stat_id = forward_alias[ix];
+		if (source_stat_id > ix) {
+			zoo_stat *source_stat = &board->stats[source_stat_id];
+			if (source_stat->data_len == 0 && source_stat->data != NULL &&
+					source_stat->data_is_opaque)
+				zoo_io_resolve_stat_alias(&board->stats[ix], source_stat, external);
 		}
 	}
 
