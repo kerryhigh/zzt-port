@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "repository": "https://github.com/kerryhigh/zzt-port",
   "method": "Connected GitHub integration: exact Git tree per local checkpoint, connector-generated commit with mapped parent, non-force branch update, and independent ancestry verification.",
   "base_remote_commit": "45959bd2c2cb958a78bcd8df5eeae2a5f44eb5df",
@@ -191,6 +191,15 @@
       "remote_parent": "dd14e4f15cf8edd8995f09c9ea012bfc56debf6b",
       "subject": "docs: refresh Engine 2.0 status in README",
       "verification": "Connected GitHub integration verified the README blob SHA, exact tree and mapped parent, advanced main without force, and fetched the current status text."
+    },
+    {
+      "local": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
+      "remote": "cb71fc435ab2678ebe3a4ad7e167c03520479a20",
+      "tree": "8302925ca8613ceee1056ced36a0b26ad65a3eaf",
+      "local_parent": "a482242e3c6b33b6759bc1f85ffa971e0d5315cc",
+      "remote_parent": "10c0fce53571f4e0472086ba7f7fe4c93619eb2f",
+      "subject": "docs(github): map README status publication",
+      "verification": "The connected GitHub integration returned the main branch commit; commit metadata confirmed the exact local tree and mapped parent."
     }
   ]
 }

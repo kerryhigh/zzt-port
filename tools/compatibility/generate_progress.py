@@ -448,24 +448,33 @@ def main() -> None:
     misc = runner.get("other_suites", {})
     platform_builds = runner.get("current_shared_engine_builds", {})
     platform_revision = platform_builds.get("source_revision", "not recorded")
+    platform_evidence = platform_builds.get("evidence")
+    platform_evidence_link = (
+        f" [evidence]({platform_evidence})" if platform_evidence else ""
+    )
     android_build = platform_builds.get("android", {})
     windows_build = platform_builds.get("windows", {})
     if android_build:
+        android_abis = ", ".join(android_build.get("native_abis", [])) or "not recorded"
         android_build_summary = (
-            f"Shared engine revision `{platform_revision}`: assembleDebug exit "
-            f"{android_build.get('exit_code', 'not recorded')}, artifact "
-            f"{android_build.get('artifact_bytes', 'not recorded')} bytes; "
+            f"Checkout `{platform_revision}`: assembleDebug and assembleDebugAndroidTest exit "
+            f"{android_build.get('exit_code', 'not recorded')}; native ABIs {android_abis}; "
+            f"debug APK {android_build.get('artifact_bytes', 'not recorded')} bytes and "
+            f"androidTest APK {android_build.get('android_test_artifact_bytes', 'not recorded')} bytes; "
             f"device tested: {'yes' if android_build.get('device_tested') else 'no'}."
+            f"{platform_evidence_link}"
         )
     else:
         android_build_summary = misc.get("android_build", "not recorded").rstrip().rstrip(".") + "."
     if windows_build:
         windows_build_summary = (
-            f"Shared engine revision `{windows_build.get('source_revision', platform_revision)}`: "
+            f"Checkout `{windows_build.get('source_revision', platform_revision)}`: "
             f"{windows_build.get('configuration', 'configuration not recorded')}; build exit "
             f"{windows_build.get('exit_code', 'not recorded')}; CTest "
             f"{windows_build.get('ctest_passed', 'not recorded')}/"
-            f"{windows_build.get('ctest_total', 'not recorded')} passed."
+            f"{windows_build.get('ctest_total', 'not recorded')} passed; "
+            f"executable {windows_build.get('artifact_bytes', 'not recorded')} bytes."
+            f"{platform_evidence_link}"
         )
     else:
         windows_build_summary = misc.get("windows_ctest", "not recorded").rstrip().rstrip(".") + "."

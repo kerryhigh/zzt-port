@@ -2298,7 +2298,7 @@
       "serializer": "Passed in the clean Turbo Pascal runner on published source commit ec49c6a17f46cc4c43c7124d7e90ec5c7019abf7 (local 759c6691db7a2208704cf36e382301ecc8d96e3d); tools/serializer-compat/verify.ps1 exited 0. Exhaustive codec check covered all 65,536 signed words and 256 packed signed bytes; existing .ZZT/.SAV/.BRD fixtures, all 16 DEMO boards, malformed reads, RLE, stale strings, raw Boolean/reserved bytes, stat aliasing, partial board-length reads, and full WorldLoad partial payloads passed. The SHORTRD.PAS comparison matched ten deterministic values; the unread allocator tail is excluded. Full per-field/error-boundary matrix remains open. Focused 2026-12-02 rerun of tools/serializer-compat/verify.ps1 also exited 0 after the zero-length BoardClose/BoardOpen alias change. The 2026-12-02 BoardChange zero-length alias differential ran the serializer suite successfully; production matched 35/35 fields.",
       "highscore": "passed; shared LibZoo table code compared against 16 direct Pascal outputs (one save, eight load/reset, seven add); 256 source-derived model rows; five Android CP437 adapter assertions",
       "runtime": "Focused production runtime compatibility suite passed on 2026-12-01 during targeted OopFindLabel RESTART D/DP verification; tools/runtime-compat/verify.ps1 exited 0 on source revision 25956ffa005152d464d66220fb0920ece069b4be. This is not a full clean Pascal suite or E2-10 fixture rerun. Focused tools/runtime-compat/verify.ps1 also exited 0 on local source commit df49eee55a0a2af17267df39b5898081221de63d after the zero-length Data alias fix. tools/runtime-compat/verify.ps1 exited 0 on local test checkpoint cf99d2632a33c0b287c00c994e3c6370201cda2d after extending the zero-length alias trace across BoardChange.",
-      "android_compat": "Passed after shared-source revision 29522c73662c1e8b029fff23ba29d5fc01297769; powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1 exited 0; all 256 CP437 bytes, colors, blink phases, monochrome mapping, and DOS keyboard mapping passed.",
+      "android_compat": "Passed on checkout d8ffc9ab15bc32a506fc6131f23d33916589a7e8; tools/android-compat/verify.ps1 exited 0; all 256 CP437 bytes, DOS attributes/blink phases, monochrome mapping, and DOS keyboard mappings passed. No device was connected. See tools/compatibility/evidence/2026-12-08-shared-engine-platform-builds.md.",
       "android_build": "Passed on local source commit df49eee55a0a2af17267df39b5898081221de63d; ./gradlew.bat :app:assembleDebug exited 0 (Gradle 8.11.1; NDK 27.2.12479018; arm64-v8a); artifact app/build/outputs/apk/debug/app-debug.apk, 820166 bytes, SHA-256 b70e77ce7860b60917b7bf7efee7f7a3237fd85b2175bfe44286a0a5994b08e8. The Android test APK also built with ./gradlew.bat :app:assembleDebugAndroidTest (exit 0), 67144 bytes, SHA-256 68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa. No device test. Non-fatal SDK XML and Android metrics-settings warnings.",
       "windows_ctest": "Passed on local source commit df49eee55a0a2af17267df39b5898081221de63d; windows/build.ps1 -BuildDirectory build/windows-zero-alias-review completed Release x64 and CTest passed 3/3 (win32_engine_io_and_80x25, sharp_bilinear_integer_and_fractional, win32_pcm_pascal_drum_timing). Artifact build/windows-zero-alias-review/Release/ZZT.exe, 140800 bytes, SHA-256 e9a49837e0ae05346fde94c156eb04a8195165d1594787ffa109505cbbe90d84."
     },
@@ -9431,33 +9431,41 @@
       "inventory_case_count_before_and_after": 54
     },
     "current_shared_engine_builds": {
-      "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
-      "verified_tree_sha": "ee17bc9ea95c853a84f14db77f877b7aa21db993",
-      "local_source_commit": "01baa6c533a447d631bee93328ef89ec24ffbaad",
-      "published_revision": null,
-      "published_tree_sha": null,
-      "publication_status": "the connected @GitHub integration truncates a required large blob at 40,000 bytes; no branch ref was advanced for this checkpoint. Continue local work until the authorized integration can publish the complete tree",
+      "source_revision": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
+      "verified_tree_sha": "8302925ca8613ceee1056ced36a0b26ad65a3eaf",
+      "local_source_commit": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
+      "published_revision": "cb71fc435ab2678ebe3a4ad7e167c03520479a20",
+      "published_tree_sha": "8302925ca8613ceee1056ced36a0b26ad65a3eaf",
+      "publication_status": "The connected GitHub integration verified this exact checkout tree on public main before the platform recheck.",
       "android": {
-        "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+        "source_revision": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
+        "engine_source_revision": "41d1afed344bc18a43d9c5fe084ab2f11b729c17",
         "exit_code": 0,
         "artifact": "app/build/outputs/apk/debug/app-debug.apk",
-        "artifact_bytes": 842158,
-        "artifact_sha256": "966B1DB2F455DB80022B7AA92F6554D6D34801A2AD7A8BFB200E48E2054E5A3F",
+        "artifact_bytes": 1124046,
+        "artifact_sha256": "a6965fcb432b0e5c60a3edae86f516fdeb211b6ceeba3fc6ba2a69ab4508713d",
+        "android_test_artifact": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+        "android_test_artifact_bytes": 67144,
+        "android_test_artifact_sha256": "68e04cc2f2c2883442c141c7310f18f21c5fba4dd2a95977b2912cb8ed743ffa",
         "native_abis": [
           "arm64-v8a",
           "x86_64"
         ],
         "device_tested": false,
-        "command": ".\\gradlew.bat --gradle-user-home build/gradle-home --no-daemon --offline :app:assembleDebug",
+        "command": "$env:GRADLE_USER_HOME='build/gradle-home'; .\\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest",
         "gradle": "8.11.1",
+        "java": "Temurin 17.0.20.1",
         "ndk": "27.2.12479018",
+        "android_compat_exit_code": 0,
+        "android_compat_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/android-compat/verify.ps1",
         "warnings": [
           "Android metrics settings file was not writable.",
           "Installed SDK processing tools reported an SDK XML version mismatch."
         ]
       },
       "windows": {
-        "source_revision": "01baa6c533a447d631bee93328ef89ec24ffbaad",
+        "source_revision": "d8ffc9ab15bc32a506fc6131f23d33916589a7e8",
+        "engine_source_revision": "41d1afed344bc18a43d9c5fe084ab2f11b729c17",
         "configuration": "Release x64",
         "exit_code": 0,
         "ctest_passed": 3,
@@ -9468,12 +9476,17 @@
           "win32_pcm_pascal_drum_timing"
         ],
         "artifact": "build/windows-stage1/Release/ZZT.exe",
-        "artifact_bytes": 145920,
-        "artifact_sha256": "9FCFEB925A87C8D48A4654D9AF01CE5D2433DDAD73F4A43CB30D1B8A73882530",
+        "artifact_bytes": 147456,
+        "artifact_sha256": "a47f1396a17c9a1d0333aed7346dfe8a7c5e582940da779c57dfe58a15080d6c",
         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File windows/build.ps1",
         "compiler": "Visual Studio 2022 MSBuild 17.14.19",
-        "windows_sdk": "10.0.26100.0"
-      }
+        "windows_sdk": "10.0.26100.0",
+        "warnings": [
+          "MSVC conversion, signedness, and unused-variable warnings; build and CTest passed."
+        ]
+      },
+      "engine_source_revision": "41d1afed344bc18a43d9c5fe084ab2f11b729c17",
+      "evidence": "tools/compatibility/evidence/2026-12-08-shared-engine-platform-builds.md"
     },
     "e2_04_touch_callback_revalidation": {
       "date": "2026-11-29",
