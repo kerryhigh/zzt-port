@@ -170,11 +170,15 @@ int zoo_editor_brd_parse(const uint8_t *bytes, size_t length, zoo_board *board) 
             if (reference == i) {
                 static const uint8_t nil_pointer[4] = {0, 0, 0, 0};
                 /* Pascal copies the stat first, then self-assigns Data and
-                   DataLen. A controlled nil pointer leaves both fields as
-                   serialized, including the negative DataLen. */
-                if (stat->data != NULL || stat->data_cleared_by_heap_reset ||
-                        memcmp(stat->io_data_pointer, nil_pointer, sizeof(nil_pointer)) != 0)
+                   DataLen. Preserve a nil pointer or retain a non-nil DOS
+                   address as an opaque identity token, including the negative
+                   DataLen; neither case is a host address to dereference. */
+                if (stat->data != NULL || stat->data_cleared_by_heap_reset)
                     return ZOO_ERROR_INVAL;
+                if (memcmp(stat->io_data_pointer, nil_pointer, sizeof(nil_pointer)) != 0) {
+                    stat->data = (char *) stat->io_data_pointer;
+                    stat->data_is_opaque = true;
+                }
                 continue;
             }
             if (reference > i &&

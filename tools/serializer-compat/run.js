@@ -625,5 +625,5 @@ function parseBoard(bytes, start) {
   new Uint8Array(memory.buffer, input_ptr(), forwardAliasFixture.length).set(forwardAliasFixture);
   const forwardAliasSafety = run_forward_alias_safety(forwardAliasFixture.length);
   if (forwardAliasSafety !== 0) throw new Error(`Forward alias production safety checks returned ${forwardAliasSafety}`);
-  console.log('Nil aliases: BoardOpen and .BRD import accept controlled forward and self nil targets; heap-reset, nonnil self pointers, nonnil forward targets, and out-of-range references remain guarded');
+  console.log('Nil aliases: controlled forward/nil-self and nonnil-self identities load; heap-reset history, nonnil forward targets, and out-of-range references remain guarded');
 })().catch(error => { console.error(error); process.exitCode = 99; });

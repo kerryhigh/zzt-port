@@ -126,6 +126,34 @@ int run_self_zero_alias(uint32_t input_len) {
     return 0;
 }
 
+/* Compare a Pascal negative self-reference carrying a non-nil DOS pointer.
+   The pointer word is observable as an opaque identity token, never a host
+   address to dereference. */
+int run_self_nonnull_alias(uint32_t input_len) {
+    int ret;
+    zoo_stat *stat;
+    uint16_t data_len;
+    ret = use_forward_zero_fixture(&state, input_data, input_len);
+    if (ret != 0) return ret;
+    ret = zoo_board_open(&state, 0);
+    if (ret != 0) return ret;
+    stat = &state.board.stats[1];
+    data_len = (uint16_t) stat->data_len;
+    output_size = 0;
+    output_data[output_size++] = (uint8_t) state.world.info.current_board;
+    output_data[output_size++] = (uint8_t) state.board.stat_count;
+    output_data[output_size++] = (uint8_t) (state.board.stat_count >> 8);
+    output_data[output_size++] = stat->x;
+    output_data[output_size++] = stat->y;
+    output_data[output_size++] = (uint8_t) data_len;
+    output_data[output_size++] = (uint8_t) (data_len >> 8);
+    output_data[output_size++] = stat->data != NULL;
+    output_data[output_size++] = stat->data_is_opaque;
+    output_data[output_size++] = memcmp(stat->io_data_pointer, "\0\0\0\0", 4) != 0;
+    output_data[output_size++] = stat->data == (char *) stat->io_data_pointer;
+    return 0;
+}
+
 static int forward_zero_stat_data_length_offset(const uint8_t *fixture, uint32_t input_len,
         int target_stat, size_t *offset_out) {
     size_t offset = 2 + 51;
@@ -162,8 +190,8 @@ static int forward_zero_stat_data_length_offset(const uint8_t *fixture, uint32_t
     return -1;
 }
 
-/* Production-only safety checks for nil forward references and states that
-   only look nil because the engine discarded their earlier heap storage. */
+/* Production-only guards for unresolved aliases and states that only look nil
+   because the engine discarded their earlier heap storage. */
 int run_forward_alias_safety(uint32_t input_len) {
     static char nonnull_zero_data = 'N';
     uint32_t offset;
@@ -242,7 +270,18 @@ int run_forward_alias_safety(uint32_t input_len) {
     world_save_data[data_len_offset + 1] = 0xFF;
     world_save_data[data_len_offset - 6] = 1;
     ret = use_forward_zero_fixture(&state, world_save_data, input_len);
-    if (ret != 0 || zoo_board_open(&state, 0) != ZOO_ERROR_INVAL) return -113;
+    if (ret != 0 || zoo_board_open(&state, 0) != 0 ||
+            state.board.stats[1].data_len != -1 || state.board.stats[1].data == NULL ||
+            !state.board.stats[1].data_is_opaque ||
+            state.board.stats[1].data != (char *) state.board.stats[1].io_data_pointer)
+        return -113;
+    memset(&test_board, 0, sizeof(test_board));
+    ret = zoo_editor_brd_import_record(world_save_data, input_len, &test_board);
+    if (ret != 0 || test_board.stats[1].data_len != -1 || test_board.stats[1].data == NULL ||
+            !test_board.stats[1].data_is_opaque ||
+            test_board.stats[1].data != (char *) test_board.stats[1].io_data_pointer)
+        return -117;
+    zoo_editor_brd_free(&test_board);
 
     memcpy(world_save_data, input_data, input_len);
     world_save_data[data_len_offset] = 0xFC;
@@ -1335,6 +1374,36 @@ int run_editor_brd_chained_alias_topology(uint32_t input_len) {
     }
     zoo_editor_brd_free(&brd_test_board);
     return topology_result;
+}
+
+int run_editor_brd_self_nonnull_alias(uint32_t input_len) {
+    int result;
+    zoo_stat *stat;
+    uint16_t data_len;
+    if (input_len < 2 || input_len > FIXTURE_CAP) return -90;
+    heap_used = 0;
+    output_size = 0;
+    memset(&brd_test_board, 0, sizeof(brd_test_board));
+    result = zoo_editor_brd_import_record(input_data, input_len, &brd_test_board);
+    if (result != 0) return result;
+    if (brd_test_board.stat_count != 1) {
+        zoo_editor_brd_free(&brd_test_board);
+        return -101;
+    }
+    stat = &brd_test_board.stats[1];
+    data_len = (uint16_t) stat->data_len;
+    output_data[output_size++] = (uint8_t) brd_test_board.stat_count;
+    output_data[output_size++] = (uint8_t) (brd_test_board.stat_count >> 8);
+    output_data[output_size++] = stat->x;
+    output_data[output_size++] = stat->y;
+    output_data[output_size++] = (uint8_t) data_len;
+    output_data[output_size++] = (uint8_t) (data_len >> 8);
+    output_data[output_size++] = stat->data != NULL;
+    output_data[output_size++] = stat->data_is_opaque;
+    output_data[output_size++] = memcmp(stat->io_data_pointer, "\0\0\0\0", 4) != 0;
+    output_data[output_size++] = stat->data == (char *) stat->io_data_pointer;
+    zoo_editor_brd_free(&brd_test_board);
+    return 0;
 }
 
 int run_editor_brd_signed_field_roundtrip(uint32_t input_len, int32_t expected_raw) {

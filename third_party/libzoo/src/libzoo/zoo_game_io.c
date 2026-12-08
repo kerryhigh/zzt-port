@@ -588,11 +588,15 @@ static int zoo_io_board_read_internal(zoo_io_handle *h, zoo_board *board, bool e
 			source_stat = &board->stats[source_stat_id];
 			if (source_stat_id == ix) {
 				// BoardOpen first copies this TStat, then assigns Data and DataLen
-				// from Board.Stats[ix] itself. With a serialized nil pointer, those
-				// Pascal self-assignments leave nil and the negative length intact.
-				if (source_stat->data != NULL || source_stat->data_cleared_by_heap_reset ||
-						memcmp(source_stat->io_data_pointer, nil_pointer, sizeof(nil_pointer)) != 0)
+				// from Board.Stats[ix] itself. A nil pointer stays nil. A non-nil
+				// DOS pointer is retained only as an opaque identity token: its
+				// numeric value is not a valid host address and must never be read.
+				if (source_stat->data != NULL || source_stat->data_cleared_by_heap_reset)
 					return ZOO_ERROR_INVAL;
+				if (memcmp(source_stat->io_data_pointer, nil_pointer, sizeof(nil_pointer)) != 0) {
+					source_stat->data = (char *) source_stat->io_data_pointer;
+					source_stat->data_is_opaque = true;
+				}
 				continue;
 			}
 			if (source_stat_id > ix &&

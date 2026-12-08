@@ -84,6 +84,7 @@ param(
     [switch]$NegativeNonNullAliasOnly,
     [switch]$ForwardZeroAliasOnly,
     [switch]$SelfZeroAliasOnly,
+    [switch]$SelfNonNullAliasOnly,
     [switch]$EditorAppendOnly,
     [switch]$EditorSetCopyOnly,
     [switch]$EditorClearBoardOnly,
@@ -289,6 +290,7 @@ if ($NegativeZeroAliasOnly) { $stageName = 'pascal-compat-negative-zero-alias' }
 if ($NegativeNonNullAliasOnly) { $stageName = 'pascal-compat-negative-nonnull-alias' }
 if ($ForwardZeroAliasOnly) { $stageName = 'pascal-compat-forward-zero-alias' }
 if ($SelfZeroAliasOnly) { $stageName = 'pascal-compat-self-zero-alias' }
+if ($SelfNonNullAliasOnly) { $stageName = 'pascal-compat-self-nonnull-alias' }
 if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
 if ($EditorBoardSelectOnly) { $stageName = 'pascal-compat-editor-board-select' }
 if ($EditorStatSettingsOnly) { $stageName = 'pascal-compat-editor-stat-settings' }
@@ -743,6 +745,7 @@ $probeFiles = @(
     @{ Source = 'NNEGZERO.PAS'; DosName = 'NNEGZERO.PAS'; Program = 'NNEGZERO'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'FWDZERO.PAS'; DosName = 'FWDZERO.PAS'; Program = 'FWDZERO'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'SELZERO.PAS'; DosName = 'SELZERO.PAS'; Program = 'SELZERO'; CompileFlags = '/B /EBIN /UBIN' },
+    @{ Source = 'SELNNIL.PAS'; DosName = 'SELNNIL.PAS'; Program = 'SELNNIL'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDDEC.PAS'; DosName = 'BOARDDEC.PAS'; Program = 'BOARDDEC'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'BOARDRLE.PAS'; DosName = 'BOARDRLE.PAS'; Program = 'BOARDRLE'; CompileFlags = '/B /EBIN /UBIN' },
     @{ Source = 'WORLDTIT.PAS'; DosName = 'WORLDTIT.PAS'; Program = 'WORLDTIT'; CompileFlags = '/B /EBIN /UBIN' },
@@ -6043,6 +6046,44 @@ if ($SelfZeroAliasOnly) {
     return
 }
 
+if ($SelfNonNullAliasOnly) {
+    Write-Host 'Compiling original Pascal for a controlled non-nil DataLen=-1 self-reference.'
+    Invoke-DosboxSession 'SELNNIL-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    if ([IO.File]::ReadAllText((Join-Path $stageRoot 'ENGINE.LOG')) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation failed. See $stageRoot\ENGINE.LOG."
+    }
+    Invoke-DosboxSession 'SELNNIL-COMPILE' @('TPC.EXE /B /EBIN /UBIN SELNNIL.PAS > SELNNIL.LOG')
+    if ([IO.File]::ReadAllText((Join-Path $stageRoot 'SELNNIL.LOG')) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal probe compilation failed. See $stageRoot\SELNNIL.LOG."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "SELNNIL-DP-$sessionIndex" @('BIN\SELNNIL.EXE')
+        foreach ($extension in @('OUT', 'BRD')) {
+            $capture = Join-Path $stageRoot "SELNNIL.$extension"
+            if (-not (Test-Path -LiteralPath $capture -PathType Leaf)) {
+                throw "Pascal session $sessionIndex did not write SELNNIL.$extension."
+            }
+            Copy-Item -LiteralPath $capture -Destination (Join-Path $stageRoot "SELNNI$sessionIndex.$extension") -Force
+        }
+    }
+    Push-Location $repoRoot
+    try {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File 'tools/serializer-compat/verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Serializer verification failed: $LASTEXITCODE." }
+        foreach ($sessionIndex in 1..2) {
+            & node 'tools/pascal-compat/compare-self-nonnil-alias.js' `
+                (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') `
+                (Join-Path $stageRoot "SELNNI$sessionIndex.BRD") `
+                (Join-Path $stageRoot "SELNNI$sessionIndex.OUT")
+            if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal non-nil self-alias differential failed in capture $sessionIndex with exit code $LASTEXITCODE." }
+        }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Two direct Pascal sessions and production BoardOpen/.BRD editor comparisons passed; numeric DOS pointer bytes were normalized.'
+    return
+}
+
 if ($ForwardZeroAliasOnly) {
     Write-Host 'Compiling the original Pascal engine for a negative DataLen alias to a previously seeded nil stat.'
     Invoke-DosboxSession 'FWDZERO-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
@@ -6887,7 +6928,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'SELZERO')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'SELZERO', 'SELNNIL')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -6919,7 +6960,18 @@ foreach ($probe in $probeFiles) {
         # and run inside the long batch its output stayed empty, while the
         # focused direct-Pascal/production run captured all seven routes.
         # All are clock-independent.
-        if ($probe.Program -eq 'CENTIPR') {
+        if ($probe.Program -eq 'SELNNIL') {
+            foreach ($sessionIndex in 1..2) {
+                Invoke-DosboxSession "SELNNIL-DP-$sessionIndex" @("BIN\$($probe.Program).EXE") 'max'
+                foreach ($extension in @('OUT', 'BRD')) {
+                    $capture = Join-Path $stageRoot "SELNNIL.$extension"
+                    if (-not (Test-Path -LiteralPath $capture -PathType Leaf)) {
+                        throw "Pascal session $sessionIndex did not write SELNNIL.$extension."
+                    }
+                    Copy-Item -LiteralPath $capture -Destination (Join-Path $stageRoot "SELNNI$sessionIndex.$extension") -Force
+                }
+            }
+        } elseif ($probe.Program -eq 'CENTIPR') {
             Invoke-DosboxSession "$sessionPrefix-RUN" @(
                 "BIN\$($probe.Program).EXE",
                 "BIN\$($probe.Program).EXE 1",
@@ -9390,7 +9442,7 @@ foreach ($negativeNonNullFixture in @('NNEGZERO.OUT', 'NNEGZERO.BRD', 'NNEGCAN.B
         throw "Direct Pascal non-nil zero-length alias probe did not write $negativeNonNullFixture."
     }
 }
-foreach ($aliasFixture in @('FWDZERO.OUT', 'FWDZERO.BRD', 'SELZERO.OUT', 'SELZERO.BRD')) {
+foreach ($aliasFixture in @('FWDZERO.OUT', 'FWDZERO.BRD', 'SELZERO.OUT', 'SELZERO.BRD', 'SELNNIL.OUT', 'SELNNIL.BRD')) {
     if (-not (Test-Path -LiteralPath (Join-Path $stageRoot $aliasFixture) -PathType Leaf)) {
         throw "Direct Pascal nil-alias probe did not write $aliasFixture."
     }
@@ -9468,6 +9520,13 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal forward nil-alias differential failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-self-zero-alias.js' (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') (Join-Path $stageRoot 'SELZERO.BRD') (Join-Path $stageRoot 'SELZERO.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal self nil-alias differential failed with exit code $LASTEXITCODE." }
+    foreach ($sessionIndex in 1..2) {
+        & node 'tools/pascal-compat/compare-self-nonnil-alias.js' `
+            (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm') `
+            (Join-Path $stageRoot "SELNNI$sessionIndex.BRD") `
+            (Join-Path $stageRoot "SELNNI$sessionIndex.OUT")
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal non-nil self-alias differential failed in capture $sessionIndex with exit code $LASTEXITCODE." }
+    }
     & node 'tools/pascal-compat/compare-editor-brd-transfer.js' `
         $stageRoot `
         (Join-Path $repoRoot 'build\serializer-compatibility\world_roundtrip.wasm')
