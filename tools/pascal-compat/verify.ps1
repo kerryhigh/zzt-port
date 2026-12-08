@@ -145,8 +145,8 @@ function Assert-OopThenOracle([string]$OutputPath) {
     }
 }
 function Assert-OopFlowOracle([string]$OutputPath) {
-    $oraclePath = Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-05-e2-05-oop-flow-cursor-state.out'
-    $expectedHash = '981E5577FF00D0B77CE5A6F6545C8A2C62037629BFCEAA48DA5BAFE5E2A2E1F5'
+    $oraclePath = Join-Path $PSScriptRoot '..\compatibility\evidence\2026-12-08-e2-05-oop-flow-instruction-cap.out'
+    $expectedHash = 'B3536D8B269FAB955F02E0BCE01BB1CE146C3EAEBC0CC8677B19D2FC63F984D9'
     $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $oraclePath).Hash
     if ($actualHash -cne $expectedHash) {
         throw "Pinned direct-Pascal OOP flow output hash changed: $actualHash"
@@ -3426,16 +3426,16 @@ if ($OopFlowOnly) {
         throw "Direct Turbo Pascal OOP flow probe did not write OOPFLOW.OUT. See $stageRoot\OOPFLOW-COMPILE-RUN.LOG."
     }
     $oopFlowRows = [IO.File]::ReadAllLines($oopFlowOutput)
-    if ($oopFlowRows.Count -ne 11) {
-        throw "Direct Turbo Pascal OOP flow probe wrote $($oopFlowRows.Count) cases; expected 11."
+    if ($oopFlowRows.Count -ne 13) {
+        throw "Direct Turbo Pascal OOP flow probe wrote $($oopFlowRows.Count) cases; expected 13."
     }
-    for ($caseId = 1; $caseId -le 11; $caseId++) {
+    for ($caseId = 1; $caseId -le 13; $caseId++) {
         if ($oopFlowRows[$caseId - 1] -notmatch ('^{0}(?:\s+-?\d+){{27}}$' -f $caseId)) {
             throw "Unexpected Turbo Pascal OOP flow case $caseId output: $($oopFlowRows[$caseId - 1])"
         }
     }
     Assert-OopFlowOracle $oopFlowOutput
-    Write-Host "Direct compiled-Pascal OOP flow probe captured $($oopFlowRows.Count)/11 cases in $oopFlowOutput."
+    Write-Host "Direct compiled-Pascal OOP flow probe captured $($oopFlowRows.Count)/13 cases in $oopFlowOutput."
     Push-Location $repoRoot
     try {
         & '.\tools\runtime-compat\verify.ps1'
@@ -7435,10 +7435,10 @@ if (-not (Test-Path -LiteralPath $oopFlowOutputPath -PathType Leaf)) {
     throw "Turbo Pascal OOP flow probe did not create OOPFLOW.OUT. See $stageRoot\OOPFLOW.LOG."
 }
 $oopFlowRows = [IO.File]::ReadAllLines($oopFlowOutputPath)
-if ($oopFlowRows.Count -ne 11) {
-    throw "Turbo Pascal OOP flow probe should contain 11 cases; found $($oopFlowRows.Count)."
+if ($oopFlowRows.Count -ne 13) {
+    throw "Turbo Pascal OOP flow probe should contain 13 cases; found $($oopFlowRows.Count)."
 }
-for ($caseId = 1; $caseId -le 11; $caseId++) {
+for ($caseId = 1; $caseId -le 13; $caseId++) {
     if ($oopFlowRows[$caseId - 1] -notmatch ('^{0}(?:\s+-?\d+){{27}}$' -f $caseId)) {
         throw "Unexpected Turbo Pascal OOP flow case $caseId output: $($oopFlowRows[$caseId - 1])"
     }

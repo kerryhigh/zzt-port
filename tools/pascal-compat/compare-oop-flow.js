@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-const expectedCaseCount = 11;
+const expectedCaseCount = 13;
 const stateFieldsPerCase = 27;
 const rowFields = stateFieldsPerCase + 1;
 if (rows.length !== expectedCaseCount) {
@@ -44,9 +44,18 @@ if (rows.length !== expectedCaseCount) {
       }
       comparedStateFields++;
     }
+    const boundedLoopExpectations = {
+      12: { dataPos: 21, score: 17 },
+      13: { dataPos: 0, score: 33 }
+    }[caseIndex + 1];
+    if (boundedLoopExpectations) {
+      if (fields[2] !== boundedLoopExpectations.dataPos || fields[19] !== boundedLoopExpectations.score) {
+        throw new Error(`OOP flow case ${caseIndex + 1} exceeded or failed to reach Pascal's bounded self-label loop state: DataPos ${fields[2]}, Score ${fields[19]}`);
+      }
+    }
   }
 
-  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
+  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, and two capped self-label loop executions match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
