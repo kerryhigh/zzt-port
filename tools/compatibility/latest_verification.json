@@ -28099,6 +28099,19 @@
         "date": "2026-12-08",
         "summary": "E2-02-AC009 resolves the directly observed controlled nonnil forward-alias mismatch. Two fresh Pascal captures match BoardOpen and .BRD editor import; the full reused-stage run passed 190 Pascal sessions, 94 routes / 96 executions, and 10 integrated fixtures with zero unexplained mismatches. Windows CTest 3/3 and Android build targets 2/2 pass; device smoke not run. E2-02 and E2-11 remain open.",
         "evidence": "tools/compatibility/evidence/2026-12-08-e2-02-forward-nonnil-alias.md"
+      },
+      {
+        "id": "2026-12-08-e2-02-zzt-file-prefix-14848-15359",
+        "date": "2026-12-08",
+        "summary": "Supplemental .ZZT strict-prefix shard 30 (bytes 14848-15359) passed D+DP: 512/512 prefixes, 1,733,120 comparable fields, two repeated Pascal captures, 66 successful DOSBox-X sessions, zero unexplained differences; no acceptance, blocker, clean-suite, or integrated-fixture credit.",
+        "source_revision": "cbd526c0bf3a0251f51c6abcb6bcb9479c195d18",
+        "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md",
+        "acceptance_case_ids": [
+          "E2-02-AC003",
+          "E2-02-AC004",
+          "E2-02-AC005"
+        ],
+        "acceptance_inventory_changes": 0
       }
     ],
     "e2_01_routine_inventory_audit": {
@@ -40135,6 +40148,60 @@
           "local_parent": "7886adef56babed6184e0408cfc37c900ddc2ed0"
         }
       }
-    ]
+    ],
+    "latest_supplemental_attempt": {
+      "id": "2026-12-08-e2-02-zzt-file-prefix-14848-15359",
+      "date": "2026-12-08",
+      "status": "passed_supplemental_only",
+      "evidence_class": "D+DP",
+      "acceptance_case_ids": [
+        "E2-02-AC003",
+        "E2-02-AC004",
+        "E2-02-AC005"
+      ],
+      "source_revision": "cbd526c0bf3a0251f51c6abcb6bcb9479c195d18",
+      "source_tree_sha": "8a128e32125d4716cdd470b395143f8d698dcae4",
+      "verification_harness_revision": "cbd526c0bf3a0251f51c6abcb6bcb9479c195d18",
+      "format": ".ZZT",
+      "prefix_range_inclusive": [
+        14848,
+        15359
+      ],
+      "prefix_cases_matched": 512,
+      "prefix_cases_total": 512,
+      "comparable_fields_matched": 1733120,
+      "comparable_fields_total": 1733120,
+      "fields_per_case": 3385,
+      "private_exclusion": "World.BoardLen[0] private internal board-buffer length",
+      "prefix_bytes_verified": 7732992,
+      "fresh_pascal_captures_identical": true,
+      "pascal_capture_sha256": "80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db",
+      "generated_prefix_fixture_hashes_sha256": "35b5450bb18c86b6023b719ab09fd877496374e1a5107c1796e8c12548f6c4b6",
+      "dosbox_x_sessions": 66,
+      "failed_dosbox_x_sessions": 0,
+      "unexplained_differences": 0,
+      "source_fixture_bytes": 26465,
+      "source_fixture_sha256": "b54610b5a52b125fa3083f38f6beec1cf2178655575fc0d60e999e2659253831",
+      "direct_pascal_probe": "tools/pascal-compat/SAVBODY.PAS",
+      "production_harness": "tools/serializer-compat/world_roundtrip.c compiled to build/serializer-compatibility/world_roundtrip.wasm",
+      "production_wasm_harness_sha256": "6C3B084CC76E9EA0683D2852F7DEE50992BC52C57A636F76B3E5EFFDAAAB13DF",
+      "verification_script_sha256": "9F5116ABCC4D7591A248E7B97ABAEAD66D092EF5E16A7A6E0680F81A613DBE18",
+      "comparator_script_sha256": "BAC4CDD380E1D9F4D13BCEDE49CF04087E049809D32E2076025A6CFB97CB9BE1",
+      "pascal_probe_source_sha256": "B39BD2826121B6AA9D2DA12EED3382628BF4E536A9A9CBBDF4856F3C3518E248",
+      "reference_source_hash_manifest_sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538",
+      "game_pas_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+      "turbo_pascal": "Turbo Pascal Version 5.5  Copyright (c) 1983,89 Borland International",
+      "turbo_pascal_compiler_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+      "turbo_pascal_runtime_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+      "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify-sav-body-boundaries.ps1 -Format ZZT -EveryFilePrefix -FirstPrefix 14848 -LastPrefix 15359 -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable <external DOSBox-X path> -WasmPath build/serializer-compatibility/world_roundtrip.wasm",
+      "oracle_intervention": "The staged GAME.PAS changes only the DisplayIOError modal acknowledgement. SAVBODY.PAS seeds the eight Board.Stats[0] fields left uninitialized by BoardCreate to zero, matching production allocation. WorldLoad, WorldUnload, BlockRead and BoardOpen semantics are compiled from the untouched source.",
+      "acceptance_inventory_changes": 0,
+      "acceptance_case_closure_credit": false,
+      "blocker_closure_credit": false,
+      "clean_suite_credit": false,
+      "integrated_replay_credit": false,
+      "result": "512/512 consecutive prefixes matched; 1,733,120/1,733,120 comparable fields; two identical direct Pascal captures; zero unexplained differences."
+    }
   }
 }
