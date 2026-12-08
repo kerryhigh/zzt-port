@@ -101,7 +101,7 @@ static uint8_t oop_send_capture_outputs[238];
 static void init_oop_flag_slot(int slot, const char *name, uint8_t marker);
 #define OOP_FLOW_STATE_FIELDS 27
 #define OOP_FLOW_ROW_FIELDS (OOP_FLOW_STATE_FIELDS + 1)
-static int16_t oop_flow_outputs[13 * OOP_FLOW_ROW_FIELDS];
+static int16_t oop_flow_outputs[15 * OOP_FLOW_ROW_FIELDS];
 static int16_t oop_random_walk_outputs[6 * 11];
 static int oop_counter_output_count;
 static int oop_unknown_counter_output_count;
@@ -1785,6 +1785,7 @@ int32_t run_oop_flow_capture_checks(void) {
 	static char go_source[] = "#GO EAST #CYCLE 5\r";
 	static char try_source[] = "#TRY EAST #CYCLE 5\r";
 	static char bounded_label_source[] = "\r:LOOP\r#GIVE SCORE 1\r#SEND LOOP\r";
+	static char locked_label_source[] = "#LOCK\r:LOOP\r#GIVE SCORE 1\r#SEND LOOP\r";
 	static char *const sources[7] = {
 		idle_source, end_source, endgame_source, lock_source,
 		restart_source, go_source, try_source
@@ -1848,7 +1849,13 @@ int32_t run_oop_flow_capture_checks(void) {
 	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
 	output_index = capture_oop_flow_output(13, output_index);
 
-	return output_index == 13 ? 0 : 1;
+	reset_oop_flow_case(locked_label_source, (int16_t) (sizeof(locked_label_source) - 1), ZOO_E_EMPTY);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(14, output_index);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(15, output_index);
+
+	return output_index == 15 ? 0 : 1;
 }
 
 int32_t run_oop_flow_control_checks(void) {
