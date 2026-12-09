@@ -1882,8 +1882,11 @@
           }
         }
       ],
-      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
-      "nondeterminism_note": null
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending; supplemental_selected_board_info_boundary_matrix_passes",
+      "nondeterminism_note": null,
+      "boundary_fixture_group_ids": [
+        "E2-02-BOARDINFO-BYTES"
+      ]
     },
     {
       "id": "E2-02-FIELD-TBOARDINFO-ISDARK",
@@ -1945,8 +1948,11 @@
           }
         }
       ],
-      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
-      "nondeterminism_note": null
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending; supplemental_selected_board_info_boundary_matrix_passes",
+      "nondeterminism_note": null,
+      "boundary_fixture_group_ids": [
+        "E2-02-BOARDINFO-BYTES"
+      ]
     },
     {
       "id": "E2-02-FIELD-TBOARDINFO-NEIGHBORBOARDS",
@@ -2008,8 +2014,11 @@
           }
         }
       ],
-      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
-      "nondeterminism_note": null
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending; supplemental_selected_board_info_boundary_matrix_passes",
+      "nondeterminism_note": null,
+      "boundary_fixture_group_ids": [
+        "E2-02-BOARDINFO-BYTES"
+      ]
     },
     {
       "id": "E2-02-FIELD-TBOARDINFO-REENTERWHENZAPPED",
@@ -2071,8 +2080,11 @@
           }
         }
       ],
-      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
-      "nondeterminism_note": null
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending; supplemental_selected_board_info_boundary_matrix_passes",
+      "nondeterminism_note": null,
+      "boundary_fixture_group_ids": [
+        "E2-02-BOARDINFO-BYTES"
+      ]
     },
     {
       "id": "E2-02-FIELD-TBOARDINFO-MESSAGE",
@@ -2134,8 +2146,11 @@
           }
         }
       ],
-      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
-      "nondeterminism_note": null
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending; supplemental_selected_board_info_boundary_matrix_passes",
+      "nondeterminism_note": null,
+      "boundary_fixture_group_ids": [
+        "E2-02-BOARDINFO-BYTES"
+      ]
     },
     {
       "id": "E2-02-FIELD-TBOARDINFO-STARTPLAYERX",
@@ -2197,8 +2212,11 @@
           }
         }
       ],
-      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
-      "nondeterminism_note": null
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending; supplemental_selected_board_info_boundary_matrix_passes",
+      "nondeterminism_note": null,
+      "boundary_fixture_group_ids": [
+        "E2-02-BOARDINFO-BYTES"
+      ]
     },
     {
       "id": "E2-02-FIELD-TBOARDINFO-STARTPLAYERY",
@@ -2260,8 +2278,11 @@
           }
         }
       ],
-      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
-      "nondeterminism_note": null
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending; supplemental_selected_board_info_boundary_matrix_passes",
+      "nondeterminism_note": null,
+      "boundary_fixture_group_ids": [
+        "E2-02-BOARDINFO-BYTES"
+      ]
     },
     {
       "id": "E2-02-FIELD-TBOARDINFO-TIMELIMITSEC",
@@ -2323,8 +2344,11 @@
           }
         }
       ],
-      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
-      "nondeterminism_note": null
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending; supplemental_selected_board_info_boundary_matrix_passes",
+      "nondeterminism_note": null,
+      "boundary_fixture_group_ids": [
+        "E2-02-BOARDINFO-BYTES"
+      ]
     },
     {
       "id": "E2-02-FIELD-TBOARDINFO-UNKPAD",
@@ -2386,8 +2410,11 @@
           }
         }
       ],
-      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending",
-      "nondeterminism_note": null
+      "verification_result": "valid_sample_bytes_match; boolean_and_reserved_byte_cases_match; complete_field_edge_matrix_pending; supplemental_selected_board_info_boundary_matrix_passes",
+      "nondeterminism_note": null,
+      "boundary_fixture_group_ids": [
+        "E2-02-BOARDINFO-BYTES"
+      ]
     },
     {
       "id": "E2-02-FIELD-TWORLDINFO-AMMO",
@@ -3797,6 +3824,25 @@
       ],
       "verification_result": "complete_valid_table_bytes_match; malformed_and_field_edge_matrix_pending",
       "nondeterminism_note": null
+    }
+  ],
+  "supplemental_fixture_groups": [
+    {
+      "id": "E2-02-BOARDINFO-BYTES",
+      "manifest": "tools/compatibility/serialization_fixture_manifest.json#board_info_boundary_fixtures/E2-02-BOARDINFO-BYTES",
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-board-info-boundaries.md",
+      "field_ids": [
+        "E2-02-FIELD-TBOARDINFO-MAXSHOTS",
+        "E2-02-FIELD-TBOARDINFO-ISDARK",
+        "E2-02-FIELD-TBOARDINFO-NEIGHBORBOARDS",
+        "E2-02-FIELD-TBOARDINFO-REENTERWHENZAPPED",
+        "E2-02-FIELD-TBOARDINFO-MESSAGE",
+        "E2-02-FIELD-TBOARDINFO-STARTPLAYERX",
+        "E2-02-FIELD-TBOARDINFO-STARTPLAYERY",
+        "E2-02-FIELD-TBOARDINFO-TIMELIMITSEC",
+        "E2-02-FIELD-TBOARDINFO-UNKPAD"
+      ],
+      "scope": "Selected source-produced .BRD field-boundary matrix and final .ZZT/.SAV combination; complete format/field matrix remains pending."
     }
   ]
 }

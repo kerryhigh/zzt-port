@@ -346,6 +346,89 @@ def main() -> None:
                 f"Color {coverage.get('color_values_present', 'not recorded')}/"
                 f"{coverage.get('color_max', 'not recorded') - coverage.get('color_min', 0) + 1 if isinstance(coverage.get('color_max'), int) else 'not recorded'}"
             )
+    board_info_groups = serialization_manifest.get("board_info_boundary_fixtures", [])
+    board_info_files_total = sum(len(group.get("files", [])) for group in board_info_groups)
+    board_info_files_passed = 0
+    board_info_routes_total = 0
+    board_info_routes_passed = 0
+    board_info_fixture_errors = []
+
+    def decode_board_info(data: bytes, format_name: str) -> dict:
+        if format_name == ".BRD":
+            if len(data) < 2 or int.from_bytes(data[:2], "little") != len(data) - 2:
+                raise ValueError("invalid .BRD length word")
+            record = data[2:]
+        elif format_name in (".ZZT", ".SAV"):
+            if len(data) < 514:
+                raise ValueError("truncated world header")
+            length = int.from_bytes(data[512:514], "little")
+            if 514 + length > len(data):
+                raise ValueError("first board record exceeds file length")
+            record = data[514 : 514 + length]
+        else:
+            raise ValueError(f"unsupported Board.Info format {format_name}")
+        offset = 51
+        cells = 0
+        while cells < 1500:
+            if offset + 3 > len(record):
+                raise ValueError(f"truncated tile RLE at cell {cells}")
+            count = record[offset]
+            if count == 0:
+                raise ValueError(f"zero-length tile RLE at cell {cells}")
+            cells += min(count, 1500 - cells)
+            offset += 3
+        if offset + 86 > len(record):
+            raise ValueError("truncated 86-byte Board.Info record")
+        info = record[offset : offset + 86]
+        return {
+            "max_shots": info[0],
+            "is_dark_raw": info[1],
+            "neighbor_boards": list(info[2:6]),
+            "reenter_when_zapped_raw": info[6],
+            "message_length": info[7],
+            "message_prefix_hex": info[8:12].hex(),
+            "start_player_x": info[66],
+            "start_player_y": info[67],
+            "time_limit_sec": int.from_bytes(info[68:70], "little", signed=True),
+            "reserved_hex": info[70:86].hex(),
+        }
+
+    for group in board_info_groups:
+        if group.get("repeated_outputs_identical") is not True:
+            board_info_fixture_errors.append(f"{group.get('id', 'unknown')}: repeated captures not verified")
+        for fixture in group.get("files", []):
+            relative_path = fixture.get("path")
+            fixture_path = ROOT / relative_path if isinstance(relative_path, str) else None
+            file_valid = fixture_path is not None and fixture_path.is_file()
+            if not file_valid:
+                board_info_fixture_errors.append(f"{relative_path or 'unknown'}: missing fixture")
+            else:
+                fixture_bytes = fixture_path.read_bytes()
+                file_valid = (
+                    len(fixture_bytes) == fixture.get("size_bytes")
+                    and hashlib.sha256(fixture_bytes).hexdigest()
+                    == str(fixture.get("sha256", "")).lower()
+                )
+                if not file_valid:
+                    board_info_fixture_errors.append(f"{relative_path}: size/hash mismatch")
+                else:
+                    try:
+                        actual = decode_board_info(fixture_bytes, fixture.get("format", ""))
+                        if actual != fixture.get("expected_board_info"):
+                            file_valid = False
+                            board_info_fixture_errors.append(f"{relative_path}: decoded Board.Info differs from manifest")
+                    except (TypeError, ValueError) as error:
+                        file_valid = False
+                        board_info_fixture_errors.append(f"{relative_path}: {error}")
+            board_info_files_passed += int(file_valid)
+            for route in fixture.get("production_routes", []):
+                board_info_routes_total += 1
+                route_passed = (
+                    route.get("exit_code") == 0
+                    and route.get("bytes_matched") is not None
+                    and route.get("bytes_matched") == route.get("bytes_total")
+                )
+                board_info_routes_passed += int(route_passed)
     serialization_boundary_matrices = [
         item
         for item in serialization_manifest.get("verified_boundary_subcases", [])
@@ -1175,6 +1258,8 @@ def main() -> None:
         ] if checked_in_serialization_fixture_details else ["  - No checked-in source-produced serialization samples are recorded in a manifest."]),
         f"- Checked-in tile-byte boundary fixtures: **{tile_boundary_files_passed}/{tile_boundary_files_total}** files passed path, size, SHA-256, and decoded 1,500-cell coverage checks; exact production routes **{tile_boundary_routes_passed}/{tile_boundary_routes_total}**; coverage: {'; '.join(tile_boundary_details) or 'none'}; manifest/file errors: {len(tile_boundary_fixture_errors)}. Supplemental E2-02 evidence only; it does not close an acceptance case.",
         *([f"  - Tile-boundary fixture verification issue: {error}" for error in tile_boundary_fixture_errors]),
+        f"- Checked-in Board.Info boundary fixtures: **{board_info_files_passed}/{board_info_files_total}** files passed path, size, SHA-256, and decoded 86-byte field checks; exact production routes **{board_info_routes_passed}/{board_info_routes_total}**; neighbor IDs include 0, 1, MAX_BOARD-1, MAX_BOARD, and 255 with MAX_BOARD={board_info_groups[-1].get('max_board_source_value', 'not recorded') if board_info_groups else 'not recorded'}; errors: {len(board_info_fixture_errors)}. Supplemental E2-02 evidence only; no acceptance closure.",
+        *([f"  - Board.Info fixture verification issue: {error}" for error in board_info_fixture_errors]),
         *([boundary_matrix_summary(item) for item in serialization_boundary_matrices] if serialization_boundary_matrices else []),
         f"- Source-derived expectation cases: **{evidence.get('source_derived_expectations', 'not enumerated')}**; these are separate from compiled-Pascal probes.",
         f"- Production-only regression cases: **{evidence.get('production_only_regressions', 'not enumerated')}**; these remain separate from direct Pascal probes and differentials.",

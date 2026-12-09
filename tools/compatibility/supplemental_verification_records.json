@@ -4266,6 +4266,147 @@
       "production_serializer_suite_runs_passed": 1,
       "production_serializer_suite_exit_code": 0,
       "production_serializer_suite_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1"
+    },
+    {
+      "id": "2026-12-09-e2-02-board-info-boundaries",
+      "date": "2026-12-09",
+      "blocker": "E2-02",
+      "acceptance_case": "E2-02-AC002",
+      "routine": "BoardClose serialization of TBoardInfo byte and raw Boolean fields",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "3bc0d2f60e99ba45c78cc4795dee080a67c2d78b",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "oracle_output_files": [
+        {
+          "path": "tools/pascal-compat/oracle-outputs/BINFO0.BRD",
+          "size_bytes": 4674,
+          "sha256": "06d1f6e294e3cbbb61fe0be81e3e76c0d486588fde9892c4b356f2f613219ee2"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/BINFO1.BRD",
+          "size_bytes": 4674,
+          "sha256": "bbb5c703448572e70c794cc6dd547c4d8119638f57a8201ff97b75b2272dead2"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/BINFO2.BRD",
+          "size_bytes": 4674,
+          "sha256": "f30cf2252c4c09d5d6a817e6ef65d277ef53a33f4e1dac8502318c06b95fd0b8"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/BINFO3.BRD",
+          "size_bytes": 4674,
+          "sha256": "03df86c9ebdbb8e432b7ac3a8a2c02a9fd59f6b9551753c8a21a0580ef2ecf69"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/BINFO3.ZZT",
+          "size_bytes": 5186,
+          "sha256": "b5ce1ed398d25329ea6a4fbc3a8747a91e9f3fc9fc786dc5ef238de0f363fa99"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/BINFO3.SAV",
+          "size_bytes": 5186,
+          "sha256": "35eea66136dccb9b4f3f061807339e4894a8e1970821cd650a1ca25b830ec138"
+        }
+      ],
+      "direct_differential_comparisons": 15,
+      "direct_differential_comparisons_passed": 15,
+      "differential_comparisons_passed": 15,
+      "comparison_routes_total": 15,
+      "comparison_routes_matched": 15,
+      "cases_total": 15,
+      "cases_matched": 15,
+      "board_info_routes_total": 7,
+      "board_info_routes_matched": 7,
+      "board_info_fixture_files_total": 6,
+      "board_info_fixture_files_matched": 6,
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "production_serializer_suite_runs": 1,
+      "production_serializer_suite_runs_passed": 1,
+      "production_serializer_suite_exit_code": 0,
+      "production_serializer_suite_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1",
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-board-info-boundaries.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "source_hashes": {
+        "GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "GAMEVARS.PAS": "95f0f75261840f15297465e23a40f7c7df592292c810a53a4faa144ac318e1e0",
+        "SYNTHFIX.PAS": "05182dd31075abbf007594daa1fbe6461ae2afed020bfac7451114a8999df10c",
+        "compare-synthetic-fixtures.js": "5ce86fdadf75d049b60e99842f2fe15caa7204348388e409279e8d076428bd72"
+      },
+      "production_capture": {
+        "path": "build/serializer-compatibility/world_roundtrip.wasm (ignored generated artifact)",
+        "sha256": "36f8010103ec2c98b6f0a8bf9d53cd2006fc414ed853239eabfa2a6f2388d5bc"
+      },
+      "board_info_coverage": {
+        "MaxShots": [
+          0,
+          1,
+          2,
+          255
+        ],
+        "IsDark_raw": [
+          0,
+          1,
+          2,
+          255
+        ],
+        "ReenterWhenZapped_raw": [
+          0,
+          1,
+          2,
+          255
+        ],
+        "NeighborBoards_values": [
+          0,
+          1,
+          99,
+          100,
+          255
+        ],
+        "NeighborBoards_MAX_BOARD": 100,
+        "StartPlayerX": [
+          0,
+          1,
+          60,
+          255
+        ],
+        "StartPlayerY": [
+          0,
+          1,
+          25,
+          255
+        ],
+        "TimeLimitSec": [
+          -32768,
+          -1,
+          0,
+          1
+        ],
+        "Message_prefix_hex": "008082ff",
+        "unkPad_byte_cycle": [
+          0,
+          1,
+          2,
+          255
+        ]
+      },
+      "summary": "Supplemental E2-02 AC002 TBoardInfo byte boundaries passed D+DP: two fresh TP 5.5/DOSBox-X captures repeated identically; all 15 production comparisons passed, including seven Board.Info routes. Four .BRD records cover MaxShots and raw Boolean values 0/1/2/255, NeighborBoards IDs through source MAX_BOARD=100 plus 255, coordinates, signed values, CP437/NUL message prefix, and reserved bytes. The production serializer suite passed 1/1. No acceptance, E2-10, clean-suite, or blocker closure.",
+      "detail": "The final `.ZZT`/`.SAV` pair is 5,186 bytes each and differs only at IsSave byte 264. Full .BRD payloads and full world/save files matched. The first test draft expected neighbor IDs 14/15; direct source says MAX_BOARD=100, so the comparator expectation was corrected to 99/100 before the passing rerun. This was a test expectation correction, not a production/oracle mismatch. No engine semantics changed; all new evidence is supplemental."
     }
   ]
 }

@@ -10,7 +10,13 @@ end;
 var
 	boardFile: file;
 	boardLength: word;
-	i, ix, iy: integer;
+	i, ix, iy, tag: integer;
+	byteValues: array[0..3] of byte;
+	neighborValues: array[0..3] of byte;
+	startXValues, startYValues: array[0..3] of byte;
+	timeValues: array[0..3] of integer;
+	worldName: string[8];
+	byteText: string[58];
 begin
 	{ Match ordinary ZZT startup and suppress only captured display output. }
 	VideoWriteText := QuietWrite;
@@ -94,4 +100,60 @@ begin
 	WorldSave('TILEBYTE', '.ZZT');
 	World.Info.IsSave := true;
 	WorldSave('TILEBYTE', '.SAV');
+
+	{ Board.Info byte fields: source-produced boundary records for .BRD plus
+	  one matching .ZZT/.SAV pair. Boolean and reserved bytes retain raw values. }
+	byteValues[0] := 0;
+	byteValues[1] := 1;
+	byteValues[2] := 2;
+	byteValues[3] := 255;
+	neighborValues[0] := 0;
+	neighborValues[1] := 1;
+	neighborValues[2] := MAX_BOARD - 1;
+	neighborValues[3] := MAX_BOARD;
+	startXValues[0] := 0;
+	startXValues[1] := 1;
+	startXValues[2] := BOARD_WIDTH;
+	startXValues[3] := 255;
+	startYValues[0] := 1;
+	startYValues[1] := BOARD_HEIGHT;
+	startYValues[2] := 0;
+	startYValues[3] := 255;
+	timeValues[0] := -32768;
+	timeValues[1] := -1;
+	timeValues[2] := 0;
+	timeValues[3] := 1;
+	byteText := Chr(0) + Chr($80) + Chr($82) + Chr($FF);
+	for tag := 0 to 3 do begin
+		worldName := 'BINFO' + Chr(Ord('0') + tag);
+		Board.Info.MaxShots := byteValues[tag];
+		Move(byteValues[tag], Board.Info.IsDark, SizeOf(Board.Info.IsDark));
+		Board.Info.NeighborBoards[0] := neighborValues[tag];
+		Board.Info.NeighborBoards[1] := neighborValues[(tag + 1) mod 4];
+		Board.Info.NeighborBoards[2] := neighborValues[(tag + 2) mod 4];
+		Board.Info.NeighborBoards[3] := neighborValues[(tag + 3) mod 4];
+		if tag = 3 then Board.Info.NeighborBoards[3] := 255;
+		Move(byteValues[tag], Board.Info.ReenterWhenZapped, SizeOf(Board.Info.ReenterWhenZapped));
+		Board.Info.Message := byteText;
+		Board.Info.StartPlayerX := startXValues[tag];
+		Board.Info.StartPlayerY := startYValues[tag];
+		Board.Info.TimeLimitSec := timeValues[tag];
+		for i := 0 to 15 do
+			Board.Info.unkPad[70 + i] := byteValues[(i + tag) mod 4];
+		Board.Name := 'Board.Info byte boundary';
+		BoardClose;
+		boardLength := World.BoardLen[World.Info.CurrentBoard];
+		Assign(boardFile, worldName + '.BRD');
+		Rewrite(boardFile, 1);
+		BlockWrite(boardFile, boardLength, SizeOf(boardLength));
+		BlockWrite(boardFile, World.BoardData[World.Info.CurrentBoard]^, boardLength);
+		Close(boardFile);
+		if tag = 3 then begin
+			World.Info.Name := worldName;
+			World.Info.IsSave := false;
+			WorldSave(worldName, '.ZZT');
+			World.Info.IsSave := true;
+			WorldSave(worldName, '.SAV');
+		end;
+	end;
 end.
