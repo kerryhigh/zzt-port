@@ -156,6 +156,24 @@ function pascalSoundParse(input) {
   }
   console.log('WorldCreate: ResetMessageNotShownFlags sets all eleven shared message flags true');
 
+  const worldCreateStringTailsResult = reloadInstance.exports.run_world_create_string_tails_check();
+  if (worldCreateStringTailsResult !== 0) throw new Error(`WorldCreate short-string reset check returned ${worldCreateStringTailsResult}`);
+  const worldCreateStringTailsCount = reloadInstance.exports.world_create_string_tails_output_count();
+  if (worldCreateStringTailsCount !== 231) throw new Error(`WorldCreate captured ${worldCreateStringTailsCount} short-string bytes, expected 231`);
+  const worldCreateStringTails = new Int16Array(reloadInstance.exports.memory.buffer,
+    reloadInstance.exports.world_create_string_tails_output_ptr(), worldCreateStringTailsCount);
+  if (worldCreateStringTails[0] !== 0 || Array.from(worldCreateStringTails.subarray(1, 21)).some((value, i) => value !== 65 + i)) {
+    throw new Error('WorldCreate did not clear the world-name length while preserving its 20-byte stale tail');
+  }
+  for (let flag = 0; flag < 10; flag++) {
+    const offset = 21 + flag * 21;
+    if (worldCreateStringTails[offset] !== 0
+        || Array.from(worldCreateStringTails.subarray(offset + 1, offset + 21)).some((value) => value !== 65 + flag)) {
+      throw new Error(`WorldCreate did not clear flag ${flag + 1} length while preserving its stale tail`);
+    }
+  }
+  console.log('WorldCreate: world name and ten flag strings clear their lengths while preserving all 220 stale tail bytes');
+
   const soundModule = await WebAssembly.compile(fs.readFileSync(process.argv[5]));
   const soundInstance = await WebAssembly.instantiate(soundModule, {});
   const soundResult = soundInstance.exports.run_sound_parse_checks();

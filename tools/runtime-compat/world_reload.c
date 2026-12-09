@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "../../third_party/libzoo/src/libzoo/zoo.c"
+#include "zoo_pascal_string_helpers.inc"
 
 static zoo_state state;
 static zoo_io_driver driver;
@@ -18,6 +19,8 @@ static int32_t missing_reload_output[19];
 #define WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT (2 + ((ZOO_MAX_ELEMENT + 1) * 5))
 static int16_t world_create_editor_settings_output[WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT];
 static int16_t world_create_message_flags_output[11];
+#define WORLD_CREATE_STRING_TAILS_OUTPUT_COUNT (11 * 21)
+static int16_t world_create_string_tails_output[WORLD_CREATE_STRING_TAILS_OUTPUT_COUNT];
 
 void *memcpy(void *dest, const void *src, size_t count) {
     uint8_t *d = (uint8_t *) dest;
@@ -207,6 +210,51 @@ int32_t run_world_create_message_flags_check(void) {
 	return 0;
 }
 
+int32_t run_world_create_string_tails_check(void) {
+	int16_t i;
+	int16_t j;
+	int16_t offset = 0;
+
+	zoo_state_init(&state);
+	state.world.info.io_name_valid = true;
+	state.world.info.io_name_length = 20;
+	for (j = 0; j < 20; j++) {
+		uint8_t value = (uint8_t) (65 + j);
+		state.world.info.name[j] = (char) value;
+		state.world.info.io_name_data[j] = value;
+	}
+	state.world.info.name[20] = '\0';
+	for (i = 0; i < ZOO_MAX_FLAG; i++) {
+		state.world.info.io_flag_valid[i] = true;
+		state.world.info.io_flag_lengths[i] = 20;
+		for (j = 0; j < 20; j++) {
+			uint8_t value = (uint8_t) (65 + i);
+			state.world.info.flags[i][j] = (char) value;
+			state.world.info.io_flag_data[i][j] = value;
+		}
+		state.world.info.flags[i][20] = '\0';
+	}
+	zoo_world_create(&state);
+
+	world_create_string_tails_output[offset++] = state.world.info.io_name_length;
+	if (state.world.info.io_name_length != 0 || state.world.info.name[0] != '\0') return 1;
+	for (j = 0; j < 20; j++) {
+		uint8_t expected = (uint8_t) (65 + j);
+		world_create_string_tails_output[offset++] = state.world.info.io_name_data[j];
+		if (state.world.info.io_name_data[j] != expected) return 2;
+	}
+	for (i = 0; i < ZOO_MAX_FLAG; i++) {
+		world_create_string_tails_output[offset++] = state.world.info.io_flag_lengths[i];
+		if (state.world.info.io_flag_lengths[i] != 0 || state.world.info.flags[i][0] != '\0') return 3 + i;
+		for (j = 0; j < 20; j++) {
+			uint8_t expected = (uint8_t) (65 + i);
+			world_create_string_tails_output[offset++] = state.world.info.io_flag_data[i][j];
+			if (state.world.info.io_flag_data[i][j] != expected) return 20 + i;
+		}
+	}
+	return offset == WORLD_CREATE_STRING_TAILS_OUTPUT_COUNT ? 0 : 99;
+}
+
 int32_t world_create_editor_settings_output_ptr(void) {
 	return (int32_t) (uintptr_t) world_create_editor_settings_output;
 }
@@ -221,6 +269,14 @@ int32_t world_create_message_flags_output_ptr(void) {
 
 int32_t world_create_message_flags_output_count(void) {
 	return 11;
+}
+
+int32_t world_create_string_tails_output_ptr(void) {
+	return (int32_t) (uintptr_t) world_create_string_tails_output;
+}
+
+int32_t world_create_string_tails_output_count(void) {
+	return WORLD_CREATE_STRING_TAILS_OUTPUT_COUNT;
 }
 
 int32_t run_world_play_missing_reload_capture(void) {

@@ -23,5 +23,6 @@ def extract_function(signature: str) -> str:
 functions = [
     extract_function("void zoo_io_pstring_assign_pascal("),
     extract_function("bool zoo_io_pstring_matches_pascal("),
+    extract_function("void zoo_io_world_info_clear_pascal_strings("),
 ]
 Path(sys.argv[2]).write_text("\n\n".join(functions) + "\n", encoding="utf-8")

@@ -1057,6 +1057,45 @@ function Invoke-WorldCreateMessageFlagsProbe {
     return $probeOutput
 }
 
+function Invoke-WorldCreateStringTailsProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'WCSSTR.PAS') -Destination (Join-Path $stageRoot 'WCSSTR.PAS')
+    Invoke-DosboxSession 'WCSSTR-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC WCSSTR.PAS > WCSSTR.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'WCSSTR.EXE'
+    $compileLog = Join-Path $stageRoot 'WCSSTR.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal WorldCreate string-tail probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'WCSSTR.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('WCSSTR-RUN-A', 'WCSSTR-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\WCSSTR.EXE') 'max'
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal WorldCreate string-tail probe did not write WCSSTR.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Fresh DOSBox-X WorldCreate string-tail captures differ byte-for-byte.'
+        }
+    }
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\WCSSTR.OUT'
+    if (-not (Test-Path -LiteralPath $pinnedOutput -PathType Leaf)) {
+        throw "Pinned direct Pascal WorldCreate string-tail output is missing: $pinnedOutput"
+    }
+    $captureText = [IO.File]::ReadAllText($probeOutput, [Text.Encoding]::ASCII).Trim()
+    $pinnedText = [IO.File]::ReadAllText($pinnedOutput, [Text.Encoding]::ASCII).Trim()
+    if ($captureText -cne $pinnedText) {
+        throw 'Direct Pascal WorldCreate string-tail output differs from its pinned oracle.'
+    }
+    return $probeOutput
+}
+
 function Invoke-TextWindowFileProbe {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWFILE.PAS') -Destination (Join-Path $stageRoot 'TWFILE.PAS')
     [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW0.HLP'), [byte[]]@())
@@ -2855,6 +2894,7 @@ if ($WorldCreateEditorDefaultsOnly) {
     $worldCreateOutput = Invoke-WorldCreateEditorDefaultsProbe
     $worldCreateForceOutput = Invoke-WorldCreateForceDarknessProbe
     $worldCreateMessageFlagsOutput = Invoke-WorldCreateMessageFlagsProbe
+    $worldCreateStringTailsOutput = Invoke-WorldCreateStringTailsProbe
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
@@ -2867,12 +2907,15 @@ if ($WorldCreateEditorDefaultsOnly) {
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo WorldCreate ForceDarknessOff comparison failed with exit code $LASTEXITCODE." }
         & node 'tools/pascal-compat/compare-world-create-message-flags.js' $worldCreateMessageFlagsOutput (Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo WorldCreate message-flags comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-world-create-string-tails.js' $worldCreateStringTailsOutput (Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo WorldCreate short-string comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }
     Write-Host "Focused direct-Pascal WorldCreate editor-default output: $worldCreateOutput"
     Write-Host "Focused direct-Pascal WorldCreate ForceDarknessOff output: $worldCreateForceOutput"
     Write-Host "Focused direct-Pascal WorldCreate message-flags output: $worldCreateMessageFlagsOutput"
+    Write-Host "Focused direct-Pascal WorldCreate string-tail output: $worldCreateStringTailsOutput"
     return
 }
 

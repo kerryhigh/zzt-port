@@ -13,6 +13,7 @@ if (-not $ndkRoot) {
 $clang = Join-Path $ndkRoot 'toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe'
 if (-not (Test-Path -LiteralPath $clang)) { throw "NDK clang not found: $clang" }
 $node = Get-Command node -ErrorAction Stop
+$python = Get-Command python -ErrorAction Stop
 $buildDir = Join-Path $repoRoot 'build\runtime-compatibility'
 New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
 $wasm = Join-Path $buildDir 'tick_exit.wasm'
@@ -201,6 +202,9 @@ $windowCloseArgs = @(
 )
 & $clang @windowCloseArgs
 if ($LASTEXITCODE -ne 0) { throw "WASM window-close harness compilation failed with exit code $LASTEXITCODE." }
+& $python.Source $pascalStringHelpersExtractor `
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game_io.c') $pascalStringHelpersFunction
+if ($LASTEXITCODE -ne 0) { throw "Pascal-compatible string helper extraction failed with exit code $LASTEXITCODE." }
 $reloadArgs = @(
     '--target=wasm32-unknown-unknown', '-std=c99', '-DZOO_CONFIG_ENABLE_EDITOR_CONSTANTS', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
     '-ffunction-sections', '-fdata-sections',
@@ -208,16 +212,20 @@ $reloadArgs = @(
     '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
+    '-I', $buildDir,
     '-Wl,--no-entry', '-Wl,--export=run_world_reload_checks',
     '-Wl,--export=run_world_create_editor_defaults_check',
     '-Wl,--export=run_world_create_force_darkness_check',
     '-Wl,--export=run_world_create_message_flags_check',
+    '-Wl,--export=run_world_create_string_tails_check',
     '-Wl,--export=run_world_play_missing_reload_capture', '-Wl,--export=world_reload_missing_output_ptr',
     '-Wl,--export=world_reload_missing_output_count',
     '-Wl,--export=world_create_editor_settings_output_ptr',
     '-Wl,--export=world_create_editor_settings_output_count',
     '-Wl,--export=world_create_message_flags_output_ptr',
     '-Wl,--export=world_create_message_flags_output_count',
+    '-Wl,--export=world_create_string_tails_output_ptr',
+    '-Wl,--export=world_create_string_tails_output_count',
     '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--allow-undefined',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
@@ -270,7 +278,6 @@ $soundPcmArgs = @(
 if ($LASTEXITCODE -ne 0) { throw "WASM sound PCM harness compilation failed with exit code $LASTEXITCODE." }
 $oopTokenDir = Split-Path -Parent $oopTokenC
 New-Item -ItemType Directory -Force -Path $oopTokenDir | Out-Null
-$python = Get-Command python -ErrorAction Stop
 & $python.Source (Join-Path $repoRoot 'third_party\libzoo\tools\tok2c.py') `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_oop_token.tok') $oopTokenC
 if ($LASTEXITCODE -ne 0) { throw "OOP token generation failed with exit code $LASTEXITCODE." }
@@ -767,9 +774,6 @@ $editorFloodArgs = @(
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_window.c'),
     '-o', $editorFloodWasm
 )
-& $python.Source $pascalStringHelpersExtractor `
-    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game_io.c') $pascalStringHelpersFunction
-if ($LASTEXITCODE -ne 0) { throw "Pascal-compatible string helper extraction failed with exit code $LASTEXITCODE." }
 & $python.Source $boardCreateExtractor `
     (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_game.c') $boardCreateFunction
 if ($LASTEXITCODE -ne 0) { throw "Production board-create extraction failed with exit code $LASTEXITCODE." }
