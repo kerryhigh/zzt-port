@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-09-e2-03-game-routine-mappings",
+  "date": "2026-12-09",
+  "blocker": "E2-03",
+  "evidence_class": [
+    "D",
+    "DP",
+    "P",
+    "S"
+  ],
+  "mapping_only_reuses_existing_evidence": true,
+  "no_new_test_runs": true,
+  "inventory_revision": "engine-2.0-initial-freeze-correction-14",
+  "acceptance_case_count": 58,
+  "acceptance_case_ids_changed": [],
+  "routine_mappings": [
+    {
+      "id": "E2-03-ROUTINE-GAME-MOVESTAT",
+      "pascal_symbol": "MoveStat",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:68",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1006"
+      ],
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move",
+      "production_function_body_sha256": "941b7200c69d85f3343e0cfab4aa2fc47d442828fc52b7da120fa0d917dd764e",
+      "test_revision": "3417d70737018e0d73aaf7dc97789d20dbb95f38",
+      "test_fixtures": [
+        "tools/pascal-compat/STATMOVE.PAS",
+        "tools/pascal-compat/compare-stat-move.js",
+        "tools/pascal-compat/verify.ps1::StatMoveOnly",
+        "tools/runtime-compat/verify.ps1::StatMoveOnly",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-move.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md"
+      ],
+      "existing_oracle_and_differential_evidence": {
+        "files": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move.out",
+            "bytes": 183,
+            "sha256": "5990ced1ffec42bd6ae26d90d3ba64d317c38f1c988b4f4e8eb789f417fcff19",
+            "fresh_sessions": 2,
+            "byte_identical": true
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out",
+            "bytes": 2417,
+            "sha256": "bb7f731cb54ca484b644d0d4a8cc0470a2b7b1c264274574ec7fc81385d06cf2",
+            "fresh_sessions": 2,
+            "byte_identical": true
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.out",
+            "bytes": 2551,
+            "sha256": "e2ba623f60136ed9e00f0179bf61a9607253188ac2833c0f2895886fcea81040",
+            "fresh_sessions": 2,
+            "byte_identical": true
+          }
+        ],
+        "comparisons": [
+          {
+            "fields_matched": 69,
+            "fields_total": 69,
+            "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move.md"
+          },
+          {
+            "fields_matched": 881,
+            "fields_total": 881,
+            "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md"
+          }
+        ],
+        "note": "Separate overlapping route matrices; totals are not summed."
+      },
+      "result": "focused source-to-production mapping verified; routine and E2-03 lifecycle acceptance remain partial"
+    },
+    {
+      "id": "E2-03-ROUTINE-GAME-REMOVESTAT",
+      "pascal_symbol": "RemoveStat",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:65",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:927"
+      ],
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove",
+      "production_function_body_sha256": "2728c8ab35cdc0232161b0e0837f3fd36799fe041094d51969ac85737eee3697",
+      "test_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38",
+      "test_fixtures": [
+        "tools/pascal-compat/STATMOVE.PAS",
+        "tools/pascal-compat/compare-stat-move.js",
+        "tools/pascal-compat/compare-stat-remove.js",
+        "tools/pascal-compat/verify.ps1::StatMoveOnly",
+        "tools/pascal-compat/verify.ps1::StatRemoveOnly",
+        "tools/runtime-compat/verify.ps1::StatMoveOnly",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-remove-alias.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-alias-retain.md",
+        "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md"
+      ],
+      "existing_oracle_and_differential_evidence": {
+        "files": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-remove-alias.out",
+            "bytes": 255,
+            "sha256": "f218ff4fe1c7898c12e4c6e56ddba6a98463cef15f78b342a9c0e75f2b3054ae",
+            "fresh_sessions": 2,
+            "byte_identical": true
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-alias-retain.out",
+            "bytes": 2692,
+            "sha256": "911e6663e978bca4ab23dfad3271cfba3ce9e39798273297f7e2deccd952afca",
+            "fresh_sessions": 2,
+            "byte_identical": true
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.out",
+            "bytes": 2551,
+            "sha256": "e2ba623f60136ed9e00f0179bf61a9607253188ac2833c0f2895886fcea81040",
+            "fresh_sessions": 2,
+            "byte_identical": true
+          }
+        ],
+        "comparisons": [
+          {
+            "fields_matched": 95,
+            "fields_total": 95,
+            "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-remove-alias.md"
+          },
+          {
+            "fields_matched": 990,
+            "fields_total": 990,
+            "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-alias-retain.md"
+          },
+          {
+            "fields_matched": 935,
+            "fields_total": 935,
+            "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md"
+          }
+        ],
+        "note": "Separate overlapping route matrices; totals are not summed."
+      },
+      "result": "focused source-to-production mapping verified; routine and E2-03 lifecycle acceptance remain partial"
+    },
+    {
+      "id": "E2-03-ROUTINE-GAME-GETSTATIDAT",
+      "pascal_symbol": "GetStatIdAt",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:66",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:971"
+      ],
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_get",
+      "production_function_body_sha256": "fd41e3195857b63447ada2d045103c631f60e0075d95b61a64fb83f140f14a84",
+      "test_revision": "7d146289943616febd262a7667c39f6e51bcb36b",
+      "test_fixtures": [
+        "tools/pascal-compat/ELMOVE.PAS",
+        "tools/pascal-compat/compare-element-move.js",
+        "tools/runtime-compat/oop_movement.c::run_element_move_capture_checks",
+        "tools/pascal-compat/verify.ps1::ElementMoveOnly",
+        "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md"
+      ],
+      "existing_oracle_and_differential_evidence": {
+        "files": [
+          {
+            "path": "tools/pascal-compat/oracle-outputs/ELMOVE.OUT",
+            "bytes": 214,
+            "sha256": "821e2629e156a1ee16ff397de3c41cfa8db41437fe63e9e12a1fb8b9ba74e28c",
+            "git_blob_sha": "a5f4bd5faf1a603ba0ff4fcbe586538bc319eea1",
+            "fresh_sessions": 2,
+            "byte_identical": true
+          }
+        ],
+        "comparisons": [
+          {
+            "routes_matched": 2,
+            "routes_total": 2,
+            "fields_matched": 68,
+            "fields_total": 68,
+            "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md"
+          }
+        ]
+      },
+      "result": "focused source-to-production mapping verified; routine and E2-03 lifecycle acceptance remain partial"
+    },
+    {
+      "id": "E2-03-ROUTINE-GAME-BOARDDRAWTILE",
+      "pascal_symbol": "BoardDrawTile",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:46",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:366"
+      ],
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+      "production_function_body_sha256": "95324db7f4ce4be4eb98ef22f3b2a97dac553a601e387a1b416588c9bcd35282",
+      "test_revision": "7d146289943616febd262a7667c39f6e51bcb36b",
+      "test_fixtures": [
+        "tools/pascal-compat/ELMOVE.PAS",
+        "tools/pascal-compat/compare-element-move.js",
+        "tools/runtime-compat/oop_movement.c::run_element_move_capture_checks",
+        "tools/pascal-compat/verify.ps1::ElementMoveOnly",
+        "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md"
+      ],
+      "existing_oracle_and_differential_evidence": {
+        "files": [
+          {
+            "path": "tools/pascal-compat/oracle-outputs/ELMOVE.OUT",
+            "bytes": 214,
+            "sha256": "821e2629e156a1ee16ff397de3c41cfa8db41437fe63e9e12a1fb8b9ba74e28c",
+            "git_blob_sha": "a5f4bd5faf1a603ba0ff4fcbe586538bc319eea1",
+            "fresh_sessions": 2,
+            "byte_identical": true
+          }
+        ],
+        "comparisons": [
+          {
+            "routes_matched": 2,
+            "routes_total": 2,
+            "ordered_cell_writes_matched": "all captured ordered writes",
+            "fields_matched": 68,
+            "fields_total": 68,
+            "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md"
+          }
+        ]
+      },
+      "result": "focused source-to-production mapping verified; routine and E2-03 lifecycle acceptance remain partial"
+    }
+  ],
+  "production_source": {
+    "path": "third_party/libzoo/src/libzoo/zoo_game.c",
+    "sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+    "current_functions_verified_unchanged_from_test_revisions": true
+  }
+}

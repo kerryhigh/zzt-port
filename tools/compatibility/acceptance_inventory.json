@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-13",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-14",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10232,12 +10232,43 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:46",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:366"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/ELMOVE.PAS",
+          "tools/pascal-compat/compare-element-move.js",
+          "tools/runtime-compat/oop_movement.c::run_element_move_capture_checks",
+          "tools/pascal-compat/verify.ps1::ElementMoveOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/ELMOVE.OUT",
+              "bytes": 214,
+              "sha256": "821e2629e156a1ee16ff397de3c41cfa8db41437fe63e9e12a1fb8b9ba74e28c",
+              "git_blob_sha": "a5f4bd5faf1a603ba0ff4fcbe586538bc319eea1",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "comparisons": [
+            {
+              "routes_matched": 2,
+              "routes_total": 2,
+              "ordered_cell_writes_matched": "all captured ordered writes",
+              "fields_matched": 68,
+              "fields_total": 68,
+              "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md"
+            }
+          ]
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Existing direct Pascal/production evidence maps GAME.PAS::BoardDrawTile to zoo_board_draw_tile; the routine's production function body SHA-256 is 95324db7f4ce4be4eb98ef22f3b2a97dac553a601e387a1b416588c9bcd35282 and is unchanged from the cited test revision. Focused routes passed; broader callers and the lifecycle acceptance matrix remain partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; existing focused evidence reused, broader caller/lifecycle coverage remains partial",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-routine-mappings.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDENTER",
@@ -10616,12 +10647,42 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:66",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:971"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_get"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/ELMOVE.PAS",
+          "tools/pascal-compat/compare-element-move.js",
+          "tools/runtime-compat/oop_movement.c::run_element_move_capture_checks",
+          "tools/pascal-compat/verify.ps1::ElementMoveOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/ELMOVE.OUT",
+              "bytes": 214,
+              "sha256": "821e2629e156a1ee16ff397de3c41cfa8db41437fe63e9e12a1fb8b9ba74e28c",
+              "git_blob_sha": "a5f4bd5faf1a603ba0ff4fcbe586538bc319eea1",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "comparisons": [
+            {
+              "routes_matched": 2,
+              "routes_total": 2,
+              "fields_matched": 68,
+              "fields_total": 68,
+              "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md"
+            }
+          ]
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Existing direct Pascal/production evidence maps GAME.PAS::GetStatIdAt to zoo_stat_get; the routine's production function body SHA-256 is fd41e3195857b63447ada2d045103c631f60e0075d95b61a64fb83f140f14a84 and is unchanged from the cited test revision. Focused routes passed; broader callers and the lifecycle acceptance matrix remain partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; existing focused evidence reused, broader caller/lifecycle coverage remains partial",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-routine-mappings.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-MOVESTAT",
@@ -10632,12 +10693,61 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:68",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1006"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/STATMOVE.PAS",
+          "tools/pascal-compat/compare-stat-move.js",
+          "tools/pascal-compat/verify.ps1::StatMoveOnly",
+          "tools/runtime-compat/verify.ps1::StatMoveOnly",
+          "tools/compatibility/evidence/2026-12-02-e2-06-stat-move.md",
+          "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md",
+          "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move.out",
+              "bytes": 183,
+              "sha256": "5990ced1ffec42bd6ae26d90d3ba64d317c38f1c988b4f4e8eb789f417fcff19",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out",
+              "bytes": 2417,
+              "sha256": "bb7f731cb54ca484b644d0d4a8cc0470a2b7b1c264274574ec7fc81385d06cf2",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.out",
+              "bytes": 2551,
+              "sha256": "e2ba623f60136ed9e00f0179bf61a9607253188ac2833c0f2895886fcea81040",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "comparisons": [
+            {
+              "fields_matched": 69,
+              "fields_total": 69,
+              "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move.md"
+            },
+            {
+              "fields_matched": 881,
+              "fields_total": 881,
+              "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md"
+            }
+          ],
+          "note": "Separate overlapping route matrices; totals are not summed."
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Existing direct Pascal/production evidence maps GAME.PAS::MoveStat to zoo_stat_move; the routine's production function body SHA-256 is 941b7200c69d85f3343e0cfab4aa2fc47d442828fc52b7da120fa0d917dd764e and is unchanged from the cited test revision. Focused routes passed; broader callers and the lifecycle acceptance matrix remain partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; existing focused evidence reused, broader caller/lifecycle coverage remains partial",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-routine-mappings.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-PAUSEONERROR",
@@ -10696,12 +10806,68 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:65",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:927"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/STATMOVE.PAS",
+          "tools/pascal-compat/compare-stat-move.js",
+          "tools/pascal-compat/compare-stat-remove.js",
+          "tools/pascal-compat/verify.ps1::StatMoveOnly",
+          "tools/pascal-compat/verify.ps1::StatRemoveOnly",
+          "tools/runtime-compat/verify.ps1::StatMoveOnly",
+          "tools/compatibility/evidence/2026-12-02-e2-06-stat-remove-alias.md",
+          "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-alias-retain.md",
+          "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-remove-alias.out",
+              "bytes": 255,
+              "sha256": "f218ff4fe1c7898c12e4c6e56ddba6a98463cef15f78b342a9c0e75f2b3054ae",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-alias-retain.out",
+              "bytes": 2692,
+              "sha256": "911e6663e978bca4ab23dfad3271cfba3ce9e39798273297f7e2deccd952afca",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.out",
+              "bytes": 2551,
+              "sha256": "e2ba623f60136ed9e00f0179bf61a9607253188ac2833c0f2895886fcea81040",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "comparisons": [
+            {
+              "fields_matched": 95,
+              "fields_total": 95,
+              "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-remove-alias.md"
+            },
+            {
+              "fields_matched": 990,
+              "fields_total": 990,
+              "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-alias-retain.md"
+            },
+            {
+              "fields_matched": 935,
+              "fields_total": 935,
+              "evidence": "tools/compatibility/evidence/2026-12-02-e2-06-stat-inactive-slots-upper-bound.md"
+            }
+          ],
+          "note": "Separate overlapping route matrices; totals are not summed."
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Existing direct Pascal/production evidence maps GAME.PAS::RemoveStat to zoo_stat_remove; the routine's production function body SHA-256 is 2728c8ab35cdc0232161b0e0837f3fd36799fe041094d51969ac85737eee3697 and is unchanged from the cited test revision. Focused routes passed; broader callers and the lifecycle acceptance matrix remain partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; existing focused evidence reused, broader caller/lifecycle coverage remains partial",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-routine-mappings.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-SIDEBARANIMATELOADING",
@@ -62995,5 +63161,20 @@
     ],
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md",
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.json"
+  },
+  "source_inventory_mapping_correction_8": {
+    "revision": "engine-2.0-initial-freeze-correction-14",
+    "previous_revision": "engine-2.0-initial-freeze-correction-13",
+    "date": "2026-12-09",
+    "reason": "Map four existing GAME.PAS routines—MoveStat, RemoveStat, GetStatIdAt, and BoardDrawTile—to the shared LibZoo functions using already published direct Pascal/production and runtime evidence. Function-body hashes were checked against each evidence source revision and current HEAD. This adds no test execution or acceptance case; the frozen count remains 58.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-MOVESTAT",
+      "E2-03-ROUTINE-GAME-REMOVESTAT",
+      "E2-03-ROUTINE-GAME-GETSTATIDAT",
+      "E2-03-ROUTINE-GAME-BOARDDRAWTILE"
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-routine-mappings.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-routine-mappings.json"
   }
 }
