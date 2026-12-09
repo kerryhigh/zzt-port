@@ -1,0 +1,145 @@
+{
+  "id": "2026-12-08-e2-01-zzt-startup-adapter-audit",
+  "date_utc": "2026-12-09T05:46:58.159284+00:00",
+  "source_revision": "e779272a8d5f1db70c20a3a76df6443c658d9046",
+  "source_tree_sha": "ff0e933f5838ad729d6b0b6e55d194bf7a5981dc",
+  "evidence_class": "S",
+  "audit_command": "python tools/compatibility/audit_pascal_routine_inventory.py",
+  "audit_exit_code": 0,
+  "audit": {
+    "audit": "reconstructed_pascal_routine_inventory",
+    "result": "passed",
+    "inventory_revision": "engine-2.0-initial-freeze-correction-7",
+    "source_units": 11,
+    "inventory_routine_records": 223,
+    "pascal_declaration_sites": 326,
+    "matched_declaration_sites": 326,
+    "missing_inventory_declarations": [],
+    "stale_inventory_locations": [],
+    "redundant_source_location_references": [],
+    "scope_status_counts": {
+      "excluded_dos_sound_interrupt_vector_adapter": 1,
+      "excluded_legacy_sound_device_output_adapter": 1,
+      "excluded_platform_input_adapter": 10,
+      "excluded_platform_startup_adapter": 2,
+      "excluded_presentation_adapter": 19,
+      "excluded_ui_presentation": 2,
+      "mixed_dispatcher; selected_shared_state_routes_mapped; remaining_routes_pending": 1,
+      "requires_shared_mapping_or_adapter_exclusion": 69,
+      "shared_engine_mapping_verified_for_captured_clock_paths": 2,
+      "shared_engine_mapping_verified_for_captured_parser_routes": 11,
+      "shared_engine_mapping_verified_for_captured_path": 58,
+      "shared_engine_mapping_verified_for_captured_path; editing_and_limit_routes_partial": 1,
+      "shared_engine_mapping_verified_for_captured_path; remaining_settings_and_cancel_paths_partial": 1,
+      "shared_engine_mapping_verified_for_captured_routes": 4,
+      "shared_engine_mapping_verified_for_selected_callback_paths": 27,
+      "shared_import_export_codec_mapped; direct_Pascal_D_DP_verified_for_captured_routes; editor_edge_cases_pending": 1,
+      "shared_mapping_present; callback verification remains partial": 2,
+      "shared_mapping_present; direct_Pascal_and_D_DP_verified_for_captured_routes; malformed_and_tail_edges_pending": 1,
+      "shared_mapping_present; direct_Pascal_and_limited_D_DP_verified; edge_semantics_pending": 1,
+      "shared_mapping_present; external_file_route_D_DP_verified; save_output_separately_verified; IOResult_resource_and_editor_routes_pending": 1,
+      "shared_mapping_present; selected_D_DP_branches_verified; full_key_and_file_matrix_pending": 1,
+      "shared_mapping_present; selected_D_DP_route_verified; remaining_help_file_paths_pending": 1,
+      "shared_mapping_present; successful_save_bytes_and_failed_open_D_DP_verified; write_error_and_editor_workflow_pending": 1,
+      "shared_record_semantics_verified_platform_file_adapter_separate": 1,
+      "shared_save_gate_world_name; one_accepted_full_save_route_D_DP_verified; broader_save_paths_pending": 1,
+      "shared_semantics_verified_ui_preview_excluded": 1,
+      "shared_table_semantics_verified_platform_file_adapter_separate": 1,
+      "shared_table_semantics_verified_prompt_ui_remains_frontend_adapter": 1
+    },
+    "scope_mapping_still_required": 69,
+    "explicit_video_presentation_adapter_exclusions": 12,
+    "video_presentation_adapter_exclusion_errors": [],
+    "explicit_platform_startup_adapter_exclusions": 2,
+    "startup_adapter_exclusion_errors": [],
+    "explicit_platform_input_adapter_exclusions": 10,
+    "captured_shared_input_update_boundaries": 1,
+    "input_boundary_scope_errors": [],
+    "reused_element_callback_mappings": 21,
+    "element_callback_mapping_errors": [],
+    "per_unit": {
+      "ZZT.PAS": {
+        "declaration_sites": 2,
+        "unique_routine_symbols": 2,
+        "inventory_declaration_sites": 2
+      },
+      "GAMEVARS.PAS": {
+        "declaration_sites": 0,
+        "unique_routine_symbols": 0,
+        "inventory_declaration_sites": 0
+      },
+      "GAME.PAS": {
+        "declaration_sites": 106,
+        "unique_routine_symbols": 54,
+        "inventory_declaration_sites": 106
+      },
+      "ELEMENTS.PAS": {
+        "declaration_sites": 75,
+        "unique_routine_symbols": 67,
+        "inventory_declaration_sites": 75
+      },
+      "OOP.PAS": {
+        "declaration_sites": 27,
+        "unique_routine_symbols": 22,
+        "inventory_declaration_sites": 27
+      },
+      "EDITOR.PAS": {
+        "declaration_sites": 36,
+        "unique_routine_symbols": 27,
+        "inventory_declaration_sites": 36
+      },
+      "INPUT.PAS": {
+        "declaration_sites": 14,
+        "unique_routine_symbols": 10,
+        "inventory_declaration_sites": 14
+      },
+      "KEYS.PAS": {
+        "declaration_sites": 2,
+        "unique_routine_symbols": 1,
+        "inventory_declaration_sites": 2
+      },
+      "SOUNDS.PAS": {
+        "declaration_sites": 16,
+        "unique_routine_symbols": 11,
+        "inventory_declaration_sites": 16
+      },
+      "TXTWIND.PAS": {
+        "declaration_sites": 29,
+        "unique_routine_symbols": 17,
+        "inventory_declaration_sites": 29
+      },
+      "VIDEO.PAS": {
+        "declaration_sites": 19,
+        "unique_routine_symbols": 12,
+        "inventory_declaration_sites": 19
+      }
+    },
+    "source_sha256": {
+      "third_party/reconstruction-of-zzt/SRC/ZZT.PAS": "a7a836cacae96ed3b3657331114d55afd8d429cfd2f4084fac03762c6e2102ec",
+      "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS": "95f0f75261840f15297465e23a40f7c7df592292c810a53a4faa144ac318e1e0",
+      "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+      "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+      "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50",
+      "third_party/reconstruction-of-zzt/SRC/EDITOR.PAS": "12907752e967bf49d64a3436ed8e6f9054aaa1c5c97a54d0d4b1d37f4d4c16d1",
+      "third_party/reconstruction-of-zzt/SRC/INPUT.PAS": "7b36ff4a6c3f607db86bef210a7ed8a924b25fafa3acb13c5553702ce933bcea",
+      "third_party/reconstruction-of-zzt/SRC/KEYS.PAS": "6bd5176158956f69a1a33be087c12fbb51fa97c52ed7640e1ead34860e292173",
+      "third_party/reconstruction-of-zzt/SRC/SOUNDS.PAS": "9a24453f13ea86cf832719f204bef135b41a0fd6fed4c1d80657551516406378",
+      "third_party/reconstruction-of-zzt/SRC/TXTWIND.PAS": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a",
+      "third_party/reconstruction-of-zzt/SRC/VIDEO.PAS": "79becdf46717af20002048c916a4f6274027f8ff6825dfebb0f012e778e601cc"
+    }
+  },
+  "audit_regression_tests": {
+    "command": "python -m unittest test_routine_inventory_audit -v",
+    "working_directory": "tools/compatibility",
+    "exit_code": 0,
+    "passed": 10,
+    "total": 10,
+    "output": "test_current_inventory_passes (test_routine_inventory_audit.CallbackMappingAuditTests.test_current_inventory_passes) ... ok\ntest_rejects_missing_direct_evidence (test_routine_inventory_audit.CallbackMappingAuditTests.test_rejects_missing_direct_evidence) ... ok\ntest_rejects_missing_oracle (test_routine_inventory_audit.CallbackMappingAuditTests.test_rejects_missing_oracle) ... ok\ntest_rejects_wrong_callback (test_routine_inventory_audit.CallbackMappingAuditTests.test_rejects_wrong_callback) ... ok\ntest_rejects_wrong_fixture (test_routine_inventory_audit.CallbackMappingAuditTests.test_rejects_wrong_fixture) ... ok\ntest_rejects_wrong_implementation (test_routine_inventory_audit.CallbackMappingAuditTests.test_rejects_wrong_implementation) ... ok\ntest_current_inventory_classifies_both_startup_adapters_without_test_credit (test_routine_inventory_audit.ZztStartupAdapterAuditTests.test_current_inventory_classifies_both_startup_adapters_without_test_credit) ... ok\ntest_rejects_claimed_production_oracle_credit (test_routine_inventory_audit.ZztStartupAdapterAuditTests.test_rejects_claimed_production_oracle_credit) ... ok\ntest_rejects_missing_exclusion_reason (test_routine_inventory_audit.ZztStartupAdapterAuditTests.test_rejects_missing_exclusion_reason) ... ok\ntest_rejects_missing_or_non_source_evidence (test_routine_inventory_audit.ZztStartupAdapterAuditTests.test_rejects_missing_or_non_source_evidence) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.714s\n\nOK"
+  },
+  "pascal_oracle_invoked": false,
+  "production_gameplay_invoked": false,
+  "clean_suite_credit": false,
+  "integrated_fixture_credit": false,
+  "acceptance_case_status_changed": false,
+  "limitation": "Source declaration, inventory scope, and audit-tool regression checks only. No compiled-Pascal probe, production gameplay, direct differential, integrated replay, or E2-01-AC001 closure."
+}

@@ -573,7 +573,12 @@ def main() -> None:
             f"{oop_self_e2_06.get('fields_matched', 'not recorded')}/"
             f"{oop_self_e2_06.get('fields_total', 'not recorded')} fields"
         )
-    inventory_correction_date = inv.get("source_inventory_correction", {}).get("date")
+    inventory_correction_dates = ", ".join(
+        date for date in (
+            inv.get("source_inventory_correction", {}).get("date"),
+            inv.get("source_inventory_mapping_correction", {}).get("date"),
+        ) if date
+    )
     location_correction_date = inv.get("source_location_correction", {}).get("date")
     branch_audit = runner.get("pascal_branch_inventory_audit", {})
     source_entries = [item for group in source.values() for item in group]
@@ -940,7 +945,7 @@ def main() -> None:
         f"**Mandatory blockers closed:** {closed}/11  ",
         f"**Most recent focused engine verification:** {latest_focused_date} — `{latest_focused_run.get('routine', 'no focused run recorded')}`{latest_focused_detail_suffix}; source `{latest_focused_source}`{published_focused_suffix}{latest_focused_evidence_suffix}  ",
         f"**Last full regression-suite run:** {runner.get('latest_regression_runner_attempt', {}).get('date', latest_clean_run.get('date', 'not recorded'))} — source `{runner.get('latest_regression_runner_attempt', {}).get('source_revision', latest_clean_run.get('source_revision', 'not recorded'))}` (reused staging directories; not the E2-11 fresh-staging gate)  ",
-        f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-inventory correction {inventory_correction_date or 'none'}; location correction {location_correction_date or 'none'})  ",
+        f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-inventory updates {inventory_correction_dates or 'none'}; location correction {location_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
         "",
         "Acceptance status counts are generated from the frozen checklist inventory and the latest recorded full-suite verification. Supplemental focused evidence is reported separately and does not add acceptance closure. Checklist completion markers do not close a release blocker until the blocker pass gate and clean rerun pass.",
