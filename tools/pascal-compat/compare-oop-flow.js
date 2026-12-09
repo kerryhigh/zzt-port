@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-const expectedCaseCount = 21;
+const expectedCaseCount = 24;
 const stateFieldsPerCase = 27;
 const rowFields = stateFieldsPerCase + 1;
 if (rows.length !== expectedCaseCount) {
@@ -72,9 +72,18 @@ if (rows.length !== expectedCaseCount) {
     if (positiveSuffixExpectations && (fields[1] !== positiveSuffixExpectations.cycle || fields[2] !== -1 || fields[6] !== 0 || fields[19] !== positiveSuffixExpectations.score)) {
       throw new Error('OOP flow case ' + (caseIndex + 1) + ' failed the positive #CYCLE same-line suffix contract: Cycle ' + fields[1] + ', DataPos ' + fields[2] + ', P2 ' + fields[6] + ', Score ' + fields[19]);
     }
+
+    const terminationExpectations = {
+      22: { cycle: 3, dataPos: -1, health: 10 },
+      23: { cycle: 3, dataPos: -1, health: 0 },
+      24: { cycle: 3, dataPos: 21, health: 10 }
+    }[caseIndex + 1];
+    if (terminationExpectations && (fields[1] !== terminationExpectations.cycle || fields[2] !== terminationExpectations.dataPos || fields[13] !== terminationExpectations.health || fields[19] !== 0)) {
+      throw new Error('OOP flow case ' + (caseIndex + 1) + ' failed same-line END/ENDGAME/IDLE semantics: Cycle ' + fields[1] + ', DataPos ' + fields[2] + ', Health ' + fields[13] + ', Score ' + fields[19]);
+    }
   }
 
-  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, and positive/nonpositive #CYCLE paths with consumed same-line #GIVE suffixes match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
+  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, and positive/nonpositive #CYCLE and END/ENDGAME/IDLE same-line suffix paths match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
