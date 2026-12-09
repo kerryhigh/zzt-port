@@ -10,6 +10,7 @@ var
 	saveOutput: text;
 	playerTickOutput: text;
 	keyboardOutput: text;
+	cycleOutput: text;
 	mode, i, fileNameLength: integer;
 begin
 	VideoWriteText := QuietWrite;
@@ -203,9 +204,12 @@ begin
 	SoundBufferPos := 1;
 	SoundDurationCounter := 1;
 	SoundDurationMultiplier := 1;
+	Assign(cycleOutput, 'EDSTCYC.OUT');
+	Rewrite(cycleOutput);
 	Assign(keyboardOutput, 'EDSTKEY.OUT');
 	Rewrite(keyboardOutput);
 	GamePlayLoop(false);
+	WriteLn(cycleOutput, 'PLAYER-KEYBOARD ', EditorSaveProbeStartTick, ' ', CurrentTick, ' ', EditorSaveProbeCycles);
 	WriteLn(keyboardOutput, 'PLAYER-KEYBOARD ', SavedGameFileName, ' ',
 		World.Info.Name, ' ', Ord(World.Info.IsSave), ' ',
 		EditorSaveProbeSaveCalls, ' ', EditorSaveProbeWorldSaveCalls, ' ',
@@ -260,6 +264,11 @@ begin
 		SoundDurationMultiplier := 1;
 		GamePlayLoop(false);
 		if mode = 10 then
+			Write(cycleOutput, 'PLAYER-KEYBOARD-EMPTY ')
+		else
+			Write(cycleOutput, 'PLAYER-KEYBOARD-CANCEL ');
+		WriteLn(cycleOutput, EditorSaveProbeStartTick, ' ', CurrentTick, ' ', EditorSaveProbeCycles);
+		if mode = 10 then
 			Write(keyboardOutput, 'PLAYER-KEYBOARD-EMPTY ')
 		else
 			Write(keyboardOutput, 'PLAYER-KEYBOARD-CANCEL ');
@@ -277,5 +286,6 @@ begin
 			World.Info.Ammo, ' ', World.Info.Gems, ' ', World.Info.Torches, ' ',
 			World.Info.TorchTicks, ' ', World.Info.EnergizerTicks);
 	end;
+	Close(cycleOutput);
 	Close(keyboardOutput);
 end.

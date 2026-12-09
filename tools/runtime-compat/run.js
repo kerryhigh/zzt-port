@@ -876,11 +876,14 @@ function pascalSoundParse(input) {
   console.log('Integrated gameplay replay: paused start, queued movement, boulder push, live #GIVE/#IDLE object, and six deterministic cycles produce a complete production-state snapshot');
   const playerSaveActionResult = integratedInstance.exports.run_integrated_player_save_action_checks();
   const playerSaveActionPointer = integratedInstance.exports.integrated_player_save_action_output_ptr() >>> 0;
-  const playerSaveActionTrace = new Int32Array(integratedInstance.exports.memory.buffer, playerSaveActionPointer, 4 * 32);
+  const playerSaveActionTrace = new Int32Array(integratedInstance.exports.memory.buffer, playerSaveActionPointer, 4 * 36);
   if (playerSaveActionResult !== 0) {
-    throw new Error(`Integrated PlayerTick/UI S-save route returned ${playerSaveActionResult}; trace=${Array.from(playerSaveActionTrace).join(' ')}`);
+    const playerSaveFilenamePointer = integratedInstance.exports.integrated_player_save_action_filename_ptr() >>> 0;
+    const playerSaveFilenameBytes = new Uint8Array(integratedInstance.exports.memory.buffer, playerSaveFilenamePointer, 64);
+    const playerSaveFilename = new TextDecoder().decode(playerSaveFilenameBytes.subarray(0, playerSaveFilenameBytes.indexOf(0)));
+    throw new Error(`Integrated PlayerTick/UI S-save route returned ${playerSaveActionResult}; filename=${JSON.stringify(playerSaveFilename)}; trace=${Array.from(playerSaveActionTrace).join(' ')}`);
   }
-  console.log(`Integrated PlayerTick/UI S-save route: accepted file ${playerSaveActionTrace[10]} open, ${playerSaveActionTrace[12]} bytes; Left edits a typed name; empty and Escape create no files; player cursor/timer resume once (${playerSaveActionTrace[13]}/${playerSaveActionTrace[14]})`);
+  console.log(`Integrated PlayerTick/UI S-save route: accepted file ${playerSaveActionTrace[10]} open, ${playerSaveActionTrace[12]} bytes; Left edits a typed name; empty and Escape create no files; each route resumes at the same two zero-speed game-cycle boundaries`);
   const pascalPlayerSavePath = process.env.ZZT_E2_03_PLAYER_SAVE_FIXTURE;
   if (pascalPlayerSavePath) {
     const expectedPlayerSave = fs.readFileSync(pascalPlayerSavePath);
@@ -921,7 +924,7 @@ function pascalSoundParse(input) {
         throw new Error(`E2-03 Pascal ${route.label} output did not preserve the expected filename/world/save/exit values`);
       }
       const expected = [Number(tokens[3]), Number(tokens[4]), Number(tokens[5]), ...tokens.slice(6, 9).map(Number), ...stateTokens.slice(1).map(Number)];
-      const row = route.rowIndex * 32;
+      const row = route.rowIndex * 36;
       const actual = [playerSaveActionTrace[row + 18], playerSaveActionTrace[row + 3] !== 0 ? 1 : 0,
         playerSaveActionTrace[row + 11], playerSaveActionTrace[row + 19], playerSaveActionTrace[row + 20],
         playerSaveActionTrace[row + 21], playerSaveActionTrace[row + 22], playerSaveActionTrace[row + 23],
@@ -933,8 +936,38 @@ function pascalSoundParse(input) {
         const tape = routeIndex === 0 ? 'S → PLY → Left → S → Enter' : routeIndex === 1 ? 'S → Backspace×8 → Enter' : 'S → Escape';
         throw new Error(`E2-03 Pascal/production ${route.label} first state divergence at ${labels[mismatch]}: Pascal=${expected[mismatch]}, production=${actual[mismatch]}; tape ${tape}`);
       }
+      if (playerSaveActionTrace[row + 33] !== 2 || playerSaveActionTrace[row + 34] !== 0
+          || playerSaveActionTrace[row + 35] !== 2) {
+        throw new Error(`E2-03 production ${route.label} zero-speed cycle checkpoint mismatch: cycles=${playerSaveActionTrace[row + 33]}, exit=${playerSaveActionTrace[row + 34]}, post-save-boundary=${playerSaveActionTrace[row + 35]}`);
+      }
     }
-    console.log(`E2-03 same-tape accepted/empty/Escape routes matched ${routes.length}/${routes.length}; ${routes.length * labels.length}/${routes.length * labels.length} selected state fields per replay; quit-only Q suffix and input polling counts remain outside this comparison`);
+    console.log(`E2-03 accepted/empty/Escape routes matched ${routes.length}/${routes.length}; ${routes.length * labels.length}/${routes.length * labels.length} selected save-resume state fields, plus the second zero-speed cycle boundary in each route; the subsequent quit prompt is outside this comparison`);
+  }
+  const pascalPlayerSaveCyclePath = process.env.ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE;
+  if (pascalPlayerSaveCyclePath) {
+    const lines = fs.readFileSync(pascalPlayerSaveCyclePath, 'utf8').trim().split(/\r?\n/);
+    const routes = [
+      { label: 'PLAYER-KEYBOARD', rowIndex: 3 },
+      { label: 'PLAYER-KEYBOARD-EMPTY', rowIndex: 1 },
+      { label: 'PLAYER-KEYBOARD-CANCEL', rowIndex: 2 }
+    ];
+    if (lines.length !== routes.length) {
+      throw new Error(`E2-03 Pascal save-cycle fixture has ${lines.length} lines; expected ${routes.length}`);
+    }
+    for (const [routeIndex, route] of routes.entries()) {
+      const fields = lines[routeIndex].trim().split(/\s+/);
+      const row = route.rowIndex * 36;
+      const initialTick = Number(fields[1]);
+      const finalTick = Number(fields[2]);
+      const pascalCycles = Number(fields[3]);
+      const pascalDelta = ((finalTick - initialTick) % 420 + 420) % 420;
+      if (fields.length !== 4 || fields[0] !== route.label || !Number.isInteger(initialTick)
+          || !Number.isInteger(finalTick) || !Number.isInteger(pascalCycles)
+          || pascalDelta !== pascalCycles || playerSaveActionTrace[row + 33] !== pascalCycles) {
+        throw new Error(`E2-03 ${route.label} direct-Pascal/production logical-cycle mismatch: Pascal=${fields.join(' ')}; production=${playerSaveActionTrace[row + 32]}→${playerSaveActionTrace[row + 17]} (${playerSaveActionTrace[row + 33]} cycles)`);
+      }
+    }
+    console.log(`E2-03 direct-Pascal/production cycle differential: ${routes.length}/${routes.length} save outcomes match by relative CurrentTick advance under the same zero-speed schedule; randomized initial phase is normalized`);
   }
   const actualBoardEdgeResult = integratedInstance.exports.run_integrated_board_edge_actual_transition_checks();
   if (actualBoardEdgeResult !== 0) {

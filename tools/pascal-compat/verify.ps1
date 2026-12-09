@@ -1524,7 +1524,7 @@ function Invoke-EditorSaveChangedProbe {
     $varsAnchor = "`t`tLoadedGameFileName: TString50;"
     if (-not $varsOriginal.Contains($varsAnchor)) { throw 'Could not locate LoadedGameFileName for EDSAVE controlled setup.' }
     $stagedVars = $varsOriginal.Replace($varsAnchor,
-        $varsAnchor + "`r`n`t`tEditorSaveProbeMode: integer;`r`n`t`tEditorSaveProbePromptCalls: integer;`r`n`t`tEditorSaveProbeSaveCalls: integer;`r`n`t`tEditorSaveProbeWorldSaveCalls: integer;`r`n`t`tEditorSaveProbeInputCalls: integer;`r`n`t`tEditorSaveProbeKeyTape: string[50];")
+        $varsAnchor + "`r`n`t`tEditorSaveProbeMode: integer;`r`n`t`tEditorSaveProbePromptCalls: integer;`r`n`t`tEditorSaveProbeSaveCalls: integer;`r`n`t`tEditorSaveProbeWorldSaveCalls: integer;`r`n`t`tEditorSaveProbeInputCalls: integer;`r`n`t`tEditorSaveProbeStartTick: integer;`r`n`t`tEditorSaveProbeCycles: integer;`r`n`t`tEditorSaveProbeKeyTape: string[50];")
 
     $editorLoopIndex = $editorOriginal.LastIndexOf('procedure EditorLoop;', [StringComparison]::Ordinal)
     if ($editorLoopIndex -lt 0) { throw 'Could not locate EditorLoop for EDSAVE.' }
@@ -1633,6 +1633,24 @@ end;
     if ($worldSaveRoutineIndex -lt 0 -or $worldSaveBeginIndex -lt 0) { throw 'Could not locate original WorldSave body for call-count instrumentation.' }
     $stagedGame = $stagedGame.Insert($worldSaveBeginIndex + 'begin'.Length, "`r`n`t`tInc(EditorSaveProbeWorldSaveCalls);")
 
+    $gamePlayLoopStart = $stagedGame.LastIndexOf('procedure GamePlayLoop(boardChanged: boolean);', [StringComparison]::Ordinal)
+    $gameTitleLoopStart = if ($gamePlayLoopStart -ge 0) { $stagedGame.IndexOf('procedure GameTitleLoop;', $gamePlayLoopStart, [StringComparison]::Ordinal) } else { -1 }
+    if ($gamePlayLoopStart -lt 0 -or $gameTitleLoopStart -lt 0) { throw 'Could not isolate GamePlayLoop for EDSAVE logical-cycle capture.' }
+    $gamePlayLoop = $stagedGame.Substring($gamePlayLoopStart, $gameTitleLoopStart - $gamePlayLoopStart)
+    $randomStartAnchor = 'CurrentTick := Random(100);'
+    $randomStartIndex = $gamePlayLoop.IndexOf($randomStartAnchor, [StringComparison]::Ordinal)
+    if ($randomStartIndex -lt 0) { throw 'Could not locate GamePlayLoop RNG phase for EDSAVE cycle capture.' }
+    $randomStartEnd = $randomStartIndex + $randomStartAnchor.Length
+    $cycleStartCapture = "`r`n`t`tif EditorSaveProbeMode in [9, 10, 11] then begin`r`n`t`t`tEditorSaveProbeStartTick := CurrentTick;`r`n`t`t`tEditorSaveProbeCycles := 0;`r`n`t`tend;"
+    $gamePlayLoop = $gamePlayLoop.Substring(0, $randomStartEnd) + $cycleStartCapture + $gamePlayLoop.Substring($randomStartEnd)
+    $cycleBoundaryAnchor = "`t`t`t`t`tCurrentStatTicked := 0;"
+    if ([regex]::Matches($gamePlayLoop, [regex]::Escape($cycleBoundaryAnchor)).Count -ne 1) {
+        throw 'Could not uniquely locate the GamePlayLoop logical-cycle boundary for EDSAVE capture.'
+    }
+    $cycleBoundaryCapture = $cycleBoundaryAnchor + "`r`n`t`t`t`t`tif EditorSaveProbeMode in [9, 10, 11] then Inc(EditorSaveProbeCycles);"
+    $gamePlayLoop = $gamePlayLoop.Replace($cycleBoundaryAnchor, $cycleBoundaryCapture)
+    $stagedGame = $stagedGame.Substring(0, $gamePlayLoopStart) + $gamePlayLoop + $stagedGame.Substring($gameTitleLoopStart)
+
 
     [IO.File]::WriteAllText($stagedEditorPath, $stagedEditor, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
@@ -1654,14 +1672,17 @@ end;
         $playerTickSavePath = Join-Path $saveStageRoot 'PLYSAVE.SAV'
         $playerTickKeyboardOutputPath = Join-Path $saveStageRoot 'EDSTKEY.OUT'
         $playerTickKeyboardSavePath = Join-Path $saveStageRoot 'PLS.SAV'
+        $playerTickKeyboardCycleOutputPath = Join-Path $saveStageRoot 'EDSTCYC.OUT'
         $firstSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.FIRST.SAV'
         $firstPlayerTickOutputPath = Join-Path $stageRoot 'EDSTICK.FIRST.OUT'
         $firstPlayerTickSavePath = Join-Path $stageRoot 'EDSTICK.FIRST.SAV'
         $firstPlayerTickKeyboardOutputPath = Join-Path $stageRoot 'EDSTKEY.FIRST.OUT'
         $firstPlayerTickKeyboardSavePath = Join-Path $stageRoot 'EDSTKEY.FIRST.SAV'
+        $firstPlayerTickKeyboardCycleOutputPath = Join-Path $stageRoot 'EDSTCYC.FIRST.OUT'
         $finalSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.SAV'
         $finalPlayerTickKeyboardOutputPath = Join-Path $stageRoot 'EDSTKEY.OUT'
         $finalPlayerTickKeyboardSavePath = Join-Path $stageRoot 'EDSTKEY.SAV'
+        $finalPlayerTickKeyboardCycleOutputPath = Join-Path $stageRoot 'EDSTCYC.OUT'
         $saveGameOutputPath = Join-Path $saveStageRoot 'SAVEGAME.OUT'
         $firstSaveGameOutputPath = Join-Path $stageRoot 'SAVEGAME.FIRST.OUT'
         $sessionNames = @('EDSAVEA', 'EDSAVEB')
@@ -1675,6 +1696,7 @@ end;
             Remove-Item -LiteralPath $playerTickSavePath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $playerTickKeyboardOutputPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $playerTickKeyboardSavePath -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $playerTickKeyboardCycleOutputPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $saveGameOutputPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $probeExe -Force -ErrorAction SilentlyContinue
             Write-Host "Compiling and running direct Turbo Pascal EditorAskSaveChanged probe: $sessionName"
@@ -1702,6 +1724,7 @@ end;
                 (Get-Item -LiteralPath $playerTickSavePath).Length -le 514 -or
                 -not (Test-Path -LiteralPath $playerTickKeyboardOutputPath -PathType Leaf) -or
                 -not (Test-Path -LiteralPath $playerTickKeyboardSavePath -PathType Leaf) -or
+                -not (Test-Path -LiteralPath $playerTickKeyboardCycleOutputPath -PathType Leaf) -or
                 (Get-Item -LiteralPath $playerTickKeyboardSavePath).Length -le 514) {
                 throw "Original GamePlayLoop in-game S-key path did not produce its deterministic PLYSAVE.SAV output. See $saveStageRoot\EDSAVE.LOG."
             }
@@ -1766,6 +1789,7 @@ end;
                 Copy-Item -LiteralPath $playerTickSavePath -Destination $firstPlayerTickSavePath -Force
                 Copy-Item -LiteralPath $playerTickKeyboardOutputPath -Destination $firstPlayerTickKeyboardOutputPath -Force
                 Copy-Item -LiteralPath $playerTickKeyboardSavePath -Destination $firstPlayerTickKeyboardSavePath -Force
+                Copy-Item -LiteralPath $playerTickKeyboardCycleOutputPath -Destination $firstPlayerTickKeyboardCycleOutputPath -Force
             } else {
                 $first = [IO.File]::ReadAllBytes($firstOutput)
                 $second = [IO.File]::ReadAllBytes($probeOutput)
@@ -1807,6 +1831,11 @@ end;
                 if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstKeyboardSave, [byte[]]$secondKeyboardSave)) {
                     throw 'Original typed-key GamePlayLoop save bytes differed across two fresh DOSBox-X sessions.'
                 }
+                $firstKeyboardCycles = [IO.File]::ReadAllBytes($firstPlayerTickKeyboardCycleOutputPath)
+                $secondKeyboardCycles = [IO.File]::ReadAllBytes($playerTickKeyboardCycleOutputPath)
+                if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstKeyboardCycles, [byte[]]$secondKeyboardCycles)) {
+                    throw 'Original typed-key GamePlayLoop cycle checkpoints differed across two fresh DOSBox-X sessions.'
+                }
             }
         }
         $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDSAVE.OUT'
@@ -1846,6 +1875,7 @@ end;
         Copy-Item -LiteralPath $playerTickSavePath -Destination (Join-Path $stageRoot 'EDSTICK.SAV') -Force
         Copy-Item -LiteralPath $playerTickKeyboardOutputPath -Destination $finalPlayerTickKeyboardOutputPath -Force
         Copy-Item -LiteralPath $playerTickKeyboardSavePath -Destination $finalPlayerTickKeyboardSavePath -Force
+        Copy-Item -LiteralPath $playerTickKeyboardCycleOutputPath -Destination $finalPlayerTickKeyboardCycleOutputPath -Force
         $pinnedPlayerTickOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDSTICK.OUT'
         $pinnedPlayerTickSave = Join-Path $PSScriptRoot 'oracle-outputs\EDSTICK.SAV'
         if (-not (Test-Path -LiteralPath $pinnedPlayerTickOutput -PathType Leaf) -or
@@ -1864,8 +1894,9 @@ end;
         }
         $pinnedKeyboardOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDSTKEY.OUT'
         $pinnedKeyboardSave = Join-Path $PSScriptRoot 'oracle-outputs\EDSTKEY.SAV'
+        $pinnedKeyboardCycles = Join-Path $PSScriptRoot 'oracle-outputs\EDSTCYC.OUT'
         if ($CaptureE2_03KeyboardOracle) {
-            Write-Host "E2-03 keyboard oracle captured in two fresh DOSBox-X sessions; new output is not yet pinned: $finalPlayerTickKeyboardSavePath"
+            Write-Host "E2-03 typed-key oracle captured in two fresh DOSBox-X sessions; cycle output is not yet pinned: $finalPlayerTickKeyboardCycleOutputPath"
         } else {
             if (-not (Test-Path -LiteralPath $pinnedKeyboardOutput -PathType Leaf) -or
                 -not (Test-Path -LiteralPath $pinnedKeyboardSave -PathType Leaf)) {
@@ -1881,12 +1912,21 @@ end;
                 [byte[]][IO.File]::ReadAllBytes($pinnedKeyboardSave))) {
                 throw 'Direct Pascal typed-key player-save bytes differ from the pinned oracle capture.'
             }
+            if (-not (Test-Path -LiteralPath $pinnedKeyboardCycles -PathType Leaf)) {
+                throw 'Pinned direct-Pascal typed-key player-save cycle output is missing; use -CaptureE2_03KeyboardOracle to inspect a fresh two-session capture before pinning.'
+            }
+            $actualKeyboardCycles = [IO.File]::ReadAllText($finalPlayerTickKeyboardCycleOutputPath) -replace "`r`n", "`n"
+            $pinnedKeyboardCyclesText = [IO.File]::ReadAllText($pinnedKeyboardCycles) -replace "`r`n", "`n"
+            if ($actualKeyboardCycles -cne $pinnedKeyboardCyclesText) {
+                throw 'Direct Pascal typed-key player-save cycle output differs from the pinned oracle capture.'
+            }
         }
         $script:editorSaveChangedWorldOutput = $finalSavedWorldPath
         $script:editorGameSaveOutput = $finalSavedGamePath
         $script:playerTickGameSaveOutput = Join-Path $stageRoot 'EDSTICK.SAV'
         $script:e2_03PlayerSaveInputOutput = $finalPlayerTickKeyboardSavePath
         $script:e2_03PlayerSaveStateOutput = $finalPlayerTickKeyboardOutputPath
+        $script:e2_03PlayerSaveCycleOutput = $finalPlayerTickKeyboardCycleOutputPath
         return (Join-Path $stageRoot 'EDSAVE.OUT')
     } finally {
         [IO.File]::WriteAllText($stagedEditorPath, $editorOriginal, [Text.UTF8Encoding]::new($false))
@@ -2808,8 +2848,10 @@ if ($EditorSaveChangedOnly) {
     $saveChangedOutput = Invoke-EditorSaveChangedProbe
     $previousPlayerSaveFixture = [Environment]::GetEnvironmentVariable('ZZT_E2_03_PLAYER_SAVE_FIXTURE', 'Process')
     $previousPlayerSaveStateFixture = [Environment]::GetEnvironmentVariable('ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE', 'Process')
+    $previousPlayerSaveCycleFixture = [Environment]::GetEnvironmentVariable('ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE', 'Process')
     $env:ZZT_E2_03_PLAYER_SAVE_FIXTURE = $script:e2_03PlayerSaveInputOutput
     $env:ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE = $script:e2_03PlayerSaveStateOutput
+    $env:ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE = $script:e2_03PlayerSaveCycleOutput
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
@@ -2840,6 +2882,11 @@ if ($EditorSaveChangedOnly) {
             Remove-Item Env:ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE -ErrorAction SilentlyContinue
         } else {
             $env:ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE = $previousPlayerSaveStateFixture
+        }
+        if ($null -eq $previousPlayerSaveCycleFixture) {
+            Remove-Item Env:ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE -ErrorAction SilentlyContinue
+        } else {
+            $env:ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE = $previousPlayerSaveCycleFixture
         }
     }
     Write-Host "Focused direct-Pascal EditorAskSaveChanged output: $saveChangedOutput"

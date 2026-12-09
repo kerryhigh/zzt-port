@@ -379,6 +379,7 @@ static const char *integrated_normalized_input_tape;
 static int16_t integrated_normalized_input_tape_length;
 static int16_t integrated_normalized_input_tape_position;
 static bool integrated_normalized_input_at_update;
+static bool integrated_player_save_prompt_active;
 static bool integrated_torch_action_pending;
 static bool integrated_cycle_clock_enabled;
 static bool integrated_capture_first_board_change_checkpoint;
@@ -930,6 +931,13 @@ void zoo_window_open(zoo_state *test_state, zoo_text_window *window) {
 void zoo_input_update(zoo_input_state *input) {
 	char command;
 	zoo_input_update_actual(input);
+	if (integrated_player_save_prompt_active) {
+		/* Prompt keys use the real UI/input queue; stop overriding after the
+		   accepted/cancelled key so the next game-cycle poll can use its tape. */
+		if (input->key_pressed == ZOO_KEY_ENTER || input->key_pressed == ZOO_KEY_ESCAPE)
+			integrated_player_save_prompt_active = false;
+		return;
+	}
 	if (!integrated_normalized_input_at_update
 			|| integrated_normalized_input_tape == NULL
 			|| integrated_normalized_input_tape_position >= integrated_normalized_input_tape_length) return;
@@ -951,6 +959,7 @@ void zoo_input_update(zoo_input_state *input) {
 			break;
 		case 'N': input->key_pressed = 0; break;
 		case 'P': input->key_pressed = 'P'; break;
+		case 'S': case 'Q': input->key_pressed = command; break;
 	}
 }
 #include "../../third_party/libzoo/src/libzoo/zoo_oop.c"
@@ -994,7 +1003,7 @@ void zoo_sound_queue(zoo_sound_state *sound, int16_t priority, const uint8_t *da
 static zoo_ui_state integrated_player_save_ui;
 static zoo_io_driver integrated_player_save_io;
 static uint8_t integrated_player_save_bytes[65536];
-static int32_t integrated_player_save_action_output[4 * 32];
+static int32_t integrated_player_save_action_output[4 * 36];
 static char integrated_player_save_filename[ZOO_PATH_MAX + 1];
 static size_t integrated_player_save_byte_count;
 static int integrated_player_save_open_count;
@@ -1048,9 +1057,15 @@ static zoo_io_handle integrated_player_save_open(zoo_io_driver *driver, const ch
 static zoo_tick_retval integrated_player_save_host_frame(void) {
 	zoo_tick_retval result;
 	int immediate_count = 0;
+	int16_t frame_start_tick = state.current_tick;
 	zoo_ui_tick(&integrated_player_save_ui);
 	do {
 		result = zoo_tick(&state);
+		/* Return at each original zero-speed cycle boundary so the deterministic
+		   S/Q tape and direct-Pascal cycle checkpoints share the same schedule. */
+		if (result == RETURN_IMMEDIATE && state.current_tick != frame_start_tick) {
+			return RETURN_NEXT_CYCLE;
+		}
 		if (result == RETURN_IMMEDIATE && ++immediate_count >= 32) return ERROR;
 	} while (result == RETURN_IMMEDIATE);
 	return result;
@@ -1066,7 +1081,9 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	static const char edited_save_name[] = "PLS";
 	const char *expected_save_name = edit ? edited_save_name : save_name;
 	zoo_tick_retval first_result, action_result, prompt_result, final_result;
-	int32_t *row = integrated_player_save_action_output + case_index * 32;
+	zoo_tick_retval post_save_cycle_result;
+	int32_t *row = integrated_player_save_action_output + case_index * 36;
+	int16_t initial_tick;
 	int key_index;
 	int expected_saves = (!escape && !empty) ? 1 : 0;
 	int expected_name = (!escape && !empty) ? 1 : 0;
@@ -1089,7 +1106,6 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	state.func_draw_sidebar = test_sidebar_update;
 	state.func_random = integrated_gameplay_random;
 	state.random_seed = 0;
-	state.tick_speed = 1;
 	video.func_write = test_video_write;
 	if (edit) {
 		/* The Pascal probe enters this route after assigning a 20-byte name,
@@ -1103,7 +1119,9 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	zoo_board_create(&state);
 	state.game_state = GS_PLAY;
 	state.world.info.health = 100;
-	state.world.info.torch_ticks = edit ? 0 : 2;
+	/* Keep a distinct production-only resume assertion in the first route; the
+	   three Pascal differentials use WorldCreate's zero torch-tick default. */
+	state.world.info.torch_ticks = (case_index == 0) ? 1 : 0;
 	state.world.info.is_save = edit;
 	if (edit) {
 		/* Match EDSAVE's second empty board record and Pascal short-string tail. */
@@ -1129,13 +1147,17 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 		state.board.tiles[10][10].element = ZOO_E_PLAYER;
 		state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
 	}
-	state.current_tick = 1;
-	state.current_stat_tick = 0;
-	state.tick_duration = 1;
-	state.game_paused = false;
+	state.tick_speed = 0;
 	zoo_ui_init(&integrated_player_save_ui, &state);
+	zoo_game_start(&state, GS_PLAY);
+	state.game_paused = false;
+	initial_tick = state.current_tick;
+	integrated_normalized_input_at_update = true;
+	integrated_normalized_input_tape = "SQ";
+	integrated_normalized_input_tape_length = 2;
+	integrated_normalized_input_tape_position = 0;
+	integrated_player_save_prompt_active = false;
 
-	integrated_player_save_queue_key('s');
 	first_result = integrated_player_save_host_frame();
 	action_result = integrated_player_save_host_frame();
 	row[0] = case_index;
@@ -1148,6 +1170,7 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 		|| state.game_action_requested != ZOO_GAME_ACTION_SAVE_WORLD
 		|| state.game_tick_state != 2 || state.call_stack.call == NULL) return 10 + case_index;
 
+	integrated_player_save_prompt_active = true;
 	prompt_result = integrated_player_save_host_frame();
 	row[6] = prompt_result;
 	row[7] = state.game_action_requested;
@@ -1157,7 +1180,7 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 
 	if (escape) {
 		integrated_player_save_queue_key(ZOO_KEY_ESCAPE);
-		final_result = integrated_player_save_host_frame();
+		post_save_cycle_result = integrated_player_save_host_frame();
 	} else {
 		if (empty) {
 			for (key_index = 0; key_index < 8; key_index++) {
@@ -1177,8 +1200,9 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 			}
 		}
 		integrated_player_save_queue_key(ZOO_KEY_ENTER);
-		final_result = integrated_player_save_host_frame();
+		post_save_cycle_result = integrated_player_save_host_frame();
 	}
+	final_result = post_save_cycle_result;
 	row[9] = final_result;
 	row[10] = integrated_player_save_open_count;
 	row[11] = integrated_player_save_close_count;
@@ -1202,16 +1226,26 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	row[29] = state.world.info.torches;
 	row[30] = state.world.info.torch_ticks;
 	row[31] = state.world.info.energizer_ticks;
-	if (final_result != RETURN_NEXT_CYCLE || integrated_player_save_open_count != expected_saves
-		|| integrated_player_save_close_count != expected_saves
-		|| (expected_saves && (integrated_player_save_byte_count <= 514
-			|| strcmp(integrated_player_save_filename, edit ? "PLS.SAV" : "PLY.SAV") != 0
-			|| strcmp(state.saved_game_filename, expected_save_name) != 0))
-		|| (!expected_name && strcmp(state.saved_game_filename, edit ? "OLDNAME" : "SAVED") != 0)
-		|| strcmp(state.world.info.name, "ORIGINAL") != 0
-		|| state.current_stat_tick != 0 || state.current_tick != 3 || state.world.info.torch_ticks != 0
-		|| state.input.key_pressed != 0 || state.input.key_buffer_count != 0
-		|| state.call_stack.call != NULL) return 50 + case_index;
+	row[32] = initial_tick;
+	row[33] = state.current_tick >= initial_tick
+		? state.current_tick - initial_tick : (420 - initial_tick) + state.current_tick;
+	row[34] = state.game_play_exit_requested ? 1 : 0;
+	row[35] = post_save_cycle_result;
+	if (final_result != RETURN_NEXT_CYCLE) return 150 + (int) final_result;
+	if (integrated_player_save_open_count != expected_saves
+		|| integrated_player_save_close_count != expected_saves) return 54 + case_index;
+	if (expected_saves && integrated_player_save_byte_count <= 514) return 58 + case_index;
+	if (expected_saves && strcmp(integrated_player_save_filename, edit ? "PLS.SAV" : "PLY.SAV") != 0)
+		return 62 + case_index;
+	if (expected_saves && strcmp(state.saved_game_filename, expected_save_name) != 0)
+		return 66 + case_index;
+	if (!expected_name && strcmp(state.saved_game_filename, edit ? "OLDNAME" : "SAVED") != 0)
+		return 60 + case_index;
+	if (strcmp(state.world.info.name, "ORIGINAL") != 0
+		|| state.current_stat_tick != 0 || row[33] != 2 || state.game_play_exit_requested
+		|| post_save_cycle_result != RETURN_NEXT_CYCLE || state.world.info.torch_ticks != 0
+		|| state.input.key_buffer_count != 0
+		|| state.call_stack.call != NULL) return 70 + case_index;
 	return 0;
 }
 
@@ -1239,6 +1273,10 @@ uint32_t integrated_player_save_action_bytes_ptr(void) {
 
 uint32_t integrated_player_save_action_bytes_length(void) {
 	return (uint32_t) integrated_player_save_byte_count;
+}
+
+uint32_t integrated_player_save_action_filename_ptr(void) {
+	return (uint32_t) (uintptr_t) integrated_player_save_filename;
 }
 
 static uint16_t transition_table_outputs[2 * ZOO_BOARD_WIDTH * ZOO_BOARD_HEIGHT + 2];
