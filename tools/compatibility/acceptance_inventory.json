@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-17",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-18",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10110,12 +10110,29 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:74",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1224"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_attack_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BEARPROBE.PAS",
+          "tools/pascal-compat/compare-bear-tick.js",
+          "tools/pascal-compat/verify.ps1 -BearTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current.out",
+            "bytes": 213,
+            "sha256": "71c26a7df8c80237be52aeb887c23397d3508d7e3364144ce3b1c6bf91846a1c",
+            "git_blob_sha": "11f6db3c019ddffa0cc7d7783eea08751c87ca58"
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source Bear callback routes matched 86/86 captured integers over six routes; selected nested shared attack/damage paths are mapped, while all remaining routine branches are unverified.",
+        "scope_status": "shared_engine_mapping_verified_partial; selected Bear callback routes only",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDCHANGE",
@@ -10217,12 +10234,29 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:73",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1211"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_tile"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BEARPROBE.PAS",
+          "tools/pascal-compat/compare-bear-tick.js",
+          "tools/pascal-compat/verify.ps1 -BearTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current.out",
+            "bytes": 213,
+            "sha256": "71c26a7df8c80237be52aeb887c23397d3508d7e3364144ce3b1c6bf91846a1c",
+            "git_blob_sha": "11f6db3c019ddffa0cc7d7783eea08751c87ca58"
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source Bear callback routes matched 86/86 captured integers over six routes; selected nested shared attack/damage paths are mapped, while all remaining routine branches are unverified.",
+        "scope_status": "shared_engine_mapping_verified_partial; selected Bear callback routes only",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDDRAWBORDER",
@@ -63439,6 +63473,30 @@
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-create-open-routine-mappings.json",
     "new_acceptance_cases": 0,
     "new_unique_routes": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_12": {
+    "revision": "engine-2.0-initial-freeze-correction-18",
+    "previous_revision": "engine-2.0-initial-freeze-correction-17",
+    "date": "2026-12-09",
+    "reason": "Map GAME.PAS BoardAttack and BoardDamageTile to shared LibZoo attack/damage paths using a current-checkout direct Pascal Bear callback comparison. This adds partial selected-route source mappings only; the frozen 58-case acceptance inventory and scope are unchanged.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-BOARDATTACK",
+      "E2-03-ROUTINE-GAME-BOARDDAMAGETILE"
+    ],
+    "current_source_direct_pascal_sessions": 2,
+    "current_source_direct_differential_comparisons": 1,
+    "current_source_bear_routes_matched": "6/6",
+    "current_source_behavior_fields_matched": "86/86",
+    "production_runtime_suite": "1/1 passed",
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.json",
+    "new_acceptance_cases": 0,
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
     "clean_suite_credit": false,

@@ -1752,6 +1752,57 @@
       },
       "comparison_routes_matched": 3,
       "comparison_routes_total": 3
+    },
+    {
+      "id": "2026-12-09-e2-03-board-attack-current-routine-mappings",
+      "date": "2026-12-09",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-04-AC003"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-BOARDATTACK",
+        "E2-03-ROUTINE-GAME-BOARDDAMAGETILE"
+      ],
+      "routine": "GAME.PAS BoardAttack and BoardDamageTile shared attack-path mapping",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_current_source_bear_callback_recheck; both source routine mappings remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "0b538824eb28e64d9c4d1ecf8a8189bb6ab23d63",
+      "source_tree_sha": "da58a3c0585b81dee761185942734790b213932d",
+      "source_parent": "63dff0cd5a70498bf909a9b60bb1108cacb555cf",
+      "published_source_commit": "407d49110603f14407cc214f3f4641a525aff560",
+      "published_tree_sha": "da58a3c0585b81dee761185942734790b213932d",
+      "published_parent": "ffe71b372d54f5850d461ce284f0fb82900d8cce",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": "The connected GitHub integration verified the source checkpoint and its report, checklist, inventory, and mapping evidence blobs.",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_file": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current.out",
+      "direct_pascal_output_bytes": 213,
+      "direct_pascal_output_sha256": "71c26a7df8c80237be52aeb887c23397d3508d7e3364144ce3b1c6bf91846a1c",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "direct_routes_matched": "6/6",
+      "direct_behavior_fields_matched": "80/80",
+      "direct_capture_integers_matched": "86/86 including route identifiers",
+      "production_capture_module_bytes": 288917,
+      "production_capture_module_sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0",
+      "production_runtime_suite_runs": 1,
+      "production_runtime_suite_runs_passed": 1,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.md",
+      "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.json",
+      "detail": "D/DP: 2/2 Pascal/DOSBox-X sessions; 1/1 direct comparison over 6/6 Bear callback routes and 86/86 captured integers. P: production runtime suite 1/1. Zero unexplained mismatches. BoardAttack and BoardDamageTile remain partial; no acceptance, integrated-fixture, clean-suite, or blocker-closure credit.",
+      "new_acceptance_cases": 0,
+      "new_unique_routes": 0,
+      "acceptance_closure_credit": false,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "direct_pascal_output_git_blob_sha": "11f6db3c019ddffa0cc7d7783eea08751c87ca58"
     }
   ]
 }
