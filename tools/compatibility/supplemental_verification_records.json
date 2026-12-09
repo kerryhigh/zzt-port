@@ -2666,6 +2666,81 @@
       ],
       "oracle_interventions": "Direct Pascal setup calls New(IoTmpBuf), WorldCreate, and BoardCreate; seeds source blocks and live aliases; sets VideoWriteText to a no-op; and invokes original OopExecute/AddStat. The production comparison observes logical reuse relations and exposed fields, never numeric pointers. No timing, RNG, or hardware output is compared.",
       "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-09-e2-06-bind-order-current-source",
+      "date": "2026-12-09",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC002",
+      "related_acceptance_cases": [
+        "E2-06-AC001",
+        "E2-06-AC002",
+        "E2-06-AC003",
+        "E2-06-AC004"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-ADDSTAT",
+        "E2-05-ROUTINE-OOP-OOPEXECUTE"
+      ],
+      "routine": "Two-source FIFO #BIND target reuse under the current shared engine",
+      "evidence_class": "D+DP+P",
+      "result": "passed_current_source_fifo_bind_reuse_trace; E2-06 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "2c600235e8dfbd7a638639199c208f0697face9f",
+      "source_tree_sha": "ebcb4a2cb3cf9dc3abb3611892447dc5bceae469",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "probe_compile_sessions": 2,
+      "direct_pascal_outputs_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 875,
+      "direct_pascal_raw_output_sha256": "99ba09a6bbc3d2e746926499de6fb91dd177f2f9624dd8b3c55c74b5356fc27a",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-06-bind-order-current-source.out (Git stores canonical LF text; direct DOS output was CRLF)",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 602,
+      "fields_total": 602,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-06-bind-order-current-source.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Current-source E2-06 FIFO #BIND reuse trace: two fresh Pascal outputs repeated byte-identically and both production comparisons matched all 301 stat, tile, alias, and script-byte fields (602/602 total). The runtime suite passed. This confirms the tested FIFO history after the first-fit correction; all related acceptance cases remain partial.",
+      "detail": "Two source objects bind the same target, then a live alias observes old target storage through ordered reuse. The actual OopExecute/AddStat routes run; logical alias predicates are compared instead of pointer addresses. No additional allocator history is covered.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 288917,
+        "sha256": "9E11CCDF1B7FA82F34ADD8C41B4F79EC155190804E4F7BBF5073F42A2D8804C0"
+      },
+      "source_hashes": {
+        "pascal_reference_game_pas_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_reference_oop_pas_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "pascal_probe_sha256": "318E72931AC8988A86B24458126E6443CE3E4191231714E9250464C6A6E4B8FA",
+        "production_zoo_c_sha256": "F0C9386219231DC27ED08A5769D3CED44F9CF8B9FE1E3C235E930C5A9EC55442",
+        "production_game_source_sha256": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+        "production_comparator_sha256": "B309329170C3620E77D518A9E1ABD142F21F9B6E9E3C18B01E8E9D2727FE46E1"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindOrderOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0)"
+      ],
+      "oracle_interventions": "Direct Pascal setup controls the world/board/stat scripts and GetMem allocation order, uses a quiet VideoWriteText callback, and executes original OopExecute/AddStat. Production comparisons use logical alias predicates, not pointer values. No clock, RNG, or hardware output is compared.",
+      "differential_comparisons_passed": 1
     }
   ]
 }
