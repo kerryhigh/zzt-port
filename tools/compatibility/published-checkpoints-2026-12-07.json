@@ -290,6 +290,33 @@
       "remote_parent": "2f44df743d5c434e38514658d209a4fce7acf9e8",
       "subject": "test(E2-05): verify same-line cycle suffix consumption",
       "verification": "Connected @GitHub integration verified the six changed blob SHAs, exact local tree and mapped parent, advanced main without force, and fetched the public commit."
+    },
+    {
+      "local": "db65e1d7efefaeb5dc937b2036aaab6e10210145",
+      "remote": "ffe127c8646875bf285d87de8f7e24c739edaa85",
+      "tree": "640a156006bc1b276320088d5226f2b03fd774e5",
+      "local_parent": "36e8d254bfa567b23a4e9e6a73678a96d1cbc55f",
+      "remote_parent": "908f9bfabcaca97075d930d4b9c52b4effe98384",
+      "subject": "docs(E2-05): record same-line cycle differential",
+      "verification": "Connected GitHub integration confirmed exact tree and mapped parent and fast-forwarded main."
+    },
+    {
+      "local": "dc9b2335c68d4766b81726ce8c2d1872a0a4f991",
+      "remote": "f9a3488d0e5d52fcc8ffd72dbb19f22861a44318",
+      "tree": "4f4dc5a551b5a9af16a1407d7be455c89b3663c1",
+      "local_parent": "db65e1d7efefaeb5dc937b2036aaab6e10210145",
+      "remote_parent": "ffe127c8646875bf285d87de8f7e24c739edaa85",
+      "subject": "docs(E2-05): add same-line OOP evidence record",
+      "verification": "Connected GitHub integration fetched the evidence note, verified exact tree and mapped parent, and fast-forwarded main."
+    },
+    {
+      "local": "370672b03a6171ffa79808f34898a0ae0a03fc40",
+      "remote": "79cc6609f1781a174aaeb044a6256ab522e69dde",
+      "tree": "13cd54bf10fa3bb1830a2bd2ac4a5d80f06b3e3c",
+      "local_parent": "dc9b2335c68d4766b81726ce8c2d1872a0a4f991",
+      "remote_parent": "f9a3488d0e5d52fcc8ffd72dbb19f22861a44318",
+      "subject": "test(E2-05): cover positive #CYCLE suffix branch",
+      "verification": "Connected GitHub integration verified exact blob SHAs, local tree and mapped parent, non-force main update, and Pascal output."
     }
   ]
 }
