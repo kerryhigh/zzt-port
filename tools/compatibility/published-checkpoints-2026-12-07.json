@@ -758,6 +758,15 @@
       "remote_parent": "1228f6bd5ed2d3c035bf98b2239e0eb4080b70f2",
       "subject": "test(E2-04): verify WorldCreate message flag reset",
       "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and verified all seven changed blob IDs before publication."
+    },
+    {
+      "local": "32e948cccb7f922e2eac225717ad5ec6e07c6a9a",
+      "remote": "1a5da06f6e275db80b7a3e6ec342893d28578aa5",
+      "tree": "77383f31342d5daca1d8f7b8636d44b15fe8892a",
+      "local_parent": "e0c8a6b3e3f256ee04e902fe27c643a51f3fbc2a",
+      "remote_parent": "0cd80b9e5b9f854186a9307bc6316d26649a6486",
+      "subject": "docs(E2-04): record message flag compatibility evidence",
+      "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and read back the progress, checklist, inventory, supplemental record, evidence, and checkpoint ledger blobs."
     }
   ]
 }
