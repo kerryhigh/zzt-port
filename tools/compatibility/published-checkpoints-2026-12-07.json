@@ -542,6 +542,24 @@
       "remote_parent": "51390ff48347e77e4a5bb0e42beb030f2ffcb342",
       "subject": "test(E2-02): verify ZZT file prefixes 16896-17407",
       "verification": "Connected GitHub integration confirmed branch main at the exact local tree and mapped parent, fetched the published commit, and read back the progress report, evidence note, and manifest for shard 34."
+    },
+    {
+      "local": "c2c1bd3d0c7aea3ce867585d964cf1465397b441",
+      "remote": "53674063659c54c3a1c8f570ea8015ad67e310a1",
+      "tree": "ab777af191734e05a4e7db677270b655839b71ee",
+      "local_parent": "ec1d842b57c36a26cfe0990404da29912a8bdcd3",
+      "remote_parent": "87555b8f9d4c8c928aac9a88ac8ebc79507df9e7",
+      "subject": "docs(github): map E2-02 prefix shard 34 checkpoint",
+      "verification": "Connected GitHub integration confirmed the exact ledger blob SHA, tree and mapped parent, advanced main without force, and read back the ledger."
+    },
+    {
+      "local": "d48937044e7c09b71d7af4686c3f14176f5294eb",
+      "remote": "5924f421136cc1480cb1d3d855556b59f581c78b",
+      "tree": "805e1a86bcbca8ad67243f9a79797ba28eb2c876",
+      "local_parent": "c2c1bd3d0c7aea3ce867585d964cf1465397b441",
+      "remote_parent": "53674063659c54c3a1c8f570ea8015ad67e310a1",
+      "subject": "test(E2-02): verify ZZT file prefixes 17408-17919",
+      "verification": "Connected GitHub integration verified all four changed blob SHAs, the exact tree and mapped parent, advanced main without force, fetched the published commit, and read back the generated progress report."
     }
   ]
 }
