@@ -731,6 +731,15 @@
       "remote_parent": "ab47493179c3672ab986e0c87f8dbff3b5b5948f",
       "subject": "docs(E2-04): record WorldCreate compatibility evidence",
       "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and verified progress, inventory, and evidence blob IDs at main."
+    },
+    {
+      "local": "ce70b75eb00b536d412ee50d05c342e009bc778e",
+      "remote": "936dbb77050461a98730028ab602c8bdd661f83a",
+      "tree": "980bd966f61036ac3a872e622644df141de6e3b8",
+      "local_parent": "51bb57176840ebea8ac1abdd83df113e8cab5f0d",
+      "remote_parent": "536dc643f75ab7c0f9daf12b449167453b540d5b",
+      "subject": "fix(E2-04): reset ForceDarknessOff on WorldCreate",
+      "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and verified the production source and WCFORCE.PAS blob IDs at main."
     }
   ]
 }

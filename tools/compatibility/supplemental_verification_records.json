@@ -180,6 +180,132 @@
       "inventory_case_count": 58,
       "summary": "WorldCreate/InitEditorStatSettings supplemental test: two fresh compiled-Pascal captures repeat byte-identically; one D/DP comparison matches 1/1 route and 272/272 values; one full focused runtime suite passes with a production-only assertion. No new acceptance ID, integrated fixture, clean-suite credit, or blocker closure; E2-03-AC001 and E2-04-AC001 remain partial.",
       "detail": "PlayerDirX/Y reset to zero; all five editor defaults for 54 elements match. WorldCreate effects beyond this reset/default path, other callbacks, and integrated gameplay remain open."
+    },
+    {
+      "id": "2026-12-09-e2-04-world-create-force-darkness",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001"
+      ],
+      "routine": "WorldCreate / InitElementsGame / ForceDarknessOff reset",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_supplemental_direct_Pascal_production_differential; both acceptance cases remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "ce70b75eb00b536d412ee50d05c342e009bc778e",
+      "source_tree_sha": "980bd966f61036ac3a872e622644df141de6e3b8",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "936dbb77050461a98730028ab602c8bdd661f83a",
+      "published_parent": "536dc643f75ab7c0f9daf12b449167453b540d5b",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 3,
+      "direct_pascal_raw_output_sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/WCFORCE.OUT",
+      "oracle_git_blob_sha": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+      "oracle_output_line_endings_normalized": true,
+      "oracle_interventions": [
+        "Allocate IoTmpBuf, set RandSeed=0, and build the transition table before the original WorldCreate call.",
+        "Replace only VideoWriteText with a no-op output callback.",
+        "Seed ForceDarknessOff=true before calling the untouched Pascal WorldCreate."
+      ],
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 1,
+      "fields_total": 1,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_check": "Production-only WorldCreate true-sentinel ForceDarknessOff reset assertion in tools/runtime-compat/world_reload.c, included in tools/runtime-compat/verify.ps1.",
+      "production_capture": {
+        "path": "build/runtime-compatibility/world_reload.wasm (ignored generated artifact)",
+        "bytes": 14447,
+        "sha256": "8D86F0DBE75C49305F47757BFAE53046317880ED4E21615C5C53B794A7E186F5"
+      },
+      "values": {
+        "force_darkness_off_seeded": true,
+        "pascal_after_world_create": false,
+        "production_after_world_create": false
+      },
+      "source_review_discrepancy": "Pascal WorldCreate calls InitElementsGame, which assigns ForceDarknessOff=false. Before this patch zoo_world_create did not reset state.force_darkness_off. This discrepancy was identified by source review; there was no separate pre-fix compiled differential.",
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "third_party/libzoo/src/libzoo/zoo_game.c": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+        "tools/runtime-compat/world_reload.c": "235ECDE1060757C87141231C23D9E861FBC7D908928F641FAEA079BF0581CED9",
+        "tools/pascal-compat/WCFORCE.PAS": "FA51DFF64091F570A578B6AF5CEB624050C331F32274173D50920747105273FA"
+      },
+      "verification_commands": [
+        {
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -WorldCreateEditorDefaultsOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+          "exit_code": 0
+        },
+        {
+          "command": "tools/runtime-compat/verify.ps1 (invoked by focused runner)",
+          "exit_code": 0
+        },
+        {
+          "command": "Visual Studio 2022 MSBuild.exe build/windows-x64/zzt_windows.vcxproj /p:Configuration=Release /p:Platform=x64 /m:4 /v:minimal",
+          "exit_code": 0
+        },
+        {
+          "command": "ctest.exe --test-dir build/windows-x64 -C Release --output-on-failure",
+          "exit_code": 0,
+          "tests_passed": 3,
+          "tests_total": 3
+        },
+        {
+          "command": "Gradle 8.11.1 --no-daemon --offline -g build/gradle-user-home :app:assembleDebug",
+          "exit_code": 0
+        }
+      ],
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9",
+        "gradle": "8.11.1",
+        "msbuild": "17.14.19"
+      },
+      "windows_platform_regression": {
+        "engine_acceptance_credit": false,
+        "build_exit_code": 0,
+        "ctest_passed": 3,
+        "ctest_total": 3,
+        "exe_bytes": 147456,
+        "exe_sha256": "41719255B1C75DF5B23F4AB271AA8A1A917F43D102FED80613BD0581C5009DD0"
+      },
+      "android_platform_regression": {
+        "engine_acceptance_credit": false,
+        "build_exit_code": 0,
+        "abis": [
+          "arm64-v8a",
+          "x86_64"
+        ],
+        "apk_bytes": 848502,
+        "apk_sha256": "E7F4188693D2312D155C27BDA5A197C3BC7D0B30BAB4EEFEC70E0EEB0400652B",
+        "device_execution": "not performed"
+      },
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-force-darkness.md",
+      "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-force-darkness.json",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-9",
+      "inventory_case_count": 58,
+      "summary": "WorldCreate true-sentinel probe confirms Pascal InitElementsGame clears ForceDarknessOff; direct comparison matches 1/1 values after the shared engine reset fix. No acceptance case, integrated fixture, clean-suite credit, or blocker closure; E2-03-AC001 and E2-04-AC001 remain partial.",
+      "detail": "Previous zoo_world_create left force_darkness_off unchanged. It now resets false. Editor return route and other WorldCreate effects remain open."
     }
   ]
 }
