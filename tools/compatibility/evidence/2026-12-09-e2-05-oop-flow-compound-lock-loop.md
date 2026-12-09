@@ -32,4 +32,4 @@ Toolchain: Turbo Pascal 5.5 (`TPC.EXE` SHA-256 `3155758683FC993653AD7076A0FA2B7D
 - Shared production OOP source `third_party/libzoo/src/libzoo/zoo_oop.c`: SHA-256 `25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F` (unchanged).
 - Frozen acceptance inventory: SHA-256 `F5A3E7DF550A239A6AC730125C7561070C97183C72D889395BFD8C440E30D551` (unchanged).
 - Generated production OOP WebAssembly harness: 100,055 bytes, SHA-256 `503778B38126143D5F432ACB74F0B3B196A5786FA787EB7CFA6AA5750CFBA256` (ignored build artifact).
-- The verified changes were tested on local base revision `650e740bd5b2cad8877bafb54f027b5416fc78b3`, with the recorded uncommitted probe/comparator changes.
+- The verified source is local commit `737f9bc80496918eab610f1787c9b495184fd9b6`, published with the same tree as [GitHub commit `badb15a20127a6f61007db8aab1e0c56218567b3`](https://github.com/kerryhigh/zzt-port/commit/badb15a20127a6f61007db8aab1e0c56218567b3).

@@ -10,8 +10,8 @@
       "evidence_class": "D+DP+P",
       "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
       "acceptance_case_status": "partial",
-      "source_revision": "650e740bd5b2cad8877bafb54f027b5416fc78b3",
-      "worktree_changes_included_in_checkpoint": true,
+      "source_revision": "737f9bc80496918eab610f1787c9b495184fd9b6",
+      "worktree_changes_included_in_checkpoint": false,
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_output_repeated_identically": true,
@@ -61,7 +61,9 @@
         "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe (run twice; both exit 0)"
       ],
       "oracle_interventions": "Direct Pascal fixture setup, deterministic OOP source input, initialized temporary text-buffer state, and no-op VideoWriteText capture hook only; reconstructed OOP.PAS semantics were not modified. Runtime production verification rebuilt the OOP WebAssembly harness. No wall clock, RNG, allocator order, or hardware output was substituted.",
-      "differential_comparisons_passed": 2
+      "differential_comparisons_passed": 2,
+      "published_source_commit": "badb15a20127a6f61007db8aab1e0c56218567b3",
+      "published_revision": "badb15a20127a6f61007db8aab1e0c56218567b3"
     }
   ]
 }

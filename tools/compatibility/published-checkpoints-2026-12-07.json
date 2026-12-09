@@ -434,6 +434,15 @@
       "remote_parent": "5e1a32892fa94165ae3178733cb5de4c17b1712d",
       "subject": "docs(E2-05): clarify sign-prefixed cycle parsing",
       "verification": "Connected @GitHub integration verified all changed blob SHAs, exact local tree and mapped parent, non-force main update, commit metadata, and the updated evidence file readback."
+    },
+    {
+      "local": "737f9bc80496918eab610f1787c9b495184fd9b6",
+      "remote": "badb15a20127a6f61007db8aab1e0c56218567b3",
+      "tree": "02471d5555351426b42598b7a2efd44bb9025d6e",
+      "local_parent": "650e740bd5b2cad8877bafb54f027b5416fc78b3",
+      "remote_parent": "77d10041b419287afd51c7ee6eb92db4fe15d5a0",
+      "subject": "test(E2-05): cover locked conditional self-loop",
+      "verification": "Connected @GitHub integration verified each changed blob SHA, the exact local tree and mapped parent; main advanced without force and the new oracle/evidence/progress files were read back."
     }
   ]
 }
