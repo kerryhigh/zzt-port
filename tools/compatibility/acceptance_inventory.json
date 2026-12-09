@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-21",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-22",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10615,12 +10615,32 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:72",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1163"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_damage_stat"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/DAMAGE.PAS",
+          "tools/pascal-compat/compare-player-damage-sound.js",
+          "tools/pascal-compat/compare-damaging-touch.js",
+          "tools/pascal-compat/verify.ps1 -DamagingTouchOnly",
+          "tools/compatibility/evidence/2026-12-01-e2-08-damage-stat-sound.out",
+          "tools/compatibility/evidence/2026-12-09-e2-03-damagestat-current-routine-mapping.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools\\compatibility\\evidence\\2026-12-01-e2-08-damage-stat-sound.out",
+            "git_blob_sha": "0ff0743fb013cec7141ae13b845eb77b661a9e76",
+            "bytes": 917,
+            "sha256": "cb5d7767b3e3a4f5f09b8e6de66649ed569a737d975cc9c8e1a84d6eb54090d7",
+            "fresh_current_source_rerun": true,
+            "current_source_matches_after_crlf_to_lf_normalization": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source DamageStat sound differential matched 6/6 selected routes and 139/139 fields; companion ElementDamagingTouch rerun matched 1/1 route and 20/20 fields. Routine mapping remains partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; six selected DamageStat sound routes and one existing touch route only",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-damagestat-current-routine-mapping.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-DIFFERENCE",

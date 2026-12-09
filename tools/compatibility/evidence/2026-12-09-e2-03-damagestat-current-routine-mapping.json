@@ -1,0 +1,83 @@
+{
+  "schema": "zzt-engine-2.0-supplemental-evidence-v1",
+  "id": "2026-12-09-e2-03-damagestat-current-routine-mapping",
+  "date": "2026-12-09",
+  "evidence_class": "D+DP+P+S",
+  "status": "partial_mapping_pass_no_acceptance_closure",
+  "acceptance_case_status": "partial",
+  "source_revision": "bde84dc4d3a2052ce411c674cbfc3b6bcc3a93c0",
+  "source_tree_sha": "d0cd40eed599b35307180849f052a1e1fe96c347",
+  "source_parent": "4655f45c659df611f1dfb09abdeb70f6ffc03296",
+  "reference_source": {
+    "path": "third_party/reconstruction-of-zzt/SRC/GAME.PAS",
+    "sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "routine": "DamageStat",
+    "routine_location": "GAME.PAS:1163",
+    "gameplay_source_modified": false
+  },
+  "production_implementation": {
+    "path": "third_party/libzoo/src/libzoo/zoo_game.c",
+    "sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+    "routine": "zoo_board_damage_stat",
+    "routine_location": "zoo_game.c:816"
+  },
+  "probe": {
+    "source": "tools/pascal-compat/DAMAGE.PAS",
+    "runner": "tools/pascal-compat/verify.ps1 -DamagingTouchOnly",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DamagingTouchOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+    "sessions": 2,
+    "sessions_passed": 2,
+    "interventions": [
+      "DAMAGE.PAS establishes deterministic board/player/stat fields and invokes unchanged compiled Pascal DamageStat.",
+      "VideoWriteText is replaced by the existing quiet test callback to avoid screen output.",
+      "SoundEnabled is false in setup while DamageStat sound queue state is captured and compared.",
+      "The production comparator calls zoo_board_damage_stat through the runtime compatibility harness; no gameplay routine or expected oracle value was changed."
+    ]
+  },
+  "oracle_output": {
+    "pinned_path": "tools/compatibility/evidence/2026-12-01-e2-08-damage-stat-sound.out",
+    "pinned_git_blob_sha": "0ff0743fb013cec7141ae13b845eb77b661a9e76",
+    "pinned_lf_bytes": 917,
+    "pinned_lf_sha256": "cb5d7767b3e3a4f5f09b8e6de66649ed569a737d975cc9c8e1a84d6eb54090d7",
+    "fresh_raw_bytes": 925,
+    "fresh_raw_sha256": "99fc90bc108b05473937dd70b59b36477cefa4ba31e75d2babd434766797260d",
+    "normalization": "CRLF to LF only",
+    "fresh_matches_pinned": true
+  },
+  "production": {
+    "module": "build/runtime-compatibility/oop_movement.wasm",
+    "bytes": 288917,
+    "sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0",
+    "runtime_suite_runs": 1,
+    "runtime_suite_passed": 1
+  },
+  "differentials": [
+    {
+      "comparison": "DamageStat sound routes",
+      "script": "tools/pascal-compat/compare-player-damage-sound.js",
+      "passed": true,
+      "routes_matched": "6/6",
+      "fields_matched": "139/139"
+    },
+    {
+      "comparison": "ElementDamagingTouch existing route (rerun)",
+      "script": "tools/pascal-compat/compare-damaging-touch.js",
+      "passed": true,
+      "routes_matched": "1/1",
+      "fields_matched": "20/20"
+    }
+  ],
+  "unexplained_mismatches": 0,
+  "new_acceptance_cases": 0,
+  "new_unique_routes": 0,
+  "remaining": [
+    "DamageStat callers outside this controlled probe",
+    "Full game-loop sound producer ordering and queue/timer interactions",
+    "Other game, board, stat, and OOP state branches required by the frozen E2-03 and E2-08 acceptance criteria"
+  ],
+  "toolchain": {
+    "compiler": "Borland Turbo Pascal 5.5 (external proprietary dependency; not redistributed)",
+    "dos_environment": "DOSBox-X (external; command used the configured C:\\DOSBox-X\\dosbox-x.exe)",
+    "node": "v22.19.0"
+  }
+}
