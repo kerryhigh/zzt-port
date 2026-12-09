@@ -767,6 +767,24 @@
       "remote_parent": "0cd80b9e5b9f854186a9307bc6316d26649a6486",
       "subject": "docs(E2-04): record message flag compatibility evidence",
       "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and read back the progress, checklist, inventory, supplemental record, evidence, and checkpoint ledger blobs."
+    },
+    {
+      "local": "1058e49d4a3172d5feb4f9e3cc5479586552c3d6",
+      "remote": "8f314595e44df82dd4db2ef3ac6b021562fe17a8",
+      "tree": "4ba6e71bd00dea08801a6196ca6ed70a7bfb920f",
+      "local_parent": "b95cf1b91420f38148a9607a554e49b85f8fe852",
+      "remote_parent": "2e58d4024ffa690e26c8281053ebbe490ab6209b",
+      "subject": "test(E2-03): verify WorldCreate stale string tails",
+      "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force."
+    },
+    {
+      "local": "152d824aa4adf400a3d08a31e64c6e97e0709330",
+      "remote": "0d2ad5db9b91a7f6daa3a8840f223b4c184bc0fb",
+      "tree": "d3b08613fe82a2916363e4e3d371363846b45474",
+      "local_parent": "1058e49d4a3172d5feb4f9e3cc5479586552c3d6",
+      "remote_parent": "8f314595e44df82dd4db2ef3ac6b021562fe17a8",
+      "subject": "docs(E2-03): record WorldCreate string-tail evidence",
+      "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main without force, and read back matching progress, checklist, evidence, and acceptance-inventory blob IDs."
     }
   ]
 }
