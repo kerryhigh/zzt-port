@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-09-e2-03-board-shoot-current-routine-mapping",
+  "date": "2026-12-09",
+  "blocker": "E2-03",
+  "related_blockers": [
+    "E2-03",
+    "E2-05"
+  ],
+  "acceptance_case": "E2-03-AC001",
+  "related_acceptance_cases": [
+    "E2-03-AC001",
+    "E2-05-AC002",
+    "E2-05-AC003"
+  ],
+  "evidence_class": [
+    "D",
+    "DP",
+    "P",
+    "S"
+  ],
+  "result": "partial_current_source_board_shoot_shared_path_mapping",
+  "acceptance_case_status": "partial",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-19",
+  "acceptance_case_count": 58,
+  "acceptance_case_ids_changed": [],
+  "source_revision": "7010f0c29d600408640a35ace62b616a190138fe",
+  "source_tree_sha": "a979aac07ab6f4e9a6bf3bf2fee21d0bd1ce6976",
+  "source_parent": "0b538824eb28e64d9c4d1ecf8a8189bb6ab23d63",
+  "published_source_commit": "5997b8e0af260e2b54ccbe3882da90df34e0b8bb",
+  "published_tree_sha": "a979aac07ab6f4e9a6bf3bf2fee21d0bd1ce6976",
+  "published_checkpoint_verified": true,
+  "routine_mapping": {
+    "id": "E2-03-ROUTINE-GAME-BOARDSHOOT",
+    "pascal_symbol": "BoardShoot",
+    "source_location": [
+      "third_party/reconstruction-of-zzt/SRC/GAME.PAS:75",
+      "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1246"
+    ],
+    "production_implementation": [
+      "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot"
+    ],
+    "verified_routes": [
+      "OopExecute #SHOOT EAST into Empty",
+      "OopExecute #SHOOT FLOW into Water",
+      "OopExecute #SHOOT EAST into Solid",
+      "OopExecute #SHOOT EAST into Breakable"
+    ],
+    "evidence_class": [
+      "D",
+      "DP",
+      "P",
+      "S"
+    ],
+    "verification_result": "Current-source run matched 4/4 routes and 248/248 fields; other directions, source/parameter combinations, callers, and edge cases remain unverified."
+  },
+  "test_fixtures": [
+    "tools/pascal-compat/OOPBUL.PAS",
+    "tools/pascal-compat/compare-oop-shoot-projectile.js",
+    "tools/pascal-compat/verify.ps1 -OopShootBoardOnly"
+  ],
+  "direct_pascal": {
+    "sessions": 2,
+    "sessions_passed": 2,
+    "raw_output": {
+      "bytes": 645,
+      "sha256": "47b23ef0acbaa3448115435e62a0d84531c7c73da9ee2c6f54f99d81e616e6e2"
+    },
+    "pinned_output": {
+      "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.out",
+      "git_blob_sha": "731acb9108fcbf04ff78b10c9ab9e864258a45c6",
+      "normalized_bytes": 641,
+      "normalized_sha256": "a0d022f1be7d43e86b6b04341b1b86b4b1ff7fb66aef2174024db15fc07cbea0"
+    },
+    "normalization": "The current DOS CRLF output matches the pinned LF file byte-for-byte after CRLF-to-LF normalization."
+  },
+  "differential": {
+    "comparisons": 1,
+    "comparisons_passed": 1,
+    "cases_matched": 4,
+    "cases_total": 4,
+    "fields_matched": 248,
+    "fields_total": 248,
+    "unexplained_mismatches": 0
+  },
+  "production_regression": {
+    "runtime_suite_runs": 1,
+    "passed": 1,
+    "capture_module_bytes": 37744,
+    "capture_module_sha256": "92acce3839a49725dc5fe41b5859b81fd500147f4faaa7e7b0c26de83f5f5c65"
+  },
+  "reference_source_sha256": {
+    "GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50"
+  },
+  "production_source_sha256": {
+    "zoo_game.c": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+    "zoo_oop.c": "25c4ea0b5865ed67d6b8a78032a47cde138d932c623bd5fdd6efb0c35971211f"
+  },
+  "oracle_interventions": [
+    "VideoWriteText is replaced by a counter for capture only.",
+    "Original reconstructed Pascal gameplay units and expected output remain unchanged."
+  ],
+  "toolchain": {
+    "turbo_pascal": "Borland Turbo Pascal 5.5",
+    "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+    "dosbox_x": "2022.09.0",
+    "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+    "node": "22.19.0",
+    "python": "3.13.7",
+    "android_ndk": "27.2.12479018",
+    "clang": "18.0.3"
+  },
+  "limitations": [
+    "Only four OOP #SHOOT target routes and selected directions are covered.",
+    "Other callers, target element classes, parameter combinations, and board-edge paths remain unverified.",
+    "No acceptance closure, integrated fixture, clean-suite, or blocker-closure credit."
+  ],
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "blocker_closure_credit": false,
+  "evidence_markdown": "tools/compatibility/evidence/2026-12-09-e2-03-board-shoot-current-routine-mapping.md"
+}

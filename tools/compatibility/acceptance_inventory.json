@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-18",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-19",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10411,12 +10411,32 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:75",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1246"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_shoot"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/OOPBUL.PAS",
+          "tools/pascal-compat/compare-oop-shoot-projectile.js",
+          "tools/pascal-compat/verify.ps1 -OopShootBoardOnly",
+          "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.out",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-shoot-current-routine-mapping.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-01-e2-05-oop-shoot-projectile.out",
+            "git_blob_sha": "731acb9108fcbf04ff78b10c9ab9e864258a45c6",
+            "normalized_bytes": 641,
+            "normalized_sha256": "a0d022f1be7d43e86b6b04341b1b86b4b1ff7fb66aef2174024db15fc07cbea0",
+            "current_raw_dos_bytes": 645,
+            "current_raw_dos_sha256": "47b23ef0acbaa3448115435e62a0d84531c7c73da9ee2c6f54f99d81e616e6e2",
+            "current_rerun_matches_after_crlf_to_lf_normalization": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source OOP #SHOOT comparison matched 4/4 Empty/Water/Solid/Breakable cases and 248/248 fields; BoardShoot remains partial outside these selected routes.",
+        "scope_status": "shared_engine_mapping_verified_partial; selected OOP #SHOOT routes only",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-shoot-current-routine-mapping.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-CALCDIRECTIONRND",
@@ -63496,6 +63516,29 @@
     "unexplained_mismatches": 0,
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.md",
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current-routine-mappings.json",
+    "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_13": {
+    "revision": "engine-2.0-initial-freeze-correction-19",
+    "previous_revision": "engine-2.0-initial-freeze-correction-18",
+    "date": "2026-12-09",
+    "reason": "Map GAME.PAS BoardShoot to shared zoo_board_shoot using the current-source direct OOP #SHOOT comparison across Empty, Water, Solid, and Breakable. The mapping remains partial; acceptance scope remains frozen at 58 cases.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-BOARDSHOOT"
+    ],
+    "current_source_direct_pascal_sessions": 2,
+    "current_source_direct_differential_comparisons": 1,
+    "current_source_shoot_routes_matched": "4/4",
+    "current_source_fields_matched": "248/248",
+    "production_runtime_suite": "1/1 passed",
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-shoot-current-routine-mapping.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-shoot-current-routine-mapping.json",
     "new_acceptance_cases": 0,
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
