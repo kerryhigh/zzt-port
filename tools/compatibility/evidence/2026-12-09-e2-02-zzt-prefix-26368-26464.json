@@ -1,0 +1,1001 @@
+{
+  "scenario": "supplemental E2-02 .ZZT WorldLoad prefix differential",
+  "format": ".ZZT",
+  "matrixScope": "consecutive_file_prefix_shard",
+  "acceptanceCases": [
+    "E2-02-AC003",
+    "E2-02-AC004",
+    "E2-02-AC005"
+  ],
+  "evidenceClass": "D+DP",
+  "sourceFixtureSha256": "b54610b5a52b125fa3083f38f6beec1cf2178655575fc0d60e999e2659253831",
+  "sourceFixtureBytes": 26465,
+  "prefixRange": {
+    "firstBytes": 26368,
+    "lastBytes": 26464,
+    "consecutive": true
+  },
+  "cuts": [
+    26368,
+    26369,
+    26370,
+    26371,
+    26372,
+    26373,
+    26374,
+    26375,
+    26376,
+    26377,
+    26378,
+    26379,
+    26380,
+    26381,
+    26382,
+    26383,
+    26384,
+    26385,
+    26386,
+    26387,
+    26388,
+    26389,
+    26390,
+    26391,
+    26392,
+    26393,
+    26394,
+    26395,
+    26396,
+    26397,
+    26398,
+    26399,
+    26400,
+    26401,
+    26402,
+    26403,
+    26404,
+    26405,
+    26406,
+    26407,
+    26408,
+    26409,
+    26410,
+    26411,
+    26412,
+    26413,
+    26414,
+    26415,
+    26416,
+    26417,
+    26418,
+    26419,
+    26420,
+    26421,
+    26422,
+    26423,
+    26424,
+    26425,
+    26426,
+    26427,
+    26428,
+    26429,
+    26430,
+    26431,
+    26432,
+    26433,
+    26434,
+    26435,
+    26436,
+    26437,
+    26438,
+    26439,
+    26440,
+    26441,
+    26442,
+    26443,
+    26444,
+    26445,
+    26446,
+    26447,
+    26448,
+    26449,
+    26450,
+    26451,
+    26452,
+    26453,
+    26454,
+    26455,
+    26456,
+    26457,
+    26458,
+    26459,
+    26460,
+    26461,
+    26462,
+    26463,
+    26464
+  ],
+  "casesMatched": 97,
+  "casesTotal": 97,
+  "comparedFields": 328345,
+  "comparableFieldsTotal": 328345,
+  "excludedField": "World.BoardLen[0] private internal board-buffer length (source and production may retain different in-memory buffer lengths at an absent record boundary)",
+  "prefixBytesVerified": 2562352,
+  "pascalFreshSessionCaptureSha256": "2708abcf071dd9f2997bb4caa28af6a449bc9e667e5388574fd3da6fdee80691",
+  "pascalFreshSessionCapturesIdentical": true,
+  "unexplainedDifferences": 0,
+  "caseResults": [
+    {
+      "prefixBytes": 26368,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "fac58e05c123894b740550112ca6326438098729907a02796acacda37befffb5"
+    },
+    {
+      "prefixBytes": 26369,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ed6bd9fd36b40a99a3872638023b0f96259bd25ddb3f271dbd0680e5e05a3764"
+    },
+    {
+      "prefixBytes": 26370,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "d2148d0d2647a63cfbfd25677be4a857f51a2322bff5e272d8d5f3628f6f790e"
+    },
+    {
+      "prefixBytes": 26371,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "68e8b3c05d73ca7303e75bf10f497118563a5270166dab46215c52dd6867a5b7"
+    },
+    {
+      "prefixBytes": 26372,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "7db6963dc016f18e5736f9667f76f516f7fc77591d0dedb9a0223d94aaed56c0"
+    },
+    {
+      "prefixBytes": 26373,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "0c8f6d5e4de533076cf4eb6fad2331f71551a7bdfa15a1f74d5955d9899ec72d"
+    },
+    {
+      "prefixBytes": 26374,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "bcfd974f95e30147a182ee38d17672ad20f893c558978ea3e06d9a308c488611"
+    },
+    {
+      "prefixBytes": 26375,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "bb9090f7db4f39c8a522ad0ede5e6207b22569bd020db49bc82e09e31fa65208"
+    },
+    {
+      "prefixBytes": 26376,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "f245ffbbf00ef94c34f2d37bddfeb01294fc1afc5ebceaa5631e729c12234938"
+    },
+    {
+      "prefixBytes": 26377,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "aef982bcbd638dae90807a0dd002ffcd0ae7b758682262ff53b7e826866b15a2"
+    },
+    {
+      "prefixBytes": 26378,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "afaaa26621240e9432bc530cd0a3e5b8391ba1369cfe7606719372903b14dbfc"
+    },
+    {
+      "prefixBytes": 26379,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "e85e396ef94e5fdccf0795d6db14a0ae2b46d782aa34adee54013525c1d4dd55"
+    },
+    {
+      "prefixBytes": 26380,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "6974435e689c5a65f6bdf3d67827db85c14d8a056ca31677dd4203c0d93b3e94"
+    },
+    {
+      "prefixBytes": 26381,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "7f2aa194efc13e8dfb04f8ba2c3c6def45c978a23dd613545b0bc7aea90240be"
+    },
+    {
+      "prefixBytes": 26382,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "08297ab8de61700c19861d57d3e2661b3438926cc21eb68db70c64fec87b3ac0"
+    },
+    {
+      "prefixBytes": 26383,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "6ba0482d8514da8a9197e46deb5c1e089e2cec5ba2f6e8504bbcee8f45980864"
+    },
+    {
+      "prefixBytes": 26384,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "b3d8523efa906d4b1b5ec1b26d5dae2a70694fe9cecdc82bbb3683d7e03a3f04"
+    },
+    {
+      "prefixBytes": 26385,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "2e13ea8292c7cfabe2106e2e3a15e9d2fbd17689e8bdcf506be4b73eafa26b56"
+    },
+    {
+      "prefixBytes": 26386,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ef28cd859a90c67e51048f885fe95cdfc9b88ab1b2afb3577a90f169d75f88c7"
+    },
+    {
+      "prefixBytes": 26387,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "defb95f66057a63629e30e98274ca25aa6955fe55cb80b11f8cb0864434342f1"
+    },
+    {
+      "prefixBytes": 26388,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ec96ae92c3075480164c71059061a6bd397c6091cdbd63c532309741344fe262"
+    },
+    {
+      "prefixBytes": 26389,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "94de8feece75b749da6bc11f0790a6bb68eca94ca9d769ed2a0c6f9805cbce2c"
+    },
+    {
+      "prefixBytes": 26390,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "771579b01fb5525b946d705dae8d9cfd9e42ddb832d41a828e553c8e82d2ead5"
+    },
+    {
+      "prefixBytes": 26391,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "48078659bfab2c69eb5e80da158235dbd6eddfae6e476f31c3a1ce821c6ec288"
+    },
+    {
+      "prefixBytes": 26392,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "598f3a763946423f084c12ced7c97d57e46acb51faebf1cca6041f46c66b7819"
+    },
+    {
+      "prefixBytes": 26393,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "d2559a54dcd3b51cbf662c29e45f682531c4cbcd538566ef68e8228e8d7c1f6c"
+    },
+    {
+      "prefixBytes": 26394,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "12807415325d2c7e06e9b80ccd297942d9ad9bcc47b35ba4fcdb8bad923876b1"
+    },
+    {
+      "prefixBytes": 26395,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "62c6adee60108260db54be144a9e1fbf9927aec48ecc8861ae7a916e141274a6"
+    },
+    {
+      "prefixBytes": 26396,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "248dcc4032a8eee50e4ae22a4e9f3820ff45f8566b0a4d6bc3e9f1a9962e1ece"
+    },
+    {
+      "prefixBytes": 26397,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "7c44430019b99106f1df26ec13be95ad83d582ed16efd7b53622c2342e43184e"
+    },
+    {
+      "prefixBytes": 26398,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ed38480e126cbe9d645f54b4f22689b0ad2ab82b14f3931375a5a1cb5fb57f78"
+    },
+    {
+      "prefixBytes": 26399,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "49d29bb846ebcca239275c765a3672a67edc2ad9acd92627d0082b5fe0c9138d"
+    },
+    {
+      "prefixBytes": 26400,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "00d309d5c42d69be16a1a42d4797e44eb79d70b778ca8fb29e6c73286afb2ca3"
+    },
+    {
+      "prefixBytes": 26401,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "a6eadeb8dbecc47d8024393cc74a60a5d13b2438976528fd0536bf68e46b425e"
+    },
+    {
+      "prefixBytes": 26402,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "35b7e7d87461c393fd20c64e64512e11edc053dc7136d12017682958d89d55ec"
+    },
+    {
+      "prefixBytes": 26403,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ae64a0d10e03dc16d0feed8647fd7e3dafb4be08b9452416487f24aff3200c29"
+    },
+    {
+      "prefixBytes": 26404,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "c542188361233e2be1d61f619462a46b7a1c5a39c0a7e69ba03dfc3d895de479"
+    },
+    {
+      "prefixBytes": 26405,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "d045b38eabae66fa7d0b30a5ffe70bd59800ecbbb1ae1881677f9e1f4c409631"
+    },
+    {
+      "prefixBytes": 26406,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "220f87392dff9dede46b1a71c41f054e1afe4cc5f2ef119a111c2e10a3105eb4"
+    },
+    {
+      "prefixBytes": 26407,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "d367768142b3ec43e17c15b90fdc583314df06157498d39d61a60ae05aacb3dd"
+    },
+    {
+      "prefixBytes": 26408,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "b5f3c8ed822245ddec5553cb902b870e4142f5d228a3e06c8bbb6972464d8385"
+    },
+    {
+      "prefixBytes": 26409,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "c5004f8087bbbd270c223a890499cf274cf09c1a1b8be0803ea23a2408d17ac3"
+    },
+    {
+      "prefixBytes": 26410,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "6e464cbdcd5d4aa152aed63955bf5e3196c5819c4c9b68dfff4ffc0b4ef0ec83"
+    },
+    {
+      "prefixBytes": 26411,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "6075d49b5ebcb7f6378e9b9834945522e608e717e815077cde2b7d9f251f3a73"
+    },
+    {
+      "prefixBytes": 26412,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "acae24f509f8edaed5337f6e999deadbbef199532b2b8be21bfd21d278afc800"
+    },
+    {
+      "prefixBytes": 26413,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "407ef96ff4de34606ee1d1aeabd4b4534aa36de7b1c1acd52a23842a8452b841"
+    },
+    {
+      "prefixBytes": 26414,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "a1bb3807f2c6549b0573709e20f06712ed5689dab4bb7259ef3ffa0d58d50294"
+    },
+    {
+      "prefixBytes": 26415,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "0eda8e4ee833a4b72c8a36964c4bf176c2cef1d24cae753213a9f7cd77bbdd88"
+    },
+    {
+      "prefixBytes": 26416,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "90554e90a5be46a7dc71e06844ff4a54d7e5f141efff4f9f43a98d5f8eacc3bd"
+    },
+    {
+      "prefixBytes": 26417,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "a72fc6a818ed5a39bd1145efcfc83ad72e73c23a048ef607ba8cb7ebce32a0f4"
+    },
+    {
+      "prefixBytes": 26418,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "95297a2a40594ecf621d9b4d0d0cfccc59cb9b2a9a998423cdb3aa8282df0151"
+    },
+    {
+      "prefixBytes": 26419,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "6440d882190d9bb590e22890e5c59b796af80506a639b641f2922f55ab50cd34"
+    },
+    {
+      "prefixBytes": 26420,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "f00c749815fa4300c80f77db0ca004a25fe1793b7fbb7ad992c0d4f84bdf65cc"
+    },
+    {
+      "prefixBytes": 26421,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "f65273d2b2336c951bde23ff4df0feeb41e650b36a60220972569b2848748d0c"
+    },
+    {
+      "prefixBytes": 26422,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "65a89696c120b015eeeb1173b4def7c5b3195ddf20ff554af5261e895272e902"
+    },
+    {
+      "prefixBytes": 26423,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ce63661e45b70180a1c8e1d1d47a533ce77c56d253790a07f594a5c1f72644cb"
+    },
+    {
+      "prefixBytes": 26424,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "4a93b0726fceb271d3624c15c58fcc2eb1c258d556a348214506561d19e2151a"
+    },
+    {
+      "prefixBytes": 26425,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "fd08ebdc1254bc8a7f5bdcd8d98bb775b58ce0b89eac7329996ce892fc94ca65"
+    },
+    {
+      "prefixBytes": 26426,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "011aa3239e0f7ec647dd2425ad5541841947d768952682187aca39dd76cc8384"
+    },
+    {
+      "prefixBytes": 26427,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "78ed551fbfbf1f6fa4d7cbc6116366a9db671d2cb0d75707e3238f5fdbcf5ee5"
+    },
+    {
+      "prefixBytes": 26428,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "db1d13e8fa1bcb0c2c3b8218df7bb97d6fc163265643ee7eed68f286319394aa"
+    },
+    {
+      "prefixBytes": 26429,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "c94d90084cd9189e0d1f275b6db34faa9307ad4e1cde1a2c8448e3378cd793ca"
+    },
+    {
+      "prefixBytes": 26430,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "b0a5d3b6cdb175b1fcdb4081451b4c679a84d84e0ad3ecd8a120b49fbcf24b9f"
+    },
+    {
+      "prefixBytes": 26431,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "de79a72a61be13b0928ab1cf1fb898b7367ff1f2ed93a41d01ecb8eb4ce8231e"
+    },
+    {
+      "prefixBytes": 26432,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "551f2011d4b9b15ca7c3b37d3f68f7fd405f81d4d22474465c82fa6d4f6ed758"
+    },
+    {
+      "prefixBytes": 26433,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "1dde382fa10af02807e6b1beec7890ceb0b5f645cfaf0aa24af298615b753d8a"
+    },
+    {
+      "prefixBytes": 26434,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "50ba73e90bf43351b74406f60ec217d20521a32774ae378400f9298c47675045"
+    },
+    {
+      "prefixBytes": 26435,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "18c267b271eb6d507a4300f825e7a6a017a14278cc4408c82450f1f17aaedc4f"
+    },
+    {
+      "prefixBytes": 26436,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ecbe580c27c9f6dfc516a1697473a9d7d8b3b557353ece3933e520389a801565"
+    },
+    {
+      "prefixBytes": 26437,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "47fd8543e2a807a073120be54bedc915d2f8e7a27fc3c3ce981868aa8096b3c2"
+    },
+    {
+      "prefixBytes": 26438,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "9d1607a22ab34462d24dab856613e2431cfff4122f2eb72de1c0e6045c9cf7ad"
+    },
+    {
+      "prefixBytes": 26439,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "6373238876730fc3353f6079f585ca00cf4e12f0790072e5b382b1296a5bd540"
+    },
+    {
+      "prefixBytes": 26440,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "6516a767fb204c93cbaaae9b824d32e7e8554a229aa91f67e69bb3afe5ea9f7f"
+    },
+    {
+      "prefixBytes": 26441,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "1bd4de59fd5b94ed494b7741dca1ab122412291c3d54f7508e10c1d8f5c2eded"
+    },
+    {
+      "prefixBytes": 26442,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "b0ef4c240dfd59c0de6039643d2fe9c9d1be6d81bc2994c12f87769425fbdcb9"
+    },
+    {
+      "prefixBytes": 26443,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "19451aac0cfc549d35be69d2d824ca456d55cddf291e34d33ac9a0524764849e"
+    },
+    {
+      "prefixBytes": 26444,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "338489d5fba441d648d531d9d79eb0302684f5080d5ee9878e595a3595bed30e"
+    },
+    {
+      "prefixBytes": 26445,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "4d773c4a44e2bbb5cec2bd3412b23b1ed2185ed3adf4dbf230ad64ca8dbbdf41"
+    },
+    {
+      "prefixBytes": 26446,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "c67dde536e4b03cc911edab3409e4ea9a3e8412772061323183587507142c1be"
+    },
+    {
+      "prefixBytes": 26447,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "556cb07681962a26def4ab3636c5be93933915778e2a546dbe6e878b5f04da89"
+    },
+    {
+      "prefixBytes": 26448,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "8f5924d63b1a6d94f4d0158750037774e52075cb80f1a71a3b957a059af36e5a"
+    },
+    {
+      "prefixBytes": 26449,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "c7deb42b0ce968bd528a47bbfb90f37bb2e091f3ed394e31e0726d156d56899a"
+    },
+    {
+      "prefixBytes": 26450,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ec579d378328745aeedd293076a4857dd8c75b42e7e59cb0e8a5af027e009a5c"
+    },
+    {
+      "prefixBytes": 26451,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "a87a35a952cd9cd24119cbdd0e35a2f96b45f8fb1f64a84ce31f4741b3211eb5"
+    },
+    {
+      "prefixBytes": 26452,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "53a85bcc3753d5faebf095481a5b362a11a55ef4eb616dfc0cd13f82698264ab"
+    },
+    {
+      "prefixBytes": 26453,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "3418ea8c9f13f2e6621a0e18bb289f465e1b29acd3e55d0b1819acf0cf1298c2"
+    },
+    {
+      "prefixBytes": 26454,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "a0c210d49bea083e81143a28f67718b5f0516d745dfdaf399bffbafb1ba1d84f"
+    },
+    {
+      "prefixBytes": 26455,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "7da3cce4f6bf01bd1dab9407cd424179604aadf2ec4515ee9912dc87460c79ad"
+    },
+    {
+      "prefixBytes": 26456,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "81635b34d1c4e3aedfc407539b6550b707d3c805bfae7c53c78d149616214156"
+    },
+    {
+      "prefixBytes": 26457,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "3ddef86895164db7988dab583ea4de1c814417ee1e5b423016c1146cdd764288"
+    },
+    {
+      "prefixBytes": 26458,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "1e78699826cfe5ded714cf8bb31c12bbe8551ba821c0ba5ed30f70c1aec554ba"
+    },
+    {
+      "prefixBytes": 26459,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "6799146c571d46c2ea3d3800c43be3d47a955ed0d81db272befb42a883e7f792"
+    },
+    {
+      "prefixBytes": 26460,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "b33280a677184c58b16258c97b1500bcc1d8a8b891dbdb5f5f77cc1937a5839e"
+    },
+    {
+      "prefixBytes": 26461,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "596da684d3c8249b090874889c202e63f44a1f6a1ed6536982f63da3f9acb18e"
+    },
+    {
+      "prefixBytes": 26462,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ff7560de36455c9bd9673e5a41f7b9db0bb9b7e73f2e8289a5c02d6237158a91"
+    },
+    {
+      "prefixBytes": 26463,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ce872322906e4c6ec3e6a7dbe6a562506c11898962b19e6e397e0af96aec8670"
+    },
+    {
+      "prefixBytes": 26464,
+      "sourceLoaded": true,
+      "productionResult": 0,
+      "comparableFieldsMatched": 3385,
+      "fixtureSha256": "ce38fc8a0eec8d4a7f1244a04b08d310c1c102b5e39dce68dd97fd2074beb66e"
+    }
+  ],
+  "sourceRevision": "2b18d43c552a739a143391e8b469bf5c461952a9",
+  "sourceHashManifestSha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538",
+  "gamePasSha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+  "verificationScriptSha256": "9F5116ABCC4D7591A248E7B97ABAEAD66D092EF5E16A7A6E0680F81A613DBE18",
+  "comparatorScriptSha256": "BAC4CDD380E1D9F4D13BCEDE49CF04087E049809D32E2076025A6CFB97CB9BE1",
+  "pascalProbeSourceSha256": "B39BD2826121B6AA9D2DA12EED3382628BF4E536A9A9CBBDF4856F3C3518E248",
+  "turboPascal": "Turbo Pascal Version 5.5  Copyright (c) 1983,89 Borland International",
+  "turboPascalCompilerSha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+  "turboPascalRuntimeSha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+  "dosboxExecutable": "DOSBox-X 2022.09.0 (path supplied through -DosboxExecutable)",
+  "dosboxSha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+  "wasmHarnessSha256": "36F8010103EC2C98B6F0A8BF9D53CD2006FC414ED853239EABFA2A6F2388D5BC",
+  "stagingDirectory": "build/<unique ignored staging directory>",
+  "dosboxSessions": [
+    {
+      "name": "COMPILE-GENERATE",
+      "marker": "CGEN.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "GENERATE-ZZT",
+      "marker": "ZGEN.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-A-00",
+      "marker": "DONEA00.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILA00.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-B-00",
+      "marker": "DONEB00.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILB00.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-A-01",
+      "marker": "DONEA01.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILA01.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-B-01",
+      "marker": "DONEB01.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILB01.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-A-02",
+      "marker": "DONEA02.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILA02.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-B-02",
+      "marker": "DONEB02.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILB02.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-A-03",
+      "marker": "DONEA03.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILA03.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-B-03",
+      "marker": "DONEB03.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILB03.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-A-04",
+      "marker": "DONEA04.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILA04.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-B-04",
+      "marker": "DONEB04.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILB04.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-A-05",
+      "marker": "DONEA05.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILA05.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-B-05",
+      "marker": "DONEB05.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILB05.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-A-06",
+      "marker": "DONEA06.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILA06.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    },
+    {
+      "name": "PROBES-B-06",
+      "marker": "DONEB06.DON",
+      "markerObserved": true,
+      "captureComplete": false,
+      "captureRows": 0,
+      "failed": false,
+      "failureMarker": "FAILB06.OUT",
+      "stoppedAfterCaptureOrMarker": false,
+      "processExitCode": null
+    }
+  ],
+  "oracleIntervention": "The staged GAME.PAS changes only the DisplayIOError modal acknowledgement. SAVBODY.PAS seeds the eight Board.Stats[0] fields left uninitialized by BoardCreate to zero, matching production allocation. WorldLoad, WorldUnload, BlockRead and BoardOpen semantics are compiled from the untouched source.",
+  "acceptanceInventoryChanges": 0,
+  "blockerClosure": false
+}
