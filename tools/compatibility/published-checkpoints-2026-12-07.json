@@ -371,6 +371,24 @@
       "remote_parent": "12b8de3b83371b1ab1123952e5f04287aae49776",
       "subject": "fix(verification): map OOP suffix evidence to branches",
       "verification": "Connected GitHub integration verified the changed acceptance/latest-verification blob SHAs, exact tree and mapped parent, then advanced main without force."
+    },
+    {
+      "local": "e5b80b1bba2383bf00491c3daf104563a013a7ad",
+      "remote": "70180acd2babdc94a6601bb85cf1a2bff0cac3c8",
+      "tree": "862b77dc3c29fd9d384f37dda58e20d5252b4d4f",
+      "local_parent": "8ab86d51a434c94b110d7cebb3a87bf84647e838",
+      "remote_parent": "fb4dbb9543fa3622cbe9f0836912685f09cf4928",
+      "subject": "docs(github): map published checkpoint ledger ancestry",
+      "verification": "Connected GitHub integration verified the exact tree, mapped parent, fast-forward update, and public branch head."
+    },
+    {
+      "local": "18882fd57884a0c9520e8fbde21c8a62482a6e8e",
+      "remote": "bea37f6c79714a1df7b6705a79b80f20648a9bac",
+      "tree": "71052f0fc6729ee11f157c2e6bb3604deed65886",
+      "local_parent": "e5b80b1bba2383bf00491c3daf104563a013a7ad",
+      "remote_parent": "70180acd2babdc94a6601bb85cf1a2bff0cac3c8",
+      "subject": "test(E2-05): verify restart suffix instruction cap",
+      "verification": "Connected GitHub integration verified the focused OOP flow test code and pinned Pascal output at the exact local tree with its mapped parent; main was advanced without force."
     }
   ]
 }

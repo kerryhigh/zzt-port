@@ -43586,12 +43586,12 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:699",
         "source_text": "end else if OopWord = 'RESTART' then begin",
-        "evidence_class": "S+D+DP",
+        "evidence_class": "S+D+DP+P",
         "test_fixture": [
           "tools/pascal-compat/OOPFLOW.PAS",
           "tools/pascal-compat/compare-oop-flow.js"
         ],
-        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW case 7); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "verification_result": "Existing #RESTART route mapping was supplemented with case 25 same-line suffix D/DP evidence: 3 fresh compiled-Pascal sessions and production comparisons matched 25/25 focused snapshots and 675/675 state fields per run; shared runtime suite passed 3/3. Case-level result is recorded in tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.md. AC002 remains partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
         ],
@@ -43603,6 +43603,14 @@
             "retained_in_repository": true,
             "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW case 7",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.out",
+            "size_bytes": 1686,
+            "sha256": "01265FD5AFA18B784DEB82B5FBEFBF2FDC6A6D9F07209E5026B20556378E8B85",
+            "retained_in_repository": true,
+            "case_subset": "OOPFLOW case 25; #RESTART same-line #GIVE suffix reaches interpreter instruction cap",
+            "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.md"
           }
         ],
         "production_capture": [
@@ -43610,6 +43618,12 @@
             "path": "build/runtime-compatibility/oop_label.wasm",
             "size_bytes": 62716,
             "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 96906,
+            "sha256": "D10279298B0A2DC3DD3A2E7DB9796CC006C20A68FCFD72E3C737E69810E26C17",
             "retained_in_repository": false
           }
         ],
@@ -43629,10 +43643,40 @@
               "scope": "Snapshots include IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO, and blocked/open TRY.",
               "fields_matched": 121,
               "fields_total": 121
+            },
+            {
+              "group": "restart_same_line_suffix_case_25",
+              "result": "passed_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 1,
+              "cases_total": 1,
+              "fields_matched_per_run": 27,
+              "fields_total_per_run": 27,
+              "repeat_runs": 3,
+              "scope": "OOPFLOW case 25: #RESTART #GIVE SCORE 14; interpreter instruction cap, final DataPos 0; suffix not executed."
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md",
+        "same_line_restart_evidence": {
+          "result": "passed_repeated_direct_Pascal_production_differential",
+          "fixture": "tools/pascal-compat/OOPFLOW.PAS case 25",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched_per_run": 27,
+          "fields_total_per_run": 27,
+          "repeat_runs": 3,
+          "final_state": {
+            "cycle": 3,
+            "data_pos": 0,
+            "health": 10,
+            "score": 0
+          },
+          "interpretation": "The instruction cap is reached with DataPos 0; the same-line #GIVE suffix is not executed.",
+          "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.md"
+        }
       },
       {
         "id": "E2-05-BR-OOP-0702",
