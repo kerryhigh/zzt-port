@@ -4364,8 +4364,20 @@ if ($OopParserOnly) {
     if (-not (Test-Path -LiteralPath $expectedOopParserOutput -PathType Leaf)) {
         throw "Pinned OOP parser oracle output is missing: $expectedOopParserOutput"
     }
-    $actualOopParserHash = (Get-FileHash -LiteralPath $oopParserOutput -Algorithm SHA256).Hash
-    $expectedOopParserHash = (Get-FileHash -LiteralPath $expectedOopParserOutput -Algorithm SHA256).Hash
+    # Turbo Pascal writes DOS CRLF text records; the checked-in oracle uses LF.
+    # Normalize only record endings before hashing so this pin checks output
+    # content instead of host-side text-file newline encoding.
+    $actualOopParserCanonical = [Text.Encoding]::ASCII.GetBytes(
+        ([IO.File]::ReadAllText($oopParserOutput)).Replace("`r`n", "`n")
+    )
+    $expectedOopParserCanonical = [IO.File]::ReadAllBytes($expectedOopParserOutput)
+    $oopParserSha256 = [Security.Cryptography.SHA256]::Create()
+    try {
+        $actualOopParserHash = Convert-BytesToHexString $oopParserSha256.ComputeHash($actualOopParserCanonical)
+        $expectedOopParserHash = Convert-BytesToHexString $oopParserSha256.ComputeHash($expectedOopParserCanonical)
+    } finally {
+        $oopParserSha256.Dispose()
+    }
     if ($actualOopParserHash -ne $expectedOopParserHash) {
         throw "OOP parser oracle output changed: generated SHA-256 $actualOopParserHash does not match the pinned $expectedOopParserHash."
     }

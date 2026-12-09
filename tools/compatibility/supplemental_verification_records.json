@@ -2359,6 +2359,85 @@
       ],
       "oracle_interventions": "The direct fixture constructs deterministic world/board/stat/script state, uses a no-op VideoWriteText hook, and captures actual OopExecute state after each invocation. The reconstructed OOP.PAS gameplay semantics were not modified. The production comparator builds and calls the real shared interpreter. No wall clock, RNG, allocator address, or hardware output is compared.",
       "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-09-e2-05-oop-parser-current-source",
+      "date": "2026-12-09",
+      "blocker": "E2-05",
+      "acceptance_case": "E2-05-AC002",
+      "source_inventory_rows": [
+        "E2-05-ROUTINE-OOP-OOPREADCHAR",
+        "E2-05-ROUTINE-OOP-OOPREADWORD",
+        "E2-05-ROUTINE-OOP-OOPREADVALUE",
+        "E2-05-ROUTINE-OOP-OOPSKIPLINE",
+        "E2-05-ROUTINE-OOP-OOPREADLINETOEND",
+        "E2-05-ROUTINE-OOP-OOPSTRINGTOWORD"
+      ],
+      "routine": "OopReadWord / OopReadValue / OopReadLineToEnd current-source input and cursor matrix",
+      "evidence_class": "D+DP+P",
+      "result": "passed_current_source_parser_matrix; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "bdc32971ae61308971c64f33b6a4a47ce99770c5",
+      "source_tree_sha": "f736f6a5fab0238fd7c23d0cb5dd55285c3a1e2f",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "probe_compile_sessions": 2,
+      "direct_pascal_raw_output_bytes": 239527,
+      "direct_pascal_raw_output_sha256": "524126FBBC57D3BEB75783E87620AC70500780937D7325F91A6DCDA7B8EB2766",
+      "canonical_oracle_output_bytes": 236690,
+      "canonical_oracle_output_sha256": "E6C1BE8BCFBEA77E497FBF10157EFE9772EBE4AEBEDC3E27E3AA2A36CEDEBDCB",
+      "canonical_oracle_output_matched": true,
+      "row_count": 2837,
+      "word_cases_matched": 775,
+      "word_cases_total": 775,
+      "value_cases_matched": 524,
+      "value_cases_total": 524,
+      "line_cases_matched": 1538,
+      "line_cases_total": 1538,
+      "oracle_capture": "build/pascal-compat-oop-parser/OOPPARSE.OUT (ignored generated direct-Pascal output)",
+      "pinned_oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-parser.out",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 2837,
+      "cases_total": 2837,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-05-oop-parser-current-source.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Current-source E2-05 AC002 parser comparison: 775/775 word reads, 524/524 value reads, and 1,538/1,538 line reads matched direct Pascal and production; full runtime suite passed. Raw DOS CRLF output normalized to the exact pinned LF oracle. No new acceptance case, integrated fixture, clean-suite, or blocker-closure credit.",
+      "detail": "Direct Pascal and production matched 2,837/2,837 parser inputs: 775/775 word reads, 524/524 value reads, and 1,538/1,538 line reads; the runtime suite passed. The initial raw hash mismatch was only DOS CRLF versus pinned LF; the verifier now canonicalizes CRLF before hashing without changing the pinned oracle. The comparator does not emit a combined per-field denominator.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_label.wasm (ignored generated artifact)",
+        "bytes": 100055,
+        "sha256": "503778B38126143D5F432ACB74F0B3B196A5786FA787EB7CFA6AA5750CFBA256"
+      },
+      "source_hashes": {
+        "pascal_reference_oop_pas_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "production_oop_source_sha256": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "parser_verifier_sha256": "F1C9A07F043EC7C08CA9FC55B295AC866D5B79A647E42AE8CD64EFEF7B97481A"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopParserOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0)"
+      ],
+      "oracle_interventions": "The direct probe supplies deterministic parser byte inputs and captures the original Pascal cursor, value, and line-reader outputs. Only the verifier's direct-text-file newline hash comparison was corrected; the OOP.PAS reference source, gameplay/parser semantics, and pinned oracle output were unchanged. Production verification uses the real shared parser routines. No wall clock, RNG, allocator address, or hardware output is compared.",
+      "differential_comparisons_passed": 1
     }
   ]
 }
