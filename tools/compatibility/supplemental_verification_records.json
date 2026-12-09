@@ -2590,6 +2590,80 @@
       ],
       "oracle_interventions": "Direct Pascal setup deterministically seeds the block sizes, live guard scripts, removal order, and replacement requests. The actual AddStat/RemoveStat code runs unchanged. The production differential compares logical reuse identities and captured fields, never numeric pointer values. No clock, RNG, or hardware output is compared.",
       "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-09-e2-06-bind-tail-current-source",
+      "date": "2026-12-09",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC002",
+      "related_acceptance_cases": [
+        "E2-06-AC001",
+        "E2-06-AC002",
+        "E2-06-AC003",
+        "E2-06-AC004"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-ADDSTAT",
+        "E2-05-ROUTINE-OOP-OOPEXECUTE"
+      ],
+      "routine": "#BIND tail-split allocation matrix for zero, one, 26-70, and 255-byte requests",
+      "evidence_class": "D+DP+P",
+      "result": "passed_current_source_49_size_matrix; E2-06 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "7cc168225507d5111159ed8ba9f9f08fe0bb1206",
+      "source_tree_sha": "a22ccf4269920b49bebb4421b6a82d36f6d4880f",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "probe_compile_sessions": 1,
+      "direct_pascal_outputs_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 537,
+      "direct_pascal_raw_output_sha256": "d20119ffccce204e85364bec600ae39505faa72529d3cdfed4a0386a04acb400",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-06-bind-tail-current-source.out",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 98,
+      "cases_total": 98,
+      "fields_matched": 294,
+      "fields_total": 294,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-06-bind-tail-current-source.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Current-source E2-06 #BIND tail-split matrix: two fresh direct Pascal sessions matched byte-for-byte; the 49 allocation scenarios were repeated in each session and production matched all 98 scenario runs and 294 fields. The runtime compatibility suite passed. AC001-AC004 remain partial; no integrated fixture, clean-suite, or blocker closure.",
+      "detail": "The probe seeds the existing two-block and live-alias history, then invokes original OopExecute and AddStat for N0 plus request sizes 0, 1, 26-70, and 255. It compares reuse identities and exposed state, not numeric addresses. Each of the two Pascal outputs has 49 rows; session 1 is preserved in the evidence capture.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 288917,
+        "sha256": "9E11CCDF1B7FA82F34ADD8C41B4F79EC155190804E4F7BBF5073F42A2D8804C0"
+      },
+      "source_hashes": {
+        "pascal_reference_game_pas_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_probe_sha256": "E92091AEEC712B0F036039641E86F80B30596F7EC9E0C23D949265E4CC857520",
+        "production_zoo_c_sha256": "F0C9386219231DC27ED08A5769D3CED44F9CF8B9FE1E3C235E930C5A9EC55442",
+        "production_game_source_sha256": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+        "production_comparator_sha256": "E47B36226F151C17E65D89FC4EBDAA7827A6B17742B84A18404C1282CB4E9BB4"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindTailOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0)"
+      ],
+      "oracle_interventions": "Direct Pascal setup calls New(IoTmpBuf), WorldCreate, and BoardCreate; seeds source blocks and live aliases; sets VideoWriteText to a no-op; and invokes original OopExecute/AddStat. The production comparison observes logical reuse relations and exposed fields, never numeric pointers. No timing, RNG, or hardware output is compared.",
+      "differential_comparisons_passed": 1
     }
   ]
 }
