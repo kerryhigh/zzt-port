@@ -255,6 +255,10 @@ static int stat_move_cell_capture_enabled;
 static int stat_move_cell_event_count;
 static int stat_move_cell_event_overflow;
 static int16_t stat_move_cell_events[OOP_STAT_MOVE_CELL_EVENT_CAPACITY * 4];
+#define ELEMENT_MOVE_CASE_COUNT 2
+#define ELEMENT_MOVE_WRITE_CAPACITY 4
+#define ELEMENT_MOVE_OUTPUT_STRIDE 34
+static int16_t element_move_outputs[ELEMENT_MOVE_CASE_COUNT * ELEMENT_MOVE_OUTPUT_STRIDE];
 #define OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY 4096
 static int16_t oop_stat_board_change_outputs[OOP_STAT_BOARD_CHANGE_OUTPUT_CAPACITY];
 static int oop_stat_board_change_output_count_value;
@@ -12851,4 +12855,90 @@ int32_t run_oop_entry_push_capture_checks(void) {
 		if (output_index != ((case_index + 1) * 25)) return 1;
 	}
 	return 0;
+}
+
+static void capture_element_move_case(int16_t case_id, bool has_stat) {
+	int16_t *out = &element_move_outputs[case_id * ELEMENT_MOVE_OUTPUT_STRIDE];
+	int16_t x;
+	int16_t write_index;
+	memset(&state, 0, sizeof(state));
+	memset(&video, 0, sizeof(video));
+	video.func_write = test_video_write;
+	state.d_video = &video;
+	state.force_darkness_off = true;
+	state.board.info.is_dark = false;
+	state.board.stat_count = has_stat ? 1 : 0;
+	state.board.stats[0].x = 10;
+	state.board.stats[0].y = 10;
+	state.board.stats[0].under.element = ZOO_E_EMPTY;
+	state.board.stats[0].under.color = 0x70;
+	state.board.stats[1].x = 255;
+	state.board.stats[1].y = 255;
+	state.board.stats[1].follower = -1;
+	state.board.stats[1].leader = -1;
+	state.board.tiles[10][10].element = ZOO_E_PLAYER;
+	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_PLAYER].color;
+	state.board.tiles[11][10].element = has_stat ? ZOO_E_OBJECT : ZOO_E_BOULDER;
+	state.board.tiles[11][10].color = 0x2E;
+	state.board.tiles[12][10].element = ZOO_E_EMPTY;
+	state.board.tiles[12][10].color = 0x37;
+	state.board.tiles[13][10].element = ZOO_E_EMPTY;
+	state.board.tiles[13][10].color = 0x19;
+	if (has_stat) {
+		state.board.stats[1] = zoo_stat_template_default;
+		state.board.stats[1].x = 11;
+		state.board.stats[1].y = 10;
+		state.board.stats[1].under.element = ZOO_E_EMPTY;
+		state.board.stats[1].under.color = 0x70;
+	}
+	stat_move_cell_event_count = 0;
+	stat_move_cell_event_overflow = 0;
+	stat_move_cell_capture_enabled = 1;
+	zoo_element_move(&state, 11, 10, 12, 10);
+	stat_move_cell_capture_enabled = 0;
+	*out++ = case_id + 1;
+	*out++ = has_stat ? 1 : 0;
+	*out++ = state.board.stat_count;
+	*out++ = state.board.stats[0].x;
+	*out++ = state.board.stats[0].y;
+	*out++ = state.board.stats[1].x;
+	*out++ = state.board.stats[1].y;
+	*out++ = state.board.stats[1].under.element;
+	*out++ = state.board.stats[1].under.color;
+	for (x = 10; x <= 13; x++) {
+		*out++ = state.board.tiles[x][10].element;
+		*out++ = state.board.tiles[x][10].color;
+	}
+	*out++ = stat_move_cell_event_count;
+	for (write_index = 0; write_index < ELEMENT_MOVE_WRITE_CAPACITY; write_index++) {
+		int base = write_index * 4;
+		if (write_index < stat_move_cell_event_count) {
+			*out++ = stat_move_cell_events[base];
+			*out++ = stat_move_cell_events[base + 1];
+			*out++ = stat_move_cell_events[base + 2];
+			*out++ = stat_move_cell_events[base + 3];
+		} else {
+			*out++ = -1;
+			*out++ = -1;
+			*out++ = -1;
+			*out++ = -1;
+		}
+	}
+}
+
+int32_t run_element_move_capture_checks(void) {
+	capture_element_move_case(0, true);
+	if (stat_move_cell_event_overflow) return 1;
+	capture_element_move_case(1, false);
+	if (stat_move_cell_event_overflow) return 2;
+	if (element_move_outputs[0] != 1 || element_move_outputs[ELEMENT_MOVE_OUTPUT_STRIDE] != 2) return 3;
+	return 0;
+}
+
+uint32_t element_move_output_ptr(void) {
+	return (uint32_t) (uintptr_t) element_move_outputs;
+}
+
+int32_t element_move_output_count(void) {
+	return ELEMENT_MOVE_CASE_COUNT * ELEMENT_MOVE_OUTPUT_STRIDE;
 }

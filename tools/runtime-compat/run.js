@@ -736,6 +736,9 @@ function pascalSoundParse(input) {
   const statMoveResult = oopMovementInstance.exports.run_oop_stat_move_capture_checks();
   if (statMoveResult !== 0) throw new Error('Stat MoveStat check returned ' + statMoveResult);
 	console.log('Stats: MoveStat preserves stat fields and script data while moving across empty and nonempty destination tiles');
+  const elementMoveResult = oopMovementInstance.exports.run_element_move_capture_checks();
+  if (elementMoveResult !== 0) throw new Error('ElementMove stat/tile branch capture returned ' + elementMoveResult);
+	console.log('Elements: ElementMove runs the stat-move and tile-copy branches against the production movement and draw routines');
   const boardPrepareResult = oopMovementInstance.exports.run_oop_board_prepare_capture_checks();
   if (boardPrepareResult !== 0) throw new Error('Board placement preparation check returned ' + boardPrepareResult);
   console.log('Editor placement preparation matches Pascal for player refusal redraw, stat removal, solid clearing, and water preservation');

@@ -34,6 +34,7 @@ param(
 	[switch]$PushableTouchOnly,
 	[switch]$ElementDrawOnly,
 	[switch]$ElementDefinitionsOnly,
+	[switch]$ElementMoveOnly,
 	[switch]$GamePromptEndPlayOnly,
 	[switch]$DrawSurroundingsStarOnly,
 	[switch]$DrawSurroundingsBreakableOnly,
@@ -307,6 +308,7 @@ if ($EditorStatTextBranchesOnly) { $stageName = 'pascal-compat-editor-stat-text-
 if ($EditorBoardNameOnly) { $stageName = 'pascal-compat-editor-board-name' }
 if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
 if ($GamePromptEndPlayOnly) { $stageName = 'pascal-compat-gameprompt-end-play' }
+if ($ElementMoveOnly) { $stageName = 'pascal-compat-element-move' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -4827,6 +4829,66 @@ if ($ElementDrawOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused element-draw direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($ElementMoveOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ELMOVE.PAS') -Destination (Join-Path $stageRoot 'ELMOVE.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine for the ElementMove stat/tile branch probe.'
+	Invoke-DosboxSession 'ELMOVE-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Invoke-DosboxSession 'ELMOVE-COMPILE' @('TPC.EXE /B /EBIN /UBIN ELMOVE.PAS > ELMOVE.LOG')
+	$compileLogPath = Join-Path $stageRoot 'ELMOVE.LOG'
+	if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal ElementMove probe compilation reported an error. See $compileLogPath."
+	}
+	foreach ($sessionIndex in 1..2) {
+		Invoke-DosboxSession "ELMOVE-DP-$sessionIndex" @('BIN\ELMOVE.EXE')
+		$capturePath = Join-Path $stageRoot 'ELMOVE.OUT'
+		if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+			throw "Direct Pascal ElementMove session $sessionIndex did not write ELMOVE.OUT."
+		}
+		Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "ELMOVE$sessionIndex.OUT") -Force
+	}
+	$firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'ELMOVE1.OUT'))
+	$secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'ELMOVE2.OUT'))
+	if ($firstRun.Length -ne $secondRun.Length -or
+		[Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+		throw 'Fresh direct Pascal ElementMove sessions did not produce byte-identical output.'
+	}
+	$oraclePath = Join-Path $PSScriptRoot 'oracle-outputs\ELMOVE.OUT'
+	if (-not (Test-Path -LiteralPath $oraclePath -PathType Leaf)) {
+		throw 'The preserved direct Pascal ElementMove oracle artifact is missing.'
+	}
+	$oracleBytes = [IO.File]::ReadAllBytes($oraclePath)
+	if ($firstRun.Length -ne $oracleBytes.Length -or
+		[Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($oracleBytes)) {
+		throw 'The fresh direct Pascal ElementMove output differs from the preserved oracle artifact.'
+	}
+	$oracleHasher = [Security.Cryptography.SHA256]::Create()
+	try {
+		$oracleHash = [BitConverter]::ToString($oracleHasher.ComputeHash($oracleBytes)).Replace('-', '')
+	} finally {
+		$oracleHasher.Dispose()
+	}
+	if ($oracleHash -cne '821E2629E156A1EE16FF397DE3C41CFA8DB41437FE63E9E12A1FB8B9BA74E28C') {
+		throw "Pinned direct-Pascal ELMOVE oracle hash changed: $oracleHash"
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-element-move.js' `
+			(Join-Path $stageRoot 'ELMOVE1.OUT') `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production ElementMove comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused direct Pascal repeat, runtime, and D/DP ElementMove stat/tile branch comparison passed.'
 	return
 }
 
