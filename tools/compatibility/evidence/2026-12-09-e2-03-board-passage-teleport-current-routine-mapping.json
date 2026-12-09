@@ -1,0 +1,88 @@
+{
+  "schema": "zzt-engine-2.0-supplemental-evidence-v1",
+  "id": "2026-12-09-e2-03-board-passage-teleport-current-routine-mapping",
+  "date": "2026-12-09",
+  "evidence_class": "D+DP+P+S",
+  "status": "partial_mapping_pass_no_acceptance_closure",
+  "acceptance_case_status": "partial",
+  "source_revision": "e95c9bea217c75e60d8b05ac7177265e6fcd8be3",
+  "source_tree_sha": "0b76e33c8945c2af8a9e32521db5f9aaa56625da",
+  "source_parent": "bde84dc4d3a2052ce411c674cbfc3b6bcc3a93c0",
+  "reference_source": {
+    "path": "third_party/reconstruction-of-zzt/SRC/GAME.PAS",
+    "sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "routine": "BoardPassageTeleport",
+    "routine_location": "GAME.PAS:1321",
+    "gameplay_source_modified": false
+  },
+  "production_implementation": {
+    "callback_path": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_passage_touch",
+    "callback_sha256": "09d754012504974ab46ca6349b94454ee3a8220d31c4b45a838b95c7268711e8",
+    "transition_path": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_passage_teleport",
+    "transition_location": "zoo_game.c:970",
+    "transition_sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9"
+  },
+  "probe": {
+    "source": "tools/pascal-compat/PASSAGE.PAS",
+    "comparator": "tools/pascal-compat/compare-passage-touch.js",
+    "runner": "tools/pascal-compat/verify.ps1 -PassageTouchOnly",
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PassageTouchOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+    "sessions": 2,
+    "sessions_passed": 2,
+    "interventions": [
+      "PASSAGE.PAS creates a controlled two-board scene with two matching-color destination passages and invokes unchanged compiled Pascal ElementPassageTouch.",
+      "VideoWriteText is replaced with the existing quiet test callback; output is captured to PASSAGE.OUT.",
+      "The production comparator invokes the shared Passage callback and board teleport through the production runtime harness.",
+      "No gameplay semantics or expected oracle values were modified."
+    ]
+  },
+  "oracle_output": {
+    "path": "tools/compatibility/evidence/2026-12-09-e2-03-board-passage-teleport.out",
+    "git_blob_sha": "0584257e6fe87b0aa9c1cf7a49fb5a1190a20164",
+    "bytes": 181,
+    "sha256": "8508b27f6f2086311489d3594e12c30de551001d7617e75058a9bf7666bcfc82",
+    "fresh_output_matches_existing_capture": true,
+    "normalization": "none; exact 181-byte raw capture"
+  },
+  "differential": {
+    "passed": true,
+    "routes_matched": "1/1",
+    "fields_matched": "47/47",
+    "fields": {
+      "board_identity": true,
+      "player_position_and_start": true,
+      "spawn_and_destination_tile_elements_and_colors": true,
+      "paused_state_and_board_time": true,
+      "movement_deltas": true,
+      "sound_priority_length_and_bytes": true
+    }
+  },
+  "production": {
+    "runtime_suite_runs": 1,
+    "runtime_suite_passed": 1,
+    "capture_module": "build/runtime-compatibility/oop_movement.wasm",
+    "capture_module_bytes": 288917,
+    "capture_module_sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0"
+  },
+  "existing_integrated_evidence": {
+    "fixture": "E2-10-F05",
+    "path": "tools/compatibility/evidence/2026-11-25-e2-10-board-neighbor-passages.md",
+    "tested_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+    "replayed_in_this_run": false,
+    "credit_in_this_run": 0
+  },
+  "toolchain": {
+    "compiler": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+    "dos_environment": "DOSBox-X 2022.09.0; dosbox-x.exe SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+    "node": "v22.19.0",
+    "python": "3.13.7"
+  },
+  "remaining": [
+    "Only matching-color last-match destination behavior was rerun.",
+    "No-match behavior, other passage color layouts, and additional destination and boundary conditions remain open.",
+    "Existing E2-10-F05 integrated evidence was not rerun at this source revision."
+  ],
+  "new_acceptance_cases": 0,
+  "new_unique_routes": 0,
+  "unexplained_mismatches": 0
+}

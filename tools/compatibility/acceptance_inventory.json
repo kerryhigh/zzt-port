@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-22",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-23",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10399,12 +10399,33 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:84",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1321"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_passage_touch",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_passage_teleport"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PASSAGE.PAS",
+          "tools/pascal-compat/compare-passage-touch.js",
+          "tools/pascal-compat/verify.ps1 -PassageTouchOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-passage-teleport.out",
+          "tools/compatibility/evidence/2026-11-25-e2-10-board-neighbor-passages.md",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-passage-teleport-current-routine-mapping.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-09-e2-03-board-passage-teleport.out",
+            "git_blob_sha": "0584257e6fe87b0aa9c1cf7a49fb5a1190a20164",
+            "bytes": 181,
+            "sha256": "8508b27f6f2086311489d3594e12c30de551001d7617e75058a9bf7666bcfc82",
+            "fresh_current_source_rerun": true,
+            "byte_identical_to_existing_direct_capture": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source compiled-Pascal Passage touch route matched production in 1/1 route and 47/47 fields; BoardPassageTeleport maps to the shared teleport routine. One matching-color last-match destination only; mapping remains partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; one matching-color last-match destination route only",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-passage-teleport-current-routine-mapping.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDPREPARETILEFORPLACEMENT",

@@ -2019,6 +2019,64 @@
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
       "blocker_closure_credit": false
+    },
+    {
+      "id": "2026-12-09-e2-03-board-passage-teleport-current-routine-mapping",
+      "date": "2026-12-09",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-04-AC002"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-BOARDPASSAGETELEPORT"
+      ],
+      "routine": "GAME.PAS BoardPassageTeleport shared board-transition routine mapping",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_current_source_passage_teleport_route; routine mapping remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "e95c9bea217c75e60d8b05ac7177265e6fcd8be3",
+      "source_tree_sha": "0b76e33c8945c2af8a9e32521db5f9aaa56625da",
+      "source_parent": "bde84dc4d3a2052ce411c674cbfc3b6bcc3a93c0",
+      "published_source_commit": "8f2f10e5a6a5f316714bbfd49ba013381b3bfdaa",
+      "published_tree_sha": "0b76e33c8945c2af8a9e32521db5f9aaa56625da",
+      "published_parent": "0ea04b6b4bd22b18f62a8ce0eadfdc64a154044c",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": "The connected GitHub integration verified the current published source tree, which is the exact tree used by this probe.",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "fresh_probe_outputs": 1,
+      "current_raw_output_bytes": 181,
+      "current_raw_output_sha256": "8508b27f6f2086311489d3594e12c30de551001d7617e75058a9bf7666bcfc82",
+      "pinned_oracle_output_file": "tools/compatibility/evidence/2026-12-09-e2-03-board-passage-teleport.out",
+      "pinned_oracle_output_git_blob_sha": "0584257e6fe87b0aa9c1cf7a49fb5a1190a20164",
+      "pinned_oracle_output_bytes": 181,
+      "pinned_oracle_output_sha256": "8508b27f6f2086311489d3594e12c30de551001d7617e75058a9bf7666bcfc82",
+      "current_output_byte_identical_to_existing_direct_capture": true,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "routes_matched": "1/1",
+      "fields_matched": "47/47",
+      "production_capture_module_bytes": 288917,
+      "production_capture_module_sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0",
+      "production_runtime_suite_runs": 1,
+      "production_runtime_suite_runs_passed": 1,
+      "unexplained_mismatches": 0,
+      "existing_integrated_reference": {
+        "fixture": "E2-10-F05",
+        "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-board-neighbor-passages.md",
+        "tested_source_revision": "c785d2a46b359879cbfacc6fda45af4d128beb6d",
+        "current_integrated_replay_rerun": false,
+        "new_integrated_fixture_credit": 0
+      },
+      "detail": "D/DP/P: the unchanged compiled Pascal engine and PASSAGE.PAS probe were run in two DOSBox-X sessions (engine compile and probe compile/run); one fresh 181-byte output exactly matches the retained capture. The production comparator matched 1/1 route and 47/47 fields, including current board, player/start coordinates, transition state, tile fields, deltas, and sound bytes. Runtime suite 1/1 passed. S maps GAME.PAS:1321 to zoo_game.c:970 through zoo_e_passage_touch. Existing F05 integrated evidence is referenced separately and receives no new fixture credit. Other passage colors, no-match cases, and broader transitions remain open. No acceptance closure or clean-suite credit.",
+      "new_acceptance_cases": 0,
+      "new_unique_routes": 0,
+      "acceptance_closure_credit": false,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false
     }
   ]
 }
