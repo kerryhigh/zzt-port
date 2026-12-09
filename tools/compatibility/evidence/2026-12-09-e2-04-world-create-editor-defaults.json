@@ -1,0 +1,107 @@
+{
+  "id": "2026-12-09-e2-04-world-create-editor-defaults",
+  "date_utc": "2026-12-09T06:38:28Z",
+  "source_revision": "991410298eae27ae309b51c555ef6193712cb635",
+  "source_tree_sha": "c5860858e4567ee4dbb49fc9c76aba841e23b989",
+  "published_source_commit": "ab47493179c3672ab986e0c87f8dbff3b5b5948f",
+  "published_repository": "https://github.com/kerryhigh/zzt-port",
+  "blocker": "E2-04",
+  "related_acceptance_cases": ["E2-03-AC001", "E2-04-AC001"],
+  "source_inventory_ids": [
+    "E2-03-ROUTINE-GAME-WORLDCREATE",
+    "E2-04-ROUTINE-ELEMENTS-INITEDITORSTATSETTINGS",
+    "E2-04-BR-ELEMENTS-1973"
+  ],
+  "evidence_class": "D+DP+P+S",
+  "result": "passed_for_captured_route; both acceptance cases remain partial",
+  "pascal_probe": "tools/pascal-compat/WCDIR.PAS",
+  "direct_pascal_sessions": 2,
+  "direct_pascal_sessions_passed": 2,
+  "direct_pascal_output_repeated_identically": true,
+  "direct_pascal_raw_output_bytes": 599,
+  "direct_pascal_raw_output_sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13",
+  "oracle_output": "tools/pascal-compat/oracle-outputs/WCDIR.OUT",
+  "oracle_git_blob_sha": "194076fc4c5469f2de73e9a0c455ca3af2d67a2f",
+  "oracle_text_line_endings_normalized_for_comparison": true,
+  "direct_differential_comparisons": 1,
+  "direct_differential_comparisons_passed": 1,
+  "cases_matched": 1,
+  "cases_total": 1,
+  "fields_matched": 272,
+  "fields_total": 272,
+  "metrics_are_per_run": true,
+  "matched_values": {
+    "player_dir_x": 0,
+    "player_dir_y": 0,
+    "element_slots": 54,
+    "editor_setting_fields": 270,
+    "defaults": {
+      "p1": "4 except Object=1 and Bear=8",
+      "p2": 4,
+      "p3": 0,
+      "step_x": 0,
+      "step_y": -1
+    }
+  },
+  "production_implementation": [
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_world_create",
+    "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_stat_settings_init",
+    "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_context_init"
+  ],
+  "production_capture": {
+    "path": "build/runtime-compatibility/world_reload.wasm (ignored generated artifact)",
+    "bytes": 14311,
+    "sha256": "2276E838524A828F2036BE02F581EFDC01CE38B79AF78A4D1A9AEF44D63618E7"
+  },
+  "runtime_suite_runs": 1,
+  "runtime_suite_runs_passed": 1,
+  "runtime_suite_exit_codes": [0],
+  "production_only_regression": "run.js invokes run_world_create_editor_defaults_check and verifies zeroed PlayerDir plus all editor defaults",
+  "oracle_interventions": [
+    "The fixture uses New(IoTmpBuf), RandSeed=0, and GenerateTransitionTable before WorldCreate to establish deterministic setup.",
+    "VideoWriteText is assigned a no-op callback only to suppress screen output; no Pascal gameplay routine or semantic path is replaced.",
+    "PlayerDirX/Y and each EditorStatSettings slot are seeded with sentinels before calling the untouched WorldCreate."
+  ],
+  "verification_commands": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -WorldCreateEditorDefaultsOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+      "exit_code": 0,
+      "includes_runtime_suite": true
+    }
+  ],
+  "toolchain": {
+    "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+    "dosbox_x": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+    "android_ndk": "27.2.12479018 / Clang 18.0.3",
+    "node": "v22.19.0",
+    "python": "3.13.7",
+    "powershell": "7.6.9"
+  },
+  "source_hashes": {
+    "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+    "third_party/libzoo/src/libzoo/zoo_game.c": "8C3B529AED75E13F4E1E95F87945C87D2E904CD4ED1E1ADED310B015D25AAB26",
+    "third_party/libzoo/src/libzoo/zoo_editor.c": "901181140EFB627E4F6BDFDE198CB95F1F3B1CEAA60139CB709CF86D3034A4B2",
+    "tools/pascal-compat/WCDIR.PAS": "5D9F3E9153BDBFA8A0741904F96040E2D0BF673EE0BA5892C06CA2C11DFD9131"
+  },
+  "android_platform_build_regression": {
+    "engine_acceptance_credit": false,
+    "command": "Gradle 8.11.1 --offline :app:assembleDebug",
+    "exit_code": 0,
+    "abis": ["arm64-v8a", "x86_64"],
+    "apk": "app/build/outputs/apk/debug/app-debug.apk",
+    "apk_bytes": 845534,
+    "apk_sha256": "02E69057217C18977D32797B17F0063E998A06B7DB9CF271F6AF0C9B0F6B1509",
+    "device_execution": "not performed"
+  },
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "unexplained_mismatches": 0,
+  "inventory_revision": "engine-2.0-initial-freeze-correction-8",
+  "inventory_case_count": 58,
+  "acceptance_case_status": "partial",
+  "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+  "summary": "Supplemental WorldCreate/InitEditorStatSettings comparison passed: two fresh direct Pascal captures repeat byte-identically; one D/DP comparison matches one route and all 272 values; the runtime suite passes with a production-only reset check. E2-03-AC001 and E2-04-AC001 remain partial; no new acceptance case, E2-10 fixture, clean-suite credit, or blocker closure.",
+  "detail": "Pascal resets stale player aim and all 270 stat-default fields. The source call order and scope are documented; production uses zoo_world_create plus the separate shared editor-context initialization API. Other WorldCreate effects and the wider element callback inventory remain open."
+}

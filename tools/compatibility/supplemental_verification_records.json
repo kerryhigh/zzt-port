@@ -64,6 +64,122 @@
       "differential_comparisons_passed": 2,
       "published_source_commit": "badb15a20127a6f61007db8aab1e0c56218567b3",
       "published_revision": "badb15a20127a6f61007db8aab1e0c56218567b3"
+    },
+    {
+      "id": "2026-12-09-e2-04-world-create-editor-defaults",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001"
+      ],
+      "routine": "WorldCreate / InitEditorStatSettings / for i := 0 to MAX_ELEMENT",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_supplemental_direct_Pascal_production_differential; both acceptance cases remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "991410298eae27ae309b51c555ef6193712cb635",
+      "source_tree_sha": "c5860858e4567ee4dbb49fc9c76aba841e23b989",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "ab47493179c3672ab986e0c87f8dbff3b5b5948f",
+      "published_parent": "9546bb3005c843e2054f42c1e8c9c590af97c3bc",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 599,
+      "direct_pascal_raw_output_sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13",
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/WCDIR.OUT",
+      "oracle_git_blob_sha": "194076fc4c5469f2de73e9a0c455ca3af2d67a2f",
+      "oracle_output_line_endings_normalized": true,
+      "oracle_interventions": [
+        "New(IoTmpBuf), RandSeed=0, and GenerateTransitionTable precede the original WorldCreate call.",
+        "VideoWriteText is replaced with a no-op output callback only; Pascal gameplay routines are untouched.",
+        "PlayerDirX/Y and all 54 EditorStatSettings records are assigned sentinel values before WorldCreate."
+      ],
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 272,
+      "fields_total": 272,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_check": "Production-only WorldCreate stale-aim and editor-defaults assertion runs within tools/runtime-compat/run.js.",
+      "production_capture": {
+        "path": "build/runtime-compatibility/world_reload.wasm (ignored generated artifact)",
+        "bytes": 14311,
+        "sha256": "2276E838524A828F2036BE02F581EFDC01CE38B79AF78A4D1A9AEF44D63618E7"
+      },
+      "values": {
+        "player_dir_x": 0,
+        "player_dir_y": 0,
+        "element_slots": 54,
+        "setting_fields": 270,
+        "defaults": {
+          "p1": "4 except Object=1 and Bear=8",
+          "p2": 4,
+          "p3": 0,
+          "step_x": 0,
+          "step_y": -1
+        }
+      },
+      "source_review_discrepancy": "Before the production patch, zoo_world_create did not reset player_dir_x/y although Pascal WorldCreate calls InitEditorStatSettings, which does. This discrepancy was identified by source review; there was no separate pre-fix compiled differential.",
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "third_party/libzoo/src/libzoo/zoo_game.c": "8C3B529AED75E13F4E1E95F87945C87D2E904CD4ED1E1ADED310B015D25AAB26",
+        "third_party/libzoo/src/libzoo/zoo_editor.c": "901181140EFB627E4F6BDFDE198CB95F1F3B1CEAA60139CB709CF86D3034A4B2",
+        "tools/pascal-compat/WCDIR.PAS": "5D9F3E9153BDBFA8A0741904F96040E2D0BF673EE0BA5892C06CA2C11DFD9131"
+      },
+      "verification_commands": [
+        {
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -WorldCreateEditorDefaultsOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+          "exit_code": 0
+        },
+        {
+          "command": "tools/runtime-compat/verify.ps1 (invoked by focused runner)",
+          "exit_code": 0
+        },
+        {
+          "command": "node tools/pascal-compat/compare-world-create-editor-defaults.js WCDIR.OUT build/runtime-compatibility/world_reload.wasm",
+          "exit_code": 0
+        }
+      ],
+      "toolchain": {
+        "turbo_pascal": "Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "android_platform_build_regression": {
+        "engine_acceptance_credit": false,
+        "command": "Gradle 8.11.1 --offline :app:assembleDebug",
+        "exit_code": 0,
+        "abis": [
+          "arm64-v8a",
+          "x86_64"
+        ],
+        "apk": "app/build/outputs/apk/debug/app-debug.apk",
+        "apk_bytes": 845534,
+        "apk_sha256": "02E69057217C18977D32797B17F0063E998A06B7DB9CF271F6AF0C9B0F6B1509",
+        "device_execution": "not performed"
+      },
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+      "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-8",
+      "inventory_case_count": 58,
+      "summary": "WorldCreate/InitEditorStatSettings supplemental test: two fresh compiled-Pascal captures repeat byte-identically; one D/DP comparison matches 1/1 route and 272/272 values; one full focused runtime suite passes with a production-only assertion. No new acceptance ID, integrated fixture, clean-suite credit, or blocker closure; E2-03-AC001 and E2-04-AC001 remain partial.",
+      "detail": "PlayerDirX/Y reset to zero; all five editor defaults for 54 elements match. WorldCreate effects beyond this reset/default path, other callbacks, and integrated gameplay remain open."
     }
   ]
 }

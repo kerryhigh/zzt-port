@@ -704,6 +704,24 @@
       "remote_parent": "9fa18284d4a24792b2dd635e5bcff59dd5ec25a6",
       "subject": "test(E2-01): classify ZZT startup adapters and audit map",
       "verification": "Connected GitHub integration created all seven blobs with exact local Git object SHAs, created the exact local tree, advanced main without force, and verified readback of the source-boundary evidence and acceptance inventory."
+    },
+    {
+      "local": "4d5886f3e93b2ef2f6b4f4b7b592e25b391c082d",
+      "remote": "9546bb3005c843e2054f42c1e8c9c590af97c3bc",
+      "tree": "3d50aff844012f916fd19963922ae4e87f7e640c",
+      "local_parent": "08723c5570234b559db58bc6a52cba5f8688a5dc",
+      "remote_parent": "15ecf1b3b5c449c07c89463c38d8687970e6459d",
+      "subject": "fix(E2-04): reset remembered aim on WorldCreate",
+      "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and later verified the published WCDIR.PAS blob."
+    },
+    {
+      "local": "991410298eae27ae309b51c555ef6193712cb635",
+      "remote": "ab47493179c3672ab986e0c87f8dbff3b5b5948f",
+      "tree": "c5860858e4567ee4dbb49fc9c76aba841e23b989",
+      "local_parent": "4d5886f3e93b2ef2f6b4f4b7b592e25b391c082d",
+      "remote_parent": "9546bb3005c843e2054f42c1e8c9c590af97c3bc",
+      "subject": "test(E2-04): normalize oracle capture line endings",
+      "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and fetched WCDIR.PAS at main with the expected Git blob SHA."
     }
   ]
 }

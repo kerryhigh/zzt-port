@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-7",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-8",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -1054,7 +1054,8 @@
         "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick S branch and post-save continuation",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_tick frame yield and zoo_tick_inner pending-action suspension",
         "third_party/libzoo/src/ui/zoo_ui.c::zoo_ui_tick save-action consumer/zoo_ui_save_world_cb",
-        "tools/runtime-compat/oop_movement.c::integrated_player_save_case captures the selected final state; tools/runtime-compat/run.js compares the same-tape Pascal fixture."
+        "tools/runtime-compat/oop_movement.c::integrated_player_save_case captures the selected final state; tools/runtime-compat/run.js compares the same-tape Pascal fixture.",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_world_create (remembered player-direction reset)"
       ],
       "test_fixture": [
         "tools/pascal-compat/DEMOINT.PAS (F01 initial full-world load and gameplay)",
@@ -1131,7 +1132,12 @@
         "tools/runtime-compat/oop_movement.c::check_player_save_action_tick (P-only production loop timing assertions)",
         "tools/runtime-compat/ui_save_callback.c::request_game_save and accepted PLYSAVE persistence check (P-only shared UI route; file/video boundaries stubbed)",
         "tools/runtime-compat/ui-save-callback-smoke.js (existing pinned prompt-outcome comparison; action request injected rather than integrated with PlayerTick)",
-        "tools/pascal-compat/EDSAVE.PAS and verify.ps1::Invoke-EditorSaveChangedProbe plus tools/runtime-compat/run.js::same-tape player-save comparator (accepted PLS, accepted-empty, and Escape routes through GamePlayLoop(false), ElementPlayerTick S branch, GameWorldSave, WorldSave, original PromptString/InputReadWaitKey; two capture sessions plus two pinned re-verification sessions; accepted 835-byte .SAV and 16 selected final-state fields per route compared, 48 fields per replay; trailing Q/quit aftermath excluded)."
+        "tools/pascal-compat/EDSAVE.PAS and verify.ps1::Invoke-EditorSaveChangedProbe plus tools/runtime-compat/run.js::same-tape player-save comparator (accepted PLS, accepted-empty, and Escape routes through GamePlayLoop(false), ElementPlayerTick S branch, GameWorldSave, WorldSave, original PromptString/InputReadWaitKey; two capture sessions plus two pinned re-verification sessions; accepted 835-byte .SAV and 16 selected final-state fields per route compared, 48 fields per replay; trailing Q/quit aftermath excluded).",
+        "tools/pascal-compat/WCDIR.PAS",
+        "tools/pascal-compat/compare-world-create-editor-defaults.js",
+        "tools/runtime-compat/world_reload.c::run_world_create_editor_defaults_check",
+        "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+        "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json"
       ],
       "oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVESAV.SAV: 835 bytes, SHA-256 B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192; two fresh Pascal sessions; build/pascal-compat-verification/SAVEGAME.OUT: SAVED ORIGINAL 1 1 1.; Supplemental save-prompt route oracle: tools/pascal-compat/oracle-outputs/EDSAVEPATHS.OUT (87 bytes; SHA-256 7F67A6D695E2832391ABF56BE12715ED0CD0CA68A9F06CCB5FEC5CD425637A15); Supplemental typed-key oracle tools/pascal-compat/oracle-outputs/EDSTKEY.OUT (314 bytes; SHA-256 52DA187DF229E0B1761B63BDB902255E03618B41B8A7879CFDA3204EB85CA74D) records accepted PLS, empty-name refusal, and Escape; the accepted EDSTKEY.SAV is 835 bytes (SHA-256 B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192).",
       "additional_oracle_outputs": [
@@ -1149,9 +1155,38 @@
         "Supplemental D/DP serialized-byte evidence only: tools/pascal-compat/oracle-outputs/EDSTICK.OUT (45 bytes; SHA-256 5182B839980836955A79DBFD130DA17AB208947442CDF524D854D785E8E44A66) and EDSTICK.SAV (835 bytes; SHA-256 B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192); two fresh Pascal sessions; exact EDSTICK.SAV compared 835/835 bytes against production zoo_world_save; no production GamePlayLoop state comparison.",
         "Supplemental direct Pascal output from tools/pascal-compat/oracle-outputs/EDSTICK.OUT: accepted filename, accepted empty, and Escape through the actual GamePlayLoop; 155 bytes; SHA-256 25D3CFDE74E73FD66DF0191EC4379694D193FA89ED952B060A9DF01F928F5FFE; two fresh sessions repeat identically. The accepted 835-byte EDSTICK.SAV matches production zoo_world_save 835/835; empty/Escape do not call WorldSave. D+DP for accepted serialized bytes only; acceptance cases remain partial.",
         "Supplemental same-key-tape oracle: tools/pascal-compat/oracle-outputs/EDSTKEY.OUT (93 bytes; SHA-256 517D6A0895A61BA52B09C20F497B866F9E5B06A40A1426827E184EEB3BA6EFC0), repeated across two fresh capture sessions and checked in two later pinned-output sessions; captures the save route plus current board/count, paused state, player cycle, score/resources, and timers.",
-        "Supplemental serialized output: tools/pascal-compat/oracle-outputs/EDSTKEY.SAV (835 bytes; SHA-256 B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192); production same-tape replay matched 835/835 bytes across four comparisons."
+        "Supplemental serialized output: tools/pascal-compat/oracle-outputs/EDSTKEY.SAV (835 bytes; SHA-256 B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192); production same-tape replay matched 835/835 bytes across four comparisons.",
+        {
+          "id": "WorldCreate editor-defaults/reset supplemental route",
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/WCDIR.OUT",
+              "bytes": 599,
+              "sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13"
+            }
+          ],
+          "git_blob_sha": "194076fc4c5469f2de73e9a0c455ca3af2d67a2f",
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 272,
+          "fields_total": 272,
+          "direct_pascal_sessions": 2,
+          "direct_pascal_sessions_passed": 2,
+          "runtime_suite_exit_code": 0,
+          "production_capture": {
+            "path": "build/runtime-compatibility/world_reload.wasm",
+            "bytes": 14311,
+            "sha256": "2276E838524A828F2036BE02F581EFDC01CE38B79AF78A4D1A9AEF44D63618E7"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+          "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json",
+          "acceptance_closure": false,
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": 0
+        }
       ],
-      "verification_result": "Partial D/DP: the clean 2026-11-26 Turbo Pascal 5.5/DOSBox-X run passed 147 direct sessions, 65/65 configured differentials, and frozen F01-F10 (238 checkpoints / 824,821 checkpoint fields / 169 logical cycles). The F10 malformed-load boundary snapshot matched 3,385/3,385 comparable fields immediately before fallback WorldCreate; private World.BoardLen[0] was excluded. E2-03 AC001 remains partial because broader lifecycle transition coverage is still mandatory. Supplemental missing-board BoardOpen evidence: 5/5 controlled direct Pascal runs returned; the sampled out-of-record zeros remain D-only and receive no equality credit. A separate D/DP control comparison matched 2/2 outcomes (Pascal procedure completion/CurrentBoard=1; production success/CurrentBoard=1). No full GameTitleLoop/BoardChange route or acceptance closure is claimed. Supplemental D/DP evidence: the original GameTitleLoop W selection, WorldLoad, title-P play, one paused cycle, and return-to-title on the missing-trailing-board fixture matched 10,278/10,278 state fields at three checkpoints. The route stays on complete board 0; it does not open absent board 1, does not count as E2-10 I evidence, and closes no acceptance case. See tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md. Supplemental current-board-1 GameTitleLoop W/P replay in the latest clean runner matches 36/36 defined fields over three checkpoints; allocator-dependent board-name and out-of-record bytes are excluded. Evidence is supplemental and does not close this case. Supplemental D/DP/S two-board WorldLoad/WorldUnload comparison: the initial ReturnBoardId mismatch (Pascal 0, production 1) was resolved; two fresh Pascal captures matched production on 69/69 fields. This covers one transition only; AC001 remains partial. Supplemental direct D/DP evidence: the in-game GameWorldSave prompt route repeats in two fresh DOSBox-X sessions; it enters GameWorldSave and WorldSave once each, records `SAVED ORIGINAL 1 1 1`, and produces a pinned 835-byte `.SAV` (SHA-256 B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192). The shared LibZoo serializer matches all 835 bytes. Only the accepted filename is supplied by the staged prompt hook; the focused runtime and serializer suites pass. This covers one save route only; both acceptance cases remain partial, with no integrated-fixture, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md. Supplemental D/DP/P evidence: the direct GameWorldSave probe repeats three .SAV prompt outcomes in two fresh Turbo Pascal sessions. Accepted SAVED produces the pinned 835-byte file; accepted-empty and Escape preserve the current filename and do not enter WorldSave. The actual shared production save callback matches all three file-operation outcomes; an initial differential exposed and fixed its empty-name .SAV open. The focused Pascal verifier and complete runtime compatibility suite exit 0. This direct routine probe does not enter through PlayerTick/GamePlayLoop; AC001 and AC004 remain partial, with no integrated-fixture, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md. The production prompt-path replay was then repeated on the committed source checkpoint. It enters through zoo_ui_save_world, feeds the actual popup prompt and key queue, and advances the stored prompt callback: SAVED+Enter opens, serializes, and closes once; eight Backspaces+Enter and Escape leave the WorldSave/file boundary untouched. The three outcomes match the pinned direct-Pascal route output; the accepted file independently matches 835/835 bytes. The complete runtime suite passed 3/3 runs, and the serializer suite passed 1/1. One initial harness compile attempt exited 1 before test execution because the harness lacked the strcpy declaration; after adding it, all three complete runtime runs passed. Video, saved-screen, and file-operation boundaries are stubbed; this does not exercise PlayerTick/GamePlayLoop or the front-end dispatcher. Source checkpoint 3f726bfee03bc16d8e704db562a8d8f427e019ce (tree 80aaa68b0b561e6183d05179dc89483a7beb8182); published source checkpoint 90ab3258247e35446e4a3b221ef82ce3440d95d3. AC001 and AC004 remain partial, with no integrated-fixture, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md. Supplemental D/DP evidence for serialized bytes only: the actual GamePlayLoop(false) S-key route entered ElementPlayerTick, GameWorldSave, and WorldSave once each in two fresh DOSBox-X sessions. Its 835-byte EDSTICK.SAV matched the paired Pascal direct-save fixture and the production zoo_world_save output 835/835. The production game-loop/input-dispatch sequence and per-tick state were not compared. The first probe omitted BoardCreate and changed one RLE count at offset 514; that capture is excluded, and the corrected setup is pinned. No acceptance case, integrated-fixture, or clean-suite credit; AC001 and AC004 remain partial. See tools/compatibility/evidence/2026-12-05-e2-03-player-loop-sav-route.md. Supplemental direct GamePlayLoop save-prompt outcomes cover accepted PLYSAVE, accepted empty, and Escape in two fresh Pascal sessions; all three rows repeat identically (155-byte output, SHA-256 25D3CFDE74E73FD66DF0191EC4379694D193FA89ED952B060A9DF01F928F5FFE). Accepted PLYSAVE alone calls WorldSave and creates an 835-byte file; production serializer matches those 835 bytes. Empty and Escape preserve OLDNAME and create no file. This is direct D for the three Pascal outcomes and DP only for the accepted serialized file; production loop dispatch and per-tick state remain un-compared. Focused Pascal/runtime/serializer verification passed; no acceptance, integrated, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-05-e2-03-player-loop-sav-route.md. P-only production save-action follow-up passed two complete runtime suite runs on 2026-12-05; actual zoo_tick/player continuation timing and shared UI request consumption are covered in separate harnesses. No production player-loop to Pascal state differential, integrated fixture, acceptance closure, or blocker closure; E2-03-AC001/AC004 remain partial. See tools/compatibility/evidence/2026-12-05-e2-03-player-save-action-runtime.md. Supplemental D/DP/P typed-key save-route evidence recorded 2026-12-05: the expanded direct output repeats in two fresh capture sessions and passes two pinned-output sessions. Same-tape production replay matches the pinned 835-byte .SAV at 835/835 and 16/16 selected numeric final-state fields in two runs: IsSave, save/open and WorldSave/close counts, health, player position, current board/count, paused state, player cycle, score, ammo, gems, torches, and torch/energizer timers. Both sides also assert filename PLS and world name ORIGINAL. Runtime and serializer suites each passed 2/2 focused invocations. The trailing Pascal-only Q, direct input polling count, every per-cycle state, and broader transition matrix remain un-compared. Two earlier setup mismatches were explained by the empty board record and stale Pascal name tail. Zero unexplained mismatches in these focused runs. AC001/AC004 remain partial; no new acceptance ID, E2-10 fixture, clean-suite, or blocker closure is credited. See tools/compatibility/evidence/2026-12-05-e2-03-keyboard-save-tape.md. Follow-up D/DP/P same-tape verification: four fresh Pascal sessions passed (two capture repeats and two pinned-output checks); each of two production replay runs matched accepted, empty-name, and Escape outcomes, 48/48 selected state fields (16 per route), and the accepted SAV at 835/835 bytes. Runtime and serializer suites passed 2/2 each; zero unexplained mismatches. Input-poll counts, trailing Q, per-cycle state, and the broader lifecycle matrix remain outside this comparison. AC001/AC004 remain partial; no new ID, E2-10, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-05-e2-03-keyboard-save-tape.md.",
+      "verification_result": "Partial D/DP: the clean 2026-11-26 Turbo Pascal 5.5/DOSBox-X run passed 147 direct sessions, 65/65 configured differentials, and frozen F01-F10 (238 checkpoints / 824,821 checkpoint fields / 169 logical cycles). The F10 malformed-load boundary snapshot matched 3,385/3,385 comparable fields immediately before fallback WorldCreate; private World.BoardLen[0] was excluded. E2-03 AC001 remains partial because broader lifecycle transition coverage is still mandatory. Supplemental missing-board BoardOpen evidence: 5/5 controlled direct Pascal runs returned; the sampled out-of-record zeros remain D-only and receive no equality credit. A separate D/DP control comparison matched 2/2 outcomes (Pascal procedure completion/CurrentBoard=1; production success/CurrentBoard=1). No full GameTitleLoop/BoardChange route or acceptance closure is claimed. Supplemental D/DP evidence: the original GameTitleLoop W selection, WorldLoad, title-P play, one paused cycle, and return-to-title on the missing-trailing-board fixture matched 10,278/10,278 state fields at three checkpoints. The route stays on complete board 0; it does not open absent board 1, does not count as E2-10 I evidence, and closes no acceptance case. See tools/compatibility/evidence/2026-11-28-e2-02-missing-trailing-title-route.md. Supplemental current-board-1 GameTitleLoop W/P replay in the latest clean runner matches 36/36 defined fields over three checkpoints; allocator-dependent board-name and out-of-record bytes are excluded. Evidence is supplemental and does not close this case. Supplemental D/DP/S two-board WorldLoad/WorldUnload comparison: the initial ReturnBoardId mismatch (Pascal 0, production 1) was resolved; two fresh Pascal captures matched production on 69/69 fields. This covers one transition only; AC001 remains partial. Supplemental direct D/DP evidence: the in-game GameWorldSave prompt route repeats in two fresh DOSBox-X sessions; it enters GameWorldSave and WorldSave once each, records `SAVED ORIGINAL 1 1 1`, and produces a pinned 835-byte `.SAV` (SHA-256 B4194580F240C7ADADDD4E69FD045D385A90D5A5F007B0FB7C413C78D5233192). The shared LibZoo serializer matches all 835 bytes. Only the accepted filename is supplied by the staged prompt hook; the focused runtime and serializer suites pass. This covers one save route only; both acceptance cases remain partial, with no integrated-fixture, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md. Supplemental D/DP/P evidence: the direct GameWorldSave probe repeats three .SAV prompt outcomes in two fresh Turbo Pascal sessions. Accepted SAVED produces the pinned 835-byte file; accepted-empty and Escape preserve the current filename and do not enter WorldSave. The actual shared production save callback matches all three file-operation outcomes; an initial differential exposed and fixed its empty-name .SAV open. The focused Pascal verifier and complete runtime compatibility suite exit 0. This direct routine probe does not enter through PlayerTick/GamePlayLoop; AC001 and AC004 remain partial, with no integrated-fixture, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md. The production prompt-path replay was then repeated on the committed source checkpoint. It enters through zoo_ui_save_world, feeds the actual popup prompt and key queue, and advances the stored prompt callback: SAVED+Enter opens, serializes, and closes once; eight Backspaces+Enter and Escape leave the WorldSave/file boundary untouched. The three outcomes match the pinned direct-Pascal route output; the accepted file independently matches 835/835 bytes. The complete runtime suite passed 3/3 runs, and the serializer suite passed 1/1. One initial harness compile attempt exited 1 before test execution because the harness lacked the strcpy declaration; after adding it, all three complete runtime runs passed. Video, saved-screen, and file-operation boundaries are stubbed; this does not exercise PlayerTick/GamePlayLoop or the front-end dispatcher. Source checkpoint 3f726bfee03bc16d8e704db562a8d8f427e019ce (tree 80aaa68b0b561e6183d05179dc89483a7beb8182); published source checkpoint 90ab3258247e35446e4a3b221ef82ce3440d95d3. AC001 and AC004 remain partial, with no integrated-fixture, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md. Supplemental D/DP evidence for serialized bytes only: the actual GamePlayLoop(false) S-key route entered ElementPlayerTick, GameWorldSave, and WorldSave once each in two fresh DOSBox-X sessions. Its 835-byte EDSTICK.SAV matched the paired Pascal direct-save fixture and the production zoo_world_save output 835/835. The production game-loop/input-dispatch sequence and per-tick state were not compared. The first probe omitted BoardCreate and changed one RLE count at offset 514; that capture is excluded, and the corrected setup is pinned. No acceptance case, integrated-fixture, or clean-suite credit; AC001 and AC004 remain partial. See tools/compatibility/evidence/2026-12-05-e2-03-player-loop-sav-route.md. Supplemental direct GamePlayLoop save-prompt outcomes cover accepted PLYSAVE, accepted empty, and Escape in two fresh Pascal sessions; all three rows repeat identically (155-byte output, SHA-256 25D3CFDE74E73FD66DF0191EC4379694D193FA89ED952B060A9DF01F928F5FFE). Accepted PLYSAVE alone calls WorldSave and creates an 835-byte file; production serializer matches those 835 bytes. Empty and Escape preserve OLDNAME and create no file. This is direct D for the three Pascal outcomes and DP only for the accepted serialized file; production loop dispatch and per-tick state remain un-compared. Focused Pascal/runtime/serializer verification passed; no acceptance, integrated, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-05-e2-03-player-loop-sav-route.md. P-only production save-action follow-up passed two complete runtime suite runs on 2026-12-05; actual zoo_tick/player continuation timing and shared UI request consumption are covered in separate harnesses. No production player-loop to Pascal state differential, integrated fixture, acceptance closure, or blocker closure; E2-03-AC001/AC004 remain partial. See tools/compatibility/evidence/2026-12-05-e2-03-player-save-action-runtime.md. Supplemental D/DP/P typed-key save-route evidence recorded 2026-12-05: the expanded direct output repeats in two fresh capture sessions and passes two pinned-output sessions. Same-tape production replay matches the pinned 835-byte .SAV at 835/835 and 16/16 selected numeric final-state fields in two runs: IsSave, save/open and WorldSave/close counts, health, player position, current board/count, paused state, player cycle, score, ammo, gems, torches, and torch/energizer timers. Both sides also assert filename PLS and world name ORIGINAL. Runtime and serializer suites each passed 2/2 focused invocations. The trailing Pascal-only Q, direct input polling count, every per-cycle state, and broader transition matrix remain un-compared. Two earlier setup mismatches were explained by the empty board record and stale Pascal name tail. Zero unexplained mismatches in these focused runs. AC001/AC004 remain partial; no new acceptance ID, E2-10 fixture, clean-suite, or blocker closure is credited. See tools/compatibility/evidence/2026-12-05-e2-03-keyboard-save-tape.md. Follow-up D/DP/P same-tape verification: four fresh Pascal sessions passed (two capture repeats and two pinned-output checks); each of two production replay runs matched accepted, empty-name, and Escape outcomes, 48/48 selected state fields (16 per route), and the accepted SAV at 835/835 bytes. Runtime and serializer suites passed 2/2 each; zero unexplained mismatches. Input-poll counts, trailing Q, per-cycle state, and the broader lifecycle matrix remain outside this comparison. AC001/AC004 remain partial; no new ID, E2-10, clean-suite, or blocker-closure credit. See tools/compatibility/evidence/2026-12-05-e2-03-keyboard-save-tape.md. Supplemental WorldCreate route: two fresh direct Pascal captures repeat byte-identically and one D/DP comparison matches 272/272 direction/default values; this is one selected effect only and AC001 remains partial.",
       "required_evidence_classes": [
         "D",
         "DP"
@@ -1293,7 +1328,9 @@
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_enter",
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move/zoo_board_draw_transition/zoo_call_stack_tick",
-        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close/zoo_board_open"
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close/zoo_board_open",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_world_create",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_context_init/zoo_editor_stat_settings_init"
       ],
       "test_fixture": [
         "tools/pascal-compat/STARPRB.PAS",
@@ -1327,7 +1364,12 @@
         "tools/runtime-compat/oop_movement.c::run_pushable_touch_capture_checks",
         "tools/pascal-compat/verify.ps1::PushableTouchOnly",
         "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.md",
-        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out"
+        "tools/compatibility/evidence/2026-12-05-e2-04-pushable-breakable-target.out",
+        "tools/pascal-compat/WCDIR.PAS",
+        "tools/pascal-compat/compare-world-create-editor-defaults.js",
+        "tools/runtime-compat/world_reload.c::run_world_create_editor_defaults_check",
+        "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+        "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json"
       ],
       "oracle_output": {
         "files": [
@@ -1417,11 +1459,42 @@
           "false_route": "edge-no-neighbor"
         }
       },
-      "verification_result": "Partial: seven ElementBoardEdgeTouch routes match 70/70 callback-boundary fields and 70/70 fields through the actual production BoardChange/serialized BoardClose/Open/call-stack/stat-move/transition-draw/BoardEnter path. The selected-neighbor true/false outcomes are now represented, including the zero-neighbor no-transition route. The other element definitions/callback branches, Draw/cell-write contexts, integrated gameplay fixtures, and defaults remain outstanding. No callback-wide completion or E2-10 fixture credit is claimed. ElementMonitorTick branch 1499 is mapped to 20 true and 8 false key/flag routes using reused D/DP/P evidence plus S-derived set membership; this does not complete the remaining callback inventory. Supplemental D/DP callback route: the direct 16-route ElementPushableTouch matrix matches 16/16 routes and 1,008/1,008 fields in two runs. Case 16 confirms the non-walkable Breakable path with Destructible=false leaves the Boulder and tile unchanged. The full 54-element callback inventory remains partial.",
+      "verification_result": "Partial: seven ElementBoardEdgeTouch routes match 70/70 callback-boundary fields and 70/70 fields through the actual production BoardChange/serialized BoardClose/Open/call-stack/stat-move/transition-draw/BoardEnter path. The selected-neighbor true/false outcomes are now represented, including the zero-neighbor no-transition route. The other element definitions/callback branches, Draw/cell-write contexts, integrated gameplay fixtures, and callback coverage beyond the verified default-initialization routine remains outstanding. No callback-wide completion or E2-10 fixture credit is claimed. ElementMonitorTick branch 1499 is mapped to 20 true and 8 false key/flag routes using reused D/DP/P evidence plus S-derived set membership; this does not complete the remaining callback inventory. Supplemental D/DP callback route: the direct 16-route ElementPushableTouch matrix matches 16/16 routes and 1,008/1,008 fields in two runs. Case 16 confirms the non-walkable Breakable path with Destructible=false leaves the Boulder and tile unchanged. The full 54-element callback inventory remains partial. Supplemental direct WorldCreate/InitEditorStatSettings probe matches the two aim fields and all 270 default-setting fields (272/272 values); all other element definitions, callbacks, and integrated interactions remain partial.",
       "required_evidence_classes": [
         "D",
         "S",
         "DP"
+      ],
+      "additional_oracle_outputs": [
+        {
+          "id": "WorldCreate editor-defaults/reset supplemental route",
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/WCDIR.OUT",
+              "bytes": 599,
+              "sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13"
+            }
+          ],
+          "git_blob_sha": "194076fc4c5469f2de73e9a0c455ca3af2d67a2f",
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 272,
+          "fields_total": 272,
+          "direct_pascal_sessions": 2,
+          "direct_pascal_sessions_passed": 2,
+          "runtime_suite_exit_code": 0,
+          "production_capture": {
+            "path": "build/runtime-compatibility/world_reload.wasm",
+            "bytes": 14311,
+            "sha256": "2276E838524A828F2036BE02F581EFDC01CE38B79AF78A4D1A9AEF44D63618E7"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+          "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json",
+          "acceptance_closure": false,
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": 0
+        }
       ]
     },
     {
@@ -9965,14 +10038,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-      "verification_result": "scope_excluded_source_review_only",
-      "scope_status": "excluded_platform_startup_adapter",
-      "evidence_class": "S",
-      "exclusion_reason": "GameConfigure reads the DOS zzt.cfg startup preferences, initializes host input/video devices, presents the original configuration screen, and selects the initial world/editor availability before shared gameplay starts. The world selection is supplied by a frontend to zoo_world_load; editor mutations remain in shared zoo_editor_* APIs. Config-screen presentation, host device setup, registration text, and startup policy are platform frontend responsibilities, not shared engine state. This classification does not claim zzt.cfg or the DOS configuration screen is behaviorally reproduced.",
-      "exclusion_evidence": [
-        "tools/compatibility/evidence/2026-12-08-e2-01-zzt-startup-adapter-boundary.md"
-      ]
+        "evidence_class": "S",
+        "verification_result": "scope_excluded_source_review_only",
+        "scope_status": "excluded_platform_startup_adapter",
+        "exclusion_reason": "GameConfigure reads the DOS zzt.cfg startup preferences, initializes host input/video devices, presents the original configuration screen, and selects the initial world/editor availability before shared gameplay starts. The world selection is supplied by a frontend to zoo_world_load; editor mutations remain in shared zoo_editor_* APIs. Config-screen presentation, host device setup, registration text, and startup policy are platform frontend responsibilities, not shared engine state. This classification does not claim zzt.cfg or the DOS configuration screen is behaviorally reproduced.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-08-e2-01-zzt-startup-adapter-boundary.md"
+        ]
       },
       {
         "id": "E2-01-ROUTINE-ZZT-PARSEARGUMENTS",
@@ -9985,14 +10057,13 @@
         "production_implementation": [],
         "test_fixture": [],
         "oracle_output": null,
-        "evidence_class": null,
-      "verification_result": "scope_excluded_source_review_only",
-      "scope_status": "excluded_platform_startup_adapter",
-      "evidence_class": "S",
-      "exclusion_reason": "ParseArguments reads OS process arguments, strips a final four-character extension from the chosen startup filename, and selects DOS clock/configuration options (/T and /R). Host argument parsing, filesystem naming, startup file choice, clock-source selection, and resetting device configuration are frontend/environment adapters. The shared engine receives an opened world and logical-clock inputs; this source-scope decision does not claim the DOS command-line interface is reproduced.",
-      "exclusion_evidence": [
-        "tools/compatibility/evidence/2026-12-08-e2-01-zzt-startup-adapter-boundary.md"
-      ]
+        "evidence_class": "S",
+        "verification_result": "scope_excluded_source_review_only",
+        "scope_status": "excluded_platform_startup_adapter",
+        "exclusion_reason": "ParseArguments reads OS process arguments, strips a final four-character extension from the chosen startup filename, and selects DOS clock/configuration options (/T and /R). Host argument parsing, filesystem naming, startup file choice, clock-source selection, and resetting device configuration are frontend/environment adapters. The shared engine receives an opened world and logical-clock inputs; this source-scope decision does not claim the DOS command-line interface is reproduced.",
+        "exclusion_evidence": [
+          "tools/compatibility/evidence/2026-12-08-e2-01-zzt-startup-adapter-boundary.md"
+        ]
       },
       {
         "id": "E2-03-ROUTINE-GAME-ADDSTAT",
@@ -10844,12 +10915,51 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:44",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:327"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_world_create",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_context_init/zoo_editor_stat_settings_init"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WCDIR.PAS::WorldCreate",
+          "tools/pascal-compat/compare-world-create-editor-defaults.js",
+          "tools/pascal-compat/verify.ps1::WorldCreateEditorDefaultsOnly",
+          "tools/runtime-compat/world_reload.c::run_world_create_editor_defaults_check",
+          "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/WCDIR.OUT",
+              "bytes": 599,
+              "sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13"
+            }
+          ],
+          "git_blob_sha": "194076fc4c5469f2de73e9a0c455ca3af2d67a2f",
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 272,
+          "fields_total": 272,
+          "direct_pascal_sessions": 2,
+          "direct_pascal_sessions_passed": 2,
+          "runtime_suite_exit_code": 0,
+          "production_capture": {
+            "path": "build/runtime-compatibility/world_reload.wasm",
+            "bytes": 14311,
+            "sha256": "2276E838524A828F2036BE02F581EFDC01CE38B79AF78A4D1A9AEF44D63618E7"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+          "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json",
+          "acceptance_closure": false,
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": 0
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Partial: direct Pascal/production evidence matches both remembered-direction resets and all 270 editor-stat fields for the WorldCreate route. Other WorldCreate state fields, transitions, and callers remain unverified.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path; other world-create initialization fields and transitions partial",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-WORLDLOAD",
@@ -14700,12 +14810,51 @@
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:39",
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1966"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_world_create",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_context_init/zoo_editor_stat_settings_init"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WCDIR.PAS::WorldCreate calls InitEditorStatSettings",
+          "tools/pascal-compat/compare-world-create-editor-defaults.js",
+          "tools/pascal-compat/verify.ps1::WorldCreateEditorDefaultsOnly",
+          "tools/runtime-compat/world_reload.c::run_world_create_editor_defaults_check",
+          "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/WCDIR.OUT",
+              "bytes": 599,
+              "sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13"
+            }
+          ],
+          "git_blob_sha": "194076fc4c5469f2de73e9a0c455ca3af2d67a2f",
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 272,
+          "fields_total": 272,
+          "direct_pascal_sessions": 2,
+          "direct_pascal_sessions_passed": 2,
+          "runtime_suite_exit_code": 0,
+          "production_capture": {
+            "path": "build/runtime-compatibility/world_reload.wasm",
+            "bytes": 14311,
+            "sha256": "2276E838524A828F2036BE02F581EFDC01CE38B79AF78A4D1A9AEF44D63618E7"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+          "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json",
+          "acceptance_closure": false,
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": 0
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Passed for the complete routine write set on the captured WorldCreate call path: PlayerDirX/Y and all five settings for element IDs 0 through MAX_ELEMENT match the direct Pascal output (272/272 values). This does not close the broader element callback inventory.",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-INITELEMENTDEFS",
@@ -35560,9 +35709,48 @@
         "routine": "InitEditorStatSettings",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1973",
         "source_text": "for i := 0 to MAX_ELEMENT do",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/WCDIR.PAS::WorldCreate calls InitEditorStatSettings",
+          "tools/pascal-compat/compare-world-create-editor-defaults.js",
+          "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json"
+        ],
+        "verification_result": "Direct Pascal output and production differential cover all 54 inclusive loop iterations (element IDs 0..MAX_ELEMENT), five fields per iteration, and the loop exit; 270/270 setting fields match. Other element callback branches remain open.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_stat_settings_init"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/WCDIR.OUT",
+              "bytes": 599,
+              "sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13"
+            }
+          ],
+          "git_blob_sha": "194076fc4c5469f2de73e9a0c455ca3af2d67a2f",
+          "comparison_class": "D+DP",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 272,
+          "fields_total": 272,
+          "direct_pascal_sessions": 2,
+          "direct_pascal_sessions_passed": 2,
+          "runtime_suite_exit_code": 0,
+          "production_capture": {
+            "path": "build/runtime-compatibility/world_reload.wasm",
+            "bytes": 14311,
+            "sha256": "2276E838524A828F2036BE02F581EFDC01CE38B79AF78A4D1A9AEF44D63618E7"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+          "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json",
+          "acceptance_closure": false,
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": 0
+        },
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-05-BR-OOP-0019",
@@ -62369,6 +62557,22 @@
     "evidence": "tools/compatibility/evidence/2026-12-08-e2-02-forward-nonnil-alias.md"
   },
   "source_inventory_mapping_correction": {
+    "revision": "engine-2.0-initial-freeze-correction-8",
+    "previous_revision": "engine-2.0-initial-freeze-correction-7",
+    "date": "2026-12-09",
+    "reason": "Existing WorldCreate and InitEditorStatSettings routine rows plus the existing InitEditorStatSettings loop branch are mapped to direct Pascal/production evidence. No acceptance case or ID was added, removed, or redefined; the frozen acceptance count remains 58.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-WORLDCREATE",
+      "E2-04-ROUTINE-ELEMENTS-INITEDITORSTATSETTINGS"
+    ],
+    "branch_site_ids_mapped": [
+      "E2-04-BR-ELEMENTS-1973"
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json"
+  },
+  "source_inventory_mapping_correction_2": {
     "revision": "engine-2.0-initial-freeze-correction-7",
     "previous_revision": "engine-2.0-initial-freeze-correction-6",
     "date": "2026-12-08",
