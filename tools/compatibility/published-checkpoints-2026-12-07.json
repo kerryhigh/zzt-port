@@ -425,6 +425,15 @@
       "remote_parent": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
       "subject": "docs(E2-05): record cycle integer boundary evidence",
       "verification": "Connected @GitHub integration verified this evidence/checklist/progress checkpoint at remote commit 86ef1af63e2c8ad290873cbe4c6333d88a61b4bf, exact tree 4fbed3fae8fde0562f1bb56a0757e474e7fe2cac and mapped parent f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; main advanced without force and the progress, evidence, frozen branch row, and verification records are readable."
+    },
+    {
+      "local": "a5e501aba3b17140869adf3c9d7947d1d6bd01d0",
+      "remote": "997287c8030f660922ce9cb240636d13f4a897e8",
+      "tree": "4300e53e8585b32b15c76a0ca22ce80b71861324",
+      "local_parent": "5f94d4f0d7c598f265668e6d6ea4006305f43cbc",
+      "remote_parent": "5e1a32892fa94165ae3178733cb5de4c17b1712d",
+      "subject": "docs(E2-05): clarify sign-prefixed cycle parsing",
+      "verification": "Connected @GitHub integration verified all changed blob SHAs, exact local tree and mapped parent, non-force main update, commit metadata, and the updated evidence file readback."
     }
   ]
 }
