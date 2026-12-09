@@ -35865,9 +35865,47 @@
         "routine": "InitElementDefs",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1522",
         "source_text": "for i := 0 to MAX_ELEMENT do",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/ELDEFPRB.PAS::WorldCreate -> InitElementDefs and all 54 element rows",
+          "tools/pascal-compat/compare-element-defs.js",
+          "tools/compatibility/evidence/2026-12-09-e2-04-element-definitions-loop.md"
+        ],
+        "verification_result": "Direct compiled Pascal output and production table differential cover the inclusive 0..MAX_ELEMENT loop (54 rows) and its exit; 1,134/1,134 comparable scalar and string fields match. The sole excluded difference is the documented Player draw callback adapter.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_element_defs.inc::54-row element definition table"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/ELDEFPRB.OUT",
+              "bytes": 3947,
+              "sha256": "F3FECD8E2C746C4DF5360F54C5D5ADF7ABD927716FBF834BEDEA35BE98D5F5F4"
+            }
+          ],
+          "git_blob_sha": "5cbdc7c249ddd977bf214d0a611a522169a7ee87",
+          "comparison_class": "D+DP",
+          "cases_matched": 54,
+          "cases_total": 54,
+          "fields_matched": 1134,
+          "fields_total": 1134,
+          "direct_pascal_sessions": 1,
+          "direct_pascal_sessions_passed": 1,
+          "direct_differential_comparisons": 1,
+          "direct_differential_comparisons_passed": 1,
+          "production_capture": {
+            "path": "third_party/libzoo/src/libzoo/zoo_element_defs.inc",
+            "bytes": 49997,
+            "sha256": "D953F9FCB5A335A87CC83CDEC0E096DA2624B33447019372BE6E7DE568E88ACC"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-definitions-loop.md",
+          "acceptance_closure": false,
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": 0
+        },
+        "scope_status": "direct_loop_coverage_verified; E2-04-AC001 remains partial",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-definitions-loop.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1973",
