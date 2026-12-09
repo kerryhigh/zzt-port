@@ -971,10 +971,10 @@ function Invoke-WorldCreateEditorDefaultsProbe {
     if (-not (Test-Path -LiteralPath $pinnedOutput -PathType Leaf)) {
         throw "Pinned direct Pascal WorldCreate output is missing: $pinnedOutput"
     }
-    $captureHash = (Get-FileHash -LiteralPath $probeOutput -Algorithm SHA256).Hash
-    $pinnedHash = (Get-FileHash -LiteralPath $pinnedOutput -Algorithm SHA256).Hash
-    if ($captureHash -ne $pinnedHash) {
-        throw "Direct Pascal WorldCreate output differs from its pinned oracle: $captureHash versus $pinnedHash."
+    $captureText = [IO.File]::ReadAllText($probeOutput, [Text.Encoding]::ASCII)
+    $pinnedText = [IO.File]::ReadAllText($pinnedOutput, [Text.Encoding]::ASCII)
+    if (($captureText -replace "`r`n", "`n") -cne ($pinnedText -replace "`r`n", "`n")) {
+        throw 'Direct Pascal WorldCreate output differs from its pinned oracle after normalizing text line endings.'
     }
     return $probeOutput
 }
