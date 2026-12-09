@@ -150,6 +150,31 @@ def main() -> int:
             or any(not (ROOT / path).is_file() for path in evidence)
         ):
             video_adapter_errors.append(row.get("id", row.get("symbol", "unknown")))
+    startup_adapter_ids = {
+        "E2-01-ROUTINE-ZZT-GAMECONFIGURE",
+        "E2-01-ROUTINE-ZZT-PARSEARGUMENTS",
+    }
+    startup_adapter_rows = [
+        row for row in inventory_rows if row.get("id") in startup_adapter_ids
+    ]
+    startup_adapter_errors = []
+    if {row.get("id") for row in startup_adapter_rows} != startup_adapter_ids:
+        startup_adapter_errors.append("expected the two frozen ZZT startup routine records")
+    for row in startup_adapter_rows:
+        row_id = row.get("id", row.get("symbol", "unknown"))
+        evidence = row.get("exclusion_evidence", [])
+        if (
+            row.get("scope_status") != "excluded_platform_startup_adapter"
+            or row.get("evidence_class") != "S"
+            or row.get("verification_result") != "scope_excluded_source_review_only"
+            or not row.get("exclusion_reason")
+            or not evidence
+            or any(not (ROOT / path).is_file() for path in evidence)
+            or row.get("production_implementation")
+            or row.get("test_fixture")
+            or row.get("oracle_output") is not None
+        ):
+            startup_adapter_errors.append(row_id)
     input_rows = [
         row for row in inventory_rows
         if row.get("id", "").startswith(("E2-07-ROUTINE-INPUT-", "E2-07-ROUTINE-KEYS-"))
@@ -238,8 +263,8 @@ def main() -> int:
     report = {
         "audit": "reconstructed_pascal_routine_inventory",
         "result": "passed"
-        if not missing and not stale and not video_adapter_errors and not input_scope_errors
-        and not callback_mapping_errors
+        if not missing and not stale and not video_adapter_errors and not startup_adapter_errors
+        and not input_scope_errors and not callback_mapping_errors
         else "failed",
         "inventory_revision": inventory.get("inventory_revision"),
         "source_units": len(SOURCE_UNITS),
@@ -256,6 +281,9 @@ def main() -> int:
         "explicit_video_presentation_adapter_exclusions": len(video_adapter_rows)
         - len(video_adapter_errors),
         "video_presentation_adapter_exclusion_errors": video_adapter_errors,
+        "explicit_platform_startup_adapter_exclusions": len(startup_adapter_rows)
+        - len(startup_adapter_errors),
+        "startup_adapter_exclusion_errors": startup_adapter_errors,
         "explicit_platform_input_adapter_exclusions": len(input_adapter_rows)
         - len(input_scope_errors),
         "captured_shared_input_update_boundaries": len(input_boundary_rows)

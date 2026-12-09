@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-6",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-7",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -9966,8 +9966,13 @@
         "test_fixture": [],
         "oracle_output": null,
         "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+      "verification_result": "scope_excluded_source_review_only",
+      "scope_status": "excluded_platform_startup_adapter",
+      "evidence_class": "S",
+      "exclusion_reason": "GameConfigure reads the DOS zzt.cfg startup preferences, initializes host input/video devices, presents the original configuration screen, and selects the initial world/editor availability before shared gameplay starts. The world selection is supplied by a frontend to zoo_world_load; editor mutations remain in shared zoo_editor_* APIs. Config-screen presentation, host device setup, registration text, and startup policy are platform frontend responsibilities, not shared engine state. This classification does not claim zzt.cfg or the DOS configuration screen is behaviorally reproduced.",
+      "exclusion_evidence": [
+        "tools/compatibility/evidence/2026-12-08-e2-01-zzt-startup-adapter-boundary.md"
+      ]
       },
       {
         "id": "E2-01-ROUTINE-ZZT-PARSEARGUMENTS",
@@ -9981,8 +9986,13 @@
         "test_fixture": [],
         "oracle_output": null,
         "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+      "verification_result": "scope_excluded_source_review_only",
+      "scope_status": "excluded_platform_startup_adapter",
+      "evidence_class": "S",
+      "exclusion_reason": "ParseArguments reads OS process arguments, strips a final four-character extension from the chosen startup filename, and selects DOS clock/configuration options (/T and /R). Host argument parsing, filesystem naming, startup file choice, clock-source selection, and resetting device configuration are frontend/environment adapters. The shared engine receives an opened world and logical-clock inputs; this source-scope decision does not claim the DOS command-line interface is reproduced.",
+      "exclusion_evidence": [
+        "tools/compatibility/evidence/2026-12-08-e2-01-zzt-startup-adapter-boundary.md"
+      ]
       },
       {
         "id": "E2-03-ROUTINE-GAME-ADDSTAT",
@@ -62357,5 +62367,17 @@
     "case_count_before": 57,
     "case_count_after": 58,
     "evidence": "tools/compatibility/evidence/2026-12-08-e2-02-forward-nonnil-alias.md"
+  },
+  "source_inventory_mapping_correction": {
+    "revision": "engine-2.0-initial-freeze-correction-7",
+    "previous_revision": "engine-2.0-initial-freeze-correction-6",
+    "date": "2026-12-08",
+    "reason": "Source review explicitly classifies the two frozen ZZT.PAS program-startup routines as platform startup/configuration adapters, with reasons and S-only evidence. No acceptance requirement or acceptance case ID was added, removed, or changed; the mandatory acceptance-case count remains 58.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-01-ROUTINE-ZZT-GAMECONFIGURE",
+      "E2-01-ROUTINE-ZZT-PARSEARGUMENTS"
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-08-e2-01-zzt-startup-adapter-boundary.md"
   }
 }

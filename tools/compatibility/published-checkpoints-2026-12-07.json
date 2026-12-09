@@ -686,6 +686,15 @@
       "remote_parent": "d3ebd2cd15133ed79665d60979c419bf15e5cc70",
       "subject": "test(E2-02): verify ZZT file prefixes 20992-21503",
       "verification": "Connected GitHub integration verified all four changed blob SHAs, the exact tree and mapped parent, advanced main without force, and read back the generated progress report."
+    },
+    {
+      "local": "db963d23f188e72c0f69cde9e841c9d20052b5e2",
+      "remote": "9fa18284d4a24792b2dd635e5bcff59dd5ec25a6",
+      "tree": "0f11f92e4e78175fdc6761d4a46bcab07234579d",
+      "local_parent": "893b82941970562e8e2963f121993f92de0fc85c",
+      "remote_parent": "618b327a64f999697486b2d416b3c7afc947c4dc",
+      "subject": "docs(github): map E2-02 prefix shard 42 checkpoint",
+      "verification": "Connected GitHub integration verified the exact source tree and mapped parent, advanced main without force, and read back the generated progress report."
     }
   ]
 }
