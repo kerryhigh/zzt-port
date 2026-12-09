@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-const expectedCaseCount = 19;
+const expectedCaseCount = 21;
 const stateFieldsPerCase = 27;
 const rowFields = stateFieldsPerCase + 1;
 if (rows.length !== expectedCaseCount) {
@@ -55,7 +55,7 @@ if (rows.length !== expectedCaseCount) {
         throw new Error(`OOP flow case ${caseIndex + 1} exceeded or failed to reach Pascal's bounded self-label loop state: DataPos ${fields[2]}, P2 ${fields[6]}, Score ${fields[19]}`);
       }
     }
-    if (caseIndex + 1 >= 16 && (fields[1] !== 3 || fields[2] !== -1 || fields[6] !== 0)) {
+    if (caseIndex + 1 >= 16 && caseIndex + 1 <= 19 && (fields[1] !== 3 || fields[2] !== -1 || fields[6] !== 0)) {
       throw new Error(`OOP flow case ${caseIndex + 1} failed the nonpositive #CYCLE state contract: Cycle ${fields[1]}, DataPos ${fields[2]}, P2 ${fields[6]}`);
     }
     if (caseIndex + 1 === 18 && fields[19] !== 0) {
@@ -64,9 +64,17 @@ if (rows.length !== expectedCaseCount) {
     if (caseIndex + 1 === 19 && fields[19] !== 0) {
       throw new Error(`OOP flow case 19 changed Score after the same-line #GIVE SCORE 8 suffix following #CYCLE -5: Score ${fields[19]}`);
     }
+
+    const positiveSuffixExpectations = {
+      20: { cycle: 5, score: 0 },
+      21: { cycle: 1, score: 0 }
+    }[caseIndex + 1];
+    if (positiveSuffixExpectations && (fields[1] !== positiveSuffixExpectations.cycle || fields[2] !== -1 || fields[6] !== 0 || fields[19] !== positiveSuffixExpectations.score)) {
+      throw new Error('OOP flow case ' + (caseIndex + 1) + ' failed the positive #CYCLE same-line suffix contract: Cycle ' + fields[1] + ', DataPos ' + fields[2] + ', P2 ' + fields[6] + ', Score ' + fields[19]);
+    }
   }
 
-  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, and zero/negative #CYCLE paths with consumed same-line #GIVE suffixes match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
+  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, and positive/nonpositive #CYCLE paths with consumed same-line #GIVE suffixes match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
