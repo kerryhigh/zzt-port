@@ -101,7 +101,8 @@ $clangArgs = @(
     '-Wl,--export=zero_speed_schedule_output_ptr', '-Wl,--export=run_game_schedule_checks',
     '-Wl,--export=game_schedule_output_ptr', '-Wl,--export=run_frame_scheduler_checks',
     '-Wl,--export=frame_scheduler_output_ptr', '-Wl,--export=run_frame_gameplay_checks',
-    '-Wl,--export=frame_gameplay_output_ptr', '-Wl,--export=run_game_start_enter_checks', '-Wl,--export-memory', '-Wl,--gc-sections',
+    '-Wl,--export=frame_gameplay_output_ptr', '-Wl,--export=run_game_start_enter_checks',
+    '-Wl,--export=board_enter_output_ptr', '-Wl,--export=board_enter_message_ptr', '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
     $source, '-o', $wasm
 )

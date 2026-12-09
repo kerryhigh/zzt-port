@@ -2110,10 +2110,22 @@
       "fresh_capture_runs_per_probe": 2,
       "fresh_probe_outputs_repeated_byte_identically": true,
       "direct_pascal_outputs": {
-        "WCDIR.OUT": {"bytes": 599, "sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13"},
-        "WCFORCE.OUT": {"bytes": 3, "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"},
-        "WCMFLAGS.OUT": {"bytes": 13, "sha256": "3B4AF406766F1EC915FFAA3B292913958A899A1A23BD4EDBD71A1C42E0668124"},
-        "WCSSTR.OUT": {"bytes": 684, "sha256": "B2D87C7CF44BBCE5F8E12100822F27E8B4404F7514064FD5838E973924C5D882"}
+        "WCDIR.OUT": {
+          "bytes": 599,
+          "sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13"
+        },
+        "WCFORCE.OUT": {
+          "bytes": 3,
+          "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+        },
+        "WCMFLAGS.OUT": {
+          "bytes": 13,
+          "sha256": "3B4AF406766F1EC915FFAA3B292913958A899A1A23BD4EDBD71A1C42E0668124"
+        },
+        "WCSSTR.OUT": {
+          "bytes": 684,
+          "sha256": "B2D87C7CF44BBCE5F8E12100822F27E8B4404F7514064FD5838E973924C5D882"
+        }
       },
       "direct_differential_comparisons": 4,
       "direct_differential_comparisons_passed": 4,
@@ -2137,7 +2149,9 @@
       "runtime_suite_runs_passed": 1,
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
-      "runtime_suite_exit_codes": [0],
+      "runtime_suite_exit_codes": [
+        0
+      ],
       "toolchain": {
         "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
         "dosbox_x_file_version": "2022.09.0",
@@ -2162,6 +2176,115 @@
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
       "blocker_closure_credit": false
+    },
+    {
+      "schema": "zzt-engine-2.0-focused-differential-v1",
+      "id": "2026-12-09-e2-03-board-enter-dark-hint-differential",
+      "date": "2026-12-09",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-BOARDENTER"
+      ],
+      "routine": "GAME.PAS BoardEnter dark-room hint, one-time flag, message stat, and repeat entry",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_current_source_board_enter_light_first_dark_and_repeated_dark_routes",
+      "acceptance_case_status": "partial",
+      "source_revision": "c26915aa56e34f05a076654a21837547516019ef",
+      "source_tree_sha": "3ce6121096445f7ea9520a29f629b702dabe9e6a",
+      "source_parent": "12da11858dad65f6f8f803f09734295cd8b561cb",
+      "published_source_commit": "6bd082c5b05c663403274de6bb20b6adbe19af96",
+      "published_tree_sha": "3ce6121096445f7ea9520a29f629b702dabe9e6a",
+      "published_parent": "8821776cc21e6f7c6e7b7aae9f638f65b5f1923f",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": "The connected GitHub integration verified this production-source checkpoint before this focused probe; the tree and BoardEnter production routine were unchanged by the test-only harness additions.",
+      "direct_pascal_sessions": 3,
+      "direct_pascal_sessions_passed": 3,
+      "probe_compile_sessions": 1,
+      "fresh_capture_runs_per_probe": 2,
+      "fresh_probe_outputs": 1,
+      "fresh_probe_outputs_repeated_byte_identically": true,
+      "current_raw_output_bytes": 317,
+      "current_raw_output_sha256": "C902A3131074D817739A8D81E9ABC60FEE5ECA9B700F5977A5C0DB441186A5A1",
+      "pinned_oracle_output_file": "tools/pascal-compat/oracle-outputs/BOARDIN.OUT",
+      "pinned_oracle_output_git_blob_sha": "0106bb17c0760851cc93e7b33b083f896fef91de",
+      "pinned_oracle_output_bytes": 317,
+      "pinned_oracle_output_sha256": "C902A3131074D817739A8D81E9ABC60FEE5ECA9B700F5977A5C0DB441186A5A1",
+      "current_output_byte_identical_to_existing_direct_capture": true,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "routes_matched": "3/3",
+      "fields_matched": 28,
+      "fields_total": 28,
+      "message_bytes_matched": 82,
+      "message_bytes_total": 82,
+      "comparison_results": {
+        "light_entry": "6/6 fields",
+        "first_dark_entry": "11/11 fields plus 41/41 message bytes",
+        "repeated_dark_entry": "11/11 fields plus 41/41 retained message bytes"
+      },
+      "production_capture_module": "build/runtime-compatibility/tick_exit.wasm (ignored generated artifact)",
+      "production_capture_module_bytes": 24548,
+      "production_capture_module_sha256": "124E438E9EB01DBC312D3FEAE52E57C1AF649364F1114342CE4D0C1F0775B1DC",
+      "production_runtime_suite_runs": 1,
+      "production_runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "third_party/libzoo/src/libzoo/zoo_game.c": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+        "tools/pascal-compat/BOARDIN.PAS": "907F31A6410C2052C5E69940C681A324653F40E5D3B85016BBF9CD2815F975D0",
+        "tools/pascal-compat/compare-board-enter.js": "70D0652FEA6F21D9DDB881AFB9B8A902ED52D65266A9DD0FB5E88DA33C8E3FB0",
+        "tools/runtime-compat/tick_exit.c": "7EA4D90224C890A692F37A7FF5965732DCDD19595E20DF5B5EA3E04F16DFE5FA",
+        "tools/runtime-compat/verify.ps1": "50388D1FD407F77BCFC88512645AE7210638931D4BFB223A3684BE19C602D9B5",
+        "tools/pascal-compat/verify.ps1": "C64A930BDE4BE5E090A72EEC96B3C0B2E77339D671ED065860C24603A193002A"
+      },
+      "production_function": {
+        "symbol": "zoo_board_enter",
+        "bytes": 462,
+        "sha256": "B811336EB1D325BB19134FF3D008974C691FAD978EABA1609EF97891E90B4C78"
+      },
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardEnterOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+        "node tools/pascal-compat/compare-board-enter.js build/pascal-compat-board-enter/BOARDIN.OUT build/runtime-compatibility/tick_exit.wasm",
+        "tools/runtime-compat/verify.ps1 (invoked by the focused Pascal command)"
+      ],
+      "interventions": [
+        "The compiled reconstructed Pascal engine source and BoardEnter routine were unchanged. BOARDIN.PAS sets controlled inputs/state and replaces only VideoWriteText with QuietWrite to avoid DOS presentation output.",
+        "Production executes the actual shared zoo_board_enter, zoo_display_message, and stat mutation routines; the WASM test harness captures fields after calls. Sidebar drawing, video writes, sound, and unrelated services use the existing test stubs.",
+        "The compile session and each Pascal run use DOSBox-X; the two fresh probe outputs are byte-identical and match the checked-in capture."
+      ],
+      "development_attempts": [
+        "An initial freestanding WASM link attempt failed because the new test observer called unavailable libc strlen. The observer was changed to a bounded message scan; the final full runtime build and suite exited 0. This was a harness build failure, not a Pascal/production behavioral mismatch."
+      ],
+      "existing_integrated_reference": {
+        "fixture": "E2-10-F05",
+        "evidence": "tools/compatibility/evidence/2026-11-25-e2-10-board-neighbor-passages.md",
+        "current_integrated_replay_rerun": false,
+        "new_integrated_fixture_credit": 0
+      },
+      "detail": "D: one compile session and two fresh direct Pascal run sessions; the two 317-byte BOARDIN.OUT captures are byte-identical. DP: current production matches 3/3 light/first-dark/repeated-dark routes, 28/28 captured fields, and 82/82 message bytes. P: the complete runtime compatibility suite passed 1/1 with exit 0. S: BoardEnter maps to shared zoo_board_enter; presentation is stubbed. No acceptance case, integrated fixture, E2-11 clean-suite, or blocker closure credit.",
+      "new_acceptance_cases": 0,
+      "new_unique_routes": 0,
+      "acceptance_closure_credit": false,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-enter-dark-hint-differential.md",
+      "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-enter-dark-hint-differential.json",
+      "differential_comparisons_passed": 1,
+      "comparison_routes_matched": 3,
+      "comparison_routes_total": 3
     }
   ]
 }

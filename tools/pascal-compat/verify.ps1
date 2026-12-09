@@ -80,6 +80,7 @@ param(
     [switch]$StatRemoveOnly,
     [switch]$StatMoveOnly,
     [switch]$StatBoardChangeOnly,
+    [switch]$BoardEnterOnly,
     [switch]$BoardEdgeOnly,
     [switch]$BoardPrepareOnly,
     [switch]$BoardZeroAliasOnly,
@@ -263,6 +264,7 @@ $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($ElementDefinitionsOnly) { 'pascal-compat-element-definitions' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
+if ($BoardEnterOnly) { $stageName = 'pascal-compat-board-enter' }
 if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
 if ($OopScriptEntryPushOnly) { $stageName = 'pascal-compat-oop-script-entry-push' }
 if ($DrawSurroundingsPhaseTwoOnly) { $stageName = 'pascal-compat-draw-phase2-breakable' }
@@ -4437,6 +4439,69 @@ if ($SoundParseOnly) {
         Pop-Location
     }
     Write-Host 'Focused SoundParse direct Pascal and D/DP comparison passed.'
+    return
+}
+
+if ($BoardEnterOnly) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BOARDIN.PAS') -Destination (Join-Path $stageRoot 'BOARDIN.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine and focused BoardEnter probe.'
+    Invoke-DosboxSession 'BOARDIN-COMPILE' @(
+        'TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG',
+        'TPC.EXE /B /EBIN /UBIN BOARDIN.PAS > BOARDIN.LOG'
+    ) '5000'
+    foreach ($logName in @('ENGINE.LOG', 'BOARDIN.LOG')) {
+        $logPath = Join-Path $stageRoot $logName
+        if (-not (Test-Path -LiteralPath $logPath -PathType Leaf)) {
+            throw "Focused BoardEnter compile did not write $logName."
+        }
+        if ([IO.File]::ReadAllText($logPath) -match 'Error\s+\d+:') {
+            throw "Turbo Pascal reported a compile error. See $logPath."
+        }
+    }
+
+    $boardEnterOutput = Join-Path $stageRoot 'BOARDIN.OUT'
+    $captures = [Collections.Generic.List[byte[]]]::new()
+    foreach ($runName in @('BOARDIN-RUN-A', 'BOARDIN-RUN-B')) {
+        if (Test-Path -LiteralPath $boardEnterOutput -PathType Leaf) {
+            Remove-Item -LiteralPath $boardEnterOutput -Force
+        }
+        Invoke-DosboxSession $runName @('BIN\BOARDIN.EXE') '5000'
+        if (-not (Test-Path -LiteralPath $boardEnterOutput -PathType Leaf)) {
+            throw "Direct Pascal BoardEnter probe did not write BOARDIN.OUT in $runName."
+        }
+        $captures.Add([IO.File]::ReadAllBytes($boardEnterOutput))
+    }
+    if ([Convert]::ToBase64String($captures[0]) -cne [Convert]::ToBase64String($captures[1])) {
+        throw 'Direct Pascal BoardEnter output differs across two fresh DOSBox-X sessions.'
+    }
+
+    $pinnedBoardEnter = Join-Path $PSScriptRoot 'oracle-outputs\BOARDIN.OUT'
+    if (-not (Test-Path -LiteralPath $pinnedBoardEnter -PathType Leaf)) {
+        throw "Pinned direct-Pascal BoardEnter output is missing: $pinnedBoardEnter"
+    }
+    $expectedBoardEnter = [IO.File]::ReadAllLines($pinnedBoardEnter)
+    $actualBoardEnter = [IO.File]::ReadAllLines($boardEnterOutput)
+    if ($actualBoardEnter.Count -ne $expectedBoardEnter.Count) {
+        throw "Direct Pascal BoardEnter output has $($actualBoardEnter.Count) rows; expected $($expectedBoardEnter.Count)."
+    }
+    for ($i = 0; $i -lt $expectedBoardEnter.Count; $i++) {
+        if ($actualBoardEnter[$i] -cne $expectedBoardEnter[$i]) {
+            throw "Direct Pascal BoardEnter row $($i + 1) differs from its pinned capture."
+        }
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-board-enter.js' `
+            $boardEnterOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\tick_exit.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BoardEnter differential failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Focused BoardEnter direct Pascal, repeatability, and production comparisons passed.'
     return
 }
 
@@ -9824,8 +9889,8 @@ $expectedOutputs = [ordered]@{
     )
     'BOARDIN.OUT' = @(
         'light start 12 19 time 0 hint 1 stats 0 message-length 0',
-        'dark-first start 13 17 time 0 hint 0 stats 1 timer 22 message Room is dark - you need to light a torch!',
-        'dark-repeat start 20 12 time 0 hint 0 stats 1 timer 22 message-length 41'
+        'dark-first start 13 17 time 0 hint 0 stats 1 stat 0 0 cycle 1 timer 22 cell 2 message Room is dark - you need to light a torch!',
+        'dark-repeat start 20 12 time 0 hint 0 stats 1 stat 0 0 cycle 1 timer 22 cell 2 message Room is dark - you need to light a torch!'
     )
     'BULLETPR.OUT' = @(
         'bullet-move stats 1 bullet 11 10 step 1 0 old 0 112 target 18 14 left 0 112 up 0 112 down 0 112 under 0 112 tick 1 score 0 event -1 sound -1 0',

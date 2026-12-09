@@ -26,6 +26,8 @@ static bool schedule_clock_enabled;
 static int16_t game_schedule_output[117];
 static int16_t frame_scheduler_output[11];
 static int16_t frame_gameplay_output[24];
+static int16_t board_enter_output[33];
+static uint8_t board_enter_message[84];
 
 typedef struct {
     int16_t speed;
@@ -132,6 +134,37 @@ static void test_draw_sidebar(zoo_state *s, uint16_t flags) {
 
 static void test_video_write(zoo_video_driver *drv, int16_t x, int16_t y, uint8_t col, uint8_t chr) {
     (void) drv; (void) x; (void) y; (void) col; (void) chr;
+}
+
+uint32_t board_enter_output_ptr(void) {
+    return (uint32_t) (uintptr_t) board_enter_output;
+}
+
+uint32_t board_enter_message_ptr(void) {
+    return (uint32_t) (uintptr_t) board_enter_message;
+}
+
+static void capture_board_enter(size_t row) {
+    size_t offset = row * 11;
+    size_t message_offset = row > 0 ? (row - 1) * 42 : 0;
+    size_t message_length = 0;
+    while (message_length < ZOO_LEN_MESSAGE && state.board.info.message[message_length] != '\0')
+        message_length++;
+    board_enter_output[offset] = state.board.info.start_player_x;
+    board_enter_output[offset + 1] = state.board.info.start_player_y;
+    board_enter_output[offset + 2] = state.world.info.board_time_sec;
+    board_enter_output[offset + 3] = state.msg_flags.hint_torch ? 1 : 0;
+    board_enter_output[offset + 4] = state.board.stat_count;
+    board_enter_output[offset + 5] = state.board.stat_count > 0 ? state.board.stats[state.board.stat_count].x : 0;
+    board_enter_output[offset + 6] = state.board.stat_count > 0 ? state.board.stats[state.board.stat_count].y : 0;
+    board_enter_output[offset + 7] = state.board.stat_count > 0 ? state.board.stats[state.board.stat_count].cycle : 0;
+    board_enter_output[offset + 8] = state.board.stat_count > 0 ? state.board.stats[state.board.stat_count].p2 : 0;
+    board_enter_output[offset + 9] = state.board.tiles[0][0].element;
+    board_enter_output[offset + 10] = (int16_t) message_length;
+    if (row > 0) {
+        for (size_t i = 0; i < 41; i++)
+            board_enter_message[message_offset + i] = (uint8_t) state.board.info.message[i];
+    }
 }
 
 static bool text_equals(const char *actual, const char *expected, size_t length) {
@@ -476,6 +509,12 @@ uint32_t zero_speed_schedule_output_ptr(void) {
 }
 
 int run_game_start_enter_checks(void) {
+    size_t message_index;
+    for (message_index = 0; message_index < sizeof(board_enter_output) / sizeof(board_enter_output[0]); message_index++)
+        board_enter_output[message_index] = 0;
+    for (message_index = 0; message_index < sizeof(board_enter_message); message_index++)
+        board_enter_message[message_index] = 0;
+
     reset_state();
     state.time_elapsed = 3210;
     state.tick_counter = 321;
@@ -517,6 +556,7 @@ int run_game_start_enter_checks(void) {
     state.board.stats[0].y = 19;
     state.msg_flags.hint_torch = true;
     zoo_board_enter(&state);
+    capture_board_enter(0);
     if (state.world.info.board_time_sec != 0
             || state.board.info.start_player_x != 12 || state.board.info.start_player_y != 19
             || !state.msg_flags.hint_torch || state.board.stat_count != 0
@@ -533,6 +573,7 @@ int run_game_start_enter_checks(void) {
     state.board.tiles[0][0].element = ZOO_E_BOARD_EDGE;
     state.msg_flags.hint_torch = true;
     zoo_board_enter(&state);
+    capture_board_enter(1);
     if (state.world.info.board_time_sec != 0
             || state.board.info.start_player_x != 13 || state.board.info.start_player_y != 17
             || state.msg_flags.hint_torch || state.board.stat_count != 1
@@ -547,6 +588,7 @@ int run_game_start_enter_checks(void) {
     state.board.stats[0].x = 20;
     state.board.stats[0].y = 12;
     zoo_board_enter(&state);
+    capture_board_enter(2);
     if (state.world.info.board_time_sec != 0
             || state.board.info.start_player_x != 20 || state.board.info.start_player_y != 12
             || state.msg_flags.hint_torch || state.board.stat_count != 1

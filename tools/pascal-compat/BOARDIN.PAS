@@ -45,7 +45,9 @@ begin
 	if MessageHintTorchNotShown then hintValue := 1 else hintValue := 0;
 	WriteLn(output, 'dark-first start ', Board.Info.StartPlayerX, ' ', Board.Info.StartPlayerY,
 		' time ', World.Info.BoardTimeSec, ' hint ', hintValue,
-		' stats ', Board.StatCount, ' timer ', Board.Stats[Board.StatCount].P2,
+		' stats ', Board.StatCount, ' stat ', Board.Stats[Board.StatCount].X, ' ', Board.Stats[Board.StatCount].Y,
+		' cycle ', Board.Stats[Board.StatCount].Cycle, ' timer ', Board.Stats[Board.StatCount].P2,
+		' cell ', Ord(Board.Tiles[0][0].Element),
 		' message ', Board.Info.Message);
 	Flush(output);
 
@@ -56,8 +58,9 @@ begin
 	if MessageHintTorchNotShown then hintValue := 1 else hintValue := 0;
 	WriteLn(output, 'dark-repeat start ', Board.Info.StartPlayerX, ' ', Board.Info.StartPlayerY,
 		' time ', World.Info.BoardTimeSec, ' hint ', hintValue,
-		' stats ', Board.StatCount, ' timer ', Board.Stats[Board.StatCount].P2,
-		' message-length ', Length(Board.Info.Message));
+		' stats ', Board.StatCount, ' stat ', Board.Stats[Board.StatCount].X, ' ', Board.Stats[Board.StatCount].Y,
+		' cycle ', Board.Stats[Board.StatCount].Cycle, ' timer ', Board.Stats[Board.StatCount].P2,
+		' cell ', Ord(Board.Tiles[0][0].Element), ' message ', Board.Info.Message);
 	Flush(output);
 
 	Close(output);

@@ -100,6 +100,7 @@ tools/pascal-compat/oracle-outputs/EDBLIM.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBOOR.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDBAPP.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDSTICK.OUT -text -eol whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/BOARDIN.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/OOPBD.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDAPPMX.OUT -text -eol whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/EDAPHIST.OUT -text -eol whitespace=cr-at-eol
