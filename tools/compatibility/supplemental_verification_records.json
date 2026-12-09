@@ -2438,6 +2438,84 @@
       ],
       "oracle_interventions": "The direct probe supplies deterministic parser byte inputs and captures the original Pascal cursor, value, and line-reader outputs. Only the verifier's direct-text-file newline hash comparison was corrected; the OOP.PAS reference source, gameplay/parser semantics, and pinned oracle output were unchanged. Production verification uses the real shared parser routines. No wall clock, RNG, allocator address, or hardware output is compared.",
       "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-09-e2-06-bind-alias-addstat-current-source",
+      "date": "2026-12-09",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC003",
+      "related_acceptance_cases": [
+        "E2-06-AC003",
+        "E2-06-AC004"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-ADDSTAT",
+        "E2-05-ROUTINE-OOP-OOPEXECUTE"
+      ],
+      "routine": "#BIND alias with AddStat allocation reuse under the current shared engine",
+      "evidence_class": "D+DP+P",
+      "result": "passed_current_source_two_fresh_allocation_traces; AC003_and_AC004_remain_partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "943862eb4c8c41939ec7dd10024b685a20e90221",
+      "source_tree_sha": "b147c70d298046db04f0065dd975e1598d9e88eb",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "probe_compile_sessions": 2,
+      "direct_pascal_outputs_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 513,
+      "direct_pascal_raw_output_sha256": "699FB61629BD3B4632707F47D497E00682790846BA740DAE402779EBB904A1C4",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out (the current two captures match this pinned output exactly)",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 344,
+      "fields_total": 344,
+      "fields_matched_per_trace": 172,
+      "fields_total_per_trace": 172,
+      "metrics_are_per_run": false,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-06-bind-alias-addstat-current-source.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Current-source E2-06 #BIND/AddStat allocation-history refresh: two fresh Pascal traces repeated byte-identically; both direct comparisons matched 172/172 fields per trace (344/344 total); runtime suite passed. The follower executes the replacement script after AddStat reuses the aliased block. This is one controlled history; AC003/AC004 and E2-06 remain partial.",
+      "detail": "The trace compares stat count/order/defined fields, logical alias relations, the destination tile, and 27 script bytes through each of four stats. It ignores numeric pointer values and does not vary the allocation/free history beyond the existing controlled setup.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 288917,
+        "sha256": "9E11CCDF1B7FA82F34ADD8C41B4F79EC155190804E4F7BBF5073F42A2D8804C0"
+      },
+      "source_hashes": {
+        "pascal_reference_game_pas_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_reference_oop_pas_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "pascal_probe_sha256": "27463F1CA395F639D8242E51ED0B22BA291EE113292AD33CE027D545A686D33B",
+        "production_zoo_c_sha256": "F0C9386219231DC27ED08A5769D3CED44F9CF8B9FE1E3C235E930C5A9EC55442",
+        "production_oop_source_sha256": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "production_game_source_sha256": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+        "production_comparator_sha256": "FC415DF53762C0CDA8E0A8301531AC1CEF39E0EBFA391AD766C5E9882DD13A00"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindReuseOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0)"
+      ],
+      "oracle_interventions": "The direct probe zeroes seeded TStat records and performs a deterministic New(IoTmpBuf)/GetMem setup before calling actual OopExecute and AddStat. It records alias relationships and exposed bytes, not numeric pointer addresses. Reference Pascal semantics were not modified. Production comparison calls shared zoo_oop_execute/zoo_stat_add. No clock, RNG, or hardware output is compared.",
+      "differential_comparisons_passed": 2
     }
   ]
 }
