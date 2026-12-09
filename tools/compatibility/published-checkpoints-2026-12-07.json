@@ -344,6 +344,24 @@
       "remote_parent": "ab8cdf824193fbaa5be7240b61399a90a55686c3",
       "subject": "test(E2-05): verify OOP termination suffix flow",
       "verification": "Connected GitHub integration verified all changed blob SHAs, exact tree and mapped parent, advanced main without force, fetched the published commit and raw Pascal oracle."
+    },
+    {
+      "local": "4c2f923165637a229036f14dbbcc2cebad68ed01",
+      "remote": "d0db2561c5abb7a62320b9b0a2c6cf253fc0063d",
+      "tree": "5e5d77a2b272d6bf7f326cb933445a39ac4e2624",
+      "local_parent": "b943421d54972a229d94b047f593b0e51f3adc94",
+      "remote_parent": "db84a5348506160286f0b1856f89fd0de901ff9f",
+      "subject": "docs(E2-05): record termination suffix verification",
+      "verification": "Connected GitHub integration verified the exact local tree and mapped parent, fast-forwarded main, and fetched the updated checklist, inventory, progress report, and evidence note."
+    },
+    {
+      "local": "2aac6cfbc464256a5103278bd94c259e3bbca7da",
+      "remote": "503a64094ad94e908842940e6db68120da75313f",
+      "tree": "728e7f61ff64fdfe93fc8f261782d5c2dc5b93bc",
+      "local_parent": "4c2f923165637a229036f14dbbcc2cebad68ed01",
+      "remote_parent": "d0db2561c5abb7a62320b9b0a2c6cf253fc0063d",
+      "subject": "docs(verification): report latest OOP flow run",
+      "verification": "Connected GitHub integration verified the exact local tree and mapped parent, advanced main without force, and fetched the corrected latest focused-run summary."
     }
   ]
 }
