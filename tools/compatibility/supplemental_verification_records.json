@@ -2290,6 +2290,75 @@
         "zoo_game.c::zoo_display_message",
         "zoo_game.c::zoo_display_message_bytes"
       ]
+    },
+    {
+      "id": "2026-12-09-e2-05-oop-zap-restore-current-source",
+      "date": "2026-12-09",
+      "blocker": "E2-05",
+      "acceptance_case": "E2-05-AC002",
+      "source_inventory_rows": [
+        "E2-05-OOP-WORD-ZAP",
+        "E2-05-OOP-WORD-RESTORE"
+      ],
+      "routine": "OopExecute #ZAP/#RESTORE same-object label mutation and cursor checkpoints",
+      "evidence_class": "D+DP+P",
+      "result": "passed_current_source_direct_Pascal_production_differential; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "288556757cc87f9e66d1cd923aca256696fc33a6",
+      "source_tree_sha": "dbda3894f222740696d82883843fae23a2277a9d",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "probe_compile_sessions": 1,
+      "direct_pascal_raw_output_bytes": 346,
+      "direct_pascal_raw_output_sha256": "4E6A0FB2D725625BC896E2B8994929015CE648D9DD74F2948ADAEC285274509F",
+      "direct_pascal_canonical_output_bytes": 344,
+      "direct_pascal_canonical_output_sha256": "A67952C03C9D92EB580AD0773B905A7D5C7836AD146887E25844318064A92FF2",
+      "direct_pascal_canonical_output_matches_pinned": true,
+      "oracle_capture": "build/pascal-compat-oop-zap-restore/OOPZR.OUT (ignored generated raw DOS CRLF output)",
+      "pinned_oracle_output": "tools/compatibility/evidence/2026-12-01-e2-05-oop-zap-restore.out",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 116,
+      "fields_total": 116,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-05-oop-zap-restore-current-source.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Current-source E2-05 AC002 #ZAP/#RESTORE differential: direct Pascal and shared production matched both execution checkpoints and all 116 cursor, stat, length, and script-byte fields; runtime suite passed. No new acceptance case, integrated fixture, clean-suite, or blocker-closure credit.",
+      "detail": "The raw 346-byte DOS CRLF capture normalized to the same pinned 344-byte direct-Pascal output. #ZAP changes the first matching same-object label; #RESTORE restores all matching apostrophe lines. The current production capture is generated and ignored under build/runtime-compatibility; reference gameplay semantics were not instrumented or changed.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_label.wasm (ignored generated artifact)",
+        "bytes": 100055,
+        "sha256": "503778B38126143D5F432ACB74F0B3B196A5786FA787EB7CFA6AA5750CFBA256"
+      },
+      "source_hashes": {
+        "pascal_reference_oop_pas_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "production_oop_source_sha256": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopZapRestoreOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0)"
+      ],
+      "oracle_interventions": "The direct fixture constructs deterministic world/board/stat/script state, uses a no-op VideoWriteText hook, and captures actual OopExecute state after each invocation. The reconstructed OOP.PAS gameplay semantics were not modified. The production comparator builds and calls the real shared interpreter. No wall clock, RNG, allocator address, or hardware output is compared.",
+      "differential_comparisons_passed": 1
     }
   ]
 }
