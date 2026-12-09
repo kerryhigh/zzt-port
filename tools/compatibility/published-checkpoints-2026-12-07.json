@@ -443,6 +443,15 @@
       "remote_parent": "77d10041b419287afd51c7ee6eb92db4fe15d5a0",
       "subject": "test(E2-05): cover locked conditional self-loop",
       "verification": "Connected @GitHub integration verified each changed blob SHA, the exact local tree and mapped parent; main advanced without force and the new oracle/evidence/progress files were read back."
+    },
+    {
+      "local": "dab0981f9dee0b1e761f7ec527efdcac13911585",
+      "remote": "19a478e912e5178aba1a04aecbdd8b1304a60b08",
+      "tree": "8dd3b71edb1de71d720f9c29a376cfbb2f069611",
+      "local_parent": "737f9bc80496918eab610f1787c9b495184fd9b6",
+      "remote_parent": "badb15a20127a6f61007db8aab1e0c56218567b3",
+      "subject": "docs(E2-05): link published locked flow evidence",
+      "verification": "Connected @GitHub integration verified the exact tree, mapped parent, updated branch, generated progress report, source attribution, supplemental record, and evidence readback."
     }
   ]
 }
