@@ -248,6 +248,104 @@ def main() -> None:
                 "game_save_bytes": game_save_bytes,
             }
         )
+    tile_boundary_groups = serialization_manifest.get("boundary_fixtures", [])
+    tile_boundary_files_total = sum(
+        len(group.get("files", [])) for group in tile_boundary_groups
+    )
+    tile_boundary_files_passed = 0
+    tile_boundary_fixture_errors = []
+    tile_boundary_routes_total = 0
+    tile_boundary_routes_passed = 0
+    tile_boundary_details = []
+
+    def decode_tile_byte_coverage(data: bytes, format_name: str) -> tuple[set[int], set[int]]:
+        if format_name == ".BRD":
+            if len(data) < 2 or int.from_bytes(data[:2], "little") != len(data) - 2:
+                raise ValueError("invalid .BRD length word")
+            record = data[2:]
+        elif format_name in (".ZZT", ".SAV"):
+            if len(data) < 514:
+                raise ValueError("truncated world header")
+            length = int.from_bytes(data[512:514], "little")
+            if 514 + length > len(data):
+                raise ValueError("first board record exceeds file length")
+            record = data[514 : 514 + length]
+        else:
+            raise ValueError(f"unsupported tile-boundary format {format_name}")
+        offset = 51
+        cells = 0
+        elements: set[int] = set()
+        colors: set[int] = set()
+        while cells < 1500:
+            if offset + 3 > len(record):
+                raise ValueError(f"truncated tile RLE at cell {cells}")
+            count, element, color = record[offset : offset + 3]
+            if count == 0:
+                raise ValueError(f"zero-length tile RLE at cell {cells}")
+            used = min(count, 1500 - cells)
+            cells += used
+            elements.add(element)
+            colors.add(color)
+            offset += 3
+        return elements, colors
+
+    for group in tile_boundary_groups:
+        if group.get("repeated_outputs_identical") is not True:
+            tile_boundary_fixture_errors.append(f"{group.get('id', 'unknown')}: repeated captures not verified")
+        for fixture in group.get("files", []):
+            relative_path = fixture.get("path")
+            fixture_path = ROOT / relative_path if isinstance(relative_path, str) else None
+            file_valid = fixture_path is not None and fixture_path.is_file()
+            if not file_valid:
+                tile_boundary_fixture_errors.append(f"{relative_path or 'unknown'}: missing fixture")
+            else:
+                fixture_bytes = fixture_path.read_bytes()
+                file_valid = (
+                    len(fixture_bytes) == fixture.get("size_bytes")
+                    and hashlib.sha256(fixture_bytes).hexdigest()
+                    == str(fixture.get("sha256", "")).lower()
+                )
+                if not file_valid:
+                    tile_boundary_fixture_errors.append(f"{relative_path}: size/hash mismatch")
+                else:
+                    try:
+                        elements, colors = decode_tile_byte_coverage(
+                            fixture_bytes, fixture.get("format", "")
+                        )
+                        declared = fixture.get("coverage", {})
+                        element_min = declared.get("element_min", 0)
+                        element_max = declared.get("element_max", -1)
+                        color_min = declared.get("color_min", 0)
+                        color_max = declared.get("color_max", -1)
+                        expected_elements = set(range(element_min, element_max + 1))
+                        expected_colors = set(range(color_min, color_max + 1))
+                        if elements != expected_elements or colors != expected_colors:
+                            file_valid = False
+                            tile_boundary_fixture_errors.append(
+                                f"{relative_path}: decoded coverage does not match manifest"
+                            )
+                    except (TypeError, ValueError) as error:
+                        file_valid = False
+                        tile_boundary_fixture_errors.append(f"{relative_path}: {error}")
+            tile_boundary_files_passed += int(file_valid)
+            routes = fixture.get("production_routes", [])
+            route_passes = 0
+            for route in routes:
+                tile_boundary_routes_total += 1
+                route_passed = (
+                    route.get("exit_code") == 0
+                    and route.get("bytes_matched") is not None
+                    and route.get("bytes_matched") == route.get("bytes_total")
+                )
+                tile_boundary_routes_passed += int(route_passed)
+                route_passes += int(route_passed)
+            coverage = fixture.get("coverage", {})
+            tile_boundary_details.append(
+                f"{fixture.get('format', 'unknown')} Element {coverage.get('element_values_present', 'not recorded')}/"
+                f"{coverage.get('element_max', 'not recorded') - coverage.get('element_min', 0) + 1 if isinstance(coverage.get('element_max'), int) else 'not recorded'}; "
+                f"Color {coverage.get('color_values_present', 'not recorded')}/"
+                f"{coverage.get('color_max', 'not recorded') - coverage.get('color_min', 0) + 1 if isinstance(coverage.get('color_max'), int) else 'not recorded'}"
+            )
     serialization_boundary_matrices = [
         item
         for item in serialization_manifest.get("verified_boundary_subcases", [])
@@ -981,7 +1079,7 @@ def main() -> None:
             latest_focused_run = supplemental_run
 
     serialization_focused_run = serialization_manifest.get("focused_verification", {})
-    if str(serialization_focused_run.get("date", ""))[:10] >= str(latest_focused_run.get("date", ""))[:10]:
+    if str(serialization_focused_run.get("date", ""))[:10] > str(latest_focused_run.get("date", ""))[:10]:
         latest_focused_run = serialization_focused_run
 
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
@@ -1075,6 +1173,8 @@ def main() -> None:
             + (f" separate game-save route {item['game_save_bytes']}/{item['fixture'].get('size_bytes', 'not recorded')} bytes {'pass' if item['comparison_is_complete'] and item['game_save_bytes'] == item['fixture'].get('size_bytes') else 'pending/fail'};" if item['game_save_bytes'] is not None else "")
             for item in checked_in_serialization_fixture_details
         ] if checked_in_serialization_fixture_details else ["  - No checked-in source-produced serialization samples are recorded in a manifest."]),
+        f"- Checked-in tile-byte boundary fixtures: **{tile_boundary_files_passed}/{tile_boundary_files_total}** files passed path, size, SHA-256, and decoded 1,500-cell coverage checks; exact production routes **{tile_boundary_routes_passed}/{tile_boundary_routes_total}**; coverage: {'; '.join(tile_boundary_details) or 'none'}; manifest/file errors: {len(tile_boundary_fixture_errors)}. Supplemental E2-02 evidence only; it does not close an acceptance case.",
+        *([f"  - Tile-boundary fixture verification issue: {error}" for error in tile_boundary_fixture_errors]),
         *([boundary_matrix_summary(item) for item in serialization_boundary_matrices] if serialization_boundary_matrices else []),
         f"- Source-derived expectation cases: **{evidence.get('source_derived_expectations', 'not enumerated')}**; these are separate from compiled-Pascal probes.",
         f"- Production-only regression cases: **{evidence.get('production_only_regressions', 'not enumerated')}**; these remain separate from direct Pascal probes and differentials.",

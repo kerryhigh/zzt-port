@@ -4,7 +4,7 @@
   "last_verified": "2026-12-09",
   "runner": "tools/pascal-compat/verify-synthetic-fixtures.ps1",
   "status": "partial",
-  "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Small synthetic .ZZT, .SAV, and .BRD fixtures from WorldCreate/BoardClose/WorldSave and a synthetic .HI fixture from HighScoresSave are checked in with their probe sources and hashes. The complete serialized-field and boundary fixture matrix remains incomplete. Supplemental .BRD truncation/trailing-data/save-reopen, .SAV fixed-header, and .SAV all-record-boundary/sampled-interior D/DP matrices are recorded below; they do not complete the four-format boundary matrix.",
+  "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Small synthetic .ZZT, .SAV, and .BRD fixtures from WorldCreate/BoardClose/WorldSave and a synthetic .HI fixture from HighScoresSave are checked in with their probe sources and hashes. The complete serialized-field and boundary fixture matrix remains incomplete. Supplemental .BRD truncation/trailing-data/save-reopen, .SAV fixed-header, and .SAV all-record-boundary/sampled-interior D/DP matrices are recorded below; they do not complete the four-format boundary matrix. Supplemental TILEBYTE.BRD/.ZZT/.SAV fixtures now cover the selected serialized TTile.Element and TTile.Color byte domains; the wider four-format field/error matrix remains incomplete.",
   "focused_verification": {
     "date": "2026-12-09",
     "routine": "WorldCreate/BoardClose/WorldSave synthetic format fixtures and production serializer differentials",
@@ -6215,5 +6215,96 @@
     "acceptance_case_closure_credit": false,
     "clean_suite_credit": false,
     "integrated_replay_credit": false
-  }
+  },
+  "boundary_fixtures": [
+    {
+      "id": "E2-02-TILEBYTE-BOUNDARY",
+      "source_probe": "tools/pascal-compat/SYNTHFIX.PAS",
+      "source_operation": "Use BoardClose on 1,500 tile cells. TILEBYTE.BRD spans all 256 byte values in both TTile fields; TILEBYTE.ZZT and TILEBYTE.SAV span defined Element IDs 0..53 and all Color bytes 0..255.",
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-tile-byte-boundaries.md",
+      "evidence_class": "D+DP",
+      "capture_sessions": 2,
+      "repeated_outputs_identical": true,
+      "files": [
+        {
+          "format": ".ZZT",
+          "path": "tools/pascal-compat/oracle-outputs/TILEBYTE.ZZT",
+          "size_bytes": 5186,
+          "sha256": "f8710e1fb8844de9eb9efd63528d56ffb3a67e73eb386f9c8311e293f947336b",
+          "coverage": {
+            "element_min": 0,
+            "element_max": 53,
+            "element_values_present": 54,
+            "color_min": 0,
+            "color_max": 255,
+            "color_values_present": 256
+          },
+          "production_routes": [
+            {
+              "name": "WorldLoad/BoardOpen/BoardClose/WorldSave round-trip",
+              "path": "zoo_world_load -> zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+              "bytes_matched": 5186,
+              "bytes_total": 5186,
+              "exit_code": 0
+            }
+          ]
+        },
+        {
+          "format": ".SAV",
+          "path": "tools/pascal-compat/oracle-outputs/TILEBYTE.SAV",
+          "size_bytes": 5186,
+          "sha256": "6e07eb4b7fda7eff7a1e3e264a50e740524ca85c4948a87150885cc4d01d1308",
+          "coverage": {
+            "element_min": 0,
+            "element_max": 53,
+            "element_values_present": 54,
+            "color_min": 0,
+            "color_max": 255,
+            "color_values_present": 256
+          },
+          "production_routes": [
+            {
+              "name": "WorldLoad/BoardOpen/BoardClose/WorldSave round-trip",
+              "path": "zoo_world_load -> zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+              "bytes_matched": 5186,
+              "bytes_total": 5186,
+              "exit_code": 0
+            },
+            {
+              "name": "WorldSave game-save round-trip",
+              "path": "zoo_world_save",
+              "bytes_matched": 5186,
+              "bytes_total": 5186,
+              "exit_code": 0
+            }
+          ]
+        },
+        {
+          "format": ".BRD",
+          "path": "tools/pascal-compat/oracle-outputs/TILEBYTE.BRD",
+          "size_bytes": 4674,
+          "payload_bytes": 4672,
+          "sha256": "c520b65987dc766b38565672608cb091c364bc9df16eb4e3c10be0e1a45a0e0b",
+          "coverage": {
+            "element_min": 0,
+            "element_max": 255,
+            "element_values_present": 256,
+            "color_min": 0,
+            "color_max": 255,
+            "color_values_present": 256
+          },
+          "production_routes": [
+            {
+              "name": "BoardClose record import/parse/export",
+              "path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+              "bytes_matched": 4672,
+              "bytes_total": 4672,
+              "exit_code": 0,
+              "length_word_validated": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

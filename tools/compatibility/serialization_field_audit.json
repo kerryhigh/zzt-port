@@ -118,9 +118,76 @@
             "bytes_total": 26465,
             "exit_code": 0
           }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/SYNTHFIX.PAS",
+          "source_operation": "Create TILEBYTE.BRD by assigning all 256 byte values across 1,500 cells to both TTile.Element and TTile.Color, then call BoardClose and capture the DOS two-byte length prefix.",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/TILEBYTE.BRD",
+          "oracle_output_size_bytes": 4674,
+          "oracle_output_sha256": "c520b65987dc766b38565672608cb091c364bc9df16eb4e3c10be0e1a45a0e0b",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "coverage": "Element 0..255 (256/256 values); Color 0..255 (256/256 values).",
+          "comparison": {
+            "tool": "tools/serializer-compat/compare-synthetic-fixtures.js",
+            "bytes_matched": 4672,
+            "bytes_total": 4672,
+            "exit_code": 0,
+            "length_word_validated": true
+          },
+          "provenance_evidence": "tools/compatibility/evidence/2026-12-09-e2-02-tile-byte-boundaries.md"
+        },
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/SYNTHFIX.PAS",
+          "source_operation": "Assign defined Element IDs 0..53 and Color bytes 0..255 over all 1,500 cells, then call BoardClose and WorldSave with IsSave=false.",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/TILEBYTE.ZZT",
+          "oracle_output_size_bytes": 5186,
+          "oracle_output_sha256": "f8710e1fb8844de9eb9efd63528d56ffb3a67e73eb386f9c8311e293f947336b",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "coverage": "Element 0..53 (54/54 defined values); Color 0..255 (256/256 values).",
+          "comparison": {
+            "tool": "tools/serializer-compat/compare-synthetic-fixtures.js",
+            "bytes_matched": 5186,
+            "bytes_total": 5186,
+            "exit_code": 0
+          },
+          "provenance_evidence": "tools/compatibility/evidence/2026-12-09-e2-02-tile-byte-boundaries.md"
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/SYNTHFIX.PAS",
+          "source_operation": "Assign defined Element IDs 0..53 and Color bytes 0..255 over all 1,500 cells, then call BoardClose and WorldSave with IsSave=true.",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/TILEBYTE.SAV",
+          "oracle_output_size_bytes": 5186,
+          "oracle_output_sha256": "6e07eb4b7fda7eff7a1e3e264a50e740524ca85c4948a87150885cc4d01d1308",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write; zoo_world_save",
+          "coverage": "Element 0..53 (54/54 defined values); Color 0..255 (256/256 values).",
+          "comparison": {
+            "tool": "tools/serializer-compat/compare-synthetic-fixtures.js",
+            "routes": [
+              {
+                "path": "zoo_world_load -> zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+                "bytes_matched": 5186,
+                "bytes_total": 5186,
+                "exit_code": 0
+              },
+              {
+                "path": "zoo_world_save",
+                "bytes_matched": 5186,
+                "bytes_total": 5186,
+                "exit_code": 0
+              }
+            ],
+            "bytes_matched": 5186,
+            "bytes_total": 5186,
+            "game_save_route_bytes_matched": 5186,
+            "exit_code": 0
+          },
+          "provenance_evidence": "tools/compatibility/evidence/2026-12-09-e2-02-tile-byte-boundaries.md"
         }
       ],
-      "verification_result": "valid_sample_file_bytes_match; per-field_boundary_matrix_pending",
+      "verification_result": "valid_sample_file_bytes_match; selected TTile.Element and TTile.Color byte-boundary matrices pass; broader serialized-field and error matrix pending",
       "nondeterminism_note": null
     },
     {
@@ -181,9 +248,76 @@
             "bytes_total": 26465,
             "exit_code": 0
           }
+        },
+        {
+          "format": ".BRD",
+          "source_probe": "tools/pascal-compat/SYNTHFIX.PAS",
+          "source_operation": "Create TILEBYTE.BRD by assigning all 256 byte values across 1,500 cells to both TTile.Element and TTile.Color, then call BoardClose and capture the DOS two-byte length prefix.",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/TILEBYTE.BRD",
+          "oracle_output_size_bytes": 4674,
+          "oracle_output_sha256": "c520b65987dc766b38565672608cb091c364bc9df16eb4e3c10be0e1a45a0e0b",
+          "production_path": "zoo_editor_brd_import_record -> zoo_editor_brd_parse -> zoo_editor_brd_serialize",
+          "coverage": "Element 0..255 (256/256 values); Color 0..255 (256/256 values).",
+          "comparison": {
+            "tool": "tools/serializer-compat/compare-synthetic-fixtures.js",
+            "bytes_matched": 4672,
+            "bytes_total": 4672,
+            "exit_code": 0,
+            "length_word_validated": true
+          },
+          "provenance_evidence": "tools/compatibility/evidence/2026-12-09-e2-02-tile-byte-boundaries.md"
+        },
+        {
+          "format": ".ZZT",
+          "source_probe": "tools/pascal-compat/SYNTHFIX.PAS",
+          "source_operation": "Assign defined Element IDs 0..53 and Color bytes 0..255 over all 1,500 cells, then call BoardClose and WorldSave with IsSave=false.",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/TILEBYTE.ZZT",
+          "oracle_output_size_bytes": 5186,
+          "oracle_output_sha256": "f8710e1fb8844de9eb9efd63528d56ffb3a67e73eb386f9c8311e293f947336b",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+          "coverage": "Element 0..53 (54/54 defined values); Color 0..255 (256/256 values).",
+          "comparison": {
+            "tool": "tools/serializer-compat/compare-synthetic-fixtures.js",
+            "bytes_matched": 5186,
+            "bytes_total": 5186,
+            "exit_code": 0
+          },
+          "provenance_evidence": "tools/compatibility/evidence/2026-12-09-e2-02-tile-byte-boundaries.md"
+        },
+        {
+          "format": ".SAV",
+          "source_probe": "tools/pascal-compat/SYNTHFIX.PAS",
+          "source_operation": "Assign defined Element IDs 0..53 and Color bytes 0..255 over all 1,500 cells, then call BoardClose and WorldSave with IsSave=true.",
+          "oracle_output": "tools/pascal-compat/oracle-outputs/TILEBYTE.SAV",
+          "oracle_output_size_bytes": 5186,
+          "oracle_output_sha256": "6e07eb4b7fda7eff7a1e3e264a50e740524ca85c4948a87150885cc4d01d1308",
+          "production_path": "zoo_board_open -> zoo_board_close -> zoo_io_world_write; zoo_world_save",
+          "coverage": "Element 0..53 (54/54 defined values); Color 0..255 (256/256 values).",
+          "comparison": {
+            "tool": "tools/serializer-compat/compare-synthetic-fixtures.js",
+            "routes": [
+              {
+                "path": "zoo_world_load -> zoo_board_open -> zoo_board_close -> zoo_io_world_write",
+                "bytes_matched": 5186,
+                "bytes_total": 5186,
+                "exit_code": 0
+              },
+              {
+                "path": "zoo_world_save",
+                "bytes_matched": 5186,
+                "bytes_total": 5186,
+                "exit_code": 0
+              }
+            ],
+            "bytes_matched": 5186,
+            "bytes_total": 5186,
+            "game_save_route_bytes_matched": 5186,
+            "exit_code": 0
+          },
+          "provenance_evidence": "tools/compatibility/evidence/2026-12-09-e2-02-tile-byte-boundaries.md"
         }
       ],
-      "verification_result": "valid_sample_file_bytes_match; per-field_boundary_matrix_pending",
+      "verification_result": "valid_sample_file_bytes_match; selected TTile.Element and TTile.Color byte-boundary matrices pass; broader serialized-field and error matrix pending",
       "nondeterminism_note": null
     },
     {

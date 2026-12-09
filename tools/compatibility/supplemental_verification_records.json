@@ -4183,6 +4183,89 @@
         "verification_node_sha256": "e53d117ef89af7d35e088aa075caed3eb97ac5a240cf05a43ee633ff9e0fca1c"
       },
       "oracle_interventions": "No reference gameplay or serializer semantics were modified. The compiled-Pascal source-produced output is reused by hash; this focused run invoked only the shared production verifier."
+    },
+    {
+      "id": "2026-12-09-e2-02-tile-byte-boundaries",
+      "date": "2026-12-09",
+      "blocker": "E2-02",
+      "acceptance_case": "E2-02-AC002",
+      "routine": "BoardClose serialization of TTile.Element and TTile.Color byte boundaries",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "b57b49286adf4f4ef3a3380b7ae747f781182081",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "oracle_output_files": [
+        {
+          "path": "tools/pascal-compat/oracle-outputs/TILEBYTE.ZZT",
+          "size_bytes": 5186,
+          "sha256": "f8710e1fb8844de9eb9efd63528d56ffb3a67e73eb386f9c8311e293f947336b"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/TILEBYTE.SAV",
+          "size_bytes": 5186,
+          "sha256": "6e07eb4b7fda7eff7a1e3e264a50e740524ca85c4948a87150885cc4d01d1308"
+        },
+        {
+          "path": "tools/pascal-compat/oracle-outputs/TILEBYTE.BRD",
+          "size_bytes": 4674,
+          "sha256": "c520b65987dc766b38565672608cb091c364bc9df16eb4e3c10be0e1a45a0e0b"
+        }
+      ],
+      "direct_differential_comparisons": 8,
+      "direct_differential_comparisons_passed": 8,
+      "comparison_routes_total": 8,
+      "comparison_routes_matched": 8,
+      "cases_total": 8,
+      "cases_matched": 8,
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "runtime_suite_rerun_for_this_record": false,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-tile-byte-boundaries.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-23",
+      "inventory_case_count": 58,
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "source_hashes": {
+        "GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "SYNTHFIX.PAS": "eafcd274966b5fb3c5780e824695793af8fe46c1a00bcc67461962a360d18203",
+        "compare-synthetic-fixtures.js": "c39f60fdd49feefdc3c6945a893d2773ec6ef010a603b5361704d15d56258ee6"
+      },
+      "production_capture": {
+        "path": "build/serializer-compatibility/world_roundtrip.wasm (ignored generated artifact)",
+        "sha256": "36f8010103ec2c98b6f0a8bf9d53cd2006fc414ed853239eabfa2a6f2388d5bc"
+      },
+      "boundary_coverage": {
+        "raw_BRD": {
+          "Element": "256/256 byte values",
+          "Color": "256/256 byte values"
+        },
+        "ZZT": {
+          "Element": "54/54 defined values (0..53)",
+          "Color": "256/256 byte values"
+        },
+        "SAV": {
+          "Element": "54/54 defined values (0..53)",
+          "Color": "256/256 byte values"
+        }
+      },
+      "summary": "Supplemental E2-02 AC002 TTile byte boundaries: two fresh TP 5.5/DOSBox-X captures repeated identically; all 8 Pascal/production routes matched; the production serializer compatibility suite also passed 1/1. Raw .BRD spans every Element and Color byte; .ZZT/.SAV span every defined Element ID and all Color bytes. No acceptance ID, E2-10, clean-suite, or blocker closure.",
+      "detail": "The comparator checked 3,001 decoded tile positions in the raw .BRD and each world/save, validated complete source-file bytes for .ZZT/.SAV and .BRD payload bytes plus length word, and verified paired .ZZT/.SAV differ only at IsSave byte 264. The four boundary routes are accompanied by four baseline synthetic fixture routes from the same run. The complete production serializer compatibility suite then passed with exit code 0; this is not the final clean E2-11 suite. All eight focused comparisons were exact source-fixture serializer differentials.",
+      "differential_comparisons_passed": 8,
+      "production_serializer_suite_runs": 1,
+      "production_serializer_suite_runs_passed": 1,
+      "production_serializer_suite_exit_code": 0,
+      "production_serializer_suite_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/serializer-compat/verify.ps1"
     }
   ]
 }
