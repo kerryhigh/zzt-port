@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-16",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-17",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10184,12 +10184,29 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:43",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:278"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_create",
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDAPPEND.PAS via the original EditorLoop automatic append route",
+          "tools/pascal-compat/compare-editor-append.js",
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_append_board_checks",
+          "tools/runtime-compat/editor-flood-fill-smoke.js",
+          "tools/pascal-compat/verify.ps1 -EditorAppendOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-create-open-routine-mappings.md",
+          "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md (staged probe intervention and close-stub boundary)"
+        ],
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT (67 bytes; SHA-256 18ffb7c9fc73bc827f9249580d38f4437d07d68b0033f16e459346341aa081db)",
+          "tools/pascal-compat/oracle-outputs/EDAPPMX.OUT (142 bytes; SHA-256 38a84d9168a9bd64d5cab20b930011b899d210c74a099c79d35ff37fb96a26ca)",
+          "tools/pascal-compat/oracle-outputs/EDAPPSAV.ZZT (1,154 bytes; SHA-256 7583aed4b8e35c33f8b9ad84525d8be7f3267366d51c6b4ed33e5c021fc1028f)",
+          "tools/pascal-compat/oracle-outputs/EDAPTASV.ZZT (1,154 bytes; SHA-256 5b3900b0a2f1dd1d0b7ce477a3699679ad919e4283462a9309d1ad5578785ffd)",
+          "tools/pascal-compat/oracle-outputs/EDAPHIST.OUT (allocator-history control; D only)"
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Partial current-source mapping. The focused EditorAppendOnly run on source tree df343006 used staged EDITOR.PAS title/exit hooks and a deterministic successful production BoardClose stub for its 28/58 state fields; its full-save comparisons used real save/open routines. It matched 28/28 direct EditorLoop append fields and 58/58 MAX_BOARD before/after fields; two complete 1,154-byte Pascal .ZZT save outputs each matched the shared production serializer byte-for-byte. The runtime suite and serializer suite passed. This verifies selected BoardCreate defaults and one caller route only; all fields, other callers, and allocation-failure routes remain open. See tools/compatibility/evidence/2026-12-09-e2-03-board-create-open-routine-mappings.md.",
+        "scope_status": "shared_engine_mapping_verified_partial; current EditorLoop append path compared; full BoardCreate field, caller, and failure matrix remains partial"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDDAMAGETILE",
@@ -10295,12 +10312,29 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:41",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:216"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_board_read_internal",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BUNML.PAS",
+          "tools/pascal-compat/BUNMA.PAS",
+          "tools/pascal-compat/compare-bind-world-unload-multi.js",
+          "tools/pascal-compat/compare-bind-world-unload-inactive.js",
+          "tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly",
+          "tools/runtime-compat/oop_movement.c::run_oop_bind_world_unload_multi_checks",
+          "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-create-open-routine-mappings.md"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out (186 bytes; SHA-256 66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75)",
+          "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out (117 bytes; SHA-256 773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4)"
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Partial mapping reuses the 2026-12-09 current-source BUNML/BUNMA WorldLoad/WorldUnload recheck. Four fresh Pascal sessions repeated their pinned outputs; production matched 69/69 active-board and 42/42 inactive-board fields, with the runtime suite passing. The production zoo_game_io.c source hash and zoo_board_open function-body hash still match that tested revision. The controlled load/switch alias histories do not exhaust malformed or truncated records, allocator histories, external-board inputs, or caller/error routes. See tools/compatibility/evidence/2026-12-09-e2-03-board-create-open-routine-mappings.md.",
+        "scope_status": "shared_engine_mapping_verified_partial; current two-board load/switch paths compared; malformed, truncation, allocator, and caller error routes remain partial"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDPASSAGETELEPORT",
@@ -63382,5 +63416,32 @@
     "current_source_fields_matched": "111/111",
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.json"
+  },
+  "source_inventory_mapping_correction_11": {
+    "revision": "engine-2.0-initial-freeze-correction-17",
+    "previous_revision": "engine-2.0-initial-freeze-correction-16",
+    "date": "2026-12-09",
+    "reason": "Map GAME.PAS BoardCreate and BoardOpen to the shared board creation and load paths. Re-run the focused EditorAppendOnly Pascal/production comparison because zoo_board_create changed after the older differential; reuse the current-source BUNML/BUNMA BoardOpen result without recounting it. No acceptance IDs or scope changed; the finite count remains 58.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-BOARDCREATE",
+      "E2-03-ROUTINE-GAME-BOARDOPEN"
+    ],
+    "current_source_direct_pascal_sessions": 5,
+    "current_source_direct_differential_comparisons": 2,
+    "current_source_focused_route_cases_matched": "3/3",
+    "current_source_state_fields_matched": "86/86",
+    "current_source_serialized_bytes_matched": "2308/2308 across two .ZZT files",
+    "runtime_suite": "1/1 passed",
+    "serializer_suite": "1/1 passed",
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-create-open-routine-mappings.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-create-open-routine-mappings.json",
+    "new_acceptance_cases": 0,
+    "new_unique_routes": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
   }
 }

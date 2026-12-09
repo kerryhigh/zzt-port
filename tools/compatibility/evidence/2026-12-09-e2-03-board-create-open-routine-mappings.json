@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-09-e2-03-board-create-open-routine-mappings",
+  "date": "2026-12-09",
+  "blocker": "E2-03",
+  "related_blockers": [
+    "E2-01",
+    "E2-03"
+  ],
+  "acceptance_case": "E2-03-AC001",
+  "related_acceptance_cases": [
+    "E2-01-AC003",
+    "E2-03-AC001",
+    "E2-03-AC004"
+  ],
+  "evidence_class": [
+    "D",
+    "DP",
+    "P",
+    "S"
+  ],
+  "result": "partial_current_source_routine_mapping; BoardCreate rechecked; BoardOpen reuses current-source differential",
+  "acceptance_case_status": "partial",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-17",
+  "acceptance_case_count": 58,
+  "acceptance_case_ids_changed": [],
+  "source_revision": "63dff0cd5a70498bf909a9b60bb1108cacb555cf",
+  "source_tree_sha": "df34300665b8b15351cb00cbb361fde04be80e03",
+  "source_parent": "6960e1005cbd14b49f8a98b1e46631eab4dcec5a",
+  "published_source_commit": "ffe71b372d54f5850d461ce284f0fb82900d8cce",
+  "published_tree_sha": "df34300665b8b15351cb00cbb361fde04be80e03",
+  "published_checkpoint_verified": true,
+  "routine_mappings": [
+    {
+      "id": "E2-03-ROUTINE-GAME-BOARDCREATE",
+      "pascal_symbol": "BoardCreate",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:41",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:278-326"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_create",
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_append_board"
+      ],
+      "evidence_class": "D+DP+P+S",
+      "scope_status": "partial",
+      "current_check": {
+        "command": "-EditorAppendOnly",
+        "direct_pascal_sessions": 5,
+        "direct_pascal_sessions_passed": 5,
+        "direct_differential_invocations": 2,
+        "direct_differential_invocations_passed": 2,
+        "comparison_routes": "3/3",
+        "state_fields": "86/86",
+        "serialized_bytes": "2308/2308",
+        "runtime_suite": "1/1 passed",
+        "serializer_suite": "1/1 passed"
+      },
+      "production_body_sha256": "5e4aa678fc3c93258644fe719730b96edd5fc6edbfb4efbe7a1f35c8afc1be7c",
+      "outputs": [
+        "EDAPPEND.OUT 67 bytes 18ffb7c9fc73bc827f9249580d38f4437d07d68b0033f16e459346341aa081db",
+        "EDAPPMX.OUT 142 bytes 38a84d9168a9bd64d5cab20b930011b899d210c74a099c79d35ff37fb96a26ca",
+        "EDAPPSAV.ZZT 1154 bytes 7583aed4b8e35c33f8b9ad84525d8be7f3267366d51c6b4ed33e5c021fc1028f",
+        "EDAPTASV.ZZT 1154 bytes 5b3900b0a2f1dd1d0b7ce477a3699679ad919e4283462a9309d1ad5578785ffd"
+      ],
+      "remaining": "All BoardCreate fields, non-append callers, terminal-error paths, and allocation-failure behavior remain unverified.",
+      "oracle_interventions": [
+        "Staged EDITOR.PAS substitutes the title prompt with an empty title followed by NEW, then exits after EditorAppendBoard returns.",
+        "The staged direct probe installs a no-op VideoWriteText, allocates IoTmpBuf, sets RandSeed to zero, generates the transition table, and zeroes fixture world arrays.",
+        "The BoardCreate gameplay implementation in GAME.PAS is compiled untouched.",
+        "The 28/58-field production mutation comparator substitutes a deterministic successful zoo_board_close stub; the two complete .ZZT save comparisons exercise real shared close/save/open routines."
+      ]
+    },
+    {
+      "id": "E2-03-ROUTINE-GAME-BOARDOPEN",
+      "pascal_symbol": "BoardOpen",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:41",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:216-276"
+      ],
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_board_read_internal",
+        "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_change"
+      ],
+      "evidence_class": "D+DP+P+S",
+      "scope_status": "partial",
+      "production_source_sha256": "78d059e98a03ab98eb56509537d871a1aa8e534723603500fbaeb9f0e9680644",
+      "production_body_sha256": "c33f623ba1bcc09b3ceebb45294251e6aa20c617ae55d0411bf6b5869985599a",
+      "reused_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
+      "reused_pascal_sessions": 4,
+      "reused_differential_comparisons": 2,
+      "reused_matched_fields": "111/111",
+      "recounted": false,
+      "remaining": "Malformed/truncated record classes, all allocation histories, external-board inputs, and caller/error paths remain incomplete."
+    }
+  ],
+  "production_source_hashes": {
+    "third_party/libzoo/src/libzoo/zoo_game.c": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+    "third_party/libzoo/src/libzoo/zoo_game_io.c": "78d059e98a03ab98eb56509537d871a1aa8e534723603500fbaeb9f0e9680644"
+  },
+  "source_hashes": {
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "tools/pascal-compat/EDAPPEND.PAS": "cf991b7d56df284559e7ad7ddc345c21a74de5e559b97a8befdea92a5ad2dfe5",
+    "tools/pascal-compat/verify.ps1": "d5296a1b9ac857d86aa23bf676cd5b3e8802f1877f01699de5ba1088fa55077c",
+    "tools/pascal-compat/compare-editor-append.js": "f83efb3996288587440d3a1904602f423f2f5f250d76a8021c137f6d67309faa"
+  },
+  "toolchain": {
+    "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+    "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+    "node": "v22.19.0",
+    "python": "3.13.7",
+    "powershell": "Windows PowerShell 5.1",
+    "android_ndk_wasm_harness": "NDK 27.2.12479018; Android NDK Clang 18.0.3 targeting wasm32-unknown-unknown"
+  },
+  "commands": [
+    {
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorAppendOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+      "exit_code": 0
+    }
+  ],
+  "direct_pascal_sessions": 5,
+  "direct_pascal_sessions_passed": 5,
+  "direct_differential_comparisons": 2,
+  "direct_differential_comparisons_passed": 2,
+  "comparison_routes_matched": 3,
+  "comparison_routes_total": 3,
+  "fields_matched": 86,
+  "fields_total": 86,
+  "serialized_bytes_matched": 2308,
+  "serialized_bytes_total": 2308,
+  "runtime_suite_runs": 1,
+  "runtime_suite_runs_passed": 1,
+  "serializer_suite_runs": 1,
+  "serializer_suite_runs_passed": 1,
+  "unexplained_mismatches": 0,
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "acceptance_closure_credit": false,
+  "blocker_closure_credit": false,
+  "board_open_evidence_reused": {
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
+    "direct_pascal_sessions": 4,
+    "direct_differential_comparisons": 2,
+    "fields_matched": "111/111",
+    "recounted": false
+  },
+  "known_limits": [
+    "BoardCreate field matrix, all callers, and failure paths remain partial.",
+    "BoardOpen malformed/truncated records, full allocator histories, external board input, and all caller/error paths remain partial."
+  ],
+  "summary": "Current-source focused verification detected and corrected the evidence gap caused by zoo_board_create body changes. The EditorAppendOnly probe passed 5 direct sessions, two direct differential invocations, three comparison routes, 86 state fields, two 1,154-byte output comparisons, and current runtime/serializer suites. BoardOpen maps to current shared code and reuses the separate WorldLoad/Unload run without recounting its evidence.",
+  "detail": "Routine mapping only. E2-01-AC003, E2-03-AC001 and E2-03-AC004 remain partial. No acceptance ID or denominator changed.",
+  "prior_differential_freshness_audit": {
+    "prior_tested_local_source_revision": "be8b5bee0616c99520db3e1dec21db54ba1e7182",
+    "prior_zoo_board_create_body_sha256": "a5be7932000dffe14a4684d908e99028055ad1ed509b39922beff4066dde7dde",
+    "current_zoo_board_create_body_sha256": "5e4aa678fc3c93258644fe719730b96edd5fc6edbfb4efbe7a1f35c8afc1be7c",
+    "reason_for_current_rerun": "The body changed after the older EditorAppendOnly differential; the change added a terminal-error guard and explicit zero-length alias metadata resets."
+  }
+}

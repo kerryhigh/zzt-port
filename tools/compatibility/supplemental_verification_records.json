@@ -1601,6 +1601,157 @@
       "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
       "summary": "Two fresh direct-Pascal captures each for active-board and inactive-board WorldUnload/WorldLoad histories repeated their pinned bytes. Current production matched 69/69 and 42/42 fields; runtime suite passed. Existing WorldSave full-file comparison was mapped without rerunning it.",
       "detail": "This updates the frozen source routine map only. No acceptance IDs or denominator changed; WorldLoad, WorldSave, WorldUnload and E2-03 remain partial."
+    },
+    {
+      "id": "2026-12-09-e2-03-board-create-open-current-source-recheck",
+      "date": "2026-12-09",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-01-AC003",
+        "E2-03-AC001",
+        "E2-03-AC004"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-BOARDCREATE",
+        "E2-03-ROUTINE-GAME-BOARDOPEN"
+      ],
+      "routine": "GAME.PAS BoardCreate and BoardOpen shared API mapping; current BoardCreate recheck, BoardOpen evidence reused",
+      "evidence_class": "D+DP+P+S",
+      "acceptance_case_status": "partial",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-17",
+      "acceptance_case_count": 58,
+      "acceptance_case_ids_changed": [],
+      "source_revision": "63dff0cd5a70498bf909a9b60bb1108cacb555cf",
+      "source_tree_sha": "df34300665b8b15351cb00cbb361fde04be80e03",
+      "source_parent": "6960e1005cbd14b49f8a98b1e46631eab4dcec5a",
+      "published_source_commit": "ffe71b372d54f5850d461ce284f0fb82900d8cce",
+      "published_tree_sha": "df34300665b8b15351cb00cbb361fde04be80e03",
+      "published_checkpoint_verified": true,
+      "direct_pascal_sessions": 5,
+      "direct_pascal_sessions_passed": 5,
+      "direct_pascal_session_note": "Two EDAPPEND executions and three EDAPHIST executions completed. The final EDAPPEND.OUT capture matched its pin; all three EDAPHIST outputs repeated the same pinned bytes.",
+      "direct_differential_comparisons": 2,
+      "differential_comparisons_passed": 2,
+      "case_scope": "Focused comparator routes only: EditorAppend state/MAX_BOARD rows and two serialized save outputs; these are not new Engine acceptance IDs.",
+      "fields_matched": 86,
+      "fields_total": 86,
+      "serialized_bytes_matched": 2308,
+      "serialized_bytes_total": 2308,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "serializer_suite_runs": 1,
+      "serializer_suite_runs_passed": 1,
+      "unexplained_mismatches": 0,
+      "production_capture": {
+        "pascal_append_output": {
+          "path": "build/pascal-compat-editor-append/EDAPPEND.OUT",
+          "bytes": 67,
+          "sha256": "18ffb7c9fc73bc827f9249580d38f4437d07d68b0033f16e459346341aa081db",
+          "pinned_path": "tools/pascal-compat/oracle-outputs/EDAPPEND.OUT"
+        },
+        "pascal_max_board_output": {
+          "path": "build/pascal-compat-editor-append/EDAPPMX.OUT",
+          "bytes": 142,
+          "sha256": "38a84d9168a9bd64d5cab20b930011b899d210c74a099c79d35ff37fb96a26ca",
+          "pinned_path": "tools/pascal-compat/oracle-outputs/EDAPPMX.OUT"
+        },
+        "pascal_append_save": {
+          "path": "build/pascal-compat-editor-append/EDAPPSAV.ZZT",
+          "bytes": 1154,
+          "sha256": "7583aed4b8e35c33f8b9ad84525d8be7f3267366d51c6b4ed33e5c021fc1028f",
+          "matched_bytes": 1154,
+          "pinned_path": "tools/pascal-compat/oracle-outputs/EDAPPSAV.ZZT"
+        },
+        "pascal_stale_title_save": {
+          "path": "build/pascal-compat-editor-append/EDAPTASV.ZZT",
+          "bytes": 1154,
+          "sha256": "5b3900b0a2f1dd1d0b7ce477a3699679ad919e4283462a9309d1ad5578785ffd",
+          "matched_bytes": 1154,
+          "pinned_path": "tools/pascal-compat/oracle-outputs/EDAPTASV.ZZT"
+        },
+        "EDAPHIST_repeat_output": {
+          "path": "build/pascal-compat-editor-append/EDAHIST[A-C].OUT",
+          "bytes_each": 805,
+          "sha256": "e2b9b0a1f62d0555c4dddb422cf50c842089d11a0bd333c32a9c4667d4d014ea",
+          "sessions": 3,
+          "evidence": "D-only; no production freed-slot allocation claim"
+        }
+      },
+      "source_hashes": [
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/GAME.PAS",
+          "sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+          "role": "untouched direct Pascal engine source"
+        },
+        {
+          "path": "third_party/libzoo/src/libzoo/zoo_game.c",
+          "sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+          "role": "current shared BoardCreate/BoardOpen caller implementation"
+        },
+        {
+          "path": "third_party/libzoo/src/libzoo/zoo_game_io.c",
+          "sha256": "78d059e98a03ab98eb56509537d871a1aa8e534723603500fbaeb9f0e9680644",
+          "role": "current shared BoardOpen/world I/O implementation"
+        },
+        {
+          "path": "tools/pascal-compat/EDAPPEND.PAS",
+          "sha256": "cf991b7d56df284559e7ad7ddc345c21a74de5e559b97a8befdea92a5ad2dfe5",
+          "role": "compiled Pascal EditorLoop append probe"
+        },
+        {
+          "path": "tools/pascal-compat/verify.ps1",
+          "sha256": "d5296a1b9ac857d86aa23bf676cd5b3e8802f1877f01699de5ba1088fa55077c",
+          "role": "focused runner and explicit staged instrumentation"
+        },
+        {
+          "path": "tools/pascal-compat/compare-editor-append.js",
+          "sha256": "f83efb3996288587440d3a1904602f423f2f5f250d76a8021c137f6d67309faa",
+          "role": "direct Pascal/production field comparator"
+        }
+      ],
+      "production_body_hashes": {
+        "zoo_board_create": "5e4aa678fc3c93258644fe719730b96edd5fc6edbfb4efbe7a1f35c8afc1be7c",
+        "zoo_board_open": "c33f623ba1bcc09b3ceebb45294251e6aa20c617ae55d0411bf6b5869985599a"
+      },
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "Windows PowerShell 5.1",
+        "android_ndk_wasm_harness": "NDK 27.2.12479018; Android NDK Clang 18.0.3 targeting wasm32-unknown-unknown (tools/runtime-compat/verify.ps1)"
+      },
+      "commands": [
+        {
+          "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorAppendOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+          "exit_code": 0
+        }
+      ],
+      "summary": "The focused current-source EditorAppendOnly run rechecked BoardCreate after its shared implementation changed: 5/5 direct Pascal sessions completed; two differential invocations passed across three selected comparator routes; 86/86 state fields and 2308/2308 serialized bytes matched; runtime and serializer suites passed; zero unexplained mismatches. BoardOpen mapping reuses the separate current-source BUNML/BUNMA evidence (4 sessions, 2 comparisons, 111/111 fields) without recounting it.",
+      "detail": "BoardCreate and BoardOpen routine rows are now mapped to shared LibZoo functions with partial limits. No acceptance ID or denominator changed; E2-01-AC003 and E2-03-AC001/AC004 remain partial. No integrated fixture or clean-suite credit.",
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-create-open-routine-mappings.md",
+      "release_blocker_closed": false,
+      "new_acceptance_cases": 0,
+      "unique_route_coverage_added": false,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "acceptance_closure_credit": false,
+      "blocker_closure_credit": false,
+      "source_inventory_mapping_ids": [
+        "E2-03-ROUTINE-GAME-BOARDCREATE",
+        "E2-03-ROUTINE-GAME-BOARDOPEN"
+      ],
+      "board_open_evidence_reused": {
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
+        "pascal_sessions": 4,
+        "differential_comparisons": 2,
+        "fields_matched": "111/111",
+        "recounted": false
+      },
+      "comparison_routes_matched": 3,
+      "comparison_routes_total": 3
     }
   ]
 }

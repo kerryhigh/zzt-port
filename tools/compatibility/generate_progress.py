@@ -1742,12 +1742,27 @@ def main() -> None:
                 )
             if "fields_matched" in item and "fields_total" in item:
                 field_summary = f"{item['fields_matched']}/{item['fields_total']} fields matched"
+                serialized_matched = item.get("serialized_bytes_matched", item.get("serialized_board_bytes_matched"))
+                serialized_total = item.get("serialized_bytes_total", item.get("serialized_board_bytes_total"))
+                if serialized_matched is not None and serialized_total is not None:
+                    field_summary += f" and {serialized_matched}/{serialized_total} serialized bytes"
             elif "serialized_bytes_matched" in item and "serialized_bytes_total" in item:
                 field_summary = (
                     f"{item['serialized_bytes_matched']}/{item['serialized_bytes_total']} serialized bytes matched"
                 )
             else:
                 field_summary = "field-level totals not emitted by this comparator"
+            if "comparison_routes_total" in item:
+                comparison_summary = (
+                    f"{item.get('comparison_routes_matched', 'not recorded')}/"
+                    f"{item['comparison_routes_total']} focused comparison routes and "
+                )
+            elif "cases_total" in item:
+                comparison_summary = (
+                    f"{item.get('cases_matched', 'not recorded')}/{item['cases_total']} cases and "
+                )
+            else:
+                comparison_summary = "focused comparison routes not counted; "
             source_revision = item.get("source_revision", "not recorded")
             if item.get("worktree_changes_included_in_checkpoint"):
                 source_revision += " plus recorded worktree changes"
@@ -1756,7 +1771,7 @@ def main() -> None:
                 f"{item.get('evidence_class', 'unclassified')}; {pascal_summary}; "
                 f"direct differential invocations {item.get('differential_comparisons_passed', 'not recorded')}/"
                 f"{item.get('direct_differential_comparisons', 'not recorded')} passed; "
-                f"{item.get('cases_matched', 'not recorded')}/{item.get('cases_total', 'not recorded')} cases and "
+                f"{comparison_summary}"
                 f"{field_summary}; "
                 f"runtime suite {runtime_suite_summary}; source `{source_revision}`{published_suffix}; "
                 f"toolchain: {toolchain_summary}; no new acceptance case, integrated fixture, or blocker closure. "
