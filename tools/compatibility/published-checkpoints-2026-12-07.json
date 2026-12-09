@@ -749,6 +749,15 @@
       "remote_parent": "936dbb77050461a98730028ab602c8bdd661f83a",
       "subject": "docs(E2-04): record ForceDarkness reset evidence",
       "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and read back the inventory, progress report, evidence, and ledger blobs."
+    },
+    {
+      "local": "e0c8a6b3e3f256ee04e902fe27c643a51f3fbc2a",
+      "remote": "0cd80b9e5b9f854186a9307bc6316d26649a6486",
+      "tree": "d9bcad582a566a90fa661a58c580f5178a7a6034",
+      "local_parent": "c4066d7f6660310f02bb9c9d67f705bdfe78cb45",
+      "remote_parent": "1228f6bd5ed2d3c035bf98b2239e0eb4080b70f2",
+      "subject": "test(E2-04): verify WorldCreate message flag reset",
+      "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and verified all seven changed blob IDs before publication."
     }
   ]
 }

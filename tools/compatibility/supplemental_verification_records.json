@@ -98,6 +98,7 @@
       "direct_differential_comparisons": 1,
       "direct_differential_comparisons_passed": 1,
       "differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
       "cases_matched": 1,
       "cases_total": 1,
       "fields_matched": 272,
@@ -306,6 +307,92 @@
       "inventory_case_count": 58,
       "summary": "WorldCreate true-sentinel probe confirms Pascal InitElementsGame clears ForceDarknessOff; direct comparison matches 1/1 values after the shared engine reset fix. No acceptance case, integrated fixture, clean-suite credit, or blocker closure; E2-03-AC001 and E2-04-AC001 remain partial.",
       "detail": "Previous zoo_world_create left force_darkness_off unchanged. It now resets false. Editor return route and other WorldCreate effects remain open."
+    },
+    {
+      "id": "2026-12-09-e2-04-world-create-message-flags",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "routine": "ResetMessageNotShownFlags through WorldCreate",
+      "evidence_class": "S+D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "e0c8a6b3e3f256ee04e902fe27c643a51f3fbc2a",
+      "source_tree_sha": "d9bcad582a566a90fa661a58c580f5178a7a6034",
+      "published_source_commit": "0cd80b9e5b9f854186a9307bc6316d26649a6486",
+      "published_parent": "1228f6bd5ed2d3c035bf98b2239e0eb4080b70f2",
+      "source_inventory_ids": [
+        "E2-04-ROUTINE-ELEMENTS-RESETMESSAGENOTSHOWNFLAGS"
+      ],
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 13,
+      "direct_pascal_raw_output_sha256": "3B4AF406766F1EC915FFAA3B292913958A899A1A23BD4EDBD71A1C42E0668124",
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/WCMFLAGS.OUT",
+      "oracle_git_blob_sha": "ecad2539117169ab5ca10f3b2035d4994c08fdf1",
+      "oracle_output_line_endings_normalized": true,
+      "oracle_interventions": [
+        "Allocate IoTmpBuf, set RandSeed=0, and generate the transition table before original WorldCreate.",
+        "Replace only VideoWriteText with a no-op callback to suppress screen output.",
+        "Seed all eleven Pascal message flags false before WorldCreate."
+      ],
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 11,
+      "fields_total": 11,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [0],
+      "runtime_check": "The runtime suite seeds all eleven production message flags false, calls zoo_world_create, and asserts all eleven are true.",
+      "production_capture": {
+        "path": "build/runtime-compatibility/world_reload.wasm (ignored generated artifact)",
+        "bytes": 15033,
+        "sha256": "CC9722A6DAFF0E1D1535363B2B2A8C0F476208EA7E41331EAEF4EE86B0EF74DB"
+      },
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0",
+        "third_party/libzoo/src/libzoo/zoo_game.c": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+        "tools/pascal-compat/WCMFLAGS.PAS": "E605FE6E12F450A14BE9E0AE905C1B854D5FF7FC071A1781E72B983DA15EFD00"
+      },
+      "verification_commands": [
+        {
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -WorldCreateEditorDefaultsOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+          "exit_code": 0
+        },
+        {
+          "command": "tools/runtime-compat/verify.ps1 (invoked by focused runner)",
+          "exit_code": 0
+        },
+        {
+          "command": "node tools/pascal-compat/compare-world-create-message-flags.js build/pascal-compat-world-create-editor-defaults/WCMFLAGS.OUT build/runtime-compatibility/world_reload.wasm",
+          "exit_code": 0
+        }
+      ],
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-message-flags.md",
+      "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-message-flags.json",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-10",
+      "inventory_case_count": 58,
+      "summary": "Supplemental direct Pascal WorldCreate probe passed: two fresh captures repeat byte-identically; all eleven message flags matched production after false sentinels; runtime suite passed 1/1. No acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure; E2-03-AC001 and E2-04-AC001 remain partial.",
+      "detail": "Pascal ResetMessageNotShownFlags writes true to all eleven flags; production zoo_reset_message_flags yields the same state through zoo_world_create. The wider WorldCreate lifecycle and other element callbacks remain open."
     }
   ]
 }

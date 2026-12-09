@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-9",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-10",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -14925,12 +14925,21 @@
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:36",
           "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1503"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_reset_message_flags",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_world_create"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WCMFLAGS.PAS",
+          "tools/pascal-compat/compare-world-create-message-flags.js",
+          "tools/runtime-compat/world_reload.c::run_world_create_message_flags_check",
+          "tools/compatibility/evidence/2026-12-09-e2-04-world-create-message-flags.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-world-create-message-flags.json"
+        ],
+        "oracle_output": "tools/pascal-compat/oracle-outputs/WCMFLAGS.OUT (direct compiled-Pascal output; normalized line ending only)",
+        "evidence_class": "S+D+DP+P",
+        "verification_result": "Two fresh TP 5.5/DOSBox-X captures repeat byte-identically; direct Pascal/production comparison matches all eleven message-not-shown flags after false sentinels, and the runtime suite passes.",
+        "scope_status": "shared_engine_mapping_verified_for_all_eleven_flags_through_WorldCreate"
       },
       {
         "id": "E2-05-ROUTINE-OOP-FINDTILEONBOARD",
@@ -62607,5 +62616,17 @@
       "E2-04-ROUTINE-ELEMENTS-INITELEMENTSGAME"
     ],
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-force-darkness.md"
+  },
+  "source_inventory_mapping_correction_4": {
+    "revision": "engine-2.0-initial-freeze-correction-10",
+    "previous_revision": "engine-2.0-initial-freeze-correction-9",
+    "date": "2026-12-09",
+    "reason": "Map the existing ResetMessageNotShownFlags routine row to direct compiled-Pascal, production differential, and runtime evidence for all eleven flags reset through WorldCreate. No acceptance case or ID was added, removed, or redefined; the frozen acceptance count remains 58.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-04-ROUTINE-ELEMENTS-RESETMESSAGENOTSHOWNFLAGS"
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-message-flags.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-message-flags.json"
   }
 }
