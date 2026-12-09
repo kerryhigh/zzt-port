@@ -501,7 +501,10 @@
       "date": "2026-12-09",
       "blocker": "E2-03",
       "acceptance_case": "E2-03-AC001",
-      "related_acceptance_cases": ["E2-03-AC001", "E2-03-AC004"],
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-03-AC004"
+      ],
       "routine": "GamePlayLoop / ElementPlayerTick typed-key player save continuation",
       "evidence_class": "D+DP+P+S",
       "result": "passed_supplemental_direct_Pascal_production_cycle_differential; AC001 and AC004 remain partial",
@@ -542,9 +545,27 @@
       "pascal_tick_delta_checks_per_run": 3,
       "production_cycle_count_checks_per_run": 3,
       "cycle_results": [
-        {"route": "accepted typed name", "pascal_initial_tick": 9, "pascal_final_tick": 11, "pascal_cycles": 2, "production_cycles": 2},
-        {"route": "accepted empty name", "pascal_initial_tick": 37, "pascal_final_tick": 39, "pascal_cycles": 2, "production_cycles": 2},
-        {"route": "Escape cancellation", "pascal_initial_tick": 98, "pascal_final_tick": 100, "pascal_cycles": 2, "production_cycles": 2}
+        {
+          "route": "accepted typed name",
+          "pascal_initial_tick": 9,
+          "pascal_final_tick": 11,
+          "pascal_cycles": 2,
+          "production_cycles": 2
+        },
+        {
+          "route": "accepted empty name",
+          "pascal_initial_tick": 37,
+          "pascal_final_tick": 39,
+          "pascal_cycles": 2,
+          "production_cycles": 2
+        },
+        {
+          "route": "Escape cancellation",
+          "pascal_initial_tick": 98,
+          "pascal_final_tick": 100,
+          "pascal_cycles": 2,
+          "production_cycles": 2
+        }
       ],
       "direct_pascal_routes": [
         "GamePlayLoop(false)",
@@ -582,10 +603,16 @@
       "phase_normalization": "Compare direct Pascal CurrentTick delta modulo 420 and production logical-cycle count. Absolute randomized phase need not match; the three samples do not reach the wrap branch.",
       "runtime_suite_runs": 2,
       "runtime_suite_runs_passed": 2,
-      "runtime_suite_exit_codes": [0, 0],
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
       "serializer_suite_runs": 2,
       "serializer_suite_runs_passed": 2,
-      "serializer_suite_exit_codes": [0, 0],
+      "serializer_suite_exit_codes": [
+        0,
+        0
+      ],
       "verification_commands": [
         {
           "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -CaptureE2_03KeyboardOracle -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\Users\\Kerry\\Documents\\Codex\\2026-10-16\\project-the-ultimate-english-language-disk\\Tools\\External\\DOSBox-X\\2026.10.01\\portable\\mingw-build\\mingw-sdl2\\dosbox-x.exe",
@@ -599,11 +626,17 @@
         },
         {
           "command": "tools/runtime-compat/verify.ps1, invoked by each focused Pascal verification",
-          "exit_codes": [0, 0]
+          "exit_codes": [
+            0,
+            0
+          ]
         },
         {
           "command": "tools/serializer-compat/verify.ps1, invoked by each focused Pascal verification",
-          "exit_codes": [0, 0]
+          "exit_codes": [
+            0,
+            0
+          ]
         }
       ],
       "toolchain": {
@@ -641,6 +674,172 @@
       "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-save-continuation-cycles.json",
       "summary": "Supplemental E2-03 save-continuation differential: four fresh direct Pascal sessions repeat and reverify the pinned cycle output; two production replays match all three routes and 6/6 logical-cycle interval/count assertions per run; runtime and serializer suites pass twice. AC001 and AC004 remain partial; no new acceptance, E2-10, clean-suite, or blocker-closure credit.",
       "detail": "Direct GamePlayLoop starts at CurrentTick 9, 37, and 98 across accepted-name, empty, and Escape routes and reaches 11, 39, and 100 after exactly two cycles each. Initial phase is normalized; full per-cycle state and post-save quit remain unverified."
+    },
+    {
+      "id": "2026-12-09-e2-03-save-continuation-full-state",
+      "date": "2026-12-09",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-03-AC004"
+      ],
+      "routine": "GamePlayLoop / ElementPlayerTick typed-key player-save initial, first-cycle, and final snapshots",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_supplemental_direct_Pascal_production_full_state_differential; AC001 and AC004 remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "a0e8dc8b36020cb2d4725c78bed58ef15dad35ee",
+      "source_tree_sha": "62b8078aa0428751cd208899176945990462e295",
+      "source_parent": "0eaf4a4fed335aadf63d6369f822812a6babf04b",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "aa0b42b98f01c9d29712a4967e2159ca7311b9ba",
+      "published_tree_sha": "62b8078aa0428751cd208899176945990462e295",
+      "published_parent": "6f1932d5cccf833ed8dec6dd4292f094a4f27880",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": "tools/pascal-compat/oracle-outputs/EDSTSTA.OUT",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDSTSTA.OUT",
+      "oracle_output_bytes": 64686,
+      "oracle_output_sha256": "633C716FEC7603F0EA43A4B7B0C35BF712A4DEF204B8FB19D463F6C70DC0E620",
+      "oracle_output_git_blob_sha": "dd2202d83fddb5cbb87a95d65f8481eb56c84f7d",
+      "oracle_output_line_endings_normalized": true,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "snapshot_count": 9,
+      "snapshots_matched": 9,
+      "state_fields_present": 30690,
+      "state_fields_matched": 30672,
+      "state_fields_compared": 30672,
+      "fields_per_snapshot": 3410,
+      "rng_words_excluded": 18,
+      "current_tick_fields_normalized": 9,
+      "normalized_environment_fields": 27,
+      "unexplained_mismatches": 0,
+      "routes": [
+        {
+          "name": "accepted typed name",
+          "snapshots": [
+            "P/9",
+            "C/91",
+            "F/9"
+          ],
+          "result": "passed"
+        },
+        {
+          "name": "accepted empty name",
+          "snapshots": [
+            "P/10",
+            "C/101",
+            "F/10"
+          ],
+          "result": "passed"
+        },
+        {
+          "name": "Escape cancellation",
+          "snapshots": [
+            "P/11",
+            "C/111",
+            "F/11"
+          ],
+          "result": "passed"
+        }
+      ],
+      "retained_assertions": {
+        "save_outcomes_matched": 3,
+        "save_outcomes_total": 3,
+        "selected_final_state_fields_matched": 48,
+        "selected_final_state_fields_total": 48,
+        "cycle_deltas_matched": 3,
+        "cycle_deltas_total": 3,
+        "accepted_sav_bytes_matched": 835,
+        "accepted_sav_bytes_total": 835
+      },
+      "direct_pascal_routes": [
+        "GamePlayLoop(false)",
+        "ElementPlayerTick S-key branch",
+        "GameWorldSave",
+        "WorldSave",
+        "PromptString",
+        "InputReadWaitKey"
+      ],
+      "production_routes": [
+        "integrated_player_save_host_frame",
+        "zoo_ui_tick",
+        "zoo_tick",
+        "shared save UI and serializer path"
+      ],
+      "production_implementation": [
+        "tools/runtime-compat/oop_movement.c::integrated_player_save_case",
+        "tools/runtime-compat/oop_movement.c::integrated_player_save_host_frame",
+        "tools/runtime-compat/run.js::run_integrated_player_save_action_checks"
+      ],
+      "production_comparator": "tools/runtime-compat/run.js via tools/runtime-compat/verify.ps1",
+      "test_fixture": [
+        "tools/pascal-compat/EDSAVE.PAS",
+        "tools/pascal-compat/verify.ps1::Invoke-EditorSaveChangedProbe",
+        "tools/pascal-compat/oracle-outputs/EDSTSTA.OUT",
+        "tools/runtime-compat/oop_movement.c::run_integrated_player_save_action_checks",
+        "tools/runtime-compat/run.js"
+      ],
+      "oracle_interventions": [
+        "The snapshot writer and hooks are applied only to ignored staging copies; reconstructed GAME.PAS gameplay semantics are not edited.",
+        "The actual GamePlayLoop(false), ElementPlayerTick, GameWorldSave, WorldSave, PromptString, and InputReadWaitKey routes execute.",
+        "A staged InputUpdate tape supplies normalized gameplay input, and VideoWriteText output is suppressed for headless capture.",
+        "The player-only board uses TickSpeed, TickTimeCounter, SoundTimeCheckCounter, and TimerTicks zero with UseSystemTimeForElapsed=false.",
+        "Staged SoundHasTimeElapsed samples a fixed 24-hundredth logical clock input for these route modes; sound state is initialized to enabled=false, priority=-1, duration_counter=1."
+      ],
+      "production_interventions": [
+        "The real shared gameplay/UI/save path is driven with a fixed 24-hundredth logical clock sample.",
+        "Normalized S/Q gameplay input is supplied at gameplay update boundaries; prompt keys are delivered through the production UI queue.",
+        "Sound state initialization matches the direct-Pascal probe."
+      ],
+      "phase_normalization": "Each CurrentTick field is compared as a modulo-420 offset from the same route's initial P snapshot. The two process-seeded RNG words in each snapshot are excluded; all other state fields are compared.",
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "serializer_suite_runs": 1,
+      "serializer_suite_runs_passed": 1,
+      "serializer_suite_exit_codes": [
+        0
+      ],
+      "verification_commands": [
+        {
+          "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable $dosbox",
+          "exit_code": 0,
+          "direct_pascal_sessions": 2,
+          "direct_differential_comparisons": 1,
+          "runtime_suite_exit_code": 0,
+          "serializer_suite_exit_code": 0
+        }
+      ],
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "tools/pascal-compat/oracle-outputs/EDSTSTA.OUT": "633C716FEC7603F0EA43A4B7B0C35BF712A4DEF204B8FB19D463F6C70DC0E620"
+      },
+      "inventory_revision": "engine-2.0-initial-freeze-correction-11",
+      "inventory_case_count": 58,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "acceptance_closure_credit": 0,
+      "blocker_closure_credit": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-save-continuation-full-state.md",
+      "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-save-continuation-full-state.json",
+      "summary": "Supplemental E2-03 typed-key save continuation: two fresh compiled-Pascal sessions repeat and match the pinned full-state vector; one production replay matches 9/9 initial/first-cycle/final snapshots and 30672/30672 comparable fields; runtime and serializer suites pass once. AC001 and AC004 remain partial; no acceptance, E2-10, clean-suite, or blocker-closure credit.",
+      "detail": "D 2/2 direct sessions repeat and match the pinned 64686-byte snapshot output; DP 9/9 snapshots and 30672/30672 comparable state fields matched with 18 process-seeded RNG words excluded and nine CurrentTick fields normalized relative to initial state; P runtime 1/1 and serializer 1/1 pass. Three player-only zero-speed routes only; wrap, poll counts, trailing Q/quit, and broader lifecycle matrix remain unverified."
     }
   ]
 }
