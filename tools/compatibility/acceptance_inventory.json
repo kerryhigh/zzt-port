@@ -45127,7 +45127,7 @@
           "tools/pascal-compat/OOPFLOW.PAS",
           "tools/pascal-compat/compare-oop-flow.js"
         ],
-        "verification_result": "Direct D+DP covers the positive #CYCLE route in all 24 OOPGIV counter cases and the false route with #CYCLE 0 and #CYCLE -5 in OOPFLOW cases 16-17 (2/2 cases, 54/54 fields); source/production values and control flow match. Route evidence only; broader E2-05-AC002 command-state coverage remains partial.",
+        "verification_result": "Direct D+DP covers the positive #CYCLE route in all 24 OOPGIV counter cases; OOPFLOW cases 16-17 cover plain #CYCLE 0/-5 false routes (2/2 cases, 54/54 fields); cases 18-19 compare same-line #GIVE SCORE suffixes (2/2 cases, 54/54 fields), with Score remaining 0. Two fresh 19-case Pascal captures and production comparisons match 513/513 fields each, with two passing runtime-suite runs. Route evidence only; broader E2-05-AC002 command-state coverage remains partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
         ],
@@ -45147,6 +45147,14 @@
             "retained_in_repository": true,
             "case_subset": "OOPFLOW cases 16-17: #CYCLE 0 and #CYCLE -5; direct false-route output for OOP.PAS:779",
             "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-nonpositive-cycle.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-nonpositive-cycle-same-line.out",
+            "size_bytes": 1280,
+            "sha256": "444278c3e54979c36b6cf26d10ab0f0e084b0adb841296244141adf1dad24afd",
+            "retained_in_repository": true,
+            "case_subset": "OOPFLOW cases 18-19: same-line #GIVE SCORE suffix after #CYCLE 0 and -5; Score remains 0 in direct Pascal output",
+            "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-nonpositive-cycle-same-line.md"
           }
         ],
         "production_capture": [
@@ -45160,6 +45168,12 @@
             "path": "build/runtime-compatibility/oop_label.wasm",
             "size_bytes": 91890,
             "sha256": "66e244af759dc40e63b78729ae6af73bd4ddf992860559de93063be50568f9a9",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 93144,
+            "sha256": "4ae711695e86440621a7651c986ebd8e077f9e04ea9f95feea4f563978c07552",
             "retained_in_repository": false
           }
         ],
@@ -45189,7 +45203,18 @@
               "cases_total": 2,
               "fields_matched": 54,
               "fields_total": 54,
-              "scope": "#CYCLE 0 and #CYCLE -5 preserve Cycle=3 and finish the source line at DataPos=-1."
+              "scope": "#CYCLE 0 and #CYCLE -5 preserve Cycle=3 and finish the source line at DataPos=-1 (OOPFLOW cases 16-17)."
+            },
+            {
+              "group": "same_line_suffix",
+              "result": "passed_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 2,
+              "cases_total": 2,
+              "fields_matched": 54,
+              "fields_total": 54,
+              "scope": "OOPFLOW cases 18-19 append #GIVE SCORE 7/8 to #CYCLE 0/-5 on the same line; both preserve Score=0, Cycle=3, and end with DataPos=-1."
             }
           ]
         },

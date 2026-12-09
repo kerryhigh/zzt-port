@@ -35,4 +35,6 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/veri
 
 Both focused runs exited 0. Each captured 17 direct Pascal rows, compared 459/459 fields with the shared production interpreter, and ran the shared runtime suite successfully. Toolchain: Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Node.js v22.19.0; Python 3.13.7. The focused WASM capture was 91,890 bytes, SHA-256 `66E244AF759DC40E63B78729AE6AF73BD4DDF992860559DE93063BE50568F9A9`.
 
+After the raw-byte Git attribute and committed blob were verified, one additional focused run on local revision `433a0bf33af167fb79e61b303485234e73353005` also exited 0 with the same 17/17 and 459/459 results. Its matching tree was published through the connected GitHub integration as [`2f44df743d5c434e38514658d209a4fce7acf9e8`](https://github.com/kerryhigh/zzt-port/commit/2f44df743d5c434e38514658d209a4fce7acf9e8). The integration fetch returned the exact 1,144-byte oracle blob.
+
 This verifies both outcomes of the frozen `#CYCLE` positive-value condition at the tested values. It does not complete the broader per-command state matrix or close `E2-05-AC002`.

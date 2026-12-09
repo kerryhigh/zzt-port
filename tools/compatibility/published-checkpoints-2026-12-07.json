@@ -245,6 +245,51 @@
       "remote_parent": "e4042cede042450ab98181526752a07a169c70b4",
       "subject": "test(E2-05): verify locked self-label loop",
       "verification": "The connected GitHub integration verified all six uploaded blob SHAs, the exact local tree and mapped parent, advanced main without force, and fetched the new direct-Pascal output and evidence."
+    },
+    {
+      "local": "503c9fa1afcf84f279baf17c7d9046e03382f53f",
+      "remote": "98e563d83e23cd1cbe81e42730a68d662f4d9826",
+      "tree": "2f9268f1a7a125b7ff126f09d3d36364d456ebdf",
+      "local_parent": "7367582163989a82c19e87f39862790f31555953",
+      "remote_parent": "61d7f9ffc8665ac002f1ca47bfa5847c56036c04",
+      "subject": "docs(E2-05): record locked self-send verification",
+      "verification": "Connected @GitHub integration verified the exact local tree and mapped parent, advanced main without force, and fetched the generated compatibility report."
+    },
+    {
+      "local": "01be1361f11cff0d591fc556ace3809a4ea8bc3e",
+      "remote": "c263a2e0c1f4538437e69510c7976dfd7d12a62c",
+      "tree": "5a818c307ddb32b06088cfd11abe8fe878bfd9de",
+      "local_parent": "503c9fa1afcf84f279baf17c7d9046e03382f53f",
+      "remote_parent": "98e563d83e23cd1cbe81e42730a68d662f4d9826",
+      "subject": "test(E2-05): cover nonpositive #CYCLE route",
+      "verification": "Connected @GitHub integration verified all changed blob SHAs, the exact local tree and mapped parent, and a non-force main update."
+    },
+    {
+      "local": "af50517085ee7f281ba498fde82e6108bd88f0b3",
+      "remote": "6ba20a62b6c3c0f81bddb0bc0ff977ed106b74c0",
+      "tree": "5e3076661b466a2f3750512d1553377732ada948",
+      "local_parent": "01be1361f11cff0d591fc556ace3809a4ea8bc3e",
+      "remote_parent": "c263a2e0c1f4538437e69510c7976dfd7d12a62c",
+      "subject": "fix(verification): preserve OOP oracle CRLF bytes",
+      "verification": "Connected @GitHub integration verified the exact local tree and mapped parent, and advanced main without force."
+    },
+    {
+      "local": "433a0bf33af167fb79e61b303485234e73353005",
+      "remote": "2f44df743d5c434e38514658d209a4fce7acf9e8",
+      "tree": "c14ab92612c2004933598d016fd8a42271c0b482",
+      "local_parent": "af50517085ee7f281ba498fde82e6108bd88f0b3",
+      "remote_parent": "6ba20a62b6c3c0f81bddb0bc0ff977ed106b74c0",
+      "subject": "fix(verification): keep OOP oracle bytes exact",
+      "verification": "Connected @GitHub integration verified the exact local tree and mapped parent, advanced main without force, and fetched the 1,144-byte raw oracle blob."
+    },
+    {
+      "local": "36e8d254bfa567b23a4e9e6a73678a96d1cbc55f",
+      "remote": "908f9bfabcaca97075d930d4b9c52b4effe98384",
+      "tree": "3d50f23a786290d14b0b38dece2732e9b03610c6",
+      "local_parent": "433a0bf33af167fb79e61b303485234e73353005",
+      "remote_parent": "2f44df743d5c434e38514658d209a4fce7acf9e8",
+      "subject": "test(E2-05): verify same-line cycle suffix consumption",
+      "verification": "Connected @GitHub integration verified the six changed blob SHAs, exact local tree and mapped parent, advanced main without force, and fetched the public commit."
     }
   ]
 }
