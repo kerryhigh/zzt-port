@@ -199,6 +199,9 @@ def main() -> None:
     )
     checked_in_serialization_fixtures = []
     checked_in_serialization_fixture_errors = []
+    checked_in_serialization_fixture_details = []
+    checked_in_serialization_comparison_routes = 0
+    checked_in_serialization_comparison_routes_passed = 0
     for item in serialization_formats:
         fixture = item.get("checked_in_fixture")
         if not isinstance(fixture, dict):
@@ -221,6 +224,30 @@ def main() -> None:
             )
             continue
         checked_in_serialization_fixtures.append(item.get("format", "unknown"))
+        comparison = fixture.get("current_production_comparison", {})
+        comparison_is_complete = (
+            comparison.get("exit_code") == 0
+            and comparison.get("bytes_matched") is not None
+            and comparison.get("bytes_matched") == comparison.get("bytes_total")
+        )
+        if comparison.get("bytes_matched") is not None:
+            checked_in_serialization_comparison_routes += 1
+            checked_in_serialization_comparison_routes_passed += int(comparison_is_complete)
+        game_save_bytes = comparison.get("game_save_route_bytes_matched")
+        if game_save_bytes is not None:
+            checked_in_serialization_comparison_routes += 1
+            game_save_passed = comparison_is_complete and game_save_bytes == fixture.get("size_bytes")
+            checked_in_serialization_comparison_routes_passed += int(game_save_passed)
+        checked_in_serialization_fixture_details.append(
+            {
+                "format": item.get("format", "unknown"),
+                "path": relative_path,
+                "fixture": fixture,
+                "comparison": comparison,
+                "comparison_is_complete": comparison_is_complete,
+                "game_save_bytes": game_save_bytes,
+            }
+        )
     serialization_boundary_matrices = [
         item
         for item in serialization_manifest.get("verified_boundary_subcases", [])
@@ -953,6 +980,10 @@ def main() -> None:
         if str(supplemental_run.get("date", ""))[:10] >= str(latest_focused_run.get("date", ""))[:10]:
             latest_focused_run = supplemental_run
 
+    serialization_focused_run = serialization_manifest.get("focused_verification", {})
+    if str(serialization_focused_run.get("date", ""))[:10] >= str(latest_focused_run.get("date", ""))[:10]:
+        latest_focused_run = serialization_focused_run
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
@@ -1038,11 +1069,12 @@ def main() -> None:
         f"- Direct Pascal `.ZZT` short-string stale tails: **{pascal_world_stale_tails.get('fields_matched', 'not recorded')}/{pascal_world_stale_tails.get('fields_configured', 'not recorded')}** fields and {pascal_world_stale_tails.get('file_bytes_matched', 'not recorded')}/{pascal_world_stale_tails.get('file_bytes_total', 'not recorded')} complete-file bytes matched; IsSave byte {pascal_world_stale_tails.get('is_save_byte', 'not recorded')}; result {pascal_world_stale_tails.get('result', 'not recorded')} (D/DP; AC002 remains partial).",
         f"- Direct Pascal `BoardClose`/`WorldSave` differential: **{pascal_boardclose_worldsave.get('bytes_matched', 'not recorded')}/{pascal_boardclose_worldsave.get('world_size_bytes', 'not recorded')}** full `.ZZT` bytes matched production serialization; SHA-256 `{pascal_boardclose_worldsave.get('sha256', 'not recorded')}`; unexplained mismatches: {pascal_boardclose_worldsave.get('byte_differences', 'not recorded')}.",
         f"- Source-produced legacy-format samples in [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json): **{serialization_samples_matched}/{len(serialization_formats)}** have complete byte comparisons; this establishes one valid sample per listed format, not the outstanding serialized-field and malformed-boundary matrix.",
-        f"- Checked-in source-produced valid format fixtures: **{len(checked_in_serialization_fixtures)}/{len(serialization_formats)}** have verified paths, sizes, and SHA-256 values; formats: {', '.join(checked_in_serialization_fixtures) or 'none'}; missing or mismatched: {len(checked_in_serialization_fixture_errors)}. Fixture samples do not close E2-02-AC001 by themselves.",
+        f"- Checked-in source-produced valid format fixtures: **{len(checked_in_serialization_fixtures)}/{len(serialization_formats)}** have verified paths, sizes, and SHA-256 values; current exact production routes: **{checked_in_serialization_comparison_routes_passed}/{checked_in_serialization_comparison_routes}**; formats: {', '.join(checked_in_serialization_fixtures) or 'none'}; missing or mismatched: {len(checked_in_serialization_fixture_errors)}. Fixture samples do not close E2-02-AC001 by themselves.",
         *([
-            f"  - `{item.get('format', 'unknown')}`: {item.get('comparison', {}).get('bytes_matched', 'not recorded')}/{item.get('comparison', {}).get('bytes_total', 'not recorded')} bytes; SHA-256 `{item.get('sha256', 'not recorded')}`; {'pass' if item.get('comparison', {}).get('exit_code') == 0 and item.get('comparison', {}).get('bytes_matched') == item.get('comparison', {}).get('bytes_total') else 'pending/fail'} ({item.get('evidence_class', 'unclassified')})."
-            for item in serialization_formats
-        ] if serialization_formats else ["  - No source-produced serialization samples are recorded in a manifest."]),
+            f"  - `{item['format']}` `{item['path']}`: {item['fixture'].get('size_bytes', 'not recorded')} file bytes, SHA-256 `{item['fixture'].get('sha256', 'not recorded')}`; primary production route {item['comparison'].get('bytes_matched', 'not recorded')}/{item['comparison'].get('bytes_total', 'not recorded')} bytes {'pass' if item['comparison_is_complete'] else 'pending/fail'} ({item['fixture'].get('evidence_class', 'unclassified')});"
+            + (f" separate game-save route {item['game_save_bytes']}/{item['fixture'].get('size_bytes', 'not recorded')} bytes {'pass' if item['comparison_is_complete'] and item['game_save_bytes'] == item['fixture'].get('size_bytes') else 'pending/fail'};" if item['game_save_bytes'] is not None else "")
+            for item in checked_in_serialization_fixture_details
+        ] if checked_in_serialization_fixture_details else ["  - No checked-in source-produced serialization samples are recorded in a manifest."]),
         *([boundary_matrix_summary(item) for item in serialization_boundary_matrices] if serialization_boundary_matrices else []),
         f"- Source-derived expectation cases: **{evidence.get('source_derived_expectations', 'not enumerated')}**; these are separate from compiled-Pascal probes.",
         f"- Production-only regression cases: **{evidence.get('production_only_regressions', 'not enumerated')}**; these remain separate from direct Pascal probes and differentials.",
