@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-09-e2-03-board-prepare-current-routine-mapping",
+  "date": "2026-12-09",
+  "blocker": "E2-03",
+  "related_blockers": [
+    "E2-03",
+    "E2-06"
+  ],
+  "acceptance_case": "E2-03-AC001",
+  "related_acceptance_cases": [
+    "E2-03-AC001",
+    "E2-06-AC001",
+    "E2-06-AC003",
+    "E2-06-AC004"
+  ],
+  "evidence_class": [
+    "D",
+    "DP",
+    "P",
+    "S"
+  ],
+  "result": "partial_current_source_board_prepare_shared_path_mapping",
+  "acceptance_case_status": "partial",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-20",
+  "acceptance_case_count": 58,
+  "acceptance_case_ids_changed": [],
+  "source_revision": "7010f0c29d600408640a35ace62b616a190138fe",
+  "source_tree_sha": "a979aac07ab6f4e9a6bf3bf2fee21d0bd1ce6976",
+  "source_parent": "0b538824eb28e64d9c4d1ecf8a8189bb6ab23d63",
+  "published_source_commit": "5997b8e0af260e2b54ccbe3882da90df34e0b8bb",
+  "published_tree_sha": "a979aac07ab6f4e9a6bf3bf2fee21d0bd1ce6976",
+  "published_checkpoint_verified": true,
+  "routine_mapping": {
+    "id": "E2-03-ROUTINE-GAME-BOARDPREPARETILEFORPLACEMENT",
+    "pascal_symbol": "BoardPrepareTileForPlacement",
+    "source_location": [
+      "third_party/reconstruction-of-zzt/SRC/GAME.PAS:67",
+      "third_party/reconstruction-of-zzt/SRC/GAME.PAS:986"
+    ],
+    "production_implementation": [
+      "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_prepare_tile_for_placement"
+    ],
+    "tested_scenarios": [
+      "player refusal still redraws",
+      "object removal adjusts links and current tick",
+      "solid target clears",
+      "placeable water preserves under-tile",
+      "zero-length script alias is removed while positive alias survives replacement allocation"
+    ],
+    "verification_result": "Five current-source calls matched 67/67 fields; other board/stat/allocator histories remain unverified."
+  },
+  "test_fixtures": [
+    "tools/pascal-compat/STATPREP.PAS",
+    "tools/pascal-compat/compare-stat-prepare.js",
+    "tools/pascal-compat/verify.ps1 -BoardPrepareOnly"
+  ],
+  "direct_pascal": {
+    "sessions": 4,
+    "sessions_passed": 4,
+    "fresh_capture_runs": 2,
+    "fresh_capture_runs_byte_identical": true,
+    "output": {
+      "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out",
+      "bytes": 172,
+      "sha256": "e935d947480ad58213310d679dc696b14c7b65fbf23d6c0d673440341171a8a0",
+      "git_blob_sha": "5d0d2e2b33fca4c8789ed4dc570ed5015d794952"
+    }
+  },
+  "differential": {
+    "comparisons": 1,
+    "comparisons_passed": 1,
+    "calls_matched": 5,
+    "calls_total": 5,
+    "fields_matched": 67,
+    "fields_total": 67,
+    "unexplained_mismatches": 0
+  },
+  "production_regression": {
+    "runtime_suite_runs": 1,
+    "passed": 1,
+    "capture_module_bytes": 288917,
+    "capture_module_sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0"
+  },
+  "reference_source_sha256": {
+    "GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596"
+  },
+  "production_source_sha256": {
+    "zoo_game.c": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9"
+  },
+  "oracle_interventions": [
+    "Deterministic setup for each scenario; original New/AddStat/BoardPrepareTileForPlacement operations run.",
+    "VideoWriteText replaced with a counter to capture redraw calls only.",
+    "Logical alias relationships and bytes are compared; numeric host pointer values are not compared.",
+    "No gameplay semantics or expected oracle values changed."
+  ],
+  "toolchain": {
+    "turbo_pascal": "Borland Turbo Pascal 5.5",
+    "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+    "dosbox_x": "2022.09.0",
+    "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+    "node": "22.19.0",
+    "python": "3.13.7",
+    "android_ndk": "27.2.12479018",
+    "clang": "18.0.3"
+  },
+  "limitations": [
+    "Other board cleanup contexts and allocator histories are not exhaustive.",
+    "Board edges, all target elements, allocation failures, and full editor workflow remain unverified.",
+    "No acceptance closure, integrated fixture, clean-suite, or blocker-closure credit."
+  ],
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "blocker_closure_credit": false,
+  "evidence_markdown": "tools/compatibility/evidence/2026-12-09-e2-03-board-prepare-current-routine-mapping.md"
+}

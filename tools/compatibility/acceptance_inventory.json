@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-19",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-20",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10395,12 +10395,32 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:67",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:986"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_prepare_tile_for_placement"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/STATPREP.PAS",
+          "tools/pascal-compat/compare-stat-prepare.js",
+          "tools/pascal-compat/verify.ps1 -BoardPrepareOnly",
+          "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-prepare-current-routine-mapping.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-board-prepare-alias.out",
+            "git_blob_sha": "5d0d2e2b33fca4c8789ed4dc570ed5015d794952",
+            "bytes": 172,
+            "sha256": "e935d947480ad58213310d679dc696b14c7b65fbf23d6c0d673440341171a8a0",
+            "fresh_sessions": 2,
+            "byte_identical": true,
+            "current_source_rerun_exact_match": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source BoardPrepareTileForPlacement comparison matched 67/67 fields over five calls; two fresh Pascal captures matched the retained oracle byte-for-byte. Remaining routine routes and allocator histories are partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; five controlled BoardPrepare calls only",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-prepare-current-routine-mapping.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDSHOOT",
@@ -63539,6 +63559,31 @@
     "unexplained_mismatches": 0,
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-shoot-current-routine-mapping.md",
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-shoot-current-routine-mapping.json",
+    "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_14": {
+    "revision": "engine-2.0-initial-freeze-correction-20",
+    "previous_revision": "engine-2.0-initial-freeze-correction-19",
+    "date": "2026-12-09",
+    "reason": "Map GAME.PAS BoardPrepareTileForPlacement to the shared zoo_board_prepare_tile_for_placement routine using the current-source five-call direct Pascal/production matrix. Two fresh Pascal outputs repeated exactly and matched the existing pinned alias probe; acceptance scope remains frozen at 58 cases.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-BOARDPREPARETILEFORPLACEMENT"
+    ],
+    "current_source_direct_pascal_sessions": 4,
+    "current_source_fresh_probe_outputs": 2,
+    "current_source_direct_differential_comparisons": 1,
+    "current_source_calls_matched": "5/5",
+    "current_source_fields_matched": "67/67",
+    "fresh_output_repeatability": "2/2 byte-identical",
+    "production_runtime_suite": "1/1 passed",
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-prepare-current-routine-mapping.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-prepare-current-routine-mapping.json",
     "new_acceptance_cases": 0,
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
