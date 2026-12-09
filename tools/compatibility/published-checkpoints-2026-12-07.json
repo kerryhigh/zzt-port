@@ -362,6 +362,15 @@
       "remote_parent": "d0db2561c5abb7a62320b9b0a2c6cf253fc0063d",
       "subject": "docs(verification): report latest OOP flow run",
       "verification": "Connected GitHub integration verified the exact local tree and mapped parent, advanced main without force, and fetched the corrected latest focused-run summary."
+    },
+    {
+      "local": "8ab86d51a434c94b110d7cebb3a87bf84647e838",
+      "remote": "fb4dbb9543fa3622cbe9f0836912685f09cf4928",
+      "tree": "b5e1847bf7083b2b791954ea44c09865ed08905f",
+      "local_parent": "ddfab8997f4e5e848da38bddac9a05ee19c93ce7",
+      "remote_parent": "12b8de3b83371b1ab1123952e5f04287aae49776",
+      "subject": "fix(verification): map OOP suffix evidence to branches",
+      "verification": "Connected GitHub integration verified the changed acceptance/latest-verification blob SHAs, exact tree and mapped parent, then advanced main without force."
     }
   ]
 }
