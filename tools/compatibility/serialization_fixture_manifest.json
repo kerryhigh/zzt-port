@@ -166,7 +166,7 @@
         "configured_runner_invocations_added": 0
       },
       "evidence": "tools/compatibility/evidence/2026-11-28-e2-02-pascal-hi-truncation-matrix.md",
-      "scope_note": "All .HI prefix lengths 0 through 1,589 pass D/DP. Other .HI malformed/read-error cases and the remaining .ZZT/.SAV/.BRD matrix remain open; this does not complete AC003/AC004 or E2-02."
+      "scope_note": "All .HI prefix lengths 0 through 1,589 pass D/DP. Other .HI malformed/read-error and applicable trailing-data classes remain unverified. The .ZZT and .SAV strict-prefix matrices and .BRD record strict-prefix matrix are separately recorded supplemental coverage; none completes AC003/AC004 or E2-02."
     },
     {
       "probe": "tools/pascal-compat/TITLEIN.PAS mode M / FULLFILE.ZZT",
@@ -305,7 +305,7 @@
         "engine_source_revision": "e64e948c5240385e017c378c7ce326b90ff8ae38"
       },
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-brd-every-byte-truncation.md",
-      "scope_note": "Every strict prefix of this source-produced .BRD record is paired D/DP evidence. The same runner now also verifies separate valid trailing-data and save/reopen subcases, listed below. The .ZZT/.SAV matrix, other .BRD malformed classes, AC003/AC004, and E2-02 remain open."
+      "scope_note": "Every strict prefix of this source-produced .BRD record is paired D/DP evidence. The same runner also verifies separate valid trailing-data and save/reopen subcases, listed below. Other .BRD malformed classes remain open. The .ZZT/.SAV prefix matrices are separately complete supplemental coverage; AC003/AC004 and E2-02 remain open."
     },
     {
       "probe": "tools/pascal-compat/verify-brd-truncation.ps1 / EXTRATRL.BRD",
@@ -477,7 +477,7 @@
       },
       "published_revision": "391d0abb1256e0dfbdb10820c63cf173cf60c9b9",
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-header-prefix.md",
-      "scope_note": "Supplemental fixed-header coverage only. No acceptance case, blocker, or E2-10 fixture is closed; full-world .ZZT/.SAV truncation and other malformed-format cases remain required."
+      "scope_note": "Supplemental fixed-header coverage only. No acceptance case, blocker, or E2-10 fixture is closed. Full .ZZT and .SAV strict-prefix matrices are separately complete supplemental evidence; other malformed-format classes remain open."
     },
     {
       "probe": "tools/pascal-compat/SAVBODY.PAS / tools/pascal-compat/verify-sav-body-boundaries.ps1",
@@ -865,7 +865,7 @@
       "blocker_closure": false,
       "published_revision": "6d3ff6492441e5d38464341b3da4b8673044c382",
       "evidence": "tools/compatibility/evidence/2026-12-02-e2-02-pascal-sav-body-boundaries.md",
-      "scope_note": "Supplemental record-boundary and sampled-interior coverage only. Every-body-prefix, remaining malformed/error-class, full .ZZT, and remaining .BRD/.HI classes remain open. No clean-suite, integrated fixture, or acceptance-case closure credit."
+      "scope_note": "Supplemental record-boundary and sampled-interior coverage only. All .SAV body prefixes and full .ZZT strict prefixes are separately complete supplemental evidence. Remaining malformed/error-class coverage and applicable .BRD/.HI classes remain open. No clean-suite, integrated-fixture, or acceptance-case closure credit."
     }
   ],
   "remaining": [
