@@ -1,0 +1,76 @@
+{
+  "schema": "zzt-engine-2.0-source-mapping-v1",
+  "id": "2026-12-09-e2-03-board-enter-source-mapping",
+  "date": "2026-12-09",
+  "blocker": "E2-03",
+  "acceptance_case_status": "partial",
+  "source_inventory_id": "E2-03-ROUTINE-GAME-BOARDENTER",
+  "source_symbol": "GAME.PAS::BoardEnter",
+  "source_location": [
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1307-1320"
+  ],
+  "production_implementation": [
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_enter",
+    "state->func_draw_sidebar is a presentation callback and remains a platform adapter"
+  ],
+  "current_source": {
+    "local_revision": "15f69e53912431d4b8a6739e12ffeaa4d2b53a3d",
+    "tree_sha": "8a04ad98824a84b5115ed55ee064912fb9d4d125",
+    "published_revision": "60a4701a0f52ce435afc1684168a98b400091c69",
+    "pascal_game_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+    "production_file_sha256": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+    "production_function_bytes": 462,
+    "production_function_sha256": "B811336EB1D325BB19134FF3D008974C691FAD978EABA1609EF97891E90B4C78",
+    "function_body_matches_prior_tested_source": true,
+    "prior_tested_revision": "cb6707cf8debafe4e8081985445c4748469e98d3"
+  },
+  "reused_evidence": {
+    "classification": "D+DP from prior run; S mapping added in this record",
+    "direct_pascal_probe": "tools/pascal-compat/BOARDENT.PAS",
+    "direct_pascal_output": {
+      "generated_path": "build/pascal-compat-verification/BOARDENT.OUT",
+      "bytes": 474,
+      "sha256": "DEBE775C8BCA090EBA0CED94E3846AAF2C39A834419598036110C7C0AB87C84",
+      "checked_in": false
+    },
+    "production_comparator": "tools/pascal-compat/compare-board-edge.js",
+    "production_capture": "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+    "evidence": [
+      "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+      "tools/compatibility/evidence/2026-11-30-e2-04-board-edge-branch-map.md"
+    ],
+    "routes": [
+      "north success",
+      "south success",
+      "west success",
+      "east success",
+      "blocked destination rollback",
+      "destination already contains player"
+    ],
+    "actual_production_transition_path_exercised": [
+      "zoo_e_board_edge_touch",
+      "zoo_board_change",
+      "zoo_board_close",
+      "zoo_board_open",
+      "zoo_call_stack_tick",
+      "zoo_stat_move",
+      "zoo_board_draw_transition",
+      "zoo_board_enter"
+    ],
+    "fields_matched": 60,
+    "fields_total": 60,
+    "routes_matched": 6,
+    "routes_total": 6,
+    "source_revision_of_prior_behavioral_evidence": "cb6707cf8debafe4e8081985445c4748469e98d3"
+  },
+  "evidence_class_for_mapping_record": "S",
+  "inventory_behavioral_evidence_class": "D+DP+S",
+  "scope_status": "shared_engine_mapping_verified_partial; prior six-route full-transition differential reused",
+  "verification_result": "Current Pascal BoardEnter maps to shared zoo_board_enter. Its current production function body is hash-identical to the previously tested body, which participated in six actual board-edge transitions matching 60/60 fields. Dark-room hint and broader lifecycle routes remain open.",
+  "new_direct_pascal_sessions": 0,
+  "new_differential_invocations": 0,
+  "new_acceptance_cases": 0,
+  "new_integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "blocker_closure_credit": false
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-23",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-24",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10350,12 +10350,33 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:83",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1307"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_enter",
+          "state->func_draw_sidebar presentation callback is a platform adapter"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BOARDENT.PAS",
+          "tools/pascal-compat/compare-board-edge.js",
+          "tools/runtime-compat/oop_movement.c::run_integrated_board_edge_actual_transition_checks",
+          "tools/compatibility/evidence/2026-11-26-e2-03-board-edge-full-transition-differential.md",
+          "tools/compatibility/evidence/2026-12-09-e2-03-board-enter-source-mapping.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "build/pascal-compat-verification/BOARDENT.OUT",
+            "git_blob_sha": null,
+            "bytes": 474,
+            "sha256": "debe775c8bca090eba0ced94e3846aaf2c39a834419598036110c7c0ab87c84",
+            "generated_at_source_revision": "cb6707cf8debafe4e8081985445c4748469e98d3",
+            "regenerated_by": "tools/pascal-compat/BOARDENT.PAS",
+            "checked_in": false
+          }
+        ],
+        "evidence_class": "D+DP+S",
+        "verification_result": "Partial: existing direct Pascal BOARDENT capture and full-production board-edge replay matched 6/6 routes and 60/60 fields through actual zoo_board_enter. The current zoo_board_enter body is identical by SHA-256 to the previously tested body. This is reused historical evidence, not a new run; dark-room hint and broader lifecycle routes remain open.",
+        "scope_status": "shared_engine_mapping_verified_partial; six existing full-transition routes include BoardEnter, dark-room hint and broader lifecycle routes remain open",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-enter-source-mapping.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-BOARDOPEN",
