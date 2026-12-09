@@ -19081,27 +19081,29 @@
           "tools/pascal-compat/verify.ps1::ElementDrawOnly",
           "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
           "tools/runtime-compat/verify.ps1",
-          "tools/compatibility/evidence/2026-11-29-e2-04-duplicator-draw-cases.md"
+          "tools/compatibility/evidence/2026-11-29-e2-04-duplicator-draw-cases.md",
+          "tools/compatibility/evidence/2026-12-09-e2-04-draw-branch-matrix.md"
         ],
-        "verification_result": "Partial: directly compiled Pascal and shared production callback match all six Duplicator draw P1 values (0 through 5) and 12/12 captured fields, including the default branch. Other callback coverage, draw contexts, and integrated interactions remain open.",
+        "verification_result": "Partial: the fresh 2026-12-09 D/DP run matches all six Duplicator draw P1 values (0 through 5) and 12/12 captured fields, including every explicit arm and the default branch. Other callback coverage, draw contexts, and integrated interactions remain open.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_draw"
         ],
         "oracle_output": {
           "files": [
             {
-              "path": "build/pascal-compat-element-draw/DRAWPRB.OUT",
-              "bytes": 1861,
-              "sha256": "C66699F31F591A2EA0CF6BB6C99D26E73E206D443693032BB86648BCB862D475",
-              "produced_in_focused_run": "2026-11-29-e2-04-duplicator-draw-cases"
+              "path": "tools/pascal-compat/oracle-outputs/DRAWPRB.OUT",
+              "bytes": 3494,
+              "sha256": "f0fdba2171cd680daee04e4c60a89f9a384be45e39a3cf2e62886a55a1f17848",
+              "git_blob_sha": "04c37ad9cfc5c4cc3431cffd58b8954bdc638a32",
+              "produced_in_focused_run": "2026-12-09-ElementDrawOnly"
             },
             {
               "path": "build/runtime-compatibility/oop_movement.wasm",
-              "bytes": 211251,
-              "sha256": "E77DEAB0BA69AFEDB58BF8D46A084BD28EEF0CEEBE30707721BB9A83E27BD4AA"
+              "bytes": 287524,
+              "sha256": "dbd94bd1983f8c0f27b665346fd3c9aadf00c6218fc2f0a7d798712bf1324e49"
             }
           ],
-          "produced_in_focused_run": "2026-11-29-e2-04-duplicator-draw-cases",
+          "produced_in_focused_run": "2026-12-09-ElementDrawOnly",
           "comparison_class": "D+DP",
           "metrics": {
             "cases_matched": 6,
@@ -19124,7 +19126,9 @@
           ],
           "production_effects": "The actual production E_DUPLICATOR draw_func matched each direct Pascal DrawProc glyph, including P1=0 default behavior."
         },
-        "scope_status": "shared_engine_mapping_verified_for_captured_path"
+        "scope_status": "shared_engine_mapping_verified_for_captured_path",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-draw-branch-matrix.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-04-CALLBACK-ELEMENTDUPLICATORTICK",
@@ -21008,6 +21012,7 @@
           "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DRAWPRB.OUT",
           "bytes": 3494,
           "sha256": "f0fdba2171cd680daee04e4c60a89f9a384be45e39a3cf2e62886a55a1f17848",
+          "git_blob_sha": "04c37ad9cfc5c4cc3431cffd58b8954bdc638a32",
           "comparison_class": "D+DP",
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
@@ -31721,9 +31726,66 @@
         "routine": "ElementDuplicatorDraw",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:923",
         "source_text": "case P1 of",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/DRAWPRB.PAS::CaptureDuplicator",
+          "tools/pascal-compat/compare-element-draw.js",
+          "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+          "tools/pascal-compat/verify.ps1::ElementDrawOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-draw-branch-matrix.md"
+        ],
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_duplicator_draw"
+        ],
+        "oracle_probe": "tools/pascal-compat/DRAWPRB.PAS:147-154::CaptureDuplicator",
+        "verification_result": "A fresh direct compiled-Pascal/production comparison matches all six P1 cases (0 through 5) and 12/12 captured P1/glyph values. P1=1..5 selects each explicit case arm; P1=0 selects else. The arm mapping is source-derived from the fixture's explicit P1 values; the case selector is not instrumented. E2-04-AC001/AC005 remain partial.",
+        "scope_status": "directly_verified_all_case_arms_and_default_D_DP_with_fixture_values_source_mapped",
+        "scope_resolution": "The direct DRAWPRB probe sets P1 to 0..5. Each raw P1 value and returned character byte matches the shared production draw callback.",
+        "branch_outcome_mapping": {
+          "case_arm_case_names": [
+            "duplicator-p1-1",
+            "duplicator-p1-2",
+            "duplicator-p1-3",
+            "duplicator-p1-4",
+            "duplicator-p1-5"
+          ],
+          "default_case_names": [
+            "duplicator-p1-0-default"
+          ],
+          "not_reached_case_names": [],
+          "route_names_by_case_id": {
+            "duplicator-p1-0-default": "P1=0, default arm, glyph 250",
+            "duplicator-p1-1": "P1=1, explicit arm, glyph 250",
+            "duplicator-p1-2": "P1=2, explicit arm, glyph 249",
+            "duplicator-p1-3": "P1=3, explicit arm, glyph 248",
+            "duplicator-p1-4": "P1=4, explicit arm, glyph 111",
+            "duplicator-p1-5": "P1=5, explicit arm, glyph 79"
+          },
+          "mapping_basis": "D+DP compares the captured P1 and returned glyph values; S maps each explicit P1 fixture value to the Pascal case arm/default branch."
+        },
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/DRAWPRB.OUT",
+              "bytes": 3494,
+              "sha256": "f0fdba2171cd680daee04e4c60a89f9a384be45e39a3cf2e62886a55a1f17848",
+              "git_blob_sha": "04c37ad9cfc5c4cc3431cffd58b8954bdc638a32"
+            }
+          ],
+          "comparison_class": "D+DP",
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 12,
+          "fields_total": 12,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 287524,
+            "sha256": "dbd94bd1983f8c0f27b665346fd3c9aadf00c6218fc2f0a7d798712bf1324e49"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-draw-branch-matrix.md"
+        },
+        "last_evidence_date": "2026-12-09",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-draw-branch-matrix.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0937",

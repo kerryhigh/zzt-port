@@ -1,6 +1,7 @@
 * text=auto eol=lf
 *.md whitespace=-blank-at-eol,-blank-at-eof
 *.PAS -text
+tools/pascal-compat/oracle-outputs/DRAWPRB.OUT -text whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/ZNEGZERO.OUT -text whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/NNEGZERO.OUT -text whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/FWDZERO.OUT -text whitespace=cr-at-eol

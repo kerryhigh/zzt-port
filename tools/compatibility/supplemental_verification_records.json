@@ -996,7 +996,7 @@
         "E2-04-AC001",
         "E2-04-AC005"
       ],
-      "routine": "ElementTransporterDraw StepX=0 branch",
+      "routine": "ElementTransporterDraw StepX=0 and ElementDuplicatorDraw P1 draw branches",
       "evidence_class": "D+DP+S",
       "result": "passed_supplemental_direct_Pascal_production_branch_differential; AC001 and AC005 remain partial",
       "acceptance_case_status": "partial",
@@ -1014,14 +1014,30 @@
       "direct_pascal_output_file": "tools/pascal-compat/oracle-outputs/DRAWPRB.OUT",
       "direct_pascal_output_bytes": 3494,
       "direct_pascal_output_sha256": "f0fdba2171cd680daee04e4c60a89f9a384be45e39a3cf2e62886a55a1f17848",
+      "direct_pascal_output_git_blob_sha": "04c37ad9cfc5c4cc3431cffd58b8954bdc638a32",
       "direct_differential_comparisons": 1,
       "direct_differential_comparisons_passed": 1,
-      "cases_matched": 16,
-      "cases_total": 16,
-      "fields_matched": 16,
-      "fields_total": 16,
+      "cases_matched": 22,
+      "cases_total": 22,
+      "fields_matched": 28,
+      "fields_total": 28,
       "true_branch_cases": 8,
       "false_branch_cases": 8,
+      "additional_branch_results": [
+        {
+          "branch_site_id": "E2-04-BR-ELEMENTS-0923",
+          "routine": "ElementDuplicatorDraw",
+          "case_arms_matched": 5,
+          "case_arms_total": 5,
+          "default_cases_matched": 1,
+          "default_cases_total": 1,
+          "cases_matched": 6,
+          "cases_total": 6,
+          "fields_matched": 12,
+          "fields_total": 12,
+          "mapping_basis": "S: fixture P1 values 1..5 take explicit arms; P1=0 takes default"
+        }
+      ],
       "production_capture": {
         "path": "build/runtime-compatibility/oop_movement.wasm",
         "bytes": 287524,
@@ -1046,9 +1062,9 @@
         "node": "v22.19.0",
         "python": "3.13.7"
       },
-      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-transporter-draw-stepx-branch.md",
-      "summary": "Supplemental E2-04 direct Pascal/production verification classifies both outcomes of ElementTransporterDraw's StepX=0 branch; 16/16 direction/phase glyph values match across eight true and eight false routes. The frozen inventory stays at 58 cases; AC001/AC005 remain partial, with no integrated, clean-suite, or blocker-closure credit.",
-      "detail": "D 1/1 direct Pascal probe session; DP 1/1 comparator invocation and 16/16 glyph values matched; S maps StepX from explicit fixture setup, without predicate instrumentation; P runtime compatibility suite passed twice; zero unexplained mismatches."
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-draw-branch-matrix.md",
+      "summary": "Supplemental E2-04 direct Pascal/production verification maps frozen Transporter StepX and Duplicator P1 draw branches. One comparison matches 22/22 focused routes and 28/28 fields: 16 Transporter glyphs (eight true/eight false) and six Duplicator case/default routes. The frozen inventory stays at 58 acceptance cases; AC001/AC005 remain partial, with no integrated, clean-suite, or blocker-closure credit.",
+      "detail": "D 1/1 direct Pascal probe session; DP 1/1 comparator invocation; Transporter 16/16 glyph values, Duplicator 6/6 routes and 12/12 P1/glyph fields, 22/22 focused cases and 28/28 values overall; S maps branch outcomes from explicit fixture inputs without predicate instrumentation; P runtime compatibility suite passed twice; zero unexplained mismatches."
     }
   ]
 }
