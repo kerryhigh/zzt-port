@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-09-e2-04-element-move",
+  "date": "2026-12-09",
+  "blocker": "E2-04",
+  "frozen_branch_id": "E2-04-BR-ELEMENTS-0884",
+  "routine_id": "E2-04-ROUTINE-ELEMENTS-ELEMENTMOVE",
+  "evidence_class": ["D", "DP", "P", "S"],
+  "status": "passed_supplemental_routine_local_differential",
+  "branch_outcomes": [
+    {
+      "case": "stat-present",
+      "source_route": "GetStatIdAt finds stat 1 at (11,10); ElementMove calls MoveStat",
+      "production_route": "zoo_stat_get finds stat 1; zoo_element_move calls zoo_stat_move"
+    },
+    {
+      "case": "tile-only",
+      "source_route": "GetStatIdAt returns -1; ElementMove copies the tile and clears the old element",
+      "production_route": "zoo_stat_get returns NULL; zoo_element_move copies the tile and clears the old element"
+    }
+  ],
+  "oracle": {
+    "source": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS",
+    "source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+    "probe": "tools/pascal-compat/ELMOVE.PAS",
+    "output": "tools/pascal-compat/oracle-outputs/ELMOVE.OUT",
+    "output_bytes": 214,
+    "output_sha256": "821e2629e156a1ee16ff397de3c41cfa8db41437fe63e9e12a1fb8b9ba74e28c",
+    "output_git_blob_sha": "a5f4bd5faf1a603ba0ff4fcbe586538bc319eea1",
+    "line_endings": "DOS CRLF preserved",
+    "fresh_direct_pascal_sessions": 2,
+    "sessions_byte_identical": true
+  },
+  "production": {
+    "implementation": "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_move",
+    "source_sha256": "09d754012504974ab46ca6349b94454ee3a8220d31c4b45a838b95c7268711e8",
+    "harness": "tools/runtime-compat/oop_movement.c::run_element_move_capture_checks",
+    "capture": "build/runtime-compatibility/oop_movement.wasm",
+    "capture_bytes": 288917,
+    "capture_sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0",
+    "comparator": "tools/pascal-compat/compare-element-move.js"
+  },
+  "comparison": {
+    "direct_pascal_sessions": 2,
+    "direct_pascal_sessions_passed": 2,
+    "direct_differential_comparisons": 1,
+    "direct_differential_comparisons_passed": 1,
+    "cases_matched": 2,
+    "cases_total": 2,
+    "fields_matched": 68,
+    "fields_total": 68,
+    "unexplained_mismatches": 0,
+    "runtime_suite_runs": 1,
+    "runtime_suite_runs_passed": 1,
+    "runtime_suite_exit_code": 0
+  },
+  "toolchain": {
+    "turbo_pascal": "5.5",
+    "tpc_exe_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+    "dosbox_x_file_version": "2022.09.0",
+    "android_ndk": "27.2.12479018",
+    "node": "v22.19.0"
+  },
+  "revision": {
+    "local_commit": "7d146289943616febd262a7667c39f6e51bcb36b",
+    "tree": "2359cf188f8c8c406f71edb054e229119575d9c0",
+    "local_parent": "863dbd1a576f10b40f4f2131275855daea9acb36",
+    "published_commit": "4d1b6b169f2c8dd879e521a3ad9041c3ee9176e3",
+    "published_parent": "e94b63221467583d800c2b33829e971a02934506",
+    "published_tree": "2359cf188f8c8c406f71edb054e229119575d9c0",
+    "published_checkpoint_verified": true
+  },
+  "acceptance_credit": {
+    "new_acceptance_cases": 0,
+    "frozen_acceptance_case_count": 58,
+    "acceptance_closure_credit": 0,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "release_blocker_closed": false
+  }
+}

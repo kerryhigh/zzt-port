@@ -1235,6 +1235,93 @@
       "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-end-play-branches.md",
       "summary": "Supplemental E2-04 direct Pascal/current-production comparison maps both existing GamePromptEndPlay branch rows. All seven prompt/death cases and 35/35 state fields match; the fixed input tape and source assign the branch outcomes without predicate instrumentation. E2-04-AC001 remains partial; no acceptance, integrated-fixture, or clean-suite closure credit is added.",
       "detail": "D 1/1 direct Pascal session; DP 1/1 direct comparison; S maps the health<=0 route (case 7 true, 1..6 false) and Escape route (cases 3/6 true, 1/2/4/5 false). All 7/7 cases and 35/35 fields match; runtime suite exit 0; no unexplained mismatch. The Escape branch itself is source-mapped because final output captures InputKeyPressed after the routine consumes it. Inventory stays at 58 cases and E2-04 remains partial."
+    },
+    {
+      "id": "2026-12-09-e2-04-element-move",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "related_branch_rows": [
+        "E2-04-BR-ELEMENTS-0884"
+      ],
+      "routine": "ElementMove stat-present and tile-only routes",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_supplemental_direct_Pascal_production_branch_differential; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "7d146289943616febd262a7667c39f6e51bcb36b",
+      "source_tree_sha": "2359cf188f8c8c406f71edb054e229119575d9c0",
+      "source_parent": "863dbd1a576f10b40f4f2131275855daea9acb36",
+      "worktree_changes_included_in_checkpoint": true,
+      "published_source_commit": "4d1b6b169f2c8dd879e521a3ad9041c3ee9176e3",
+      "published_tree_sha": "2359cf188f8c8c406f71edb054e229119575d9c0",
+      "published_parent": "e94b63221467583d800c2b33829e971a02934506",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": "ELMOVE.PAS, compare-element-move.js, raw ELMOVE.OUT exact 214-byte CRLF blob a5f4bd5faf1a603ba0ff4fcbe586538bc319eea1, and all eight implementation checkpoint blobs read back through the connected GitHub integration",
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_file": "tools/pascal-compat/oracle-outputs/ELMOVE.OUT",
+      "direct_pascal_output_bytes": 214,
+      "direct_pascal_output_sha256": "821e2629e156a1ee16ff397de3c41cfa8db41437fe63e9e12a1fb8b9ba74e28c",
+      "direct_pascal_output_git_blob_sha": "a5f4bd5faf1a603ba0ff4fcbe586538bc319eea1",
+      "oracle_output_line_endings_normalized": false,
+      "oracle_interventions": [
+        "Two fresh Turbo Pascal 5.5 sessions compile and invoke the original ElementMove routine using controlled board/stat setup for one stat-present and one tile-only route. No gameplay routine, branch predicate, or reference semantics are patched. Captured DOS output retains CRLF."
+      ],
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 68,
+      "fields_total": 68,
+      "metrics_are_per_run": true,
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 288917,
+        "sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0"
+      },
+      "source_hashes": {
+        "pascal_elements_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "pascal_probe_source_sha256": "52e25fe7ea468b05749fba54b55a804c1e7182567ed73df8416b82767495f86e",
+        "production_elements_source_sha256": "09d754012504974ab46ca6349b94454ee3a8220d31c4b45a838b95c7268711e8",
+        "production_comparator_sha256": "36e0dacec7c17773d624d86ab8825d55b3fb6e8c08b828116482e36550d4b975",
+        "production_capture_harness_sha256": "c5d157d4cd2f22a80598bc4186214d1db31140c60014f4f4098d5abf493a8a7"
+      },
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "branch_outcome_mapping": {
+        "E2-04-BR-ELEMENTS-0884": {
+          "true_cases": [
+            "stat-present"
+          ],
+          "false_cases": [
+            "tile-only"
+          ],
+          "mapping_basis": "S: stat 1 is at the source tile in the stat-present setup; the tile-only setup has StatCount=0, so GetStatIdAt returns -1."
+        }
+      },
+      "unexplained_mismatches": 0,
+      "release_blocker_closed": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-12",
+      "inventory_case_count": 58,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "acceptance_closure_credit": 0,
+      "blocker_closure_credit": 0,
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "tpc_exe_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_file_version": "2022.09.0",
+        "android_ndk": "27.2.12479018",
+        "node": "v22.19.0",
+        "python": "Python 3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md",
+      "summary": "Supplemental E2-04 direct compiled-Pascal and shared-production comparison covers both existing ElementMove branch outcomes. Two Pascal sessions are byte-identical; 2/2 routes and 68/68 state/draw values match, with the runtime suite passing. E2-04-AC001 remains partial; no acceptance closure, integrated fixture, clean-suite, or blocker credit is added.",
+      "detail": "D 2/2 fresh direct Pascal sessions; DP 1/1 comparator invocation; S maps the controlled stat-present route to true and tile-only route to false. All 2/2 routes and 68/68 captured values match; P runtime suite exit 0; no unexplained mismatch. Existing frozen inventory remains 58 cases and E2-04 remains partial.",
+      "differential_comparisons_passed": 1,
+      "published_revision": "4d1b6b169f2c8dd879e521a3ad9041c3ee9176e3"
     }
   ]
 }
