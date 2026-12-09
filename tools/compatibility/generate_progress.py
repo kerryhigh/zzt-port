@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -196,6 +197,30 @@ def main() -> None:
         and item.get("comparison", {}).get("bytes_matched")
         == item.get("comparison", {}).get("bytes_total")
     )
+    checked_in_serialization_fixtures = []
+    checked_in_serialization_fixture_errors = []
+    for item in serialization_formats:
+        fixture = item.get("checked_in_fixture")
+        if not isinstance(fixture, dict):
+            continue
+        relative_path = fixture.get("path")
+        fixture_path = ROOT / relative_path if isinstance(relative_path, str) else None
+        if fixture_path is None or not fixture_path.is_file():
+            checked_in_serialization_fixture_errors.append(
+                f"{item.get('format', 'unknown')}: missing fixture"
+            )
+            continue
+        fixture_bytes = fixture_path.read_bytes()
+        if (
+            len(fixture_bytes) != fixture.get("size_bytes")
+            or hashlib.sha256(fixture_bytes).hexdigest()
+            != str(fixture.get("sha256", "")).lower()
+        ):
+            checked_in_serialization_fixture_errors.append(
+                f"{item.get('format', 'unknown')}: size/hash mismatch"
+            )
+            continue
+        checked_in_serialization_fixtures.append(item.get("format", "unknown"))
     serialization_boundary_matrices = [
         item
         for item in serialization_manifest.get("verified_boundary_subcases", [])
@@ -1013,6 +1038,7 @@ def main() -> None:
         f"- Direct Pascal `.ZZT` short-string stale tails: **{pascal_world_stale_tails.get('fields_matched', 'not recorded')}/{pascal_world_stale_tails.get('fields_configured', 'not recorded')}** fields and {pascal_world_stale_tails.get('file_bytes_matched', 'not recorded')}/{pascal_world_stale_tails.get('file_bytes_total', 'not recorded')} complete-file bytes matched; IsSave byte {pascal_world_stale_tails.get('is_save_byte', 'not recorded')}; result {pascal_world_stale_tails.get('result', 'not recorded')} (D/DP; AC002 remains partial).",
         f"- Direct Pascal `BoardClose`/`WorldSave` differential: **{pascal_boardclose_worldsave.get('bytes_matched', 'not recorded')}/{pascal_boardclose_worldsave.get('world_size_bytes', 'not recorded')}** full `.ZZT` bytes matched production serialization; SHA-256 `{pascal_boardclose_worldsave.get('sha256', 'not recorded')}`; unexplained mismatches: {pascal_boardclose_worldsave.get('byte_differences', 'not recorded')}.",
         f"- Source-produced legacy-format samples in [`serialization_fixture_manifest.json`](tools/compatibility/serialization_fixture_manifest.json): **{serialization_samples_matched}/{len(serialization_formats)}** have complete byte comparisons; this establishes one valid sample per listed format, not the outstanding serialized-field and malformed-boundary matrix.",
+        f"- Checked-in source-produced valid format fixtures: **{len(checked_in_serialization_fixtures)}/{len(serialization_formats)}** have verified paths, sizes, and SHA-256 values; formats: {', '.join(checked_in_serialization_fixtures) or 'none'}; missing or mismatched: {len(checked_in_serialization_fixture_errors)}. Fixture samples do not close E2-02-AC001 by themselves.",
         *([
             f"  - `{item.get('format', 'unknown')}`: {item.get('comparison', {}).get('bytes_matched', 'not recorded')}/{item.get('comparison', {}).get('bytes_total', 'not recorded')} bytes; SHA-256 `{item.get('sha256', 'not recorded')}`; {'pass' if item.get('comparison', {}).get('exit_code') == 0 and item.get('comparison', {}).get('bytes_matched') == item.get('comparison', {}).get('bytes_total') else 'pending/fail'} ({item.get('evidence_class', 'unclassified')})."
             for item in serialization_formats

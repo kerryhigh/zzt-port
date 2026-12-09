@@ -4133,6 +4133,56 @@
         "production_wasm_harness_sha256": "36F8010103EC2C98B6F0A8BF9D53CD2006FC414ED853239EABFA2A6F2388D5BC"
       },
       "oracle_interventions": "The staged GAME.PAS changes only the DisplayIOError modal acknowledgement. SAVBODY.PAS seeds the eight Board.Stats[0] fields left uninitialized by BoardCreate to zero, matching production allocation. WorldLoad, WorldUnload, BlockRead and BoardOpen semantics are compiled from the untouched source."
+    },
+    {
+      "id": "2026-12-09-e2-02-checked-in-hi-fixture",
+      "date": "2026-12-09",
+      "blocker": "E2-02",
+      "acceptance_case": "E2-02-AC001",
+      "related_acceptance_cases": [
+        "E2-02-AC001",
+        "E2-02-AC004",
+        "E2-02-AC005"
+      ],
+      "routine": "HighScoresSave source-produced .HI valid-table fixture and full-byte production comparison",
+      "evidence_class": "D+DP+P; D source artifact reused, no new compiled-Pascal invocation",
+      "result": "checked_in_source_produced_HI_fixture_passed_1590_of_1590_production_bytes; AC001/AC004/AC005 remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "17fe9f8d1dc49f3abcadea196aed8ef94bce68e0",
+      "source_tree_sha": "92955a4bc40285f8fb877fe2b5b65c2b158cc498",
+      "direct_pascal_sessions": 0,
+      "direct_pascal_sessions_passed": 0,
+      "reused_direct_pascal_sample": "tools/pascal-compat/oracle-outputs/PASPROBE.HI; SHA-256 419fceab58ebf6880d90ba7d87b3584f08ac8af63564eab0d86276e7544da09c; prior direct source-output evidence in latest_verification.json verification.high_score_differential",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 1590,
+      "fields_total": 1590,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 0,
+      "runtime_suite_runs_passed": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "fixture_path": "tools/pascal-compat/oracle-outputs/PASPROBE.HI",
+      "fixture_sha256": "419fceab58ebf6880d90ba7d87b3584f08ac8af63564eab0d86276e7544da09c",
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-checked-in-hi-fixture.md",
+      "summary": "Added the synthetic, source-produced 1,590-byte .HI output as a versioned fixture and reran the production comparator against that checked-in file; all 1,590 bytes matched. Reused D output evidence; no direct Pascal sessions ran in this focused check. AC001/AC004/AC005 remain partial.",
+      "detail": "Highscore verifier exit 0. Shared table defaults, exact records, trailing bytes, raw lengths, short-read reset and stale-tail regressions passed; 256 source-derived insertion model rows passed separately. Only the one source-produced file comparison is counted as D/DP for this record.",
+      "toolchain": {
+        "node": "v22.19.0",
+        "android_ndk": "27.2.12479018; clang used by tools/highscore-compat/verify.ps1",
+        "turbo_pascal": "5.5 source output reused from recorded verification; not invoked in this focused run"
+      },
+      "source_hashes": {
+        "pascal_probe_sha256": "b7f9d6e44658b91a4de6277b550a5869ed02104eb9ebd9e42a6c1bd804f6b11e",
+        "production_high_score_source_sha256": "a779350db5598608ebd5ce7c520562cd4f13288c713e1cdccadb1331e282f3d6",
+        "verification_powershell_sha256": "8cd80b58d41e654854b08720f7342cd9d167bc51bc71064136da8d01d50280a9",
+        "verification_node_sha256": "e53d117ef89af7d35e088aa075caed3eb97ac5a240cf05a43ee633ff9e0fca1c"
+      },
+      "oracle_interventions": "No reference gameplay or serializer semantics were modified. The compiled-Pascal source-produced output is reused by hash; this focused run invoked only the shared production verifier."
     }
   ]
 }
