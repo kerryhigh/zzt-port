@@ -7,31 +7,39 @@
   "note": "One compiled-Pascal source-produced sample per legacy format has a passing production byte comparison. Small synthetic .ZZT, .SAV, and .BRD fixtures from WorldCreate/BoardClose/WorldSave and a synthetic .HI fixture from HighScoresSave are checked in with their probe sources and hashes. The complete serialized-field and boundary fixture matrix remains incomplete. Supplemental .BRD truncation/trailing-data/save-reopen, .SAV fixed-header, and .SAV all-record-boundary/sampled-interior D/DP matrices are recorded below; they do not complete the four-format boundary matrix. Supplemental TILEBYTE.BRD/.ZZT/.SAV fixtures now cover the selected serialized TTile.Element and TTile.Color byte domains; the wider four-format field/error matrix remains incomplete. Supplemental BINFO0.BRD through BINFO3.BRD records plus a matching BINFO3.ZZT/.SAV pair add selected TBoardInfo byte boundaries with direct compiled-Pascal captures and exact production routes; the broader field/error matrix remains incomplete.",
   "focused_verification": {
     "date": "2026-12-09",
-    "routine": "WorldCreate/BoardClose/WorldSave synthetic format fixtures and production serializer differentials",
+    "routine": "WorldCreate/BoardClose/WorldSave synthetic serialization fixtures with TTile, TBoardInfo, and TWorldInfo boundaries",
     "evidence_class": "D+DP+P",
-    "source_revision": "f61e33b5a021570c76a8736a6a9a164185b57e72",
-    "source_tree_sha": "96d82ef330f1dbd7dd3a56ceae9b6c81c6f764ae",
-    "published_source_commit": "c688180c6bca65a6fc8956d674e21ec0bbbe98da",
+    "source_revision": "3422ca16f59cd0d9db355788ac5809d6aa6e0c44",
+    "worktree_changes_included_in_checkpoint": true,
     "direct_pascal_sessions": 2,
     "direct_pascal_sessions_passed": 2,
     "identical_across_fresh_sessions": true,
-    "unique_source_fixtures_matched": 3,
-    "direct_differential_comparisons": 4,
-    "direct_differential_comparisons_passed": 4,
+    "unique_source_fixtures_matched": 24,
+    "direct_differential_comparisons": 33,
+    "direct_differential_comparisons_passed": 33,
+    "comparison_routes_total": 33,
+    "comparison_routes_matched": 33,
+    "decoded_world_header_field_groups_matched": 528,
+    "decoded_world_header_field_groups_total": 528,
     "production_serializer_suite_runs": 1,
     "production_serializer_suite_runs_passed": 1,
+    "production_serializer_suite_exit_code": 0,
     "unexplained_mismatches": 0,
     "new_acceptance_cases": 0,
     "integrated_fixture_credit": 0,
     "clean_suite_credit": false,
     "toolchain": {
-      "turbo_pascal": "5.5",
-      "dosbox_x": "2022.09.0",
+      "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+      "dosbox_x": "2022.09.0; DOSBox-X SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
       "node": "v22.19.0",
-      "android_ndk": "27.2.12479018"
+      "python": "3.13.7"
     },
-    "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-synthetic-fixtures.md",
-    "detail": "Two fresh compiled-Pascal sessions repeated the three synthetic files. Four production routes passed: .ZZT load/open/close/write (833 bytes), .SAV load/resave (833), .SAV game-save route (833), and .BRD payload import/parse/serialize (319). The full serializer compatibility suite passed. Toolchain: TP 5.5, DOSBox-X 2022.09.0, Node v22.19.0, Android NDK 27.2.12479018. These are fixture and route checks only; E2-02-AC001 remains partial and no acceptance, integrated-fixture, clean-suite, or blocker closure is claimed."
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-world-header-boundaries.md",
+    "source_hash_manifest": "tools/compatibility/reference_source_hashes.sha256",
+    "production_capture": {
+      "path": "build/serializer-compatibility/world_roundtrip.wasm (ignored generated artifact)"
+    },
+    "detail": "Two fresh direct-Pascal/DOSBox-X sessions generated identical output for 24 source fixtures. The comparator passed 33 complete-file production routes; the focused serializer suite passed. No Engine 2.0 acceptance case, integrated fixture, or clean-suite gate was closed."
   },
   "formats": [
     {
@@ -6531,6 +6539,314 @@
               "bytes_matched": 5186,
               "bytes_total": 5186,
               "exit_code": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "world_header_boundary_fixtures": [
+    {
+      "id": "E2-02-WORLDINFO-BYTES",
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-world-header-boundaries.md",
+      "date": "2026-12-09",
+      "acceptance_case": "E2-02-AC002",
+      "evidence_class": "D+DP",
+      "scope": "Raw TWorldInfo serialization in six two-board source-generated .ZZT/.SAV pairs; all fields compared from the fixed header and full files compared through production load/save routes.",
+      "source_operation": "WorldCreate, two BoardCreate/BoardClose records, BoardOpen on current board 0 or 1, and actual WorldSave for .ZZT/.SAV.",
+      "repeated_outputs_identical": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_differential_comparisons": 18,
+      "routes_total": 18,
+      "routes_matched": 18,
+      "decoded_field_groups_per_file": 44,
+      "decoded_field_groups_total": 528,
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "matrix": {
+        "signed_integer_fields": [
+          "Ammo",
+          "Gems",
+          "Health",
+          "Torches",
+          "TorchTicks",
+          "EnergizerTicks",
+          "unk1",
+          "Score",
+          "BoardTimeSec",
+          "BoardTimeHsec"
+        ],
+        "signed_values": [
+          -32768,
+          -1,
+          0,
+          1,
+          32767
+        ],
+        "current_board_values": [
+          0,
+          1
+        ],
+        "boolean_values": [
+          0,
+          1,
+          2,
+          255
+        ],
+        "short_string_fields": [
+          "Name",
+          "Flags[1]",
+          "Flags[2]",
+          "Flags[3]",
+          "Flags[4]",
+          "Flags[5]",
+          "Flags[6]",
+          "Flags[7]",
+          "Flags[8]",
+          "Flags[9]",
+          "Flags[10]"
+        ],
+        "short_string_lengths": [
+          0,
+          1,
+          19,
+          20,
+          127,
+          255
+        ],
+        "short_string_payload_bytes": [
+          0,
+          128,
+          130,
+          255
+        ],
+        "reserved_bytes": "14 bytes in a rotating 0/1/2/255 pattern",
+        "zzt_is_save_values": [
+          0,
+          1,
+          2,
+          255
+        ],
+        "sav_is_save_value": 1,
+        "world_save_pair_difference_offset": 264
+      },
+      "files": [
+        {
+          "tag": 0,
+          "format": ".ZZT",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR0.ZZT",
+          "size_bytes": 5507,
+          "sha256": "da0d86e63755181bcc6f523add6cb6538cbf6f0ca020eeae16320d53edeea95d",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            },
+            {
+              "route": "zoo_world_save .SAV from this .ZZT",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 0,
+          "format": ".SAV",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR0.SAV",
+          "size_bytes": 5507,
+          "sha256": "ac8a15b078b122b89e48dddd4adb9974c1afefa6c4f040d78e8a48a1eb9f938c",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 1,
+          "format": ".ZZT",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR1.ZZT",
+          "size_bytes": 5507,
+          "sha256": "1949bee63890f21b4c76fc054e15c63aef38ba4c35b946a2993c0955dcab5012",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            },
+            {
+              "route": "zoo_world_save .SAV from this .ZZT",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 1,
+          "format": ".SAV",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR1.SAV",
+          "size_bytes": 5507,
+          "sha256": "1949bee63890f21b4c76fc054e15c63aef38ba4c35b946a2993c0955dcab5012",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 2,
+          "format": ".ZZT",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR2.ZZT",
+          "size_bytes": 5507,
+          "sha256": "f92c8ddf7a3fa901233e00df7465173c657c4dfad133a740437a24b78e60f738",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            },
+            {
+              "route": "zoo_world_save .SAV from this .ZZT",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 2,
+          "format": ".SAV",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR2.SAV",
+          "size_bytes": 5507,
+          "sha256": "8e77bf95705a23a1044fcffba8e9a8384dc85f4403ea510aa0b423dbb584e844",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 3,
+          "format": ".ZZT",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR3.ZZT",
+          "size_bytes": 5507,
+          "sha256": "00452beebab4c95ba967ec7e5282eb203ebf6787457cc31e690d61fcb8ed7fca",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            },
+            {
+              "route": "zoo_world_save .SAV from this .ZZT",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 3,
+          "format": ".SAV",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR3.SAV",
+          "size_bytes": 5507,
+          "sha256": "e9d0d1df4f4bcf1681c13e716d47a54b0f4f7c3d40ff1284006cb4f76d46c082",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 4,
+          "format": ".ZZT",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR4.ZZT",
+          "size_bytes": 5507,
+          "sha256": "60991f505906bab1b41d83e0ddc228c38ce794a55eb1d14bd9d778bba71b9569",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            },
+            {
+              "route": "zoo_world_save .SAV from this .ZZT",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 4,
+          "format": ".SAV",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR4.SAV",
+          "size_bytes": 5507,
+          "sha256": "a2ddc99e3777c190d84806e5c22942f36957c2d4f4f9cb565fa6f35c039bd3dc",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 5,
+          "format": ".ZZT",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR5.ZZT",
+          "size_bytes": 5507,
+          "sha256": "7c0b696fdaa839f4b8178aacd1bed6af3c1f30d8912f0006765df09c5d2302e4",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            },
+            {
+              "route": "zoo_world_save .SAV from this .ZZT",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
+            }
+          ]
+        },
+        {
+          "tag": 5,
+          "format": ".SAV",
+          "path": "tools/pascal-compat/oracle-outputs/WHDR5.SAV",
+          "size_bytes": 5507,
+          "sha256": "7c0b696fdaa839f4b8178aacd1bed6af3c1f30d8912f0006765df09c5d2302e4",
+          "production_routes": [
+            {
+              "route": "zoo_io_world_read + BoardOpen/Close + zoo_io_world_write",
+              "exit_code": 0,
+              "bytes_matched": 5507,
+              "bytes_total": 5507
             }
           ]
         }

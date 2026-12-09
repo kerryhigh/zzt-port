@@ -2461,7 +2461,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2509,7 +2509,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2557,7 +2557,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2605,7 +2605,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2653,7 +2653,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2701,7 +2701,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2749,7 +2749,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2797,7 +2797,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2845,7 +2845,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2893,7 +2893,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2941,7 +2941,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -2989,7 +2989,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -3037,7 +3037,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -3085,7 +3085,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -3133,7 +3133,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -3181,7 +3181,7 @@
           }
         }
       ],
-      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending",
+      "verification_result": "valid_sample_and_selected_boundary_bytes_match; full_header_field_edge_matrix_pending; supplemental_world_header_boundary_matrix_passes",
       "nondeterminism_note": null
     },
     {
@@ -3843,6 +3843,30 @@
         "E2-02-FIELD-TBOARDINFO-UNKPAD"
       ],
       "scope": "Selected source-produced .BRD field-boundary matrix and final .ZZT/.SAV combination; complete format/field matrix remains pending."
+    },
+    {
+      "id": "E2-02-WORLDINFO-BYTES",
+      "manifest": "tools/compatibility/serialization_fixture_manifest.json#world_header_boundary_fixtures/E2-02-WORLDINFO-BYTES",
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-world-header-boundaries.md",
+      "field_ids": [
+        "E2-02-FIELD-TWORLDINFO-AMMO",
+        "E2-02-FIELD-TWORLDINFO-GEMS",
+        "E2-02-FIELD-TWORLDINFO-KEYS",
+        "E2-02-FIELD-TWORLDINFO-HEALTH",
+        "E2-02-FIELD-TWORLDINFO-CURRENTBOARD",
+        "E2-02-FIELD-TWORLDINFO-TORCHES",
+        "E2-02-FIELD-TWORLDINFO-TORCHTICKS",
+        "E2-02-FIELD-TWORLDINFO-ENERGIZERTICKS",
+        "E2-02-FIELD-TWORLDINFO-UNK1",
+        "E2-02-FIELD-TWORLDINFO-SCORE",
+        "E2-02-FIELD-TWORLDINFO-NAME",
+        "E2-02-FIELD-TWORLDINFO-FLAGS",
+        "E2-02-FIELD-TWORLDINFO-BOARDTIMESEC",
+        "E2-02-FIELD-TWORLDINFO-BOARDTIMEHSEC",
+        "E2-02-FIELD-TWORLDINFO-ISSAVE",
+        "E2-02-FIELD-TWORLDINFO-UNKPAD"
+      ],
+      "scope": "Six source-generated .ZZT/.SAV pairs cover the fixed TWorldInfo byte layout; full format and error matrix remains pending."
     }
   ]
 }

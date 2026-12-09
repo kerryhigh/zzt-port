@@ -102,6 +102,10 @@ $captureNames = @(
     'TILEBYTE.ZZT', 'TILEBYTE.SAV', 'TILEBYTE.BRD',
     'BINFO0.BRD', 'BINFO1.BRD', 'BINFO2.BRD', 'BINFO3.BRD', 'BINFO3.ZZT', 'BINFO3.SAV'
 )
+foreach ($tag in 0..5) {
+    $captureNames += ('WHDR{0}.ZZT' -f $tag)
+    $captureNames += ('WHDR{0}.SAV' -f $tag)
+}
 $probeExecutable = Join-Path $stageBin 'SYNTHFIX.EXE'
 if (-not (Test-Path -LiteralPath $probeExecutable -PathType Leaf)) {
     throw "Turbo Pascal did not create BIN\SYNTHFIX.EXE. Stage: $stageRoot"
@@ -142,6 +146,10 @@ $compareArgs = @(
 foreach ($tag in 0..3) { $compareArgs += (Join-Path $captures[0] ('BINFO' + $tag + '.BRD')) }
 $compareArgs += (Join-Path $captures[0] 'BINFO3.ZZT')
 $compareArgs += (Join-Path $captures[0] 'BINFO3.SAV')
+foreach ($tag in 0..5) {
+    $compareArgs += (Join-Path $captures[0] ('WHDR' + $tag + '.ZZT'))
+    $compareArgs += (Join-Path $captures[0] ('WHDR' + $tag + '.SAV'))
+}
 $nodeResult = & node (Join-Path $repoRoot 'tools\serializer-compat\compare-synthetic-fixtures.js') @compareArgs 2>&1
 if ($LASTEXITCODE -ne 0) { throw "Shared production serializer differential failed:`n$($nodeResult -join "`n")`nStage: $stageRoot" }
 

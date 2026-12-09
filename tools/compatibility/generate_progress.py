@@ -429,6 +429,115 @@ def main() -> None:
                     and route.get("bytes_matched") == route.get("bytes_total")
                 )
                 board_info_routes_passed += int(route_passed)
+
+    world_header_groups = serialization_manifest.get("world_header_boundary_fixtures", [])
+    world_header_files_total = sum(len(group.get("files", [])) for group in world_header_groups)
+    world_header_files_passed = 0
+    world_header_routes_total = 0
+    world_header_routes_passed = 0
+    world_header_fixture_errors = []
+    world_signed_values = [-32768, -1, 0, 1, 32767]
+    world_byte_values = [0, 1, 2, 255]
+    world_string_lengths = [0, 1, 19, 20, 127, 255]
+    world_text_bytes = [0, 0x80, 0x82, 0xFF]
+    world_signed_fields = {
+        "Ammo": 0, "Gems": 2, "Health": 11, "Torches": 15,
+        "TorchTicks": 17, "EnergizerTicks": 19, "unk1": 21, "Score": 23,
+        "BoardTimeSec": 256, "BoardTimeHsec": 258,
+    }
+
+    def expected_world_short_string(tag: int, field_id: int) -> bytes:
+        content = bytes(
+            world_text_bytes[(tag + field_id + index) % len(world_text_bytes)]
+            for index in range(1, 21)
+        )
+        return bytes([world_string_lengths[(tag + field_id) % len(world_string_lengths)]]) + content
+
+    def decode_world_info(data: bytes, label: str) -> dict:
+        if len(data) < 512:
+            raise ValueError("truncated 512-byte world header")
+        if int.from_bytes(data[0:2], "little", signed=True) != -1:
+            raise ValueError("unexpected version word")
+        if int.from_bytes(data[2:4], "little", signed=True) != 1:
+            raise ValueError("expected one neighboring board")
+        info = data[4:279]
+        if len(info) != 275:
+            raise ValueError("TWorldInfo is not 275 bytes")
+        return {
+            "signed_fields": {
+                name: int.from_bytes(info[offset : offset + 2], "little", signed=True)
+                for name, offset in world_signed_fields.items()
+            },
+            "current_board": int.from_bytes(info[13:15], "little", signed=True),
+            "keys_raw": list(info[4:11]),
+            "name_hex": info[25:46].hex(),
+            "flags_hex": [info[46 + index * 21 : 46 + (index + 1) * 21].hex() for index in range(10)],
+            "is_save_raw": info[260],
+            "unk_pad_hex": info[261:275].hex(),
+        }
+
+    def expected_world_info(tag: int, format_name: str) -> dict:
+        return {
+            "signed_fields": {
+                name: world_signed_values[(tag + index) % len(world_signed_values)]
+                for index, name in enumerate(world_signed_fields)
+            },
+            "current_board": tag % 2,
+            "keys_raw": [world_byte_values[(tag + key) % len(world_byte_values)] for key in range(1, 8)],
+            "name_hex": expected_world_short_string(tag, 0).hex(),
+            "flags_hex": [expected_world_short_string(tag, flag).hex() for flag in range(1, 11)],
+            "is_save_raw": world_byte_values[tag % len(world_byte_values)] if format_name == ".ZZT" else 1,
+            "unk_pad_hex": bytes(
+                world_byte_values[(tag + index) % len(world_byte_values)] for index in range(14)
+            ).hex(),
+        }
+
+    for group in world_header_groups:
+        if group.get("repeated_outputs_identical") is not True:
+            world_header_fixture_errors.append(f"{group.get('id', 'unknown')}: repeated captures not verified")
+        group_routes_total = 0
+        for fixture in group.get("files", []):
+            relative_path = fixture.get("path")
+            fixture_path = ROOT / relative_path if isinstance(relative_path, str) else None
+            file_valid = fixture_path is not None and fixture_path.is_file()
+            if not file_valid:
+                world_header_fixture_errors.append(f"{relative_path or 'unknown'}: missing fixture")
+            else:
+                fixture_bytes = fixture_path.read_bytes()
+                file_valid = (
+                    len(fixture_bytes) == fixture.get("size_bytes")
+                    and hashlib.sha256(fixture_bytes).hexdigest() == str(fixture.get("sha256", "")).lower()
+                )
+                if not file_valid:
+                    world_header_fixture_errors.append(f"{relative_path}: size/hash mismatch")
+                else:
+                    try:
+                        tag = fixture.get("tag")
+                        format_name = fixture.get("format")
+                        if not isinstance(tag, int) or tag < 0 or tag > 5:
+                            raise ValueError("invalid header-boundary tag")
+                        if format_name not in (".ZZT", ".SAV"):
+                            raise ValueError("unsupported world-header format")
+                        actual = decode_world_info(fixture_bytes, relative_path)
+                        if actual != expected_world_info(tag, format_name):
+                            file_valid = False
+                            world_header_fixture_errors.append(f"{relative_path}: decoded TWorldInfo differs from matrix")
+                    except (TypeError, ValueError) as error:
+                        file_valid = False
+                        world_header_fixture_errors.append(f"{relative_path}: {error}")
+            world_header_files_passed += int(file_valid)
+            for route in fixture.get("production_routes", []):
+                world_header_routes_total += 1
+                group_routes_total += 1
+                route_passed = (
+                    route.get("exit_code") == 0
+                    and route.get("bytes_matched") is not None
+                    and route.get("bytes_matched") == route.get("bytes_total")
+                )
+                world_header_routes_passed += int(route_passed)
+        if group_routes_total != group.get("routes_total", group_routes_total):
+            world_header_fixture_errors.append(f"{group.get('id', 'unknown')}: route count differs from manifest")
+
     serialization_boundary_matrices = [
         item
         for item in serialization_manifest.get("verified_boundary_subcases", [])
@@ -1259,6 +1368,7 @@ def main() -> None:
         f"- Checked-in tile-byte boundary fixtures: **{tile_boundary_files_passed}/{tile_boundary_files_total}** files passed path, size, SHA-256, and decoded 1,500-cell coverage checks; exact production routes **{tile_boundary_routes_passed}/{tile_boundary_routes_total}**; coverage: {'; '.join(tile_boundary_details) or 'none'}; manifest/file errors: {len(tile_boundary_fixture_errors)}. Supplemental E2-02 evidence only; it does not close an acceptance case.",
         *([f"  - Tile-boundary fixture verification issue: {error}" for error in tile_boundary_fixture_errors]),
         f"- Checked-in Board.Info boundary fixtures: **{board_info_files_passed}/{board_info_files_total}** files passed path, size, SHA-256, and decoded 86-byte field checks; exact production routes **{board_info_routes_passed}/{board_info_routes_total}**; neighbor IDs include 0, 1, MAX_BOARD-1, MAX_BOARD, and 255 with MAX_BOARD={board_info_groups[-1].get('max_board_source_value', 'not recorded') if board_info_groups else 'not recorded'}; errors: {len(board_info_fixture_errors)}. Supplemental E2-02 evidence only; no acceptance closure.",
+        f"- Checked-in TWorldInfo header-boundary fixtures: **{world_header_files_passed}/{world_header_files_total}** files passed path, size, SHA-256, and decoded 275-byte field checks; exact production routes **{world_header_routes_passed}/{world_header_routes_total}**; six `.ZZT`/`.SAV` pairs cover signed values, valid CurrentBoard 0/1, raw Boolean bytes, short-string length/tail bytes, CP437/NUL payloads, and reserved bytes; errors: {len(world_header_fixture_errors)}. Supplemental E2-02 evidence only; no acceptance closure.",
         *([f"  - Board.Info fixture verification issue: {error}" for error in board_info_fixture_errors]),
         *([boundary_matrix_summary(item) for item in serialization_boundary_matrices] if serialization_boundary_matrices else []),
         f"- Source-derived expectation cases: **{evidence.get('source_derived_expectations', 'not enumerated')}**; these are separate from compiled-Pascal probes.",
@@ -1983,7 +2093,15 @@ def main() -> None:
                     if reused
                     else "no new session; prior oracle use not recorded"
                 )
-            if "fields_matched" in item and "fields_total" in item:
+            if "header_field_groups_matched" in item and "header_field_groups_total" in item:
+                field_summary = (
+                    f"{item['header_field_groups_matched']}/{item['header_field_groups_total']} header field groups matched"
+                )
+                serialized_matched = item.get("serialized_bytes_matched")
+                serialized_total = item.get("serialized_bytes_total")
+                if serialized_matched is not None and serialized_total is not None:
+                    field_summary += f" and {serialized_matched}/{serialized_total} serialized bytes"
+            elif "fields_matched" in item and "fields_total" in item:
                 field_summary = f"{item['fields_matched']}/{item['fields_total']} fields matched"
                 serialized_matched = item.get("serialized_bytes_matched", item.get("serialized_board_bytes_matched"))
                 serialized_total = item.get("serialized_bytes_total", item.get("serialized_board_bytes_total"))

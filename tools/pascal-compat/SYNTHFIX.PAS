@@ -7,6 +7,11 @@ procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
 end;
 {$F-}
+const
+	WorldSignedValues: array[0..4] of integer = (-32768, -1, 0, 1, 32767);
+	WorldBooleanValues: array[0..3] of byte = (0, 1, 2, 255);
+	WorldStringLengths: array[0..5] of byte = (0, 1, 19, 20, 127, 255);
+	WorldTextBytes: array[0..3] of byte = (0, $80, $82, $FF);
 var
 	boardFile: file;
 	boardLength: word;
@@ -17,6 +22,43 @@ var
 	timeValues: array[0..3] of integer;
 	worldName: string[8];
 	byteText: string[58];
+	worldRawString: array[0..20] of byte;
+	worldField, worldIndex, worldByte: integer;
+
+procedure SetWorldShortString(fieldId, variantId: integer);
+	var byteIndex: integer;
+	begin
+		worldRawString[0] := WorldStringLengths[(variantId + fieldId) mod 6];
+		for byteIndex := 1 to 20 do
+			worldRawString[byteIndex] := WorldTextBytes[(variantId + fieldId + byteIndex) mod 4];
+		if fieldId = 0 then
+			Move(worldRawString, World.Info.Name, SizeOf(World.Info.Name))
+		else
+			Move(worldRawString, World.Info.Flags[fieldId], SizeOf(World.Info.Flags[fieldId]));
+	end;
+
+procedure PrepareHeaderBoundaryBoard;
+	var byteIndex: integer;
+	begin
+		Board.Name := 'Header boundary board';
+		Board.Info.Message := '';
+		Board.Info.MaxShots := 255;
+		Board.Info.IsDark := false;
+		Board.Info.ReenterWhenZapped := false;
+		Board.Info.StartPlayerX := BOARD_WIDTH div 2;
+		Board.Info.StartPlayerY := BOARD_HEIGHT div 2;
+		Board.Info.TimeLimitSec := 0;
+		for byteIndex := 0 to 3 do Board.Info.NeighborBoards[byteIndex] := 0;
+		for byteIndex := 70 to 85 do Board.Info.unkPad[byteIndex] := 0;
+		FillChar(Board.Stats[0], SizeOf(TStat), 0);
+		Board.StatCount := 0;
+		Board.Stats[0].X := BOARD_WIDTH div 2;
+		Board.Stats[0].Y := BOARD_HEIGHT div 2;
+		Board.Stats[0].Cycle := 1;
+		Board.Stats[0].Under.Element := E_EMPTY;
+		Board.Stats[0].Under.Color := 0;
+		Board.Stats[0].Data := nil;
+	end;
 begin
 	{ Match ordinary ZZT startup and suppress only captured display output. }
 	VideoWriteText := QuietWrite;
@@ -155,5 +197,48 @@ begin
 			World.Info.IsSave := true;
 			WorldSave(worldName, '.SAV');
 		end;
+	end;
+
+	{ Header fields: every signed integer boundary, raw Boolean values,
+	  short-string length bytes including 127/255, CP437/NUL payload bytes,
+	  stale tails, and reserved bytes. CurrentBoard stays a valid board index. }
+	World.BoardCount := 1;
+	World.BoardData[1] := nil;
+	World.BoardLen[1] := 0;
+	World.Info.CurrentBoard := 0;
+	PrepareHeaderBoundaryBoard;
+	BoardClose;
+	BoardCreate;
+	World.Info.CurrentBoard := 1;
+	PrepareHeaderBoundaryBoard;
+	BoardClose;
+	for tag := 0 to 5 do begin
+		World.Info.CurrentBoard := tag mod 2;
+		BoardOpen(World.Info.CurrentBoard);
+		for worldField := 0 to 9 do begin
+			worldIndex := (tag + worldField) mod 5;
+			case worldField of
+				0: World.Info.Ammo := WorldSignedValues[worldIndex];
+				1: World.Info.Gems := WorldSignedValues[worldIndex];
+				2: World.Info.Health := WorldSignedValues[worldIndex];
+				3: World.Info.Torches := WorldSignedValues[worldIndex];
+				4: World.Info.TorchTicks := WorldSignedValues[worldIndex];
+				5: World.Info.EnergizerTicks := WorldSignedValues[worldIndex];
+				6: World.Info.unk1 := WorldSignedValues[worldIndex];
+				7: World.Info.Score := WorldSignedValues[worldIndex];
+				8: World.Info.BoardTimeSec := WorldSignedValues[worldIndex];
+				9: World.Info.BoardTimeHsec := WorldSignedValues[worldIndex];
+			end;
+		end;
+		for worldField := 1 to 7 do
+			Move(WorldBooleanValues[(tag + worldField) mod 4], World.Info.Keys[worldField], SizeOf(World.Info.Keys[worldField]));
+		for worldField := 0 to MAX_FLAG do SetWorldShortString(worldField, tag);
+		for worldByte := 0 to 13 do
+			World.Info.unkPad[worldByte] := WorldBooleanValues[(tag + worldByte) mod 4];
+		worldName := 'WHDR' + Chr(Ord('0') + tag);
+		Move(WorldBooleanValues[tag mod 4], World.Info.IsSave, SizeOf(World.Info.IsSave));
+		WorldSave(worldName, '.ZZT');
+		Move(WorldBooleanValues[1], World.Info.IsSave, SizeOf(World.Info.IsSave));
+		WorldSave(worldName, '.SAV');
 	end;
 end.
