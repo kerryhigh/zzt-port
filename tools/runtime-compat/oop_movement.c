@@ -1084,6 +1084,7 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	zoo_tick_retval post_save_cycle_result;
 	int32_t *row = integrated_player_save_action_output + case_index * 36;
 	int16_t initial_tick;
+	int16_t oracle_route_id = case_index == 3 ? 9 : (case_index == 1 ? 10 : 11);
 	int key_index;
 	int expected_saves = (!escape && !empty) ? 1 : 0;
 	int expected_name = (!escape && !empty) ? 1 : 0;
@@ -1106,6 +1107,12 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	state.func_draw_sidebar = test_sidebar_update;
 	state.func_random = integrated_gameplay_random;
 	state.random_seed = 0;
+	/* EDSAVE explicitly seeds the Pascal sound globals before entering the
+	   original loop; mirror those inputs for the full-state differential. */
+	zoo_sound_state_init(&state.sound);
+	state.sound.enabled = false;
+	state.sound.current_priority = -1;
+	state.sound.duration_counter = 1;
 	video.func_write = test_video_write;
 	if (edit) {
 		/* The Pascal probe enters this route after assigning a 20-byte name,
@@ -1152,6 +1159,12 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	zoo_game_start(&state, GS_PLAY);
 	state.game_paused = false;
 	initial_tick = state.current_tick;
+	if (case_index != 0 && !capture_integrated_gameplay_snapshot(
+			integrated_gameplay_snapshot_count_value, 'P', oracle_route_id)) return 4;
+	if (case_index != 0) {
+		integrated_fixed_clock_enabled = true;
+		integrated_fixed_clock_hsecs = 24;
+	}
 	integrated_normalized_input_at_update = true;
 	integrated_normalized_input_tape = "SQ";
 	integrated_normalized_input_tape_length = 2;
@@ -1159,6 +1172,8 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	integrated_player_save_prompt_active = false;
 
 	first_result = integrated_player_save_host_frame();
+	if (case_index != 0 && !capture_integrated_gameplay_snapshot(
+			integrated_gameplay_snapshot_count_value, 'C', oracle_route_id * 10 + 1)) return 5;
 	action_result = integrated_player_save_host_frame();
 	row[0] = case_index;
 	row[1] = first_result;
@@ -1202,6 +1217,8 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 		integrated_player_save_queue_key(ZOO_KEY_ENTER);
 		post_save_cycle_result = integrated_player_save_host_frame();
 	}
+	if (case_index != 0 && !capture_integrated_gameplay_snapshot(
+			integrated_gameplay_snapshot_count_value, 'F', oracle_route_id)) return 6;
 	final_result = post_save_cycle_result;
 	row[9] = final_result;
 	row[10] = integrated_player_save_open_count;
@@ -1246,12 +1263,25 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 		|| post_save_cycle_result != RETURN_NEXT_CYCLE || state.world.info.torch_ticks != 0
 		|| state.input.key_buffer_count != 0
 		|| state.call_stack.call != NULL) return 70 + case_index;
+	integrated_fixed_clock_enabled = false;
 	return 0;
 }
 
 int32_t run_integrated_player_save_action_checks(void) {
 	int result;
 	memset(integrated_player_save_action_output, 0, sizeof(integrated_player_save_action_output));
+	/* The preceding main replay owns the same generic snapshot buffer. Reuse its
+	   full state schema here after that replay has already been consumed. */
+	memset(integrated_gameplay_snapshots, 0, sizeof(integrated_gameplay_snapshots));
+	memset(integrated_gameplay_snapshot_lengths, 0, sizeof(integrated_gameplay_snapshot_lengths));
+	memset(integrated_gameplay_checkpoint_headers, 0, sizeof(integrated_gameplay_checkpoint_headers));
+	integrated_gameplay_snapshot_count_value = 0;
+	integrated_gameplay_cell_event_count_value = 0;
+	integrated_gameplay_cell_event_overflow_value = 0;
+	integrated_gameplay_sound_event_count_value = 0;
+	integrated_gameplay_sound_event_overflow_value = 0;
+	integrated_gameplay_cell_capture_enabled = false;
+	integrated_gameplay_sound_capture_enabled = false;
 	result = integrated_player_save_case(0, false, false, false);
 	if (result != 0) return result;
 	result = integrated_player_save_case(1, false, true, true);

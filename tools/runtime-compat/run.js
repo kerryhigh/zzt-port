@@ -969,6 +969,124 @@ function pascalSoundParse(input) {
     }
     console.log(`E2-03 direct-Pascal/production cycle differential: ${routes.length}/${routes.length} save outcomes match by relative CurrentTick advance under the same zero-speed schedule; randomized initial phase is normalized`);
   }
+  const pascalPlayerSaveSnapshotPath = process.env.ZZT_E2_03_PLAYER_SAVE_SNAPSHOT_FIXTURE;
+  if (pascalPlayerSaveSnapshotPath) {
+    const rows = fs.readFileSync(pascalPlayerSaveSnapshotPath, 'ascii').trim().split(/\r?\n/).map((line, row) => {
+      const tokens = line.trim().split(/\s+/);
+      const id = Number(tokens[1]);
+      const fieldCount = Number(tokens[2]);
+      const values = tokens.slice(3).map(Number);
+      if (tokens.length < 4 || !['P', 'C', 'F'].includes(tokens[0])
+          || !Number.isInteger(id) || !Number.isInteger(fieldCount)
+          || values.some(value => !Number.isInteger(value))) {
+        throw new Error(`E2-03 Pascal save snapshot row ${row + 1} is malformed`);
+      }
+      const kind = tokens[0];
+      if (values.length !== fieldCount) {
+        throw new Error(`E2-03 Pascal save snapshot ${kind}/${id} declares ${fieldCount} fields but has ${values.length}`);
+      }
+      return { kind, id, fieldCount, values };
+    });
+    const expectedIds = [
+      ['P', 9], ['C', 91], ['F', 9],
+      ['P', 10], ['C', 101], ['F', 10],
+      ['P', 11], ['C', 111], ['F', 11],
+    ];
+    if (rows.length !== expectedIds.length) {
+      throw new Error(`E2-03 Pascal save snapshot fixture has ${rows.length} checkpoints; expected ${expectedIds.length}`);
+    }
+    const expectedByKey = new Map(rows.map(row => [`${row.kind}/${row.id}`, row]));
+    for (const [kind, id] of expectedIds) {
+      if (!expectedByKey.has(`${kind}/${id}`)) throw new Error(`E2-03 Pascal save snapshot fixture omits ${kind}/${id}`);
+    }
+    const productionCount = integratedInstance.exports.integrated_gameplay_snapshot_count();
+    const productionHeaders = new Int16Array(integratedInstance.exports.memory.buffer,
+      integratedInstance.exports.integrated_gameplay_checkpoint_headers_ptr(), productionCount * 2);
+    const productionStride = integratedInstance.exports.integrated_gameplay_snapshot_stride();
+    const productionLengths = new Int32Array(integratedInstance.exports.memory.buffer,
+      integratedInstance.exports.integrated_gameplay_snapshot_lengths_ptr(), productionCount);
+    const productionBase = integratedInstance.exports.integrated_gameplay_snapshots_ptr();
+    const productionByKey = new Map();
+    for (let row = 0; row < productionCount; row++) {
+      const kind = String.fromCharCode(productionHeaders[row * 2]);
+      const id = productionHeaders[row * 2 + 1];
+      const count = productionLengths[row];
+      const values = Array.from(new Int32Array(integratedInstance.exports.memory.buffer,
+        productionBase + row * productionStride * Int32Array.BYTES_PER_ELEMENT, count));
+      productionByKey.set(`${kind}/${id}`, { kind, id, fieldCount: count, values });
+    }
+    if (productionCount !== expectedIds.length) {
+      throw new Error(`E2-03 production save snapshots have ${productionCount} checkpoints; expected ${expectedIds.length}`);
+    }
+    const scalarNames = ['ammo', 'gems', 'health', 'current board', 'torches', 'torch ticks',
+      'energizer ticks', 'score', 'board seconds', 'board hundredths', 'save flag', 'stat count', 'game state'];
+    const statNames = ['x', 'y', 'step x', 'step y', 'cycle', 'p1', 'p2', 'p3', 'follower', 'leader',
+      'under element', 'under color', 'data position', 'data length'];
+    const describeField = (field, values) => {
+      if (field < scalarNames.length) return scalarNames[field];
+      const statCount = values[11];
+      const statSlots = statCount + 1;
+      const statEnd = scalarNames.length + statSlots * 14;
+      if (field < statEnd) {
+        const offset = field - scalarNames.length;
+        return `stat ${Math.floor(offset / 14)} ${statNames[offset % 14]}`;
+      }
+      const scheduler = statEnd;
+      const schedulerNames = ['current tick', 'current stat tick', 'tick speed', 'tick duration', 'tick counter',
+        'paused', 'exit requested', 'input delta x', 'input delta y', 'key pressed', 'key buffer length'];
+      if (field < scheduler + schedulerNames.length) return schedulerNames[field - scheduler];
+      const tileStart = scheduler + schedulerNames.length;
+      const tileEnd = tileStart + 62 * 27 * 2;
+      if (field < tileEnd) {
+        const tileField = field - tileStart;
+        const cell = Math.floor(tileField / 2);
+        return `tile (${Math.floor(cell / 27)},${cell % 27}) ${tileField % 2 ? 'color' : 'element'}`;
+      }
+      if (field < tileEnd + 2) return field === tileEnd ? 'RNG low word' : 'RNG high word';
+      if (field < tileEnd + 2 + statSlots * statSlots) return `script pointer alias field ${field - tileEnd - 2}`;
+      return `trailing state field ${field}`;
+    };
+    let compared = 0;
+    let normalizedEnvironmentFields = 0;
+    for (const [kind, id] of expectedIds) {
+      const key = `${kind}/${id}`;
+      const expected = expectedByKey.get(key);
+      const actual = productionByKey.get(key);
+      if (!actual) throw new Error(`E2-03 production save snapshots omit ${key}`);
+      if (actual.fieldCount !== expected.fieldCount) {
+        throw new Error(`E2-03 ${key} snapshot field-count divergence: Pascal=${expected.fieldCount}, production=${actual.fieldCount}`);
+      }
+      const initialRouteId = kind === 'C' ? Math.floor(id / 10) : id;
+      const initialKey = `P/${initialRouteId}`;
+      const initialPascal = expectedByKey.get(initialKey)?.values;
+      const initialProduction = productionByKey.get(initialKey)?.values;
+      const statSlots = expected.values[11] + 1;
+      const scheduler = scalarNames.length + statSlots * 14;
+      const tileEnd = scheduler + 11 + 62 * 27 * 2;
+      for (let field = 0; field < expected.fieldCount; field++) {
+        let expectedValue = expected.values[field];
+        let actualValue = actual.values[field];
+        if (field === scheduler) {
+          expectedValue = ((expectedValue - initialPascal[scheduler]) % 420 + 420) % 420;
+          actualValue = ((actualValue - initialProduction[scheduler]) % 420 + 420) % 420;
+          normalizedEnvironmentFields++;
+        } else if (field === tileEnd || field === tileEnd + 1) {
+          /* Pascal's process RNG seed is environment-initialized; board/game state is compared in full. */
+          normalizedEnvironmentFields++;
+          continue;
+        }
+        if (expectedValue !== actualValue) {
+          const context = [];
+          for (let at = Math.max(0, field - 2); at <= Math.min(expected.fieldCount - 1, field + 2); at++) {
+            context.push(`${describeField(at, expected.values)}:${expected.values[at]}->${actual.values[at]}`);
+          }
+          throw new Error(`E2-03 ${key} first full-state divergence at field ${field} (${describeField(field, expected.values)}): Pascal=${expectedValue}, production=${actualValue}; nearby=[${context.join(', ')}]`);
+        }
+        compared++;
+      }
+    }
+    console.log(`E2-03 save/resume full-state replay: ${expectedIds.length}/${expectedIds.length} initial/cycle/final snapshots, ${compared} fields matched; ${normalizedEnvironmentFields} randomized tick/RNG fields normalized`);
+  }
   const actualBoardEdgeResult = integratedInstance.exports.run_integrated_board_edge_actual_transition_checks();
   if (actualBoardEdgeResult !== 0) {
     throw new Error(`Actual production board-edge transition replay returned ${actualBoardEdgeResult}`);

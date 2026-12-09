@@ -1516,15 +1516,130 @@ function Invoke-EditorSaveChangedProbe {
     $stagedGamePath = Join-Path $saveStageSource 'GAME.PAS'
     $stagedVarsPath = Join-Path $saveStageSource 'GAMEVARS.PAS'
     $stagedInputPath = Join-Path $saveStageSource 'INPUT.PAS'
+    $stagedSoundsPath = Join-Path $saveStageSource 'SOUNDS.PAS'
     $editorOriginal = [IO.File]::ReadAllText($stagedEditorPath)
     $gameOriginal = [IO.File]::ReadAllText($stagedGamePath)
     $varsOriginal = [IO.File]::ReadAllText($stagedVarsPath)
     $inputOriginal = [IO.File]::ReadAllText($stagedInputPath)
+    $soundsOriginal = [IO.File]::ReadAllText($stagedSoundsPath)
+
+    $saveSnapshotWriter = @'
+procedure EditorSaveProbeCaptureState(checkpointKind: char; checkpointId: integer);
+	var
+		output: text;
+		ix, iy, statId, aliasId, scriptByteIndex: integer;
+		liveStatCount, totalScriptBytes, checkpointFieldCount: integer;
+		scriptSegment, scriptOffset: word;
+		scriptPointer: pointer;
+		scriptByte: byte;
+		scriptIsFirst: boolean;
+	begin
+		liveStatCount := Board.StatCount + 1;
+		totalScriptBytes := 0;
+		for statId := 0 to Board.StatCount do begin
+			scriptIsFirst := (Board.Stats[statId].Data <> nil) and
+				(Board.Stats[statId].DataLen > 0);
+			if scriptIsFirst then begin
+				for aliasId := 0 to statId - 1 do
+					if (Board.Stats[aliasId].Data = Board.Stats[statId].Data) and
+						(Board.Stats[aliasId].DataLen > 0) then
+						scriptIsFirst := false;
+				if scriptIsFirst then
+					totalScriptBytes := totalScriptBytes + Board.Stats[statId].DataLen;
+			end;
+		end;
+		checkpointFieldCount := 13 + (14 * liveStatCount) + 11 +
+			((BOARD_WIDTH + 2) * (BOARD_HEIGHT + 2) * 2) + 2 +
+			(liveStatCount * liveStatCount) + totalScriptBytes + 8 +
+			Length(SoundBuffer) + 2 + 3 + Length(World.Info.Name) + Length(Board.Name);
+		Assign(output, 'EDSTSTA.OUT');
+		Append(output);
+		Write(output, checkpointKind, ' ', checkpointId, ' ', checkpointFieldCount, ' ',
+			World.Info.Ammo, ' ', World.Info.Gems, ' ', World.Info.Health,
+			' ', World.Info.CurrentBoard, ' ', World.Info.Torches, ' ', World.Info.TorchTicks,
+			' ', World.Info.EnergizerTicks, ' ', World.Info.Score,
+			' ', World.Info.BoardTimeSec, ' ', World.Info.BoardTimeHsec,
+			' ', Ord(World.Info.IsSave), ' ', Board.StatCount, ' ');
+		if GameStateElement = E_PLAYER then
+			Write(output, 1, ' ')
+		else if GameStateElement = E_MONITOR then
+			Write(output, 2, ' ')
+		else
+			Write(output, 0, ' ');
+		for statId := 0 to Board.StatCount do begin
+			with Board.Stats[statId] do
+				Write(output, X, ' ', Y, ' ', StepX, ' ', StepY, ' ', Cycle,
+					' ', P1, ' ', P2, ' ', P3, ' ', Follower, ' ', Leader,
+					' ', Under.Element, ' ', Under.Color, ' ', DataPos, ' ', DataLen, ' ');
+		end;
+		Write(output, CurrentTick, ' ', CurrentStatTicked, ' ', TickSpeed,
+			' ', TickTimeDuration, ' ', TickTimeCounter, ' ', Ord(GamePaused),
+			' ', Ord(GamePlayExitRequested), ' ', InputDeltaX, ' ', InputDeltaY,
+			' ', Ord(InputKeyPressed), ' ', 0, ' ');
+		for ix := 0 to BOARD_WIDTH + 1 do
+			for iy := 0 to BOARD_HEIGHT + 1 do
+				Write(output, Board.Tiles[ix][iy].Element, ' ', Board.Tiles[ix][iy].Color, ' ');
+		Write(output, (RandSeed and $FFFF), ' ', ((RandSeed shr 16) and $FFFF), ' ');
+		for statId := 0 to Board.StatCount do
+			for aliasId := 0 to Board.StatCount do
+				Write(output, Ord(Board.Stats[statId].Data = Board.Stats[aliasId].Data), ' ');
+		for statId := 0 to Board.StatCount do begin
+			scriptIsFirst := (Board.Stats[statId].Data <> nil) and
+				(Board.Stats[statId].DataLen > 0);
+			if scriptIsFirst then begin
+				for aliasId := 0 to statId - 1 do
+					if (Board.Stats[aliasId].Data = Board.Stats[statId].Data) and
+						(Board.Stats[aliasId].DataLen > 0) then
+						scriptIsFirst := false;
+			end;
+			if scriptIsFirst then begin
+				scriptSegment := Seg(Board.Stats[statId].Data^);
+				scriptOffset := Ofs(Board.Stats[statId].Data^);
+				for scriptByteIndex := 0 to Board.Stats[statId].DataLen - 1 do begin
+					scriptPointer := Ptr(scriptSegment, scriptOffset + scriptByteIndex);
+					Move(scriptPointer^, scriptByte, 1);
+					Write(output, scriptByte, ' ');
+				end;
+			end;
+		end;
+		Write(output, SoundCurrentPriority, ' ', SoundBufferPos, ' ', Length(SoundBuffer),
+			' ', Ord(SoundIsPlaying), ' ', Ord(SoundEnabled), ' ', Ord(SoundBlockQueueing),
+			' ', SoundDurationCounter, ' ', SoundDurationMultiplier, ' ');
+		for scriptByteIndex := 1 to Length(SoundBuffer) do
+			Write(output, Ord(SoundBuffer[scriptByteIndex]), ' ');
+		Write(output, 0, ' ', 0, ' ', 0, ' ', Length(World.Info.Name), ' ');
+		for scriptByteIndex := 1 to Length(World.Info.Name) do
+			Write(output, Ord(World.Info.Name[scriptByteIndex]), ' ');
+		Write(output, Length(Board.Name), ' ');
+		for scriptByteIndex := 1 to Length(Board.Name) do
+			Write(output, Ord(Board.Name[scriptByteIndex]), ' ');
+		WriteLn(output);
+		Close(output);
+	end;
+'@
 
     $varsAnchor = "`t`tLoadedGameFileName: TString50;"
     if (-not $varsOriginal.Contains($varsAnchor)) { throw 'Could not locate LoadedGameFileName for EDSAVE controlled setup.' }
     $stagedVars = $varsOriginal.Replace($varsAnchor,
         $varsAnchor + "`r`n`t`tEditorSaveProbeMode: integer;`r`n`t`tEditorSaveProbePromptCalls: integer;`r`n`t`tEditorSaveProbeSaveCalls: integer;`r`n`t`tEditorSaveProbeWorldSaveCalls: integer;`r`n`t`tEditorSaveProbeInputCalls: integer;`r`n`t`tEditorSaveProbeStartTick: integer;`r`n`t`tEditorSaveProbeCycles: integer;`r`n`t`tEditorSaveProbeKeyTape: string[50];")
+
+    $soundsUsesAnchor = 'uses Crt, Dos;'
+    if (-not $soundsOriginal.Contains($soundsUsesAnchor)) { throw 'Could not locate Sounds uses clause for the controlled E2-03 clock tape.' }
+    $stagedSounds = $soundsOriginal.Replace($soundsUsesAnchor, 'uses Crt, Dos, GameVars;')
+    $clockRoutineAnchor = 'function SoundHasTimeElapsed(var counter: integer; duration: integer): boolean;'
+    $clockRoutineIndex = $stagedSounds.LastIndexOf($clockRoutineAnchor, [StringComparison]::Ordinal)
+    $clockBeginIndex = if ($clockRoutineIndex -ge 0) { $stagedSounds.IndexOf('begin', $clockRoutineIndex, [StringComparison]::Ordinal) } else { -1 }
+    if ($clockRoutineIndex -lt 0 -or $clockBeginIndex -lt 0) { throw 'Could not locate SoundHasTimeElapsed for the controlled E2-03 clock tape.' }
+    $clockTape = @'
+
+	if EditorSaveProbeMode in [9, 10, 11] then begin
+		{ Zero-speed save-route replay uses a fixed 24-hundredth clock sample. }
+		counter := 24;
+		SoundHasTimeElapsed := true;
+		Exit;
+	end;
+'@ -replace '\\t', "`t"
+    $stagedSounds = $stagedSounds.Insert($clockBeginIndex + 'begin'.Length, $clockTape)
 
     $editorLoopIndex = $editorOriginal.LastIndexOf('procedure EditorLoop;', [StringComparison]::Ordinal)
     if ($editorLoopIndex -lt 0) { throw 'Could not locate EditorLoop for EDSAVE.' }
@@ -1561,6 +1676,10 @@ end;
 
 '@
     $stagedGame = $gameOriginal.Substring(0, $yesNoIndex) + $yesNoStub + $gameOriginal.Substring($yesNoEnd)
+    $gamePlayLoopAnchorForSnapshot = 'procedure GamePlayLoop(boardChanged: boolean);'
+    $gamePlayLoopSnapshotIndex = $stagedGame.LastIndexOf($gamePlayLoopAnchorForSnapshot, [StringComparison]::Ordinal)
+    if ($gamePlayLoopSnapshotIndex -lt 0) { throw 'Could not locate GamePlayLoop to insert staged E2-03 snapshot writer.' }
+    $stagedGame = $stagedGame.Insert($gamePlayLoopSnapshotIndex, $saveSnapshotWriter + "`r`n")
 
     $inputUsesAnchor = 'uses Dos, Crt, Keys, Sounds;'
     if (-not $inputOriginal.Contains($inputUsesAnchor)) { throw 'Could not locate Input implementation uses clause for EDSAVE deterministic tape.' }
@@ -1643,12 +1762,32 @@ end;
     $randomStartEnd = $randomStartIndex + $randomStartAnchor.Length
     $cycleStartCapture = "`r`n`t`tif EditorSaveProbeMode in [9, 10, 11] then begin`r`n`t`t`tEditorSaveProbeStartTick := CurrentTick;`r`n`t`t`tEditorSaveProbeCycles := 0;`r`n`t`tend;"
     $gamePlayLoop = $gamePlayLoop.Substring(0, $randomStartEnd) + $cycleStartCapture + $gamePlayLoop.Substring($randomStartEnd)
+    $statInitAnchor = 'CurrentStatTicked := Board.StatCount + 1;'
+    $statInitIndex = $gamePlayLoop.IndexOf($statInitAnchor, $randomStartEnd + $cycleStartCapture.Length, [StringComparison]::Ordinal)
+    if ($statInitIndex -lt 0) { throw 'Could not locate GamePlayLoop initial stat position for E2-03 state capture.' }
+    $statInitEnd = $statInitIndex + $statInitAnchor.Length
+    $gamePlayLoop = $gamePlayLoop.Insert($statInitEnd,
+        "`r`n`t`tif EditorSaveProbeMode in [9, 10, 11] then EditorSaveProbeCaptureState('P', EditorSaveProbeMode);")
     $cycleBoundaryAnchor = "`t`t`t`t`tCurrentStatTicked := 0;"
     if ([regex]::Matches($gamePlayLoop, [regex]::Escape($cycleBoundaryAnchor)).Count -ne 1) {
         throw 'Could not uniquely locate the GamePlayLoop logical-cycle boundary for EDSAVE capture.'
     }
     $cycleBoundaryCapture = $cycleBoundaryAnchor + "`r`n`t`t`t`t`tif EditorSaveProbeMode in [9, 10, 11] then Inc(EditorSaveProbeCycles);"
     $gamePlayLoop = $gamePlayLoop.Replace($cycleBoundaryAnchor, $cycleBoundaryCapture)
+    $cycleBoundaryIndex = $gamePlayLoop.IndexOf($cycleBoundaryCapture, [StringComparison]::Ordinal)
+    $cycleInputIndex = if ($cycleBoundaryIndex -ge 0) { $gamePlayLoop.IndexOf('InputUpdate;', $cycleBoundaryIndex + $cycleBoundaryCapture.Length, [StringComparison]::Ordinal) } else { -1 }
+    if ($cycleBoundaryIndex -lt 0 -or $cycleInputIndex -lt 0) { throw 'Could not locate GamePlayLoop cycle input update for E2-03 state capture.' }
+    $cycleInputEnd = $cycleInputIndex + 'InputUpdate;'.Length
+    $cycleStateCapture = @'
+
+					if EditorSaveProbeMode in [9, 10, 11] then begin
+						if EditorSaveProbeCycles = 1 then
+							EditorSaveProbeCaptureState('C', EditorSaveProbeMode * 10 + 1)
+						else if EditorSaveProbeCycles = 2 then
+							EditorSaveProbeCaptureState('F', EditorSaveProbeMode);
+					end;
+'@ -replace '\\t', "`t"
+    $gamePlayLoop = $gamePlayLoop.Insert($cycleInputEnd, $cycleStateCapture)
     $stagedGame = $stagedGame.Substring(0, $gamePlayLoopStart) + $gamePlayLoop + $stagedGame.Substring($gameTitleLoopStart)
 
 
@@ -1656,6 +1795,7 @@ end;
     [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText($stagedVarsPath, $stagedVars, [Text.UTF8Encoding]::new($false))
     [IO.File]::WriteAllText($stagedInputPath, $stagedInput, [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($stagedSoundsPath, $stagedSounds, [Text.UTF8Encoding]::new($false))
     try {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'EDSAVE.PAS') -Destination (Join-Path $saveStageRoot 'EDSAVE.PAS')
         $probeExe = Join-Path $saveStageBin 'EDSAVE.EXE'
@@ -1673,16 +1813,19 @@ end;
         $playerTickKeyboardOutputPath = Join-Path $saveStageRoot 'EDSTKEY.OUT'
         $playerTickKeyboardSavePath = Join-Path $saveStageRoot 'PLS.SAV'
         $playerTickKeyboardCycleOutputPath = Join-Path $saveStageRoot 'EDSTCYC.OUT'
+        $playerTickKeyboardSnapshotOutputPath = Join-Path $saveStageRoot 'EDSTSTA.OUT'
         $firstSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.FIRST.SAV'
         $firstPlayerTickOutputPath = Join-Path $stageRoot 'EDSTICK.FIRST.OUT'
         $firstPlayerTickSavePath = Join-Path $stageRoot 'EDSTICK.FIRST.SAV'
         $firstPlayerTickKeyboardOutputPath = Join-Path $stageRoot 'EDSTKEY.FIRST.OUT'
         $firstPlayerTickKeyboardSavePath = Join-Path $stageRoot 'EDSTKEY.FIRST.SAV'
         $firstPlayerTickKeyboardCycleOutputPath = Join-Path $stageRoot 'EDSTCYC.FIRST.OUT'
+        $firstPlayerTickKeyboardSnapshotOutputPath = Join-Path $stageRoot 'EDSTSTA.FIRST.OUT'
         $finalSavedGamePath = Join-Path $stageRoot 'EDSAVESAV.SAV'
         $finalPlayerTickKeyboardOutputPath = Join-Path $stageRoot 'EDSTKEY.OUT'
         $finalPlayerTickKeyboardSavePath = Join-Path $stageRoot 'EDSTKEY.SAV'
         $finalPlayerTickKeyboardCycleOutputPath = Join-Path $stageRoot 'EDSTCYC.OUT'
+        $finalPlayerTickKeyboardSnapshotOutputPath = Join-Path $stageRoot 'EDSTSTA.OUT'
         $saveGameOutputPath = Join-Path $saveStageRoot 'SAVEGAME.OUT'
         $firstSaveGameOutputPath = Join-Path $stageRoot 'SAVEGAME.FIRST.OUT'
         $sessionNames = @('EDSAVEA', 'EDSAVEB')
@@ -1697,6 +1840,7 @@ end;
             Remove-Item -LiteralPath $playerTickKeyboardOutputPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $playerTickKeyboardSavePath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $playerTickKeyboardCycleOutputPath -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $playerTickKeyboardSnapshotOutputPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $saveGameOutputPath -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $probeExe -Force -ErrorAction SilentlyContinue
             Write-Host "Compiling and running direct Turbo Pascal EditorAskSaveChanged probe: $sessionName"
@@ -1725,6 +1869,7 @@ end;
                 -not (Test-Path -LiteralPath $playerTickKeyboardOutputPath -PathType Leaf) -or
                 -not (Test-Path -LiteralPath $playerTickKeyboardSavePath -PathType Leaf) -or
                 -not (Test-Path -LiteralPath $playerTickKeyboardCycleOutputPath -PathType Leaf) -or
+                -not (Test-Path -LiteralPath $playerTickKeyboardSnapshotOutputPath -PathType Leaf) -or
                 (Get-Item -LiteralPath $playerTickKeyboardSavePath).Length -le 514) {
                 throw "Original GamePlayLoop in-game S-key path did not produce its deterministic PLYSAVE.SAV output. See $saveStageRoot\EDSAVE.LOG."
             }
@@ -1790,6 +1935,7 @@ end;
                 Copy-Item -LiteralPath $playerTickKeyboardOutputPath -Destination $firstPlayerTickKeyboardOutputPath -Force
                 Copy-Item -LiteralPath $playerTickKeyboardSavePath -Destination $firstPlayerTickKeyboardSavePath -Force
                 Copy-Item -LiteralPath $playerTickKeyboardCycleOutputPath -Destination $firstPlayerTickKeyboardCycleOutputPath -Force
+                Copy-Item -LiteralPath $playerTickKeyboardSnapshotOutputPath -Destination $firstPlayerTickKeyboardSnapshotOutputPath -Force
             } else {
                 $first = [IO.File]::ReadAllBytes($firstOutput)
                 $second = [IO.File]::ReadAllBytes($probeOutput)
@@ -1836,6 +1982,11 @@ end;
                 if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstKeyboardCycles, [byte[]]$secondKeyboardCycles)) {
                     throw 'Original typed-key GamePlayLoop cycle checkpoints differed across two fresh DOSBox-X sessions.'
                 }
+                $firstKeyboardSnapshots = [IO.File]::ReadAllBytes($firstPlayerTickKeyboardSnapshotOutputPath)
+                $secondKeyboardSnapshots = [IO.File]::ReadAllBytes($playerTickKeyboardSnapshotOutputPath)
+                if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstKeyboardSnapshots, [byte[]]$secondKeyboardSnapshots)) {
+                    throw 'Original typed-key GamePlayLoop full state snapshots differed across two fresh DOSBox-X sessions.'
+                }
             }
         }
         $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDSAVE.OUT'
@@ -1876,6 +2027,7 @@ end;
         Copy-Item -LiteralPath $playerTickKeyboardOutputPath -Destination $finalPlayerTickKeyboardOutputPath -Force
         Copy-Item -LiteralPath $playerTickKeyboardSavePath -Destination $finalPlayerTickKeyboardSavePath -Force
         Copy-Item -LiteralPath $playerTickKeyboardCycleOutputPath -Destination $finalPlayerTickKeyboardCycleOutputPath -Force
+        Copy-Item -LiteralPath $playerTickKeyboardSnapshotOutputPath -Destination $finalPlayerTickKeyboardSnapshotOutputPath -Force
         $pinnedPlayerTickOutput = Join-Path $PSScriptRoot 'oracle-outputs\EDSTICK.OUT'
         $pinnedPlayerTickSave = Join-Path $PSScriptRoot 'oracle-outputs\EDSTICK.SAV'
         if (-not (Test-Path -LiteralPath $pinnedPlayerTickOutput -PathType Leaf) -or
@@ -1896,7 +2048,7 @@ end;
         $pinnedKeyboardSave = Join-Path $PSScriptRoot 'oracle-outputs\EDSTKEY.SAV'
         $pinnedKeyboardCycles = Join-Path $PSScriptRoot 'oracle-outputs\EDSTCYC.OUT'
         if ($CaptureE2_03KeyboardOracle) {
-            Write-Host "E2-03 typed-key oracle captured in two fresh DOSBox-X sessions; cycle output is not yet pinned: $finalPlayerTickKeyboardCycleOutputPath"
+            Write-Host "E2-03 typed-key oracle captured in two fresh DOSBox-X sessions; cycle output: $finalPlayerTickKeyboardCycleOutputPath; full save-route snapshots: $finalPlayerTickKeyboardSnapshotOutputPath"
         } else {
             if (-not (Test-Path -LiteralPath $pinnedKeyboardOutput -PathType Leaf) -or
                 -not (Test-Path -LiteralPath $pinnedKeyboardSave -PathType Leaf)) {
@@ -1920,6 +2072,15 @@ end;
             if ($actualKeyboardCycles -cne $pinnedKeyboardCyclesText) {
                 throw 'Direct Pascal typed-key player-save cycle output differs from the pinned oracle capture.'
             }
+            $pinnedKeyboardSnapshots = Join-Path $PSScriptRoot 'oracle-outputs\EDSTSTA.OUT'
+            if (-not (Test-Path -LiteralPath $pinnedKeyboardSnapshots -PathType Leaf)) {
+                throw 'Pinned direct-Pascal typed-key player-save full-state snapshots are missing.'
+            }
+            $actualKeyboardSnapshots = [IO.File]::ReadAllText($finalPlayerTickKeyboardSnapshotOutputPath) -replace "`r`n", "`n"
+            $pinnedKeyboardSnapshotsText = [IO.File]::ReadAllText($pinnedKeyboardSnapshots) -replace "`r`n", "`n"
+            if ($actualKeyboardSnapshots -cne $pinnedKeyboardSnapshotsText) {
+                throw 'Direct Pascal typed-key player-save full-state snapshots differ from the pinned oracle capture.'
+            }
         }
         $script:editorSaveChangedWorldOutput = $finalSavedWorldPath
         $script:editorGameSaveOutput = $finalSavedGamePath
@@ -1927,12 +2088,14 @@ end;
         $script:e2_03PlayerSaveInputOutput = $finalPlayerTickKeyboardSavePath
         $script:e2_03PlayerSaveStateOutput = $finalPlayerTickKeyboardOutputPath
         $script:e2_03PlayerSaveCycleOutput = $finalPlayerTickKeyboardCycleOutputPath
+        $script:e2_03PlayerSaveSnapshotOutput = $finalPlayerTickKeyboardSnapshotOutputPath
         return (Join-Path $stageRoot 'EDSAVE.OUT')
     } finally {
         [IO.File]::WriteAllText($stagedEditorPath, $editorOriginal, [Text.UTF8Encoding]::new($false))
         [IO.File]::WriteAllText($stagedGamePath, $gameOriginal, [Text.UTF8Encoding]::new($false))
         [IO.File]::WriteAllText($stagedVarsPath, $varsOriginal, [Text.UTF8Encoding]::new($false))
         [IO.File]::WriteAllText($stagedInputPath, $inputOriginal, [Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText($stagedSoundsPath, $soundsOriginal, [Text.UTF8Encoding]::new($false))
     }
 }
 
@@ -2849,9 +3012,11 @@ if ($EditorSaveChangedOnly) {
     $previousPlayerSaveFixture = [Environment]::GetEnvironmentVariable('ZZT_E2_03_PLAYER_SAVE_FIXTURE', 'Process')
     $previousPlayerSaveStateFixture = [Environment]::GetEnvironmentVariable('ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE', 'Process')
     $previousPlayerSaveCycleFixture = [Environment]::GetEnvironmentVariable('ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE', 'Process')
+    $previousPlayerSaveSnapshotFixture = [Environment]::GetEnvironmentVariable('ZZT_E2_03_PLAYER_SAVE_SNAPSHOT_FIXTURE', 'Process')
     $env:ZZT_E2_03_PLAYER_SAVE_FIXTURE = $script:e2_03PlayerSaveInputOutput
     $env:ZZT_E2_03_PLAYER_SAVE_STATE_FIXTURE = $script:e2_03PlayerSaveStateOutput
     $env:ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE = $script:e2_03PlayerSaveCycleOutput
+    $env:ZZT_E2_03_PLAYER_SAVE_SNAPSHOT_FIXTURE = $script:e2_03PlayerSaveSnapshotOutput
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
@@ -2887,6 +3052,11 @@ if ($EditorSaveChangedOnly) {
             Remove-Item Env:ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE -ErrorAction SilentlyContinue
         } else {
             $env:ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE = $previousPlayerSaveCycleFixture
+        }
+        if ($null -eq $previousPlayerSaveSnapshotFixture) {
+            Remove-Item Env:ZZT_E2_03_PLAYER_SAVE_SNAPSHOT_FIXTURE -ErrorAction SilentlyContinue
+        } else {
+            $env:ZZT_E2_03_PLAYER_SAVE_SNAPSHOT_FIXTURE = $previousPlayerSaveSnapshotFixture
         }
     }
     Write-Host "Focused direct-Pascal EditorAskSaveChanged output: $saveChangedOutput"

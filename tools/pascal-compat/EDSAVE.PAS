@@ -11,6 +11,7 @@ var
 	playerTickOutput: text;
 	keyboardOutput: text;
 	cycleOutput: text;
+	snapshotOutput: text;
 	mode, i, fileNameLength: integer;
 begin
 	VideoWriteText := QuietWrite;
@@ -20,6 +21,9 @@ begin
 	FillChar(Board, SizeOf(Board), 0);
 	RandSeed := 0;
 	GenerateTransitionTable;
+	Assign(snapshotOutput, 'EDSTSTA.OUT');
+	Rewrite(snapshotOutput);
+	Close(snapshotOutput);
 	WorldCreate;
 	BoardCreate;
 	World.BoardCount := 1;
