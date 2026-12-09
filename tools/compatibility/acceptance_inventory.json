@@ -12021,39 +12021,32 @@
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
         "oracle_output": {
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "bytes": 1580,
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251",
-            "produced_in_focused_run": "2026-11-30-e2-04-blink-wall-tick-matrix"
-          },
+          "direct_pascal_file": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
+          "matched_cases": 15,
+          "total_cases": 15,
+          "production_fields_matched": 600,
+          "production_fields_total": 600,
           "comparison_class": "D+DP",
-          "cases_matched": 15,
-          "cases_total": 15,
-          "fields_matched": 600,
-          "fields_total": 600,
+          "direct_pascal_sessions": 1,
           "production_capture": {
             "path": "build/runtime-compatibility/oop_movement.wasm",
-            "bytes": 214776,
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
           },
-          "production_source": {
-            "path": "third_party/libzoo/src/libzoo/zoo_elements.c",
-            "sha256": "4eefe794f77c28219ebe4090e39b2ba61173b514808351df88b465e5d3894747"
-          },
-          "production_harness_source": {
-            "path": "tools/runtime-compat/oop_movement.c",
-            "sha256": "2afe94401ee5af13e3ab2b75b4b27573da3dded58a0cfff37f02337c47b41cfb"
-          },
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "evidence_class": "D+DP",
-        "verification_result": "Direct compiled-Pascal and production callback outputs match 15/15 scenarios and 600/600 captured fields. The source routine and its callback branch outcomes listed in the focused evidence are covered; integrated use, sound queue output, malformed coordinates, and other engine-wide interactions remain in scope.",
+        "verification_result": "Partial: current-source direct Pascal and production outputs match all 15 selected routes and 600/600 callback state fields. The 16 frozen branch sites now have S-derived route/loop mappings across phase, ray, target, player-push, damage, and propagation paths. The probe preserves the original vertical left-check/right-move quirk. Sound queue bytes, malformed/out-of-board coordinates, wider interaction coverage, and integrated gameplay remain outside this matrix.",
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-ELEMENTBOARDEDGETOUCH",
@@ -31448,39 +31441,83 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:810",
         "source_text": "if P3 = 0 then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 2.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 15 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP).",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           2
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "P1-derived delay",
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "false_case_names": [
+            "delay countdown"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0812",
@@ -31492,33 +31529,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:812",
         "source_text": "if P3 = 1 then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 1, 2, 3.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 15 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP).",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           1,
@@ -31526,7 +31567,47 @@
           3
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "false_case_names": [
+            "delay countdown",
+            "P1-derived delay"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0816",
@@ -31538,33 +31619,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:816",
         "source_text": "if StepX <> 0 then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 11 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           1,
@@ -31584,7 +31669,49 @@
           15
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage"
+          ],
+          "false_case_names": [
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0821",
@@ -31596,33 +31723,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:821",
         "source_text": "while (Board.Tiles[ix][iy].Element = el)",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 13 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           3,
@@ -31640,7 +31771,49 @@
           15
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "matching horizontal ray clear",
+            "matching vertical ray clear"
+          ],
+          "false_case_names": [
+            "horizontal ray growth",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage",
+            "vertical destructible Gem target"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0831",
@@ -31652,33 +31825,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:831",
         "source_text": "if ((X + StepX) = ix) and ((Y + StepY) = iy) then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 13 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           3,
@@ -31694,7 +31871,49 @@
           15
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal ray growth",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage",
+            "vertical destructible Gem target"
+          ],
+          "false_case_names": [
+            "matching horizontal ray clear",
+            "matching vertical ray clear"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0833",
@@ -31706,33 +31925,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:833",
         "source_text": "repeat",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 11 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP).",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           3,
@@ -31748,7 +31971,92 @@
           15
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "source_condition": "repeat until hitBoundary",
+          "route_outcomes": {
+            "by_case_name": {
+              "horizontal ray growth": {
+                "body_iterations": 3,
+                "until_false_iterations": [
+                  1,
+                  2
+                ],
+                "until_true_iteration": 3
+              },
+              "wrong-color ray target": {
+                "body_iterations": 1,
+                "until_false_iterations": [],
+                "until_true_iteration": 1
+              },
+              "horizontal destructible Gem target": {
+                "body_iterations": 2,
+                "until_false_iterations": [
+                  1
+                ],
+                "until_true_iteration": 2
+              },
+              "horizontal solid target": {
+                "body_iterations": 1,
+                "until_false_iterations": [],
+                "until_true_iteration": 1
+              },
+              "horizontal player push up": {
+                "body_iterations": 2,
+                "until_false_iterations": [
+                  1
+                ],
+                "until_true_iteration": 2
+              },
+              "horizontal player push down": {
+                "body_iterations": 2,
+                "until_false_iterations": [
+                  1
+                ],
+                "until_true_iteration": 2
+              },
+              "horizontal trapped player damage": {
+                "body_iterations": 1,
+                "until_false_iterations": [],
+                "until_true_iteration": 1
+              },
+              "vertical player push right": {
+                "body_iterations": 2,
+                "until_false_iterations": [
+                  1
+                ],
+                "until_true_iteration": 2
+              },
+              "vertical fallback left-check/right-move quirk": {
+                "body_iterations": 2,
+                "until_false_iterations": [
+                  1
+                ],
+                "until_true_iteration": 2
+              },
+              "vertical trapped player damage": {
+                "body_iterations": 1,
+                "until_false_iterations": [],
+                "until_true_iteration": 1
+              },
+              "vertical destructible Gem target": {
+                "body_iterations": 2,
+                "until_false_iterations": [
+                  1
+                ],
+                "until_true_iteration": 2
+              }
+            }
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "matching horizontal ray clear",
+            "matching vertical ray clear"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0834",
@@ -31760,33 +32068,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:834",
         "source_text": "if (Board.Tiles[ix][iy].Element <> E_EMPTY) and (ElementDefs[Board.Tiles[ix][iy].Element].Destructible) then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 6, 7, 15.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 11 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, matching horizontal ray clear, matching vertical ray clear.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           6,
@@ -31794,7 +32106,49 @@
           15
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal destructible Gem target",
+            "vertical destructible Gem target"
+          ],
+          "false_case_names": [
+            "horizontal ray growth",
+            "wrong-color ray target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "matching horizontal ray clear",
+            "matching vertical ray clear"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0837",
@@ -31806,33 +32160,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:837",
         "source_text": "if Board.Tiles[ix][iy].Element = E_PLAYER then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 8, 9, 10, 11, 12, 13.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 11 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, matching horizontal ray clear, matching vertical ray clear.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           8,
@@ -31843,7 +32201,49 @@
           13
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage"
+          ],
+          "false_case_names": [
+            "horizontal ray growth",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "vertical destructible Gem target"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "matching horizontal ray clear",
+            "matching vertical ray clear"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0839",
@@ -31855,33 +32255,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:839",
         "source_text": "if StepX <> 0 then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 8, 9, 10, 11, 12, 13.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 6 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, horizontal ray growth, matching horizontal ray clear, wrong-color ray target, horizontal destructible Gem target, horizontal solid target, matching vertical ray clear, vertical destructible Gem target.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           8,
@@ -31892,7 +32296,49 @@
           13
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage"
+          ],
+          "false_case_names": [
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0840",
@@ -31904,33 +32350,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:840",
         "source_text": "if Board.Tiles[ix][iy - 1].Element = E_EMPTY then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 8, 9, 10.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 3 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, horizontal ray growth, matching horizontal ray clear, wrong-color ray target, horizontal destructible Gem target, horizontal solid target, vertical player push right, vertical fallback left-check/right-move quirk, vertical trapped player damage, matching vertical ray clear, vertical destructible Gem target.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           8,
@@ -31938,7 +32388,49 @@
           10
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal player push up"
+          ],
+          "false_case_names": [
+            "horizontal player push down",
+            "horizontal trapped player damage"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0842",
@@ -31950,40 +32442,86 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:842",
         "source_text": "else if Board.Tiles[ix][iy + 1].Element = E_EMPTY then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 9, 10.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 2 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, horizontal ray growth, matching horizontal ray clear, wrong-color ray target, horizontal destructible Gem target, horizontal solid target, horizontal player push up, vertical player push right, vertical fallback left-check/right-move quirk, vertical trapped player damage, matching vertical ray clear, vertical destructible Gem target.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           9,
           10
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal player push down"
+          ],
+          "false_case_names": [
+            "horizontal trapped player damage"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0845",
@@ -31995,33 +32533,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:845",
         "source_text": "if Board.Tiles[ix + 1][iy].Element = E_EMPTY then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 11, 12, 13.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 3 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, horizontal ray growth, matching horizontal ray clear, wrong-color ray target, horizontal destructible Gem target, horizontal solid target, horizontal player push up, horizontal player push down, horizontal trapped player damage, matching vertical ray clear, vertical destructible Gem target.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           11,
@@ -32029,7 +32571,49 @@
           13
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "vertical player push right"
+          ],
+          "false_case_names": [
+            "vertical fallback left-check/right-move quirk",
+            "vertical trapped player damage"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0847",
@@ -32041,40 +32625,86 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:847",
         "source_text": "else if Board.Tiles[ix - 1][iy].Element = E_EMPTY then",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 12, 13.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 2 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, horizontal ray growth, matching horizontal ray clear, wrong-color ray target, horizontal destructible Gem target, horizontal solid target, horizontal player push up, horizontal player push down, horizontal trapped player damage, vertical player push right, matching vertical ray clear, vertical destructible Gem target.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           12,
           13
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "vertical fallback left-check/right-move quirk"
+          ],
+          "false_case_names": [
+            "vertical trapped player damage"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "horizontal trapped player damage",
+            "vertical player push right",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0851",
@@ -32086,33 +32716,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:851",
         "source_text": "if Board.Tiles[ix][iy].Element = E_PLAYER then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 8, 9, 10, 11, 12, 13.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 6 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, horizontal ray growth, matching horizontal ray clear, wrong-color ray target, horizontal destructible Gem target, horizontal solid target, matching vertical ray clear, vertical destructible Gem target.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           8,
@@ -32123,7 +32757,49 @@
           13
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal trapped player damage",
+            "vertical trapped player damage"
+          ],
+          "false_case_names": [
+            "horizontal player push up",
+            "horizontal player push down",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0852",
@@ -32135,40 +32811,106 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:852",
         "source_text": "while World.Info.Health > 0 do",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 10, 13.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 4 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, horizontal ray growth, matching horizontal ray clear, wrong-color ray target, horizontal destructible Gem target, horizontal solid target, horizontal player push up, horizontal player push down, vertical player push right, vertical fallback left-check/right-move quirk, matching vertical ray clear, vertical destructible Gem target.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           10,
           13
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "horizontal ray growth",
+            "matching horizontal ray clear",
+            "wrong-color ray target",
+            "horizontal destructible Gem target",
+            "horizontal solid target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "matching vertical ray clear",
+            "vertical destructible Gem target"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented.",
+          "source_condition": "World.Info.Health > 0",
+          "route_outcomes": {
+            "condition_true_case_names": [
+              "horizontal trapped player damage",
+              "vertical trapped player damage"
+            ],
+            "condition_false_after_damage_case_names": [
+              "horizontal trapped player damage",
+              "vertical trapped player damage"
+            ],
+            "not_reached_case_names": [
+              "delay countdown",
+              "P1-derived delay",
+              "horizontal ray growth",
+              "matching horizontal ray clear",
+              "wrong-color ray target",
+              "horizontal destructible Gem target",
+              "horizontal solid target",
+              "horizontal player push up",
+              "horizontal player push down",
+              "vertical player push right",
+              "vertical fallback left-check/right-move quirk",
+              "matching vertical ray clear",
+              "vertical destructible Gem target"
+            ]
+          }
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0858",
@@ -32180,33 +32922,37 @@
         "routine": "ElementBlinkWallTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:858",
         "source_text": "if Board.Tiles[ix][iy].Element = E_EMPTY then begin",
-        "evidence_class": "D+DP",
+        "evidence_class": "D+DP+S",
         "test_fixture": [
           "tools/pascal-compat/BLINKPRB.PAS",
           "tools/pascal-compat/compare-blink-wall-tick.js",
           "tools/runtime-compat/oop_movement.c::run_blink_wall_tick_capture_checks",
           "tools/pascal-compat/verify.ps1::BlinkWallTickOnly",
-          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md",
+          "tools/pascal-compat/verify.ps1 -BlinkWallTickOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         ],
-        "verification_result": "Direct compiled-Pascal and production outputs match for frozen branch site; relevant fixture cases 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15.",
+        "verification_result": "S maps both outcomes for this frozen branch row across 11 named routes; current direct compiled-Pascal and production callback outputs match 15/15 probe cases and 600/600 captured fields (D/DP). Routes not reaching this statement: delay countdown, P1-derived delay, matching horizontal ray clear, matching vertical ray clear.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_blink_wall_tick"
         ],
         "oracle_output": {
-          "focused_differential_id": "2026-11-30-e2-04-blink-wall-tick-matrix",
-          "direct_pascal_file": {
-            "path": "build/pascal-compat-blink-wall-tick/BLINKPRB.OUT",
-            "sha256": "9bf9b8367841b4101c370cc50782d6046f2fa70eb2035ebfff6d430d01cf2251"
-          },
-          "production_capture": {
-            "path": "build/runtime-compatibility/oop_movement.wasm",
-            "sha256": "8c0fcc9e1b8193ac703f33de9c359048f8da71008b265881cc506b55cbce67ec"
-          },
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.out",
+          "bytes": 1580,
+          "sha256": "9BF9B8367841B4101C370CC50782D6046F2FA70EB2035EBFFF6D430D01CF2251",
           "comparison_class": "D+DP",
           "cases_matched": 15,
+          "cases_total": 15,
           "fields_matched": 600,
           "fields_total": 600,
-          "evidence": "tools/compatibility/evidence/2026-11-30-e2-04-blink-wall-tick-matrix.md"
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
         },
         "covered_case_ids": [
           3,
@@ -32222,7 +32968,49 @@
           15
         ],
         "scope_status": "shared_engine_mapping_verified_for_captured_path",
-        "last_evidence_date": "2026-11-30"
+        "last_evidence_date": "2026-12-09",
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "horizontal ray growth",
+            "horizontal destructible Gem target",
+            "horizontal player push up",
+            "horizontal player push down",
+            "vertical player push right",
+            "vertical fallback left-check/right-move quirk",
+            "vertical destructible Gem target"
+          ],
+          "false_case_names": [
+            "wrong-color ray target",
+            "horizontal solid target",
+            "horizontal trapped player damage",
+            "vertical trapped player damage"
+          ],
+          "route_names_by_case_id": {
+            "blink-wall-tick-1": "delay countdown",
+            "blink-wall-tick-2": "P1-derived delay",
+            "blink-wall-tick-3": "horizontal ray growth",
+            "blink-wall-tick-4": "matching horizontal ray clear",
+            "blink-wall-tick-5": "wrong-color ray target",
+            "blink-wall-tick-6": "horizontal destructible Gem target",
+            "blink-wall-tick-7": "horizontal solid target",
+            "blink-wall-tick-8": "horizontal player push up",
+            "blink-wall-tick-9": "horizontal player push down",
+            "blink-wall-tick-10": "horizontal trapped player damage",
+            "blink-wall-tick-11": "vertical player push right",
+            "blink-wall-tick-12": "vertical fallback left-check/right-move quirk",
+            "blink-wall-tick-13": "vertical trapped player damage",
+            "blink-wall-tick-14": "matching vertical ray clear",
+            "blink-wall-tick-15": "vertical destructible Gem target"
+          },
+          "not_reached_case_names": [
+            "delay countdown",
+            "P1-derived delay",
+            "matching horizontal ray clear",
+            "matching vertical ray clear"
+          ],
+          "mapping_basis": "S: controlled P1/P3 phase, direction, ray color, target element, and player-neighbor tiles map the reconstructed Pascal predicates/loop. Direct Pascal callback output and current shared production state are D+DP; the branch predicate locals are not instrumented."
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-blink-wall-tick-current.md"
       },
       {
         "id": "E2-04-BR-ELEMENTS-0884",
