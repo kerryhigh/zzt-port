@@ -101,7 +101,7 @@ static uint8_t oop_send_capture_outputs[238];
 static void init_oop_flag_slot(int slot, const char *name, uint8_t marker);
 #define OOP_FLOW_STATE_FIELDS 27
 #define OOP_FLOW_ROW_FIELDS (OOP_FLOW_STATE_FIELDS + 1)
-static int16_t oop_flow_outputs[25 * OOP_FLOW_ROW_FIELDS];
+static int16_t oop_flow_outputs[29 * OOP_FLOW_ROW_FIELDS];
 static int16_t oop_random_walk_outputs[6 * 11];
 static int oop_counter_output_count;
 static int oop_unknown_counter_output_count;
@@ -1809,6 +1809,10 @@ int32_t run_oop_flow_capture_checks(void) {
 	static char endgame_same_line_source[] = "#ENDGAME #GIVE SCORE 12\r";
 	static char idle_same_line_source[] = "#IDLE #GIVE SCORE 13\r";
 	static char restart_same_line_source[] = "#RESTART #GIVE SCORE 14\r";
+	static char cycle_max_source[] = "#CYCLE 32767\r";
+	static char cycle_int_wrap_source[] = "#CYCLE 32768\r";
+	static char cycle_low_word_source[] = "#CYCLE 65537\r";
+	static char cycle_longint_overflow_source[] = "#CYCLE 2147483648\r";
 	int16_t output_index = 0;
 
 	memset(&test_state, 0, sizeof(test_state));
@@ -1905,7 +1909,23 @@ int32_t run_oop_flow_capture_checks(void) {
 	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
 	output_index = capture_oop_flow_output(25, output_index);
 
-	return output_index == 25 ? 0 : 1;
+	reset_oop_flow_case(cycle_max_source, (int16_t) (sizeof(cycle_max_source) - 1), ZOO_E_EMPTY);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(26, output_index);
+
+	reset_oop_flow_case(cycle_int_wrap_source, (int16_t) (sizeof(cycle_int_wrap_source) - 1), ZOO_E_EMPTY);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(27, output_index);
+
+	reset_oop_flow_case(cycle_low_word_source, (int16_t) (sizeof(cycle_low_word_source) - 1), ZOO_E_EMPTY);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(28, output_index);
+
+	reset_oop_flow_case(cycle_longint_overflow_source, (int16_t) (sizeof(cycle_longint_overflow_source) - 1), ZOO_E_EMPTY);
+	zoo_oop_execute(&test_state, 1, &test_state.board.stats[1].data_pos, "Flow probe");
+	output_index = capture_oop_flow_output(29, output_index);
+
+	return output_index == 29 ? 0 : 1;
 }
 
 int32_t run_oop_flow_control_checks(void) {

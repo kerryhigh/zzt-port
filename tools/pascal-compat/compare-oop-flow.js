@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-const expectedCaseCount = 25;
+const expectedCaseCount = 29;
 const stateFieldsPerCase = 27;
 const rowFields = stateFieldsPerCase + 1;
 if (rows.length !== expectedCaseCount) {
@@ -83,12 +83,21 @@ if (rows.length !== expectedCaseCount) {
     if (restartExpectation && (fields[1] !== 3 || fields[2] !== 0 || fields[13] !== 10 || fields[19] !== 0)) {
       throw new Error('OOP flow case 25 failed same-line #RESTART instruction-cap behavior: Cycle ' + fields[1] + ', DataPos ' + fields[2] + ', Health ' + fields[13] + ', Score ' + fields[19]);
     }
+    const cycleBoundaryExpectations = {
+      26: { cycle: 32767, dataPos: -1 },
+      27: { cycle: 3, dataPos: -1 },
+      28: { cycle: 1, dataPos: -1 },
+      29: { cycle: 3, dataPos: -1 }
+    }[caseIndex + 1];
+    if (cycleBoundaryExpectations && (fields[1] !== cycleBoundaryExpectations.cycle || fields[2] !== cycleBoundaryExpectations.dataPos)) {
+      throw new Error('OOP flow case ' + (caseIndex + 1) + ' failed Pascal #CYCLE numeric-width behavior: Cycle ' + fields[1] + ', DataPos ' + fields[2]);
+    }
     if (terminationExpectations && (fields[1] !== terminationExpectations.cycle || fields[2] !== terminationExpectations.dataPos || fields[13] !== terminationExpectations.health || fields[19] !== 0)) {
       throw new Error('OOP flow case ' + (caseIndex + 1) + ' failed same-line END/ENDGAME/IDLE semantics: Cycle ' + fields[1] + ', DataPos ' + fields[2] + ', Health ' + fields[13] + ', Score ' + fields[19]);
     }
   }
 
-  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, and positive/nonpositive #CYCLE and END/ENDGAME/IDLE/RESTART same-line suffix paths match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
+  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, and #CYCLE positive/nonpositive, Pascal integer-width/Val overflow, and same-line termination suffix paths match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

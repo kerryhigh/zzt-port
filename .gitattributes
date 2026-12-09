@@ -9,6 +9,7 @@ tools/compatibility/evidence/2026-12-01-e2-05-oop-give-take.out -text whitespace
 tools/compatibility/evidence/2026-12-01-e2-05-oop-flags.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-char.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-flow.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-change.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-bindsel.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-01-e2-05-oop-if.out -text whitespace=cr-at-eol
