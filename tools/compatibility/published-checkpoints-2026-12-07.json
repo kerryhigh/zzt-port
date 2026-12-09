@@ -740,6 +740,15 @@
       "remote_parent": "536dc643f75ab7c0f9daf12b449167453b540d5b",
       "subject": "fix(E2-04): reset ForceDarknessOff on WorldCreate",
       "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and verified the production source and WCFORCE.PAS blob IDs at main."
+    },
+    {
+      "local": "70001692868a0f3f4f1bb0481ef4c28c37dae3db",
+      "remote": "8ca9c6a40bf91ef1cb89d60cb73ee9d4146f73a2",
+      "tree": "a5c274ddb35a6fa70c78b0441e461f7ef6637fe1",
+      "local_parent": "ce70b75eb00b536d412ee50d05c342e009bc778e",
+      "remote_parent": "936dbb77050461a98730028ab602c8bdd661f83a",
+      "subject": "docs(E2-04): record ForceDarkness reset evidence",
+      "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and read back the inventory, progress report, evidence, and ledger blobs."
     }
   ]
 }
