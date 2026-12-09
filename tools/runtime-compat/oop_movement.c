@@ -81,7 +81,7 @@ static int16_t conveyor_tick_write_events[CONVEYOR_TICK_WRITE_CAPACITY * CONVEYO
 #define STAR_TICK_BRANCH_OUTPUT_STRIDE 29
 static int16_t star_tick_outputs[4 * 13];
 static int32_t star_tick_branch_outputs[STAR_TICK_BRANCH_CASE_COUNT * STAR_TICK_BRANCH_OUTPUT_STRIDE];
-static int16_t tiger_tick_outputs[2 * 23];
+static int16_t tiger_tick_outputs[4 * 25];
 #define CENTIPEDE_TICK_CASE_COUNT 11
 #define CENTIPEDE_TICK_STATE_FIELD_COUNT 40
 #define CENTIPEDE_TICK_WRITE_CAPACITY 16
@@ -5055,13 +5055,40 @@ static int check_tiger_shot_priority(void) {
 		|| state.board.tiles[10][11].element != ZOO_E_EMPTY
 		|| state.board.tiles[10][11].color != 0
 		|| state.board.tiles[11][10].color != 9) return 8;
+
+	reset_tiger_state(12, 10, 0);
+	creature_random_value[0] = 1;
+	creature_random_value[1] = 0;
+	creature_random_value[2] = 0;
+	zoo_element_defs[ZOO_E_TIGER].tick_func(&state, 1);
+	if (creature_random_count != 3 || creature_random_max[0] != 10
+		|| creature_random_max[1] != 10 || creature_random_max[2] != 2) return 9;
+	if (state.board.stat_count != 1 || state.board.stats[1].x != 11
+		|| state.board.stats[1].y != 10) return 10;
+	if (state.board.tiles[10][10].element != ZOO_E_EMPTY
+		|| state.board.tiles[11][10].element != ZOO_E_TIGER
+		|| state.board.tiles[12][10].element != ZOO_E_PLAYER
+		|| state.board.tiles[10][9].element != ZOO_E_EMPTY) return 11;
+
+	reset_tiger_state(11, 7, 0);
+	creature_random_value[0] = 0;
+	creature_random_value[1] = 0;
+	creature_random_value[2] = 0;
+	zoo_element_defs[ZOO_E_TIGER].tick_func(&state, 1);
+	if (creature_random_count != 3 || creature_random_max[0] != 10
+		|| creature_random_max[1] != 10 || creature_random_max[2] != 2) return 12;
+	if (state.board.stat_count != 2 || state.board.stats[2].x != 10
+		|| state.board.stats[2].y != 9) return 13;
+	if (state.board.tiles[10][9].element != ZOO_E_BULLET
+		|| state.board.tiles[11][10].element != ZOO_E_TIGER
+		|| state.board.tiles[11][9].element == ZOO_E_BULLET) return 14;
 	return 0;
 }
 
 static void capture_tiger_tick_state(int16_t case_id) {
-	static const int16_t tile_x[3] = { 10, 10, 11 };
-	static const int16_t tile_y[3] = { 10, 11, 10 };
-	int16_t *out = &tiger_tick_outputs[(case_id - 1) * 23];
+	static const int16_t tile_x[4] = { 10, 10, 11, 10 };
+	static const int16_t tile_y[4] = { 10, 11, 10, 9 };
+	int16_t *out = &tiger_tick_outputs[(case_id - 1) * 25];
 	int16_t i;
 	*out++ = case_id;
 	*out++ = creature_random_count;
@@ -5075,7 +5102,7 @@ static void capture_tiger_tick_state(int16_t case_id) {
 		*out++ = -1;
 		*out++ = -1;
 	}
-	for (i = 0; i < 3; i++) {
+	for (i = 0; i < 4; i++) {
 		*out++ = state.board.tiles[tile_x[i]][tile_y[i]].element;
 		*out++ = state.board.tiles[tile_x[i]][tile_y[i]].color;
 	}
@@ -5111,6 +5138,20 @@ int32_t run_tiger_tick_capture_checks(void) {
 	creature_random_value[2] = 0;
 	zoo_element_defs[ZOO_E_TIGER].tick_func(&state, 1);
 	capture_tiger_tick_state(2);
+
+	reset_tiger_state(12, 10, 0);
+	creature_random_value[0] = 1;
+	creature_random_value[1] = 0;
+	creature_random_value[2] = 0;
+	zoo_element_defs[ZOO_E_TIGER].tick_func(&state, 1);
+	capture_tiger_tick_state(3);
+
+	reset_tiger_state(11, 7, 0);
+	creature_random_value[0] = 0;
+	creature_random_value[1] = 0;
+	creature_random_value[2] = 0;
+	zoo_element_defs[ZOO_E_TIGER].tick_func(&state, 1);
+	capture_tiger_tick_state(4);
 	return 0;
 }
 

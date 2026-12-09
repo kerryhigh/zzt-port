@@ -68,7 +68,8 @@ begin
 		' tiger ', Board.Stats[1].X, ' ', Board.Stats[1].Y,
 		' tiles ', Board.Tiles[10][10].Element, ' ', Board.Tiles[10][10].Color,
 		' ', Board.Tiles[10][11].Element, ' ', Board.Tiles[10][11].Color,
-		' ', Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color);
+		' ', Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color,
+		' ', Board.Tiles[10][9].Element, ' ', Board.Tiles[10][9].Color);
 	if Board.StatCount > 1 then
 		Write(output, ' projectile ', Board.Stats[2].X, ' ', Board.Stats[2].Y,
 			' ', Board.Stats[2].P1, ' ', Board.Stats[2].StepX, ' ', Board.Stats[2].StepY,
@@ -77,7 +78,7 @@ begin
 end;
 
 var
-	blockedSeed, starSeed: longint;
+	blockedSeed, starSeed, thresholdFalseSeed: longint;
 begin
 	New(IoTmpBuf);
 	VideoWriteText := QuietWrite;
@@ -85,11 +86,16 @@ begin
 	WorldCreate;
 	blockedSeed := FindSeed3(0, 0, 0);
 	starSeed := FindSeed3(0, 0, 0);
+	thresholdFalseSeed := FindSeed3(1, 0, 0);
 	Assign(output, 'TIGER.OUT');
 	Rewrite(output);
 	SetupTiger(11, 13, 0, true);
 	PrintCase('blocked-vertical', blockedSeed);
 	SetupTiger(13, 10, $80, false);
 	PrintCase('star-horizontal', starSeed);
+	SetupTiger(12, 10, 0, false);
+	PrintCase('threshold-false', thresholdFalseSeed);
+	SetupTiger(11, 7, 0, false);
+	PrintCase('vertical-shot-success', blockedSeed);
 	Close(output);
 end.

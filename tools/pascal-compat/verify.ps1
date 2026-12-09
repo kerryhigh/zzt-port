@@ -40,6 +40,7 @@ param(
 	[switch]$DrawSurroundingsBreakableOnly,
 	[switch]$DrawSurroundingsPhaseTwoOnly,
 	[switch]$DrawSurroundingsPhaseTwoNonBreakableOnly,
+	[switch]$TigerTickOnly,
 	[switch]$StarTickOnly,
 	[switch]$BlinkWallTickOnly,
 	[switch]$SpinningGunTickOnly,
@@ -311,6 +312,7 @@ if ($EditorBoardNameOnly) { $stageName = 'pascal-compat-editor-board-name' }
 if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
 if ($GamePromptEndPlayOnly) { $stageName = 'pascal-compat-gameprompt-end-play' }
 if ($ElementMoveOnly) { $stageName = 'pascal-compat-element-move' }
+if ($TigerTickOnly) { $stageName = 'pascal-compat-tiger-tick' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -5155,6 +5157,48 @@ if ($PlayerMoveSoundOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused PlayerTick movement-sound direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($TigerTickOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TIGRPRB.PAS') -Destination (Join-Path $stageRoot 'TIGRPRB.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Tiger callback branch probe.'
+	Invoke-DosboxSession 'TIGERTICK-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Invoke-DosboxSession 'TIGERTICK-COMPILE' @('TPC.EXE /B /EBIN /UBIN TIGRPRB.PAS > TIGRPRB.LOG')
+	$compileLogPath = Join-Path $stageRoot 'TIGRPRB.LOG'
+	if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal Tiger probe compilation reported an error. See $compileLogPath."
+	}
+	foreach ($sessionIndex in 1..2) {
+		Invoke-DosboxSession "TIGERTICK-DP-$sessionIndex" @('BIN\TIGRPRB.EXE') '5000'
+		$capturePath = Join-Path $stageRoot 'TIGER.OUT'
+		if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+			throw "Direct Pascal Tiger session $sessionIndex did not write TIGER.OUT."
+		}
+		Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "TIGER$sessionIndex.OUT") -Force
+	}
+	$firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'TIGER1.OUT'))
+	$secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'TIGER2.OUT'))
+	if ($firstRun.Length -ne $secondRun.Length -or
+		[Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+		throw 'Fresh direct Pascal Tiger callback sessions did not produce byte-identical output.'
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-tiger-tick.js' `
+			(Join-Path $stageRoot 'TIGER1.OUT') `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Tiger callback comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused TigerTick direct Pascal repeat, runtime, and D/DP branch comparison passed.'
 	return
 }
 

@@ -1,0 +1,4 @@
+blocked-vertical seed 330 draws 0 0 0 count 1 tiger 11 10 tiles 0 112 21 255 42 11 0 0 final-seed -1860696767
+star-horizontal seed 330 draws 0 0 0 count 2 tiger 10 10 tiles 42 11 0 0 15 9 0 0 projectile 11 10 1 1 0 100 final-seed -1860696767
+threshold-false seed 526 draws 1 0 0 count 1 tiger 11 10 tiles 0 112 0 0 42 11 0 0 final-seed -2116807435
+vertical-shot-success seed 330 draws 0 0 0 count 2 tiger 11 10 tiles 0 112 0 0 42 11 18 15 projectile 10 9 1 0 -1 100 final-seed -1860696767
