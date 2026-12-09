@@ -1,0 +1,147 @@
+{
+  "id": "2026-12-09-e2-04-world-create-current-source-recheck",
+  "date_utc": "2026-12-09T15:49:21Z",
+  "blocker": "E2-04",
+  "related_acceptance_cases": [
+    "E2-03-AC001",
+    "E2-04-AC001"
+  ],
+  "acceptance_case_status": "partial",
+  "source_inventory_ids": [
+    "E2-03-ROUTINE-GAME-WORLDCREATE",
+    "E2-04-ROUTINE-ELEMENTS-INITEDITORSTATSETTINGS",
+    "E2-04-ROUTINE-ELEMENTS-INITELEMENTSGAME",
+    "E2-04-ROUTINE-ELEMENTS-RESETMESSAGENOTSHOWNFLAGS"
+  ],
+  "routine": "WorldCreate selected reset effects: editor defaults, darkness flag, message flags, and Pascal short-string tails",
+  "evidence_class": "D+DP+P+S",
+  "result": "passed_current_source_recheck; acceptance cases remain partial",
+  "source_revision": "15f69e53912431d4b8a6739e12ffeaa4d2b53a3d",
+  "source_tree_sha": "8a04ad98824a84b5115ed55ee064912fb9d4d125",
+  "published_source_commit": "60a4701a0f52ce435afc1684168a98b400091c69",
+  "published_tree_sha": "8a04ad98824a84b5115ed55ee064912fb9d4d125",
+  "published_parent": "8f2f10e5a6a5f316714bbfd49ba013381b3bfdaa",
+  "published_checkpoint_verified": true,
+  "direct_pascal_probes": [
+    "tools/pascal-compat/WCDIR.PAS",
+    "tools/pascal-compat/WCFORCE.PAS",
+    "tools/pascal-compat/WCMFLAGS.PAS",
+    "tools/pascal-compat/WCSSTR.PAS"
+  ],
+  "direct_pascal_sessions": 8,
+  "direct_pascal_sessions_passed": 8,
+  "probe_compile_sessions": 4,
+  "fresh_capture_runs_per_probe": 2,
+  "fresh_probe_outputs_repeated_byte_identically": true,
+  "fresh_outputs": {
+    "WCDIR.OUT": {
+      "bytes": 599,
+      "sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13",
+      "oracle": "tools/pascal-compat/oracle-outputs/WCDIR.OUT"
+    },
+    "WCFORCE.OUT": {
+      "bytes": 3,
+      "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354",
+      "oracle": "tools/pascal-compat/oracle-outputs/WCFORCE.OUT"
+    },
+    "WCMFLAGS.OUT": {
+      "bytes": 13,
+      "sha256": "3B4AF406766F1EC915FFAA3B292913958A899A1A23BD4EDBD71A1C42E0668124",
+      "oracle": "tools/pascal-compat/oracle-outputs/WCMFLAGS.OUT"
+    },
+    "WCSSTR.OUT": {
+      "bytes": 684,
+      "sha256": "B2D87C7CF44BBCE5F8E12100822F27E8B4404F7514064FD5838E973924C5D882",
+      "oracle": "tools/pascal-compat/oracle-outputs/WCSSTR.OUT"
+    }
+  },
+  "direct_differential_comparisons": 4,
+  "direct_differential_comparisons_passed": 4,
+  "cases_matched": 4,
+  "cases_total": 4,
+  "fields_matched": 515,
+  "fields_total": 515,
+  "metrics_are_per_run": true,
+  "comparison_results": {
+    "editor_defaults": "272/272",
+    "force_darkness_off": "1/1",
+    "message_flags": "11/11",
+    "pascal_short_string_lengths_and_tails": "231/231"
+  },
+  "production_implementation": [
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_world_create",
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_reset_message_flags",
+    "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_stat_settings_init",
+    "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_context_init",
+    "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_world_info_clear_pascal_strings"
+  ],
+  "test_fixture": [
+    "tools/pascal-compat/WCDIR.PAS",
+    "tools/pascal-compat/WCFORCE.PAS",
+    "tools/pascal-compat/WCMFLAGS.PAS",
+    "tools/pascal-compat/WCSSTR.PAS",
+    "tools/pascal-compat/compare-world-create-editor-defaults.js",
+    "tools/pascal-compat/compare-world-create-force-darkness.js",
+    "tools/pascal-compat/compare-world-create-message-flags.js",
+    "tools/pascal-compat/compare-world-create-string-tails.js",
+    "tools/runtime-compat/world_reload.c::WorldCreate reset assertions",
+    "tools/runtime-compat/run.js"
+  ],
+  "oracle_interventions": [
+    "Allocate IoTmpBuf, set RandSeed=0, and build the transition table before original WorldCreate.",
+    "Replace only VideoWriteText with a no-op callback to suppress screen output.",
+    "Seed PlayerDirX/Y, editor settings, ForceDarknessOff, the eleven message flags, or Pascal short strings with deterministic sentinels according to the probe under test."
+  ],
+  "production_capture": {
+    "path": "build/runtime-compatibility/world_reload.wasm (ignored generated artifact)",
+    "bytes": 16191,
+    "sha256": "7F96B038DCFF0F929B722FAC9A1055DD0E3C9831C9D582F28930AA15DF5C2101"
+  },
+  "runtime_suite_runs": 1,
+  "runtime_suite_runs_passed": 1,
+  "runtime_suite_exit_codes": [
+    0
+  ],
+  "runtime_suite_result": "Focused production runtime compatibility suite passed; reused staging is not E2-11 clean-staging credit.",
+  "verification_commands": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -WorldCreateEditorDefaultsOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+      "exit_code": 0,
+      "includes_runtime_suite": true
+    }
+  ],
+  "toolchain": {
+    "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+    "dosbox_x": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+    "node": "v22.19.0",
+    "python": "3.13.7",
+    "powershell": "7.6.9"
+  },
+  "source_hashes": {
+    "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+    "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0",
+    "third_party/libzoo/src/libzoo/zoo_game.c": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+    "tools/pascal-compat/verify.ps1": "D5296A1B9AC857D86AA23BF676CD5B3E8802F1877F01699DE5BA1088FA55077C",
+    "tools/pascal-compat/compare-world-create-editor-defaults.js": "0EBEFFD9C5A4AE5670C4E71F93F3C7B2DC6EC7D23EF0BE3D5A1C8396DAA3B080",
+    "tools/pascal-compat/compare-world-create-force-darkness.js": "21CCD3D3F80BB8DB41469EAD1B11F108C909FC939B621C8B4C4AA3266DFB38D4",
+    "tools/pascal-compat/compare-world-create-message-flags.js": "8CC4F8001AB3F3A537A6769EB3166207606507EC18ADACC162CC456027380CBB",
+    "tools/pascal-compat/compare-world-create-string-tails.js": "CC18206FE9F80706E96F16EB4E86486D55F2CE1E9BB8A8D928697CE916E8518B",
+    "tools/runtime-compat/world_reload.c": "BDC71A83801E62FA556E2CF16F5031F7692A6F7804C373E8D54AAA9121361E9A",
+    "tools/runtime-compat/run.js": "6D575F57DA9DC8BE6264269B12B9476A6067834E7CEFA9AFBDBF3D2DE51215CD",
+    "tools/runtime-compat/verify.ps1": "B44DACD2AA619BDCC80454A9F40346609BAD639E057540E47EBCE35D1BA97C753"
+  },
+  "inventory_revision": "engine-2.0-initial-freeze-correction-23",
+  "inventory_case_count": 58,
+  "new_acceptance_cases": 0,
+  "new_unique_routes": 0,
+  "acceptance_closure_credit": false,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "blocker_closure_credit": false,
+  "unexplained_mismatches": 0,
+  "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-current-source-recheck.md",
+  "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-current-source-recheck.json",
+  "summary": "Current-source WorldCreate recheck: four direct Pascal probes each repeated in two fresh sessions; 4/4 differentials match 515/515 fields; focused production runtime suite passes 1/1. No new acceptance case, integrated fixture, clean-suite credit, or blocker closure.",
+  "detail": "D: four unchanged compiled Pascal probes, eight fresh DOSBox-X captures, each pair byte-identical and matching its pinned oracle. DP: editor defaults 272/272, darkness reset 1/1, message flags 11/11, and string lengths/tails 231/231. P: focused runtime suite exit 0. S maps selected WorldCreate reset effects only. Frozen cases E2-03-AC001 and E2-04-AC001 remain partial; other WorldCreate lifecycle effects remain unverified."
+}

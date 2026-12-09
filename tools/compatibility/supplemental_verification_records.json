@@ -2077,6 +2077,91 @@
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
       "blocker_closure_credit": false
+    },
+    {
+      "id": "2026-12-09-e2-04-world-create-current-source-recheck",
+      "date": "2026-12-09T15:49:21Z",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-04-AC001"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-WORLDCREATE",
+        "E2-04-ROUTINE-ELEMENTS-INITEDITORSTATSETTINGS",
+        "E2-04-ROUTINE-ELEMENTS-INITELEMENTSGAME",
+        "E2-04-ROUTINE-ELEMENTS-RESETMESSAGENOTSHOWNFLAGS"
+      ],
+      "routine": "WorldCreate selected reset effects: editor defaults, darkness flag, message flags, and Pascal short-string tails",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_current_source_recheck; acceptance cases remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "15f69e53912431d4b8a6739e12ffeaa4d2b53a3d",
+      "source_tree_sha": "8a04ad98824a84b5115ed55ee064912fb9d4d125",
+      "published_source_commit": "60a4701a0f52ce435afc1684168a98b400091c69",
+      "published_revision": "60a4701a0f52ce435afc1684168a98b400091c69",
+      "published_tree_sha": "8a04ad98824a84b5115ed55ee064912fb9d4d125",
+      "published_parent": "8f2f10e5a6a5f316714bbfd49ba013381b3bfdaa",
+      "published_checkpoint_verified": true,
+      "direct_pascal_sessions": 8,
+      "direct_pascal_sessions_passed": 8,
+      "probe_compile_sessions": 4,
+      "fresh_capture_runs_per_probe": 2,
+      "fresh_probe_outputs_repeated_byte_identically": true,
+      "direct_pascal_outputs": {
+        "WCDIR.OUT": {"bytes": 599, "sha256": "D08BF5C8618D3DFB8B235EB6DDF85825960DD37BC5272F0D60CEF0418F91AC13"},
+        "WCFORCE.OUT": {"bytes": 3, "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"},
+        "WCMFLAGS.OUT": {"bytes": 13, "sha256": "3B4AF406766F1EC915FFAA3B292913958A899A1A23BD4EDBD71A1C42E0668124"},
+        "WCSSTR.OUT": {"bytes": 684, "sha256": "B2D87C7CF44BBCE5F8E12100822F27E8B4404F7514064FD5838E973924C5D882"}
+      },
+      "direct_differential_comparisons": 4,
+      "direct_differential_comparisons_passed": 4,
+      "differential_comparisons_passed": 4,
+      "cases_matched": 4,
+      "cases_total": 4,
+      "fields_matched": 515,
+      "fields_total": 515,
+      "metrics_are_per_run": true,
+      "comparison_results": {
+        "editor_defaults": "272/272",
+        "force_darkness_off": "1/1",
+        "message_flags": "11/11",
+        "pascal_short_string_lengths_and_tails": "231/231"
+      },
+      "production_capture_module_bytes": 16191,
+      "production_capture_module_sha256": "7f96b038dcff0f929b722fac9a1055dd0e3c9831c9d582f28930aa15df5c2101",
+      "production_runtime_suite_runs": 1,
+      "production_runtime_suite_runs_passed": 1,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_rerun_for_this_record": true,
+      "runtime_suite_exit_codes": [0],
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "unexplained_mismatches": 0,
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0",
+        "third_party/libzoo/src/libzoo/zoo_game.c": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-current-source-recheck.md",
+      "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-current-source-recheck.json",
+      "summary": "Current-source WorldCreate recheck: four direct Pascal probes each repeated in two fresh sessions; 4/4 differentials match 515/515 fields; focused production runtime suite passes 1/1. No new acceptance case, integrated fixture, clean-suite credit, or blocker closure.",
+      "detail": "D: four unchanged compiled Pascal probes, eight fresh DOSBox-X captures, each pair byte-identical and matching its pinned oracle. DP: editor defaults 272/272, darkness reset 1/1, message flags 11/11, and string lengths/tails 231/231. P: focused runtime suite exit 0. S maps selected WorldCreate reset effects only. Frozen cases E2-03-AC001 and E2-04-AC001 remain partial; other WorldCreate lifecycle effects remain unverified.",
+      "new_acceptance_cases": 0,
+      "new_unique_routes": 0,
+      "acceptance_closure_credit": false,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false
     }
   ]
 }
