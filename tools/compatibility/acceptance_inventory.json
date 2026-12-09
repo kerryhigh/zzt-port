@@ -137,7 +137,7 @@
         "tools/pascal-compat/oracle-outputs/EDCLR.OUT",
         "tools/pascal-compat/oracle-outputs/EDBSEL.OUT"
       ],
-      "verification_result": "Partial evidence: shared .HI routes and prior editor mutations remain as previously recorded. EditorAppendBoard follows reconstructed Pascal order; its direct EditorLoop mutation route matches 28/28 defined fields (D/DP), with seven focused production regressions passing. A separate D-only saved-game allocator history matched 3/3 runs and the clean Pascal BoardClose record at 319/319 bytes. For the zero-initialized append route, actual Pascal WorldSave output was regenerated identically to the pinned 1,154-byte oracle, then shared production zoo_editor_append_board/zoo_world_save/zoo_board_close/zoo_board_open/zoo_io_world_write matched all 1,154 bytes (D/DP, zero differences). The 28-field mutation comparator uses a BoardClose stub; the full save route does not. One empty-title retry route now has supplemental two-session D/DP evidence, with 28/28 final append fields matched per run; prompt drawing and physical key input are not exercised. Production stale-slot/allocation-failure behavior and remaining editor mutations remain open. Shared .HI table semantics are complete under E2-09-AC003; filesystem and prompt adapters remain frontend scope. No acceptance closure or integrated-fixture credit is added. The confirmed EditorClearBoard mutation now routes through zoo_editor_clear_board; the runtime suite passed its source-derived/production-only regression. This adds no direct Pascal differential, integrated fixture, acceptance closure, or blocker closure. The Android editor BoardChange bridge now delegates to shared zoo_board_change; a new extracted-adapter/production regression verifies player restoration, same-board close/open, positive invalid-ID fallback, and close/open error flow. The full runtime suite and Android arm64-v8a/x86_64 build passed (S+P for this route). Existing shared BoardChange D/DP results are reused, not recounted. No direct Pascal EditorLoop B-selection probe, acceptance closure, integrated fixture, or blocker closure is added. Direct compiled-Pascal EditorLoop Z/Y clear-board route matched all 40 named fields against shared zoo_editor_clear_board (D/DP); the clean-stage oracle and full runner passed. This supplements but does not close AC003; remaining editor mutations remain open; shared .HI table behavior is complete under E2-09-AC003. See tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md.",
+      "verification_result": "Partial evidence: shared .HI table operations and selected editor mutations have D/DP/P records; route-specific evidence limits are described below. EditorAppendBoard follows reconstructed Pascal order; its direct EditorLoop mutation route matches 28/28 defined fields (D/DP), with seven focused production regressions passing. A separate D-only saved-game allocator history matched 3/3 runs and the clean Pascal BoardClose record at 319/319 bytes. For the zero-initialized append route, actual Pascal WorldSave output was regenerated identically to the pinned 1,154-byte oracle, then shared production zoo_editor_append_board/zoo_world_save/zoo_board_close/zoo_board_open/zoo_io_world_write matched all 1,154 bytes (D/DP, zero differences). The 28-field mutation comparator uses a BoardClose stub; the full save route does not. One empty-title retry route now has supplemental two-session D/DP evidence, with 28/28 final append fields matched per run; prompt drawing and physical key input are not exercised. Production stale-slot/allocation-failure behavior, remaining editor workflow routes, and broader save/error paths remain open; covered tile/stat/board operations use shared APIs. One controlled accepted EditorAskSaveChanged route now traverses original WorldSave and matches all 835 .ZZT bytes against shared LibZoo (D/DP). Shared .HI table semantics are complete under E2-09-AC003; filesystem and prompt adapters remain frontend scope. No acceptance closure or integrated-fixture credit is added. The confirmed EditorClearBoard mutation now routes through zoo_editor_clear_board; the runtime suite passed its source-derived/production-only regression. This adds no direct Pascal differential, integrated fixture, acceptance closure, or blocker closure. The Android editor BoardChange bridge now delegates to shared zoo_board_change; a new extracted-adapter/production regression verifies player restoration, same-board close/open, positive invalid-ID fallback, and close/open error flow. The full runtime suite and Android arm64-v8a/x86_64 build passed (S+P for this route). Existing shared BoardChange D/DP results are reused, not recounted. No direct Pascal EditorLoop B-selection probe, acceptance closure, integrated fixture, or blocker closure is added. Direct compiled-Pascal EditorLoop Z/Y clear-board route matched all 40 named fields against shared zoo_editor_clear_board (D/DP); the clean-stage oracle and full runner passed. This supplements but does not close AC003; remaining editor route verification is open; shared .HI table behavior is complete under E2-09-AC003. See tools/compatibility/evidence/2026-12-03-e2-01-editor-clear-board-direct-differential.md.",
       "required_evidence_classes": [
         "P",
         "DP"
@@ -15336,17 +15336,25 @@
         ],
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_should_save_changed",
-          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_set_world_name"
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_set_world_name",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save"
         ],
         "test_fixture": [
           "tools/pascal-compat/EDSAVE.PAS",
           "tools/pascal-compat/compare-editor-save-changed.js",
-          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks",
+          "tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly",
+          "tools/serializer-compat/verify.ps1 (EDSAVESAV.ZZT comparison)",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-empty-save-filename.md"
         ],
-        "oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+          "tools/pascal-compat/oracle-outputs/EDSAVESAV.ZZT"
+        ],
         "evidence_class": "D+S+DP+P",
-        "verification_result": "Five controlled original-routine routes and 165/165 captured fields matched shared APIs. GameWorldSave is stubbed; no save-byte or filesystem verification credit. See tools/compatibility/evidence/2026-12-03-e2-09-editor-save-changed.md.",
-        "scope_status": "shared_save_gate_and_world_name_mapping_direct_Pascal_diff; actual_save_integration_pending"
+        "verification_result": "Five controlled gate/name routes and 165/165 fields matched shared APIs; the supplemental six-route probe matched 204/204 fields. The accepted route runs the original GameWorldSave/WorldSave/BoardClose/BoardOpen and matches the complete 835-byte EDSAVESAV.ZZT against shared LibZoo (D/DP); the empty-filename route calls GameWorldSave but does not enter WorldSave. Runtime and serializer suites passed. Disk/write failures, alternate names, editor Save-key behavior, and broader dirty-mutation routes remain open. See the linked save-gate evidence.",
+        "scope_status": "shared_save_gate_world_name; one_accepted_full_save_route_D_DP_verified; broader_save_paths_pending"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORDRAWREFRESH",
@@ -46751,9 +46759,13 @@
         "test_fixture": [
           "tools/pascal-compat/EDSAVE.PAS",
           "tools/pascal-compat/compare-editor-save-changed.js",
-          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks",
+          "tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly",
+          "tools/serializer-compat/verify.ps1 (EDSAVESAV.ZZT comparison)",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-empty-save-filename.md"
         ],
-        "verification_result": "Covered in five controlled EditorAskSaveChanged routes (165 captured fields); yes+Escape guard is injected at the prompt adapter. The GameWorldSave callback is stubbed, so file writes remain unverified."
+        "verification_result": "Covered across the five-route gate differential (165 fields) and supplemental six-route differential (204 fields); the accepted path executes original WorldSave and matches all 835 bytes against shared LibZoo. The empty filename path does not enter WorldSave. Disk/write failures and the broader editor save matrix remain open."
       },
       {
         "id": "E2-09-BR-EDITOR-0204",
@@ -46769,9 +46781,13 @@
         "test_fixture": [
           "tools/pascal-compat/EDSAVE.PAS",
           "tools/pascal-compat/compare-editor-save-changed.js",
-          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks",
+          "tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly",
+          "tools/serializer-compat/verify.ps1 (EDSAVESAV.ZZT comparison)",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-empty-save-filename.md"
         ],
-        "verification_result": "Covered in five controlled EditorAskSaveChanged routes (165 captured fields); yes+Escape guard is injected at the prompt adapter. The GameWorldSave callback is stubbed, so file writes remain unverified."
+        "verification_result": "Covered across the five-route gate differential (165 fields) and supplemental six-route differential (204 fields); the accepted path executes original WorldSave and matches all 835 bytes against shared LibZoo. The empty filename path does not enter WorldSave. Disk/write failures and the broader editor save matrix remain open."
       },
       {
         "id": "E2-09-BR-EDITOR-0205",
@@ -46787,9 +46803,13 @@
         "test_fixture": [
           "tools/pascal-compat/EDSAVE.PAS",
           "tools/pascal-compat/compare-editor-save-changed.js",
-          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks",
+          "tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly",
+          "tools/serializer-compat/verify.ps1 (EDSAVESAV.ZZT comparison)",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-empty-save-filename.md"
         ],
-        "verification_result": "Covered in five controlled EditorAskSaveChanged routes (165 captured fields); yes+Escape guard is injected at the prompt adapter. The GameWorldSave callback is stubbed, so file writes remain unverified."
+        "verification_result": "Covered across the five-route gate differential (165 fields) and supplemental six-route differential (204 fields); the accepted path executes original WorldSave and matches all 835 bytes against shared LibZoo. The empty filename path does not enter WorldSave. Disk/write failures and the broader editor save matrix remain open."
       },
       {
         "id": "E2-09-BR-EDITOR-0219",
@@ -61206,17 +61226,25 @@
         ],
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_should_save_changed",
-          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_set_world_name"
+          "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_set_world_name",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save"
         ],
         "test_fixture": [
           "tools/pascal-compat/EDSAVE.PAS",
           "tools/pascal-compat/compare-editor-save-changed.js",
-          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks"
+          "tools/runtime-compat/editor_flood_fill.c::run_editor_save_changed_checks",
+          "tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly",
+          "tools/serializer-compat/verify.ps1 (EDSAVESAV.ZZT comparison)",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-empty-save-filename.md"
         ],
-        "oracle_output": "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+        "oracle_output": [
+          "tools/pascal-compat/oracle-outputs/EDSAVE.OUT",
+          "tools/pascal-compat/oracle-outputs/EDSAVESAV.ZZT"
+        ],
         "evidence_class": "D+S+DP+P",
-        "verification_result": "Five controlled original-routine routes and 165/165 captured fields matched shared APIs. GameWorldSave is stubbed; no save-byte or filesystem verification credit. See tools/compatibility/evidence/2026-12-03-e2-09-editor-save-changed.md.",
-        "scope_status": "shared_save_gate_and_world_name_mapping_direct_Pascal_diff; actual_save_integration_pending"
+        "verification_result": "Five controlled gate/name routes and 165/165 fields matched shared APIs; the supplemental six-route probe matched 204/204 fields. The accepted route runs the original GameWorldSave/WorldSave/BoardClose/BoardOpen and matches the complete 835-byte EDSAVESAV.ZZT against shared LibZoo (D/DP); the empty-filename route calls GameWorldSave but does not enter WorldSave. Runtime and serializer suites passed. Disk/write failures, alternate names, editor Save-key behavior, and broader dirty-mutation routes remain open. See the linked save-gate evidence.",
+        "scope_status": "shared_save_gate_world_name; one_accepted_full_save_route_D_DP_verified; broader_save_paths_pending"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITORDRAWREFRESH",
@@ -61497,8 +61525,8 @@
           "tools/compatibility/evidence/2026-12-03-e2-01-shared-editor-append-board.md"
         ],
         "evidence_class": "S",
-        "verification_result": "Dispatcher mixes adapters with state routes. Source increments BoardCount on append; Z clears stats and recreates the current board. No decrement or board deletion path was found in EDITOR.PAS.",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "verification_result": "Source review classifies EditorLoop as a mixed frontend dispatcher and engine-operation caller. Captured placement/copy, stat, board-info, append/clear, transfer, save-gate, board-switch, and flood-fill routes map to shared LibZoo operations and existing fixtures. Drawing, prompts, physical input, and file acquisition remain frontend adapters. This source-only classification does not establish complete branch, failure, or allocation-history coverage.",
+        "scope_status": "mixed_frontend_dispatcher; selected_shared_routes_mapped; full_route_coverage_pending"
       },
       {
         "id": "E2-09-ROUTINE-EDITOR-EDITOROPENEDITTEXTWINDOW",
