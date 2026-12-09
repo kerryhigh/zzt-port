@@ -5,7 +5,7 @@
 
 ## Cases and result
 
-The two added scripts execute #CYCLE 0 #GIVE SCORE 7 and #CYCLE -5 #GIVE SCORE 8 on one line. The direct Pascal output shows Score remains 0 in both cases. The same-line suffix does not produce a #GIVE effect. Cases 18 and 19 also retain Cycle 3 and finish at DataPos=-1.
+The two added scripts execute `#CYCLE 0 #GIVE SCORE 7` and `#CYCLE -5 #GIVE SCORE 8` on one line. The direct Pascal output shows Score remains 0 in both cases. `OopReadValue` accepts decimal digits only, so the sign-prefixed `-5` produces no digits and sets `OopValue=-1`; it is not a parsed negative number. The same-line suffix does not produce a #GIVE effect. Cases 18 and 19 also retain Cycle 3 and finish at DataPos=-1.
 
 The full OOP flow corpus now compares **19/19 snapshots and 513/513 captured state fields**. Two fresh Turbo Pascal sessions produced byte-identical 1,280-byte output, SHA-256 444278C3E54979C36B6CF26D10AB0F0E084B0ADB841296244141ADF1DAD24AFD. The direct differential passed twice, and the shared runtime suite passed twice (exit code 0 each run). Unexplained mismatches: **0**.
 

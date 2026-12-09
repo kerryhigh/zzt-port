@@ -5,7 +5,7 @@
 
 ## Cases and result
 
-Two added `OopExecute` routes execute `#CYCLE 0` and `#CYCLE -5`. The object starts with `Cycle=3`; both routes leave it at 3, consume the line through `DataPos=-1`, and leave the other captured stat, board, and world fields unchanged. The existing 15-case flow corpus remains intact.
+Two added `OopExecute` routes execute `#CYCLE 0` and `#CYCLE -5`. The object starts with `Cycle=3`; both routes leave it at 3, consume the line through `DataPos=-1`, and leave the other captured stat, board, and world fields unchanged. In reconstructed `OOP.PAS::OopReadValue` (lines 81-104), only decimal digits are accumulated. The `-5` input therefore has no digits and sets `OopValue=-1`; it is not parsed as a signed negative value. This still directly exercises the false `OopValue > 0` route. The existing 15-case flow corpus remains intact.
 
 The expanded flow corpus now compares **17/17 snapshots and 459/459 captured state fields**. The two new cases account for 54 fields. Two fresh Turbo Pascal sessions produced the same 1,144-byte oracle output, SHA-256 `92B67E9D19BFAD967B2822B36C0C6971832EE38B798B212CBB3D239E744325A0`. Two production differentials passed, and the shared runtime suite passed twice (exit code 0 each time). Unexplained mismatches: **0**.
 
@@ -14,7 +14,7 @@ The expanded flow corpus now compares **17/17 snapshots and 459/459 captured sta
 17 3 -1 10 10 0 0 0 0 0 10 0 112 10 0 0 0 0 0 0 0 0 0 1 36 15 0 42
 ```
 
-Case 16 is `#CYCLE 0` and case 17 is `#CYCLE -5`. Both preserve Cycle 3 and finish at `DataPos=-1`.
+Case 16 is `#CYCLE 0` and case 17 is `#CYCLE -5`. Both preserve Cycle 3 and finish at `DataPos=-1`; case 17 reaches the false route through the parser’s no-digits sentinel `OopValue=-1`.
 
 ## Oracle and production paths
 

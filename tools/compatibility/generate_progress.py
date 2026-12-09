@@ -16,6 +16,23 @@ SERIALIZATION_FIELD_AUDIT = ROOT / "tools/compatibility/serialization_field_audi
 INTEGRATED_FIXTURE_MANIFEST = ROOT / "tools/compatibility/integrated_replay_fixture_manifest.json"
 OUT = ROOT / "COMPATIBILITY_PROGRESS.md"
 
+# Later source review clarified that OopReadValue accepts digits only; preserve
+# append-only run records and normalize these two presentation strings here.
+RECENT_PROGRESS_SUMMARY_OVERRIDES = {
+    "2026-12-08-e2-05-oop-flow-nonpositive-cycle": (
+        "Supplemental E2-05 AC002: `#CYCLE 0` and sign-prefixed `#CYCLE -5` false routes passed D+DP; `OopReadValue` treats `-5` as no digits and sets `OopValue=-1`. Final committed-source run 1/1, 17/17 snapshots and 459/459 fields, with 3/3 focused runtime suites green overall. The frozen 58-case inventory is unchanged and AC002 remains partial."
+    ),
+    "2026-12-08-e2-05-oop-flow-nonpositive-cycle-same-line": (
+        "Supplemental E2-05 AC002 same-line `#CYCLE 0`/sign-prefixed `#CYCLE -5` suffix routes passed D+DP+P: the minus sign is unsupported by `OopReadValue`, so `-5` yields the no-digits sentinel `OopValue=-1`. Two 19-case captures matched 513/513 fields per run; two runtime suites passed. Direct Pascal shows same-line #GIVE leaves Score at 0; the initial guessed comparator assertion was corrected. No frozen acceptance case or blocker closed."
+    ),
+}
+FOCUSED_DIFFERENTIAL_ROUTINE_OVERRIDES = {
+    "2026-12-08-e2-05-oop-flow-nonpositive-cycle":
+        "OopExecute #CYCLE zero/no-digits false route; input -5 yields OopValue=-1 (OOP.PAS:777-780)",
+    "2026-12-08-e2-05-oop-flow-nonpositive-cycle-same-line":
+        "OopExecute #CYCLE 0 and sign-prefixed -5 input with same-line #GIVE suffix (OOP.PAS:777-780)",
+}
+
 
 def main() -> None:
     inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
@@ -1576,7 +1593,9 @@ def main() -> None:
     for item in recent_progress[-8:]:
         if isinstance(item, dict):
             entry_date = item.get("date", "date not recorded")
-            summary = item.get("summary", "summary not recorded")
+            summary = RECENT_PROGRESS_SUMMARY_OVERRIDES.get(
+                item.get("id"), item.get("summary", "summary not recorded")
+            )
             evidence = item.get("evidence")
             evidence_link = f" [evidence]({evidence})" if evidence else ""
             lines.append(f"- {entry_date}: {summary}{evidence_link}")
@@ -1696,7 +1715,7 @@ def main() -> None:
             if item.get("worktree_changes_included_in_checkpoint"):
                 source_revision += " plus recorded worktree changes"
             lines.append(
-                f"- {item.get('date', 'date not recorded')} {item.get('blocker', 'blocker not recorded')} `[{item.get('routine', 'routine not recorded')}]`: "
+                f"- {item.get('date', 'date not recorded')} {item.get('blocker', 'blocker not recorded')} `[{FOCUSED_DIFFERENTIAL_ROUTINE_OVERRIDES.get(item.get('id'), item.get('routine', 'routine not recorded'))}]`: "
                 f"{item.get('evidence_class', 'unclassified')}; {pascal_summary}; "
                 f"direct differential invocations {item.get('differential_comparisons_passed', 'not recorded')}/"
                 f"{item.get('direct_differential_comparisons', 'not recorded')} passed; "
