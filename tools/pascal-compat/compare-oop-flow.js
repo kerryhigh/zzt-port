@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-const expectedCaseCount = 24;
+const expectedCaseCount = 25;
 const stateFieldsPerCase = 27;
 const rowFields = stateFieldsPerCase + 1;
 if (rows.length !== expectedCaseCount) {
@@ -78,12 +78,17 @@ if (rows.length !== expectedCaseCount) {
       23: { cycle: 3, dataPos: -1, health: 0 },
       24: { cycle: 3, dataPos: 21, health: 10 }
     }[caseIndex + 1];
+
+    const restartExpectation = caseIndex + 1 === 25;
+    if (restartExpectation && (fields[1] !== 3 || fields[2] !== 0 || fields[13] !== 10 || fields[19] !== 0)) {
+      throw new Error('OOP flow case 25 failed same-line #RESTART instruction-cap behavior: Cycle ' + fields[1] + ', DataPos ' + fields[2] + ', Health ' + fields[13] + ', Score ' + fields[19]);
+    }
     if (terminationExpectations && (fields[1] !== terminationExpectations.cycle || fields[2] !== terminationExpectations.dataPos || fields[13] !== terminationExpectations.health || fields[19] !== 0)) {
       throw new Error('OOP flow case ' + (caseIndex + 1) + ' failed same-line END/ENDGAME/IDLE semantics: Cycle ' + fields[1] + ', DataPos ' + fields[2] + ', Health ' + fields[13] + ', Score ' + fields[19]);
     }
   }
 
-  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, and positive/nonpositive #CYCLE and END/ENDGAME/IDLE same-line suffix paths match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
+  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, and positive/nonpositive #CYCLE and END/ENDGAME/IDLE/RESTART same-line suffix paths match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
