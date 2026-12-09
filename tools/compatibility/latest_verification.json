@@ -26903,7 +26903,9 @@
         "acceptance_case": "E2-05-AC002",
         "related_acceptance_cases": [
           "E2-05-AC002",
-          "E2-05-BR-OOP-0779"
+          "E2-05-BR-OOP-0692",
+          "E2-05-BR-OOP-0695",
+          "E2-05-BR-OOP-0697"
         ],
         "routine": "OopExecute same-line suffix handling after #END, #ENDGAME, and #IDLE",
         "source_revision": "b943421d54972a229d94b047f593b0e51f3adc94",
@@ -26965,7 +26967,7 @@
           }
         },
         "acceptance_inventory_case_count": 58,
-        "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 now records same-line END/ENDGAME/IDLE suffix evidence.",
+        "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0692/0695/0697 source-branch rows now link the same-line END/ENDGAME/IDLE suffix outcomes.",
         "blocker_closure_credit": 0,
         "integrated_fixture_credit": 0,
         "clean_suite_credit": false,
@@ -28717,7 +28719,7 @@
         ],
         "evidence_class": "D+DP+P",
         "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md",
-        "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 now records same-line END/ENDGAME/IDLE suffix evidence.",
+        "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0692/0695/0697 source-branch rows now link the same-line END/ENDGAME/IDLE suffix outcomes.",
         "clean_suite_credit": false,
         "integrated_fixture_credit": 0,
         "blocker_closure_credit": 0
@@ -34693,7 +34695,9 @@
       "acceptance_case": "E2-05-AC002",
       "related_acceptance_cases": [
         "E2-05-AC002",
-        "E2-05-BR-OOP-0779"
+        "E2-05-BR-OOP-0692",
+        "E2-05-BR-OOP-0695",
+        "E2-05-BR-OOP-0697"
       ],
       "routine": "OopExecute same-line suffix handling after #END, #ENDGAME, and #IDLE",
       "source_revision": "b943421d54972a229d94b047f593b0e51f3adc94",
@@ -34755,7 +34759,7 @@
         }
       },
       "acceptance_inventory_case_count": 58,
-      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 now records same-line END/ENDGAME/IDLE suffix evidence.",
+      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0692/0695/0697 source-branch rows now link the same-line END/ENDGAME/IDLE suffix outcomes.",
       "blocker_closure_credit": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
@@ -40919,7 +40923,9 @@
       "acceptance_case": "E2-05-AC002",
       "related_acceptance_cases": [
         "E2-05-AC002",
-        "E2-05-BR-OOP-0779"
+        "E2-05-BR-OOP-0692",
+        "E2-05-BR-OOP-0695",
+        "E2-05-BR-OOP-0697"
       ],
       "routine": "OopExecute same-line suffix handling after #END, #ENDGAME, and #IDLE",
       "source_revision": "b943421d54972a229d94b047f593b0e51f3adc94",
@@ -40981,7 +40987,7 @@
         }
       },
       "acceptance_inventory_case_count": 58,
-      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 now records same-line END/ENDGAME/IDLE suffix evidence.",
+      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0692/0695/0697 source-branch rows now link the same-line END/ENDGAME/IDLE suffix outcomes.",
       "blocker_closure_credit": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,

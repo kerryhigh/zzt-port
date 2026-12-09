@@ -43340,12 +43340,12 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:692",
         "source_text": "end else if OopWord = 'END' then begin",
-        "evidence_class": "S+D+DP",
+        "evidence_class": "S+D+DP+P",
         "test_fixture": [
           "tools/pascal-compat/OOPFLAGS.PAS",
           "tools/pascal-compat/compare-oop-flags.js"
         ],
-        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLAGS END route; also appears as terminator in other fixtures); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md. No probe was rerun for this cross-reference.",
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLAGS END route; also appears as terminator in other fixtures); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md. No probe was rerun for this cross-reference. Supplemental direct D/DP covers the same-line suffix in #END (case 22): OOPFLOW case 22: #END ignores the same-line #GIVE suffix; Cycle=3, DataPos=-1, Health=10, Score=0. Two fresh 24-case Pascal captures and production comparisons matched 648/648 fields per run; the shared runtime suite passed twice. AC002 remains partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
         ],
@@ -43357,6 +43357,14 @@
             "retained_in_repository": true,
             "case_subset": "22 rows; SET, CLEAR and END routes; branch route: OOPFLAGS END route; also appears as terminator in other fixtures",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-flags-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out",
+            "size_bytes": 1619,
+            "sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
+            "retained_in_repository": true,
+            "case_subset": "OOPFLOW case 22: #END ignores the same-line #GIVE suffix; Cycle=3, DataPos=-1, Health=10, Score=0.",
+            "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md"
           }
         ],
         "production_capture": [
@@ -43364,6 +43372,12 @@
             "path": "build/runtime-compatibility/oop_label.wasm",
             "size_bytes": 62716,
             "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 96279,
+            "sha256": "328657E4441709AACDE8CC8855297BCCAB67A1BD01847555652201A6AAC9F0EB",
             "retained_in_repository": false
           }
         ],
@@ -43386,7 +43400,17 @@
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md",
+        "same_line_termination_evidence": {
+          "case": 22,
+          "script": "#END #GIVE SCORE 11",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 27,
+          "fields_total": 27,
+          "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md",
+          "oracle_output": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out"
+        }
       },
       {
         "id": "E2-05-BR-OOP-0695",
@@ -43398,12 +43422,12 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:695",
         "source_text": "end else if OopWord = 'ENDGAME' then begin",
-        "evidence_class": "S+D+DP",
+        "evidence_class": "S+D+DP+P",
         "test_fixture": [
           "tools/pascal-compat/OOPFLOW.PAS",
           "tools/pascal-compat/compare-oop-flow.js"
         ],
-        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW case 4); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW case 4); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference. Supplemental direct D/DP covers the same-line suffix in #ENDGAME (case 23): OOPFLOW case 23: #ENDGAME sets Health=0 and ignores the same-line #GIVE suffix; Cycle=3, DataPos=-1, Score=0. Two fresh 24-case Pascal captures and production comparisons matched 648/648 fields per run; the shared runtime suite passed twice. AC002 remains partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
         ],
@@ -43415,6 +43439,14 @@
             "retained_in_repository": true,
             "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW case 4",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out",
+            "size_bytes": 1619,
+            "sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
+            "retained_in_repository": true,
+            "case_subset": "OOPFLOW case 23: #ENDGAME sets Health=0 and ignores the same-line #GIVE suffix; Cycle=3, DataPos=-1, Score=0.",
+            "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md"
           }
         ],
         "production_capture": [
@@ -43422,6 +43454,12 @@
             "path": "build/runtime-compatibility/oop_label.wasm",
             "size_bytes": 62716,
             "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 96279,
+            "sha256": "328657E4441709AACDE8CC8855297BCCAB67A1BD01847555652201A6AAC9F0EB",
             "retained_in_repository": false
           }
         ],
@@ -43444,7 +43482,17 @@
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md",
+        "same_line_termination_evidence": {
+          "case": 23,
+          "script": "#ENDGAME #GIVE SCORE 12",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 27,
+          "fields_total": 27,
+          "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md",
+          "oracle_output": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out"
+        }
       },
       {
         "id": "E2-05-BR-OOP-0697",
@@ -43456,12 +43504,12 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:697",
         "source_text": "end else if OopWord = 'IDLE' then begin",
-        "evidence_class": "S+D+DP",
+        "evidence_class": "S+D+DP+P",
         "test_fixture": [
           "tools/pascal-compat/OOPFLOW.PAS",
           "tools/pascal-compat/compare-oop-flow.js"
         ],
-        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW cases 1-2); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference.",
+        "verification_result": "Mapped from existing direct Pascal and production differential evidence (OOPFLOW cases 1-2); route-level coverage only. See tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md. No probe was rerun for this cross-reference. Supplemental direct D/DP covers the same-line suffix in #IDLE (case 24): OOPFLOW case 24: #IDLE ignores the same-line #GIVE suffix; Cycle=3, DataPos=21, Health=10, Score=0. Two fresh 24-case Pascal captures and production comparisons matched 648/648 fields per run; the shared runtime suite passed twice. AC002 remains partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
         ],
@@ -43473,6 +43521,14 @@
             "retained_in_repository": true,
             "case_subset": "cases 1-11; OOPFLOW command matrix; branch route: OOPFLOW cases 1-2",
             "evidence_note": "tools/compatibility/evidence/2026-12-01-e2-05-oop-command-cross-reference.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out",
+            "size_bytes": 1619,
+            "sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
+            "retained_in_repository": true,
+            "case_subset": "OOPFLOW case 24: #IDLE ignores the same-line #GIVE suffix; Cycle=3, DataPos=21, Health=10, Score=0.",
+            "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md"
           }
         ],
         "production_capture": [
@@ -43480,6 +43536,12 @@
             "path": "build/runtime-compatibility/oop_label.wasm",
             "size_bytes": 62716,
             "sha256": "f836eed80d240d9f4f81850ac3ece2050494f23302925c0fbe28256f140593b1",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 96279,
+            "sha256": "328657E4441709AACDE8CC8855297BCCAB67A1BD01847555652201A6AAC9F0EB",
             "retained_in_repository": false
           }
         ],
@@ -43502,7 +43564,17 @@
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md"
+        "evidence": "tools/compatibility/evidence/2026-12-01-e2-05-oop-dispatch-branch-map.md",
+        "same_line_termination_evidence": {
+          "case": 24,
+          "script": "#IDLE #GIVE SCORE 13",
+          "cases_matched": 1,
+          "cases_total": 1,
+          "fields_matched": 27,
+          "fields_total": 27,
+          "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md",
+          "oracle_output": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out"
+        }
       },
       {
         "id": "E2-05-BR-OOP-0699",
@@ -45120,14 +45192,14 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:779",
         "source_text": "if OopValue > 0 then",
-        "evidence_class": "S+D+DP+P",
+        "evidence_class": "S+D+DP",
         "test_fixture": [
           "tools/pascal-compat/OOPGIV.PAS",
           "tools/pascal-compat/compare-oop-counter.js",
           "tools/pascal-compat/OOPFLOW.PAS",
           "tools/pascal-compat/compare-oop-flow.js"
         ],
-        "verification_result": "Direct D+DP covers the positive #CYCLE branch in 24 OOPGIV counter cases; OOPFLOW cases 16-17 cover plain zero/negative false routes (2/2, 54/54 fields); cases 18-19 cover their same-line #GIVE suffixes (2/2, 54/54); cases 20-21 cover positive values 5/1 with same-line #GIVE suffixes (2/2, 54/54), where Cycle becomes 5/1 and Score remains 0. Two fresh 21-case captures and production differentials match 567/567 fields each, with two runtime-suite runs passing. Route evidence only; broader E2-05-AC002 command-state coverage remains partial. Cases 22-24 add same-line suffix routes after #END, #ENDGAME, and #IDLE: the trailing #GIVE never changes Score, #ENDGAME sets Health to zero, and #IDLE ends at DataPos=21. Two 24-case direct-Pascal captures match production at 648/648 fields per run; the shared runtime suite passed twice. AC002 remains partial.",
+        "verification_result": "Direct D+DP covers the positive #CYCLE branch in 24 OOPGIV counter cases; OOPFLOW cases 16-17 cover plain zero/negative false routes (2/2, 54/54 fields); cases 18-19 cover their same-line #GIVE suffixes (2/2, 54/54); cases 20-21 cover positive values 5/1 with same-line #GIVE suffixes (2/2, 54/54), where Cycle becomes 5/1 and Score remains 0. Two fresh 21-case captures and production differentials match 567/567 fields each, with two runtime-suite runs passing. Route evidence only; broader E2-05-AC002 command-state coverage remains partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
         ],
@@ -45163,14 +45235,6 @@
             "retained_in_repository": true,
             "case_subset": "OOPFLOW cases 20-21: positive #CYCLE 5/1 followed by same-line #GIVE SCORE 9/10; Cycle changes to 5/1, Score stays 0",
             "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-cycle-positive-same-line.md"
-          },
-          {
-            "path": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out",
-            "size_bytes": 1619,
-            "sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
-            "retained_in_repository": true,
-            "case_subset": "OOPFLOW cases 22-24: same-line #GIVE suffixes after #END, #ENDGAME, and #IDLE; Score remains 0, ENDGAME sets Health=0, IDLE leaves DataPos=21",
-            "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md"
           }
         ],
         "production_capture": [
@@ -45196,12 +45260,6 @@
             "path": "build/runtime-compatibility/oop_label.wasm",
             "size_bytes": 94398,
             "sha256": "c5c60157b3f234e2d36a086f0e437c5d01f43e0a286df7a6ddfa7050ef3cf7fb",
-            "retained_in_repository": false
-          },
-          {
-            "path": "build/runtime-compatibility/oop_label.wasm",
-            "size_bytes": 96279,
-            "sha256": "328657E4441709AACDE8CC8855297BCCAB67A1BD01847555652201A6AAC9F0EB",
             "retained_in_repository": false
           }
         ],
@@ -45254,21 +45312,10 @@
               "fields_matched": 54,
               "fields_total": 54,
               "scope": "OOPFLOW cases 20-21: same-line #GIVE suffixes after #CYCLE 5/1 leave Score=0 while Cycle becomes 5/1; both finish DataPos=-1."
-            },
-            {
-              "group": "termination_same_line_suffix",
-              "result": "passed_direct_Pascal_production_differential",
-              "direct_pascal": true,
-              "direct_differential": true,
-              "cases_matched": 3,
-              "cases_total": 3,
-              "fields_matched": 81,
-              "fields_total": 81,
-              "scope": "OOPFLOW cases 22-24: #END/#ENDGAME/#IDLE consume or stop at the same-line remainder; trailing #GIVE leaves Score=0. The two captures match 24/24 snapshots and 648/648 fields per run."
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md"
+        "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-cycle-positive-same-line.md"
       },
       {
         "id": "E2-05-BR-OOP-0781",
