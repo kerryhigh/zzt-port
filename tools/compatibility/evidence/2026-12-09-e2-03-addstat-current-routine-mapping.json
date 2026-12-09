@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-09-e2-03-addstat-current-routine-mapping",
+  "date": "2026-12-09",
+  "blocker": "E2-03",
+  "related_blockers": [
+    "E2-03",
+    "E2-06"
+  ],
+  "acceptance_case": "E2-03-AC001",
+  "related_acceptance_cases": [
+    "E2-03-AC001",
+    "E2-06-AC001",
+    "E2-06-AC002",
+    "E2-06-AC003",
+    "E2-06-AC004"
+  ],
+  "evidence_class": [
+    "D",
+    "DP",
+    "P",
+    "S"
+  ],
+  "result": "partial_current_source_addstat_shared_path_mapping",
+  "acceptance_case_status": "partial",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-21",
+  "acceptance_case_count": 58,
+  "acceptance_case_ids_changed": [],
+  "source_revision": "4655f45c659df611f1dfb09abdeb70f6ffc03296",
+  "source_tree_sha": "8ade2de3310007c54a3c718d16122279a75680c9",
+  "source_parent": "998c64eaaaedf2af3e42ce8b7bb60c1e6bbe397c",
+  "published_source_commit": "ff11a6c2e674e308c99b2cda68723c4490b3d743",
+  "published_tree_sha": "8ade2de3310007c54a3c718d16122279a75680c9",
+  "published_checkpoint_verified": true,
+  "routine_mapping": {
+    "id": "E2-03-ROUTINE-GAME-ADDSTAT",
+    "pascal_symbol": "AddStat",
+    "source_location": [
+      "third_party/reconstruction-of-zzt/SRC/GAME.PAS:64",
+      "third_party/reconstruction-of-zzt/SRC/GAME.PAS:898"
+    ],
+    "production_implementation": [
+      "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
+    ],
+    "verified_route": "#BIND alias followed by AddStat reuse of a 27-byte script allocation; follower executes replacement script to cycle 7",
+    "verification_result": "Two current-source traces match 172 fields each; other sizes, free histories, aliases, cleanup and failure paths remain partial."
+  },
+  "test_fixtures": [
+    "tools/pascal-compat/BINDREUS.PAS",
+    "tools/pascal-compat/compare-oop-bind-reuse.js",
+    "tools/pascal-compat/verify.ps1 -BindReuseOnly"
+  ],
+  "direct_pascal": {
+    "sessions": 3,
+    "sessions_passed": 3,
+    "fresh_probe_outputs": 2,
+    "fresh_probe_outputs_byte_identical": true,
+    "output": {
+      "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
+      "bytes": 513,
+      "sha256": "699fb61629bd3b4632707f47d497e00682790846ba740dae402779ebb904a1c4",
+      "git_blob_sha": "c3b85429748e08116fc856edca9ca20f67c03180"
+    }
+  },
+  "differential": {
+    "trace_comparisons": 2,
+    "passed": 2,
+    "fields_per_trace": 172,
+    "fields_combined_matched": 344,
+    "unexplained_mismatches": 0
+  },
+  "production_regression": {
+    "runtime_suite_runs": 1,
+    "passed": 1,
+    "capture_module_bytes": 288917,
+    "capture_module_sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0"
+  },
+  "reference_source_sha256": {
+    "GAME.PAS": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "OOP.PAS": "d67e00ab15a25fcd95da92d7297ab90bad5d1f02d55c18327b8f952295998c50"
+  },
+  "production_source_sha256": {
+    "zoo_game.c": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+    "zoo_oop.c": "25c4ea0b5865ed67d6b8a78032a47cde138d932c623bd5fdd6efb0c35971211f"
+  },
+  "oracle_interventions": [
+    "New(IoTmpBuf), fixed order of source GetMem requests, and zeroed TStat records establish a controlled allocation history.",
+    "VideoWriteText is replaced with a quiet test callback.",
+    "Compare logical alias relationships and data bytes; numeric pointers are excluded.",
+    "No Pascal gameplay routine or expected output changed."
+  ],
+  "toolchain": {
+    "turbo_pascal": "Borland Turbo Pascal 5.5",
+    "tpc_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+    "dosbox_x": "2022.09.0",
+    "dosbox_x_sha256": "b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+    "node": "22.19.0",
+    "python": "3.13.7",
+    "android_ndk": "27.2.12479018",
+    "clang": "18.0.3"
+  },
+  "limitations": [
+    "Only one controlled 27-byte request/reuse history is covered.",
+    "Other allocation sizes, free lists, alias combinations, cleanup, and failure paths remain unverified.",
+    "No acceptance closure, integrated fixture, clean-suite, or blocker-closure credit."
+  ],
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "blocker_closure_credit": false,
+  "evidence_markdown": "tools/compatibility/evidence/2026-12-09-e2-03-addstat-current-routine-mapping.md"
+}

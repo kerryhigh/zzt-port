@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-20",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-21",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10078,12 +10078,32 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:64",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:898"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_add"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BINDREUS.PAS",
+          "tools/pascal-compat/compare-oop-bind-reuse.js",
+          "tools/pascal-compat/verify.ps1 -BindReuseOnly",
+          "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
+          "tools/compatibility/evidence/2026-12-09-e2-03-addstat-current-routine-mapping.md"
+        ],
+        "oracle_output": [
+          {
+            "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-alias-addstat.out",
+            "git_blob_sha": "c3b85429748e08116fc856edca9ca20f67c03180",
+            "bytes": 513,
+            "sha256": "699fb61629bd3b4632707f47d497e00682790846ba740dae402779ebb904a1c4",
+            "fresh_sessions": 2,
+            "byte_identical": true,
+            "current_source_rerun_exact_match": true
+          }
+        ],
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source #BIND/AddStat alias-reuse trace matched 2/2 production runs and 344/344 fields; this is one controlled 27-byte allocation/free history and remains partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; one controlled 27-byte alias-reuse trace only",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-addstat-current-routine-mapping.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-ADVANCEPOINTER",
@@ -63584,6 +63604,29 @@
     "unexplained_mismatches": 0,
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-prepare-current-routine-mapping.md",
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-prepare-current-routine-mapping.json",
+    "new_acceptance_cases": 0,
+    "acceptance_closure_credit": false,
+    "integrated_fixture_credit": 0,
+    "clean_suite_credit": false,
+    "blocker_closure_credit": false
+  },
+  "source_inventory_mapping_correction_15": {
+    "revision": "engine-2.0-initial-freeze-correction-21",
+    "previous_revision": "engine-2.0-initial-freeze-correction-20",
+    "date": "2026-12-09",
+    "reason": "Map GAME.PAS AddStat to shared zoo_stat_add using a current-source two-run Pascal/production #BIND alias-reuse trace. Both direct outputs repeat exactly; selected 27-byte allocation semantics are covered while the broader E2-06 history matrix remains partial. Acceptance scope remains frozen at 58 cases.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-ADDSTAT"
+    ],
+    "current_source_direct_pascal_sessions": 3,
+    "current_source_fresh_probe_outputs": 2,
+    "current_source_direct_trace_comparisons": "2/2",
+    "current_source_fields_matched": "344/344",
+    "production_runtime_suite": "1/1 passed",
+    "unexplained_mismatches": 0,
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-addstat-current-routine-mapping.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-addstat-current-routine-mapping.json",
     "new_acceptance_cases": 0,
     "acceptance_closure_credit": false,
     "integrated_fixture_credit": 0,
