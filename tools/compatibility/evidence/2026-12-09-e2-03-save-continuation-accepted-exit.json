@@ -1,0 +1,124 @@
+{
+  "id": "2026-12-09-e2-03-save-continuation-accepted-exit",
+  "date": "2026-12-09",
+  "blocker": "E2-03",
+  "acceptance_case": "E2-03-AC001",
+  "related_acceptance_cases": ["E2-03-AC001", "E2-03-AC004"],
+  "routine": "ElementPlayerTick / GamePromptEndPlay accepted end-play after typed-key save continuation",
+  "evidence_class": "D+DP+P+S",
+  "result": "passed_supplemental_direct_Pascal_production_accepted_exit_differential; AC001 and AC004 remain partial",
+  "acceptance_case_status": "partial",
+  "source_revision": "49d4a26fca0a735861d042209641d1f4aa84ff34",
+  "source_tree_sha": "0d0f75a5c5e571c33c2880993476f92094cbee3c",
+  "source_parent": "da8a6e735860214fb7195da911f46ff418c6de7a",
+  "worktree_changes_included_in_checkpoint": false,
+  "published_source_commit": "9cb2d5ab4bf7dcef91821e144a1bd7d98b9c6eb0",
+  "published_tree_sha": "0d0f75a5c5e571c33c2880993476f92094cbee3c",
+  "published_parent": "09d337bf242afc35cb43343acf2e82fa8fe5f899",
+  "published_checkpoint_verified": true,
+  "direct_pascal_sessions": 2,
+  "direct_pascal_sessions_passed": 2,
+  "direct_pascal_output_repeated_identically": true,
+  "oracle_output_file": "tools/pascal-compat/oracle-outputs/EDSTKEY.OUT",
+  "oracle_output_bytes": 314,
+  "oracle_output_sha256": "52DA187DF229E0B1761B63BDB902255E03618B41B8A7879CFDA3204EB85CA74D",
+  "oracle_output_git_blob_sha": "c9e2102a3b84220119d9c79298d4ef00c52eafc5",
+  "oracle_output_line_endings_normalized": true,
+  "direct_differential_comparisons": 1,
+  "direct_differential_comparisons_passed": 1,
+  "cases_matched": 3,
+  "cases_total": 3,
+  "fields_matched": 51,
+  "fields_total": 51,
+  "selected_fields_per_route": 17,
+  "accepted_exit_flags_matched": 3,
+  "accepted_exit_flags_total": 3,
+  "full_state_snapshots_matched": 9,
+  "full_state_snapshots_total": 9,
+  "full_state_fields_present": 30690,
+  "full_state_fields_compared": 30672,
+  "full_state_rng_words_excluded": 18,
+  "full_state_current_tick_values_normalized": 9,
+  "unexplained_mismatches": 0,
+  "routes": [
+    {"name": "accepted typed name", "pascal_exit_flag": 1, "production_exit_flag": 1, "selected_fields_matched": 17},
+    {"name": "accepted empty name", "pascal_exit_flag": 1, "production_exit_flag": 1, "selected_fields_matched": 17},
+    {"name": "Escape cancellation", "pascal_exit_flag": 1, "production_exit_flag": 1, "selected_fields_matched": 17}
+  ],
+  "direct_pascal_routes": [
+    "GamePlayLoop(false)",
+    "ElementPlayerTick S-key branch",
+    "GameWorldSave / PromptString / InputReadWaitKey",
+    "ElementPlayerTick trailing Q branch",
+    "GamePromptEndPlay accepted SidebarPromptYesNo result"
+  ],
+  "production_routes": [
+    "integrated_player_save_host_frame through the save prompt and two zero-speed cycles",
+    "zoo_game_resolve_end_play accepted result at the shared frontend/engine boundary"
+  ],
+  "production_implementation": [
+    "tools/runtime-compat/oop_movement.c::integrated_player_save_case",
+    "tools/runtime-compat/run.js::run_integrated_player_save_action_checks",
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_resolve_end_play"
+  ],
+  "production_comparator": "tools/runtime-compat/run.js via tools/runtime-compat/verify.ps1",
+  "test_fixture": [
+    "tools/pascal-compat/EDSAVE.PAS",
+    "tools/pascal-compat/verify.ps1::Invoke-EditorSaveChangedProbe",
+    "tools/pascal-compat/oracle-outputs/EDSTKEY.OUT",
+    "tools/pascal-compat/oracle-outputs/EDSTSTA.OUT",
+    "tools/runtime-compat/oop_movement.c::run_integrated_player_save_action_checks",
+    "tools/runtime-compat/run.js"
+  ],
+  "oracle_interventions": [
+    "The compiled direct Pascal run executes the reconstructed player tick and end-play prompt; only the staged input tape, prompt answer, headless video output, and deterministic clock are controlled.",
+    "The trailing Q is supplied by the existing typed-key fixture after the second-cycle full-state checkpoint.",
+    "No reconstructed Pascal gameplay semantics or reference source files are modified."
+  ],
+  "production_interventions": [
+    "The replay compares full state before the trailing quit result, then calls zoo_game_resolve_end_play with accepted=true and the current pause state to represent the accepted frontend confirmation.",
+    "This compares the shared engine result after confirmation; it does not replay a physical Q key, prompt UI, or host input-poll cadence."
+  ],
+  "nondeterminism_contract": "The nine CurrentTick values in the full-state checkpoints are compared as modulo-420 deltas from their route's initial snapshot. Eighteen process-seeded RNG words are excluded; all remaining full-state fields are compared.",
+  "runtime_suite_runs": 1,
+  "runtime_suite_runs_passed": 1,
+  "runtime_suite_exit_codes": [0],
+  "serializer_suite_runs": 1,
+  "serializer_suite_runs_passed": 1,
+  "serializer_suite_exit_codes": [0],
+  "verification_commands": [
+    {
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -EditorSaveChangedOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable $dosbox",
+      "exit_code": 0,
+      "direct_pascal_sessions": 2,
+      "direct_differential_comparisons": 1,
+      "runtime_suite_exit_code": 0,
+      "serializer_suite_exit_code": 0
+    }
+  ],
+  "toolchain": {
+    "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+    "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+    "android_ndk": "27.2.12479018 / Clang 18.0.3",
+    "node": "v22.19.0",
+    "python": "3.13.7",
+    "powershell": "7.6.9"
+  },
+  "source_hashes": {
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+    "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+    "tools/pascal-compat/oracle-outputs/EDSTKEY.OUT": "52DA187DF229E0B1761B63BDB902255E03618B41B8A7879CFDA3204EB85CA74D",
+    "tools/pascal-compat/oracle-outputs/EDSTSTA.OUT": "633C716FEC7603F0EA43A4B7B0C35BF712A4DEF204B8FB19D463F6C70DC0E620"
+  },
+  "inventory_revision": "engine-2.0-initial-freeze-correction-11",
+  "inventory_case_count": 58,
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "acceptance_closure_credit": 0,
+  "blocker_closure_credit": 0,
+  "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-save-continuation-accepted-exit.md",
+  "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-save-continuation-accepted-exit.json",
+  "summary": "Supplemental E2-03 typed-key save continuation accepted exit: two fresh direct Pascal sessions repeat the pinned output; one production replay matches 3/3 routes and 51/51 selected fields including accepted GamePlayExitRequested=1; 9/9 full snapshots and 30672/30672 comparable fields match; runtime and serializer suites pass once. AC001 and AC004 remain partial; no acceptance, E2-10, clean-suite, or blocker-closure credit.",
+  "detail": "D 2/2 direct Pascal sessions repeat the pinned output; DP 3/3 routes and 51/51 selected fields match, including accepted GamePlayExitRequested=1; the same run passes 9/9 full snapshots and 30672/30672 comparable state fields; P runtime and serializer 1/1. Physical Q-to-prompt handoff, input-poll counts, and the route-specific title return remain unverified."
+}
