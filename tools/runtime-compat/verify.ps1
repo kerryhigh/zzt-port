@@ -202,18 +202,23 @@ $windowCloseArgs = @(
 & $clang @windowCloseArgs
 if ($LASTEXITCODE -ne 0) { throw "WASM window-close harness compilation failed with exit code $LASTEXITCODE." }
 $reloadArgs = @(
-    '--target=wasm32-unknown-unknown', '-std=c99', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
+    '--target=wasm32-unknown-unknown', '-std=c99', '-DZOO_CONFIG_ENABLE_EDITOR_CONSTANTS', '-O1', '-nostdlib', '-ffreestanding', '-fno-builtin',
     '-ffunction-sections', '-fdata-sections',
     '-I', (Join-Path $PSScriptRoot 'include'),
     '-I', (Join-Path $repoRoot 'tools\serializer-compat\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\include'),
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-Wl,--no-entry', '-Wl,--export=run_world_reload_checks',
+    '-Wl,--export=run_world_create_editor_defaults_check',
     '-Wl,--export=run_world_play_missing_reload_capture', '-Wl,--export=world_reload_missing_output_ptr',
-    '-Wl,--export=world_reload_missing_output_count', '-Wl,--export-memory', '-Wl,--gc-sections',
+    '-Wl,--export=world_reload_missing_output_count',
+    '-Wl,--export=world_create_editor_settings_output_ptr',
+    '-Wl,--export=world_create_editor_settings_output_count',
+    '-Wl,--export-memory', '-Wl,--gc-sections',
     '-Wl,--allow-undefined',
     '-Wl,--initial-memory=16777216', '-Wl,--max-memory=16777216', '-Wl,-z,stack-size=1048576',
-    $reloadSource, $zooGameSource, '-o', $reloadWasm
+    $reloadSource, $zooGameSource,
+    (Join-Path $repoRoot 'third_party\libzoo\src\libzoo\zoo_editor.c'), '-o', $reloadWasm
 )
 & $clang @reloadArgs
 if ($LASTEXITCODE -ne 0) { throw "WASM world-reload harness compilation failed with exit code $LASTEXITCODE." }

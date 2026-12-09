@@ -361,6 +361,10 @@ void zoo_world_create(zoo_state *state) {
 		sizeof(state->world.board_zero_data_group));
 	state->world.board_count = 0;
 	state->world.board_len[0] = 0;
+	/* WorldCreate calls InitEditorStatSettings before resetting message flags.
+	   That routine also clears the remembered player aim used by the next shot. */
+	state->player_dir_x = 0;
+	state->player_dir_y = 0;
 	zoo_reset_message_flags(state);
 
 	zoo_board_create(state);

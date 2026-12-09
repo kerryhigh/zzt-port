@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <zoo.h>
+#include <zoo_editor.h>
 #include <string.h>
 
 #include "../../third_party/libzoo/src/libzoo/zoo.c"
@@ -14,6 +15,8 @@ static int open_count;
 static int close_count;
 static int load_count;
 static int32_t missing_reload_output[19];
+#define WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT (2 + ((ZOO_MAX_ELEMENT + 1) * 5))
+static int16_t world_create_editor_settings_output[WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT];
 
 void *memcpy(void *dest, const void *src, size_t count) {
     uint8_t *d = (uint8_t *) dest;
@@ -138,6 +141,45 @@ int run_world_reload_checks(void) {
             || strcmp(opened_name + 1, "Case.ZZT") != 0 || load_count != 1 || close_count != 1) return 6;
 
     return 0;
+}
+
+int32_t run_world_create_editor_defaults_check(void) {
+	int16_t i;
+	zoo_editor_context editor_context;
+
+	/* WorldCreate is also used after an existing game/editor session, so seed
+	   remembered aim instead of relying on zoo_state_init's initial zeroing. */
+	zoo_state_init(&state);
+	state.player_dir_x = 7;
+	state.player_dir_y = -3;
+	zoo_world_create(&state);
+	zoo_editor_context_init(&editor_context);
+
+	world_create_editor_settings_output[0] = state.player_dir_x;
+	world_create_editor_settings_output[1] = state.player_dir_y;
+	if (state.player_dir_x != 0 || state.player_dir_y != 0) return 1;
+
+	for (i = 0; i <= ZOO_MAX_ELEMENT; i++) {
+		int32_t offset = 2 + i * 5;
+		const zoo_editor_stat_setting *setting = &editor_context.stat_settings[i];
+		world_create_editor_settings_output[offset + 0] = setting->p1;
+		world_create_editor_settings_output[offset + 1] = setting->p2;
+		world_create_editor_settings_output[offset + 2] = setting->p3;
+		world_create_editor_settings_output[offset + 3] = setting->step_x;
+		world_create_editor_settings_output[offset + 4] = setting->step_y;
+		if (setting->p1 != (i == ZOO_E_OBJECT ? 1 : i == ZOO_E_BEAR ? 8 : 4)
+				|| setting->p2 != 4 || setting->p3 != 0
+				|| setting->step_x != 0 || setting->step_y != -1) return 2;
+	}
+	return 0;
+}
+
+int32_t world_create_editor_settings_output_ptr(void) {
+	return (int32_t) (uintptr_t) world_create_editor_settings_output;
+}
+
+int32_t world_create_editor_settings_output_count(void) {
+	return WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT;
 }
 
 int32_t run_world_play_missing_reload_capture(void) {

@@ -91,6 +91,7 @@ param(
     [switch]$EditorClearBoardOnly,
     [switch]$EditorBoardSelectOnly,
     [switch]$EditorStatSettingsOnly,
+    [switch]$WorldCreateEditorDefaultsOnly,
     [switch]$EditorStatDirectionOnly,
     [switch]$EditorStatBoardOnly,
     [switch]$EditorStatTextOnly,
@@ -296,6 +297,7 @@ if ($SelfNonNullAliasOnly) { $stageName = 'pascal-compat-self-nonnull-alias' }
 if ($EditorClearBoardOnly) { $stageName = 'pascal-compat-editor-clear' }
 if ($EditorBoardSelectOnly) { $stageName = 'pascal-compat-editor-board-select' }
 if ($EditorStatSettingsOnly) { $stageName = 'pascal-compat-editor-stat-settings' }
+if ($WorldCreateEditorDefaultsOnly) { $stageName = 'pascal-compat-world-create-editor-defaults' }
 if ($EditorStatDirectionOnly) { $stageName = 'pascal-compat-editor-stat-direction' }
 if ($EditorStatBoardOnly) { $stageName = 'pascal-compat-editor-stat-board' }
 if ($EditorStatTextOnly) { $stageName = 'pascal-compat-editor-stat-text' }
@@ -934,6 +936,45 @@ function Invoke-EditorBoardNameProbe {
     }
     if ([IO.File]::ReadAllText($probeOutput).Trim() -cne [IO.File]::ReadAllText($pinnedOutput).Trim()) {
         throw 'Direct Pascal EditorGetBoardName output differs from the pinned oracle capture.'
+    }
+    return $probeOutput
+}
+
+function Invoke-WorldCreateEditorDefaultsProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'WCDIR.PAS') -Destination (Join-Path $stageRoot 'WCDIR.PAS')
+    Invoke-DosboxSession 'WCDIR-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC WCDIR.PAS > WCDIR.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'WCDIR.EXE'
+    $compileLog = Join-Path $stageRoot 'WCDIR.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal WorldCreate editor-defaults probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'WCDIR.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('WCDIR-RUN-A', 'WCDIR-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\WCDIR.EXE') 'max'
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal WorldCreate probe did not write WCDIR.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Fresh DOSBox-X WorldCreate editor-default captures differ byte-for-byte.'
+        }
+    }
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\WCDIR.OUT'
+    if (-not (Test-Path -LiteralPath $pinnedOutput -PathType Leaf)) {
+        throw "Pinned direct Pascal WorldCreate output is missing: $pinnedOutput"
+    }
+    $captureHash = (Get-FileHash -LiteralPath $probeOutput -Algorithm SHA256).Hash
+    $pinnedHash = (Get-FileHash -LiteralPath $pinnedOutput -Algorithm SHA256).Hash
+    if ($captureHash -ne $pinnedHash) {
+        throw "Direct Pascal WorldCreate output differs from its pinned oracle: $captureHash versus $pinnedHash."
     }
     return $probeOutput
 }
@@ -2729,6 +2770,23 @@ if ($TextWindowFileOnly) {
     } finally {
         Pop-Location
     }
+    return
+}
+
+if ($WorldCreateEditorDefaultsOnly) {
+    $worldCreateOutput = Invoke-WorldCreateEditorDefaultsProbe
+    Push-Location $repoRoot
+    try {
+        & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-world-create-editor-defaults.js' `
+            $worldCreateOutput `
+            (Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo WorldCreate editor-default comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host "Focused direct-Pascal WorldCreate editor-default output: $worldCreateOutput"
     return
 }
 

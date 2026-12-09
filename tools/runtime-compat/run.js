@@ -131,6 +131,15 @@ function pascalSoundParse(input) {
   const reloadResult = reloadInstance.exports.run_world_reload_checks();
   if (reloadResult !== 0) throw new Error(`World reload check returned ${reloadResult}`);
   console.log('Save reload: empty and embedded-NUL names follow Pascal path truncation; CP437 bytes and case survive; missing files fail and handles close');
+  const worldCreateDefaultsResult = reloadInstance.exports.run_world_create_editor_defaults_check();
+  if (worldCreateDefaultsResult !== 0) throw new Error(`WorldCreate editor defaults check returned ${worldCreateDefaultsResult}`);
+  const worldCreateDefaultsCount = reloadInstance.exports.world_create_editor_settings_output_count();
+  const worldCreateDefaults = new Int16Array(reloadInstance.exports.memory.buffer,
+    reloadInstance.exports.world_create_editor_settings_output_ptr(), worldCreateDefaultsCount);
+  if (worldCreateDefaults[0] !== 0 || worldCreateDefaults[1] !== 0) {
+    throw new Error('WorldCreate did not clear remembered player aim');
+  }
+  console.log(`WorldCreate: remembered aim and ${worldCreateDefaultsCount - 2} editor stat defaults reset through shared APIs`);
 
   const soundModule = await WebAssembly.compile(fs.readFileSync(process.argv[5]));
   const soundInstance = await WebAssembly.instantiate(soundModule, {});
