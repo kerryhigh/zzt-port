@@ -911,7 +911,8 @@ function pascalSoundParse(input) {
       throw new Error(`E2-03 Pascal save-return fixture has ${lines.length} lines; expected ${routes.length * 2}`);
     }
     const labels = ['IsSave', 'save/open request count', 'WorldSave/file close count', 'health', 'player X', 'player Y',
-      'current board', 'board count', 'paused', 'player cycle', 'score', 'ammo', 'gems', 'torches', 'torch ticks', 'energizer ticks'];
+      'current board', 'board count', 'paused', 'player cycle', 'score', 'ammo', 'gems', 'torches', 'torch ticks', 'energizer ticks',
+      'accepted end-play exit requested'];
     for (let routeIndex = 0; routeIndex < routes.length; routeIndex++) {
       const route = routes[routeIndex];
       const tokens = lines[routeIndex * 2].trim().split(/\s+/);
@@ -923,25 +924,26 @@ function pascalSoundParse(input) {
           || Number(tokens[4]) !== 1 || Number(tokens[10]) !== 1) {
         throw new Error(`E2-03 Pascal ${route.label} output did not preserve the expected filename/world/save/exit values`);
       }
-      const expected = [Number(tokens[3]), Number(tokens[4]), Number(tokens[5]), ...tokens.slice(6, 9).map(Number), ...stateTokens.slice(1).map(Number)];
+      const expected = [Number(tokens[3]), Number(tokens[4]), Number(tokens[5]), ...tokens.slice(6, 9).map(Number),
+        ...stateTokens.slice(1).map(Number), Number(tokens[10])];
       const row = route.rowIndex * 36;
       const actual = [playerSaveActionTrace[row + 18], playerSaveActionTrace[row + 3] !== 0 ? 1 : 0,
         playerSaveActionTrace[row + 11], playerSaveActionTrace[row + 19], playerSaveActionTrace[row + 20],
         playerSaveActionTrace[row + 21], playerSaveActionTrace[row + 22], playerSaveActionTrace[row + 23],
         playerSaveActionTrace[row + 24], playerSaveActionTrace[row + 25], playerSaveActionTrace[row + 26],
         playerSaveActionTrace[row + 27], playerSaveActionTrace[row + 28], playerSaveActionTrace[row + 29],
-        playerSaveActionTrace[row + 30], playerSaveActionTrace[row + 31]];
+        playerSaveActionTrace[row + 30], playerSaveActionTrace[row + 31], playerSaveActionTrace[row + 34]];
       const mismatch = expected.findIndex((value, index) => !Number.isInteger(value) || value !== actual[index]);
       if (mismatch !== -1) {
         const tape = routeIndex === 0 ? 'S → PLY → Left → S → Enter' : routeIndex === 1 ? 'S → Backspace×8 → Enter' : 'S → Escape';
         throw new Error(`E2-03 Pascal/production ${route.label} first state divergence at ${labels[mismatch]}: Pascal=${expected[mismatch]}, production=${actual[mismatch]}; tape ${tape}`);
       }
-      if (playerSaveActionTrace[row + 33] !== 2 || playerSaveActionTrace[row + 34] !== 0
+      if (playerSaveActionTrace[row + 33] !== 2 || playerSaveActionTrace[row + 34] !== 1
           || playerSaveActionTrace[row + 35] !== 2) {
-        throw new Error(`E2-03 production ${route.label} zero-speed cycle checkpoint mismatch: cycles=${playerSaveActionTrace[row + 33]}, exit=${playerSaveActionTrace[row + 34]}, post-save-boundary=${playerSaveActionTrace[row + 35]}`);
+        throw new Error(`E2-03 production ${route.label} zero-speed cycle/accepted-exit checkpoint mismatch: cycles=${playerSaveActionTrace[row + 33]}, exit=${playerSaveActionTrace[row + 34]}, post-save-boundary=${playerSaveActionTrace[row + 35]}`);
       }
     }
-    console.log(`E2-03 accepted/empty/Escape routes matched ${routes.length}/${routes.length}; ${routes.length * labels.length}/${routes.length * labels.length} selected save-resume state fields, plus the second zero-speed cycle boundary in each route; the subsequent quit prompt is outside this comparison`);
+    console.log(`E2-03 accepted/empty/Escape routes matched ${routes.length}/${routes.length}; ${routes.length * labels.length}/${routes.length * labels.length} selected save-resume and accepted end-play fields, plus the second zero-speed cycle boundary in each route`);
   }
   const pascalPlayerSaveCyclePath = process.env.ZZT_E2_03_PLAYER_SAVE_CYCLE_FIXTURE;
   if (pascalPlayerSaveCyclePath) {

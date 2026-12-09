@@ -1219,6 +1219,10 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	}
 	if (case_index != 0 && !capture_integrated_gameplay_snapshot(
 			integrated_gameplay_snapshot_count_value, 'F', oracle_route_id)) return 6;
+	/* The direct Pascal tape continues with Q after the second-cycle snapshot.
+	   The native frontends consume that key while opening the confirmation and
+	   report its accepted result through this shared engine resolver. */
+	zoo_game_resolve_end_play(&state, true, state.game_paused);
 	final_result = post_save_cycle_result;
 	row[9] = final_result;
 	row[10] = integrated_player_save_open_count;
@@ -1259,7 +1263,7 @@ static int integrated_player_save_case(int case_index, bool escape, bool empty, 
 	if (!expected_name && strcmp(state.saved_game_filename, edit ? "OLDNAME" : "SAVED") != 0)
 		return 60 + case_index;
 	if (strcmp(state.world.info.name, "ORIGINAL") != 0
-		|| state.current_stat_tick != 0 || row[33] != 2 || state.game_play_exit_requested
+		|| state.current_stat_tick != 0 || row[33] != 2 || !state.game_play_exit_requested
 		|| post_save_cycle_result != RETURN_NEXT_CYCLE || state.world.info.torch_ticks != 0
 		|| state.input.key_buffer_count != 0
 		|| state.call_stack.call != NULL) return 70 + case_index;
