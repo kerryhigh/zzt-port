@@ -45236,14 +45236,14 @@
         "routine": "OopExecute",
         "source_location": "third_party/reconstruction-of-zzt/SRC/OOP.PAS:779",
         "source_text": "if OopValue > 0 then",
-        "evidence_class": "S+D+DP",
+        "evidence_class": "S+D+DP+P",
         "test_fixture": [
           "tools/pascal-compat/OOPGIV.PAS",
           "tools/pascal-compat/compare-oop-counter.js",
           "tools/pascal-compat/OOPFLOW.PAS",
           "tools/pascal-compat/compare-oop-flow.js"
         ],
-        "verification_result": "Direct D+DP covers the positive #CYCLE branch in 24 OOPGIV counter cases; OOPFLOW cases 16-17 cover plain zero/negative false routes (2/2, 54/54 fields); cases 18-19 cover their same-line #GIVE suffixes (2/2, 54/54); cases 20-21 cover positive values 5/1 with same-line #GIVE suffixes (2/2, 54/54), where Cycle becomes 5/1 and Score remains 0. Two fresh 21-case captures and production differentials match 567/567 fields each, with two runtime-suite runs passing. Route evidence only; broader E2-05-AC002 command-state coverage remains partial.",
+        "verification_result": "Supplemental command-level D/DP evidence for OOPFLOW cases 26-29 covers #CYCLE Integer and Val overflow boundaries: two fresh focused sessions matched all 29 flow snapshots and 783/783 fields per run; the four boundary routes matched 4/4 and 108/108 fields per run, with the runtime suite passing 2/2. The pinned Pascal output repeated byte-identically. This adds no acceptance ID or blocker closure; AC002 remains partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
         ],
@@ -45279,6 +45279,14 @@
             "retained_in_repository": true,
             "case_subset": "OOPFLOW cases 20-21: positive #CYCLE 5/1 followed by same-line #GIVE SCORE 9/10; Cycle changes to 5/1, Score stays 0",
             "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-cycle-positive-same-line.md"
+          },
+          {
+            "path": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.out",
+            "size_bytes": 1962,
+            "sha256": "5FFAEEBB78DF4EE8704DAAA0B5A986DA49452EAA1610BE3E88F3328AEFC4FD09",
+            "retained_in_repository": true,
+            "case_subset": "OOPFLOW cases 26-29: #CYCLE Integer upper boundary, 16-bit low-word wrap, and Turbo Pascal Val overflow-to-zero route",
+            "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md"
           }
         ],
         "production_capture": [
@@ -45304,6 +45312,12 @@
             "path": "build/runtime-compatibility/oop_label.wasm",
             "size_bytes": 94398,
             "sha256": "c5c60157b3f234e2d36a086f0e437c5d01f43e0a286df7a6ddfa7050ef3cf7fb",
+            "retained_in_repository": false
+          },
+          {
+            "path": "build/runtime-compatibility/oop_label.wasm",
+            "size_bytes": 99364,
+            "sha256": "510893C99C381803AB3112C190B5275F39D727E748D50BEA9DA1BD5BB226EDF0",
             "retained_in_repository": false
           }
         ],
@@ -45356,10 +45370,55 @@
               "fields_matched": 54,
               "fields_total": 54,
               "scope": "OOPFLOW cases 20-21: same-line #GIVE suffixes after #CYCLE 5/1 leave Score=0 while Cycle becomes 5/1; both finish DataPos=-1."
+            },
+            {
+              "group": "cycle_integer_width_boundaries",
+              "result": "passed_direct_Pascal_production_differential",
+              "direct_pascal": true,
+              "direct_differential": true,
+              "cases_matched": 4,
+              "cases_total": 4,
+              "fields_matched_per_run": 108,
+              "fields_total_per_run": 108,
+              "repeat_runs": 2,
+              "scope": "#CYCLE through OopExecute with 32767/32768 Integer boundary, 65537 low-word wrap, and 2147483648 Turbo Pascal Val overflow-to-zero."
             }
           ]
         },
-        "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-cycle-positive-same-line.md"
+        "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-cycle-positive-same-line.md",
+        "cycle_numeric_boundary_evidence": {
+          "result": "passed_repeated_direct_Pascal_production_differential",
+          "fixture": "tools/pascal-compat/OOPFLOW.PAS cases 26-29",
+          "production_implementation": "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute",
+          "cases_matched": 4,
+          "cases_total": 4,
+          "fields_matched_per_run": 108,
+          "fields_total_per_run": 108,
+          "repeat_runs": 2,
+          "results": {
+            "#CYCLE 32767": {
+              "cycle_after": 32767,
+              "data_pos_after": -1
+            },
+            "#CYCLE 32768": {
+              "parsed_value": -32768,
+              "cycle_after": 3,
+              "data_pos_after": -1
+            },
+            "#CYCLE 65537": {
+              "parsed_value": 1,
+              "cycle_after": 1,
+              "data_pos_after": -1
+            },
+            "#CYCLE 2147483648": {
+              "val_error": 10,
+              "parsed_value": 0,
+              "cycle_after": 3,
+              "data_pos_after": -1
+            }
+          },
+          "evidence_note": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md"
+        }
       },
       {
         "id": "E2-05-BR-OOP-0781",

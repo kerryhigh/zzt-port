@@ -398,6 +398,24 @@
       "remote_parent": "bea37f6c79714a1df7b6705a79b80f20648a9bac",
       "subject": "test(E2-05): record RESTART suffix differential evidence",
       "verification": "Connected @GitHub integration verified this documentation checkpoint at remote commit 4147eec9dca4280157a350850de281efa6e4a586, with exact tree and mapped parent; main advanced without force and the progress/evidence/branch files are readable."
+    },
+    {
+      "local": "3cbc89b9e0204e5e0a9ace89606336c1effa97d6",
+      "remote": "3e638086814ebf26db455bc3a0058b0dff055298",
+      "tree": "8c1ebb0431432524670dcf12c8cd2ceb613d82a2",
+      "local_parent": "7c993ff93db0f40876b108bd5254e4b73e93a752",
+      "remote_parent": "4147eec9dca4280157a350850de281efa6e4a586",
+      "subject": "docs(github): record published RESTART checkpoint",
+      "verification": "Connected GitHub integration verified the exact tree and mapped parent; main advanced without force."
+    },
+    {
+      "local": "24ab6b1ffaa5f6671f6290e767d646daf1823df6",
+      "remote": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
+      "tree": "bf42791de08757b7105c91d604607a4e35427456",
+      "local_parent": "3cbc89b9e0204e5e0a9ace89606336c1effa97d6",
+      "remote_parent": "3e638086814ebf26db455bc3a0058b0dff055298",
+      "subject": "test(E2-05): cover cycle integer boundaries",
+      "verification": "Connected GitHub integration verified all changed blob SHAs, exact tree and mapped parent, then advanced main without force."
     }
   ]
 }

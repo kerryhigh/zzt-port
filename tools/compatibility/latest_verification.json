@@ -27150,6 +27150,109 @@
             "score_after": 0
           }
         }
+      },
+      {
+        "id": "2026-12-08-e2-05-oop-cycle-value-boundaries",
+        "date": "2026-12-08",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "related_acceptance_cases": [
+          "E2-05-AC002",
+          "E2-05-BR-OOP-0779"
+        ],
+        "routine": "OopExecute #CYCLE Integer and Turbo Pascal Val overflow boundaries (OOP.PAS:779)",
+        "source_revision": "24ab6b1ffaa5f6671f6290e767d646daf1823df6",
+        "source_tree_sha": "bf42791de08757b7105c91d604607a4e35427456",
+        "production_engine_revision": "e5b80b1bba2383bf00491c3daf104563a013a7ad",
+        "worktree_changes_included_in_checkpoint": false,
+        "published_source_commit": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
+        "published_source_tree_sha": "bf42791de08757b7105c91d604607a4e35427456",
+        "published_revision": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
+        "published_parent": "3e638086814ebf26db455bc3a0058b0dff055298",
+        "evidence_class": "D+DP+P",
+        "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+        "acceptance_case_status": "partial",
+        "cases_matched": 29,
+        "cases_total": 29,
+        "fields_matched": 783,
+        "fields_total": 783,
+        "fields_matched_per_run": 783,
+        "fields_total_per_run": 783,
+        "fields_matched_across_runs": 1566,
+        "fields_total_across_runs": 1566,
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_pascal_raw_output_bytes": 1962,
+        "direct_pascal_raw_output_sha256": "5FFAEEBB78DF4EE8704DAAA0B5A986DA49452EAA1610BE3E88F3328AEFC4FD09",
+        "direct_differential_comparisons": 2,
+        "direct_differential_comparisons_passed": 2,
+        "differential_comparisons_passed": 2,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches": 0,
+        "oracle_output_file": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.out",
+        "oracle_output_bytes": 1962,
+        "oracle_output_sha256": "5FFAEEBB78DF4EE8704DAAA0B5A986DA49452EAA1610BE3E88F3328AEFC4FD09",
+        "production_capture": "build/runtime-compatibility/oop_label.wasm",
+        "production_wasm_bytes": 99364,
+        "production_wasm_sha256": "510893C99C381803AB3112C190B5275F39D727E748D50BEA9DA1BD5BB226EDF0",
+        "cycle_boundary_results": {
+          "#CYCLE 32767": {
+            "cycle_after": 32767,
+            "data_pos_after": -1
+          },
+          "#CYCLE 32768": {
+            "parsed_value": -32768,
+            "cycle_after": 3,
+            "data_pos_after": -1
+          },
+          "#CYCLE 65537": {
+            "parsed_value": 1,
+            "cycle_after": 1,
+            "data_pos_after": -1
+          },
+          "#CYCLE 2147483648": {
+            "val_error": 10,
+            "parsed_value": 0,
+            "cycle_after": 3,
+            "data_pos_after": -1
+          }
+        },
+        "acceptance_inventory_case_count": 58,
+        "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 #CYCLE branch row now links the four command-level Integer/Val-boundary routes.",
+        "blocker_closure_credit": 0,
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "publication_status": "The test and pinned Pascal output are published on main at f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; the evidence/checklist/report document this in the pending documentation checkpoint.",
+        "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md",
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "source_hashes": {
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "third_party/libzoo/src/libzoo/zoo_oop.c": "25C4EA0B5865ED67D6B8D78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+          "tools/pascal-compat/OOPFLOW.PAS": "BAD66EA9923C6A754C26F980713B7FD1C01F1D44FE9C6A8A48D84047659716DF",
+          "tools/runtime-compat/oop_label.c": "39CE1AFA50FB1D3E47D3508F7F23D84F2656763EE5D4A3E0F0F0A1E19F049598",
+          "tools/pascal-compat/compare-oop-flow.js": "0D23F4D8A4137782D99FB4D9E91003D32C577C2C474A900F04AB6F3904ED33AE",
+          "tools/pascal-compat/verify.ps1": "C23B59D7EBC4097CC8C9CF3D75DB9BF5593CC56CBA80AD99A187BC5F574271DB"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-oop-flow.js",
+        "direct_pascal_probe": "tools/pascal-compat/OOPFLOW.PAS",
+        "oracle_intervention": "Deterministic fixture setup, IoTmpBuf initialization, and VideoWriteText display suppression only. OOP.PAS gameplay semantics, clock, RNG, allocator, and hardware output were left untouched.",
+        "oracle_pin_bootstrap": "A capture-only Pascal invocation established the new pinned file and stopped because the pin did not yet exist; it is excluded from passing-run counts.",
+        "acceptance_case_closure_credit": 0
       }
     ],
     "e2_09_editor_set_copy": {
@@ -28889,6 +28992,22 @@
         "evidence_class": "D+DP+P",
         "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.md",
         "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0699 #RESTART branch row now links case 25 same-line suffix evidence.",
+        "clean_suite_credit": false,
+        "integrated_fixture_credit": 0,
+        "blocker_closure_credit": 0
+      },
+      {
+        "id": "2026-12-08-e2-05-oop-cycle-value-boundaries",
+        "date": "2026-12-08",
+        "summary": "Supplemental E2-05 AC002 #CYCLE integer-width and Val overflow routes passed D+DP+P: two 29-case runs matched 783/783 fields per run; runtime suite passed 2/2. Cases 26-29 cover 32767, 32768 wrap, 65537 low-word wrap, and 2147483648 Val overflow-to-zero. Frozen inventory stays at 58; AC002 remains partial.",
+        "source_revision": "24ab6b1ffaa5f6671f6290e767d646daf1823df6",
+        "published_source_commit": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
+        "acceptance_case_ids": [
+          "E2-05-AC002"
+        ],
+        "evidence_class": "D+DP+P",
+        "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md",
+        "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 #CYCLE branch row now links the four command-level Integer/Val-boundary routes.",
         "clean_suite_credit": false,
         "integrated_fixture_credit": 0,
         "blocker_closure_credit": 0
@@ -34858,80 +34977,82 @@
       "source_revision_note": "The probe, comparator, shared regression, and runner changes are included in the tested source checkpoint; this later inventory/evidence/report update is documentation-only."
     },
     "latest_focused_engine_attempt": {
-      "id": "2026-12-08-e2-05-oop-flow-restart-same-line",
+      "id": "2026-12-08-e2-05-oop-cycle-value-boundaries",
       "date": "2026-12-08",
       "blocker": "E2-05",
       "acceptance_case": "E2-05-AC002",
       "related_acceptance_cases": [
         "E2-05-AC002",
-        "E2-05-BR-OOP-0699"
+        "E2-05-BR-OOP-0779"
       ],
-      "routine": "OopExecute #RESTART same-line suffix instruction cap (OOP.PAS:699)",
-      "source_revision": "18882fd57884a0c9520e8fbde21c8a62482a6e8e",
-      "source_tree_sha": "71052f0fc6729ee11f157c2e6bb3604deed65886",
+      "routine": "OopExecute #CYCLE Integer and Turbo Pascal Val overflow boundaries (OOP.PAS:779)",
+      "source_revision": "24ab6b1ffaa5f6671f6290e767d646daf1823df6",
+      "source_tree_sha": "bf42791de08757b7105c91d604607a4e35427456",
       "production_engine_revision": "e5b80b1bba2383bf00491c3daf104563a013a7ad",
       "worktree_changes_included_in_checkpoint": false,
-      "published_source_commit": "bea37f6c79714a1df7b6705a79b80f20648a9bac",
-      "published_source_tree_sha": "71052f0fc6729ee11f157c2e6bb3604deed65886",
-      "published_revision": "bea37f6c79714a1df7b6705a79b80f20648a9bac",
-      "published_parent": "70180acd2babdc94a6601bb85cf1a2bff0cac3c8",
+      "published_source_commit": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
+      "published_source_tree_sha": "bf42791de08757b7105c91d604607a4e35427456",
+      "published_revision": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
+      "published_parent": "3e638086814ebf26db455bc3a0058b0dff055298",
       "evidence_class": "D+DP+P",
       "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
       "acceptance_case_status": "partial",
-      "cases_matched": 25,
-      "cases_total": 25,
-      "fields_matched": 675,
-      "fields_total": 675,
-      "fields_matched_per_run": 675,
-      "fields_total_per_run": 675,
-      "fields_matched_across_runs": 2025,
-      "fields_total_across_runs": 2025,
-      "direct_pascal_sessions": 3,
-      "direct_pascal_sessions_passed": 3,
+      "cases_matched": 29,
+      "cases_total": 29,
+      "fields_matched": 783,
+      "fields_total": 783,
+      "fields_matched_per_run": 783,
+      "fields_total_per_run": 783,
+      "fields_matched_across_runs": 1566,
+      "fields_total_across_runs": 1566,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
       "direct_pascal_output_repeated_identically": true,
-      "direct_pascal_raw_output_bytes": 1686,
-      "direct_pascal_raw_output_sha256": "01265FD5AFA18B784DEB82B5FBEFBF2FDC6A6D9F07209E5026B20556378E8B85",
-      "direct_differential_comparisons": 3,
-      "direct_differential_comparisons_passed": 3,
-      "differential_comparisons_passed": 3,
-      "runtime_suite_runs": 3,
-      "runtime_suite_runs_passed": 3,
+      "direct_pascal_raw_output_bytes": 1962,
+      "direct_pascal_raw_output_sha256": "5FFAEEBB78DF4EE8704DAAA0B5A986DA49452EAA1610BE3E88F3328AEFC4FD09",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
       "unexplained_mismatches": 0,
-      "oracle_output_file": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.out",
-      "oracle_output_bytes": 1686,
-      "oracle_output_sha256": "01265FD5AFA18B784DEB82B5FBEFBF2FDC6A6D9F07209E5026B20556378E8B85",
+      "oracle_output_file": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.out",
+      "oracle_output_bytes": 1962,
+      "oracle_output_sha256": "5FFAEEBB78DF4EE8704DAAA0B5A986DA49452EAA1610BE3E88F3328AEFC4FD09",
       "production_capture": "build/runtime-compatibility/oop_label.wasm",
-      "production_wasm_bytes": 96906,
-      "production_wasm_sha256": "D10279298B0A2DC3DD3A2E7DB9796CC006C20A68FCFD72E3C737E69810E26C17",
-      "termination_suffix_results": {
-        "#END #GIVE SCORE 11": {
-          "cycle_after": 3,
-          "data_pos_after": -1,
-          "health_after": 10,
-          "score_after": 0
+      "production_wasm_bytes": 99364,
+      "production_wasm_sha256": "510893C99C381803AB3112C190B5275F39D727E748D50BEA9DA1BD5BB226EDF0",
+      "cycle_boundary_results": {
+        "#CYCLE 32767": {
+          "cycle_after": 32767,
+          "data_pos_after": -1
         },
-        "#ENDGAME #GIVE SCORE 12": {
+        "#CYCLE 32768": {
+          "parsed_value": -32768,
           "cycle_after": 3,
-          "data_pos_after": -1,
-          "health_after": 0,
-          "score_after": 0
+          "data_pos_after": -1
         },
-        "#IDLE #GIVE SCORE 13": {
+        "#CYCLE 65537": {
+          "parsed_value": 1,
+          "cycle_after": 1,
+          "data_pos_after": -1
+        },
+        "#CYCLE 2147483648": {
+          "val_error": 10,
+          "parsed_value": 0,
           "cycle_after": 3,
-          "data_pos_after": 21,
-          "health_after": 10,
-          "score_after": 0
+          "data_pos_after": -1
         }
       },
       "acceptance_inventory_case_count": 58,
-      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0699 #RESTART branch row now links case 25 same-line suffix evidence.",
+      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 #CYCLE branch row now links the four command-level Integer/Val-boundary routes.",
       "blocker_closure_credit": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "Connected @GitHub integration verified this documentation checkpoint at remote commit 4147eec9dca4280157a350850de281efa6e4a586, with exact tree and mapped parent; main advanced without force and the progress/evidence/branch files are readable.",
-      "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.md",
+      "publication_status": "The test and pinned Pascal output are published on main at f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; the evidence/checklist/report document this in the pending documentation checkpoint.",
+      "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md",
       "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "toolchain": {
         "turbo_pascal": "Borland Turbo Pascal 5.5",
@@ -34943,11 +35064,11 @@
       },
       "source_hashes": {
         "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
-        "third_party/libzoo/src/libzoo/zoo_oop.c": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
-        "tools/pascal-compat/OOPFLOW.PAS": "A09E10AB213B3C2F0CF9AD4F0787486C8E74B6C154E8F4B982398D0004839DAC",
-        "tools/runtime-compat/oop_label.c": "6FC3A6ED8D5DC2EC5F718F6EEDEAED7CE2BFA524EBEC83E52EE5D7EA886651C4",
-        "tools/pascal-compat/compare-oop-flow.js": "F241DCB0C7DE66912B6B3F344C7B08E0823BB5817BC04BBB2325690579260894",
-        "tools/pascal-compat/verify.ps1": "118EDD2211145F2E2349E3699BA401D5A563B0558A2783F9252C5FABBC7B71BC"
+        "third_party/libzoo/src/libzoo/zoo_oop.c": "25C4EA0B5865ED67D6B8D78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "tools/pascal-compat/OOPFLOW.PAS": "BAD66EA9923C6A754C26F980713B7FD1C01F1D44FE9C6A8A48D84047659716DF",
+        "tools/runtime-compat/oop_label.c": "39CE1AFA50FB1D3E47D3508F7F23D84F2656763EE5D4A3E0F0F0A1E19F049598",
+        "tools/pascal-compat/compare-oop-flow.js": "0D23F4D8A4137782D99FB4D9E91003D32C577C2C474A900F04AB6F3904ED33AE",
+        "tools/pascal-compat/verify.ps1": "C23B59D7EBC4097CC8C9CF3D75DB9BF5593CC56CBA80AD99A187BC5F574271DB"
       },
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
@@ -34955,60 +35076,8 @@
       "production_comparator": "tools/pascal-compat/compare-oop-flow.js",
       "direct_pascal_probe": "tools/pascal-compat/OOPFLOW.PAS",
       "oracle_intervention": "Deterministic fixture setup, IoTmpBuf initialization, and VideoWriteText display suppression only. OOP.PAS gameplay semantics, clock, RNG, allocator, and hardware output were left untouched.",
-      "acceptance_case_closure_credit": 0,
-      "restart_suffix_result": {
-        "cycle_after": 3,
-        "data_pos_after": 0,
-        "health_after": 10,
-        "score_after": 0,
-        "same_line_give_executed": false
-      },
-      "same_line_suffix_results": {
-        "#CYCLE 0 #GIVE SCORE 7": {
-          "cycle_after": 3,
-          "data_pos_after": -1,
-          "score_after": 0
-        },
-        "#CYCLE -5 #GIVE SCORE 8": {
-          "cycle_after": 3,
-          "data_pos_after": -1,
-          "score_after": 0
-        },
-        "#CYCLE 5 #GIVE SCORE 9": {
-          "cycle_after": 5,
-          "data_pos_after": -1,
-          "score_after": 0
-        },
-        "#CYCLE 1 #GIVE SCORE 10": {
-          "cycle_after": 1,
-          "data_pos_after": -1,
-          "score_after": 0
-        },
-        "#END #GIVE SCORE 11": {
-          "cycle_after": 3,
-          "data_pos_after": -1,
-          "health_after": 10,
-          "score_after": 0
-        },
-        "#ENDGAME #GIVE SCORE 12": {
-          "cycle_after": 3,
-          "data_pos_after": -1,
-          "health_after": 0,
-          "score_after": 0
-        },
-        "#IDLE #GIVE SCORE 13": {
-          "cycle_after": 3,
-          "data_pos_after": 21,
-          "health_after": 10,
-          "score_after": 0
-        },
-        "#RESTART #GIVE SCORE 14": {
-          "cycle_after": 3,
-          "data_pos_after": 0,
-          "health_after": 10,
-          "score_after": 0
-        }
-      }
+      "oracle_pin_bootstrap": "A capture-only Pascal invocation established the new pinned file and stopped because the pin did not yet exist; it is excluded from passing-run counts.",
+      "acceptance_case_closure_credit": 0
     },
     "e2_09_editor_stat_text": {
       "id": "2026-12-03-e2-09-scroll-program-text-replacement",
@@ -37536,55 +37605,53 @@
       ]
     },
     "previous_latest_focused_engine_attempt": {
-      "id": "2026-12-08-e2-05-oop-flow-termination-same-line",
+      "id": "2026-12-08-e2-05-oop-flow-restart-same-line",
       "date": "2026-12-08",
       "blocker": "E2-05",
       "acceptance_case": "E2-05-AC002",
       "related_acceptance_cases": [
         "E2-05-AC002",
-        "E2-05-BR-OOP-0692",
-        "E2-05-BR-OOP-0695",
-        "E2-05-BR-OOP-0697"
+        "E2-05-BR-OOP-0699"
       ],
-      "routine": "OopExecute same-line suffix handling after #END, #ENDGAME, and #IDLE",
-      "source_revision": "b943421d54972a229d94b047f593b0e51f3adc94",
-      "source_tree_sha": "1bb1136790e566514f2804e6326a227619ab4b81",
-      "production_engine_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
-      "worktree_changes_included_in_checkpoint": true,
-      "published_source_commit": "db84a5348506160286f0b1856f89fd0de901ff9f",
-      "published_source_tree_sha": "1bb1136790e566514f2804e6326a227619ab4b81",
-      "published_revision": "db84a5348506160286f0b1856f89fd0de901ff9f",
-      "published_parent": "ab8cdf824193fbaa5be7240b61399a90a55686c3",
+      "routine": "OopExecute #RESTART same-line suffix instruction cap (OOP.PAS:699)",
+      "source_revision": "18882fd57884a0c9520e8fbde21c8a62482a6e8e",
+      "source_tree_sha": "71052f0fc6729ee11f157c2e6bb3604deed65886",
+      "production_engine_revision": "e5b80b1bba2383bf00491c3daf104563a013a7ad",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "bea37f6c79714a1df7b6705a79b80f20648a9bac",
+      "published_source_tree_sha": "71052f0fc6729ee11f157c2e6bb3604deed65886",
+      "published_revision": "bea37f6c79714a1df7b6705a79b80f20648a9bac",
+      "published_parent": "70180acd2babdc94a6601bb85cf1a2bff0cac3c8",
       "evidence_class": "D+DP+P",
       "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
       "acceptance_case_status": "partial",
-      "cases_matched": 24,
-      "cases_total": 24,
-      "fields_matched": 648,
-      "fields_total": 648,
-      "fields_matched_per_run": 648,
-      "fields_total_per_run": 648,
-      "fields_matched_across_runs": 1296,
-      "fields_total_across_runs": 1296,
-      "direct_pascal_sessions": 2,
-      "direct_pascal_sessions_passed": 2,
+      "cases_matched": 25,
+      "cases_total": 25,
+      "fields_matched": 675,
+      "fields_total": 675,
+      "fields_matched_per_run": 675,
+      "fields_total_per_run": 675,
+      "fields_matched_across_runs": 2025,
+      "fields_total_across_runs": 2025,
+      "direct_pascal_sessions": 3,
+      "direct_pascal_sessions_passed": 3,
       "direct_pascal_output_repeated_identically": true,
-      "direct_pascal_raw_output_bytes": 1619,
-      "direct_pascal_raw_output_sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
-      "direct_differential_comparisons": 2,
-      "direct_differential_comparisons_passed": 2,
-      "differential_comparisons_passed": 2,
-      "runtime_suite_runs": 2,
-      "runtime_suite_runs_passed": 2,
+      "direct_pascal_raw_output_bytes": 1686,
+      "direct_pascal_raw_output_sha256": "01265FD5AFA18B784DEB82B5FBEFBF2FDC6A6D9F07209E5026B20556378E8B85",
+      "direct_differential_comparisons": 3,
+      "direct_differential_comparisons_passed": 3,
+      "differential_comparisons_passed": 3,
+      "runtime_suite_runs": 3,
+      "runtime_suite_runs_passed": 3,
       "runtime_suite_exit_code": 0,
       "runtime_suite_rerun_for_this_record": true,
       "unexplained_mismatches": 0,
-      "oracle_output_file": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out",
-      "oracle_output_bytes": 1619,
-      "oracle_output_sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
+      "oracle_output_file": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.out",
+      "oracle_output_bytes": 1686,
+      "oracle_output_sha256": "01265FD5AFA18B784DEB82B5FBEFBF2FDC6A6D9F07209E5026B20556378E8B85",
       "production_capture": "build/runtime-compatibility/oop_label.wasm",
-      "production_wasm_bytes": 96279,
-      "production_wasm_sha256": "328657E4441709AACDE8CC8855297BCCAB67A1BD01847555652201A6AAC9F0EB",
+      "production_wasm_bytes": 96906,
+      "production_wasm_sha256": "D10279298B0A2DC3DD3A2E7DB9796CC006C20A68FCFD72E3C737E69810E26C17",
       "termination_suffix_results": {
         "#END #GIVE SCORE 11": {
           "cycle_after": 3,
@@ -37606,12 +37673,12 @@
         }
       },
       "acceptance_inventory_case_count": 58,
-      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0692/0695/0697 source-branch rows now link the same-line END/ENDGAME/IDLE suffix outcomes.",
+      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0699 #RESTART branch row now links case 25 same-line suffix evidence.",
       "blocker_closure_credit": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "Connected GitHub integration verified all changed blob SHAs, exact local tree, mapped parent, non-force main update, public commit, and raw Pascal output.",
-      "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md",
+      "publication_status": "Connected @GitHub integration verified this documentation checkpoint at remote commit 4147eec9dca4280157a350850de281efa6e4a586, with exact tree and mapped parent; main advanced without force and the progress/evidence/branch files are readable.",
+      "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.md",
       "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "toolchain": {
         "turbo_pascal": "Borland Turbo Pascal 5.5",
@@ -37624,10 +37691,10 @@
       "source_hashes": {
         "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
         "third_party/libzoo/src/libzoo/zoo_oop.c": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
-        "tools/pascal-compat/OOPFLOW.PAS": "67B04A871805CD7F191D7CBA93BCF57F3280A677F207191D348627D742869BEC",
-        "tools/runtime-compat/oop_label.c": "3D44C85594078E7FFEC929538C494330C79929277E5EA3C6F5CE8B4C0609EDDD",
-        "tools/pascal-compat/compare-oop-flow.js": "7ECDBA6647F3806B8997F5E78F538C2B82D5BCD3862DEBAF6C289E5F1A0E8E77",
-        "tools/pascal-compat/verify.ps1": "695EE41AC5359044E08592DDEEEDDA2B3183D1577DEF7E820F299F89158A2479"
+        "tools/pascal-compat/OOPFLOW.PAS": "A09E10AB213B3C2F0CF9AD4F0787486C8E74B6C154E8F4B982398D0004839DAC",
+        "tools/runtime-compat/oop_label.c": "6FC3A6ED8D5DC2EC5F718F6EEDEAED7CE2BFA524EBEC83E52EE5D7EA886651C4",
+        "tools/pascal-compat/compare-oop-flow.js": "F241DCB0C7DE66912B6B3F344C7B08E0823BB5817BC04BBB2325690579260894",
+        "tools/pascal-compat/verify.ps1": "118EDD2211145F2E2349E3699BA401D5A563B0558A2783F9252C5FABBC7B71BC"
       },
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
@@ -37635,7 +37702,60 @@
       "production_comparator": "tools/pascal-compat/compare-oop-flow.js",
       "direct_pascal_probe": "tools/pascal-compat/OOPFLOW.PAS",
       "oracle_intervention": "Deterministic fixture setup, IoTmpBuf initialization, and VideoWriteText display suppression only. OOP.PAS gameplay semantics, clock, RNG, allocator, and hardware output were left untouched.",
-      "acceptance_case_closure_credit": 0
+      "acceptance_case_closure_credit": 0,
+      "restart_suffix_result": {
+        "cycle_after": 3,
+        "data_pos_after": 0,
+        "health_after": 10,
+        "score_after": 0,
+        "same_line_give_executed": false
+      },
+      "same_line_suffix_results": {
+        "#CYCLE 0 #GIVE SCORE 7": {
+          "cycle_after": 3,
+          "data_pos_after": -1,
+          "score_after": 0
+        },
+        "#CYCLE -5 #GIVE SCORE 8": {
+          "cycle_after": 3,
+          "data_pos_after": -1,
+          "score_after": 0
+        },
+        "#CYCLE 5 #GIVE SCORE 9": {
+          "cycle_after": 5,
+          "data_pos_after": -1,
+          "score_after": 0
+        },
+        "#CYCLE 1 #GIVE SCORE 10": {
+          "cycle_after": 1,
+          "data_pos_after": -1,
+          "score_after": 0
+        },
+        "#END #GIVE SCORE 11": {
+          "cycle_after": 3,
+          "data_pos_after": -1,
+          "health_after": 10,
+          "score_after": 0
+        },
+        "#ENDGAME #GIVE SCORE 12": {
+          "cycle_after": 3,
+          "data_pos_after": -1,
+          "health_after": 0,
+          "score_after": 0
+        },
+        "#IDLE #GIVE SCORE 13": {
+          "cycle_after": 3,
+          "data_pos_after": 21,
+          "health_after": 10,
+          "score_after": 0
+        },
+        "#RESTART #GIVE SCORE 14": {
+          "cycle_after": 3,
+          "data_pos_after": 0,
+          "health_after": 10,
+          "score_after": 0
+        }
+      }
     },
     "previous_full_runner_attempt": {
       "date": "2026-12-04",
@@ -41143,6 +41263,109 @@
       }
     ],
     "latest_supplemental_attempt": {
+      "id": "2026-12-08-e2-05-oop-cycle-value-boundaries",
+      "date": "2026-12-08",
+      "blocker": "E2-05",
+      "acceptance_case": "E2-05-AC002",
+      "related_acceptance_cases": [
+        "E2-05-AC002",
+        "E2-05-BR-OOP-0779"
+      ],
+      "routine": "OopExecute #CYCLE Integer and Turbo Pascal Val overflow boundaries (OOP.PAS:779)",
+      "source_revision": "24ab6b1ffaa5f6671f6290e767d646daf1823df6",
+      "source_tree_sha": "bf42791de08757b7105c91d604607a4e35427456",
+      "production_engine_revision": "e5b80b1bba2383bf00491c3daf104563a013a7ad",
+      "worktree_changes_included_in_checkpoint": false,
+      "published_source_commit": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
+      "published_source_tree_sha": "bf42791de08757b7105c91d604607a4e35427456",
+      "published_revision": "f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30",
+      "published_parent": "3e638086814ebf26db455bc3a0058b0dff055298",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "cases_matched": 29,
+      "cases_total": 29,
+      "fields_matched": 783,
+      "fields_total": 783,
+      "fields_matched_per_run": 783,
+      "fields_total_per_run": 783,
+      "fields_matched_across_runs": 1566,
+      "fields_total_across_runs": 1566,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 1962,
+      "direct_pascal_raw_output_sha256": "5FFAEEBB78DF4EE8704DAAA0B5A986DA49452EAA1610BE3E88F3328AEFC4FD09",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_rerun_for_this_record": true,
+      "unexplained_mismatches": 0,
+      "oracle_output_file": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.out",
+      "oracle_output_bytes": 1962,
+      "oracle_output_sha256": "5FFAEEBB78DF4EE8704DAAA0B5A986DA49452EAA1610BE3E88F3328AEFC4FD09",
+      "production_capture": "build/runtime-compatibility/oop_label.wasm",
+      "production_wasm_bytes": 99364,
+      "production_wasm_sha256": "510893C99C381803AB3112C190B5275F39D727E748D50BEA9DA1BD5BB226EDF0",
+      "cycle_boundary_results": {
+        "#CYCLE 32767": {
+          "cycle_after": 32767,
+          "data_pos_after": -1
+        },
+        "#CYCLE 32768": {
+          "parsed_value": -32768,
+          "cycle_after": 3,
+          "data_pos_after": -1
+        },
+        "#CYCLE 65537": {
+          "parsed_value": 1,
+          "cycle_after": 1,
+          "data_pos_after": -1
+        },
+        "#CYCLE 2147483648": {
+          "val_error": 10,
+          "parsed_value": 0,
+          "cycle_after": 3,
+          "data_pos_after": -1
+        }
+      },
+      "acceptance_inventory_case_count": 58,
+      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 #CYCLE branch row now links the four command-level Integer/Val-boundary routes.",
+      "blocker_closure_credit": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "publication_status": "The test and pinned Pascal output are published on main at f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; the evidence/checklist/report document this in the pending documentation checkpoint.",
+      "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md",
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5",
+        "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0",
+        "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "third_party/libzoo/src/libzoo/zoo_oop.c": "25C4EA0B5865ED67D6B8D78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "tools/pascal-compat/OOPFLOW.PAS": "BAD66EA9923C6A754C26F980713B7FD1C01F1D44FE9C6A8A48D84047659716DF",
+        "tools/runtime-compat/oop_label.c": "39CE1AFA50FB1D3E47D3508F7F23D84F2656763EE5D4A3E0F0F0A1E19F049598",
+        "tools/pascal-compat/compare-oop-flow.js": "0D23F4D8A4137782D99FB4D9E91003D32C577C2C474A900F04AB6F3904ED33AE",
+        "tools/pascal-compat/verify.ps1": "C23B59D7EBC4097CC8C9CF3D75DB9BF5593CC56CBA80AD99A187BC5F574271DB"
+      },
+      "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+      ],
+      "production_comparator": "tools/pascal-compat/compare-oop-flow.js",
+      "direct_pascal_probe": "tools/pascal-compat/OOPFLOW.PAS",
+      "oracle_intervention": "Deterministic fixture setup, IoTmpBuf initialization, and VideoWriteText display suppression only. OOP.PAS gameplay semantics, clock, RNG, allocator, and hardware output were left untouched.",
+      "oracle_pin_bootstrap": "A capture-only Pascal invocation established the new pinned file and stopped because the pin did not yet exist; it is excluded from passing-run counts.",
+      "acceptance_case_closure_credit": 0
+    },
+    "previous_latest_supplemental_attempt": {
       "id": "2026-12-08-e2-05-oop-flow-restart-same-line",
       "date": "2026-12-08",
       "blocker": "E2-05",
@@ -41294,108 +41517,6 @@
           "score_after": 0
         }
       }
-    },
-    "previous_latest_supplemental_attempt": {
-      "id": "2026-12-08-e2-05-oop-flow-termination-same-line",
-      "date": "2026-12-08",
-      "blocker": "E2-05",
-      "acceptance_case": "E2-05-AC002",
-      "related_acceptance_cases": [
-        "E2-05-AC002",
-        "E2-05-BR-OOP-0692",
-        "E2-05-BR-OOP-0695",
-        "E2-05-BR-OOP-0697"
-      ],
-      "routine": "OopExecute same-line suffix handling after #END, #ENDGAME, and #IDLE",
-      "source_revision": "b943421d54972a229d94b047f593b0e51f3adc94",
-      "source_tree_sha": "1bb1136790e566514f2804e6326a227619ab4b81",
-      "production_engine_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
-      "worktree_changes_included_in_checkpoint": true,
-      "published_source_commit": "db84a5348506160286f0b1856f89fd0de901ff9f",
-      "published_source_tree_sha": "1bb1136790e566514f2804e6326a227619ab4b81",
-      "published_revision": "db84a5348506160286f0b1856f89fd0de901ff9f",
-      "published_parent": "ab8cdf824193fbaa5be7240b61399a90a55686c3",
-      "evidence_class": "D+DP+P",
-      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
-      "acceptance_case_status": "partial",
-      "cases_matched": 24,
-      "cases_total": 24,
-      "fields_matched": 648,
-      "fields_total": 648,
-      "fields_matched_per_run": 648,
-      "fields_total_per_run": 648,
-      "fields_matched_across_runs": 1296,
-      "fields_total_across_runs": 1296,
-      "direct_pascal_sessions": 2,
-      "direct_pascal_sessions_passed": 2,
-      "direct_pascal_output_repeated_identically": true,
-      "direct_pascal_raw_output_bytes": 1619,
-      "direct_pascal_raw_output_sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
-      "direct_differential_comparisons": 2,
-      "direct_differential_comparisons_passed": 2,
-      "differential_comparisons_passed": 2,
-      "runtime_suite_runs": 2,
-      "runtime_suite_runs_passed": 2,
-      "runtime_suite_exit_code": 0,
-      "runtime_suite_rerun_for_this_record": true,
-      "unexplained_mismatches": 0,
-      "oracle_output_file": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out",
-      "oracle_output_bytes": 1619,
-      "oracle_output_sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
-      "production_capture": "build/runtime-compatibility/oop_label.wasm",
-      "production_wasm_bytes": 96279,
-      "production_wasm_sha256": "328657E4441709AACDE8CC8855297BCCAB67A1BD01847555652201A6AAC9F0EB",
-      "termination_suffix_results": {
-        "#END #GIVE SCORE 11": {
-          "cycle_after": 3,
-          "data_pos_after": -1,
-          "health_after": 10,
-          "score_after": 0
-        },
-        "#ENDGAME #GIVE SCORE 12": {
-          "cycle_after": 3,
-          "data_pos_after": -1,
-          "health_after": 0,
-          "score_after": 0
-        },
-        "#IDLE #GIVE SCORE 13": {
-          "cycle_after": 3,
-          "data_pos_after": 21,
-          "health_after": 10,
-          "score_after": 0
-        }
-      },
-      "acceptance_inventory_case_count": 58,
-      "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0692/0695/0697 source-branch rows now link the same-line END/ENDGAME/IDLE suffix outcomes.",
-      "blocker_closure_credit": 0,
-      "integrated_fixture_credit": 0,
-      "clean_suite_credit": false,
-      "publication_status": "Connected GitHub integration verified all changed blob SHAs, exact local tree, mapped parent, non-force main update, public commit, and raw Pascal output.",
-      "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md",
-      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
-      "toolchain": {
-        "turbo_pascal": "Borland Turbo Pascal 5.5",
-        "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
-        "dosbox_x_file_version": "2022.09.0",
-        "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
-        "node": "v22.19.0",
-        "python": "3.13.7"
-      },
-      "source_hashes": {
-        "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
-        "third_party/libzoo/src/libzoo/zoo_oop.c": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
-        "tools/pascal-compat/OOPFLOW.PAS": "67B04A871805CD7F191D7CBA93BCF57F3280A677F207191D348627D742869BEC",
-        "tools/runtime-compat/oop_label.c": "3D44C85594078E7FFEC929538C494330C79929277E5EA3C6F5CE8B4C0609EDDD",
-        "tools/pascal-compat/compare-oop-flow.js": "7ECDBA6647F3806B8997F5E78F538C2B82D5BCD3862DEBAF6C289E5F1A0E8E77",
-        "tools/pascal-compat/verify.ps1": "695EE41AC5359044E08592DDEEEDDA2B3183D1577DEF7E820F299F89158A2479"
-      },
-      "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
-      ],
-      "production_comparator": "tools/pascal-compat/compare-oop-flow.js",
-      "direct_pascal_probe": "tools/pascal-compat/OOPFLOW.PAS",
-      "oracle_intervention": "Deterministic fixture setup, IoTmpBuf initialization, and VideoWriteText display suppression only. OOP.PAS gameplay semantics, clock, RNG, allocator, and hardware output were left untouched.",
-      "acceptance_case_closure_credit": 0
     },
     "prior_to_2026_12_08_termination_focused_engine_attempt": {
       "id": "2026-12-08-e2-05-oop-flow-cycle-positive-same-line",
