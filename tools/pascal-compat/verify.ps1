@@ -34,6 +34,7 @@ param(
 	[switch]$PushableTouchOnly,
 	[switch]$ElementDrawOnly,
 	[switch]$ElementDefinitionsOnly,
+	[switch]$GamePromptEndPlayOnly,
 	[switch]$DrawSurroundingsStarOnly,
 	[switch]$DrawSurroundingsBreakableOnly,
 	[switch]$DrawSurroundingsPhaseTwoOnly,
@@ -305,6 +306,7 @@ if ($EditorStatTextOnly) { $stageName = 'pascal-compat-editor-stat-text' }
 if ($EditorStatTextBranchesOnly) { $stageName = 'pascal-compat-editor-stat-text-branches' }
 if ($EditorBoardNameOnly) { $stageName = 'pascal-compat-editor-board-name' }
 if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
+if ($GamePromptEndPlayOnly) { $stageName = 'pascal-compat-gameprompt-end-play' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
 if (-not $stageRoot.StartsWith($buildPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -4856,6 +4858,40 @@ if ($ElementDefinitionsOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused element-definition direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($GamePromptEndPlayOnly) {
+	Write-Host 'Compiling the reconstructed Pascal engine units for the GamePromptEndPlay decision probe.'
+	Invoke-DosboxSession 'GAMEPROMPT-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	$engineLogText = [IO.File]::ReadAllText($engineLogPath)
+	if ($engineLogText -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ABORTIN.PAS') -Destination (Join-Path $stageRoot 'ABORTIN.PAS')
+	Remove-Item -LiteralPath (Join-Path $stageRoot 'ABORT.OUT') -Force -ErrorAction SilentlyContinue
+	Write-Host 'Compiling and running the direct Turbo Pascal GamePromptEndPlay decision probe.'
+	Invoke-DosboxSession 'GAMEPROMPT-END-PLAY-ONLY' @(
+		'TPC.EXE /B /EBIN /UBIN /ISRC /USRC ABORTIN.PAS > ABORTIN.LOG',
+		'BIN\ABORTIN.EXE'
+	) '5000'
+	$abortOutput = Join-Path $stageRoot 'ABORT.OUT'
+	if (-not (Test-Path -LiteralPath $abortOutput -PathType Leaf)) {
+		throw "Focused GamePromptEndPlay probe did not write ABORT.OUT. See $stageRoot\GAMEPROMPT-END-PLAY-ONLY.LOG."
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-player-abort.js' `
+			$abortOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\integrated_gameplay.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GamePromptEndPlay comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused GamePromptEndPlay direct Pascal and D/DP comparison passed.'
 	return
 }
 

@@ -1134,6 +1134,106 @@
       "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-definitions-loop.md",
       "summary": "Supplemental E2-04 direct compiled-Pascal run and direct production-table comparison exercise all 54 InitElementDefs iterations and the loop exit. The comparer matches 54/54 rows and 1,134/1,134 comparable fields, retaining only the documented Player draw-callback adapter difference. E2-04-AC001 remains partial; no clean-suite or integrated-fixture credit is awarded.",
       "detail": "D 1/1 direct Pascal session; DP 1/1 direct comparator invocation; S maps the source loop's inclusive 0..MAX_ELEMENT range to row IDs 0..53. 54/54 rows and 1,134/1,134 comparable values match; one documented adapter difference is waived. The inventory remains 58 cases; no blocker closure, integrated replay, or clean-suite credit."
+    },
+    {
+      "id": "2026-12-09-e2-04-end-play-branches",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "related_branch_rows": [
+        "E2-04-BR-ELEMENTS-1304",
+        "E2-04-BR-ELEMENTS-1309"
+      ],
+      "routine": "GamePromptEndPlay health-zero and Escape branches",
+      "evidence_class": "D+DP+S",
+      "result": "passed_supplemental_direct_Pascal_production_decision_differential; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "ab73351a03438040f6ccc7ce1bd1230d95afb057",
+      "source_tree_sha": "23b6c43d9e080837556d3d078c2bda6f919e97dc",
+      "source_parent": "817815108cf433431097cdfae18a9cc64b306dd7",
+      "worktree_changes_included_in_checkpoint": true,
+      "published_source_commit": null,
+      "published_tree_sha": null,
+      "published_parent": null,
+      "published_checkpoint_verified": false,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_file": "tools/pascal-compat/oracle-outputs/ABORT.OUT",
+      "direct_pascal_output_bytes": 83,
+      "direct_pascal_output_sha256": "b81bbc6d066e636bf3eec8a236376cf2f7bf51c8af94314716899b37a00e9511",
+      "direct_pascal_output_git_blob_sha": "8ae2771c0da7ddc1c561e86320a82288ea132471",
+      "oracle_output_line_endings_normalized": false,
+      "oracle_interventions": [
+        "InputProbeSetReadKeys supplies deterministic Y, N, and Escape responses at the existing input boundary; player health and pause state are set for the seven decision rows.",
+        "The original GamePromptEndPlay, SidebarPromptYesNo, and GamePlayExitRequested behavior are not patched."
+      ],
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 7,
+      "cases_total": 7,
+      "fields_matched": 35,
+      "fields_total": 35,
+      "metrics_are_per_run": true,
+      "production_capture": {
+        "path": "build/runtime-compatibility/integrated_gameplay.wasm",
+        "bytes": 173903,
+        "sha256": "89390b0046dbca25d65a880595784f7bc288199af1521fe601861a342c3c7f6e"
+      },
+      "source_hashes": {
+        "pascal_elements_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "pascal_probe_source_sha256": "7f6f8f59e880eca61589736947a2307042df30617c02387c866c312705f42ddd",
+        "production_game_source_sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+        "production_comparator_sha256": "4097200aaddbe848f24743b01d51ab9f39ee74e54e7317ad29bdca01b1fc66ba"
+      },
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "branch_outcome_mapping": {
+        "E2-04-BR-ELEMENTS-1304": {
+          "true_cases": [
+            7
+          ],
+          "false_cases": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "mapping_basis": "S: controlled health values are 37 for cases 1..6 and 0 for case 7."
+        },
+        "E2-04-BR-ELEMENTS-1309": {
+          "true_cases": [
+            3,
+            6
+          ],
+          "false_cases": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "mapping_basis": "S: fixed Escape input in cases 3 and 6; fixed Y/N inputs in the other prompt cases. Output captures the key only after the original routine clears it."
+        }
+      },
+      "unexplained_mismatches": 0,
+      "release_blocker_closed": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-11",
+      "inventory_case_count": 58,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "acceptance_closure_credit": 0,
+      "blocker_closure_credit": 0,
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "dosbox_x_file_version": "2022.09.0",
+        "node": "v22.19.0"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-end-play-branches.md",
+      "summary": "Supplemental E2-04 direct Pascal/current-production comparison maps both existing GamePromptEndPlay branch rows. All seven prompt/death cases and 35/35 state fields match; the fixed input tape and source assign the branch outcomes without predicate instrumentation. E2-04-AC001 remains partial; no acceptance, integrated-fixture, or clean-suite closure credit is added.",
+      "detail": "D 1/1 direct Pascal session; DP 1/1 direct comparison; S maps the health<=0 route (case 7 true, 1..6 false) and Escape route (cases 3/6 true, 1/2/4/5 false). All 7/7 cases and 35/35 fields match; runtime suite exit 0; no unexplained mismatch. The Escape branch itself is source-mapped because final output captures InputKeyPressed after the routine consumes it. Inventory stays at 58 cases and E2-04 remains partial."
     }
   ]
 }

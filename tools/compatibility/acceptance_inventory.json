@@ -34893,9 +34893,45 @@
         "routine": "GamePromptEndPlay",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1304",
         "source_text": "if World.Info.Health <= 0 then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/ABORTIN.PAS::GamePromptEndPlay cases 1..7",
+          "tools/pascal-compat/compare-player-abort.js::run_integrated_end_play_checks",
+          "tools/compatibility/evidence/2026-12-09-e2-04-end-play-branches.md"
+        ],
+        "verification_result": "Direct Pascal and current production comparison cover the health-positive false route in cases 1..6 and the Health=0 true route in case 7; the complete seven-row capture matches 35/35 fields. Source-derived mapping identifies the tested branch outcomes; neither predicate is instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_resolve_end_play"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/ABORT.OUT",
+              "bytes": 83,
+              "sha256": "B81BBC6D066E636BF3EEC8A236376CF2F7BF51C8AF94314716899B37A00E9511"
+            }
+          ],
+          "git_blob_sha": "8ae2771c0da7ddc1c561e86320a82288ea132471",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 35,
+          "fields_total": 35,
+          "direct_pascal_sessions": 1,
+          "direct_differential_comparisons": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/integrated_gameplay.wasm",
+            "bytes": 173903,
+            "sha256": "89390B0046DBCA25D65A880595784F7BC288199AF1521FE601861A342C3C7F6E"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-end-play-branches.md",
+          "acceptance_closure": false,
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": 0
+        },
+        "scope_status": "current_direct_decision_matrix_maps_the_health_branch; E2-04-AC001 remains partial",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-end-play-branches.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1309",
@@ -34907,9 +34943,45 @@
         "routine": "GamePromptEndPlay",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1309",
         "source_text": "if InputKeyPressed = #27 then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP+S",
+        "test_fixture": [
+          "tools/pascal-compat/ABORTIN.PAS::GamePromptEndPlay cases 1..7",
+          "tools/pascal-compat/compare-player-abort.js::run_integrated_end_play_checks",
+          "tools/compatibility/evidence/2026-12-09-e2-04-end-play-branches.md"
+        ],
+        "verification_result": "Direct Pascal and current production comparison cover Escape inputs in cases 3 and 6 (source-derived true route) and Y/N inputs in cases 1, 2, 4, and 5 (false route); the complete seven-row capture matches 35/35 fields. InputKeyPressed is captured after the routine consumes it, so branch assignment uses S mapping from the fixed input tape and unmodified source rather than predicate instrumentation.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_resolve_end_play"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/ABORT.OUT",
+              "bytes": 83,
+              "sha256": "B81BBC6D066E636BF3EEC8A236376CF2F7BF51C8AF94314716899B37A00E9511"
+            }
+          ],
+          "git_blob_sha": "8ae2771c0da7ddc1c561e86320a82288ea132471",
+          "comparison_class": "D+DP",
+          "cases_matched": 7,
+          "cases_total": 7,
+          "fields_matched": 35,
+          "fields_total": 35,
+          "direct_pascal_sessions": 1,
+          "direct_differential_comparisons": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/integrated_gameplay.wasm",
+            "bytes": 173903,
+            "sha256": "89390B0046DBCA25D65A880595784F7BC288199AF1521FE601861A342C3C7F6E"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-end-play-branches.md",
+          "acceptance_closure": false,
+          "clean_suite_credit": false,
+          "integrated_fixture_credit": 0
+        },
+        "scope_status": "current direct decision matrix maps Escape handling from inputs and source; E2-04-AC001 remains partial",
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-end-play-branches.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1322",
