@@ -1,6 +1,6 @@
 program OopFlowProbe;
 uses Crt, Video, GameVars, Oop, Game;
-const caseCount = 15;
+const caseCount = 17;
 var
 	caseId: integer;
 	script: string[255];
@@ -118,6 +118,14 @@ begin
 	Capture(14);
 	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
 	Capture(15);
+
+	SetCase('#CYCLE 0' + #13, E_EMPTY);
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
+	Capture(16);
+
+	SetCase('#CYCLE -5' + #13, E_EMPTY);
+	OopExecute(1, Board.Stats[1].DataPos, 'Flow probe');
+	Capture(17);
 
 	Close(output);
 end.
