@@ -1323,6 +1323,166 @@
       "detail": "D 2/2 fresh direct Pascal sessions; DP 1/1 comparator invocation; S maps the controlled stat-present route to true and tile-only route to false. All 2/2 routes and 68/68 captured values match; P runtime suite exit 0; no unexplained mismatch. Existing frozen inventory remains 58 cases and E2-04 remains partial.",
       "differential_comparisons_passed": 1,
       "published_revision": "4d1b6b169f2c8dd879e521a3ad9041c3ee9176e3"
+    },
+    {
+      "id": "2026-12-09-e2-03-lion-direction-helper-current-recheck",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "related_acceptance_cases": [
+        "E2-04-AC001"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-CALCDIRECTIONRND"
+      ],
+      "routine": "ElementLionTick nested CalcDirectionRnd",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_current_source_recheck_of_existing_callback_routes; no unique route added; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "240ec16b45f75488bc2012864372069acc290f97",
+      "source_tree_sha": "72aff238e1d5312c464f10bb95e501ffc4b125ea",
+      "source_parent": "50216017f9163572ba90285d0a030dfac27a2e4c",
+      "published_source_commit": "2a01cd3bb1f65f5d2c0ff10a265b46b645726e43",
+      "published_tree_sha": "72aff238e1d5312c464f10bb95e501ffc4b125ea",
+      "published_parent": "fe9d748438bc3ac791e5d9b13eb2e8f1feee78a2",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": "Tested production source tree was previously verified through the connected GitHub integration.",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_file": "tools/pascal-compat/oracle-outputs/LION.OUT",
+      "direct_pascal_output_bytes": 429,
+      "direct_pascal_output_sha256": "76ff7c707f21e87779c4bcc3924b11689b270d58f3424445110f47cfc4f9bbec",
+      "direct_pascal_output_git_blob_sha": "cf01dedc1bc709ff848d570e8a979d1a25c62c7a",
+      "oracle_output_line_endings_normalized": false,
+      "oracle_interventions": [
+        "Deterministic board/player setup and fixed Pascal RNG seed; original callback and direction helper semantics are not patched.",
+        "The reconstructed Pascal source runs in Turbo Pascal 5.5 under DOSBox-X; production uses the same current shared callback path."
+      ],
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 5,
+      "cases_total": 5,
+      "fields_matched": 155,
+      "fields_total": 155,
+      "metrics_are_per_run": true,
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 288917,
+        "sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0"
+      },
+      "source_hashes": {
+        "pascal_game_source_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "pascal_elements_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "pascal_probe_source_sha256": "b958cf52a3ac845846cb577b8f9aed64a7ec7d27cfbd60f10dfb762950398bbd",
+        "production_game_source_sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+        "production_elements_source_sha256": "09d754012504974ab46ca6349b94454ee3a8220d31c4b45a838b95c7268711e8",
+        "production_comparator_sha256": "8dc1104dc5ec02e1cd38e9db97e85c1be3724399b8af98d17d6a73f3821fd435",
+        "production_capture_harness_sha256": "c5d157d4cd2f22a80598bc4186214d1db31140c60014f4f4098d5abbf493a8a7"
+      },
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "release_blocker_closed": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-15",
+      "inventory_case_count": 58,
+      "new_acceptance_cases": 0,
+      "unique_route_coverage_added": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "acceptance_closure_credit": 0,
+      "blocker_closure_credit": 0,
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "tpc_exe_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_file_version": "2022.09.0",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md",
+      "summary": "Current-source direct Pascal/production Lion callback recheck passed 5/5 cases and 155/155 fields; this repeats existing routes and adds no acceptance or blocker closure.",
+      "detail": "D 1/1 direct Pascal session; DP 1/1 comparison; nested helper routes: CalcDirectionRnd cases 1, 2, and 4; CalcDirectionSeek cases 3 and 5; P runtime suite 1/1 exit 0; S maps the source helper to shared LibZoo; zero unexplained mismatches. Standalone helper matrix and broader callback coverage remain open.",
+      "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-09-e2-03-shark-direction-helper-current-recheck",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "related_acceptance_cases": [
+        "E2-04-AC001"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-CALCDIRECTIONSEEK"
+      ],
+      "routine": "ElementSharkTick nested CalcDirectionSeek",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_current_source_recheck_of_existing_callback_routes; no unique route added; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "240ec16b45f75488bc2012864372069acc290f97",
+      "source_tree_sha": "72aff238e1d5312c464f10bb95e501ffc4b125ea",
+      "source_parent": "50216017f9163572ba90285d0a030dfac27a2e4c",
+      "published_source_commit": "2a01cd3bb1f65f5d2c0ff10a265b46b645726e43",
+      "published_tree_sha": "72aff238e1d5312c464f10bb95e501ffc4b125ea",
+      "published_parent": "fe9d748438bc3ac791e5d9b13eb2e8f1feee78a2",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": "Tested production source tree was previously verified through the connected GitHub integration.",
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_file": "tools/pascal-compat/oracle-outputs/SHARK.OUT",
+      "direct_pascal_output_bytes": 331,
+      "direct_pascal_output_sha256": "a3ba221d30f7d19431271eb598400504563791b1186b13cbce9874c2bce2fa7e",
+      "direct_pascal_output_git_blob_sha": "3542af2007d450b0ec8d6f6a722629d398af1c29",
+      "oracle_output_line_endings_normalized": false,
+      "oracle_interventions": [
+        "Deterministic board/player setup and fixed Pascal RNG seed; original callback and direction helper semantics are not patched.",
+        "The reconstructed Pascal source runs in Turbo Pascal 5.5 under DOSBox-X; production uses the same current shared callback path."
+      ],
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 4,
+      "cases_total": 4,
+      "fields_matched": 124,
+      "fields_total": 124,
+      "metrics_are_per_run": true,
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 288917,
+        "sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0"
+      },
+      "source_hashes": {
+        "pascal_game_source_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "pascal_elements_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "pascal_probe_source_sha256": "8fcd147b5d4e907b13bd4f63c0a50fec595b750a04fe7b1fd1b3f1f520695519",
+        "production_game_source_sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+        "production_elements_source_sha256": "09d754012504974ab46ca6349b94454ee3a8220d31c4b45a838b95c7268711e8",
+        "production_comparator_sha256": "592d94f9f476172faa76bc745cfae2e531deff54ff8d57aad3f6d4e251b1e38c",
+        "production_capture_harness_sha256": "c5d157d4cd2f22a80598bc4186214d1db31140c60014f4f4098d5abbf493a8a7"
+      },
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "release_blocker_closed": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-15",
+      "inventory_case_count": 58,
+      "new_acceptance_cases": 0,
+      "unique_route_coverage_added": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "acceptance_closure_credit": 0,
+      "blocker_closure_credit": 0,
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "tpc_exe_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_file_version": "2022.09.0",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md",
+      "summary": "Current-source direct Pascal/production Shark callback recheck passed 4/4 cases and 124/124 fields; this repeats existing routes and adds no acceptance or blocker closure.",
+      "detail": "D 1/1 direct Pascal session; DP 1/1 comparison; nested helper routes: CalcDirectionRnd case 1; CalcDirectionSeek cases 2, 3, and 4; P runtime suite 1/1 exit 0; S maps the source helper to shared LibZoo; zero unexplained mismatches. Standalone helper matrix and broader callback coverage remain open.",
+      "differential_comparisons_passed": 1
     }
   ]
 }

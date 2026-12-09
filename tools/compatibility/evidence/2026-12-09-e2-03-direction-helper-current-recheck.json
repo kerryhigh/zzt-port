@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-09-e2-03-direction-helper-current-recheck",
+  "date": "2026-12-09",
+  "blocker": "E2-03",
+  "related_blockers": [
+    "E2-04"
+  ],
+  "evidence_class": [
+    "D",
+    "DP",
+    "P",
+    "S"
+  ],
+  "inventory_revision": "engine-2.0-initial-freeze-correction-15",
+  "acceptance_case_count": 58,
+  "acceptance_case_ids_changed": [],
+  "current_test_source_revision": "240ec16b45f75488bc2012864372069acc290f97",
+  "current_test_source_tree_sha": "72aff238e1d5312c464f10bb95e501ffc4b125ea",
+  "current_test_source_parent": "50216017f9163572ba90285d0a030dfac27a2e4c",
+  "published_test_source_commit": "2a01cd3bb1f65f5d2c0ff10a265b46b645726e43",
+  "published_test_source_tree_sha": "72aff238e1d5312c464f10bb95e501ffc4b125ea",
+  "published_test_source_parent": "fe9d748438bc3ac791e5d9b13eb2e8f1feee78a2",
+  "published_source_checkpoint_previously_verified": true,
+  "routine_mappings": [
+    {
+      "source_inventory_row": "E2-03-ROUTINE-GAME-CALCDIRECTIONRND",
+      "pascal_symbol": "CalcDirectionRnd",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:76",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1274"
+      ],
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd",
+      "production_function_body_sha256": "e950b1079c4b12db9136fc495a030e1555f70967782675c465e2e54c6c14acce",
+      "test_fixtures": [
+        "tools/pascal-compat/LIONPRB.PAS",
+        "tools/pascal-compat/compare-lion-tick.js",
+        "tools/pascal-compat/verify.ps1::LionTickOnly",
+        "tools/runtime-compat/oop_movement.c",
+        "build/lion-direction-current.log"
+      ],
+      "oracle_output": {
+        "path": "tools/pascal-compat/oracle-outputs/LION.OUT",
+        "bytes": 429,
+        "sha256": "76ff7c707f21e87779c4bcc3924b11689b270d58f3424445110f47cfc4f9bbec",
+        "git_blob_sha": "cf01dedc1bc709ff848d570e8a979d1a25c62c7a",
+        "current_capture_path": "build/pascal-compat-lion-tick/LION.OUT",
+        "current_capture_matches_expected_output_rows": true
+      },
+      "nested_callback_routes": "CalcDirectionRnd cases 1, 2, and 4; CalcDirectionSeek cases 3 and 5",
+      "current_source_result": {
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 5,
+        "cases_total": 5,
+        "fields_matched": 155,
+        "fields_total": 155,
+        "runtime_suite_runs": 1,
+        "runtime_suite_runs_passed": 1,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0
+      },
+      "scope_limit": "Helper reached through the original element callback; standalone full argument/RNG matrix remains unverified."
+    },
+    {
+      "source_inventory_row": "E2-03-ROUTINE-GAME-CALCDIRECTIONSEEK",
+      "pascal_symbol": "CalcDirectionSeek",
+      "source_location": [
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:77",
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1284"
+      ],
+      "production_implementation": "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek",
+      "production_function_body_sha256": "3dbda64cfd43e56cb2858dd2687b26fc208f9fe6015bfb0ed2d4e222cb3180b0",
+      "test_fixtures": [
+        "tools/pascal-compat/SHARKPRB.PAS",
+        "tools/pascal-compat/compare-shark-tick.js",
+        "tools/pascal-compat/verify.ps1::SharkTickOnly",
+        "tools/runtime-compat/oop_movement.c",
+        "build/shark-direction-current.log"
+      ],
+      "oracle_output": {
+        "path": "tools/pascal-compat/oracle-outputs/SHARK.OUT",
+        "bytes": 331,
+        "sha256": "a3ba221d30f7d19431271eb598400504563791b1186b13cbce9874c2bce2fa7e",
+        "git_blob_sha": "3542af2007d450b0ec8d6f6a722629d398af1c29",
+        "current_capture_path": "build/pascal-compat-shark-tick/SHARK.OUT",
+        "current_capture_matches_expected_output_rows": true
+      },
+      "nested_callback_routes": "CalcDirectionRnd case 1; CalcDirectionSeek cases 2, 3, and 4",
+      "current_source_result": {
+        "direct_pascal_sessions": 1,
+        "direct_pascal_sessions_passed": 1,
+        "direct_differential_comparisons": 1,
+        "cases_matched": 4,
+        "cases_total": 4,
+        "fields_matched": 124,
+        "fields_total": 124,
+        "runtime_suite_runs": 1,
+        "runtime_suite_runs_passed": 1,
+        "runtime_suite_exit_code": 0,
+        "unexplained_mismatches": 0
+      },
+      "scope_limit": "Helper reached through the original element callback; standalone full argument/RNG matrix remains unverified."
+    }
+  ],
+  "toolchain": {
+    "turbo_pascal": "5.5",
+    "tpc_exe_sha256": "3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+    "dosbox_x_file_version": "2022.09.0",
+    "node": "v22.19.0",
+    "python": "3.13.7"
+  },
+  "common_source_hashes": {
+    "pascal_game_source_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+    "pascal_elements_source_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+    "production_game_source_sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9",
+    "production_elements_source_sha256": "09d754012504974ab46ca6349b94454ee3a8220d31c4b45a838b95c7268711e8",
+    "production_capture_harness_sha256": "c5d157d4cd2f22a80598bc4186214d1db31140c60014f4f4098d5abbf493a8a7",
+    "production_capture_wasm_sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0"
+  },
+  "shared_helper_function_body_sha256": {
+    "CalcDirectionRnd": "e950b1079c4b12db9136fc495a030e1555f70967782675c465e2e54c6c14acce",
+    "CalcDirectionSeek": "3dbda64cfd43e56cb2858dd2687b26fc208f9fe6015bfb0ed2d4e222cb3180b0"
+  },
+  "unique_route_coverage_added": 0,
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "acceptance_closure_credit": 0,
+  "blocker_closure_credit": 0,
+  "unexplained_mismatches": 0,
+  "result": "passed_current_source_direct_pascal_production_recheck; routine rows mapped partial; Engine 2.0 remains in progress",
+  "source_inventory_audit": {
+    "command": "python tools/compatibility/audit_pascal_routine_inventory.py",
+    "result": "passed",
+    "exit_code": 0,
+    "inventory_revision": "engine-2.0-initial-freeze-correction-15",
+    "source_units": 11,
+    "routine_records": 223,
+    "declaration_sites_matched": 326,
+    "declaration_sites_total": 326,
+    "mapped_or_scoped_routines": 165,
+    "routines_pending": 58,
+    "partial_routine_mappings": 13,
+    "routine_audit_unit_tests_passed": 10,
+    "routine_audit_unit_tests_total": 10,
+    "acceptance_case_count": 58,
+    "acceptance_case_ids_changed": []
+  }
+}

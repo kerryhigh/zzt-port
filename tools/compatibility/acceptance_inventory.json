@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-14",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-15",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10359,12 +10359,52 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:76",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1274"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_rnd"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/LIONPRB.PAS",
+          "tools/pascal-compat/compare-lion-tick.js",
+          "tools/pascal-compat/verify.ps1::LionTickOnly",
+          "tools/runtime-compat/oop_movement.c",
+          "build/lion-direction-current.log",
+          "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/LION.OUT",
+              "bytes": 429,
+              "sha256": "76ff7c707f21e87779c4bcc3924b11689b270d58f3424445110f47cfc4f9bbec",
+              "git_blob_sha": "cf01dedc1bc709ff848d570e8a979d1a25c62c7a",
+              "current_capture": "build/pascal-compat-lion-tick/LION.OUT",
+              "current_capture_matches_frozen_expected_output": true
+            }
+          ],
+          "comparison_class": "D+DP",
+          "current_source_recheck": {
+            "direct_pascal_sessions": 1,
+            "direct_pascal_sessions_passed": 1,
+            "direct_differential_comparisons": 1,
+            "cases_matched": 5,
+            "cases_total": 5,
+            "fields_matched": 155,
+            "fields_total": 155,
+            "unexplained_mismatches": 0,
+            "nested_helper_routes": "CalcDirectionRnd cases 1, 2, and 4; CalcDirectionSeek cases 3 and 5",
+            "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md"
+          },
+          "runtime_suite": {
+            "runs": 1,
+            "passed": 1,
+            "exit_code": 0
+          }
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source direct Pascal/production Lion callback differential passed 5/5 cases and 155/155 fields; the nested CalcDirectionRnd route is covered. This is not a standalone exhaustive helper matrix; broader callback and lifecycle coverage remains partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; nested callback routes verified, standalone helper matrix and broader callers remain partial",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-CALCDIRECTIONSEEK",
@@ -10375,12 +10415,52 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:77",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1284"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_calc_direction_seek"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/SHARKPRB.PAS",
+          "tools/pascal-compat/compare-shark-tick.js",
+          "tools/pascal-compat/verify.ps1::SharkTickOnly",
+          "tools/runtime-compat/oop_movement.c",
+          "build/shark-direction-current.log",
+          "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/SHARK.OUT",
+              "bytes": 331,
+              "sha256": "a3ba221d30f7d19431271eb598400504563791b1186b13cbce9874c2bce2fa7e",
+              "git_blob_sha": "3542af2007d450b0ec8d6f6a722629d398af1c29",
+              "current_capture": "build/pascal-compat-shark-tick/SHARK.OUT",
+              "current_capture_matches_frozen_expected_output": true
+            }
+          ],
+          "comparison_class": "D+DP",
+          "current_source_recheck": {
+            "direct_pascal_sessions": 1,
+            "direct_pascal_sessions_passed": 1,
+            "direct_differential_comparisons": 1,
+            "cases_matched": 4,
+            "cases_total": 4,
+            "fields_matched": 124,
+            "fields_total": 124,
+            "unexplained_mismatches": 0,
+            "nested_helper_routes": "CalcDirectionRnd case 1; CalcDirectionSeek cases 2, 3, and 4",
+            "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md"
+          },
+          "runtime_suite": {
+            "runs": 1,
+            "passed": 1,
+            "exit_code": 0
+          }
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source direct Pascal/production Shark callback differential passed 4/4 cases and 124/124 fields; the nested CalcDirectionSeek route is covered. This is not a standalone exhaustive helper matrix; broader callback and lifecycle coverage remains partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; nested callback routes verified, standalone helper matrix and broader callers remain partial",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-COPYSTATDATATOTEXTWINDOW",
@@ -63176,5 +63256,18 @@
     ],
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-routine-mappings.md",
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-routine-mappings.json"
+  },
+  "source_inventory_mapping_correction_9": {
+    "revision": "engine-2.0-initial-freeze-correction-15",
+    "previous_revision": "engine-2.0-initial-freeze-correction-14",
+    "date": "2026-12-09",
+    "reason": "Map the existing CalcDirectionRnd and CalcDirectionSeek routine rows to shared LibZoo helpers using current-source direct Pascal Lion/Shark callback rechecks. The captured helper paths remain selected nested routes, not exhaustive standalone matrices. No acceptance case or ID changed; the frozen acceptance count remains 58.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-CALCDIRECTIONRND",
+      "E2-03-ROUTINE-GAME-CALCDIRECTIONSEEK"
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.json"
   }
 }

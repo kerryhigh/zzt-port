@@ -128,3 +128,5 @@ tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable-cells.out -t
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable-cells.out -text whitespace=cr-at-eol
 tools/pascal-compat/oracle-outputs/ELMOVE.OUT -text whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/LION.OUT -text whitespace=cr-at-eol
+tools/pascal-compat/oracle-outputs/SHARK.OUT -text whitespace=cr-at-eol
