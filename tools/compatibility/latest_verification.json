@@ -27071,7 +27071,7 @@
         "blocker_closure_credit": 0,
         "integrated_fixture_credit": 0,
         "clean_suite_credit": false,
-        "publication_status": "The source/test checkpoint and raw Pascal output are published on main at bea37f6c79714a1df7b6705a79b80f20648a9bac; this evidence record is included in the current documentation checkpoint.",
+        "publication_status": "Connected @GitHub integration verified this documentation checkpoint at remote commit 4147eec9dca4280157a350850de281efa6e4a586, with exact tree and mapped parent; main advanced without force and the progress/evidence/branch files are readable.",
         "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.md",
         "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
         "toolchain": {
@@ -34930,7 +34930,7 @@
       "blocker_closure_credit": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "The source/test checkpoint and raw Pascal output are published on main at bea37f6c79714a1df7b6705a79b80f20648a9bac; this evidence record is included in the current documentation checkpoint.",
+      "publication_status": "Connected @GitHub integration verified this documentation checkpoint at remote commit 4147eec9dca4280157a350850de281efa6e4a586, with exact tree and mapped parent; main advanced without force and the progress/evidence/branch files are readable.",
       "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.md",
       "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "toolchain": {
@@ -41215,7 +41215,7 @@
       "blocker_closure_credit": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "The source/test checkpoint and raw Pascal output are published on main at bea37f6c79714a1df7b6705a79b80f20648a9bac; this evidence record is included in the current documentation checkpoint.",
+      "publication_status": "Connected @GitHub integration verified this documentation checkpoint at remote commit 4147eec9dca4280157a350850de281efa6e4a586, with exact tree and mapped parent; main advanced without force and the progress/evidence/branch files are readable.",
       "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-restart-same-line.md",
       "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "toolchain": {

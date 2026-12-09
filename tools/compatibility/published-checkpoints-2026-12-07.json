@@ -389,6 +389,15 @@
       "remote_parent": "70180acd2babdc94a6601bb85cf1a2bff0cac3c8",
       "subject": "test(E2-05): verify restart suffix instruction cap",
       "verification": "Connected GitHub integration verified the focused OOP flow test code and pinned Pascal output at the exact local tree with its mapped parent; main was advanced without force."
+    },
+    {
+      "local": "7c993ff93db0f40876b108bd5254e4b73e93a752",
+      "remote": "4147eec9dca4280157a350850de281efa6e4a586",
+      "tree": "4e181f79219176f8aa9ddb42721e60f799dda8ac",
+      "local_parent": "18882fd57884a0c9520e8fbde21c8a62482a6e8e",
+      "remote_parent": "bea37f6c79714a1df7b6705a79b80f20648a9bac",
+      "subject": "test(E2-05): record RESTART suffix differential evidence",
+      "verification": "Connected @GitHub integration verified this documentation checkpoint at remote commit 4147eec9dca4280157a350850de281efa6e4a586, with exact tree and mapped parent; main advanced without force and the progress/evidence/branch files are readable."
     }
   ]
 }
