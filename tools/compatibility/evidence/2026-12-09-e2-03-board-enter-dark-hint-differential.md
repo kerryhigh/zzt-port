@@ -6,13 +6,13 @@
 
 The direct `BOARDIN.PAS` probe calls the unchanged Pascal `WorldCreate`, `BoardCreate`, and `BoardEnter` routines. Two fresh DOSBox-X executions produced byte-identical 317-byte captures. The pinned direct-Pascal output is [`BOARDIN.OUT`](../../pascal-compat/oracle-outputs/BOARDIN.OUT), SHA-256 `C902A3131074D817739A8D81E9ABC60FEE5ECA9B700F5977A5C0DB441186A5A1`.
 
-The production capture runs the actual shared `zoo_board_enter`, message display, and stat mutation code from `zoo_game.c`. It compares:
+The production capture runs the actual shared `zoo_board_enter`, `zoo_display_message`, `zoo_display_message_bytes`, and stat mutation code from `zoo_game.c`. This also maps the nested `GAME.PAS::DisplayMessage` routine to its shared implementation for this captured path. It compares:
 
 - **Light entry:** start coordinates, board timer reset, retained one-time hint flag, zero message stats, and zero message length.
 - **First dark entry:** start coordinates, board timer reset, consumed hint flag, stat count and `(0,0)` location, cycle `1`, timer `22`, tile element `E_MESSAGE_TIMER` (`2`), and all 41 message bytes.
 - **Repeated dark entry:** the same state values and all 41 retained message bytes, showing the one-time hint does not replace or duplicate the existing message stat.
 
-The direct differential matched **28 captured fields and 82 message bytes across 3/3 routes**. The production assertions additionally verify the message tile, one-stat count, timer, and the sidebar update callback. Sidebar drawing and `VideoWriteText` are suppressed/captured adapters; no gameplay routine is replaced.
+The direct differential matched **28 captured fields and 82 message bytes across 3/3 routes**. The production assertions additionally verify the message tile, one-stat count, timer, and the sidebar update callback. This covers `DisplayMessage`'s nonempty creation path; replacement of an existing message stat, an empty message, and timer expiry remain unverified for this routine. Sidebar drawing and `VideoWriteText` are suppressed/captured adapters; no gameplay routine is replaced.
 
 ## Reproduction and evidence classification
 

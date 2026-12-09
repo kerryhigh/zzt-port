@@ -2187,9 +2187,10 @@
         "E2-03-AC001"
       ],
       "source_inventory_rows": [
-        "E2-03-ROUTINE-GAME-BOARDENTER"
+        "E2-03-ROUTINE-GAME-BOARDENTER",
+        "E2-03-ROUTINE-GAME-DISPLAYMESSAGE"
       ],
-      "routine": "GAME.PAS BoardEnter dark-room hint, one-time flag, message stat, and repeat entry",
+      "routine": "GAME.PAS BoardEnter / DisplayMessage dark-room hint, one-time flag, message stat, and repeat entry",
       "evidence_class": "D+DP+P+S",
       "result": "passed_current_source_board_enter_light_first_dark_and_repeated_dark_routes",
       "acceptance_case_status": "partial",
@@ -2273,7 +2274,7 @@
         "current_integrated_replay_rerun": false,
         "new_integrated_fixture_credit": 0
       },
-      "detail": "D: one compile session and two fresh direct Pascal run sessions; the two 317-byte BOARDIN.OUT captures are byte-identical. DP: current production matches 3/3 light/first-dark/repeated-dark routes, 28/28 captured fields, and 82/82 message bytes. P: the complete runtime compatibility suite passed 1/1 with exit 0. S: BoardEnter maps to shared zoo_board_enter; presentation is stubbed. No acceptance case, integrated fixture, E2-11 clean-suite, or blocker closure credit.",
+      "detail": "D: one compile session and two fresh direct Pascal run sessions; the two 317-byte BOARDIN.OUT captures are byte-identical. DP: current production matches 3/3 light/first-dark/repeated-dark routes, 28/28 captured fields, and 82/82 message bytes. P: the complete runtime compatibility suite passed 1/1 with exit 0. S: BoardEnter maps to shared zoo_board_enter, and the nested nonempty DisplayMessage creation path maps to zoo_display_message/zoo_display_message_bytes; presentation is stubbed. The DisplayMessage replacement, empty-message, and expiry routes remain open. No acceptance case, integrated fixture, E2-11 clean-suite, or blocker closure credit.",
       "new_acceptance_cases": 0,
       "new_unique_routes": 0,
       "acceptance_closure_credit": false,
@@ -2284,7 +2285,11 @@
       "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-board-enter-dark-hint-differential.json",
       "differential_comparisons_passed": 1,
       "comparison_routes_matched": 3,
-      "comparison_routes_total": 3
+      "comparison_routes_total": 3,
+      "nested_production_routines": [
+        "zoo_game.c::zoo_display_message",
+        "zoo_game.c::zoo_display_message_bytes"
+      ]
     }
   ]
 }
