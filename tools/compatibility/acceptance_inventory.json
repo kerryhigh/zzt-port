@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-15",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-16",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -11229,12 +11229,47 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:59",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:691"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_load",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_world_read",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BUNML.PAS",
+          "tools/pascal-compat/BUNMA.PAS",
+          "tools/pascal-compat/compare-bind-world-unload-multi.js",
+          "tools/pascal-compat/compare-bind-world-unload-inactive.js",
+          "tools/pascal-compat/compare-integrated-gameplay.js",
+          "tools/pascal-compat/verify.ps1::BindWorldUnloadMultiOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+              "bytes": 186,
+              "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+              "git_blob_sha": "af407ed9083bccfe78867523de2c85b6c6f0b101",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+              "bytes": 117,
+              "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+              "git_blob_sha": "c9347e7c29fa73801dffc07e36e5a689a5fbb25b",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "function_body_sha256": "02e62de557653fb1339dc7dd0cbb526e3b0be8822d1d98249dbe30c278f57946",
+          "partial_scope_note": "Current-source controlled WorldLoad routes matched 111/111 fields across two board layouts. DOS file selection/progress/high-score handling, malformed-input boundaries, every caller, and general serialization remain partial."
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source controlled WorldLoad routes matched 111/111 fields across two board layouts. DOS file selection/progress/high-score handling, malformed-input boundaries, every caller, and general serialization remain partial.",
+        "scope_status": "shared_engine_mapping_verified_partial; see linked evidence for route limits",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-WORLDSAVE",
@@ -11245,12 +11280,38 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:60",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:763"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_save",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_world_write",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_open"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/EDSAVE.PAS",
+          "tools/pascal-compat/verify.ps1::EditorSaveChangedOnly",
+          "tools/compatibility/evidence/2026-12-03-e2-09-editor-save-gate-worldsave.md",
+          "tools/compatibility/evidence/2026-12-04-e2-03-in-game-sav-save-route.md",
+          "tools/serializer-compat/verify.ps1"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/pascal-compat/oracle-outputs/EDSAVESAV.ZZT",
+              "bytes": 835,
+              "sha256": "2cb6b1bcb4d2b7a94d0221c6f76b5009f0d752a92ecc682c777a15d9098f7d8f",
+              "git_blob_sha": "4f6a3d60637aba16b2a4b4e904cefb647b6f57ca",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "function_body_sha256": "4b0882fa2bb2a5af9babe9ba4c8405e907e0df6dc871a56478b8e8632351cd34",
+          "partial_scope_note": "Mapped using existing direct EditorLoop WorldSave execution; the full 835-byte .ZZT output matched shared LibZoo. WorldSave was not rerun in this checkpoint. Other save boundaries, caller paths, and failures remain open."
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Mapped using existing direct EditorLoop WorldSave execution; the full 835-byte .ZZT output matched shared LibZoo. WorldSave was not rerun in this checkpoint. Other save boundaries, caller paths, and failures remain open.",
+        "scope_status": "shared_engine_mapping_verified_partial; see linked evidence for route limits",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-ROUTINE-GAME-WORLDUNLOAD",
@@ -11261,12 +11322,47 @@
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:58",
           "third_party/reconstruction-of-zzt/SRC/GAME.PAS:682"
         ],
-        "production_implementation": [],
-        "test_fixture": [],
-        "oracle_output": null,
-        "evidence_class": null,
-        "verification_result": "unclassified",
-        "scope_status": "requires_shared_mapping_or_adapter_exclusion"
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_world_close",
+          "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_board_close"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BUNML.PAS",
+          "tools/pascal-compat/BUNMA.PAS",
+          "tools/pascal-compat/compare-bind-world-unload-multi.js",
+          "tools/pascal-compat/compare-bind-world-unload-inactive.js",
+          "tools/pascal-compat/verify.ps1::BindWorldUnloadMultiOnly",
+          "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.md",
+          "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.md",
+          "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md"
+        ],
+        "oracle_output": {
+          "files": [
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+              "bytes": 186,
+              "sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+              "git_blob_sha": "af407ed9083bccfe78867523de2c85b6c6f0b101",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            },
+            {
+              "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+              "bytes": 117,
+              "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+              "git_blob_sha": "c9347e7c29fa73801dffc07e36e5a689a5fbb25b",
+              "fresh_sessions": 2,
+              "byte_identical": true
+            }
+          ],
+          "function_body_sha256": "f11206d1ef5f85c332d5bc3fc6fc23499a8748f9e8b9c8c24bac4b13dde0a6c3",
+          "partial_scope_note": "Current-source active and inactive WorldUnload histories matched 69/69 and 42/42 fields, with four fresh Pascal captures, zero unexplained differences, and the runtime suite passing. Other allocator histories and freed-memory contents remain open."
+        },
+        "evidence_class": "D+DP+P+S",
+        "verification_result": "Current-source active and inactive WorldUnload histories matched 69/69 and 42/42 fields, with four fresh Pascal captures, zero unexplained differences, and the runtime suite passing. Other allocator histories and freed-memory contents remain open.",
+        "scope_status": "shared_engine_mapping_verified_partial; see linked evidence for route limits",
+        "mapping_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-04-ROUTINE-ELEMENTS-DRAWPLAYERSURROUNDINGS",
@@ -63269,5 +63365,22 @@
     ],
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.md",
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-direction-helper-current-recheck.json"
+  },
+  "source_inventory_mapping_correction_10": {
+    "revision": "engine-2.0-initial-freeze-correction-16",
+    "previous_revision": "engine-2.0-initial-freeze-correction-15",
+    "date": "2026-12-09",
+    "reason": "Map WorldLoad, WorldSave, and WorldUnload source routine rows to shared LibZoo world I/O paths. WorldLoad/WorldUnload were rechecked against current production with the existing two-board active/inactive alias probes; WorldSave reuses its existing 835-byte direct differential because the production function-body hash is unchanged. No acceptance case or ID changed; the frozen count remains 58.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-WORLDLOAD",
+      "E2-03-ROUTINE-GAME-WORLDSAVE",
+      "E2-03-ROUTINE-GAME-WORLDUNLOAD"
+    ],
+    "current_source_direct_pascal_sessions": 4,
+    "current_source_direct_differential_comparisons": 2,
+    "current_source_fields_matched": "111/111",
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.json"
   }
 }

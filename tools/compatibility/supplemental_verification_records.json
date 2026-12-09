@@ -1483,6 +1483,124 @@
       "summary": "Current-source direct Pascal/production Shark callback recheck passed 4/4 cases and 124/124 fields; this repeats existing routes and adds no acceptance or blocker closure.",
       "detail": "D 1/1 direct Pascal session; DP 1/1 comparison; nested helper routes: CalcDirectionRnd case 1; CalcDirectionSeek cases 2, 3, and 4; P runtime suite 1/1 exit 0; S maps the source helper to shared LibZoo; zero unexplained mismatches. Standalone helper matrix and broader callback coverage remain open.",
       "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-09-e2-03-world-lifecycle-routine-mappings",
+      "date": "2026-12-09",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "related_acceptance_cases": [
+        "E2-03-AC001",
+        "E2-03-AC004",
+        "E2-06-AC001",
+        "E2-06-AC002",
+        "E2-06-AC003",
+        "E2-06-AC004",
+        "E2-09-AC001",
+        "E2-09-AC002",
+        "E2-09-AC005"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-WORLDLOAD",
+        "E2-03-ROUTINE-GAME-WORLDSAVE",
+        "E2-03-ROUTINE-GAME-WORLDUNLOAD"
+      ],
+      "routine": "GAME.PAS WorldLoad, WorldSave, and WorldUnload shared API mapping",
+      "evidence_class": "D+DP+P+S",
+      "result": "passed_current_source_world_load_unload_recheck_and_mapped_existing_world_save_evidence; all three routine rows remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "6960e1005cbd14b49f8a98b1e46631eab4dcec5a",
+      "source_tree_sha": "cd2fbc6e01de7d66b6a0c0023b85c3bdda1a7a41",
+      "source_parent": "240ec16b45f75488bc2012864372069acc290f97",
+      "published_source_commit": "0485319e33ef0a95f653f817e78a419d88c6431b",
+      "published_tree_sha": "cd2fbc6e01de7d66b6a0c0023b85c3bdda1a7a41",
+      "published_parent": "2a01cd3bb1f65f5d2c0ff10a265b46b645726e43",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": "The connected GitHub integration verified the matching published tree and sampled report, inventory, and oracle blobs.",
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "direct_pascal_output_file": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out",
+      "direct_pascal_output_bytes": 186,
+      "direct_pascal_output_sha256": "66759ebf1d8d8afc2e49e627105645d9a27c6d4b1aa0e6031ab40155306d5e75",
+      "direct_pascal_output_git_blob_sha": "af407ed9083bccfe78867523de2c85b6c6f0b101",
+      "additional_direct_pascal_outputs": [
+        {
+          "path": "tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-inactive.out",
+          "bytes": 117,
+          "sha256": "773222f6fc0f141b3619917db843fa53a23ab5b793d21b3c695787e7ed4726e4",
+          "git_blob_sha": "c9347e7c29fa73801dffc07e36e5a689a5fbb25b",
+          "fresh_sessions": 2,
+          "byte_identical": true
+        }
+      ],
+      "direct_pascal_output_repeated_identically": true,
+      "oracle_output_line_endings_normalized": false,
+      "oracle_interventions": [
+        "BUNML.PAS and BUNMA.PAS use controlled board/stat/script setup, RandSeed := 0, quiet VideoWriteText, and output capture.",
+        "The reconstructed Pascal WorldLoad and WorldUnload gameplay routines were not replaced or patched.",
+        "Production consumes the Pascal-generated .ZZT fixture; aliases compare by logical identity, not numeric host pointer.",
+        "WorldSave D/DP evidence is reused from the existing EditorLoop save-gate test; no save probe was rerun."
+      ],
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 111,
+      "fields_total": 111,
+      "metrics_are_per_run": true,
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 288917,
+        "sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0",
+        "runtime_harness_source": "tools/runtime-compat/oop_movement.c",
+        "runtime_harness_sha256": "c5d157d4cd2f22a80598bc4186214d1db31140c60014f4f4098d5abbf493a8a7"
+      },
+      "source_hashes": [
+        {
+          "path": "third_party/reconstruction-of-zzt/SRC/GAME.PAS",
+          "sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596"
+        },
+        {
+          "path": "third_party/libzoo/src/libzoo/zoo_game_io.c",
+          "sha256": "78d059e98a03ab98eb56509537d871a1aa8e534723603500fbaeb9f0e9680644"
+        },
+        {
+          "path": "tools/pascal-compat/BUNML.PAS",
+          "sha256": "7aa37b8d3e6ba0ecac2b40fc5ee71b0a648eb3b1494e807e2f1d48d024def474"
+        },
+        {
+          "path": "tools/pascal-compat/BUNMA.PAS",
+          "sha256": "5383366a094cd6ec53088f77d1f8c7ca5570ecdfd52e52699595cfdc7b78fdfb"
+        },
+        {
+          "path": "tools/pascal-compat/verify.ps1",
+          "sha256": "d5296a1b9ac857d86aa23bf676cd5b3e8802f1877f01699de5ba1088fa55077c"
+        }
+      ],
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "release_blocker_closed": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-16",
+      "inventory_case_count": 58,
+      "new_acceptance_cases": [],
+      "unique_route_coverage_added": false,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "acceptance_closure_credit": false,
+      "blocker_closure_credit": false,
+      "toolchain": {
+        "turbo_pascal": "Borland Turbo Pascal 5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x": "2022.09.0",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "android_ndk_wasm_harness": "NDK 27.2.12479018; Android NDK Clang targeting wasm32-unknown-unknown (tools/runtime-compat/verify.ps1)"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-lifecycle-routine-mappings.md",
+      "summary": "Two fresh direct-Pascal captures each for active-board and inactive-board WorldUnload/WorldLoad histories repeated their pinned bytes. Current production matched 69/69 and 42/42 fields; runtime suite passed. Existing WorldSave full-file comparison was mapped without rerunning it.",
+      "detail": "This updates the frozen source routine map only. No acceptance IDs or denominator changed; WorldLoad, WorldSave, WorldUnload and E2-03 remain partial."
     }
   ]
 }

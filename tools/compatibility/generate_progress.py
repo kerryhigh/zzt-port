@@ -151,7 +151,7 @@ def main() -> None:
             )
         if item.get("format") == ".SAV" and "prefix_bytes_verified" in comparison:
             capture = item.get("pascal_capture", {})
-            published_revision = item.get("published_revision")
+            published_revision = item.get("published_revision", item.get("published_source_commit"))
             published = (
                 f" Probe code is published in [`{published_revision}`](https://github.com/kerryhigh/zzt-port/commit/{published_revision})."
                 if published_revision
@@ -1720,8 +1720,8 @@ def main() -> None:
             )
             toolchain_summary = (
                 f"TP {toolchain.get('turbo_pascal', 'not recorded')}; "
-                f"DOSBox-X {toolchain.get('dosbox_x_file_version', 'not recorded')}; "
-                f"NDK/Clang {toolchain.get('android_ndk', 'not recorded')}; "
+                f"DOSBox-X {toolchain.get('dosbox_x_file_version', toolchain.get('dosbox_x', 'not recorded'))}; "
+                f"NDK/Clang {toolchain.get('android_ndk', toolchain.get('android_ndk_wasm_harness', 'not recorded'))}; "
                 f"Node {toolchain.get('node', 'not recorded')}; "
                 f"Python {toolchain.get('python', 'not recorded')}"
             )
