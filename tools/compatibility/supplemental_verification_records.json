@@ -4709,6 +4709,7 @@
       "direct_pascal_capture_bytes": 1896,
       "direct_pascal_capture_sha256": "C7A94622EC84EBCA92914038B57B318DCDBCF6B8A37E1389814780D0C9DD5C66",
       "direct_differential_comparisons": 1,
+      "differential_comparisons_passed": 1,
       "direct_differential_comparisons_passed": 1,
       "cases_matched": 9,
       "cases_total": 9,
