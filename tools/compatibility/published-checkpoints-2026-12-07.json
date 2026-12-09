@@ -470,6 +470,24 @@
       "remote_parent": "9bb866848c2cba2369024ed6d4d1d859dfe761b6",
       "subject": "docs(E2-01): refresh shared editor API evidence map",
       "verification": "Connected @GitHub integration verified the exact local tree and mapped parent, advanced main without force, and read back the commit, checklist, inventory, and evidence file."
+    },
+    {
+      "local": "360186fb138cfae18760b628e37bb2bb20e98cc9",
+      "remote": "b01aff143706ad8acca3ed6b4be05239f2b0a18a",
+      "tree": "9278954830e345e36ca65ac841a6262491e37964",
+      "local_parent": "000109177e7273a6532dbaf3f8b2e2a5a2a53c36",
+      "remote_parent": "86bfa6735018070da1fa167af5f3f597ec408b56",
+      "subject": "docs(github): map E2-01 editor evidence checkpoint",
+      "verification": "Connected GitHub integration verified the exact tree and mapped parent, advanced main without force, and read back the mapping ledger."
+    },
+    {
+      "local": "2c2f34f9b34465bac6cdef69adc8d155834e63bb",
+      "remote": "f1c0c961e9a2cc4975c7b6a4aad15f4ede3ff677",
+      "tree": "6b64f8cc1072878a8fa528b336e130997aac6a90",
+      "local_parent": "360186fb138cfae18760b628e37bb2bb20e98cc9",
+      "remote_parent": "b01aff143706ad8acca3ed6b4be05239f2b0a18a",
+      "subject": "test(E2-02): verify ZZT file prefixes 15360-15871",
+      "verification": "Connected GitHub integration verified exact changed blob SHAs, tree and mapped parent; main advanced without force, and evidence, progress, checklist, and manifest readbacks included the shard."
     }
   ]
 }
