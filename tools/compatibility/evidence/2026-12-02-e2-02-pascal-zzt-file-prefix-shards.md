@@ -132,6 +132,10 @@ The thirtieth consecutive 512 prefixes matched in two fresh DOSBox-X captures: *
 
 The thirty-first consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **7,995,136** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. The generated fixture-hash list is `2c424c40abc5df2154a0f9bcf857b4ffa2f144b242cbee8d94ac9a83f13d68d4`. Production WebAssembly harness SHA-256: `6C3B084CC76E9EA0683D2852F7DEE50992BC52C57A636F76B3E5EFFDAAAB13DF`; source and harness revision: `360186fb138cfae18760b628e37bb2bb20e98cc9`. This remains supplemental D/DP evidence with no acceptance-case, blocker, clean-suite, or integrated-replay credit.
 
+## Shard 32: prefixes 15872-16383
+
+The thirty-second consecutive 512 prefixes matched in two fresh DOSBox-X captures: **512/512** prefixes and **1,733,120/1,733,120** comparable state fields, covering **8,257,280** input-prefix bytes. The captures were byte-identical (SHA-256 `80dcce0bf085f8cd80d056cdbe3a5cc692791b2b99e430c14fc8b6a7d74d40db`), with zero unexplained differences across **66** successful sessions. The generated fixture-hash list is `262a511a2c830fd77d9e42dcce0ecbb572f7023100613215b65fe29354cf8304`. Production WebAssembly harness SHA-256: `6C3B084CC76E9EA0683D2852F7DEE50992BC52C57A636F76B3E5EFFDAAAB13DF`; source and harness revision: `354e605a7cb7d983ae50d4cd6d5081ffe191f0fa`. This remains supplemental D/DP evidence with no acceptance-case, blocker, clean-suite, or integrated-replay credit.
+
 ## Oracle and environment controls
 
 The only oracle source intervention was the existing staged `GAME.PAS` DisplayIOError acknowledgement hook, which lets unattended malformed-file probes return. `WorldLoad`, `WorldUnload`, `BlockRead`, and serialization semantics were compiled from the untouched reconstructed source. The probe seeded the eight `Board.Stats[0]` fields left uninitialized by `BoardCreate` to match the production harness's controlled allocation. Numeric pointers and out-of-record allocator contents are not compared.
@@ -144,10 +148,11 @@ Turbo Pascal 5.5 compiler SHA-256: `3155758683fc993653ad7076a0fa2b7d269d8838f472
 .\tools\pascal-compat\verify-sav-body-boundaries.ps1 -Format ZZT -EveryFilePrefix -FirstPrefix 0 -LastPrefix 511
 .\tools\pascal-compat\verify-sav-body-boundaries.ps1 -Format ZZT -EveryFilePrefix -FirstPrefix 512 -LastPrefix 1023
 .\tools\pascal-compat\verify-sav-body-boundaries.ps1 -Format ZZT -EveryFilePrefix -FirstPrefix 15360 -LastPrefix 15871
+.\tools\pascal-compat\verify-sav-body-boundaries.ps1 -Format ZZT -EveryFilePrefix -FirstPrefix 15872 -LastPrefix 16383
 python tools\compatibility\record_zzt_file_prefix_shard.py <summary.json>
 python tools\compatibility\generate_progress.py
 ```
 
 ## Remaining work
 
-The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first thirty-one shards verify **15,872/26,465**; **10,593** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
+The fixture has **26,465** strict file prefixes, from byte length 0 through 26,464. The first thirty-two shards verify **16,384/26,465**; **10,081** remain. The full E2-02 requirement still includes the frozen four-format serialized-field and malformed/error-boundary coverage. These supplemental results do not close E2-02.
