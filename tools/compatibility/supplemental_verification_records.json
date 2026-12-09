@@ -2741,6 +2741,79 @@
       ],
       "oracle_interventions": "Direct Pascal setup controls the world/board/stat scripts and GetMem allocation order, uses a quiet VideoWriteText callback, and executes original OopExecute/AddStat. Production comparisons use logical alias predicates, not pointer values. No clock, RNG, or hardware output is compared.",
       "differential_comparisons_passed": 1
+    },
+    {
+      "id": "2026-12-09-e2-06-bind-selector-current-source",
+      "date": "2026-12-09",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC003",
+      "related_acceptance_cases": [
+        "E2-06-AC001",
+        "E2-06-AC002",
+        "E2-06-AC003",
+        "E2-06-AC004"
+      ],
+      "source_inventory_rows": [
+        "E2-05-ROUTINE-OOP-OOPEXECUTE"
+      ],
+      "routine": "Five #BIND selector routes with current alias behavior",
+      "evidence_class": "D+DP+P",
+      "result": "passed_current_source_five_selector_matrix; E2-06 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "1e3951b9bdcf95222d0dfaf1bf0d9c345dea7a79",
+      "source_tree_sha": "742a4391b3ea9a89627740b23be0d76a038f5910",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "probe_compile_sessions": 2,
+      "direct_pascal_outputs_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 1250,
+      "direct_pascal_raw_output_sha256": "9a49f4f65192761980b647c0cdbe0227c29befab8ae8a95101bd978dba7958e4",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-06-bind-selector-current-source.out (raw direct output is CRLF; Git stores canonical LF text)",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "cases_matched": 10,
+      "cases_total": 10,
+      "fields_matched": 1110,
+      "fields_total": 1110,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-06-bind-selector-current-source.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Current-source E2-06 #BIND selector matrix: two fresh Pascal captures repeated byte-identically; two production differential invocations passed, covering five cases each and 1,110/1,110 fields overall, including logical aliases and 96 visible script bytes. The runtime suite passed. No acceptance case or blocker is closed.",
+      "detail": "The five existing selector routes cover OTHERS, ALL, named, and missing targets. Each case compares 111 fields across state/cycles, DataLen/DataPos, alias predicates, and visible script bytes. Numeric pointers are not compared.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_label.wasm (ignored generated artifact)",
+        "bytes": 100055,
+        "sha256": "503778B38126143D5F432ACB74F0B3B196A5786FA787EB7CFA6AA5750CFBA256"
+      },
+      "source_hashes": {
+        "pascal_reference_game_pas_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_reference_oop_pas_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "pascal_probe_sha256": "CB38CCD6B5B372ED44DD7E7826E50DEB5E12BAAAE8F9EEFA88FD06D3AF313993",
+        "production_oop_source_sha256": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "production_comparator_sha256": "EE3EDB33223B9EF64B03555429D32DC87BDF09E4F92B1FE7F2C82CDFDC460AAD"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindSelectorAliasOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0)"
+      ],
+      "oracle_interventions": "Direct Pascal setup controls WorldCreate/BoardCreate, selector scenario state, and quiet VideoWriteText, then executes original OopExecute. The production comparator executes each existing selector harness on a fresh instance and compares logical alias predicates, not pointer addresses. No clock, RNG, or hardware output is compared.",
+      "differential_comparisons_passed": 2
     }
   ]
 }
