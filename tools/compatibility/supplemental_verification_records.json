@@ -986,6 +986,64 @@
       "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-save-continuation-accepted-exit.json",
       "summary": "Supplemental E2-03 typed-key save continuation accepted exit: two fresh direct Pascal sessions repeat the pinned output; one production replay matches 3/3 routes and 51/51 selected fields including accepted GamePlayExitRequested=1; 9/9 full snapshots and 30672/30672 comparable fields match; runtime and serializer suites pass once. AC001 and AC004 remain partial; no acceptance, E2-10, clean-suite, or blocker-closure credit.",
       "detail": "D 2/2 direct Pascal sessions repeat the pinned output; DP 3/3 routes and 51/51 selected fields match, including accepted GamePlayExitRequested=1; the same run passes 9/9 full snapshots and 30672/30672 comparable state fields; P runtime and serializer 1/1. Physical Q-to-prompt handoff, input-poll counts, and the route-specific title return remain unverified."
+    },
+    {
+      "id": "2026-12-09-e2-04-transporter-draw-stepx-branch",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "related_acceptance_cases": [
+        "E2-04-AC001",
+        "E2-04-AC005"
+      ],
+      "routine": "ElementTransporterDraw StepX=0 branch",
+      "evidence_class": "D+DP+S",
+      "result": "passed_supplemental_direct_Pascal_production_branch_differential; AC001 and AC005 remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "f03cf332a26ad23f17d4e938b6e7067345267b34",
+      "source_tree_sha": "90d64c22047bcf5fcd3cc2241398ae819d1e04d4",
+      "source_parent": "49d4a26fca0a735861d042209641d1f4aa84ff34",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_file": "tools/pascal-compat/oracle-outputs/DRAWPRB.OUT",
+      "direct_pascal_output_bytes": 3494,
+      "direct_pascal_output_sha256": "f0fdba2171cd680daee04e4c60a89f9a384be45e39a3cf2e62886a55a1f17848",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 16,
+      "cases_total": 16,
+      "fields_matched": 16,
+      "fields_total": 16,
+      "true_branch_cases": 8,
+      "false_branch_cases": 8,
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm",
+        "bytes": 287524,
+        "sha256": "dbd94bd1983f8c0f27b665346fd3c9aadf00c6218fc2f0a7d798712bf1324e49"
+      },
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "release_blocker_closed": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-11",
+      "inventory_case_count": 58,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "acceptance_closure_credit": 0,
+      "blocker_closure_credit": 0,
+      "toolchain": {
+        "turbo_pascal": "5.5",
+        "dosbox_x_file_version": "2026.10.01",
+        "android_ndk": "27.2.12479018",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-transporter-draw-stepx-branch.md",
+      "summary": "Supplemental E2-04 direct Pascal/production verification classifies both outcomes of ElementTransporterDraw's StepX=0 branch; 16/16 direction/phase glyph values match across eight true and eight false routes. The frozen inventory stays at 58 cases; AC001/AC005 remain partial, with no integrated, clean-suite, or blocker-closure credit.",
+      "detail": "D 1/1 direct Pascal probe session; DP 1/1 comparator invocation and 16/16 glyph values matched; S maps StepX from explicit fixture setup, without predicate instrumentation; P runtime compatibility suite passed twice; zero unexplained mismatches."
     }
   ]
 }
