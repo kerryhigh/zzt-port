@@ -2814,6 +2814,85 @@
       ],
       "oracle_interventions": "Direct Pascal setup controls WorldCreate/BoardCreate, selector scenario state, and quiet VideoWriteText, then executes original OopExecute. The production comparator executes each existing selector harness on a fresh instance and compares logical alias predicates, not pointer addresses. No clock, RNG, or hardware output is compared.",
       "differential_comparisons_passed": 2
+    },
+    {
+      "id": "2026-12-09-e2-06-bind-world-unload-multi-current-source",
+      "date": "2026-12-09",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC001",
+      "related_acceptance_cases": [
+        "E2-06-AC001",
+        "E2-06-AC002",
+        "E2-06-AC003",
+        "E2-06-AC004"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-WORLDLOAD",
+        "E2-03-ROUTINE-GAME-WORLDUNLOAD",
+        "E2-03-ROUTINE-GAME-BOARDCHANGE",
+        "E2-05-ROUTINE-OOP-OOPEXECUTE"
+      ],
+      "routine": "Two-board WorldUnload with active and inactive shared-script aliases",
+      "evidence_class": "D+DP+P",
+      "result": "passed_current_source_active_and_inactive_multi_board_unload; E2-06 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "d4dca834ba2b07f991ae3d49aaab9ccf9e72947b",
+      "source_tree_sha": "48b01c15ce669beb4ab9f6407c3a9f3c9a4eccfc",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 4,
+      "direct_pascal_sessions_passed": 4,
+      "probe_compile_sessions": 2,
+      "direct_pascal_outputs_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 303,
+      "direct_pascal_raw_output_sha256": "925c74ebdd67dbd13b567633851e7f89158e3162f6f2ddb85e9ed55d75425278",
+      "oracle_capture": "Existing pinned captures tools/compatibility/evidence/2026-12-02-e2-06-bind-world-unload-multi.out and 2026-12-02-e2-06-bind-world-unload-inactive.out; current raw outputs match each byte-for-byte",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 111,
+      "fields_total": 111,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-06-bind-world-unload-multi-current-source.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Current-source E2-06 two-board WorldUnload refresh: four fresh direct Pascal sessions repeated both captures and fixtures; the active-board alias route matched 69 fields, the inactive-board route 42 fields, and the runtime suite passed. The captures and Pascal-generated worlds match existing pinned artifacts. No acceptance case, integrated fixture, clean-suite, or blocker is closed.",
+      "detail": "One route establishes a live #BIND alias on board 1 before WorldLoad invokes WorldUnload; the other preserves an alias in inactive board 0 while board 1 remains active. Both reopen board records through BoardChange and compare logical aliases/state without numeric pointers.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 288917,
+        "sha256": "9E11CCDF1B7FA82F34ADD8C41B4F79EC155190804E4F7BBF5073F42A2D8804C0"
+      },
+      "source_hashes": {
+        "pascal_reference_game_pas_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_probe_active_sha256": "7AA37B8D3E6BA0ECAC2B40FC5EE71B0A648EB3B1494E807E2F1D48D024DEF474",
+        "pascal_probe_inactive_sha256": "5383366A094CD6EC53088F77D1F8C7CA5570ECDFD52E52699595CFDC7B78FDFB",
+        "production_zoo_c_sha256": "F0C9386219231DC27ED08A5769D3CED44F9CF8B9FE1E3C235E930C5A9EC55442",
+        "production_game_source_sha256": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+        "production_oop_source_sha256": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "production_comparator_active_sha256": "10E1A8EC939ED5083ECC1F77E001F0690E5F605891E8E0E724ECFD70003344A9",
+        "production_comparator_inactive_sha256": "84077EC178D611C22B307CBF6B59047037E4D3B5345A909F2005F0E8EBF58027"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindWorldUnloadMultiOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0)"
+      ],
+      "oracle_interventions": "Direct probes control world/board/stat setup, RandSeed, and VideoWriteText only; original OopExecute, BoardClose, WorldLoad/WorldUnload, and BoardChange run unchanged. Current direct outputs and source-generated .ZZT fixtures repeat byte-for-byte across fresh sessions. Production compares logical alias relations and state, not numeric pointer addresses. No clock or hardware output is compared.",
+      "differential_comparisons_passed": 2
     }
   ]
 }
