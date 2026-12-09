@@ -26895,6 +26895,106 @@
         "direct_pascal_probe": "tools/pascal-compat/OOPFLOW.PAS",
         "oracle_intervention": "Deterministic fixture setup, IoTmpBuf initialization, and VideoWriteText display suppression only. OOP.PAS gameplay semantics, clock, RNG, allocator, and hardware output were left untouched.",
         "acceptance_case_closure_credit": 0
+      },
+      {
+        "id": "2026-12-08-e2-05-oop-flow-termination-same-line",
+        "date": "2026-12-08",
+        "blocker": "E2-05",
+        "acceptance_case": "E2-05-AC002",
+        "related_acceptance_cases": [
+          "E2-05-AC002",
+          "E2-05-BR-OOP-0779"
+        ],
+        "routine": "OopExecute same-line suffix handling after #END, #ENDGAME, and #IDLE",
+        "source_revision": "b943421d54972a229d94b047f593b0e51f3adc94",
+        "source_tree_sha": "1bb1136790e566514f2804e6326a227619ab4b81",
+        "production_engine_revision": "e5d2fe7301828a360e467e20ffd88b6c759db5f5",
+        "worktree_changes_included_in_checkpoint": true,
+        "published_source_commit": "db84a5348506160286f0b1856f89fd0de901ff9f",
+        "published_source_tree_sha": "1bb1136790e566514f2804e6326a227619ab4b81",
+        "published_revision": "db84a5348506160286f0b1856f89fd0de901ff9f",
+        "published_parent": "ab8cdf824193fbaa5be7240b61399a90a55686c3",
+        "evidence_class": "D+DP+P",
+        "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+        "acceptance_case_status": "partial",
+        "cases_matched": 24,
+        "cases_total": 24,
+        "fields_matched": 648,
+        "fields_total": 648,
+        "fields_matched_per_run": 648,
+        "fields_total_per_run": 648,
+        "fields_matched_across_runs": 1296,
+        "fields_total_across_runs": 1296,
+        "direct_pascal_sessions": 2,
+        "direct_pascal_sessions_passed": 2,
+        "direct_pascal_output_repeated_identically": true,
+        "direct_pascal_raw_output_bytes": 1619,
+        "direct_pascal_raw_output_sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
+        "direct_differential_comparisons": 2,
+        "direct_differential_comparisons_passed": 2,
+        "differential_comparisons_passed": 2,
+        "runtime_suite_runs": 2,
+        "runtime_suite_runs_passed": 2,
+        "runtime_suite_exit_code": 0,
+        "runtime_suite_rerun_for_this_record": true,
+        "unexplained_mismatches": 0,
+        "oracle_output_file": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.out",
+        "oracle_output_bytes": 1619,
+        "oracle_output_sha256": "34DF6D8623B84D81C8900C8CCB936FCDA9394010325D54659370D149E43F215B",
+        "production_capture": "build/runtime-compatibility/oop_label.wasm",
+        "production_wasm_bytes": 96279,
+        "production_wasm_sha256": "328657E4441709AACDE8CC8855297BCCAB67A1BD01847555652201A6AAC9F0EB",
+        "termination_suffix_results": {
+          "#END #GIVE SCORE 11": {
+            "cycle_after": 3,
+            "data_pos_after": -1,
+            "health_after": 10,
+            "score_after": 0
+          },
+          "#ENDGAME #GIVE SCORE 12": {
+            "cycle_after": 3,
+            "data_pos_after": -1,
+            "health_after": 0,
+            "score_after": 0
+          },
+          "#IDLE #GIVE SCORE 13": {
+            "cycle_after": 3,
+            "data_pos_after": 21,
+            "health_after": 10,
+            "score_after": 0
+          }
+        },
+        "acceptance_inventory_case_count": 58,
+        "acceptance_inventory_changes": "No acceptance IDs added or closed; existing E2-05-BR-OOP-0779 now records same-line END/ENDGAME/IDLE suffix evidence.",
+        "blocker_closure_credit": 0,
+        "integrated_fixture_credit": 0,
+        "clean_suite_credit": false,
+        "publication_status": "Connected GitHub integration verified all changed blob SHAs, exact local tree, mapped parent, non-force main update, public commit, and raw Pascal output.",
+        "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md",
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
+        "toolchain": {
+          "turbo_pascal": "Borland Turbo Pascal 5.5",
+          "turbo_pascal_tpc_sha256": "3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+          "dosbox_x_file_version": "2022.09.0",
+          "dosbox_x_sha256": "B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+          "node": "v22.19.0",
+          "python": "3.13.7"
+        },
+        "source_hashes": {
+          "third_party/reconstruction-of-zzt/SRC/OOP.PAS": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+          "third_party/libzoo/src/libzoo/zoo_oop.c": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+          "tools/pascal-compat/OOPFLOW.PAS": "67B04A871805CD7F191D7CBA93BCF57F3280A677F207191D348627D742869BEC",
+          "tools/runtime-compat/oop_label.c": "3D44C85594078E7FFEC929538C494330C79929277E5EA3C6F5CE8B4C0609EDDD",
+          "tools/pascal-compat/compare-oop-flow.js": "7ECDBA6647F3806B8997F5E78F538C2B82D5BCD3862DEBAF6C289E5F1A0E8E77",
+          "tools/pascal-compat/verify.ps1": "695EE41AC5359044E08592DDEEEDDA2B3183D1577DEF7E820F299F89158A2479"
+        },
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_oop_execute"
+        ],
+        "production_comparator": "tools/pascal-compat/compare-oop-flow.js",
+        "direct_pascal_probe": "tools/pascal-compat/OOPFLOW.PAS",
+        "oracle_intervention": "Deterministic fixture setup, IoTmpBuf initialization, and VideoWriteText display suppression only. OOP.PAS gameplay semantics, clock, RNG, allocator, and hardware output were left untouched.",
+        "acceptance_case_closure_credit": 0
       }
     ],
     "e2_09_editor_set_copy": {
