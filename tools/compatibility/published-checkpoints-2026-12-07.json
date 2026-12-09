@@ -335,6 +335,15 @@
       "remote_parent": "32142c9f6d7f9ececcad7ef0195e93d6e30fc880",
       "subject": "docs(E2-05): restore checklist formatting",
       "verification": "Connected GitHub integration verified the corrected 414-line checklist and progress report on main; exact tree and mapped parent match."
+    },
+    {
+      "local": "b943421d54972a229d94b047f593b0e51f3adc94",
+      "remote": "db84a5348506160286f0b1856f89fd0de901ff9f",
+      "tree": "1bb1136790e566514f2804e6326a227619ab4b81",
+      "local_parent": "a1495cccf4893ce8b451319433df17d045b5ee81",
+      "remote_parent": "ab8cdf824193fbaa5be7240b61399a90a55686c3",
+      "subject": "test(E2-05): verify OOP termination suffix flow",
+      "verification": "Connected GitHub integration verified all changed blob SHAs, exact tree and mapped parent, advanced main without force, fetched the published commit and raw Pascal oracle."
     }
   ]
 }

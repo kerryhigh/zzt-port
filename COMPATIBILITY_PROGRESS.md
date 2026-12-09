@@ -519,10 +519,10 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ### Current development attempt
 
-- Focused E2-05 case `2026-12-08-e2-05-oop-flow-cycle-positive-same-line`: 21/21 selected route; 567/567 fields matched. Direct Pascal sessions: 2/2; differential invocations: 2/2; runtime-suite executions: 2/2; unexplained mismatches: 0.
-- Source `370672b03a6171ffa79808f34898a0ae0a03fc40` (tree `13cd54bf10fa3bb1830a2bd2ac4a5d80f06b3e3c`); published source checkpoint [`79cc6609f1781a174aaeb044a6256ab522e69dde`](https://github.com/kerryhigh/zzt-port/commit/79cc6609f1781a174aaeb044a6256ab522e69dde). This supplemental route does not alter clean-suite totals or close an acceptance case.
-- Toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X 2022.09.0; Android NDK/Clang 27.2.12479018; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in `tools/compatibility/latest_verification.json`.
-- Evidence: [`tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-cycle-positive-same-line.md`](tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-cycle-positive-same-line.md).
+- Focused E2-05 case `2026-12-08-e2-05-oop-flow-termination-same-line`: 24/24 selected route; 648/648 fields matched. Direct Pascal sessions: 2/2; differential invocations: 2/2; runtime-suite executions: 2/2; unexplained mismatches: 0.
+- Source `b943421d54972a229d94b047f593b0e51f3adc94` (tree `1bb1136790e566514f2804e6326a227619ab4b81`); published source checkpoint [`db84a5348506160286f0b1856f89fd0de901ff9f`](https://github.com/kerryhigh/zzt-port/commit/db84a5348506160286f0b1856f89fd0de901ff9f). This supplemental route does not alter clean-suite totals or close an acceptance case.
+- Toolchain: TP Borland Turbo Pascal 5.5; DOSBox-X not recorded; Android NDK/Clang not recorded; Node v22.19.0; Python 3.13.7. Binary hashes and the exact command are in `tools/compatibility/latest_verification.json`.
+- Evidence: [`tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md`](tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md).
 
 ### E2-04 focused callback refresh
 
@@ -624,7 +624,6 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 
 ## Recent progress (latest 8 recorded entries)
 
-- 2026-12-07: E2-02-AC008 preserves controlled nonnil self-pointer identity as an opaque token in BoardOpen and editor import. Two fresh Pascal captures matched; full reused-stage suite passed 187 Pascal sessions, 93 routes / 94 executions, and 10 integrated fixtures. Windows CTest 3/3 and Android build targets 2/2 pass; no device smoke. E2-02 remains partial; E2-11 remains pending. [evidence](tools/compatibility/evidence/2026-12-07-e2-02-self-nonnil-alias.md)
 - 2026-12-08: E2-02-AC009 resolves the directly observed controlled nonnil forward-alias mismatch. Two fresh Pascal captures match BoardOpen and .BRD editor import; the full reused-stage run passed 190 Pascal sessions, 94 routes / 96 executions, and 10 integrated fixtures with zero unexplained mismatches. Windows CTest 3/3 and Android build targets 2/2 pass; device smoke not run. E2-02 and E2-11 remain open. [evidence](tools/compatibility/evidence/2026-12-08-e2-02-forward-nonnil-alias.md)
 - 2026-12-08: Supplemental .ZZT strict-prefix shard 30 (bytes 14848-15359) passed D+DP: 512/512 prefixes, 1,733,120 comparable fields, two repeated Pascal captures, 66 successful DOSBox-X sessions, zero unexplained differences; no acceptance, blocker, clean-suite, or integrated-fixture credit. [evidence](tools/compatibility/evidence/2026-12-02-e2-02-pascal-zzt-file-prefix-shards.md)
 - 2026-12-08: Supplemental E2-05 AC002 bounded self-label #SEND loop passed twice: 13/13 cases, 351/351 fields per run, 2/2 runtime suites; AC002 remains partial. [evidence](tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-instruction-cap.md)
@@ -632,6 +631,7 @@ Total unclassified source inventory entries: **701**; explicitly excluded: **110
 - 2026-12-08: Supplemental E2-05 AC002: zero and negative #CYCLE routes passed D+DP; final committed-source run 1/1, 17/17 snapshots and 459/459 fields, with 3/3 focused runtime suites green overall. The frozen 58-case inventory is unchanged and AC002 remains partial. [evidence](tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-nonpositive-cycle.md)
 - 2026-12-08: Supplemental E2-05 AC002 same-line #CYCLE 0/-5 suffix routes passed D+DP+P: two 19-case captures, 513/513 fields per run, two runtime suites. Direct Pascal shows same-line #GIVE leaves Score at 0; the initial guessed comparator assertion was corrected. No frozen acceptance case or blocker closed. [evidence](tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-nonpositive-cycle-same-line.md)
 - 2026-12-08: Supplemental E2-05 AC002 positive #CYCLE same-line suffix routes passed D+DP+P: two 21-case captures, 567/567 fields per run, two runtime suites. Positive values 5/1 update Cycle; the same-line #GIVE suffix leaves Score at 0. The frozen inventory remains unchanged and AC002 stays partial. [evidence](tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-cycle-positive-same-line.md)
+- 2026-12-08: Supplemental E2-05 AC002: same-line #END/#ENDGAME/#IDLE suffix routes passed D+DP+P. Two 24-case captures match 648/648 fields per run; shared runtime suite passed twice. The 58-case inventory is unchanged and AC002 remains partial. [evidence](tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-termination-same-line.md)
 
 ## Latest E2-04 focused follow-ups
 
