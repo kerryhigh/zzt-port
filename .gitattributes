@@ -114,6 +114,7 @@ tools/compatibility/evidence/2026-12-05-e2-05-oop-entry-push.out -text whitespac
 tools/compatibility/evidence/2026-12-05-e2-05-oop-missing-value.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-05-oop-value-edge.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-nonpositive-cycle.out -text !eol whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-08-e2-05-oop-flow-nonpositive-cycle-same-line.out -text !eol whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable-cells.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.out -text whitespace=cr-at-eol
