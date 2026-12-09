@@ -27226,7 +27226,7 @@
         "blocker_closure_credit": 0,
         "integrated_fixture_credit": 0,
         "clean_suite_credit": false,
-        "publication_status": "The test and pinned Pascal output are published on main at f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; the evidence/checklist/report document this in the pending documentation checkpoint.",
+        "publication_status": "Connected @GitHub integration verified this evidence/checklist/progress checkpoint at remote commit 86ef1af63e2c8ad290873cbe4c6333d88a61b4bf, exact tree 4fbed3fae8fde0562f1bb56a0757e474e7fe2cac and mapped parent f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; main advanced without force and the progress, evidence, frozen branch row, and verification records are readable.",
         "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md",
         "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
         "toolchain": {
@@ -35051,7 +35051,7 @@
       "blocker_closure_credit": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "The test and pinned Pascal output are published on main at f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; the evidence/checklist/report document this in the pending documentation checkpoint.",
+      "publication_status": "Connected @GitHub integration verified this evidence/checklist/progress checkpoint at remote commit 86ef1af63e2c8ad290873cbe4c6333d88a61b4bf, exact tree 4fbed3fae8fde0562f1bb56a0757e474e7fe2cac and mapped parent f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; main advanced without force and the progress, evidence, frozen branch row, and verification records are readable.",
       "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md",
       "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "toolchain": {
@@ -41337,7 +41337,7 @@
       "blocker_closure_credit": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
-      "publication_status": "The test and pinned Pascal output are published on main at f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; the evidence/checklist/report document this in the pending documentation checkpoint.",
+      "publication_status": "Connected @GitHub integration verified this evidence/checklist/progress checkpoint at remote commit 86ef1af63e2c8ad290873cbe4c6333d88a61b4bf, exact tree 4fbed3fae8fde0562f1bb56a0757e474e7fe2cac and mapped parent f7a1e2de7a3eb964bccfb7095ce2fb2b26c4ca30; main advanced without force and the progress, evidence, frozen branch row, and verification records are readable.",
       "evidence": "tools/compatibility/evidence/2026-12-08-e2-05-oop-cycle-value-boundaries.md",
       "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe",
       "toolchain": {
