@@ -1,0 +1,67 @@
+{
+  "schema": "supplemental-verification-records-v1",
+  "records": [
+    {
+      "id": "2026-12-09-e2-05-oop-flow-compound-lock-loop",
+      "date": "2026-12-09",
+      "blocker": "E2-05",
+      "acceptance_case": "E2-05-AC002",
+      "routine": "OopExecute locked #IF/#SEND self-label flow and #END termination",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "650e740bd5b2cad8877bafb54f027b5416fc78b3",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 2030,
+      "direct_pascal_raw_output_sha256": "1DEBB544E56766B5F788FE11507ED996BDF5562117EF00D8792FFF3DCAD5289E",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-05-oop-flow-compound-lock-loop.out",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "cases_matched": 30,
+      "cases_total": 30,
+      "fields_matched": 810,
+      "fields_total": 810,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-05-oop-flow-compound-lock-loop.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-6",
+      "inventory_case_count": 58,
+      "summary": "Supplemental E2-05 AC002 locked self-label flow: 2/2 fresh TP 5.5 captures repeat byte-identically; D+DP compared 30/30 snapshots and 810/810 fields per run; runtime suite passed 2/2. Case 30 covers #LOCK, #IF/#SEND, flag clear, self-loop, and #END termination. No acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure; AC002 remains partial.",
+      "detail": "D 2/2 captures repeat the same 2030-byte output; DP 2/2 comparisons matched 30/30 snapshots and 810/810 state fields per run; P runtime suite 2/2 runs passed. Case 30 ends Cycle=3, DataPos=-1, P2=1, Score=2, and Pascal asserts READY was cleared.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_label.wasm (ignored generated artifact)",
+        "bytes": 100055,
+        "sha256": "503778B38126143D5F432ACB74F0B3B196A5786FA787EB7CFA6AA5750CFBA256"
+      },
+      "source_hashes": {
+        "pascal_reference_oop_pas_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "production_oop_source_sha256": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "frozen_acceptance_inventory_sha256": "F5A3E7DF550A239A6AC730125C7561070C97183C72D889395BFD8C440E30D551"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopFlowOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:\\DOSBox-X\\dosbox-x.exe (run twice; both exit 0)"
+      ],
+      "oracle_interventions": "Direct Pascal fixture setup, deterministic OOP source input, initialized temporary text-buffer state, and no-op VideoWriteText capture hook only; reconstructed OOP.PAS semantics were not modified. Runtime production verification rebuilt the OOP WebAssembly harness. No wall clock, RNG, allocator order, or hardware output was substituted.",
+      "differential_comparisons_passed": 2
+    }
+  ]
+}

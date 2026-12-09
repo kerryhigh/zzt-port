@@ -14,6 +14,7 @@ RUN = ROOT / "tools/compatibility/latest_verification.json"
 SERIALIZATION_MANIFEST = ROOT / "tools/compatibility/serialization_fixture_manifest.json"
 SERIALIZATION_FIELD_AUDIT = ROOT / "tools/compatibility/serialization_field_audit.json"
 INTEGRATED_FIXTURE_MANIFEST = ROOT / "tools/compatibility/integrated_replay_fixture_manifest.json"
+SUPPLEMENTAL_RUNS = ROOT / "tools/compatibility/supplemental_verification_records.json"
 OUT = ROOT / "COMPATIBILITY_PROGRESS.md"
 
 # Later source review clarified that OopReadValue accepts digits only; preserve
@@ -37,6 +38,12 @@ FOCUSED_DIFFERENTIAL_ROUTINE_OVERRIDES = {
 def main() -> None:
     inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
     run = json.loads(RUN.read_text(encoding="utf-8")) if RUN.exists() else {}
+    supplemental_run_manifest = (
+        json.loads(SUPPLEMENTAL_RUNS.read_text(encoding="utf-8"))
+        if SUPPLEMENTAL_RUNS.exists()
+        else {"records": []}
+    )
+    supplemental_runs = supplemental_run_manifest.get("records", [])
     serialization_manifest = (
         json.loads(SERIALIZATION_MANIFEST.read_text(encoding="utf-8"))
         if SERIALIZATION_MANIFEST.exists()
@@ -904,6 +911,10 @@ def main() -> None:
         if str(last_focused_record.get("date", ""))[:10] >= str(latest_focused_run.get("date", ""))[:10]:
             latest_focused_run = last_focused_record
 
+    for supplemental_run in supplemental_runs:
+        if str(supplemental_run.get("date", ""))[:10] >= str(latest_focused_run.get("date", ""))[:10]:
+            latest_focused_run = supplemental_run
+
     latest_focused_date = str(latest_focused_run.get("date", "not recorded"))
     if len(latest_focused_date) > 10 and latest_focused_date[10] == "T":
         latest_focused_date = latest_focused_date[:10]
@@ -932,7 +943,7 @@ def main() -> None:
         f"**Frozen inventory:** revision `{inv['inventory_revision']}` (acceptance scope frozen {inv['frozen_date']}; source-inventory correction {inventory_correction_date or 'none'}; location correction {location_correction_date or 'none'})  ",
         f"**Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)",
         "",
-        "Counts below are generated from the frozen checklist inventory and the latest recorded verification run. Checklist completion markers do not close a release blocker until the blocker pass gate and clean rerun pass.",
+        "Acceptance status counts are generated from the frozen checklist inventory and the latest recorded full-suite verification. Supplemental focused evidence is reported separately and does not add acceptance closure. Checklist completion markers do not close a release blocker until the blocker pass gate and clean rerun pass.",
         "",
         "## Blocker status",
         "",
@@ -1590,6 +1601,15 @@ def main() -> None:
         # Older run records stored the combined history as one string. Do not
         # accidentally render its final characters as separate progress items.
         recent_progress = []
+    recent_progress = list(recent_progress)
+    recent_progress.extend(
+        {
+            "date": item.get("date", "date not recorded"),
+            "summary": item.get("summary", "supplemental verification record"),
+            "evidence": item.get("evidence"),
+        }
+        for item in supplemental_runs
+    )
     for item in recent_progress[-8:]:
         if isinstance(item, dict):
             entry_date = item.get("date", "date not recorded")
@@ -1656,7 +1676,11 @@ def main() -> None:
                 f"- `ElementStarDraw` branch `{star_draw_branch.get('branch_site_ids', ['unclassified'])[0]}`: source routes true `{', '.join(star_draw_branch.get('true_case_names', []))}`, false `{', '.join(star_draw_branch.get('false_case_names', []))}`, not reached `{', '.join(star_draw_branch.get('not_reached_case_names', [])) or 'none'}`; current draw matrix {star_draw_branch.get('matrix_rows_matched', 'not recorded')}/{star_draw_branch.get('matrix_rows_total', 'not recorded')} rows and {star_draw_branch.get('matrix_fields_matched', 'not recorded')}/{star_draw_branch.get('matrix_fields_total', 'not recorded')} production values matched.",
                 f"- One DP comparator invocation passed; direct Pascal output reused ({star_draw_branch.get('direct_pascal_sessions', 'not recorded')} new Pascal sessions). No unique acceptance cases, clean-suite, integrated-fixture, or blocker-closure credit. [Evidence]({star_draw_branch.get('evidence', 'evidence path not recorded')}).",
             ])
-    focused_differentials = runner.get("focused_differentials", [])
+    focused_differentials = list(runner.get("focused_differentials", []))
+    focused_differential_ids = {item.get("id") for item in focused_differentials}
+    focused_differentials.extend(
+        item for item in supplemental_runs if item.get("id") not in focused_differential_ids
+    )
     if focused_differentials:
         lines.extend(["", "## Supplemental focused direct runs", ""])
         for item in focused_differentials:

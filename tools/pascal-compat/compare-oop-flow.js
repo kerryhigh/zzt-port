@@ -6,7 +6,7 @@ if (!pascalPath || !wasmPath) {
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
-const expectedCaseCount = 29;
+const expectedCaseCount = 30;
 const stateFieldsPerCase = 27;
 const rowFields = stateFieldsPerCase + 1;
 if (rows.length !== expectedCaseCount) {
@@ -92,12 +92,15 @@ if (rows.length !== expectedCaseCount) {
     if (cycleBoundaryExpectations && (fields[1] !== cycleBoundaryExpectations.cycle || fields[2] !== cycleBoundaryExpectations.dataPos)) {
       throw new Error('OOP flow case ' + (caseIndex + 1) + ' failed Pascal #CYCLE numeric-width behavior: Cycle ' + fields[1] + ', DataPos ' + fields[2]);
     }
+    if (caseIndex + 1 === 30 && (fields[1] !== 3 || fields[2] !== -1 || fields[6] !== 1 || fields[19] !== 2)) {
+      throw new Error('OOP flow case 30 failed locked #IF/#SEND self-label termination: Cycle ' + fields[1] + ', DataPos ' + fields[2] + ', P2 ' + fields[6] + ', Score ' + fields[19]);
+    }
     if (terminationExpectations && (fields[1] !== terminationExpectations.cycle || fields[2] !== terminationExpectations.dataPos || fields[13] !== terminationExpectations.health || fields[19] !== 0)) {
       throw new Error('OOP flow case ' + (caseIndex + 1) + ' failed same-line END/ENDGAME/IDLE semantics: Cycle ' + fields[1] + ', DataPos ' + fields[2] + ', Health ' + fields[13] + ', Score ' + fields[19]);
     }
   }
 
-  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, and #CYCLE positive/nonpositive, Pascal integer-width/Val overflow, and same-line termination suffix paths match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
+  console.log(`Turbo Pascal versus production OOP flow: IDLE, END, ENDGAME, LOCK/UNLOCK, RESTART, blocked/open GO and TRY, capped unlocked/locked self-label loops, positive/nonpositive and boundary #CYCLE, same-line termination suffixes, and a locked #IF/#SEND self-label loop with termination match across ${expectedCaseCount} aliased-cursor snapshots and ${comparedStateFields}/${expectedCaseCount * stateFieldsPerCase} state fields.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
