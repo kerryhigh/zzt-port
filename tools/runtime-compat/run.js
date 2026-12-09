@@ -145,6 +145,17 @@ function pascalSoundParse(input) {
   if (worldCreateDarknessResult !== 0) throw new Error('WorldCreate ForceDarknessOff reset check returned ' + worldCreateDarknessResult);
   console.log('WorldCreate: InitElementsGame clears ForceDarknessOff');
 
+  const worldCreateMessageFlagsResult = reloadInstance.exports.run_world_create_message_flags_check();
+  if (worldCreateMessageFlagsResult !== 0) throw new Error(`WorldCreate ResetMessageNotShownFlags check returned ${worldCreateMessageFlagsResult}`);
+  const worldCreateMessageFlagsCount = reloadInstance.exports.world_create_message_flags_output_count();
+  if (worldCreateMessageFlagsCount !== 11) throw new Error(`WorldCreate captured ${worldCreateMessageFlagsCount} message flags, expected 11`);
+  const worldCreateMessageFlags = new Int16Array(reloadInstance.exports.memory.buffer,
+    reloadInstance.exports.world_create_message_flags_output_ptr(), worldCreateMessageFlagsCount);
+  if (Array.from(worldCreateMessageFlags).some((value) => value !== 1)) {
+    throw new Error(`WorldCreate did not reset every message flag: ${Array.from(worldCreateMessageFlags).join('')}`);
+  }
+  console.log('WorldCreate: ResetMessageNotShownFlags sets all eleven shared message flags true');
+
   const soundModule = await WebAssembly.compile(fs.readFileSync(process.argv[5]));
   const soundInstance = await WebAssembly.instantiate(soundModule, {});
   const soundResult = soundInstance.exports.run_sound_parse_checks();

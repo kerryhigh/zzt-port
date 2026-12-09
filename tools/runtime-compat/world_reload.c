@@ -17,6 +17,7 @@ static int load_count;
 static int32_t missing_reload_output[19];
 #define WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT (2 + ((ZOO_MAX_ELEMENT + 1) * 5))
 static int16_t world_create_editor_settings_output[WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT];
+static int16_t world_create_message_flags_output[11];
 
 void *memcpy(void *dest, const void *src, size_t count) {
     uint8_t *d = (uint8_t *) dest;
@@ -181,12 +182,45 @@ int32_t run_world_create_force_darkness_check(void) {
 	return state.force_darkness_off ? 1 : 0;
 }
 
+int32_t run_world_create_message_flags_check(void) {
+	int16_t i;
+	bool *flags[11];
+
+	zoo_state_init(&state);
+	flags[0] = &state.msg_flags.ammo;
+	flags[1] = &state.msg_flags.out_of_ammo;
+	flags[2] = &state.msg_flags.no_shooting;
+	flags[3] = &state.msg_flags.torch;
+	flags[4] = &state.msg_flags.out_of_torches;
+	flags[5] = &state.msg_flags.room_not_dark;
+	flags[6] = &state.msg_flags.hint_torch;
+	flags[7] = &state.msg_flags.forest;
+	flags[8] = &state.msg_flags.fake;
+	flags[9] = &state.msg_flags.gem;
+	flags[10] = &state.msg_flags.energizer;
+	for (i = 0; i < 11; i++) *flags[i] = false;
+	zoo_world_create(&state);
+	for (i = 0; i < 11; i++) {
+		world_create_message_flags_output[i] = *flags[i] ? 1 : 0;
+		if (!*flags[i]) return i + 1;
+	}
+	return 0;
+}
+
 int32_t world_create_editor_settings_output_ptr(void) {
 	return (int32_t) (uintptr_t) world_create_editor_settings_output;
 }
 
 int32_t world_create_editor_settings_output_count(void) {
 	return WORLD_CREATE_EDITOR_SETTINGS_OUTPUT_COUNT;
+}
+
+int32_t world_create_message_flags_output_ptr(void) {
+	return (int32_t) (uintptr_t) world_create_message_flags_output;
+}
+
+int32_t world_create_message_flags_output_count(void) {
+	return 11;
 }
 
 int32_t run_world_play_missing_reload_capture(void) {
