@@ -722,6 +722,15 @@
       "remote_parent": "9546bb3005c843e2054f42c1e8c9c590af97c3bc",
       "subject": "test(E2-04): normalize oracle capture line endings",
       "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and fetched WCDIR.PAS at main with the expected Git blob SHA."
+    },
+    {
+      "local": "42b85fcec05cb44541f5d1daf3d25f33c3f76294",
+      "remote": "b87a93f48e8bdb7349f7d7a2195d4ce16fe5227a",
+      "tree": "433ead4b37ffc76d47b0eda9bea322ef06e209af",
+      "local_parent": "991410298eae27ae309b51c555ef6193712cb635",
+      "remote_parent": "ab47493179c3672ab986e0c87f8dbff3b5b5948f",
+      "subject": "docs(E2-04): record WorldCreate compatibility evidence",
+      "verification": "Connected @GitHub integration created the exact local Git tree and mapped-parent commit, advanced main with expected-sha and no force, and verified progress, inventory, and evidence blob IDs at main."
     }
   ]
 }
