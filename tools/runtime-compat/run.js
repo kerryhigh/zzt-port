@@ -141,6 +141,10 @@ function pascalSoundParse(input) {
   }
   console.log(`WorldCreate: remembered aim and ${worldCreateDefaultsCount - 2} editor stat defaults reset through shared APIs`);
 
+  const worldCreateDarknessResult = reloadInstance.exports.run_world_create_force_darkness_check();
+  if (worldCreateDarknessResult !== 0) throw new Error('WorldCreate ForceDarknessOff reset check returned ' + worldCreateDarknessResult);
+  console.log('WorldCreate: InitElementsGame clears ForceDarknessOff');
+
   const soundModule = await WebAssembly.compile(fs.readFileSync(process.argv[5]));
   const soundInstance = await WebAssembly.instantiate(soundModule, {});
   const soundResult = soundInstance.exports.run_sound_parse_checks();

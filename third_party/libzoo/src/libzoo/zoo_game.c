@@ -365,6 +365,7 @@ void zoo_world_create(zoo_state *state) {
 	   That routine also clears the remembered player aim used by the next shot. */
 	state->player_dir_x = 0;
 	state->player_dir_y = 0;
+	state->force_darkness_off = false;
 	zoo_reset_message_flags(state);
 
 	zoo_board_create(state);

@@ -174,6 +174,13 @@ int32_t run_world_create_editor_defaults_check(void) {
 	return 0;
 }
 
+int32_t run_world_create_force_darkness_check(void) {
+	zoo_state_init(&state);
+	state.force_darkness_off = true;
+	zoo_world_create(&state);
+	return state.force_darkness_off ? 1 : 0;
+}
+
 int32_t world_create_editor_settings_output_ptr(void) {
 	return (int32_t) (uintptr_t) world_create_editor_settings_output;
 }

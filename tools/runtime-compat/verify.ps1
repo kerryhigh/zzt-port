@@ -210,6 +210,7 @@ $reloadArgs = @(
     '-I', (Join-Path $repoRoot 'third_party\libzoo\src'),
     '-Wl,--no-entry', '-Wl,--export=run_world_reload_checks',
     '-Wl,--export=run_world_create_editor_defaults_check',
+    '-Wl,--export=run_world_create_force_darkness_check',
     '-Wl,--export=run_world_play_missing_reload_capture', '-Wl,--export=world_reload_missing_output_ptr',
     '-Wl,--export=world_reload_missing_output_count',
     '-Wl,--export=world_create_editor_settings_output_ptr',

@@ -979,6 +979,45 @@ function Invoke-WorldCreateEditorDefaultsProbe {
     return $probeOutput
 }
 
+function Invoke-WorldCreateForceDarknessProbe {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'WCFORCE.PAS') -Destination (Join-Path $stageRoot 'WCFORCE.PAS')
+    Invoke-DosboxSession 'WCFORCE-COMPILE' @(
+        'TPC.EXE /B /EBIN /ISRC /USRC WCFORCE.PAS > WCFORCE.LOG'
+    ) 'max'
+    $probeExe = Join-Path $stageBin 'WCFORCE.EXE'
+    $compileLog = Join-Path $stageRoot 'WCFORCE.LOG'
+    if (-not (Test-Path -LiteralPath $probeExe -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal WorldCreate ForceDarknessOff probe compilation failed. See $compileLog."
+    }
+
+    $probeOutput = Join-Path $stageRoot 'WCFORCE.OUT'
+    $firstCapture = $null
+    foreach ($runName in @('WCFORCE-RUN-A', 'WCFORCE-RUN-B')) {
+        Remove-Item -LiteralPath $probeOutput -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession $runName @('BIN\WCFORCE.EXE') 'max'
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Pascal WorldCreate ForceDarknessOff probe did not write WCFORCE.OUT in $runName."
+        }
+        $capture = [IO.File]::ReadAllBytes($probeOutput)
+        if ($null -eq $firstCapture) {
+            $firstCapture = $capture
+        } elseif ([Convert]::ToBase64String($capture) -ne [Convert]::ToBase64String($firstCapture)) {
+            throw 'Fresh DOSBox-X WorldCreate ForceDarknessOff captures differ byte-for-byte.'
+        }
+    }
+    $pinnedOutput = Join-Path $PSScriptRoot 'oracle-outputs\WCFORCE.OUT'
+    if (-not (Test-Path -LiteralPath $pinnedOutput -PathType Leaf)) {
+        throw "Pinned direct Pascal WorldCreate ForceDarknessOff output is missing: $pinnedOutput"
+    }
+    $captureText = [IO.File]::ReadAllText($probeOutput, [Text.Encoding]::ASCII).Trim()
+    $pinnedText = [IO.File]::ReadAllText($pinnedOutput, [Text.Encoding]::ASCII).Trim()
+    if ($captureText -cne $pinnedText) {
+        throw 'Direct Pascal WorldCreate ForceDarknessOff output differs from its pinned oracle.'
+    }
+    return $probeOutput
+}
+
 function Invoke-TextWindowFileProbe {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TWFILE.PAS') -Destination (Join-Path $stageRoot 'TWFILE.PAS')
     [IO.File]::WriteAllBytes((Join-Path $stageRoot 'TW0.HLP'), [byte[]]@())
@@ -2775,6 +2814,7 @@ if ($TextWindowFileOnly) {
 
 if ($WorldCreateEditorDefaultsOnly) {
     $worldCreateOutput = Invoke-WorldCreateEditorDefaultsProbe
+    $worldCreateForceOutput = Invoke-WorldCreateForceDarknessProbe
     Push-Location $repoRoot
     try {
         & (Join-Path $repoRoot 'tools\runtime-compat\verify.ps1')
@@ -2783,10 +2823,13 @@ if ($WorldCreateEditorDefaultsOnly) {
             $worldCreateOutput `
             (Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo WorldCreate editor-default comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-world-create-force-darkness.js' $worldCreateForceOutput (Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/shared LibZoo WorldCreate ForceDarknessOff comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }
     Write-Host "Focused direct-Pascal WorldCreate editor-default output: $worldCreateOutput"
+    Write-Host "Focused direct-Pascal WorldCreate ForceDarknessOff output: $worldCreateForceOutput"
     return
 }
 
