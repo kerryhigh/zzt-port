@@ -2893,6 +2893,68 @@
       ],
       "oracle_interventions": "Direct probes control world/board/stat setup, RandSeed, and VideoWriteText only; original OopExecute, BoardClose, WorldLoad/WorldUnload, and BoardChange run unchanged. Current direct outputs and source-generated .ZZT fixtures repeat byte-for-byte across fresh sessions. Production compares logical alias relations and state, not numeric pointer addresses. No clock or hardware output is compared.",
       "differential_comparisons_passed": 2
+    },
+    {
+      "id": "2026-12-09-e2-02-zzt-prefix-21504-21759",
+      "date": "2026-12-09",
+      "blocker": "E2-02",
+      "acceptance_case": "E2-02-AC003",
+      "related_acceptance_cases": [
+        "E2-02-AC003",
+        "E2-02-AC004",
+        "E2-02-AC005"
+      ],
+      "routine": "WorldLoad .ZZT strict file-prefix truncation differential, bytes 21504..21759",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC003/AC004/AC005 remain partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "68b366b2be69282219652cf9af94768ef78b0967",
+      "source_tree_sha": "e634ba795b284b927dd1c2be4d2cd5c41b44bd62",
+      "direct_pascal_sessions": 32,
+      "direct_pascal_sessions_passed": 32,
+      "capture_preparation_sessions": 2,
+      "all_dosbox_sessions": 34,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 2153362,
+      "direct_pascal_raw_output_sha256": "918ac430a45527578105655b9cf227282fb414f148adb5e76987f01a470bbc92",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-02-zzt-prefix-21504-21759.out.gz",
+      "oracle_capture_gzip_sha256": "854dca72169859d5db538a7ca481972ae10aea0fad524b1719af06f7f2cec3a9",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 256,
+      "cases_total": 256,
+      "fields_matched": 866560,
+      "fields_total": 866560,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 0,
+      "runtime_suite_runs_passed": 0,
+      "runtime_suite_rerun_for_this_record": false,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-02-zzt-prefix-21504-21759.md",
+      "summary_json": "tools/compatibility/evidence/2026-12-09-e2-02-zzt-prefix-21504-21759.json",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Supplemental .ZZT file-prefix shard 21504..21759: 256/256 prefix cases and 866560/866560 comparable fields matched; two fresh aggregate Pascal captures were byte-identical. Adds no acceptance-case, integrated-fixture, clean-suite, or blocker-closure credit.",
+      "detail": "32 direct Pascal batch sessions across 2 identical capture passes plus 2 capture-preparation sessions; 5537664 prefix bytes covered; 0 unexplained differences. World.BoardLen[0] private internal board-buffer length excluded per the nondeterminism contract.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "turbo_pascal_runtime_sha256": "98D24B53817139CB83B7F4ED2723DE103772AF93A43C9E1E9D8D6D01298B6949",
+        "dosbox_x_file_version": "2022.09.0; executable SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "source_hashes": {
+        "reference_source_hash_manifest_sha256": "E9FCBB6AD5557C63CB07D884091D0E76BBA22E58F136AAA120F1BCD9E3266538",
+        "game_pas_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "verification_script_sha256": "9F5116ABCC4D7591A248E7B97ABAEAD66D092EF5E16A7A6E0680F81A613DBE18",
+        "comparator_script_sha256": "BAC4CDD380E1D9F4D13BCEDE49CF04087E049809D32E2076025A6CFB97CB9BE1",
+        "pascal_probe_source_sha256": "B39BD2826121B6AA9D2DA12EED3382628BF4E536A9A9CBBDF4856F3C3518E248",
+        "production_wasm_harness_sha256": "36F8010103EC2C98B6F0A8BF9D53CD2006FC414ED853239EABFA2A6F2388D5BC"
+      },
+      "oracle_interventions": "The staged GAME.PAS changes only the DisplayIOError modal acknowledgement. SAVBODY.PAS seeds the eight Board.Stats[0] fields left uninitialized by BoardCreate to zero, matching production allocation. WorldLoad, WorldUnload, BlockRead and BoardOpen semantics are compiled from the untouched source."
     }
   ]
 }
