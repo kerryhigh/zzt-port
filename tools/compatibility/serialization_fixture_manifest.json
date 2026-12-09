@@ -870,7 +870,7 @@
   ],
   "remaining": [
     "Check in a versioned generated fixture set for every required serialized field and value boundary across the four formats.",
-    "Complete full-world .ZZT truncation and every remaining .SAV body prefix and malformed error-class comparison beyond the fixed-header sweep, all-record boundary/sampled-interior matrix; cover remaining applicable .BRD/.HI malformed and trailing-data classes beyond their verified supplemental matrices."
+    "Finish the remaining malformed/error-class and applicable trailing-data comparisons for .ZZT/.SAV/.BRD/.HI beyond the now-recorded strict-prefix and record-boundary matrices. The full .ZZT strict-prefix range (0–26,464), .SAV header/body prefix ranges (0–26,464), .HI table prefix range (0–1,589), and source-produced .BRD record strict-prefix range are supplemental evidence and do not close AC003/AC004 without the remaining operation/error-class coverage."
   ],
   "body_prefix_sweep": {
     "format": ".SAV",
