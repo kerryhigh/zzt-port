@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-10",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-11",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -10929,7 +10929,12 @@
           "tools/pascal-compat/verify.ps1::WorldCreateEditorDefaultsOnly",
           "tools/runtime-compat/world_reload.c::run_world_create_editor_defaults_check",
           "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
-          "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json"
+        "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.json",
+        "tools/pascal-compat/WCSSTR.PAS::WorldCreate",
+        "tools/pascal-compat/compare-world-create-string-tails.js",
+        "tools/pascal-compat/verify.ps1::WorldCreateEditorDefaultsOnly",
+        "tools/runtime-compat/world_reload.c::run_world_create_string_tails_check",
+        "tools/runtime-compat/run.js"
         ],
         "oracle_output": {
           "files": [
@@ -10960,9 +10965,13 @@
           "integrated_fixture_credit": 0
         },
         "evidence_class": "D+DP+P+S",
-        "verification_result": "Partial: direct Pascal/production evidence matches both remembered-direction resets and all 270 editor-stat fields for the WorldCreate route. Other WorldCreate state fields, transitions, and callers remain unverified.",
+  "verification_result": "Partial: direct Pascal/production evidence matches the remembered-direction resets, all 270 editor-stat fields, all eleven message flags, and clearing of the world-name and ten flag lengths while preserving all 220 stale tail bytes. Other WorldCreate state fields, transitions, and callers remain unverified.",
         "scope_status": "shared_engine_mapping_verified_for_captured_path; other world-create initialization fields and transitions partial",
         "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-editor-defaults.md",
+  "supplemental_evidence": [
+    "tools/compatibility/evidence/2026-12-09-e2-04-world-create-message-flags.md",
+    "tools/compatibility/evidence/2026-12-09-e2-03-world-create-string-tails.md"
+  ],
         "last_evidence_date": "2026-12-09"
       },
       {
@@ -62628,5 +62637,17 @@
     ],
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-message-flags.md",
     "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-world-create-message-flags.json"
+  },
+  "source_inventory_mapping_correction_5": {
+    "revision": "engine-2.0-initial-freeze-correction-11",
+    "previous_revision": "engine-2.0-initial-freeze-correction-10",
+    "date": "2026-12-09",
+    "reason": "Map a supplemental direct compiled-Pascal/production WorldCreate short-string differential: Name and ten flags clear their length bytes and preserve all 220 stale tail bytes. No acceptance case or ID was added, removed, or redefined; the frozen acceptance count remains 58.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_mapped_or_scoped": [
+      "E2-03-ROUTINE-GAME-WORLDCREATE"
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-create-string-tails.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-create-string-tails.json"
   }
 }

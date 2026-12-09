@@ -1,0 +1,102 @@
+{
+  "id": "2026-12-09-e2-03-world-create-string-tails",
+  "date": "2026-12-09",
+  "blocker": "E2-03",
+  "acceptance_case": "E2-03-AC001",
+  "related_acceptance_cases": [
+    "E2-03-AC001"
+  ],
+  "routine": "GAME.PAS::WorldCreate Pascal short-string clearing and stale tails",
+  "source_inventory_ids": [
+    "E2-03-ROUTINE-GAME-WORLDCREATE"
+  ],
+  "evidence_class": "D+DP+P+S",
+  "result": "passed_supplemental_direct_Pascal_production_differential; E2-03-AC001 remains partial",
+  "acceptance_case_status": "partial",
+  "source_revision": "1058e49d4a3172d5feb4f9e3cc5479586552c3d6",
+  "source_tree_sha": "4ba6e71bd00dea08801a6196ca6ed70a7bfb920f",
+  "published_source_commit": "8f314595e44df82dd4db2ef3ac6b021562fe17a8",
+  "published_parent": "2e58d4024ffa690e26c8281053ebbe490ab6209b",
+  "direct_pascal_probe": "tools/pascal-compat/WCSSTR.PAS",
+  "oracle_output_file": "tools/pascal-compat/oracle-outputs/WCSSTR.OUT",
+  "oracle_output_git_blob_sha": "6e2043aa66a0227c05601a4556e1b2bdf141cbf4",
+  "oracle_output_committed_bytes": 682,
+  "oracle_output_committed_sha256": "B9C988149EF02A84C38E8B4CD939045A8DAD288D35FCD6ACACEE8BBABA7E4C7F",
+  "direct_pascal_sessions": 2,
+  "direct_pascal_sessions_passed": 2,
+  "direct_pascal_output_repeated_identically": true,
+  "direct_pascal_raw_output_bytes": 684,
+  "direct_pascal_raw_output_sha256": "B2D87C7CF44BBCE5F8E12100822F27E8B4404F7514064FD5838E973924C5D882",
+  "direct_differential_comparisons": 1,
+  "direct_differential_comparisons_passed": 1,
+  "differential_comparisons_passed": 1,
+  "cases_matched": 1,
+  "cases_total": 1,
+  "fields_matched": 231,
+  "fields_total": 231,
+  "metrics_are_per_run": true,
+  "runtime_suite_runs": 1,
+  "runtime_suite_runs_passed": 1,
+  "runtime_suite_exit_code": 0,
+  "runtime_suite_rerun_for_this_record": true,
+  "production_implementation": [
+    "third_party/libzoo/src/libzoo/zoo_game.c::zoo_world_create",
+    "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_world_info_clear_pascal_strings",
+    "third_party/libzoo/src/libzoo/zoo_game_io.c::zoo_io_pstring_assign_pascal"
+  ],
+  "production_comparator": "tools/pascal-compat/compare-world-create-string-tails.js",
+  "test_fixture": [
+    "tools/pascal-compat/WCSSTR.PAS",
+    "tools/pascal-compat/compare-world-create-string-tails.js",
+    "tools/pascal-compat/verify.ps1::WorldCreateEditorDefaultsOnly",
+    "tools/runtime-compat/world_reload.c::run_world_create_string_tails_check",
+    "tools/runtime-compat/run.js"
+  ],
+  "production_capture": {
+    "path": "build/runtime-compatibility/world_reload.wasm (ignored generated artifact)",
+    "bytes": 16191,
+    "sha256": "7F96B038DCFF0F929B722FAC9A1055DD0E3C9831C9D582F28930AA15DF5C2101"
+  },
+  "oracle_interventions": [
+    "Seed World.Info.Name and World.Info.Flags[1..10] with controlled Pascal length and tail bytes before calling the original WorldCreate.",
+    "Allocate IoTmpBuf, set RandSeed=0, and generate the transition table before WorldCreate.",
+    "Replace only VideoWriteText with a no-op callback to suppress display output."
+  ],
+  "pin_normalization": "The two raw DOS text captures are compared byte-for-byte. The checked-in vector normalizes CRLF to LF and omits the final text-line trailing space; the focused verifier trims surrounding line-ending whitespace before comparing values.",
+  "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -WorldCreateEditorDefaultsOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+  "verification_exit_code": 0,
+  "runtime_suite_command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/runtime-compat/verify.ps1",
+  "runtime_suite_exit_code": 0,
+  "toolchain": {
+    "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+    "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+    "android_ndk": "27.2.12479018 / Clang 18.0.3",
+    "node": "v22.19.0",
+    "python": "3.13.7",
+    "powershell": "7.6.9"
+  },
+  "source_hashes": {
+    "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+    "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0",
+    "third_party/libzoo/src/libzoo/zoo_game.c": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+    "third_party/libzoo/src/libzoo/zoo_game_io.c": "78D059E98A03AB98EB56509537D871A1AA8E534723603500FBAEB9F0E9680644",
+    "tools/pascal-compat/WCSSTR.PAS": "DB16EC9ED4E82F4B1A6E54B25344B94BD9407E0E6F3EC3C8617D88AAD76D7631",
+    "tools/pascal-compat/compare-world-create-string-tails.js": "CC18206FE9F80706E96F16EB4E86486D55F2CE1E9BB8A8D928697CE916E8518B",
+    "tools/runtime-compat/world_reload.c": "BDC71A83801E62FA556E2CF16F5031F7692A6F7804C373E8D54AAA9121361E9A",
+    "tools/runtime-compat/run.js": "00C8BA0C04DE0221A50710D0956C584E558BABC80B41C0E492FA8BFA877599F7",
+    "tools/runtime-compat/verify.ps1": "6EF235D206E3A3EA48CCCBF28018B9E253E66CD7FDD2C84DA895D7734D79FFB4",
+    "tools/runtime-compat/extract_pascal_string_helpers.py": "B0D04921ECBC2E8FE131014526D73EBBDE7C757D6934F1133E7D23D578FB4DFF"
+  },
+  "inventory_revision": "engine-2.0-initial-freeze-correction-11",
+  "inventory_case_count": 58,
+  "new_acceptance_cases": 0,
+  "integrated_fixture_credit": 0,
+  "clean_suite_credit": false,
+  "acceptance_closure_credit": 0,
+  "blocker_closure_credit": 0,
+  "unexplained_mismatches": 0,
+  "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-create-string-tails.md",
+  "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-03-world-create-string-tails.json",
+  "summary": "Supplemental direct Pascal WorldCreate short-string check: two fresh raw captures repeat identically; 231/231 length/tail values match the production WorldCreate path; runtime suite passes 1/1. No acceptance ID, E2-10 fixture, clean-suite credit, or blocker closure; E2-03-AC001 remains partial.",
+  "detail": "The Pascal name and ten flag length bytes clear to zero while all 220 seeded tail bytes remain unchanged. Broader WorldCreate lifecycle fields and transitions remain unverified."
+}
