@@ -12,7 +12,7 @@ The current shared engine matched all 49 fixed allocation scenarios in each of t
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindTailOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'
 ```
 
-The captured direct Pascal session 1 output is [`2026-12-09-e2-06-bind-tail-current-source.out`](2026-12-09-e2-06-bind-tail-current-source.out), 537 bytes, SHA-256 `d20119ffccce204e85364bec600ae39505faa72529d3cdfed4a0386a04acb400`. The verifier also checked each of the 49 session 2 rows byte-for-byte against session 1. The output is raw ASCII DOS text with CRLF row endings.
+The source-run direct Pascal session 1 output was 537 bytes of ASCII with CRLF row endings, SHA-256 `d20119ffccce204e85364bec600ae39505faa72529d3cdfed4a0386a04acb400`. Its tracked artifact is [`2026-12-09-e2-06-bind-tail-current-source.out`](2026-12-09-e2-06-bind-tail-current-source.out), stored with canonical LF line endings by the repository's `text=auto,eol=lf` attributes (488 bytes, blob SHA-256 `bad5d2ae4ae6b11563952651df8cbaeeb2b9cba7a5f12063ed7686c740e2547f`). The verifier checked each of the 49 raw session 2 rows byte-for-byte against session 1 before Git normalization.
 
 ## Source, interventions, and tools
 
