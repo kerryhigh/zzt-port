@@ -2518,6 +2518,80 @@
       "differential_comparisons_passed": 2
     },
     {
+      "id": "2026-12-09-e2-06-bind-reverse-fit-current-source",
+      "date": "2026-12-09",
+      "blocker": "E2-06",
+      "acceptance_case": "E2-06-AC002",
+      "related_acceptance_cases": [
+        "E2-06-AC001",
+        "E2-06-AC002",
+        "E2-06-AC003",
+        "E2-06-AC004"
+      ],
+      "source_inventory_rows": [
+        "E2-03-ROUTINE-GAME-ADDSTAT"
+      ],
+      "routine": "AddStat first-fit after reverse-order release of separated script blocks",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_current_source_reverse_release_first_fit; E2-06 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "4ab195221c78a19b8aef4f56adb8e1a13eaea498",
+      "source_tree_sha": "5f951e40704fca187a45b2fa396286e390a2742e",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "probe_compile_sessions": 1,
+      "direct_pascal_outputs_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 138,
+      "direct_pascal_raw_output_sha256": "E76BAB82D612B317F3AB0BD20EAB4DC2DA7EC56160E542000BA82430622402B1",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-06-bind-reverse-fit-1.out (run 2 is byte-identical)",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 51,
+      "fields_total": 51,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-06-bind-reverse-fit-current-source.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Supplemental E2-06 reverse-release-order allocator trace: two fresh direct Pascal captures repeated byte-identically; production matched 51/51 stat, tile, allocation-identity, and script-byte fields; runtime suite passed. After freeing 48 then 24 bytes, Pascal and production both assign a 20-byte request to the lower-address block, then reuse the remaining 48-byte block for 40 bytes. No acceptance ID, integrated fixture, clean-suite credit, or blocker closure.",
+      "detail": "The controlled trace uses source-defined AddStat and RemoveStat operations with 24-, 12-, 48-, and 16-byte allocations, preserving separated free blocks with two live guards. It releases the later 48-byte stat first, then the earlier 24-byte stat; it requests 20 bytes before 40 bytes. No numeric pointers, time, RNG, or hardware output are compared.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 290912,
+        "sha256": "7A462955445D0868345C2B18B68FA6457CEBE86DD42A7C3A4EE5915B279F1E81"
+      },
+      "source_hashes": {
+        "pascal_reference_game_pas_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_probe_sha256": "9A836B1621F5444E24D4F10AD4EDFB33FF48DF952905F9A6BD5D1DFAC22463D6",
+        "production_game_source_sha256": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+        "production_harness_sha256": "6533885C713775DA8D5A4F3E4068AA11949490B3E401E424832673A7BFE5DD65",
+        "production_comparator_sha256": "1FCEC5ED6CC7A45823188BF175CF051500330F1E408B41CB30D1471B8375FB8F"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BindFitOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; both forward and reverse Pascal captures repeated; runtime suite passed; both D/DP comparisons passed)"
+      ],
+      "oracle_interventions": "Direct setup seeds the block sizes, live guards, free order, and request order; VideoWriteText is replaced with a no-op hook only. The actual Pascal AddStat and RemoveStat implementations run unchanged. Production compares logical block identities and exposed bytes rather than numeric pointers. No clock, RNG, or hardware output is substituted.",
+      "differential_comparisons_passed": 1
+    },
+    {
       "id": "2026-12-09-e2-06-bind-fit-current-source",
       "date": "2026-12-09",
       "blocker": "E2-06",

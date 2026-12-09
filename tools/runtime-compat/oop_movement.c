@@ -202,6 +202,7 @@ static int16_t oop_bind_alias_reuse_outputs[OOP_BIND_ALIAS_REUSE_STRIDE];
 #define OOP_BIND_ORDER_STRIDE (1 + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_STAT_FIELDS) + OOP_BIND_ORDER_ALIAS_FIELDS + OOP_BIND_ORDER_TILE_FIELDS + (OOP_BIND_ORDER_STAT_COUNT * OOP_BIND_ORDER_DATA_BYTES))
 static int16_t oop_bind_order_outputs[OOP_BIND_ORDER_STRIDE];
 static int16_t oop_bind_fit_outputs[OOP_BIND_FIT_FIELDS];
+static int16_t oop_bind_reverse_fit_outputs[OOP_BIND_FIT_FIELDS];
 #define OOP_BIND_REPEAT_PRE_FIELDS 22
 #define OOP_BIND_REPEAT_STAT_COUNT 6
 #define OOP_BIND_REPEAT_STAT_FIELDS 9
@@ -8469,6 +8470,113 @@ int32_t run_oop_bind_fit_checks(void) {
 
 int32_t oop_bind_fit_output_ptr(void) {
 	return (int32_t) (uintptr_t) oop_bind_fit_outputs;
+}
+
+int32_t run_oop_bind_reverse_fit_checks(void) {
+	char block_small[24];
+	char guard_one[12];
+	char block_large[48];
+	char guard_two[16];
+	char replacement_small[20];
+	char replacement_large[40];
+	zoo_stat template_stat;
+	uint32_t small_offset, guard_one_offset, large_offset, guard_two_offset;
+	int16_t *out = oop_bind_reverse_fit_outputs;
+	int stat_id;
+
+	reset_movement_state("");
+	zoo_world_create(&state);
+	zoo_board_create(&state);
+	memset(block_small, 'A', sizeof(block_small));
+	memset(guard_one, 'G', sizeof(guard_one));
+	memset(block_large, 'B', sizeof(block_large));
+	memset(guard_two, 'H', sizeof(guard_two));
+	memset(replacement_small, 'S', sizeof(replacement_small));
+	memset(replacement_large, 'L', sizeof(replacement_large));
+	state.board.tiles[10][10].color = 0x12;
+	state.board.tiles[11][10].color = 0x23;
+	state.board.tiles[12][10].color = 0x34;
+	state.board.tiles[13][10].color = 0x45;
+	state.board.tiles[20][10].color = 0x56;
+	state.board.tiles[21][10].color = 0x67;
+	memset(&template_stat, 0, sizeof(template_stat));
+
+	template_stat.data = block_small;
+	template_stat.data_len = (int16_t) sizeof(block_small);
+	zoo_stat_add(&state, 10, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (!state.board.stats[1].data_in_heap) return 20;
+	small_offset = state.board.stats[1].data_heap_offset;
+	template_stat.data = guard_one;
+	template_stat.data_len = (int16_t) sizeof(guard_one);
+	zoo_stat_add(&state, 11, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (!state.board.stats[2].data_in_heap) return 21;
+	guard_one_offset = state.board.stats[2].data_heap_offset;
+	template_stat.data = block_large;
+	template_stat.data_len = (int16_t) sizeof(block_large);
+	zoo_stat_add(&state, 12, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (!state.board.stats[3].data_in_heap) return 22;
+	large_offset = state.board.stats[3].data_heap_offset;
+	template_stat.data = guard_two;
+	template_stat.data_len = (int16_t) sizeof(guard_two);
+	zoo_stat_add(&state, 13, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (!state.board.stats[4].data_in_heap) return 23;
+	guard_two_offset = state.board.stats[4].data_heap_offset;
+	if (state.board.stat_count != 4) return 24;
+
+	/* Reverse release order, then request 20 bytes first. The lower-address
+	 * block must win although it was the last block freed. */
+	zoo_stat_remove(&state, 3);
+	zoo_stat_remove(&state, 1);
+	if (state.board.stat_count != 2) return 25;
+	template_stat.data = replacement_small;
+	template_stat.data_len = (int16_t) sizeof(replacement_small);
+	zoo_stat_add(&state, 21, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	template_stat.data = replacement_large;
+	template_stat.data_len = (int16_t) sizeof(replacement_large);
+	zoo_stat_add(&state, 20, 10, ZOO_E_OBJECT, 0x0F, 4, &template_stat);
+	if (state.board.stat_count != 4) return 26;
+
+	memset(oop_bind_reverse_fit_outputs, 0, sizeof(oop_bind_reverse_fit_outputs));
+	*out++ = state.board.stat_count;
+	for (stat_id = 1; stat_id <= 4; stat_id++) {
+		zoo_stat *stat = &state.board.stats[stat_id];
+		*out++ = stat->x;
+		*out++ = stat->y;
+		*out++ = stat->cycle;
+		*out++ = stat->data_pos;
+		*out++ = stat->data_len;
+		*out++ = stat->under.element;
+		*out++ = stat->under.color;
+	}
+	*out++ = state.board.tiles[10][10].element;
+	*out++ = state.board.tiles[10][10].color;
+	*out++ = state.board.tiles[12][10].element;
+	*out++ = state.board.tiles[12][10].color;
+	*out++ = state.board.tiles[20][10].element;
+	*out++ = state.board.tiles[20][10].color;
+	*out++ = state.board.tiles[21][10].element;
+	*out++ = state.board.tiles[21][10].color;
+	/* Capture the large request's reuse first, then the small request. */
+	*out++ = state.board.stats[4].data == state.board.data_heap + large_offset;
+	*out++ = state.board.stats[4].data == state.board.data_heap + small_offset;
+	*out++ = state.board.stats[3].data == state.board.data_heap + small_offset;
+	*out++ = state.board.stats[3].data == state.board.data_heap + large_offset;
+	*out++ = state.board.stats[3].data == state.board.stats[4].data;
+	*out++ = state.board.stats[4].data == state.board.data_heap + guard_one_offset;
+	*out++ = state.board.stats[3].data == state.board.data_heap + guard_one_offset;
+	*out++ = state.board.stats[3].data == state.board.data_heap + guard_two_offset;
+	*out++ = state.board.stats[1].data == state.board.data_heap + guard_one_offset;
+	*out++ = state.board.stats[2].data == state.board.data_heap + guard_two_offset;
+	*out++ = (uint8_t) state.board.stats[4].data[0];
+	*out++ = (uint8_t) state.board.stats[3].data[0];
+	*out++ = (uint8_t) state.board.stats[1].data[0];
+	*out++ = (uint8_t) state.board.stats[2].data[0];
+	if (out != oop_bind_reverse_fit_outputs + OOP_BIND_FIT_FIELDS) return 27;
+	return 0;
+}
+
+int32_t oop_bind_reverse_fit_output_ptr(void) {
+	return (int32_t) (uintptr_t) oop_bind_reverse_fit_outputs;
 }
 
 int32_t run_oop_bind_repeat_checks(void) {

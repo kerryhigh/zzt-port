@@ -1,10 +1,12 @@
 const fs = require('node:fs');
 
-if (process.argv.length !== 5) {
-  throw new Error('Usage: node compare-stat-bind-fit.js BINFIT1.OUT BINFIT2.OUT oop_movement.wasm');
+const reverseReleaseOrder = process.argv[2] === '--reverse';
+if ((!reverseReleaseOrder && process.argv.length !== 5)
+  || (reverseReleaseOrder && process.argv.length !== 6)) {
+  throw new Error('Usage: node compare-stat-bind-fit.js [--reverse] CAPTURE1.OUT CAPTURE2.OUT oop_movement.wasm');
 }
 
-const [firstPath, secondPath, wasmPath] = process.argv.slice(2);
+const [firstPath, secondPath, wasmPath] = process.argv.slice(reverseReleaseOrder ? 3 : 2);
 const fields = ['stat count'];
 const statFields = ['x', 'y', 'cycle', 'data position', 'data length', 'under element', 'under color'];
 for (let statId = 1; statId <= 4; statId++) {
@@ -42,8 +44,8 @@ function readCapture(path) {
   }
   if (values[0] !== 4) throw new Error(`Expected four final stats in ${path}, got ${values[0]}`);
   const expected = new Map([
-    [19, 40], // larger replacement's requested length
-    [26, 20], // smaller replacement's requested length
+    [19, reverseReleaseOrder ? 20 : 40], // first replacement's requested length
+    [26, reverseReleaseOrder ? 40 : 20], // second replacement's requested length
     [37, 1],  // larger request skips the 24-byte block and reuses the 48-byte block
     [38, 0],
     [39, 1],  // smaller request later reuses the still-free 24-byte block
@@ -103,9 +105,13 @@ function readCapture(path) {
     },
   });
   instance = await WebAssembly.instantiate(module, { env: environment });
-  const status = instance.exports.run_oop_bind_fit_checks();
+  const status = reverseReleaseOrder
+    ? instance.exports.run_oop_bind_reverse_fit_checks()
+    : instance.exports.run_oop_bind_fit_checks();
   if (status !== 0) throw new Error(`Production BINFIT capture returned ${status}`);
-  const pointer = instance.exports.oop_bind_fit_output_ptr();
+  const pointer = reverseReleaseOrder
+    ? instance.exports.oop_bind_reverse_fit_output_ptr()
+    : instance.exports.oop_bind_fit_output_ptr();
   const production = new Int16Array(instance.exports.memory.buffer, pointer, fields.length);
   let matched = 0;
   for (let index = 0; index < fields.length; index++) {
@@ -114,7 +120,8 @@ function readCapture(path) {
     }
     matched++;
   }
-  console.log(`Turbo Pascal versus production fragmented AddStat reuse: 2/2 fresh Pascal captures are byte-identical; ${matched}/${fields.length} stat, tile, reuse-identity, and script-byte fields match.`);
+  const traceName = reverseReleaseOrder ? 'reverse-release-order fragmented' : 'fragmented';
+  console.log(`Turbo Pascal versus production ${traceName} AddStat reuse: 2/2 fresh Pascal captures are byte-identical; ${matched}/${fields.length} stat, tile, reuse-identity, and script-byte fields match.`);
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

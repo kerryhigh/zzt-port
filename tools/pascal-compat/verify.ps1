@@ -6490,7 +6490,8 @@ if ($BindWorldUnloadMultiOnly) {
 
 if ($BindFitOnly) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINFIT.PAS') -Destination (Join-Path $stageRoot 'BINFIT.PAS')
-    Write-Host 'Compiling the reconstructed Pascal engine for the focused fragmented-stat-data first-fit trace.'
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BINREV.PAS') -Destination (Join-Path $stageRoot 'BINREV.PAS')
+    Write-Host 'Compiling the reconstructed Pascal engine for the focused fragmented-stat-data first-fit traces.'
     Invoke-DosboxSession 'BINFIT-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
     $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
     if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
@@ -6500,6 +6501,11 @@ if ($BindFitOnly) {
     $compileLogPath = Join-Path $stageRoot 'BINFIT.LOG'
     if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
         throw "Turbo Pascal BINFIT compilation reported an error. See $compileLogPath."
+    }
+    Invoke-DosboxSession 'BINREV-COMPILE' @('TPC.EXE /EBIN /UBIN BINREV.PAS > BINREV.LOG')
+    $compileLogPath = Join-Path $stageRoot 'BINREV.LOG'
+    if ([IO.File]::ReadAllText($compileLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BINREV compilation reported an error. See $compileLogPath."
     }
     foreach ($sessionIndex in 1..2) {
         Invoke-DosboxSession "BINFIT-DP-$sessionIndex" @('BIN\BINFIT.EXE')
@@ -6515,6 +6521,20 @@ if ($BindFitOnly) {
         [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
         throw 'Fresh direct Pascal BINFIT sessions did not produce byte-identical output.'
     }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BINREV-DP-$sessionIndex" @('BIN\BINREV.EXE')
+        $capturePath = Join-Path $stageRoot 'BINREV.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal BINREV session $sessionIndex did not write BINREV.OUT."
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "BINREV$sessionIndex.OUT") -Force
+    }
+    $firstRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINREV1.OUT'))
+    $secondRun = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BINREV2.OUT'))
+    if ($firstRun.Length -ne $secondRun.Length -or
+        [Convert]::ToBase64String($firstRun) -cne [Convert]::ToBase64String($secondRun)) {
+        throw 'Fresh direct Pascal BINREV sessions did not produce byte-identical output.'
+    }
     Push-Location $repoRoot
     try {
         & '.\tools\runtime-compat\verify.ps1'
@@ -6524,10 +6544,15 @@ if ($BindFitOnly) {
             (Join-Path $stageRoot 'BINFIT2.OUT') `
             (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
         if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production fragmented AddStat reuse comparison failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-stat-bind-fit.js' '--reverse' `
+            (Join-Path $stageRoot 'BINREV1.OUT') `
+            (Join-Path $stageRoot 'BINREV2.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production reverse-release-order AddStat reuse comparison failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
     }
-    Write-Host 'Focused direct Pascal repeat, runtime, and D/DP fragmented first-fit comparison passed.'
+    Write-Host 'Focused direct Pascal repeat, runtime, and D/DP forward/reverse fragmented first-fit comparisons passed.'
     return
 }
 
