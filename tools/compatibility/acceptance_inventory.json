@@ -37036,13 +37036,55 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1410",
         "source_text": "if World.Info.Torches > 0 then begin",
-        "evidence_class": "D+DP+I",
+        "evidence_class": "D+DP+S+I",
         "test_fixture": [
           "tools/pascal-compat/DARKIN.PAS",
           "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
-          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.md"
         ],
-        "verification_result": "passed for available Torch activation (D/DP/I); out-of-torches case remains unverified."
+        "verification_result": "D/DP captures both true routes (available torch in light-room refusal and the existing integrated dark-room activation) and the false route (zero torches on a dark board); source-nesting maps the active-timer case as not reaching this branch. The current-source PLAYERBR matrix passes 9/9 routes and 738/738 fields; branch evaluation is source-derived, not instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.out",
+          "bytes": 1896,
+          "sha256": "C7A94622EC84EBCA92914038B57B318DCDBCF6B8A37E1389814780D0C9DD5C66",
+          "comparison_class": "D+DP",
+          "cases_matched": 9,
+          "cases_total": 9,
+          "fields_matched": 738,
+          "fields_total": 738,
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.md"
+        },
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "dark-room-torch-energizer-timers-death: available torch activation",
+            "torch-light-message",
+            "torch-light-hidden"
+          ],
+          "false_case_names": [
+            "torch-empty-message",
+            "torch-empty-hidden"
+          ],
+          "not_reached_case_names": [
+            "torch-already-active"
+          ]
+        },
+        "last_evidence_date": "2026-12-09",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1411",
@@ -37054,13 +37096,55 @@
         "routine": "ElementPlayerTick",
         "source_location": "third_party/reconstruction-of-zzt/SRC/ELEMENTS.PAS:1411",
         "source_text": "if Board.Info.IsDark then begin",
-        "evidence_class": "D+DP+I",
+        "evidence_class": "D+DP+S+I",
         "test_fixture": [
           "tools/pascal-compat/DARKIN.PAS",
           "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
-          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+          "tools/pascal-compat/PLAYERBR.PAS",
+          "tools/pascal-compat/compare-player-branches.js",
+          "tools/runtime-compat/oop_movement.c::run_player_branch_capture_checks",
+          "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.out",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.md"
         ],
-        "verification_result": "passed for dark-board Torch activation (D/DP/I); light-room message path remains unverified."
+        "verification_result": "D/DP captures both false light-room refusal routes, while the existing integrated dark-room fixture supplies the true activation route (D/DP/I). Zero-torch and active-timer routes do not reach this nested predicate by source order. The current-source PLAYERBR matrix passes 9/9 routes and 738/738 fields; branch evaluation is source-derived, not instrumented.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_player_tick"
+        ],
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.out",
+          "bytes": 1896,
+          "sha256": "C7A94622EC84EBCA92914038B57B318DCDBCF6B8A37E1389814780D0C9DD5C66",
+          "comparison_class": "D+DP",
+          "cases_matched": 9,
+          "cases_total": 9,
+          "fields_matched": 738,
+          "fields_total": 738,
+          "direct_pascal_sessions": 1,
+          "production_capture": {
+            "path": "build/runtime-compatibility/oop_movement.wasm",
+            "bytes": 292013,
+            "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+          },
+          "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.md"
+        },
+        "branch_outcome_mapping": {
+          "true_case_names": [
+            "dark-room-torch-energizer-timers-death: available torch activation"
+          ],
+          "false_case_names": [
+            "torch-light-message",
+            "torch-light-hidden"
+          ],
+          "not_reached_case_names": [
+            "torch-empty-message",
+            "torch-empty-hidden",
+            "torch-already-active"
+          ]
+        },
+        "last_evidence_date": "2026-12-09",
+        "scope_status": "shared_engine_mapping_verified_for_captured_path"
       },
       {
         "id": "E2-04-BR-ELEMENTS-1418",

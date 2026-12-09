@@ -4691,6 +4691,66 @@
       "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BlinkWallTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
       "summary": "Current-source direct compiled Pascal ElementBlinkWallTick and production outputs match all 15/15 routes and 600/600 captured state fields; the runtime compatibility suite passed 1/1. Route maps cover all 16 existing frozen branch rows, including phase setup, same-color ray clearing, horizontal/vertical push outcomes, player damage, and the preserved vertical left-check/right-move quirk. No new acceptance ID, integrated fixture, clean-suite, or blocker closure.",
       "detail": "The direct probe controls the Blink Wall/player board, P1/P2/P3 phase, ray color and orientation, target, and adjacent tiles. Its only output hook replaces VideoWriteText with a no-op; original Pascal callback and DamageStat/MoveStat semantics run. The callback predicates and loop counter are not instrumented; branch assignments are S-derived. The probe does not capture the logical sound queue or test malformed/out-of-board coordinates. Raw output SHA matches the prior 2026-11-30 pinned matrix. No production gameplay source changed."
+    },
+    {
+      "id": "2026-12-09-e2-04-player-torch-branches",
+      "date": "2026-12-09",
+      "blocker": "E2-04",
+      "acceptance_case": "E2-04-AC001",
+      "routine": "ElementPlayerTick Torch branch outcomes",
+      "evidence_class": "D+DP+S+P",
+      "result": "passed_supplemental_current_source_direct_Pascal_production_branch_map; AC001 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "a03f972d3b7a296618954cd35f70331e08a9cd30",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_repeated_identically": false,
+      "direct_pascal_capture_bytes": 1896,
+      "direct_pascal_capture_sha256": "C7A94622EC84EBCA92914038B57B318DCDBCF6B8A37E1389814780D0C9DD5C66",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 9,
+      "cases_total": 9,
+      "fields_matched": 738,
+      "fields_total": 738,
+      "branch_rows_updated": [
+        "E2-04-BR-ELEMENTS-1410",
+        "E2-04-BR-ELEMENTS-1411"
+      ],
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "unexplained_mismatches": 0,
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-branches.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x": "2022.09.0; DOSBox-X SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "dosbox_x_file_version": "2022.09.0",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "source_hashes": {
+        "ELEMENTS.PAS": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "PLAYERBR.PAS": "49FD4289BF963F696F33184D71741ACCFD6B8A37E1389814780D0C9DD5C66",
+        "compare-player-branches.js": "058C16F8AFAEE793F8212D9A457A5579776EAECD6340D1DFFB56383C35C6DE55",
+        "oop_movement.c": "4AD3CAFC693996056DD02BDCBB6A9D48EB58517A2BB0DCBD127FF66BF1E9B430",
+        "verify.ps1": "7EF7EE5AB4F061361687DA21E6699E0F8C375FEE5627D8AFCAC3E71CAA25E57"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 292013,
+        "sha256": "A6E23682764AF58EFCE90142E9EA1652A871BD820D495A1332553042C21C8526"
+      },
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PlayerBranchesOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe'",
+      "summary": "Current-source direct compiled Pascal ElementPlayerTick and shared production outputs match all 9/9 PLAYERBR routes and 738/738 captured fields; one shared runtime suite passed. The frozen branch rows at ELEMENTS.PAS:1410 and :1411 now map both sides through captured message routes plus the existing integrated dark-room activation. The branch predicates themselves were not instrumented; assignments are S-derived. No new acceptance ID, integrated fixture, clean-suite, or blocker closure.",
+      "detail": "PLAYERBR controls one Torch in a light room, zero Torches in a dark room, and a Torch timer already active. The dark-room available-Torch true route is reused from the existing DARKIN integrated capture. Raw current output matches the previously pinned PLAYERBR hash. One fresh Pascal session was run in this checkpoint; no repeatability claim is added. No production gameplay code changed."
     }
+
   ]
 }
