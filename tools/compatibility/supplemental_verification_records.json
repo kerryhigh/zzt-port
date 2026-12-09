@@ -1284,7 +1284,8 @@
         "pascal_probe_source_sha256": "52e25fe7ea468b05749fba54b55a804c1e7182567ed73df8416b82767495f86e",
         "production_elements_source_sha256": "09d754012504974ab46ca6349b94454ee3a8220d31c4b45a838b95c7268711e8",
         "production_comparator_sha256": "36e0dacec7c17773d624d86ab8825d55b3fb6e8c08b828116482e36550d4b975",
-        "production_capture_harness_sha256": "c5d157d4cd2f22a80598bc4186214d1db31140c60014f4f4098d5abf493a8a7"
+        "production_capture_harness_sha256": "c5d157d4cd2f22a80598bc4186214d1db31140c60014f4f4098d5abf493a8a7",
+        "production_game_source_sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9"
       },
       "runtime_suite_runs": 1,
       "runtime_suite_runs_passed": 1,
@@ -1302,7 +1303,7 @@
       },
       "unexplained_mismatches": 0,
       "release_blocker_closed": false,
-      "inventory_revision": "engine-2.0-initial-freeze-correction-12",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-13",
       "inventory_case_count": 58,
       "new_acceptance_cases": 0,
       "integrated_fixture_credit": 0,

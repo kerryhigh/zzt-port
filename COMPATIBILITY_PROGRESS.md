@@ -4,7 +4,7 @@
 **Mandatory blockers closed:** 2/11  
 **Most recent focused engine verification:** 2026-12-09 — `ElementMove stat-present and tile-only routes`; D 2/2 fresh direct Pascal sessions; DP 1/1 comparator invocation; S maps the controlled stat-present route to true and tile-only route to false. All 2/2 routes and 68/68 captured values match; P runtime suite exit 0; no unexplained mismatch. Existing frozen inventory remains 58 cases and E2-04 remains partial; source `7d146289943616febd262a7667c39f6e51bcb36b plus recorded worktree changes`; published [commit `4d1b6b169f2c8dd879e521a3ad9041c3ee9176e3`](https://github.com/kerryhigh/zzt-port/commit/4d1b6b169f2c8dd879e521a3ad9041c3ee9176e3); [evidence](tools/compatibility/evidence/2026-12-09-e2-04-element-move.md)  
 **Last full regression-suite run:** 2026-12-08 — source `41d1afed344bc18a43d9c5fe084ab2f11b729c17` (reused staging directories; not the E2-11 fresh-staging gate)  
-**Frozen inventory:** revision `engine-2.0-initial-freeze-correction-12` (acceptance scope frozen 2026-12-04; source-inventory updates 2026-11-30, 2026-12-09; location correction 2026-12-04)  
+**Frozen inventory:** revision `engine-2.0-initial-freeze-correction-13` (acceptance scope frozen 2026-12-04; source-inventory updates 2026-11-30, 2026-12-09; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
 
 Acceptance status counts are generated from the frozen checklist inventory and the latest recorded full-suite verification. Supplemental focused evidence is reported separately and does not add acceptance closure. Checklist completion markers do not close a release blocker until the blocker pass gate and clean rerun pass.

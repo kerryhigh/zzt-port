@@ -5,7 +5,12 @@
   "blocker": "E2-04",
   "frozen_branch_id": "E2-04-BR-ELEMENTS-0884",
   "routine_id": "E2-04-ROUTINE-ELEMENTS-ELEMENTMOVE",
-  "evidence_class": ["D", "DP", "P", "S"],
+  "evidence_class": [
+    "D",
+    "DP",
+    "P",
+    "S"
+  ],
   "status": "passed_supplemental_routine_local_differential",
   "branch_outcomes": [
     {
@@ -38,7 +43,13 @@
     "capture": "build/runtime-compatibility/oop_movement.wasm",
     "capture_bytes": 288917,
     "capture_sha256": "9e11ccdf1b7fa82f34add8c41b4f79ec155190804e4f7bbf5073f42a2d8804c0",
-    "comparator": "tools/pascal-compat/compare-element-move.js"
+    "comparator": "tools/pascal-compat/compare-element-move.js",
+    "supporting_implementations": [
+      "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_get",
+      "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move",
+      "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
+    ],
+    "supporting_source_sha256": "7b72235ba2f1e87c793fc5a307827ec29d85ad48f4a89939a7bd46c781798cf9"
   },
   "comparison": {
     "direct_pascal_sessions": 2,

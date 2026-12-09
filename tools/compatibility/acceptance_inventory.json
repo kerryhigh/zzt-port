@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "inventory_revision": "engine-2.0-initial-freeze-correction-12",
+  "inventory_revision": "engine-2.0-initial-freeze-correction-13",
   "frozen_date": "2026-12-04",
   "baseline": {
     "project_version_1_0": "LibZoo",
@@ -13290,9 +13290,9 @@
         ],
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_move",
-          "third_party/libzoo/src/libzoo/zoo_stat.c::zoo_stat_get",
-          "third_party/libzoo/src/libzoo/zoo_stat.c::zoo_stat_move",
-          "third_party/libzoo/src/libzoo/zoo_board.c::zoo_board_draw_tile"
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_get",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
         ],
         "test_fixture": [
           "tools/pascal-compat/ELMOVE.PAS",
@@ -31627,9 +31627,9 @@
         "verification_result": "Routine-local direct Pascal/production differential covers both outcomes of the statId >= 0 branch. Two fresh Pascal sessions produced byte-identical output; 2/2 routes and 68/68 captured state/draw values matched. Shared runtime regression passed. Caller-wide and integrated gameplay behavior remain partial.",
         "production_implementation": [
           "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_element_move",
-          "third_party/libzoo/src/libzoo/zoo_stat.c::zoo_stat_get",
-          "third_party/libzoo/src/libzoo/zoo_stat.c::zoo_stat_move",
-          "third_party/libzoo/src/libzoo/zoo_board.c::zoo_board_draw_tile"
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_get",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_move",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile"
         ],
         "oracle_output": {
           "files": [
@@ -62976,6 +62976,21 @@
       "E2-04-ROUTINE-ELEMENTS-ELEMENTMOVE"
     ],
     "branch_site_ids_mapped": [
+      "E2-04-BR-ELEMENTS-0884"
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md",
+    "machine_evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.json"
+  },
+  "source_inventory_mapping_correction_7": {
+    "revision": "engine-2.0-initial-freeze-correction-13",
+    "previous_revision": "engine-2.0-initial-freeze-correction-12",
+    "date": "2026-12-09",
+    "reason": "Correct the supporting production source locations for the existing ElementMove mapping: zoo_stat_get, zoo_stat_move, and zoo_board_draw_tile are defined in zoo_game.c. The direct comparison and result are unchanged. No acceptance case or ID changed; the frozen acceptance count remains 58.",
+    "acceptance_case_ids_changed": [],
+    "source_routine_ids_corrected": [
+      "E2-04-ROUTINE-ELEMENTS-ELEMENTMOVE"
+    ],
+    "branch_site_ids_corrected": [
       "E2-04-BR-ELEMENTS-0884"
     ],
     "evidence": "tools/compatibility/evidence/2026-12-09-e2-04-element-move.md",
