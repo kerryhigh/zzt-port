@@ -2,7 +2,7 @@
 
 **Milestone status:** in progress  
 **Mandatory blockers closed:** 2/11  
-**Most recent focused engine verification:** 2026-12-09 — `ElementTransporterDraw StepX=0 branch`; D 1/1 direct Pascal probe session; DP 1/1 comparator invocation and 16/16 glyph values matched; S maps StepX from explicit fixture setup, without predicate instrumentation; P runtime compatibility suite passed twice; zero unexplained mismatches; source `f03cf332a26ad23f17d4e938b6e7067345267b34`; [evidence](tools/compatibility/evidence/2026-12-09-e2-04-transporter-draw-stepx-branch.md)  
+**Most recent focused engine verification:** 2026-12-09 — `ElementTransporterDraw StepX=0 branch`; D 1/1 direct Pascal probe session; DP 1/1 comparator invocation and 16/16 glyph values matched; S maps StepX from explicit fixture setup, without predicate instrumentation; P runtime compatibility suite passed twice; zero unexplained mismatches; source `f03cf332a26ad23f17d4e938b6e7067345267b34`; published [commit `776c318675f779c48fee331cf61410ddd8717c4c`](https://github.com/kerryhigh/zzt-port/commit/776c318675f779c48fee331cf61410ddd8717c4c); [evidence](tools/compatibility/evidence/2026-12-09-e2-04-transporter-draw-stepx-branch.md)  
 **Last full regression-suite run:** 2026-12-08 — source `41d1afed344bc18a43d9c5fe084ab2f11b729c17` (reused staging directories; not the E2-11 fresh-staging gate)  
 **Frozen inventory:** revision `engine-2.0-initial-freeze-correction-11` (acceptance scope frozen 2026-12-04; source-inventory updates 2026-11-30, 2026-12-09; location correction 2026-12-04)  
 **Reference source hashes:** [`reference_source_hashes.sha256`](tools/compatibility/reference_source_hashes.sha256)
