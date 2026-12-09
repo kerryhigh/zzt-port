@@ -452,6 +452,24 @@
       "remote_parent": "badb15a20127a6f61007db8aab1e0c56218567b3",
       "subject": "docs(E2-05): link published locked flow evidence",
       "verification": "Connected @GitHub integration verified the exact tree, mapped parent, updated branch, generated progress report, source attribution, supplemental record, and evidence readback."
+    },
+    {
+      "local": "265c7e26df5d4128249134fb8d5bdfc2d8ed5d76",
+      "remote": "9bb866848c2cba2369024ed6d4d1d859dfe761b6",
+      "tree": "03d093457d9fa1ea8fc8c0d928bbecd2160dc244",
+      "local_parent": "dab0981f9dee0b1e761f7ec527efdcac13911585",
+      "remote_parent": "19a478e912e5178aba1a04aecbdd8b1304a60b08",
+      "subject": "docs(github): map locked flow report checkpoint",
+      "verification": "Connected @GitHub integration branch readback confirmed the same tree and mapped parent; this previously published local checkpoint is added to the provenance ledger."
+    },
+    {
+      "local": "000109177e7273a6532dbaf3f8b2e2a5a2a53c36",
+      "remote": "86bfa6735018070da1fa167af5f3f597ec408b56",
+      "tree": "351d55c47f2fee6bd2f031cb789d644f6716e128",
+      "local_parent": "265c7e26df5d4128249134fb8d5bdfc2d8ed5d76",
+      "remote_parent": "9bb866848c2cba2369024ed6d4d1d859dfe761b6",
+      "subject": "docs(E2-01): refresh shared editor API evidence map",
+      "verification": "Connected @GitHub integration verified the exact local tree and mapped parent, advanced main without force, and read back the commit, checklist, inventory, and evidence file."
     }
   ]
 }
