@@ -8807,6 +8807,136 @@
       "cell_producer_inventory_sha256_at_test_time": "c83152542fe683a6bf442949e277e8b90fa4a32500c57d4130c5ea261d4409dd",
       "direct_pascal_state_output_bytes": 1688,
       "direct_pascal_state_output_sha256": "3e358870c78658965791dc57f5acdff3a98abf96a87f61381a9661ad31c7d8be"
+    },
+    {
+      "id": "2026-12-10-e2-08-element-move-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "ElementMove BoardDrawTile calls at ELEMENTS.PAS:888 and :890",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "e25715782bf41f89adb55d8f7384d5502e05502a",
+      "source_tree_sha": "5ca93e7557683bde6b23d87813e993801d6ecf22",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 214,
+      "direct_pascal_raw_output_sha256": "821e2629e156a1ee16ff397de3c41cfa8db41437fe63e9e12a1fb8b9ba74e28c",
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/ELMOVE.OUT",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "cases_matched": 2,
+      "cases_total": 2,
+      "fields_matched": 68,
+      "fields_total": 68,
+      "state_comparison_cases_matched": 2,
+      "state_comparison_cases_total": 2,
+      "state_comparison_fields_matched": 36,
+      "state_comparison_fields_total": 36,
+      "route_header_fields_matched": 0,
+      "route_header_fields_total": 0,
+      "ordered_cell_writes_matched": 6,
+      "ordered_cell_writes_total": 6,
+      "event_fields_matched": 32,
+      "event_fields_total": 32,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 308334,
+      "production_wasm_sha256": "b42d9512cb3453bf91d61abaaf815bae9271f1cdf3ea646eb25dab24d2064c18",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-element-move-cell-writes.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "cell_producer_inventory_total": 264,
+      "cell_producer_inventory_verified": 68,
+      "cell_producer_inventory_partial": 12,
+      "cell_producer_inventory_source_only": 184,
+      "cell_producer_inventory_pending": 0,
+      "summary": "The focused -ElementMoveOnly run passed with two fresh direct Pascal sessions; both 214-byte captures matched each other and the pinned oracle. The production comparison matched both routes and 68/68 state/draw fields; the tile-only route executed the two ordered redraws at ELEMENTS.PAS:888 and :890. The shared runtime suite passed. No acceptance, integrated replay, clean-suite, or blocker-closure credit.",
+      "detail": "The tile-only ElementMove route copies the Boulder to screen (11,9), attribute $2E, CP437 $FE, then clears the old cell at (10,9), attribute $0F, CP437 $20. The separate stat-present route delegates to MoveStat and is retained in the same probe but does not execute these call sites. This verifies the two source locations for the tile-only path only; AC002 remains partial and AC005 pending.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 308334,
+        "sha256": "b42d9512cb3453bf91d61abaaf815bae9271f1cdf3ea646eb25dab24d2064c18"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "52e25fe7ea468b05749fba54b55a804c1e7182567ed73df8416b82767495f86e",
+        "comparator_sha256": "36e0dacec7c17773d624d86ab8825d55b3fb6e8c08b828116482e36550d4b975",
+        "pascal_verifier_sha256": "6ff145deb8e8536dab6411ef2bdaf9f9e98689b27860b667ee42efd1ea2c22bb",
+        "production_capture_harness_sha256": "9550a77ec561fb9a03e0ddaf4fb3bd2a1db92300583ce3760eb1b0a2bf4c5c13",
+        "runtime_verifier_sha256": "cc11e35627c5fc1eefa18025608ce6dd208524651fa5b75f33a3701c6b59db42",
+        "cell_inventory_builder_sha256": "58db9c5ec688829cf71a35f4e50437ce3f45d9153903cb9fde50b1193023d8e9",
+        "cell_inventory_after_verification_sha256": "05604e227c9dd194297c23502e7a5984e027163c8de767b1d039e1d48d7cd088",
+        "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067"
+      },
+      "verification_commands": [
+        "pwsh -NoProfile -File tools/pascal-compat/verify.ps1 -ElementMoveOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; two fresh compiled-Pascal sessions, pinned-output comparison, D/DP comparison, and shared runtime suite)",
+        "py tools/compatibility/build_cell_producer_inventory.py --check (exit 0; frozen 264 source locations: 68 verified, 12 partial, 184 presentation/source-derived, 0 pending)"
+      ],
+      "oracle_interventions": "ELMOVE.PAS runs the original ElementMove twice after controlled WorldCreate/BoardCreate setup: once with a stat at the moved Boulder and once through the tile-only branch. A VideoWriteText callback records screen coordinates, attributes, and CP437 character bytes while suppressing physical output. Production calls the shared zoo_element_move and zoo_board_draw_tile code through its video callback. The production comparator supplies deterministic WASM malloc/free/realloc callbacks; it compares state and writes and does not require host pointer equality.",
+      "blocker_closure_credit": 0,
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0888",
+        "E2-08-DRAW-ELEMENTS-0890"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-element-move/ELMOVE1.OUT",
+        "build/pascal-compat-element-move/ELMOVE2.OUT"
+      ],
+      "oracle_capture_files": [
+        "tools/pascal-compat/oracle-outputs/ELMOVE.OUT"
+      ],
+      "oracle_git_blob_sha": "a5f4bd5faf1a603ba0ff4fcbe586538bc319eea1",
+      "oracle_output_line_endings_normalized": false,
+      "direct_pascal_output_matches_pin": true,
+      "local_source_commit": "362a5e7333025cbf66929e4b05facf35e341f676",
+      "local_source_tree_sha": "7c28ac51c1ac0bb2024b356240b6061fa8f7a58a",
+      "published_source_commit": "49172d4c1660b4d0fbccee503a0263c93143fe27",
+      "published_revision": "49172d4c1660b4d0fbccee503a0263c93143fe27",
+      "published_parent": "165d80a780b79d5d0421777361e9164ae274d424",
+      "published_tree_sha": "7c28ac51c1ac0bb2024b356240b6061fa8f7a58a",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "explained_test_harness_diagnostic_failures": 0,
+      "initial_diagnostic": null,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "f15ab0b63ec49d892aff2b8c4f19cdf14568e7b7c7a6c578a9f0522cd9b5cf50",
+      "direct_pascal_state_output_bytes": 0,
+      "direct_pascal_state_output_sha256": null,
+      "callsite_specific_ordered_cell_writes_matched": 2,
+      "callsite_specific_event_fields_matched": 8
     }
   ]
 }
