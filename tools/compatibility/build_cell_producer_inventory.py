@@ -249,6 +249,37 @@ DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION = {
         "This is caller-slice evidence only and provides no integrated-fixture or AC005 completion credit."
     ),
 }
+TEXT_WINDOW_CLOSE_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_close",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_store_display",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_restore_display",
+        "third_party/libzoo/src/libzoo/zoo.c::zoo_free_display",
+        "tools/runtime-compat/window_close.c::run_window_close_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/WNCLOSE.PAS",
+        "tools/pascal-compat/compare-window-close.js",
+        "tools/pascal-compat/verify.ps1 -TextWindowCloseOnly",
+        "tools/runtime-compat/window_close.c",
+    ],
+    "oracle_output": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-result.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-events.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-open-screen.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-frames.out",
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-call-sites.md",
+    "verification_result": (
+        "One fresh direct compiled-Pascal capture and one current D/DP comparison passed: 10/10 close frames, "
+        "1980/1980 ordered cell writes and 7920/7920 event fields, 40000/40000 frame-screen bytes, "
+        "and 4000/4000 final restored-screen bytes matched. The focused production runtime suite passed once. "
+        "Only the TextWindowDrawClose write sites at TXTWIND.PAS:136-137 are verified; AC002 remains partial "
+        "and AC005 remains pending."
+    ),
+}
+
 DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 406): BOARD_BORDER_DIRECT_VERIFICATION,
     ("GAME.PAS", 407): BOARD_BORDER_DIRECT_VERIFICATION,
@@ -263,6 +294,8 @@ DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 396): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1291): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1298): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 136): TEXT_WINDOW_CLOSE_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 137): TEXT_WINDOW_CLOSE_DIRECT_VERIFICATION,
 }
 
 

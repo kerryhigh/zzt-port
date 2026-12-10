@@ -148,3 +148,7 @@ tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-2.out -text !eo
 tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40-1.out -text !eol whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40-2.out -text !eol whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-09-e2-08-player-tick-sound.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-result.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-events.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-open-screen.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-frames.out -text whitespace=cr-at-eol
