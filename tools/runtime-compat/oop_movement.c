@@ -57,6 +57,15 @@ static bool force_elapsed_for_tick_check;
 static bool integrated_fixed_clock_enabled;
 static int16_t integrated_fixed_clock_hsecs;
 static int16_t slime_compat_outputs[5 * 40];
+#define SLIME_TICK_CELL_CASE_COUNT 6
+#define SLIME_TICK_CELL_MAX_EVENTS 16
+#define SLIME_TICK_CELL_EVENT_FIELDS 4
+#define SLIME_TICK_CELL_OUTPUT_STRIDE (3 + SLIME_TICK_CELL_MAX_EVENTS * SLIME_TICK_CELL_EVENT_FIELDS)
+static int16_t slime_tick_cell_outputs[SLIME_TICK_CELL_CASE_COUNT * SLIME_TICK_CELL_OUTPUT_STRIDE];
+static bool slime_tick_cell_capture_enabled;
+static int slime_tick_cell_capture_case_index;
+static int slime_tick_cell_event_count;
+static int slime_tick_cell_event_overflow;
 static int16_t bomb_tick_outputs[6 * 23];
 static int16_t bullet_tick_outputs[11 * 32];
 static int16_t bomb_touch_outputs[3 * 28];
@@ -666,6 +675,21 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (slime_tick_cell_capture_enabled) {
+		int offset = slime_tick_cell_capture_case_index * SLIME_TICK_CELL_OUTPUT_STRIDE;
+		if (slime_tick_cell_event_count < SLIME_TICK_CELL_MAX_EVENTS) {
+			int event_offset = offset + 3 + slime_tick_cell_event_count * SLIME_TICK_CELL_EVENT_FIELDS;
+			slime_tick_cell_outputs[event_offset] = x;
+			slime_tick_cell_outputs[event_offset + 1] = y;
+			slime_tick_cell_outputs[event_offset + 2] = color;
+			slime_tick_cell_outputs[event_offset + 3] = character;
+		} else {
+			slime_tick_cell_event_overflow = 1;
+		}
+		slime_tick_cell_event_count++;
+		slime_tick_cell_outputs[offset + 1] = (int16_t) slime_tick_cell_event_count;
+		slime_tick_cell_outputs[offset + 2] = (int16_t) slime_tick_cell_event_overflow;
+	}
 	if (spinning_gun_cell_capture_enabled
 		&& x == spinning_gun_cell_target_x && y == spinning_gun_cell_target_y) {
 		int offset = spinning_gun_cell_case_index * 5;
@@ -3115,32 +3139,63 @@ static void capture_slime_compat_state(int16_t case_id) {
 	}
 }
 
+static void begin_slime_tick_cell_capture(int route_id) {
+	int offset = (route_id - 1) * SLIME_TICK_CELL_OUTPUT_STRIDE;
+	slime_tick_cell_capture_case_index = route_id - 1;
+	slime_tick_cell_event_count = 0;
+	slime_tick_cell_event_overflow = 0;
+	slime_tick_cell_outputs[offset] = (int16_t) route_id;
+	slime_tick_cell_outputs[offset + 1] = 0;
+	slime_tick_cell_outputs[offset + 2] = 0;
+	slime_tick_cell_capture_enabled = true;
+}
+
+static void end_slime_tick_cell_capture(void) {
+	slime_tick_cell_capture_enabled = false;
+}
+
 int32_t run_slime_tick_capture_checks(void) {
 	reset_slime_compat_state(1, 2, 0x0F);
+	begin_slime_tick_cell_capture(1);
 	zoo_element_defs[ZOO_E_SLIME].tick_func(&state, 1);
+	end_slime_tick_cell_capture();
 	capture_slime_compat_state(1);
 
 	reset_slime_compat_state(2, 2, 0x0F);
+	begin_slime_tick_cell_capture(2);
 	zoo_element_defs[ZOO_E_SLIME].tick_func(&state, 1);
+	end_slime_tick_cell_capture();
 	capture_slime_compat_state(2);
 
 	reset_slime_compat_state(3, 2, 0x08);
+	begin_slime_tick_cell_capture(3);
 	zoo_element_defs[ZOO_E_SLIME].tick_func(&state, 1);
+	end_slime_tick_cell_capture();
 	capture_slime_compat_state(3);
 
 	reset_slime_compat_state(2, 2, 0x00);
+	begin_slime_tick_cell_capture(4);
 	zoo_element_defs[ZOO_E_SLIME].tick_func(&state, 1);
+	end_slime_tick_cell_capture();
 	capture_slime_compat_state(4);
 
 	reset_slime_compat_state(2, 2, 0x03);
+	begin_slime_tick_cell_capture(5);
 	zoo_element_defs[ZOO_E_SLIME].tick_func(&state, 1);
+	end_slime_tick_cell_capture();
+	begin_slime_tick_cell_capture(6);
 	zoo_element_defs[ZOO_E_SLIME].tick_func(&state, 2);
+	end_slime_tick_cell_capture();
 	capture_slime_compat_state(5);
 	return 0;
 }
 
 uint32_t slime_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) slime_compat_outputs;
+}
+
+uint32_t slime_tick_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) slime_tick_cell_outputs;
 }
 
 static void reset_centipede_state(int chain_length) {

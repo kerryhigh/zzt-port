@@ -725,6 +725,36 @@ TRANSPORTER_TICK_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+SLIME_TICK_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_slime_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_stat_remove",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_slime_tick_capture_checks",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/SLIMEPRB.PAS",
+        "tools/pascal-compat/compare-slime-tick.js",
+        "tools/pascal-compat/compare-slime-tick-cells.js",
+        "tools/pascal-compat/verify.ps1 -SlimeTickOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-slime-tick-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-slime-tick-cell-writes.md",
+    "verification_result": (
+        "Two focused Slime tick verification runs each used two fresh TP 5.5/DOSBox-X sessions; each pair "
+        "repeated the 557-byte SLIMEPRB.OUT state capture and 230-byte SLIMCE.OUT cell capture byte-for-byte. "
+        "Both current D/DP comparisons matched the existing five state routes and all six cell routes: "
+        "15 ordered writes and 78/78 cell-route/event fields. The three spread routes exercise the explicit "
+        "BoardDrawTile at ELEMENTS.PAS:747; the trapped route preserves RemoveStat's empty-tile redraw before "
+        "the explicit Breakable redraw at :762. Both shared runtime-suite runs passed. This verifies these "
+        "two source call sites for the listed paths only; AC002 remains partial, AC005 remains pending, and no "
+        "integrated replay, clean-suite, acceptance closure, or blocker closure is claimed."
+    ),
+}
+
 BOMB_TOUCH_CELL_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -804,6 +834,8 @@ SLIME_TOUCH_CELL_DIRECT_VERIFICATION = {
 
 
 DRAW_SITE_VERIFICATION = {
+    ("ELEMENTS.PAS", 747): SLIME_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 762): SLIME_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 656): TRANSPORTER_TICK_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 947): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,

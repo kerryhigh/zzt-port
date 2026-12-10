@@ -1,12 +1,55 @@
 program SlimeProbe;
 uses Crt, Video, GameVars, Elements, Game;
+const
+	MAX_CELL_WRITES = 16;
+var
+	cellOutput: text;
+	captureCellWrites: boolean;
+	cellWriteCount: integer;
+	cellWriteOverflow: boolean;
+	cellWriteValues: array[1..MAX_CELL_WRITES, 1..5] of integer;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
 begin
+	if captureCellWrites then begin
+		cellWriteCount := cellWriteCount + 1;
+		if cellWriteCount <= MAX_CELL_WRITES then begin
+			cellWriteValues[cellWriteCount, 1] := x;
+			cellWriteValues[cellWriteCount, 2] := y;
+			cellWriteValues[cellWriteCount, 3] := color;
+			cellWriteValues[cellWriteCount, 4] := Length(text);
+			if Length(text) > 0 then
+				cellWriteValues[cellWriteCount, 5] := Ord(text[1])
+			else
+				cellWriteValues[cellWriteCount, 5] := -1;
+		end else
+			cellWriteOverflow := true;
+	end;
 end;
 {$F-}
 var
 	output: text;
+
+procedure BeginCellCapture;
+begin
+	cellWriteCount := 0;
+	cellWriteOverflow := false;
+	captureCellWrites := true;
+end;
+
+procedure FinishCellCapture(routeId: integer);
+var
+	i: integer;
+begin
+	captureCellWrites := false;
+	Write(cellOutput, routeId, ' ', cellWriteCount, ' ', Ord(cellWriteOverflow));
+	for i := 1 to cellWriteCount do
+		if i <= MAX_CELL_WRITES then
+			Write(cellOutput, ' ', cellWriteValues[i, 1], ' ', cellWriteValues[i, 2],
+				' ', cellWriteValues[i, 3], ' ', cellWriteValues[i, 4], ' ', cellWriteValues[i, 5]);
+	WriteLn(cellOutput);
+	Flush(cellOutput);
+end;
 
 procedure SetupSlime(p1, p2: integer; openMask: byte);
 var
@@ -79,28 +122,44 @@ begin
 	WorldCreate;
 	Assign(output, 'SLIMEPRB.OUT');
 	Rewrite(output);
+	Assign(cellOutput, 'SLIMCE.OUT');
+	Rewrite(cellOutput);
+	captureCellWrites := false;
 
 	SetupSlime(1, 2, 15);
+	BeginCellCapture;
 	ElementDefs[E_SLIME].TickProc(1);
+	FinishCellCapture(1);
 	WriteState(1);
 
 	SetupSlime(2, 2, 15);
+	BeginCellCapture;
 	ElementDefs[E_SLIME].TickProc(1);
+	FinishCellCapture(2);
 	WriteState(2);
 
 	SetupSlime(3, 2, 8);
+	BeginCellCapture;
 	ElementDefs[E_SLIME].TickProc(1);
+	FinishCellCapture(3);
 	WriteState(3);
 
 	SetupSlime(2, 2, 0);
+	BeginCellCapture;
 	ElementDefs[E_SLIME].TickProc(1);
+	FinishCellCapture(4);
 	WriteState(4);
 
 	SetupSlime(2, 2, 3);
+	BeginCellCapture;
 	ElementDefs[E_SLIME].TickProc(1);
+	FinishCellCapture(5);
+	BeginCellCapture;
 	ElementDefs[E_SLIME].TickProc(2);
+	FinishCellCapture(6);
 	WriteState(5);
 
 	Close(output);
+	Close(cellOutput);
 	Dispose(IoTmpBuf);
 end.

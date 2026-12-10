@@ -525,7 +525,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_oop_bind_world_unload_checks', '-Wl,--export=oop_bind_world_unload_fixture_ptr', '-Wl,--export=oop_bind_world_unload_output_ptr',
 	'-Wl,--export=run_oop_bind_world_unload_multi_checks', '-Wl,--export=oop_bind_world_unload_multi_fixture_ptr', '-Wl,--export=oop_bind_world_unload_multi_output_ptr',
 	'-Wl,--export=run_oop_bind_world_unload_inactive_checks', '-Wl,--export=oop_bind_world_unload_inactive_fixture_ptr', '-Wl,--export=oop_bind_world_unload_inactive_output_ptr',
-    '-Wl,--export=run_slime_tick_capture_checks', '-Wl,--export=slime_tick_output_ptr',
+    '-Wl,--export=run_slime_tick_capture_checks', '-Wl,--export=slime_tick_output_ptr', '-Wl,--export=slime_tick_cell_output_ptr',
     '-Wl,--export=run_bullet_tick_capture_checks', '-Wl,--export=bullet_tick_output_ptr',
     '-Wl,--export=run_bomb_tick_capture_checks', '-Wl,--export=bomb_tick_output_ptr', '-Wl,--export=bomb_tick_cell_output_ptr',
 	'-Wl,--export=run_bomb_touch_capture_checks', '-Wl,--export=bomb_touch_output_ptr', '-Wl,--export=bomb_touch_cell_output_ptr',

@@ -47,6 +47,7 @@ param(
 	[switch]$DrawSurroundingsPhaseTwoNonBreakableOnly,
 	[switch]$TigerTickOnly,
 	[switch]$StarTickOnly,
+	[switch]$SlimeTickOnly,
 	[switch]$BlinkWallTickOnly,
 	[switch]$SpinningGunTickOnly,
 	[switch]$ConveyorTickOnly,
@@ -325,6 +326,7 @@ if ($TextWindowFileOnly) { $stageName = 'pascal-compat-text-window-files' }
 if ($GamePromptEndPlayOnly) { $stageName = 'pascal-compat-gameprompt-end-play' }
 if ($ElementMoveOnly) { $stageName = 'pascal-compat-element-move' }
 if ($TigerTickOnly) { $stageName = 'pascal-compat-tiger-tick' }
+if ($SlimeTickOnly) { $stageName = 'pascal-compat-slime-tick' }
 if ($TransitionCellsOnly) { $stageName = 'pascal-compat-transition-cells' }
 $stageRoot = [IO.Path]::GetFullPath((Join-Path $buildRoot $stageName))
 $buildPrefix = $buildRoot.TrimEnd('\') + '\'
@@ -5546,6 +5548,61 @@ if ($TigerTickOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused TigerTick direct Pascal repeat, runtime, and D/DP branch comparison passed.'
+	return
+}
+
+if ($SlimeTickOnly) {
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'SLIMEPRB.PAS') -Destination (Join-Path $stageRoot 'SLIMEPRB.PAS')
+	Write-Host 'Compiling the reconstructed Pascal engine units for the focused Slime tick probe.'
+	Invoke-DosboxSession 'SLIMETICK-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling the direct Turbo Pascal Slime tick probe.'
+	Invoke-DosboxSession 'SLIMETICK-COMPILE' @('TPC.EXE /B /EBIN /UBIN SLIMEPRB.PAS > SLIMEPRB.LOG') 'max'
+	$probeLogPath = Join-Path $stageRoot 'SLIMEPRB.LOG'
+	if ([IO.File]::ReadAllText($probeLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal Slime probe compilation reported an error. See $probeLogPath."
+	}
+	$slimeStateOutput = Join-Path $stageRoot 'SLIMEPRB.OUT'
+	$slimeCellOutput = Join-Path $stageRoot 'SLIMCE.OUT'
+	$stateCaptures = [Collections.Generic.List[byte[]]]::new()
+	$cellCaptures = [Collections.Generic.List[byte[]]]::new()
+	foreach ($runName in @('SLIMETICK-RUN-A', 'SLIMETICK-RUN-B')) {
+		foreach ($outputPath in @($slimeStateOutput, $slimeCellOutput)) {
+			if (Test-Path -LiteralPath $outputPath -PathType Leaf) { Remove-Item -LiteralPath $outputPath -Force }
+		}
+		Write-Host "Running direct Turbo Pascal Slime state/cell capture in fresh session $runName."
+		Invoke-DosboxSession $runName @('BIN\SLIMEPRB.EXE') '5000'
+		if (-not (Test-Path -LiteralPath $slimeStateOutput -PathType Leaf) -or
+			-not (Test-Path -LiteralPath $slimeCellOutput -PathType Leaf)) {
+			throw "Slime tick probe omitted SLIMEPRB.OUT or SLIMCE.OUT in $runName. See $stageRoot\$runName.LOG."
+		}
+		$stateCaptures.Add([IO.File]::ReadAllBytes($slimeStateOutput))
+		$cellCaptures.Add([IO.File]::ReadAllBytes($slimeCellOutput))
+	}
+	if ([Convert]::ToBase64String($stateCaptures[0]) -cne [Convert]::ToBase64String($stateCaptures[1]) -or
+		[Convert]::ToBase64String($cellCaptures[0]) -cne [Convert]::ToBase64String($cellCaptures[1])) {
+		throw 'Direct Turbo Pascal Slime state/cell captures differ across two fresh DOSBox-X sessions.'
+	}
+	Write-Host 'Slime state and cell captures repeated byte-identically in two fresh DOSBox-X sessions.'
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-slime-tick.js' `
+			$slimeStateOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Slime tick state comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-slime-tick-cells.js' `
+			$slimeCellOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Slime tick cell comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused Slime tick state and cell-write comparisons passed.'
 	return
 }
 
@@ -11179,6 +11236,10 @@ try {
         (Join-Path $stageRoot 'SLIMEPRB.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Slime tick comparison failed with exit code $LASTEXITCODE." }
+	& node 'tools/pascal-compat/compare-slime-tick-cells.js' `
+		(Join-Path $stageRoot 'SLIMCE.OUT') `
+		(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+	if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Slime tick cell comparison failed with exit code $LASTEXITCODE." }
 	& node 'tools/pascal-compat/compare-slime-touch.js' `
 		(Join-Path $stageRoot 'DAMAGE.OUT') `
 		(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
