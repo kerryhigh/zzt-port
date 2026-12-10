@@ -9428,11 +9428,11 @@
       "evidence_class": "D+DP",
       "result": "passed_final_frozen_cell_and_sound_producer_accounting; E2-08-AC005 complete; E2-08-AC002 remains partial",
       "acceptance_case_status": "complete",
-      "source_revision": "c41bee52e46e6ca13281a416f2b43c0508c9f505",
-      "source_tree_sha": "d0dd66c9b4cdf74ff38200f87ad1fc0ec977d687",
-      "local_source_commit": "c41bee52e46e6ca13281a416f2b43c0508c9f505",
-      "local_source_tree_sha": "d0dd66c9b4cdf74ff38200f87ad1fc0ec977d687",
-      "worktree_changes_included_in_checkpoint": true,
+      "source_revision": "4761db4ba2a39345cdff3ac453d1195b6bc6feca",
+      "source_tree_sha": "b22af9381b67f25a194cdd49ab0215d7a8b7c48e",
+      "local_source_commit": "4761db4ba2a39345cdff3ac453d1195b6bc6feca",
+      "local_source_tree_sha": "b22af9381b67f25a194cdd49ab0215d7a8b7c48e",
+      "worktree_changes_included_in_checkpoint": false,
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_output_repeated_identically": true,
@@ -9530,9 +9530,14 @@
       "explained_test_harness_diagnostic_failures": 1,
       "initial_diagnostic": "An initial standalone POPCEL harness attempt lacked explicit capture flag/count and IoTmpBuf initialization and timed out. TextWindowInit was already present. The harness was corrected, after which two fresh direct Pascal sessions, pinned output, production differential, and the shared runtime suite passed; no compatibility mismatch was observed.",
       "direct_pascal_output_line_endings_normalized": true,
-      "published_checkpoint_verified": false,
-      "publication_status": "pending_GitHub_integration_checkpoint",
-      "differential_comparisons_passed": 1
+      "published_checkpoint_verified": true,
+      "publication_status": "verified_via_GitHub_integration",
+      "differential_comparisons_passed": 1,
+      "published_file_read_verified": true,
+      "published_source_commit": "2696a350e794e609afee21f1c872ad7602ec7534",
+      "published_revision": "2696a350e794e609afee21f1c872ad7602ec7534",
+      "published_parent": "da423a026b033b8253c88cc7560c12b37d365e66",
+      "published_tree_sha": "b22af9381b67f25a194cdd49ab0215d7a8b7c48e"
     }
   ]
 }
