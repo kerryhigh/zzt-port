@@ -1,0 +1,168 @@
+star-15 0 179 9
+star-15 1 47 10
+star-15 2 196 11
+star-15 3 92 12
+star-14 0 179 15
+star-14 1 47 9
+star-14 2 196 10
+star-14 3 92 11
+star-255 0 179 0
+transporter 0 0 94
+transporter 0 1 126
+transporter 0 2 94
+transporter 0 3 45
+transporter 1 0 118
+transporter 1 1 95
+transporter 1 2 118
+transporter 1 3 45
+transporter 2 0 40
+transporter 2 1 60
+transporter 2 2 40
+transporter 2 3 179
+transporter 3 0 41
+transporter 3 1 62
+transporter 3 2 41
+transporter 3 3 179
+transporter-tick 0 0 1 9 9 15 94
+transporter-tick 0 1 1 9 9 15 126
+transporter-tick 0 2 1 9 9 15 94
+transporter-tick 0 3 1 9 9 15 45
+transporter-tick 1 0 1 9 9 15 118
+transporter-tick 1 1 1 9 9 15 95
+transporter-tick 1 2 1 9 9 15 118
+transporter-tick 1 3 1 9 9 15 45
+transporter-tick 2 0 1 9 9 15 40
+transporter-tick 2 1 1 9 9 15 60
+transporter-tick 2 2 1 9 9 15 40
+transporter-tick 2 3 1 9 9 15 179
+transporter-tick 3 0 1 9 9 15 41
+transporter-tick 3 1 1 9 9 15 62
+transporter-tick 3 2 1 9 9 15 41
+transporter-tick 3 3 1 9 9 15 179
+player phase-00 1 31 1 1 9 9 31 1
+player phase-01 2 15 1 1 9 9 15 2
+player phase-02 1 63 1 1 9 9 63 1
+player phase-03 2 15 1 1 9 9 15 2
+player phase-04 1 95 1 1 9 9 95 1
+player phase-05 2 15 1 1 9 9 15 2
+player phase-06 1 127 1 1 9 9 127 1
+player phase-07 2 15 1 1 9 9 15 2
+player phase-08 1 47 1 1 9 9 47 1
+player phase-09 2 15 1 1 9 9 15 2
+player phase-10 1 79 1 1 9 9 79 1
+player phase-11 2 15 1 1 9 9 15 2
+player phase-12 1 111 1 1 9 9 111 1
+player phase-13 2 15 1 1 9 9 15 2
+player energized-expires 1 31 0 2 9 9 31 1 9 9 31 1
+player normal-character-reset 2 31 0 1 9 9 31 2
+player normal-color-reset 2 31 0 1 9 9 31 2
+player normal-stable 2 31 0 0
+player-sound torch-expiry 0 0 1 0 3 1 1 1 1 6 48 1 32 1 16 1 0 0 0 0 0 0 0 0
+player-sound energizer-warning 0 10 1 0 9 1 1 1 1 14 32 3 26 3 23 3 22 3 21 3 19 3 16 3
+pusher 0 16
+pusher 1 17
+pusher 2 30
+pusher 3 31
+duplicator 0 250
+duplicator 1 250
+duplicator 2 249
+duplicator 3 248
+duplicator 4 111
+duplicator 5 79
+object 0 0
+object 1 1
+object 65 65
+object 130 130
+object 255 255
+object 256 0
+object -1 255
+line 0 249
+line 1 208
+line 2 210
+line 3 186
+line 4 181
+line 5 188
+line 6 187
+line 7 185
+line 8 198
+line 9 200
+line 10 201
+line 11 204
+line 12 205
+line 13 202
+line 14 203
+line 15 206
+bomb -1 255 47
+bomb 0 0 11
+bomb 1 1 11
+bomb 2 2 50
+bomb 8 8 56
+bomb 207 207 255
+bomb 208 208 0
+bomb 255 255 47
+bomb 256 0 11
+spinning 0 24
+spinning 1 24
+spinning 2 26
+spinning 3 26
+spinning 4 25
+spinning 5 25
+spinning 6 27
+spinning 7 27
+spinning 8 24
+spinning 9 24
+spinning 10 26
+spinning 11 26
+spinning 12 25
+spinning 13 25
+spinning 14 27
+spinning 15 27
+blink-wall 206
+conveyor-cw 0 179
+conveyor-ccw 0 92
+conveyor-cw 1 179
+conveyor-ccw 1 92
+conveyor-cw 2 179
+conveyor-ccw 2 196
+conveyor-cw 3 47
+conveyor-ccw 3 196
+conveyor-cw 4 47
+conveyor-ccw 4 47
+conveyor-cw 5 47
+conveyor-ccw 5 47
+conveyor-cw 6 196
+conveyor-ccw 6 179
+conveyor-cw 7 196
+conveyor-ccw 7 179
+conveyor-cw 8 196
+conveyor-ccw 8 92
+conveyor-cw 9 92
+conveyor-ccw 9 92
+conveyor-cw 10 92
+conveyor-ccw 10 196
+conveyor-cw 11 92
+conveyor-ccw 11 196
+conveyor-cw 12 179
+conveyor-ccw 12 47
+conveyor-cw 13 179
+conveyor-ccw 13 47
+conveyor-cw 14 179
+conveyor-ccw 14 179
+conveyor-cw 15 47
+conveyor-ccw 15 179
+conveyor-cw 16 47
+conveyor-ccw 16 92
+conveyor-cw 17 47
+conveyor-ccw 17 92
+conveyor-cw 18 196
+conveyor-ccw 18 196
+conveyor-cw 19 196
+conveyor-ccw 19 196
+conveyor-cw 20 196
+conveyor-ccw 20 47
+conveyor-cw 21 92
+conveyor-ccw 21 47
+conveyor-cw 22 92
+conveyor-ccw 22 179
+conveyor-cw 23 92
+conveyor-ccw 23 179

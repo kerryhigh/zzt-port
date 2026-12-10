@@ -699,6 +699,32 @@ SPINNING_GUN_TICK_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+TRANSPORTER_TICK_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_transporter_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_element_draw_capture_checks",
+        "tools/runtime-compat/oop_movement.c::test_transporter_tick_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/DRAWPRB.PAS",
+        "tools/pascal-compat/compare-element-draw.js",
+        "tools/pascal-compat/verify.ps1 -ElementDrawOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-transporter-tick-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-transporter-tick-cell-writes.md",
+    "verification_result": (
+        "Two fresh TP 5.5/DOSBox-X sessions repeated the complete 3,661-byte DRAWPRB.OUT capture byte-for-byte. "
+        "Two current D/DP comparisons each matched all 16 ElementTransporterTick direction/frame routes and "
+        "112/112 values: 32 route identifiers and 80 ordered cell-event fields. Each route redraws exactly one "
+        "cell at screen (9,9), attribute $0F, with its source-selected CP437 glyph. The shared runtime suite "
+        "passed twice. This verifies the call at ELEMENTS.PAS:656 only; AC002 remains partial, AC005 remains "
+        "pending, and no integrated replay or blocker-closure credit is claimed."
+    ),
+}
+
 BOMB_TOUCH_CELL_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -778,6 +804,7 @@ SLIME_TOUCH_CELL_DIRECT_VERIFICATION = {
 
 
 DRAW_SITE_VERIFICATION = {
+    ("ELEMENTS.PAS", 656): TRANSPORTER_TICK_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 947): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1002): BOARD_PREPARE_CELL_DIRECT_VERIFICATION,
