@@ -1,13 +1,13 @@
 program EnergizerTouchProbe;
 uses Crt, Video, GameVars, Elements, Sounds, Oop, Game;
-{$F+}
-procedure QuietWrite(x, y, color: byte; text: TVideoLine);
-begin
-end;
-{$F-}
 var
 	output: text;
 	debugOutput: text;
+	captureCell: boolean;
+	captureCase: integer;
+	captureScreenX: byte;
+	capturedCellCount: array[0..2] of integer;
+	capturedCellX, capturedCellY, capturedCellColor, capturedCellCharacter: array[0..2] of byte;
 	quietX, quietY: integer;
 	deltaX, deltaY: integer;
 	repeatDeltaX, repeatDeltaY: integer;
@@ -17,6 +17,24 @@ var
 	broadcastScriptOne, broadcastScriptTwo: string[255];
 	broadcastScriptLocked, broadcastScriptOther: string[255];
 
+{$F+}
+procedure QuietWrite(x, y, color: byte; text: TVideoLine);
+begin
+	if captureCell and (x = captureScreenX) and (y = 9) then begin
+		capturedCellCount[captureCase] := capturedCellCount[captureCase] + 1;
+		if capturedCellCount[captureCase] = 1 then begin
+			capturedCellX[captureCase] := x;
+			capturedCellY[captureCase] := y;
+			capturedCellColor[captureCase] := color;
+			if Length(text) > 0 then
+				capturedCellCharacter[captureCase] := Ord(text[1])
+			else
+				capturedCellCharacter[captureCase] := 0;
+		end;
+	end;
+end;
+{$F-}
+
 procedure Mark(stage: string);
 begin
 	Assign(debugOutput, 'ENERGYDBG.OUT');
@@ -25,8 +43,16 @@ begin
 	Close(debugOutput);
 end;
 
+procedure WriteCellOutput(caseName: string; caseIndex: integer);
+begin
+	WriteLn(output, caseName, ' ', capturedCellCount[caseIndex], ' ',
+		capturedCellX[caseIndex], ' ', capturedCellY[caseIndex], ' ',
+		capturedCellColor[caseIndex], ' ', capturedCellCharacter[caseIndex]);
+end;
+
 begin
 	VideoWriteText := QuietWrite;
+	captureCell := false;
 	TickSpeed := 4;
 	TickTimeDuration := 8;
 	New(IoTmpBuf);
@@ -88,7 +114,12 @@ begin
 	Board.Info.Message := 'KEEP';
 	broadcastDeltaX := 2;
 	broadcastDeltaY := 1;
+	captureCase := 0;
+	captureScreenX := 10;
+	capturedCellCount[captureCase] := 0;
+	captureCell := true;
 	ElementDefs[E_ENERGIZER].TouchProc(11, 10, 0, broadcastDeltaX, broadcastDeltaY);
+	captureCell := false;
 	WriteLn(output, 'energizer-broadcast ',
 		Board.Tiles[11][10].Element, ' ', Board.Tiles[11][10].Color, ' ',
 		World.Info.EnergizerTicks, ' ', SoundCurrentPriority, ' ', Length(SoundBuffer), ' ',
@@ -100,6 +131,7 @@ begin
 		Board.Stats[3].P2, ' ', Board.Stats[3].DataPos, ' ',
 		Board.Stats[4].P2, ' ', Board.Stats[4].DataPos, ' ',
 		broadcastDeltaX, ' ', broadcastDeltaY);
+	WriteCellOutput('energizer-broadcast-cell', 0);
 	Write(output, 'energizer-broadcast-message');
 	for i := 1 to 30 do Write(output, ' ', Ord(Board.Info.Message[i]));
 	WriteLn(output);
@@ -134,7 +166,12 @@ begin
 	quietX := 0;
 	quietY := 0;
 	Mark('before-touch');
+	captureCase := 1;
+	captureScreenX := 10;
+	capturedCellCount[captureCase] := 0;
+	captureCell := true;
 	ElementDefs[E_ENERGIZER].TouchProc(11, 10, 0, deltaX, deltaY);
+	captureCell := false;
 	Mark('after-touch');
 
 	Mark('before-output');
@@ -146,6 +183,7 @@ begin
 		Length(Board.Info.Message), ' ', Ord(MessageEnergizerNotShown), ' ', Board.StatCount, ' ',
 		Board.Stats[2].X, ' ', Board.Stats[2].Y, ' ', Board.Stats[2].P2, ' ', Board.Stats[1].DataPos, ' ',
 	deltaX, ' ', deltaY);
+	WriteCellOutput('energizer-cell', 1);
 	Write(output, 'energizer-message');
 	for i := 1 to Length(Board.Info.Message) do Write(output, ' ', Ord(Board.Info.Message[i]));
 	WriteLn(output);
@@ -157,7 +195,12 @@ begin
 	Board.Tiles[12][10].Color := $2F;
 	repeatDeltaX := -4;
 	repeatDeltaY := 7;
+	captureCase := 2;
+	captureScreenX := 11;
+	capturedCellCount[captureCase] := 0;
+	captureCell := true;
 	ElementDefs[E_ENERGIZER].TouchProc(12, 10, 0, repeatDeltaX, repeatDeltaY);
+	captureCell := false;
 	WriteLn(output, 'energizer-repeat ',
 		Board.Tiles[12][10].Element, ' ', Board.Tiles[12][10].Color, ' ',
 		World.Info.EnergizerTicks, ' ', SoundCurrentPriority, ' ', Length(SoundBuffer), ' ',
@@ -166,6 +209,7 @@ begin
 		Length(Board.Info.Message), ' ', Ord(MessageEnergizerNotShown), ' ', Board.StatCount, ' ',
 		Board.Stats[2].X, ' ', Board.Stats[2].Y, ' ', Board.Stats[2].P2, ' ', Board.Stats[1].DataPos, ' ',
 		repeatDeltaX, ' ', repeatDeltaY);
+	WriteCellOutput('energizer-repeat-cell', 2);
 	Write(output, 'energizer-repeat-message');
 	for i := 1 to Length(Board.Info.Message) do Write(output, ' ', Ord(Board.Info.Message[i]));
 	WriteLn(output);

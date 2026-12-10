@@ -6219,15 +6219,24 @@ if ($EnergizerTouchOnly) {
 		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
 	}
 	Write-Host 'Compiling and running the focused direct Turbo Pascal Energizer-touch probe.'
-	Invoke-DosboxSession 'ENERGY-ONLY' @(
-		'TPC.EXE /B /EBIN /UBIN ENERGYPR.PAS > ENERGYPR.LOG',
-		'BIN\ENERGYPR.EXE'
-	) '3000'
-
+	Invoke-DosboxSession 'ENERGY-COMPILE' @('TPC.EXE /B /EBIN /UBIN ENERGYPR.PAS > ENERGYPR.LOG') 'max'
 	$energizerOutput = Join-Path $stageRoot 'ENERGY.OUT'
-	if (-not (Test-Path -LiteralPath $energizerOutput -PathType Leaf)) {
-		throw "Focused Energizer-touch probe did not write ENERGY.OUT. See $stageRoot\ENERGY-ONLY.LOG."
+	$energizerCaptures = [Collections.Generic.List[byte[]]]::new()
+	foreach ($runName in @('ENERGY-RUN-A', 'ENERGY-RUN-B')) {
+		if (Test-Path -LiteralPath $energizerOutput -PathType Leaf) {
+			Remove-Item -LiteralPath $energizerOutput -Force
+		}
+		Write-Host "Running direct Turbo Pascal Energizer-touch capture in fresh session $runName."
+		Invoke-DosboxSession $runName @('BIN\ENERGYPR.EXE') '5000'
+		if (-not (Test-Path -LiteralPath $energizerOutput -PathType Leaf)) {
+			throw "Focused Energizer-touch probe did not write ENERGY.OUT in $runName. See $stageRoot\$runName.LOG."
+		}
+		$energizerCaptures.Add([IO.File]::ReadAllBytes($energizerOutput))
 	}
+	if ([Convert]::ToBase64String($energizerCaptures[0]) -cne [Convert]::ToBase64String($energizerCaptures[1])) {
+		throw 'Direct Turbo Pascal Energizer-touch captures differ across two fresh DOSBox-X sessions.'
+	}
+	Write-Host 'Direct Turbo Pascal Energizer-touch capture repeated byte-identically in two fresh DOSBox-X sessions.'
 
 	Push-Location $repoRoot
 	try {

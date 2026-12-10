@@ -84,6 +84,11 @@ static int16_t energizer_touch_sound_outputs[2 * 112];
 static int16_t energizer_touch_broadcast_state_outputs[22];
 static int16_t energizer_touch_broadcast_message_outputs[30];
 static int16_t energizer_touch_broadcast_sound_outputs[112];
+static int16_t energizer_touch_cell_outputs[3 * 5];
+static bool energizer_touch_cell_capture_enabled;
+static int energizer_touch_cell_case_index;
+static int energizer_touch_cell_event_count;
+static int energizer_touch_cell_event_overflow;
 static int16_t terrain_touch_outputs[70];
 static int16_t terrain_touch_cell_outputs[3 * 5];
 static bool terrain_touch_cell_capture_enabled;
@@ -702,6 +707,21 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 			terrain_touch_cell_event_overflow = 1;
 		}
 		terrain_touch_cell_event_count++;
+	}
+	if (energizer_touch_cell_capture_enabled) {
+		int expected_x = energizer_touch_cell_case_index == 2 ? 11 : 10;
+		if (x == expected_x && y == 9) {
+			int offset = energizer_touch_cell_case_index * 5;
+			if (energizer_touch_cell_event_count == 0) {
+				energizer_touch_cell_outputs[offset + 1] = x;
+				energizer_touch_cell_outputs[offset + 2] = y;
+				energizer_touch_cell_outputs[offset + 3] = color;
+				energizer_touch_cell_outputs[offset + 4] = character;
+			} else {
+				energizer_touch_cell_event_overflow = 1;
+			}
+			energizer_touch_cell_event_count++;
+		}
 	}
 	if (duplicator_tick_cell_capture_enabled) {
 		int case_base = duplicator_tick_cell_case_index * DUPLICATOR_TICK_CELL_OUTPUT_STRIDE;
@@ -5929,6 +5949,20 @@ static void capture_energizer_touch_outputs(int row, int16_t x, int16_t y, int16
 	}
 }
 
+static void begin_energizer_touch_cell_capture(int case_index) {
+	energizer_touch_cell_case_index = case_index;
+	energizer_touch_cell_event_count = 0;
+	energizer_touch_cell_event_overflow = 0;
+	energizer_touch_cell_capture_enabled = true;
+}
+
+static int finish_energizer_touch_cell_capture(void) {
+	int offset = energizer_touch_cell_case_index * 5;
+	energizer_touch_cell_capture_enabled = false;
+	energizer_touch_cell_outputs[offset] = energizer_touch_cell_event_count;
+	return energizer_touch_cell_event_count == 1 && !energizer_touch_cell_event_overflow ? 0 : 1;
+}
+
 static int check_energizer_touch(void) {
 	static char object_script[] = "@TARGET\r:ENERGIZE\r#CYCLE 5\r";
 	static char broadcast_script_one[] = "@ONE\r:ENERGIZE\r#CYCLE 5\r";
@@ -5981,7 +6015,9 @@ static int check_energizer_touch(void) {
 	state.func_draw_sidebar = test_sidebar_update;
 	sidebar_update_count = 0;
 	sidebar_update_flags = 0;
+	begin_energizer_touch_cell_capture(0);
 	zoo_element_defs[ZOO_E_ENERGIZER].touch_func(&state, 11, 10, 0, &broadcast_dx, &broadcast_dy);
+	if (finish_energizer_touch_cell_capture() != 0) return 90;
 	if (state.board.tiles[11][10].element != ZOO_E_EMPTY
 		|| state.board.tiles[11][10].color != 0x3F) return 21;
 	if (state.world.info.energizer_ticks != 75 || state.board.stat_count != 4) return 22;
@@ -6036,7 +6072,9 @@ static int check_energizer_touch(void) {
 	sidebar_update_count = 0;
 	sidebar_update_flags = 0;
 
+	begin_energizer_touch_cell_capture(1);
 	zoo_element_defs[ZOO_E_ENERGIZER].touch_func(&state, 11, 10, 0, &dx, &dy);
+	if (finish_energizer_touch_cell_capture() != 0) return 91;
 	if (state.board.tiles[11][10].element != ZOO_E_EMPTY
 		|| state.board.tiles[11][10].color != 0x3F) return 1;
 	if (state.world.info.energizer_ticks != 75) return 2;
@@ -6060,7 +6098,9 @@ static int check_energizer_touch(void) {
 
 	state.board.tiles[12][10].element = ZOO_E_ENERGIZER;
 	state.board.tiles[12][10].color = 0x2F;
+	begin_energizer_touch_cell_capture(2);
 	zoo_element_defs[ZOO_E_ENERGIZER].touch_func(&state, 12, 10, 0, &repeat_dx, &repeat_dy);
+	if (finish_energizer_touch_cell_capture() != 0) return 92;
 	if (state.board.tiles[12][10].element != ZOO_E_EMPTY
 		|| state.board.tiles[12][10].color != 0x2F) return 11;
 	if (state.world.info.energizer_ticks != 75) return 12;
@@ -6109,6 +6149,10 @@ uint32_t energizer_touch_broadcast_message_output_ptr(void) {
 
 uint32_t energizer_touch_broadcast_sound_output_ptr(void) {
 	return (uint32_t) (uintptr_t) energizer_touch_broadcast_sound_outputs;
+}
+
+uint32_t energizer_touch_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) energizer_touch_cell_outputs;
 }
 
 static int check_torch_touch(void) {

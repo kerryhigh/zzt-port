@@ -31,6 +31,13 @@ const expectedSound = [
 const expectedBroadcastState = parseRow('energizer-broadcast', 22);
 const expectedBroadcastMessage = parseRow('energizer-broadcast-message', 30);
 const expectedBroadcastSound = parseRow('energizer-broadcast-sound', 112);
+const expectedCells = [
+  ...parseRow('energizer-broadcast-cell', 5),
+  ...parseRow('energizer-cell', 5),
+  ...parseRow('energizer-repeat-cell', 5)
+];
+const cellRoutes = ['broadcast', 'first pickup', 'repeat pickup'];
+const cellFieldNames = ['event count', 'screen x', 'screen y', 'attribute', 'CP437 character'];
 const stateNames = [
   'tile element', 'tile color', 'energizer ticks', 'sound priority', 'sound queue length',
   'first sound byte', 'second sound byte', 'penultimate sound byte', 'last sound byte',
@@ -106,7 +113,17 @@ const broadcastStateNames = [
       throw new Error(`Energizer-touch broadcast sound byte ${i + 1} differs: production=${actualBroadcastSound[i]}, Turbo Pascal=${expectedBroadcastSound[i]}`);
     }
   }
-  console.log('Turbo Pascal versus production ElementEnergizerTouch: two broadcast recipients, locked/nonmatching recipients, first pickup, and repeat pickup match 484/484 state, message, and sound fields, including all three 112-byte priority-9 payloads.');
+  const cellPointer = instance.exports.energizer_touch_cell_output_ptr();
+  const actualCells = new Int16Array(instance.exports.memory.buffer, cellPointer, expectedCells.length);
+  for (let route = 0; route < cellRoutes.length; route++) {
+    for (let field = 0; field < cellFieldNames.length; field++) {
+      const index = route * cellFieldNames.length + field;
+      if (actualCells[index] !== expectedCells[index]) {
+        throw new Error(`Energizer-touch ${cellRoutes[route]} cell ${cellFieldNames[field]} differs: production=${actualCells[index]}, Turbo Pascal=${expectedCells[index]}`);
+      }
+    }
+  }
+  console.log('Turbo Pascal versus production ElementEnergizerTouch: two broadcast recipients, locked/nonmatching recipients, first pickup, and repeat pickup match 484/484 state, message, and sound fields plus 3/3 ordered cell redraws (15/15 event fields; 499/499 total), including all three 112-byte priority-9 payloads.');
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
