@@ -8166,6 +8166,132 @@
       "initial_diagnostic": null,
       "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
       "cell_producer_inventory_sha256_at_test_time": "5c170136e51e7c877067e947c70fb0b2511f44c3f95a3f61014aa3565ad1ba98"
+    },
+    {
+      "id": "2026-12-10-e2-08-spinning-gun-tick-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "ElementSpinningGunTick BoardDrawTile call at ELEMENTS.PAS:420",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "72284aea60c404eac6128d69dfb1a5b718f042ff",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 719,
+      "direct_pascal_raw_output_sha256": "a998242e0379c01a0911fd93c72c57e4a6bf284fa27fb0ca9ae171e71c88063e",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-spinning-gun-tick-cell-events.out",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "cases_matched": 7,
+      "cases_total": 7,
+      "fields_matched": 119,
+      "fields_total": 119,
+      "state_branch_fields_matched": 84,
+      "state_branch_fields_total": 84,
+      "ordered_cell_writes_matched": 7,
+      "ordered_cell_writes_total": 7,
+      "event_fields_matched": 35,
+      "event_fields_total": 35,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 306813,
+      "production_wasm_sha256": "159498915542b48e67ee77c879114148050efa207a0c1d80999359caddc600e1",
+      "production_state_wasm_bytes": 2652,
+      "production_state_wasm_sha256": "0e151b4f3b06f9782b399a89037666766cf3cda7f64e6bdc8f4e026b53d7c2",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-spinning-gun-tick-cell-writes.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "cell_producer_inventory_total": 264,
+      "cell_producer_inventory_verified": 61,
+      "cell_producer_inventory_partial": 19,
+      "cell_producer_inventory_source_only": 184,
+      "summary": "ElementSpinningGunTick now compares its direct Pascal BoardDrawTile redraw at ELEMENTS.PAS:420. Two fresh Turbo Pascal/DOSBox-X sessions repeated the 719-byte state capture and 224-byte cell-event capture byte-for-byte. Two direct differential invocations each matched all 7 existing state routes (84/84 state fields) and 7 ordered cell writes (35/35 event fields), 119/119 fields total. The shared runtime compatibility suite passed twice. AC002 remains partial and AC005 pending; no acceptance, integrated replay, clean-suite, or blocker-closure credit.",
+      "detail": "Five routes write CP437 $18 with attribute $FF at screen (11,9); two same-row routes write CP437 $18 with attribute $FF at (9,11). The production harness invokes the actual shared spinning-gun tick, BoardDrawTile, and BoardShoot paths. Repeated differential invocations are repeatability checks over the same seven routes and do not add coverage.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "ndk_clang": "27.2.12479018 / Clang 18.0.3",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 306813,
+        "sha256": "159498915542b48e67ee77c879114148050efa207a0c1d80999359caddc600e1"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "207d0d314d2af0b1a3f08f1f26b8740ac7e6550ea63d24e4c8d4ba68bb9e2ec5",
+        "state_harness_sha256": "a403dda6b6f0ba14dcc7c08a2d91fd5df67c9febf8ff116d2038117d081219",
+        "comparator_sha256": "244b266e6633b15e5f235432b601188a6bacc3099ccc5a884ec821c740379c3f",
+        "pascal_verifier_sha256": "750b96d00836156afb2a3812ee81f4ccfc54def5da212826aebcb1d3593aa4a",
+        "production_capture_harness_sha256": "3f803d9bfb042a5fb46a4d07b0e41d159eabb700df1494bfe00fcc13b29071dc",
+        "runtime_verifier_sha256": "46d5329e9a7a5104ea415d83553b216b6480555584ac2db30e725d956f2bcc6a"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -SpinningGunTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; two fresh Pascal captures repeated; full shared runtime suite passed; direct state and cell-write differential passed)",
+        "py tools/compatibility/build_cell_producer_inventory.py --check (exit 0; frozen inventory has 264 source locations: 61 D/DP verified, 19 partial, 184 presentation-only/source-derived, 0 pending)"
+      ],
+      "oracle_interventions": "SPINGUN.PAS prepares the original spinning-gun cases and assigns a capture-only VideoWriteText callback that records the first cell event for each case. The callback is active only around the original ElementDefs[E_SPINNING_GUN].TickProc routes and does not substitute gameplay semantics, RNG, timer, allocator result, pointer value, audio output, or framebuffer. Production calls the shared zoo_e_spinning_gun_tick and real zoo_board_draw_tile/BoardShoot paths; the callback captures the corresponding CP437 byte, DOS attribute, and coordinates.",
+      "blocker_closure_credit": false,
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0420"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "direct_pascal_capture_bytes": 719,
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-spinning-gun/SPINGUN.OUT",
+        "build/pascal-compat-spinning-gun/SPINCE.OUT"
+      ],
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-spinning-gun-tick-state.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-spinning-gun-tick-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "f98e65e9cd1ebcf941ac0624af7ec4708f802ec1",
+      "oracle_output_line_endings_normalized": false,
+      "direct_pascal_output_matches_pin": true,
+      "direct_differential_exit_codes": [
+        0,
+        0
+      ],
+      "source_tree_sha": "4a9971d10844434a6815b9e12bfce16c00bfa218",
+      "local_source_commit": "72284aea60c404eac6128d69dfb1a5b718f042ff",
+      "local_source_tree_sha": "4a9971d10844434a6815b9e12bfce16c00bfa218",
+      "published_source_commit": "d7cddbe99674b50f4fdb14874670dc56529f3c50",
+      "published_revision": "d7cddbe99674b50f4fdb14874670dc56529f3c50",
+      "published_parent": "94fccc7f109bd2867190d52bec7ff44dd1bb1f2c",
+      "published_tree_sha": "4a9971d10844434a6815b9e12bfce16c00bfa218",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "explained_test_harness_diagnostic_failures": 5,
+      "initial_diagnostic": "Five resolved test-harness diagnostics occurred while wiring the probe: an omitted DOSBox-X executable argument; an 8.3 filename truncation in a capture lookup; an attempted standalone harness link with an accidental duplicate function; an attempted link that lacked unrelated shared game dependencies; and one focused-runner invocation missing the fourth comparator argument. These were setup failures, not compatibility mismatches. The final focused command passed.",
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "1c9387b54159a40394f9a216abf9b57d603d7d14bad979262aa79e365ce86eb8",
+      "direct_pascal_cell_capture_bytes": 224,
+      "direct_pascal_cell_capture_sha256": "09c8e7836ca87519451b96ec0dadfed9e6040fd0bf124478db78a2b20ad98cb"
     }
   ]
 }
