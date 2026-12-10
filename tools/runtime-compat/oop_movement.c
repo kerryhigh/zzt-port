@@ -150,6 +150,14 @@ static int16_t lion_random_value[3];
 #define PUSH_DUP_TICK_OUTPUT_STRIDE 69
 static int16_t pusher_tick_outputs[4 * PUSH_DUP_TICK_OUTPUT_STRIDE];
 static int16_t duplicator_tick_outputs[8 * PUSH_DUP_TICK_OUTPUT_STRIDE];
+#define DUPLICATOR_TICK_CELL_CASE_COUNT 8
+#define DUPLICATOR_TICK_CELL_EVENT_CAPACITY 256
+#define DUPLICATOR_TICK_CELL_OUTPUT_STRIDE (2 + (DUPLICATOR_TICK_CELL_EVENT_CAPACITY * 4))
+static int16_t duplicator_tick_cell_outputs[DUPLICATOR_TICK_CELL_CASE_COUNT * DUPLICATOR_TICK_CELL_OUTPUT_STRIDE];
+static int duplicator_tick_cell_case_index;
+static int duplicator_tick_cell_event_count;
+static int duplicator_tick_cell_event_overflow;
+static bool duplicator_tick_cell_capture_enabled;
 #define PUSHABLE_TOUCH_CASE_COUNT 16
 #define PUSHABLE_TOUCH_OUTPUT_STRIDE 63
 static const uint8_t pushable_touch_elements[PUSHABLE_TOUCH_CASE_COUNT] = {
@@ -610,6 +618,19 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (duplicator_tick_cell_capture_enabled) {
+		int case_base = duplicator_tick_cell_case_index * DUPLICATOR_TICK_CELL_OUTPUT_STRIDE;
+		if (duplicator_tick_cell_event_count < DUPLICATOR_TICK_CELL_EVENT_CAPACITY) {
+			int offset = case_base + 2 + (duplicator_tick_cell_event_count * 4);
+			duplicator_tick_cell_outputs[offset] = x;
+			duplicator_tick_cell_outputs[offset + 1] = y;
+			duplicator_tick_cell_outputs[offset + 2] = color;
+			duplicator_tick_cell_outputs[offset + 3] = character;
+		} else {
+			duplicator_tick_cell_event_overflow = 1;
+		}
+		duplicator_tick_cell_event_count++;
+	}
 	if (blink_wall_tick_cell_capture_enabled) {
 		int case_base = blink_wall_tick_cell_case_index * BLINK_WALL_TICK_CELL_OUTPUT_STRIDE;
 		if (blink_wall_tick_cell_event_count < BLINK_WALL_TICK_CELL_EVENT_CAPACITY) {
@@ -1902,38 +1923,67 @@ static void reset_duplicator_capture_state(int16_t stat_count, uint8_t source_el
 	video_write_count = 0;
 }
 
+static void begin_duplicator_tick_cell_capture(int case_index) {
+	duplicator_tick_cell_case_index = case_index;
+	duplicator_tick_cell_event_count = 0;
+	duplicator_tick_cell_event_overflow = 0;
+	duplicator_tick_cell_capture_enabled = true;
+}
+
+static void end_duplicator_tick_cell_capture(void) {
+	int base = duplicator_tick_cell_case_index * DUPLICATOR_TICK_CELL_OUTPUT_STRIDE;
+	duplicator_tick_cell_capture_enabled = false;
+	duplicator_tick_cell_outputs[base] = duplicator_tick_cell_event_count;
+	duplicator_tick_cell_outputs[base + 1] = duplicator_tick_cell_event_overflow;
+}
+
 int32_t run_duplicator_tick_capture_checks(void) {
+	memset(duplicator_tick_cell_outputs, 0, sizeof(duplicator_tick_cell_outputs));
 	reset_duplicator_capture_state(2, ZOO_E_OBJECT);
 	state.board.stats[1].p1 = 4;
+	begin_duplicator_tick_cell_capture(0);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	end_duplicator_tick_cell_capture();
 	capture_push_tick_state(&duplicator_tick_outputs[0], 1, 0);
 
 	reset_duplicator_capture_state(2, ZOO_E_OBJECT);
+	begin_duplicator_tick_cell_capture(1);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	end_duplicator_tick_cell_capture();
 	capture_push_tick_state(&duplicator_tick_outputs[PUSH_DUP_TICK_OUTPUT_STRIDE], 2, 3);
 
 	reset_duplicator_capture_state(1, ZOO_E_BOULDER);
+	begin_duplicator_tick_cell_capture(2);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	end_duplicator_tick_cell_capture();
 	capture_push_tick_state(&duplicator_tick_outputs[2 * PUSH_DUP_TICK_OUTPUT_STRIDE], 3, 0);
 
 	reset_duplicator_capture_state(ZOO_MAX_STAT - 1, ZOO_E_OBJECT);
+	begin_duplicator_tick_cell_capture(3);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	end_duplicator_tick_cell_capture();
 	capture_push_tick_state(&duplicator_tick_outputs[3 * PUSH_DUP_TICK_OUTPUT_STRIDE], 4, ZOO_MAX_STAT);
 
 	reset_duplicator_capture_state(ZOO_MAX_STAT, ZOO_E_OBJECT);
+	begin_duplicator_tick_cell_capture(4);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	end_duplicator_tick_cell_capture();
 	capture_push_tick_state(&duplicator_tick_outputs[4 * PUSH_DUP_TICK_OUTPUT_STRIDE], 5, 0);
 
 	reset_duplicator_capture_state(1, ZOO_E_PLAYER);
 	state.board.stats[0].x = 11;
 	state.board.stats[0].y = 10;
+	begin_duplicator_tick_cell_capture(5);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	end_duplicator_tick_cell_capture();
 	capture_push_tick_state(&duplicator_tick_outputs[5 * PUSH_DUP_TICK_OUTPUT_STRIDE], 6, 0);
 
 	reset_duplicator_capture_state(2, ZOO_E_OBJECT);
 	state.board.tiles[9][10].element = ZOO_E_SOLID;
 	state.board.tiles[9][10].color = 0x0F;
+	begin_duplicator_tick_cell_capture(6);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
+	end_duplicator_tick_cell_capture();
 	capture_push_tick_state(&duplicator_tick_outputs[6 * PUSH_DUP_TICK_OUTPUT_STRIDE], 7, 0);
 
 	reset_duplicator_capture_state(2, ZOO_E_OBJECT);
@@ -1942,14 +1992,18 @@ int32_t run_duplicator_tick_capture_checks(void) {
 	state.board.tiles[9][10].element = ZOO_E_PLAYER;
 	state.board.tiles[9][10].color = 0x1F;
 	test_enable_production_callstack = true;
+	begin_duplicator_tick_cell_capture(7);
 	zoo_element_defs[ZOO_E_DUPLICATOR].tick_func(&state, 1);
 	if (state.error_value != 0) {
+		end_duplicator_tick_cell_capture();
 		test_enable_production_callstack = false;
 		return 100 - state.error_value;
 	}
 	{
 		zoo_tick_retval tick_result = zoo_tick(&state);
 		test_enable_production_callstack = false;
+		/* Match Pascal's completed callback draw after its production OOP continuation. */
+		end_duplicator_tick_cell_capture();
 		if (tick_result != RETURN_IMMEDIATE) return 10 + (int32_t) tick_result;
 	}
 	if (state.error_value != 0) return 200 - state.error_value;
@@ -1989,6 +2043,10 @@ uint32_t pusher_tick_output_ptr(void) {
 
 uint32_t duplicator_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) duplicator_tick_outputs;
+}
+
+uint32_t duplicator_tick_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) duplicator_tick_cell_outputs;
 }
 
 static void reset_pushable_touch_capture_state(int case_index, uint8_t element,

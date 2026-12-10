@@ -5774,13 +5774,18 @@ if ($PusherDuplicatorTickOnly) {
 	if (-not (Test-Path -LiteralPath $pushDupOutput -PathType Leaf)) {
 		throw "Focused Pusher/Duplicator probe did not write PUSHDUP.OUT. See $stageRoot\PUSHDUP-ONLY.LOG."
 	}
+	$pushDupCellOutput = Join-Path $stageRoot 'PUSHCEL.OUT'
+	if (-not (Test-Path -LiteralPath $pushDupCellOutput -PathType Leaf)) {
+		throw "Focused Pusher/Duplicator probe did not write PUSHCEL.OUT. See $stageRoot\PUSHDUP-ONLY.LOG."
+	}
 	Push-Location $repoRoot
 	try {
 		& '.\tools\runtime-compat\verify.ps1'
 		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
 		& node 'tools/pascal-compat/compare-pusher-duplicator-tick.js' `
 			$pushDupOutput `
-			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm') `
+			$pushDupCellOutput
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Pusher and Duplicator tick comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
@@ -5793,6 +5798,15 @@ if ($PusherDuplicatorTickOnly) {
 	$pushDupExpectedLines = [IO.File]::ReadAllLines($pushDupExpectedPath)
 	if ([string]::Join([char]10, $pushDupActualLines) -cne [string]::Join([char]10, $pushDupExpectedLines)) {
 		throw "Focused Pusher/Duplicator tick output differs from PUSHDUP-TICK.EXPECTED. See $pushDupOutput."
+	}
+	$pushDupCellExpectedPath = Join-Path $PSScriptRoot 'PUSHCEL.EXPECTED'
+	if (-not (Test-Path -LiteralPath $pushDupCellExpectedPath -PathType Leaf)) {
+		throw "Pinned Pusher/Duplicator cell output is missing: $pushDupCellExpectedPath."
+	}
+	$pushDupCellActualBytes = [Convert]::ToBase64String([IO.File]::ReadAllBytes($pushDupCellOutput))
+	$pushDupCellExpectedBytes = [Convert]::ToBase64String([IO.File]::ReadAllBytes($pushDupCellExpectedPath))
+	if ($pushDupCellActualBytes -cne $pushDupCellExpectedBytes) {
+		throw "Focused Pusher/Duplicator cell output differs byte-for-byte from PUSHCEL.EXPECTED. See $pushDupCellOutput."
 	}
 	Write-Host 'Focused Pusher/Duplicator direct Pascal, D/DP comparison, and output pin passed.'
 	return
@@ -10422,6 +10436,7 @@ $expectedOutputs = [ordered]@{
         'randseed 32598 46406'
     )
     'PUSHDUP.OUT' = @([IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'PUSHDUP-TICK.EXPECTED')))
+    'PUSHCEL.OUT' = @([IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'PUSHCEL.EXPECTED')))
     'PUSHTCH.OUT' = @([IO.File]::ReadAllLines((Join-Path $PSScriptRoot 'PUSHTCH.EXPECTED')))
     'DOORPRB.OUT' = @(
         'black 1 9 1', 'black 257 0 1', 'black 513 0 1',
@@ -11192,7 +11207,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Scroll touch comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-pusher-duplicator-tick.js' `
         (Join-Path $stageRoot 'PUSHDUP.OUT') `
-        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm') `
+        (Join-Path $stageRoot 'PUSHCEL.OUT')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production Pusher and Duplicator tick comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-ruffian-tick.js' `
         (Join-Path $stageRoot 'RUFFIAN.OUT') `

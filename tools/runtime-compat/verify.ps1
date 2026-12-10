@@ -571,7 +571,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_shark_tick_capture_checks', '-Wl,--export=shark_tick_output_ptr',
 	'-Wl,--export=run_lion_tick_capture_checks', '-Wl,--export=lion_tick_output_ptr',
 	'-Wl,--export=run_pusher_tick_capture_checks', '-Wl,--export=pusher_tick_output_ptr',
-	'-Wl,--export=run_duplicator_tick_capture_checks', '-Wl,--export=duplicator_tick_output_ptr',
+	'-Wl,--export=run_duplicator_tick_capture_checks', '-Wl,--export=duplicator_tick_output_ptr', '-Wl,--export=duplicator_tick_cell_output_ptr',
 	'-Wl,--export=run_pushable_touch_capture_checks', '-Wl,--export=pushable_touch_output_ptr', '-Wl,--export=pushable_touch_output_count',
 	'-Wl,--export=run_oop_put_push_capture_checks', '-Wl,--export=oop_put_push_output_ptr',
 	'-Wl,--export=run_oop_entry_push_capture_checks', '-Wl,--export=oop_entry_push_output_ptr',

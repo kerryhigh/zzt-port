@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 
-const [pascalPath, wasmPath] = process.argv.slice(2);
+const [pascalPath, wasmPath, pascalCellPath] = process.argv.slice(2);
 if (!pascalPath || !wasmPath) {
-  throw new Error('Usage: node compare-pusher-duplicator-tick.js PUSHDUP.OUT oop_movement.wasm');
+	throw new Error('Usage: node compare-pusher-duplicator-tick.js PUSHDUP.OUT oop_movement.wasm [PUSHCEL.OUT]');
 }
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/);
@@ -71,6 +71,50 @@ const pascalValues = rows.map((row, index) => {
   const duplicatePointer = exports.duplicator_tick_output_ptr();
   const duplicateValues = new Int16Array(exports.memory.buffer, duplicatePointer, 8 * fieldsPerCase);
 
+  let duplicateCellWrites = 0;
+  if (pascalCellPath) {
+    const cellRows = fs.readFileSync(pascalCellPath, 'ascii').trim().split(/\r?\n/);
+    if (cellRows.length !== 8) {
+		throw new Error(`Turbo Pascal PUSHCEL.OUT should contain 8 routes; got ${cellRows.length}`);
+    }
+    const cellCapacity = 256;
+    const cellStride = 2 + (cellCapacity * 4);
+    const cellPointer = exports.duplicator_tick_cell_output_ptr();
+    const productionCells = new Int16Array(exports.memory.buffer, cellPointer, 8 * cellStride);
+    for (let route = 0; route < 8; route++) {
+      const tokens = cellRows[route].trim().split(/\s+/);
+      const values = tokens.slice(1).map(Number);
+      if (tokens[0] !== 'dup-cell' || values.some(value => !Number.isInteger(value))
+        || values[0] !== route + 1) {
+        throw new Error(`Malformed Turbo Pascal Duplicator cell route ${route + 1}: ${cellRows[route]}`);
+      }
+      const [, eventCount, overflow] = values;
+      if (eventCount < 0 || eventCount > cellCapacity || overflow !== 0
+        || values.length !== 3 + (eventCount * 4)) {
+        throw new Error(`Invalid Duplicator cell capture for route ${route + 1}: count=${eventCount}, overflow=${overflow}`);
+      }
+      const base = route * cellStride;
+      if (productionCells[base] !== eventCount || productionCells[base + 1] !== overflow) {
+        throw new Error(
+          `Duplicator route ${route + 1} cell count/overflow differs: production ` +
+          `${productionCells[base]}/${productionCells[base + 1]}, Turbo Pascal ${eventCount}/${overflow}`
+        );
+      }
+      for (let event = 0; event < eventCount; event++) {
+        const expected = values.slice(3 + (event * 4), 7 + (event * 4));
+        const offset = base + 2 + (event * 4);
+        const actual = Array.from(productionCells.slice(offset, offset + 4));
+        if (actual.some((value, index) => value !== expected[index])) {
+          throw new Error(
+            `Duplicator route ${route + 1} cell write ${event + 1}/${eventCount} differs: ` +
+            `production [${actual.join(', ')}], Turbo Pascal [${expected.join(', ')}]`
+          );
+        }
+      }
+      duplicateCellWrites += eventCount;
+    }
+  }
+
   const pusherStatus = exports.run_pusher_tick_capture_checks();
   if (pusherStatus !== 0) throw new Error(`Production Pusher tick capture returned ${pusherStatus}`);
   const pusherPointer = exports.pusher_tick_output_ptr();
@@ -99,4 +143,7 @@ const pascalValues = rows.map((row, index) => {
   }
 
   console.log('Turbo Pascal versus production Pusher/Duplicator ticks: cooldown, stat cloning/copy, player touch continuation, source-player handling, target blocking, stat limits, recursive push, blocked-chain behavior, and both StepX and StepY predecessor mismatches match across twelve cases.');
+  if (pascalCellPath) {
+    console.log(`Duplicator tick ordered cell writes also match: 8/8 routes, ${duplicateCellWrites} events (${duplicateCellWrites * 4} tuple fields).`);
+  }
 })();

@@ -1,8 +1,34 @@
 program PusherAndDuplicatorTickProbe;
 uses Crt, Video, GameVars, Elements, Sounds, Game;
+const
+	CellEventCapacity = 256;
+type
+	TCellEvent = record
+		X, Y, Color, Character: integer;
+	end;
+var
+	cellOutput: text;
+	cellEvents: array[1 .. CellEventCapacity] of TCellEvent;
+	cellWriteCount: integer;
+	cellWriteOverflow: boolean;
+	cellCaptureEnabled: boolean;
+	cellCaseId: integer;
 {$F+}
 procedure QuietWrite(x, y, color: byte; text: TVideoLine);
+var
+	charIndex: integer;
 begin
+	if not cellCaptureEnabled then Exit;
+	for charIndex := 1 to Length(text) do begin
+		cellWriteCount := cellWriteCount + 1;
+		if cellWriteCount <= CellEventCapacity then begin
+			cellEvents[cellWriteCount].X := x + charIndex - 1;
+			cellEvents[cellWriteCount].Y := y;
+			cellEvents[cellWriteCount].Color := color;
+			cellEvents[cellWriteCount].Character := Ord(text[charIndex]);
+		end else
+			cellWriteOverflow := true;
+	end;
 end;
 {$F-}
 var
@@ -52,6 +78,28 @@ begin
 		SoundByte := Ord(SoundBuffer[index])
 	else
 		SoundByte := -1;
+end;
+
+procedure BeginCellCapture(caseId: integer);
+begin
+	cellCaseId := caseId;
+	cellWriteCount := 0;
+	cellWriteOverflow := false;
+	cellCaptureEnabled := true;
+end;
+
+procedure EndCellCapture;
+var
+	eventIndex: integer;
+begin
+	cellCaptureEnabled := false;
+	Write(cellOutput, 'dup-cell ', cellCaseId, ' ', cellWriteCount, ' ', Ord(cellWriteOverflow));
+	for eventIndex := 1 to CellEventCapacity do
+		if eventIndex <= cellWriteCount then
+			Write(cellOutput, ' ', cellEvents[eventIndex].X, ' ', cellEvents[eventIndex].Y,
+				' ', cellEvents[eventIndex].Color, ' ', cellEvents[eventIndex].Character);
+	WriteLn(cellOutput);
+	Flush(cellOutput);
 end;
 
 procedure PrintSnapshot(kind: string; caseId: integer; extraStatId: integer);
@@ -136,42 +184,59 @@ end;
 
 begin
 	VideoWriteText := QuietWrite;
+	cellCaptureEnabled := false;
 	New(IoTmpBuf);
 	WorldCreate;
 	Assign(output, 'PUSHDUP.OUT');
 	Rewrite(output);
+	Assign(cellOutput, 'PUSHCEL.OUT');
+	Rewrite(cellOutput);
 
 	SetupDuplicator(2, E_OBJECT);
 	Board.Stats[1].P1 := 4;
+	BeginCellCapture(1);
 	ElementDefs[E_DUPLICATOR].TickProc(1);
+	EndCellCapture;
 	PrintSnapshot('dup-tick', 1, 0);
 
 	SetupDuplicator(2, E_OBJECT);
+	BeginCellCapture(2);
 	ElementDefs[E_DUPLICATOR].TickProc(1);
+	EndCellCapture;
 	PrintSnapshot('dup-tick', 2, Board.StatCount);
 
 	SetupDuplicator(1, E_BOULDER);
+	BeginCellCapture(3);
 	ElementDefs[E_DUPLICATOR].TickProc(1);
+	EndCellCapture;
 	PrintSnapshot('dup-tick', 3, 0);
 
 	SetupDuplicator(MAX_STAT - 1, E_OBJECT);
+	BeginCellCapture(4);
 	ElementDefs[E_DUPLICATOR].TickProc(1);
+	EndCellCapture;
 	PrintSnapshot('dup-tick', 4, Board.StatCount);
 
 	SetupDuplicator(MAX_STAT, E_OBJECT);
+	BeginCellCapture(5);
 	ElementDefs[E_DUPLICATOR].TickProc(1);
+	EndCellCapture;
 	PrintSnapshot('dup-tick', 5, 0);
 
 	SetupDuplicator(1, E_PLAYER);
 	Board.Stats[0].X := 11;
 	Board.Stats[0].Y := 10;
+	BeginCellCapture(6);
 	ElementDefs[E_DUPLICATOR].TickProc(1);
+	EndCellCapture;
 	PrintSnapshot('dup-tick', 6, 0);
 
 	SetupDuplicator(2, E_OBJECT);
 	Board.Tiles[9][10].Element := E_SOLID;
 	Board.Tiles[9][10].Color := $0F;
+	BeginCellCapture(7);
 	ElementDefs[E_DUPLICATOR].TickProc(1);
+	EndCellCapture;
 	PrintSnapshot('dup-tick', 7, 0);
 
 	SetupDuplicator(2, E_OBJECT);
@@ -179,7 +244,9 @@ begin
 	Board.Stats[0].Y := 10;
 	Board.Tiles[9][10].Element := E_PLAYER;
 	Board.Tiles[9][10].Color := $1F;
+	BeginCellCapture(8);
 	ElementDefs[E_DUPLICATOR].TickProc(1);
+	EndCellCapture;
 	PrintSnapshot('dup-tick', 8, 0);
 
 	SetupPusher(false);
@@ -201,6 +268,7 @@ begin
 	PrintSnapshot('pusher-tick', 4, 0);
 
 	Close(output);
+	Close(cellOutput);
 	WorldUnload;
 	Dispose(IoTmpBuf);
 end.
