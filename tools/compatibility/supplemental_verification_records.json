@@ -6048,6 +6048,131 @@
       },
       "command": "node tools/pascal-compat/compare-board-tile-output.js tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out build/runtime-compatibility/oop_movement.wasm",
       "reproduction": "This current-production differential invocation exited 0. Direct Pascal output came from the two fresh sessions recorded in 2026-12-10-e2-08-board-draw-tile-output; the current runtime harness was rebuilt by the immediately preceding focused verifier invocation."
+    },
+    {
+      "id": "2026-12-10-e2-08-text-window-close-call-sites",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-08-AC005"
+      ],
+      "source_callsite_ids": [
+        "E2-08-CELL-TXTWIND-0136",
+        "E2-08-CELL-TXTWIND-0137"
+      ],
+      "routine": "TextWindowDrawClose upper and lower border cell writes",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial; AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "11aca9939a262824719422d6a5adad92a77e6a67",
+      "source_tree_sha": "f83b02773b979261875745ef24e4ef98451d35f8",
+      "local_source_commit": "63789c7e68a0d3781ea44e0799273528f708c732",
+      "published_revision": "48e2705b560e5c5c8722bb40ee0f1544a98ebaa3",
+      "published_parent": "4ddfb206875e583704196b7a74214df40b933139",
+      "published_tree_sha": "a2dea5f5293f7a3f1156544c78506ee2ec4ccdb2",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_repeatability_checked": false,
+      "direct_pascal_capture_bytes": 67167,
+      "direct_pascal_capture_files": [
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-result.out",
+          "bytes": 12,
+          "sha256": "dbe9514dfb12c1923ab18d8cb48ca21ebe070817164f68546cf5973da20633dc",
+          "git_blob_sha": "ef977189571d4a2ad4c3e7f8a2104dd2c1e52e58"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-events.out",
+          "bytes": 39115,
+          "sha256": "79385448bf223bbb88b71ee4a17c9b9400fc1416eb349cd0b4f222bbd85f4515",
+          "git_blob_sha": "4c93f418fb25c104e1a29706f7ee0103725f2d5c"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-open-screen.out",
+          "bytes": 13455,
+          "sha256": "604f7fa441df44eae103d66c61b249ba12ada06ffc5cd90d546e08b6ea779575",
+          "git_blob_sha": "7f03b326c6906b2529d580f01586900aa6821cbe"
+        },
+        {
+          "path": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-frames.out",
+          "bytes": 14585,
+          "sha256": "448bb33ba836678c44d3f9172191aeddb8c3b58e211a956c362d6cbfba894c33",
+          "git_blob_sha": "4541631a7a414c01e3ee01fea808172bda96c389"
+        }
+      ],
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-result.out",
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-result.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-events.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-open-screen.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-frames.out"
+      ],
+      "oracle_output_line_endings_normalized": false,
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 10,
+      "cases_total": 10,
+      "ordered_cell_writes_matched": 1980,
+      "ordered_cell_writes_total": 1980,
+      "fields_matched": 7920,
+      "fields_total": 7920,
+      "per_frame_screen_bytes_matched": 40000,
+      "per_frame_screen_bytes_total": 40000,
+      "final_restored_screen_bytes_matched": 4000,
+      "final_restored_screen_bytes_total": 4000,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 3230,
+      "production_wasm_sha256": "5517a42f454ead71755347fdf561c724dcc69435b49a7cc97d2e4fae9f83cad9",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-call-sites.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "summary": "One fresh direct Pascal capture and one current D/DP close/restore comparison passed: 10/10 close frames, 1980/1980 ordered writes and 7920/7920 event fields, 40000/40000 per-frame screen bytes, and 4000/4000 restored final bytes. Runtime compatibility suite passed once. Two source rows are verified; AC002 remains partial and AC005 remains pending.",
+      "detail": "The four raw Pascal outputs retain original CRLF bytes and are individually SHA-256 and Git-blob identified. The Pascal open-screen capture seeds production close, testing the actual zoo_window_draw_close and display snapshot/restore/free routes. This is source-callsite evidence only: no repeatability session, integrated replay, clean suite, acceptance closure, or blocker closure is credited.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/window_close.wasm (ignored generated artifact)",
+        "bytes": 3230,
+        "sha256": "5517a42f454ead71755347fdf561c724dcc69435b49a7cc97d2e4fae9f83cad9"
+      },
+      "source_hashes": {
+        "pascal_reference_txtwind_sha256": "f389f2e73cc764933ac16f7a247841b955af4b7519025d96586fb0a04a9c509a",
+        "pascal_reference_video_sha256": "79becdf46717af20002048c916a4f6274027f8ff6825dfebb0f012e778e601cc",
+        "production_zoo_window_classic_sha256": "3eb8014a64bbc0f3c3280a255d04cad0e9becdad100b5f33239dda0f42b64313",
+        "production_display_snapshot_zoo_c_sha256": "f0c9386219231dc27ed08a5769d3ced44f9cf8b9fe1e3c235e930c5a9ec55442",
+        "runtime_window_close_harness_sha256": "6883a16bb1622e50ba12132fd70418b63dc9607518d648fc5041248fc267562c",
+        "pascal_probe_sha256": "3fde56f441b54a582102da00f3a777033940dbf8642a154c37abb0785f968ebf",
+        "differential_comparator_sha256": "99c899650f750d70f57b5b894a39538b1020f2a58d0540cbe3602a01a6346855",
+        "pascal_verify_script_sha256": "0b4a10abe9da0400238f395a5db1a294fef8bf6968abee3e815d13bebea4e446",
+        "reference_source_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -TextWindowCloseOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (exit 0)"
+      ],
+      "oracle_interventions": "Fresh DOSBox-X staging session compiles and runs untouched reconstructed TextWindowDrawOpen/TextWindowDrawClose source. Staged VIDEO.PAS uses a deterministic 80x25 framebuffer and captures VideoWriteText/VideoMove writes. Production uses actual zoo_window_draw_close and extracted zoo_store_display/zoo_restore_display/zoo_free_display bodies; only the unreachable no-snapshot fallback symbol is stubbed. No gameplay semantics, RNG, clock, or allocator behavior is substituted.",
+      "blocker_closure_credit": false
     }
   ]
 }
