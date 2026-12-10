@@ -9299,11 +9299,11 @@
       "evidence_class": "D+DP",
       "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
       "acceptance_case_status": "partial",
-      "source_revision": "64e34f20bf19b94df1cf52dd69579cd98025eb3e",
-      "source_tree_sha": "b2b1180859ae7da3da13aa9572e5507744cadb17",
-      "local_source_commit": "64e34f20bf19b94df1cf52dd69579cd98025eb3e",
-      "local_source_tree_sha": "b2b1180859ae7da3da13aa9572e5507744cadb17",
-      "worktree_changes_included_in_checkpoint": true,
+      "source_revision": "e6362d227dedbe4282cd143ef772d26e09518faa",
+      "source_tree_sha": "be9fe5afbbf53f00a83c09ebe4ec76e834c08bd4",
+      "local_source_commit": "e6362d227dedbe4282cd143ef772d26e09518faa",
+      "local_source_tree_sha": "be9fe5afbbf53f00a83c09ebe4ec76e834c08bd4",
+      "worktree_changes_included_in_checkpoint": false,
       "direct_pascal_sessions": 2,
       "direct_pascal_sessions_passed": 2,
       "direct_pascal_output_repeated_identically": true,
@@ -9411,9 +9411,13 @@
       "explained_test_harness_diagnostic_failures": 1,
       "initial_diagnostic": "The first compile referenced SoundProbeSetSchedule and SoundProbeQueueCapture, which were not installed in this focused probe because sound is disabled and not under test. Those two harness-only calls were removed. The final compile, two fresh sessions, direct differential, and runtime suite passed; no gameplay-source discrepancy was observed.",
       "direct_pascal_output_line_endings_normalized": false,
-      "oracle_git_blob_sha": null,
-      "published_checkpoint_verified": false,
-      "published_file_read_verified": false
+      "oracle_git_blob_sha": "dfc7ac5d005fc4952bc2528320260eeb8b802daa",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "published_source_commit": "919b48a878fd9f862a143d706bbb0c1b4ba1baa7",
+      "published_revision": "919b48a878fd9f862a143d706bbb0c1b4ba1baa7",
+      "published_parent": "6f149c3dab2361cd7ad5e8372735733003237581",
+      "published_tree_sha": "be9fe5afbbf53f00a83c09ebe4ec76e834c08bd4"
     }
   ]
 }
