@@ -9273,7 +9273,7 @@
         "tools/compatibility/build_cell_producer_inventory.py"
       ],
       "oracle_output": "Per-site retained outputs and source-only classifications are listed in tools/compatibility/e2_08_cell_producer_inventory.json; S-only/pending rows have no direct Pascal output.",
-      "verification_result": "Finite source audit maps 264 cell-output call sites: 58 BoardDrawTile requests and 206 VideoWriteText leaves. Existing evidence supports 1 directly verified site and 77 partial D/DP sites; 159 S sites are classified as presentation-only; 27 remain pending for direct ordered-cell comparison or stronger source proof. E2-08-AC005 remains pending; inventory call-site counts do not add probe, integrated-fixture, or clean-suite credit.",
+      "verification_result": "Finite source audit maps 264 cell-output call sites: 58 BoardDrawTile requests and 206 VideoWriteText leaves. Existing evidence supports 1 directly verified site and 77 partial D/DP sites; 180 S sites are classified as presentation-only, including 21 editor redraw/title/cursor/palette writes separated from shared editor state mutations; 6 gameplay-transition/text-window sites remain pending for direct ordered-cell comparison or stronger source proof. E2-08-AC005 remains pending because the partial D/DP producers do not yet have exhaustive call-site/branch coverage; inventory call-site counts add no probe, integrated-fixture, or clean-suite credit.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -9284,6 +9284,7 @@
         "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
         "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md",
+        "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md",
         "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.md",
         "tools/compatibility/evidence/2026-12-01-e2-06-board-prepare.md",
         "tools/compatibility/evidence/2026-12-02-e2-06-stat-move-inactive-slots.out",

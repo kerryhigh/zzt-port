@@ -17,8 +17,8 @@
     "video_write_text_callsites": 206,
     "verified_direct_D_DP": 1,
     "partial_direct_evidence": 77,
-    "presentation_only_S": 159,
-    "pending": 27,
+    "presentation_only_S": 180,
+    "pending": 6,
     "AC005_complete": false
   },
   "groups": {
@@ -47,21 +47,23 @@
       "verification_result": "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes; the complete caller/branch event matrix is still open."
     },
     "editor_board_draw_calls": {
-      "scope": "pending_editor_output",
-      "status": "pending",
+      "scope": "presentation_adapter",
+      "status": "presentation_only",
       "evidence_class": "S",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
         "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"
       ],
       "test_fixture": [
-        "tools/pascal-compat/INTEGPRB.PAS"
+        "tools/pascal-compat/INTEGPRB.PAS",
+        "tools/compatibility/evidence/2026-11-24-editor-flood-fill-libzoo.md"
       ],
       "oracle_output": null,
       "evidence": [
+        "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
       ],
-      "verification_result": "Editor tile-preview, stat-settings redraw, and flood-fill BoardDrawTile routes are inventoried but do not yet have a direct Pascal/production ordered-cell differential."
+      "verification_result": "Editor tile-preview, stat-settings redraw, and flood-fill BoardDrawTile calls deliver presentation. Their tile/stat/flood-fill state operations are handled by shared engine APIs and inventoried separately; the per-action editor redraw sequence is frontend presentation."
     },
     "transition_board_draw": {
       "scope": "pending_gameplay_output",
@@ -225,21 +227,23 @@
       "verification_result": "Editor sidebar settings and text-editor help rows are menu presentation. Their engine mutations and script bytes are tested separately; physical display-cell delivery is excluded."
     },
     "editor_canvas_output": {
-      "scope": "pending_editor_output",
-      "status": "pending",
+      "scope": "presentation_adapter",
+      "status": "presentation_only",
       "evidence_class": "S",
       "production_implementation": [
-        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
-        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"
+        "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill",
+        "frontend-owned editor canvas/title/cursor/menu presentation"
       ],
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS"
       ],
       "oracle_output": null,
       "evidence": [
+        "tools/compatibility/evidence/2026-11-24-editor-flood-fill-libzoo.md",
+        "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
       ],
-      "verification_result": "EditorFloodFill playfield writes and EditorDrawRefresh board-title writes are not proven presentation-only and do not yet have ordered D/DP output captures."
+      "verification_result": "EditorFloodFill tile redraws, EditorDrawRefresh board title, cursor blink, and element-palette text are presentation output. Shared flood-fill/tile state mutations are separate E2-09 engine behavior; the C editor implementation exposes no video-cell writes."
     },
     "transition_fill_output": {
       "scope": "pending_gameplay_output",
@@ -3103,9 +3107,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_board_draw_calls",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-DRAW-EDITOR-0154",
@@ -3117,9 +3121,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_board_draw_calls",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0161",
@@ -3215,9 +3219,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0184",
@@ -3229,9 +3233,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-DRAW-EDITOR-0417",
@@ -3243,9 +3247,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_board_draw_calls",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-DRAW-EDITOR-0419",
@@ -3257,9 +3261,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_board_draw_calls",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0490",
@@ -3313,9 +3317,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_board_draw_calls",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0656",
@@ -3327,9 +3331,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-DRAW-EDITOR-0659",
@@ -3341,9 +3345,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_board_draw_calls",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0710",
@@ -3355,9 +3359,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0719",
@@ -3369,9 +3373,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0726",
@@ -3383,9 +3387,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0727",
@@ -3397,9 +3401,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0741",
@@ -3411,9 +3415,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0743",
@@ -3425,9 +3429,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0745",
@@ -3439,9 +3443,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0809",
@@ -3453,9 +3457,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0822",
@@ -3467,9 +3471,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0826",
@@ -3481,9 +3485,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0827",
@@ -3495,9 +3499,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-0838",
@@ -3509,9 +3513,9 @@
         "E2-08-AC005"
       ],
       "evidence_group": "editor_canvas_output",
-      "scope": "pending_editor_output",
+      "scope": "presentation_adapter",
       "evidence_class": "S",
-      "status": "pending"
+      "status": "presentation_only"
     },
     {
       "id": "E2-08-CELL-EDITOR-1006",
@@ -4060,7 +4064,7 @@
   "limitations": [
     "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
     "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
-    "The pending Editor and transition rows require direct logical cell-event comparison or stronger source evidence before AC005 can close.",
+    "The remaining pending transition and text-window rows require direct logical cell-event comparison or stronger source evidence before AC002/AC005 can close.",
     "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals."
   ]
 }

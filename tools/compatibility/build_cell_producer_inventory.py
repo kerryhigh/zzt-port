@@ -41,11 +41,11 @@ GROUPS = {
         ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"],
     ),
     "editor_board_draw_calls": group(
-        "pending_editor_output", "pending", "S",
+        "presentation_adapter", "presentation_only", "S",
         ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"],
-        ["tools/pascal-compat/INTEGPRB.PAS"],
-        [SOURCE_AUDIT],
-        "Editor tile-preview, stat-settings redraw, and flood-fill BoardDrawTile routes are inventoried but do not yet have a direct Pascal/production ordered-cell differential.",
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/compatibility/evidence/2026-11-24-editor-flood-fill-libzoo.md"],
+        ["tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md", SOURCE_AUDIT],
+        "Editor tile-preview, stat-settings redraw, and flood-fill BoardDrawTile calls deliver presentation. Their tile/stat/flood-fill state operations are handled by shared engine APIs and inventoried separately; the per-action editor redraw sequence is frontend presentation.",
     ),
     "transition_board_draw": group(
         "pending_gameplay_output", "pending", "S",
@@ -107,11 +107,11 @@ GROUPS = {
         "Editor sidebar settings and text-editor help rows are menu presentation. Their engine mutations and script bytes are tested separately; physical display-cell delivery is excluded.",
     ),
     "editor_canvas_output": group(
-        "pending_editor_output", "pending", "S",
-        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill"],
+        "presentation_adapter", "presentation_only", "S",
+        ["third_party/libzoo/src/libzoo/zoo_editor.c::zoo_editor_flood_fill", "frontend-owned editor canvas/title/cursor/menu presentation"],
         ["tools/pascal-compat/INTEGPRB.PAS"],
-        [SOURCE_AUDIT],
-        "EditorFloodFill playfield writes and EditorDrawRefresh board-title writes are not proven presentation-only and do not yet have ordered D/DP output captures.",
+        ["tools/compatibility/evidence/2026-11-24-editor-flood-fill-libzoo.md", "tools/compatibility/evidence/2026-12-03-e2-09-editor-source-scope-audit.md", SOURCE_AUDIT],
+        "EditorFloodFill tile redraws, EditorDrawRefresh board title, cursor blink, and element-palette text are presentation output. Shared flood-fill/tile state mutations are separate E2-09 engine behavior; the C editor implementation exposes no video-cell writes.",
     ),
     "transition_fill_output": group(
         "pending_gameplay_output", "pending", "S",
@@ -243,7 +243,7 @@ def build_inventory() -> dict:
         "limitations": [
             "Source-derived presentation classifications are S evidence, not direct compiled-Pascal output or D/DP results.",
             "Partial rows reference existing D/DP probes but do not claim exhaustive caller or branch coverage.",
-            "The pending Editor and transition rows require direct logical cell-event comparison or stronger source evidence before AC005 can close.",
+            "The remaining pending transition and text-window rows require direct logical cell-event comparison or stronger source evidence before AC002/AC005 can close.",
             "This inventory counts both BoardDrawTile requests and direct VideoWriteText leaves as separate source layers; its call-site counts are not test-run counts and are not added to D/DP totals.",
         ],
     }
