@@ -427,6 +427,11 @@ static int16_t player_key_outputs[2 * 12];
 static int16_t player_key_upcase_outputs[256];
 static int16_t player_death_outputs[3 * 19];
 static int16_t player_paused_move_output[3 * 14];
+#define PAUSED_MISSING_PLAYER_CELL_MAX_EVENTS 256
+static int16_t paused_missing_player_cell_events[PAUSED_MISSING_PLAYER_CELL_MAX_EVENTS * 4];
+static int paused_missing_player_cell_event_count_value;
+static int paused_missing_player_cell_event_overflow_value;
+static bool paused_missing_player_cell_capture_enabled;
 #define PLAYER_TIME_LIMIT_CASE_COUNT 16
 #define PLAYER_TIME_LIMIT_STRIDE 99
 static int16_t player_time_limit_outputs[PLAYER_TIME_LIMIT_CASE_COUNT * PLAYER_TIME_LIMIT_STRIDE];
@@ -698,6 +703,19 @@ static int16_t shark_signed_word(uint16_t value) {
 static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 	uint8_t color, uint8_t character) {
 	(void) driver;
+	if (paused_missing_player_cell_capture_enabled && y == 9 && (x == 9 || x == 10)) {
+		int offset;
+		if (paused_missing_player_cell_event_count_value < PAUSED_MISSING_PLAYER_CELL_MAX_EVENTS) {
+			offset = paused_missing_player_cell_event_count_value * 4;
+			paused_missing_player_cell_events[offset] = x;
+			paused_missing_player_cell_events[offset + 1] = y;
+			paused_missing_player_cell_events[offset + 2] = color;
+			paused_missing_player_cell_events[offset + 3] = character;
+		} else {
+			paused_missing_player_cell_event_overflow_value = 1;
+		}
+		paused_missing_player_cell_event_count_value++;
+	}
 	if (damage_reenter_cell_capture_enabled && x == 29 && y == 11) {
 		if (damage_reenter_cell_event_count < DAMAGE_REENTER_CELL_MAX_EVENTS) {
 			int offset = 2 + damage_reenter_cell_event_count * 4;
@@ -8699,6 +8717,39 @@ static int check_paused_player_tick(void) {
 	return 0;
 }
 
+static int check_paused_missing_player_cell_writes(void) {
+	zoo_tick_retval result;
+
+	reset_paused_player_tick(false);
+	state.game_paused_blink = false;
+	state.board.tiles[10][10].element = ZOO_E_EMPTY;
+	state.board.tiles[10][10].color = zoo_element_defs[ZOO_E_EMPTY].color;
+	state.board.tiles[11][10].element = ZOO_E_EMPTY;
+	state.board.tiles[11][10].color = 0x46;
+	force_elapsed_for_tick_check = false;
+	paused_missing_player_cell_event_count_value = 0;
+	paused_missing_player_cell_event_overflow_value = 0;
+	memset(paused_missing_player_cell_events, 0, sizeof(paused_missing_player_cell_events));
+	paused_missing_player_cell_capture_enabled = true;
+
+	result = zoo_tick(&state);
+	if (result != RETURN_IMMEDIATE || state.game_tick_state != 1
+		|| state.board.stats[0].x != 10 || state.board.stats[0].y != 10) {
+		paused_missing_player_cell_capture_enabled = false;
+		return 1;
+	}
+	result = zoo_tick(&state);
+	paused_missing_player_cell_capture_enabled = false;
+	if (result != RETURN_NEXT_CYCLE || state.board.stats[0].x != 11
+		|| state.board.stats[0].y != 10 || state.board.tiles[10][10].element != ZOO_E_EMPTY
+		|| state.board.tiles[10][10].color != zoo_element_defs[ZOO_E_EMPTY].color
+		|| state.board.tiles[11][10].element != ZOO_E_PLAYER
+		|| state.board.tiles[11][10].color != zoo_element_defs[ZOO_E_PLAYER].color
+		|| state.game_paused || paused_missing_player_cell_event_overflow_value) return 2;
+	force_elapsed_for_tick_check = false;
+	return 0;
+}
+
 static int32_t check_oop_bind_tail_case(uint32_t request_size, uint32_t case_index) {
 	static char small_source[] = "#BIND TARGET\r#CYCLE 5\r#END\r";
 	static char large_source[] = "#BIND TARGET\r#CYCLE 5\r#END\r123456789";
@@ -11339,6 +11390,8 @@ int32_t run_player_tick_capture_checks(void) {
 	if (result != 0) return result + 125;
 	result = check_paused_player_tick();
 	if (result != 0) return result + 150;
+	result = check_paused_missing_player_cell_writes();
+	if (result != 0) return result + 175;
 	result = check_player_shoot_tick();
 	if (result != 0) return result + 200;
 	result = check_player_pause_key_tick();
@@ -11404,6 +11457,18 @@ int run_player_death_capture_checks(void) {
 
 uint32_t player_paused_move_output_ptr(void) {
 	return (uint32_t) (uintptr_t) player_paused_move_output;
+}
+
+uint32_t paused_missing_player_cell_events_ptr(void) {
+	return (uint32_t) (uintptr_t) paused_missing_player_cell_events;
+}
+
+int32_t paused_missing_player_cell_event_count(void) {
+	return paused_missing_player_cell_event_count_value;
+}
+
+int32_t paused_missing_player_cell_event_overflow(void) {
+	return paused_missing_player_cell_event_overflow_value;
 }
 
 int32_t run_oop_production_movement_checks(void) {

@@ -9289,6 +9289,131 @@
       "cell_producer_inventory_partial": 5,
       "cell_producer_inventory_source_only": 184,
       "cell_producer_inventory_pending": 0
+    },
+    {
+      "id": "2026-12-10-e2-08-paused-player-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "GameDrawSidebar paused blink-off and missing-Player resume fallback redraws at GAME.PAS:1530, :1551, :1556",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "64e34f20bf19b94df1cf52dd69579cd98025eb3e",
+      "source_tree_sha": "b2b1180859ae7da3da13aa9572e5507744cadb17",
+      "local_source_commit": "64e34f20bf19b94df1cf52dd69579cd98025eb3e",
+      "local_source_tree_sha": "b2b1180859ae7da3da13aa9572e5507744cadb17",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_output_matches_pin": true,
+      "direct_pascal_raw_output_bytes": 82,
+      "direct_pascal_raw_output_sha256": "c57499dd87d81d2a9751d5b41dfa4e1f81461f406340387a74467dfd37079579",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-pause-player-cell/PAUSECE1.OUT",
+        "build/pascal-compat-pause-player-cell/PAUSECE2.OUT"
+      ],
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/PAUSECE.OUT",
+      "oracle_capture_files": [
+        "tools/pascal-compat/oracle-outputs/PAUSECE.OUT",
+        "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-events.out"
+      ],
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "cases_matched": 1,
+      "cases_total": 1,
+      "fields_matched": 28,
+      "fields_total": 28,
+      "ordered_cell_writes_matched": 7,
+      "ordered_cell_writes_total": 7,
+      "event_fields_matched": 28,
+      "event_fields_total": 28,
+      "state_comparison_cases_matched": 0,
+      "state_comparison_cases_total": 0,
+      "state_comparison_fields_matched": 0,
+      "state_comparison_fields_total": 0,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 309617,
+      "production_wasm_sha256": "2b1c22da3d95724a3f70dcd59866d5f16e632696bfa38f801febc8985eb63c15",
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 309617,
+        "sha256": "2b1c22da3d95724a3f70dcd59866d5f16e632696bfa38f801febc8985eb63c15"
+      },
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-writes.md",
+      "source_callsite_ids": [
+        "E2-08-DRAW-GAME-1530",
+        "E2-08-DRAW-GAME-1551",
+        "E2-08-DRAW-GAME-1556"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "acc9ac9eb52bbc3705805290209f417df4125f12aa6e6842947a5d459ea7c280",
+      "cell_producer_inventory_total": 264,
+      "cell_producer_inventory_verified": 75,
+      "cell_producer_inventory_partial": 5,
+      "cell_producer_inventory_source_only": 184,
+      "cell_producer_inventory_pending": 0,
+      "cell_producer_inventory_sha256_at_test_time": "d0cef9cb9d2c714a8f115187570a9e4f5754172d5b6f78b773d2c9e52ec1d0dd",
+      "cell_producer_inventory_after_verification_sha256": "5043cd4e95f874e012b935c3967732f30e7e12bc06af9c077c5be610ca61d5bc",
+      "cell_producer_inventory_verified_after_verification": 78,
+      "cell_producer_inventory_partial_after_verification": 2,
+      "cell_producer_inventory_source_only_after_verification": 184,
+      "cell_producer_inventory_pending_after_verification": 0,
+      "summary": "Two fresh TP 5.5/DOSBox-X sessions produced identical 82-byte PAUSECE.OUT captures. The direct production comparison matched 7/7 ordered cell writes and 28/28 event fields; the shared runtime compatibility suite passed. Existing source rows GAME.PAS:1530, :1551, and :1556 are verified for the controlled rightward paused-resume path. No integrated replay, clean-suite, acceptance, or blocker closure credit.",
+      "detail": "The original GamePlayLoop is run with a controlled empty tile under the player stat, an empty eastward destination, queued key 6, zero TickSpeed, deterministic pauseBlink=false, and disabled system-time elapsed checks. VideoWriteText is replaced only with an ordered capture callback. The final Pascal assertions require the stat/player at (11,10), the old cell Empty, and GamePaused=false. Production reaches the actual zoo_tick, zoo_board_draw_tile, zoo_draw_player_surroundings, and test video callback path; run_player_tick_capture_checks asserts the corresponding final state.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38ffcd9a3fd10af6ebfa7c457d957a3737bbdde69a081e3b3c3c7043aba09596",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "pascal_probe_sha256": "7f71af374887f05947d62cb41c37c526e40eb829182d1a58e2540cb5205faa1d",
+        "comparator_sha256": "24876c4f843e5dd2b358dff34d40d7ae678fbb1b0d80ee6b24d51d693d1dd85d",
+        "pascal_verifier_sha256": "88f7fdcc2f6facf45bbb93b23ee766b2ea9fae677a8ac1c4898e4738b6c1e2f9",
+        "production_capture_harness_sha256": "a6aa0d933c07774fbc092875604506e76ddb30b78a81f37430a983620e40f488",
+        "runtime_verifier_sha256": "f12e6038e5bd43e9ca309c9b3e52e0fa71a2e8844031408f07cf468f63826b63",
+        "cell_inventory_builder_sha256": "ccf52db9dfdd898413ecf29c8e92596099001c55e53b9670547568bae8152db9"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -PausePlayerCellOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; two fresh direct Pascal sessions, pinned output and D/DP check)",
+        "node --check tools/pascal-compat/compare-player-tick.js; PowerShell AST parse; git diff --check (exit 0)",
+        "python tools/compatibility/build_cell_producer_inventory.py; python tools/compatibility/build_cell_producer_inventory.py --check (exit 0; 264 source locations: 78 verified, 2 partial, 184 source-classified, 0 pending)"
+      ],
+      "oracle_interventions": "The direct probe runs the original GamePlayLoop and BoardDrawTile/DrawPlayerSurroundings routines from the reconstructed Pascal source. Its VideoWriteText callback captures ordered CP437 bytes and DOS attributes only. The standard verifier applies its deterministic staged GameLoopProbe capture/stop hooks to a disposable copy; pauseBlink, otherwise uninitialized in GAME.PAS, is set false for this controlled case; key 6 is queued; and a controlled world places the player stat over Empty with Empty to the east. TickSpeed is zero and UseSystemTimeForElapsed is false. GamePlayExitRequested is set only when the expected new Player cell is drawn, then original end-state assertions run. No Pascal gameplay source or expected output was changed. Production runs the real zoo_tick twice and captures actual zoo_board_draw_tile/surroundings writes.",
+      "explained_test_harness_diagnostic_failures": 1,
+      "initial_diagnostic": "The first compile referenced SoundProbeSetSchedule and SoundProbeQueueCapture, which were not installed in this focused probe because sound is disabled and not under test. Those two harness-only calls were removed. The final compile, two fresh sessions, direct differential, and runtime suite passed; no gameplay-source discrepancy was observed.",
+      "direct_pascal_output_line_endings_normalized": false,
+      "oracle_git_blob_sha": null,
+      "published_checkpoint_verified": false,
+      "published_file_read_verified": false
     }
   ]
 }

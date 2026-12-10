@@ -59,6 +59,7 @@ param(
 	[switch]$LionTickOnly,
 	[switch]$RuffianTickOnly,
 	[switch]$PlayerBranchesOnly,
+    [switch]$PausePlayerCellOnly,
 	[switch]$DebugPromptOnly,
 	[switch]$PlayerMoveSoundOnly,
 	[switch]$SoundPlayOnly,
@@ -278,6 +279,7 @@ $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
 $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($DebugPromptOnly) { 'pascal-compat-debug-prompt' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($ElementDefinitionsOnly) { 'pascal-compat-element-definitions' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowLineBranchesOnly) { 'pascal-compat-window-line-branches' } elseif ($TextWindowOpenOnly) { 'pascal-compat-window-open' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
 if ($OopCharCellOnly) { $stageName = 'pascal-compat-oop-char-cell' }
 if ($BoardEnterOnly) { $stageName = 'pascal-compat-board-enter' }
+if ($PausePlayerCellOnly) { $stageName = 'pascal-compat-pause-player-cell' }
 if ($PauseOnErrorOnly) { $stageName = 'pascal-compat-pause-on-error' }
 if ($BoardTileOnly) { $stageName = 'pascal-compat-board-tile' }
 if ($BoardBorderOnly) { $stageName = 'pascal-compat-board-border' }
@@ -869,6 +871,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIV.PAS') -Destination (Join
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPGIVU.PAS') -Destination (Join-Path $stageRoot 'OOPGIVU.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPCHAR.PAS') -Destination (Join-Path $stageRoot 'OOPCHAR.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPCHARC.PAS') -Destination (Join-Path $stageRoot 'OOPCHARC.PAS')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PAUSECE.PAS') -Destination (Join-Path $stageRoot 'PAUSECE.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPPUT.PAS') -Destination (Join-Path $stageRoot 'OOPPUT.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPPUSH.PAS') -Destination (Join-Path $stageRoot 'OOPPUSH.PAS')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OOPBUL.PAS') -Destination (Join-Path $stageRoot 'OOPBUL.PAS')
@@ -8446,6 +8449,62 @@ $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
 $engineLogText = [IO.File]::ReadAllText($engineLogPath)
 if ($engineLogText -match 'Error\s+\d+:') {
     throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+}
+if ($PausePlayerCellOnly) {
+    Write-Host 'Compiling the direct Pascal paused Player fallback cell-write probe...'
+    Invoke-DosboxSession 'PAUSECE-COMPILE' @('TPC.EXE /EBIN /UBIN PAUSECE.PAS > PAUSECE.LOG') 'max'
+    $pauseCellCompileLog = Join-Path $stageRoot 'PAUSECE.LOG'
+    if (-not (Test-Path -LiteralPath $pauseCellCompileLog -PathType Leaf) -or
+        [IO.File]::ReadAllText($pauseCellCompileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal paused Player fallback cell probe compilation failed. See $pauseCellCompileLog."
+    }
+    $pauseCellProbeExe = Join-Path $stageBin 'PAUSECE.EXE'
+    if (-not (Test-Path -LiteralPath $pauseCellProbeExe -PathType Leaf)) {
+        throw "Turbo Pascal did not produce BIN\PAUSECE.EXE. See $pauseCellCompileLog."
+    }
+    $pauseCellCaptures = [Collections.Generic.List[byte[]]]::new()
+    foreach ($sessionIndex in 1..2) {
+        Remove-Item -LiteralPath (Join-Path $stageRoot 'PAUSECE.OUT') -Force -ErrorAction SilentlyContinue
+        Invoke-DosboxSession "PAUSECE-DP-$sessionIndex" @('BIN\PAUSECE.EXE') 'max'
+        $capturePath = Join-Path $stageRoot 'PAUSECE.OUT'
+        if (-not (Test-Path -LiteralPath $capturePath -PathType Leaf)) {
+            throw "Direct Pascal paused Player fallback session $sessionIndex did not write PAUSECE.OUT."
+        }
+        $rows = [IO.File]::ReadAllLines($capturePath)
+        if ($rows.Count -lt 4 -or $rows[0] -notmatch '^([0-9]+) 0$' -or
+            [int]$Matches[1] -ne ($rows.Count - 1)) {
+            throw "Direct Pascal paused Player fallback session $sessionIndex has an invalid event count or overflow header."
+        }
+        foreach ($row in $rows[1..($rows.Count - 1)]) {
+            if ($row -notmatch '^(9|10) 9 [0-9]+ [0-9]+$') {
+                throw "Direct Pascal paused Player fallback session $sessionIndex emitted a malformed cell event: $row"
+            }
+        }
+        Copy-Item -LiteralPath $capturePath -Destination (Join-Path $stageRoot "PAUSECE$sessionIndex.OUT") -Force
+        $pauseCellCaptures.Add([IO.File]::ReadAllBytes($capturePath))
+    }
+    if ([Convert]::ToBase64String($pauseCellCaptures[0]) -cne [Convert]::ToBase64String($pauseCellCaptures[1])) {
+        throw 'Direct Pascal paused Player fallback captures differ across two fresh DOSBox-X sessions.'
+    }
+    $pinnedPauseCellOutput = Join-Path $PSScriptRoot 'oracle-outputs\PAUSECE.OUT'
+    if (-not (Test-Path -LiteralPath $pinnedPauseCellOutput -PathType Leaf) -or
+        [Convert]::ToBase64String($pauseCellCaptures[0]) -cne [Convert]::ToBase64String([IO.File]::ReadAllBytes($pinnedPauseCellOutput))) {
+        throw 'Fresh direct Pascal paused Player fallback capture differs from the pinned PAUSECE.OUT oracle.'
+    }
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-player-tick.js' `
+            $stageRoot `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm') `
+            'pause-cell-only'
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production paused Player fallback cell comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'Paused Player fallback redraws match in two direct Pascal sessions and D/DP cell-write comparison.'
+    return
 }
 Write-Host 'Compiling and running the direct Turbo Pascal shared-#BIND-alias probe...'
 # Compile against the freshly built engine units without /B. A forced unit rebuild produces

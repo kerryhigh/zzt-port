@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 75,
-    "partial_direct_evidence": 5,
+    "verified_direct_D_DP": 78,
+    "partial_direct_evidence": 2,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -2416,8 +2416,27 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings",
+          "tools/runtime-compat/oop_movement.c::check_paused_missing_player_cell_writes",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PAUSECE.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/pascal-compat/verify.ps1 -PausePlayerCellOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-events.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-writes.md",
+        "verification_result": "Two fresh Turbo Pascal 5.5/DOSBox-X sessions produced byte-identical 82-byte PAUSECE.OUT captures. One direct production comparison matched all 7 ordered cell writes and 28/28 event fields, with no overflow; the host runtime compatibility suite passed. The controlled rightward resume path includes the paused blink-off draw at GAME.PAS:1530, old-cell and Player draws at :1551/:1556, and four surroundings redraw writes. This verifies these three source call sites for this route only; AC002 remains partial and AC005 remains pending, with no integrated replay or blocker closure credit."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-1533",
@@ -2445,8 +2464,27 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings",
+          "tools/runtime-compat/oop_movement.c::check_paused_missing_player_cell_writes",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PAUSECE.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/pascal-compat/verify.ps1 -PausePlayerCellOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-events.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-writes.md",
+        "verification_result": "Two fresh Turbo Pascal 5.5/DOSBox-X sessions produced byte-identical 82-byte PAUSECE.OUT captures. One direct production comparison matched all 7 ordered cell writes and 28/28 event fields, with no overflow; the host runtime compatibility suite passed. The controlled rightward resume path includes the paused blink-off draw at GAME.PAS:1530, old-cell and Player draws at :1551/:1556, and four surroundings redraw writes. This verifies these three source call sites for this route only; AC002 remains partial and AC005 remains pending, with no integrated replay or blocker closure credit."
+      }
     },
     {
       "id": "E2-08-DRAW-GAME-1556",
@@ -2460,8 +2498,27 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings",
+          "tools/runtime-compat/oop_movement.c::check_paused_missing_player_cell_writes",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/PAUSECE.PAS",
+          "tools/pascal-compat/compare-player-tick.js",
+          "tools/pascal-compat/verify.ps1 -PausePlayerCellOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-events.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-writes.md",
+        "verification_result": "Two fresh Turbo Pascal 5.5/DOSBox-X sessions produced byte-identical 82-byte PAUSECE.OUT captures. One direct production comparison matched all 7 ordered cell writes and 28/28 event fields, with no overflow; the host runtime compatibility suite passed. The controlled rightward resume path includes the paused blink-off draw at GAME.PAS:1530, old-cell and Player draws at :1551/:1556, and four surroundings redraw writes. This verifies these three source call sites for this route only; AC002 remains partial and AC005 remains pending, with no integrated replay or blocker closure credit."
+      }
     },
     {
       "id": "E2-08-CELL-GAME-1718",

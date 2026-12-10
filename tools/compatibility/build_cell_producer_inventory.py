@@ -1032,6 +1032,34 @@ PLAYER_TICK_CELL_DIRECT_VERIFICATION = {
 }
 
 
+PAUSED_PLAYER_FALLBACK_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings",
+        "tools/runtime-compat/oop_movement.c::check_paused_missing_player_cell_writes",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/PAUSECE.PAS",
+        "tools/pascal-compat/compare-player-tick.js",
+        "tools/pascal-compat/verify.ps1 -PausePlayerCellOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-paused-player-cell-writes.md",
+    "verification_result": (
+        "Two fresh Turbo Pascal 5.5/DOSBox-X sessions produced byte-identical 82-byte PAUSECE.OUT captures. "
+        "One direct production comparison matched all 7 ordered cell writes and 28/28 event fields, with no "
+        "overflow; the host runtime compatibility suite passed. The controlled rightward resume path includes "
+        "the paused blink-off draw at GAME.PAS:1530, old-cell and Player draws at :1551/:1556, and four "
+        "surroundings redraw writes. This verifies these three source call sites for this route only; AC002 "
+        "remains partial and AC005 remains pending, with no integrated replay or blocker closure credit."
+    ),
+}
+
+
 DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 888): ELEMENT_MOVE_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 890): ELEMENT_MOVE_CELL_DIRECT_VERIFICATION,
@@ -1053,6 +1081,9 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 562): BOMB_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 776): SLIME_TOUCH_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1184): DAMAGE_STAT_REENTER_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1530): PAUSED_PLAYER_FALLBACK_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1551): PAUSED_PLAYER_FALLBACK_CELL_DIRECT_VERIFICATION,
+    ("GAME.PAS", 1556): PAUSED_PLAYER_FALLBACK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1333): PLAYER_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1337): PLAYER_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1477): PLAYER_TICK_CELL_DIRECT_VERIFICATION,

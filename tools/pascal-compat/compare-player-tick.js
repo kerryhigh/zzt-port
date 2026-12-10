@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const [pascalDirectory, wasmPath] = process.argv.slice(2);
+const [pascalDirectory, wasmPath, mode = 'all'] = process.argv.slice(2);
 if (!pascalDirectory || !wasmPath) {
   throw new Error('Usage: node compare-player-tick.js <Pascal-output-directory> oop_movement.wasm');
 }
@@ -150,6 +150,36 @@ function compareTimedBoardProbe(instance) {
   heapPointer = (Number(heapBase.value) + 7) & ~7;
   const status = instance.exports.run_player_tick_capture_checks();
   if (status !== 0) throw new Error(`Production player-tick capture returned ${status}`);
+
+  if (mode === 'pause-cell-only') {
+    const rows = fs.readFileSync(path.join(pascalDirectory, 'PAUSECE.OUT'), 'ascii')
+      .trim().split(/\r?\n/);
+    const header = rows[0].trim().split(/\s+/).map(Number);
+    if (header.length !== 2 || header[1] !== 0 || header[0] < 3
+        || rows.length !== header[0] + 1) {
+      throw new Error(`PAUSECE.OUT has an invalid header or event count: ${rows[0]}`);
+    }
+    const actualCount = instance.exports.paused_missing_player_cell_event_count();
+    const actualOverflow = instance.exports.paused_missing_player_cell_event_overflow();
+    if (actualOverflow !== 0 || actualCount !== header[0]) {
+      throw new Error(`Paused fallback event count/overflow differs: production ${actualCount}/${actualOverflow}, Pascal ${header[0]}/${header[1]}`);
+    }
+    const actual = new Int16Array(instance.exports.memory.buffer,
+      instance.exports.paused_missing_player_cell_events_ptr(), actualCount * 4);
+    for (let eventIndex = 0; eventIndex < actualCount; eventIndex++) {
+      const expected = rows[eventIndex + 1].trim().split(/\s+/).map(Number);
+      if (expected.length !== 4) {
+        throw new Error(`PAUSECE.OUT event ${eventIndex + 1} has ${expected.length} fields`);
+      }
+      for (let field = 0; field < 4; field++) {
+        if (actual[eventIndex * 4 + field] !== expected[field]) {
+          throw new Error(`Paused fallback event ${eventIndex + 1}, field ${field + 1} differs: production ${actual[eventIndex * 4 + field]}, Turbo Pascal ${expected[field]}`);
+        }
+      }
+    }
+    console.log(`Turbo Pascal versus production paused Player fallback: ${actualCount}/${actualCount} ordered cell writes matched across (9,9) and (10,9), with no overflow.`);
+    return;
+  }
 
   const probes = [
     {
