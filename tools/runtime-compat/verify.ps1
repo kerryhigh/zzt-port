@@ -553,6 +553,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_draw_phase2_nonbreakable_check', '-Wl,--export=draw_phase2_nonbreakable_rng_output_ptr', '-Wl,--export=draw_phase2_nonbreakable_output_ptr', '-Wl,--export=draw_phase2_nonbreakable_cell_output_ptr',
 	'-Wl,--export=run_element_draw_capture_checks', '-Wl,--export=element_draw_output_ptr',
 	'-Wl,--export=run_board_tile_draw_capture_checks', '-Wl,--export=board_tile_draw_output_ptr',
+	'-Wl,--export=run_board_border_capture_checks', '-Wl,--export=board_border_draw_output_ptr',
 	'-Wl,--export=run_oop_object_tick_capture_checks', '-Wl,--export=object_tick_output_ptr',
 	'-Wl,--export=run_default_element_callback_capture_checks', '-Wl,--export=default_element_callback_output_ptr',
 	'-Wl,--export=run_oop_object_touch_capture_checks', '-Wl,--export=object_touch_output_ptr',

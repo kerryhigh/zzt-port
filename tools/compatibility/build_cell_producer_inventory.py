@@ -34,11 +34,11 @@ def group(scope, status, evidence_class, implementations, fixtures, evidence, re
 GROUPS = {
     "shared_board_draw_calls": group(
         "shared_engine_output", "partial", "D+DP+I",
-        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "tools/runtime-compat/oop_movement.c::test_video_write"],
-        ["tools/pascal-compat/INTEGPRB.PAS", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
-        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", SOURCE_AUDIT],
-        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes; the complete caller/branch event matrix is still open.",
-        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"],
+        ["third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile", "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border", "tools/runtime-compat/oop_movement.c::test_video_write"],
+        ["tools/pascal-compat/INTEGPRB.PAS", "tools/pascal-compat/BORDRPR.PAS", "tools/pascal-compat/compare-board-border-output.js", "tools/runtime-compat/oop_movement.c", "tools/compatibility/integrated_replay_fixture_manifest.json"],
+        ["tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md", "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md", "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md", SOURCE_AUDIT],
+        "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. The four BoardDrawBorder call sites now have focused 680-event D/DP coverage including duplicate corners; the remaining caller/branch event matrix is still open.",
+        ["tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md", "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out"],
     ),
     "editor_board_draw_calls": group(
         "presentation_adapter", "presentation_only", "S",
@@ -180,6 +180,34 @@ DRAW_GROUPS = {
     ("GAME.PAS", "TransitionDrawToBoard"): "transition_board_draw",
 }
 
+BOARD_BORDER_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/BORDRPR.PAS",
+        "tools/pascal-compat/compare-board-border-output.js",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md",
+    "verification_result": (
+        "Verified in 2/2 repeatable fresh Pascal captures and 1 direct comparison: "
+        "680/680 ordered events and 6120/6120 fields matched across four controlled passes. "
+        "The pass covers the original top, bottom, left, and right BoardDrawBorder call sites, "
+        "including duplicate corners, the strict torch boundary, ForceDarknessOff, and color/monochrome text."
+    ),
+}
+DRAW_SITE_VERIFICATION = {
+    ("GAME.PAS", 406): BOARD_BORDER_DIRECT_VERIFICATION,
+    ("GAME.PAS", 407): BOARD_BORDER_DIRECT_VERIFICATION,
+    ("GAME.PAS", 411): BOARD_BORDER_DIRECT_VERIFICATION,
+    ("GAME.PAS", 412): BOARD_BORDER_DIRECT_VERIFICATION,
+}
+
 
 def collect_callsites() -> tuple[list[dict], dict[str, str]]:
     sites = []
@@ -217,7 +245,7 @@ def collect_callsites() -> tuple[list[dict], dict[str, str]]:
                 acceptance_ids = ["E2-08-AC005"]
                 if record["scope"] == "shared_engine_output" or record["scope"] in ("pending_gameplay_output", "pending_text_window_output"):
                     acceptance_ids.insert(0, "E2-08-AC002")
-                sites.append({
+                site = {
                     "id": f"E2-08-{prefix}-{module[:-4]}-{line_number:04d}",
                     "source_kind": call_name,
                     "source_location": f"third_party/reconstruction-of-zzt/SRC/{module}:{line_number}",
@@ -228,7 +256,13 @@ def collect_callsites() -> tuple[list[dict], dict[str, str]]:
                     "scope": record["scope"],
                     "evidence_class": record["evidence_class"],
                     "status": record["status"],
-                })
+                }
+                direct_verification = DRAW_SITE_VERIFICATION.get((module, line_number))
+                if direct_verification:
+                    site["evidence_class"] = direct_verification["evidence_class"]
+                    site["status"] = "verified"
+                    site["direct_verification"] = direct_verification
+                sites.append(site)
     return sites, source_hashes
 
 

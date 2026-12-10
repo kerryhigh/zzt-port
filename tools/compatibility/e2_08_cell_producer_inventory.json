@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 3,
-    "partial_direct_evidence": 77,
+    "verified_direct_D_DP": 7,
+    "partial_direct_evidence": 73,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -28,23 +28,28 @@
       "evidence_class": "D+DP+I",
       "production_implementation": [
         "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
         "tools/runtime-compat/oop_movement.c::test_video_write"
       ],
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS",
+        "tools/pascal-compat/BORDRPR.PAS",
+        "tools/pascal-compat/compare-board-border-output.js",
         "tools/runtime-compat/oop_movement.c",
         "tools/compatibility/integrated_replay_fixture_manifest.json"
       ],
       "oracle_output": [
-        "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md"
+        "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out"
       ],
       "evidence": [
         "tools/compatibility/evidence/2026-11-28-e2-08-draw-surroundings-cell-events.md",
         "tools/compatibility/evidence/2026-11-29-e2-04-player-draw-message-cross-reference.md",
         "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-cell-producer-source-audit.md"
       ],
-      "verification_result": "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes; the complete caller/branch event matrix is still open."
+      "verification_result": "The original BoardDrawTile caller set maps to zoo_board_draw_tile and the shared video callback. Existing D/DP/I captures exercise selected callers and ordered writes. The four BoardDrawBorder call sites now have focused 680-event D/DP coverage including duplicate corners; the remaining caller/branch event matrix is still open."
     },
     "editor_board_draw_calls": {
       "scope": "presentation_adapter",
@@ -448,8 +453,24 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BORDRPR.PAS",
+          "tools/pascal-compat/compare-board-border-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md",
+        "verification_result": "Verified in 2/2 repeatable fresh Pascal captures and 1 direct comparison: 680/680 ordered events and 6120/6120 fields matched across four controlled passes. The pass covers the original top, bottom, left, and right BoardDrawBorder call sites, including duplicate corners, the strict torch boundary, ForceDarknessOff, and color/monochrome text."
+      }
     },
     {
       "id": "E2-08-DRAW-GAME-0407",
@@ -463,8 +484,24 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BORDRPR.PAS",
+          "tools/pascal-compat/compare-board-border-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md",
+        "verification_result": "Verified in 2/2 repeatable fresh Pascal captures and 1 direct comparison: 680/680 ordered events and 6120/6120 fields matched across four controlled passes. The pass covers the original top, bottom, left, and right BoardDrawBorder call sites, including duplicate corners, the strict torch boundary, ForceDarknessOff, and color/monochrome text."
+      }
     },
     {
       "id": "E2-08-DRAW-GAME-0411",
@@ -478,8 +515,24 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BORDRPR.PAS",
+          "tools/pascal-compat/compare-board-border-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md",
+        "verification_result": "Verified in 2/2 repeatable fresh Pascal captures and 1 direct comparison: 680/680 ordered events and 6120/6120 fields matched across four controlled passes. The pass covers the original top, bottom, left, and right BoardDrawBorder call sites, including duplicate corners, the strict torch boundary, ForceDarknessOff, and color/monochrome text."
+      }
     },
     {
       "id": "E2-08-DRAW-GAME-0412",
@@ -493,8 +546,24 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/BORDRPR.PAS",
+          "tools/pascal-compat/compare-board-border-output.js",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md",
+        "verification_result": "Verified in 2/2 repeatable fresh Pascal captures and 1 direct comparison: 680/680 ordered events and 6120/6120 fields matched across four controlled passes. The pass covers the original top, bottom, left, and right BoardDrawBorder call sites, including duplicate corners, the strict torch boundary, ForceDarknessOff, and color/monochrome text."
+      }
     },
     {
       "id": "E2-08-DRAW-GAME-0424",

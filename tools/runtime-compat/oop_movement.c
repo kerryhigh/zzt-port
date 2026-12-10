@@ -181,6 +181,12 @@ static int16_t element_draw_outputs[34 + (4 * 4 * 7) + PLAYER_GLYPH_OUTPUT_COUNT
 static int16_t board_tile_draw_outputs[BOARD_TILE_DRAW_CASE_COUNT * BOARD_TILE_DRAW_OUTPUT_STRIDE];
 static int board_tile_draw_write_count;
 static int16_t board_tile_draw_write_values[4];
+#define BOARD_BORDER_DRAW_PASS_COUNT 4
+#define BOARD_BORDER_DRAW_EVENTS_PER_PASS 170
+#define BOARD_BORDER_DRAW_OUTPUT_STRIDE 9
+static int16_t board_border_draw_outputs[BOARD_BORDER_DRAW_PASS_COUNT * BOARD_BORDER_DRAW_EVENTS_PER_PASS * BOARD_BORDER_DRAW_OUTPUT_STRIDE];
+static int16_t board_border_draw_write_count;
+static int16_t board_border_draw_current_pass;
 static int16_t player_glyph_write_count;
 static int16_t player_glyph_write_events[PLAYER_GLYPH_WRITE_CAPACITY * 4];
 static int16_t object_tick_outputs[4 * 9];
@@ -3783,6 +3789,77 @@ int32_t run_board_tile_draw_capture_checks(void) {
 
 uint32_t board_tile_draw_output_ptr(void) {
 	return (uint32_t) (uintptr_t) board_tile_draw_outputs;
+}
+
+static void test_board_border_draw_write(zoo_video_driver *driver, int16_t x, int16_t y,
+	uint8_t color, uint8_t character) {
+	int event_index = board_border_draw_write_count++;
+	int offset;
+	int tile_x = x + 1;
+	int tile_y = y + 1;
+	(void) driver;
+	if (event_index >= BOARD_BORDER_DRAW_EVENTS_PER_PASS) return;
+	offset = ((board_border_draw_current_pass * BOARD_BORDER_DRAW_EVENTS_PER_PASS) + event_index)
+		* BOARD_BORDER_DRAW_OUTPUT_STRIDE;
+	board_border_draw_outputs[offset++] = board_border_draw_current_pass;
+	board_border_draw_outputs[offset++] = event_index;
+	board_border_draw_outputs[offset++] = x;
+	board_border_draw_outputs[offset++] = y;
+	board_border_draw_outputs[offset++] = 1;
+	board_border_draw_outputs[offset++] = color;
+	board_border_draw_outputs[offset++] = character;
+	board_border_draw_outputs[offset++] = state.board.tiles[tile_x][tile_y].element;
+	board_border_draw_outputs[offset++] = state.board.tiles[tile_x][tile_y].color;
+}
+
+int32_t run_board_border_capture_checks(void) {
+	int16_t pass, x, y;
+	for (pass = 0; pass < BOARD_BORDER_DRAW_PASS_COUNT; pass++) {
+		reset_movement_state("");
+		memset(state.board.tiles, 0, sizeof(state.board.tiles));
+		memset(state.board.stats, 0, sizeof(state.board.stats));
+		state.board.stat_count = 0;
+		state.board.stats[0].x = 10;
+		state.board.stats[0].y = pass == 0 ? 6 : 5;
+		state.board.info.is_dark = true;
+		state.world.info.torch_ticks = pass >= 2 ? 0 : 1;
+		state.force_darkness_off = pass >= 2;
+		state.current_tick = 7;
+		state.player_character = 2;
+		video.monochrome = pass == 3;
+		video.func_write = test_board_border_draw_write;
+		for (x = 1; x <= ZOO_BOARD_WIDTH; x++) {
+			state.board.tiles[x][1].element = ZOO_E_NORMAL;
+			state.board.tiles[x][1].color = (uint8_t) ((x * 7 + 11) & 0xFF);
+			state.board.tiles[x][ZOO_BOARD_HEIGHT].element = ZOO_E_NORMAL;
+			state.board.tiles[x][ZOO_BOARD_HEIGHT].color = (uint8_t) ((x * 11 + 0x23) & 0xFF);
+		}
+		for (y = 1; y <= ZOO_BOARD_HEIGHT; y++) {
+			state.board.tiles[1][y].element = ZOO_E_NORMAL;
+			state.board.tiles[1][y].color = (uint8_t) ((y * 13 + 0x31) & 0xFF);
+			state.board.tiles[ZOO_BOARD_WIDTH][y].element = ZOO_E_NORMAL;
+			state.board.tiles[ZOO_BOARD_WIDTH][y].color = (uint8_t) ((y * 17 + 0x47) & 0xFF);
+		}
+		state.board.tiles[5][1].element = ZOO_E_PLAYER;
+		state.board.tiles[5][1].color = 0x1F;
+		state.board.tiles[6][1].element = ZOO_E_PASSAGE;
+		state.board.tiles[6][1].color = 0x2E;
+		state.board.tiles[7][1].element = ZOO_E_TORCH;
+		state.board.tiles[7][1].color = 0x3D;
+		state.board.tiles[8][1].element = ZOO_E_TEXT_BLUE;
+		state.board.tiles[8][1].color = 0xE7;
+		state.board.tiles[10][1].element = ZOO_E_NORMAL;
+		state.board.tiles[10][1].color = 0x51;
+		board_border_draw_current_pass = pass;
+		board_border_draw_write_count = 0;
+		zoo_board_draw_border(&state);
+		if (board_border_draw_write_count != BOARD_BORDER_DRAW_EVENTS_PER_PASS) return 1;
+	}
+	return 0;
+}
+
+uint32_t board_border_draw_output_ptr(void) {
+	return (uint32_t) (uintptr_t) board_border_draw_outputs;
 }
 
 int32_t run_element_draw_capture_checks(void) {

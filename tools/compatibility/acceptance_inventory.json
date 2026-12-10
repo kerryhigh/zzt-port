@@ -9253,7 +9253,9 @@
         "DOS text-cell prompt output; shared APIs carry prompt results and normalized input state.",
         "DOS editor help/menu cell output; shared editor mutations are tracked separately under E2-09.",
         "DOS VideoWriteText transition animation; no shared ordered-transition producer mapping identified.",
-        "DOS resource-message output after VideoUninstall and SoundUninstall."
+        "DOS resource-message output after VideoUninstall and SoundUninstall.",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_border",
+        "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks"
       ],
       "test_fixture": [
         "tools/pascal-compat/INTEGPRB.PAS",
@@ -9272,10 +9274,13 @@
         "tools/compatibility/e2_08_cell_producer_inventory.json",
         "tools/compatibility/build_cell_producer_inventory.py",
         "tools/pascal-compat/TILEOUT.PAS",
-        "tools/pascal-compat/compare-board-tile-output.js"
+        "tools/pascal-compat/compare-board-tile-output.js",
+        "tools/pascal-compat/BORDRPR.PAS",
+        "tools/pascal-compat/compare-board-border-output.js",
+        "tools/runtime-compat/oop_movement.c::run_board_border_capture_checks"
       ],
-      "oracle_output": "Per-site retained outputs and source-only classifications are listed in tools/compatibility/e2_08_cell_producer_inventory.json; S-only/pending rows have no direct Pascal output. Direct BoardDrawTile oracle: tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out (2,215 bytes; SHA-256 4aba12ec69bf1df9f5eda821cd73c3c2a90ca9fa84641786957fd56d4c222068)",
-      "verification_result": "Finite source audit maps 264 cell-output call sites: 58 BoardDrawTile requests and 206 VideoWriteText leaves. Existing evidence supports 3 directly verified sites and 77 partial D/DP sites; 184 S sites are classified as presentation-only, including 21 editor redraw/title/cursor/palette writes and four TextWindowEdit cursor/insert-mode writes separated from shared editor/text state; the two transition producer routes now have direct ordered-cell comparisons (3,170 writes matched). E2-08-AC005 remains pending because the partial D/DP producers do not yet have exhaustive call-site/branch coverage; inventory call-site counts add no probe, integrated-fixture, or clean-suite credit. A new direct D/DP leaf probe matches 71/71 BoardDrawTile cases and 639/639 emitted/state fields across element IDs 0..53, monochrome text, darkness and torch boundaries, and fringe coordinates; complete caller/event coverage and the all-colors cross-product remain open. AC005 stays pending.",
+      "oracle_output": "Per-site retained outputs and source-only classifications are listed in tools/compatibility/e2_08_cell_producer_inventory.json; S-only/pending rows have no direct Pascal output. Direct BoardDrawTile oracle: tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out (2,215 bytes; SHA-256 4aba12ec69bf1df9f5eda821cd73c3c2a90ca9fa84641786957fd56d4c222068); Direct BoardDrawBorder event capture: tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out (23,105 bytes; SHA-256 48407309e1ade6612082a906096d1bb85aca0a238da2f4b4e9afd47f25e9221a)",
+      "verification_result": "Finite source audit maps 264 cell-output call sites: 58 BoardDrawTile requests and 206 VideoWriteText leaves. Existing evidence supports 3 directly verified sites and 77 partial D/DP sites; 184 S sites are classified as presentation-only, including 21 editor redraw/title/cursor/palette writes and four TextWindowEdit cursor/insert-mode writes separated from shared editor/text state; the two transition producer routes now have direct ordered-cell comparisons (3,170 writes matched). E2-08-AC005 remains pending because the partial D/DP producers do not yet have exhaustive call-site/branch coverage; inventory call-site counts add no probe, integrated-fixture, or clean-suite credit. A new direct D/DP leaf probe matches 71/71 BoardDrawTile cases and 639/639 emitted/state fields across element IDs 0..53, monochrome text, darkness and torch boundaries, and fringe coordinates; complete caller/event coverage and the all-colors cross-product remain open. AC005 stays pending. A separate four-pass direct BoardDrawBorder capture matched 680/680 ordered events and 6120/6120 fields across the four existing source call sites, including duplicate corners, strict torch-boundary darkness, ForceDarknessOff, and color/monochrome text; two fresh Pascal sessions repeated byte-identically and the production runtime suite passed. The other shared callers and branches remain open, so AC005 remains pending.",
       "required_evidence_classes": [
         "D",
         "S",
@@ -9302,7 +9307,9 @@
         "tools/compatibility/evidence/2026-12-02-e2-01-video-adapter-exclusions.md",
         "tools/compatibility/evidence/2026-11-28-e2-07-register-message-rng.md",
         "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.md",
-        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out"
+        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-output.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.md",
+        "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-border-output.out"
       ],
       "source_cell_callsite_inventory": "tools/compatibility/e2_08_cell_producer_inventory.json",
       "source_sound_callsite_inventory": "tools/compatibility/e2_08_sound_producer_inventory.json"

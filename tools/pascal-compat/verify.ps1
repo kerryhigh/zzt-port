@@ -35,6 +35,7 @@ param(
 	[switch]$PushableTouchOnly,
 	[switch]$ElementDrawOnly,
 	[switch]$BoardTileOnly,
+	[switch]$BoardBorderOnly,
 	[switch]$ElementDefinitionsOnly,
     [switch]$TransitionCellsOnly,
 	[switch]$ElementMoveOnly,
@@ -272,6 +273,7 @@ $stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($DebugPr
 if ($BoardEnterOnly) { $stageName = 'pascal-compat-board-enter' }
 if ($PauseOnErrorOnly) { $stageName = 'pascal-compat-pause-on-error' }
 if ($BoardTileOnly) { $stageName = 'pascal-compat-board-tile' }
+if ($BoardBorderOnly) { $stageName = 'pascal-compat-board-border' }
 if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
 if ($OopScriptEntryPushOnly) { $stageName = 'pascal-compat-oop-script-entry-push' }
 if ($DrawSurroundingsPhaseTwoOnly) { $stageName = 'pascal-compat-draw-phase2-breakable' }
@@ -792,6 +794,7 @@ $probeFiles = @(
     @{ Source = 'REGMSG.PAS'; DosName = 'REGMSG.PAS'; Program = 'REGMSG'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'DRAWPRB.PAS'; DosName = 'DRAWPRB.PAS'; Program = 'DRAWPRB'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'TILEOUT.PAS'; DosName = 'TILEOUT.PAS'; Program = 'TILEOUT'; CompileFlags = '/B /EBIN /ISRC /USRC' },
+    @{ Source = 'BORDRPR.PAS'; DosName = 'BORDRPR.PAS'; Program = 'BORDRPR'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'MSGTIK.PAS'; DosName = 'MSGTIK.PAS'; Program = 'MSGTIK'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'PUSHDUP.PAS'; DosName = 'PUSHDUP.PAS'; Program = 'PUSHDUP'; CompileFlags = '/B /EBIN /ISRC /USRC' },
     @{ Source = 'DOORPRB.PAS'; DosName = 'DOORPRB.PAS'; Program = 'DOORPRB'; CompileFlags = '/B /EBIN /UBIN' },
@@ -7399,6 +7402,52 @@ if ($BoardTileOnly) {
     return
 }
 
+if ($BoardBorderOnly) {
+    Write-Host 'Compiling the reconstructed Pascal engine units for the focused BoardDrawBorder probe.'
+    Invoke-DosboxSession 'BOARDBORDER-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+    $engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+    if ([IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+    }
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BORDRPR.PAS') -Destination (Join-Path $stageRoot 'BORDRPR.PAS')
+    Invoke-DosboxSession 'BOARDBORDER-COMPILE' @(
+        'TPC.EXE /B /EBIN /UBIN /ISRC /USRC BORDRPR.PAS > BORDRPR.LOG'
+    ) 'max'
+    $compileLog = Join-Path $stageRoot 'BORDRPR.LOG'
+    if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'BORDRPR.EXE') -PathType Leaf) -or
+        [IO.File]::ReadAllText($compileLog) -match 'Error\s+\d+:') {
+        throw "Turbo Pascal BoardDrawBorder probe compilation failed. See $compileLog."
+    }
+    foreach ($sessionIndex in 1..2) {
+        Invoke-DosboxSession "BOARDBORDER-RUN-$sessionIndex" @('BIN\BORDRPR.EXE') 'max'
+        $probeOutput = Join-Path $stageRoot 'BORDRPR.OUT'
+        if (-not (Test-Path -LiteralPath $probeOutput -PathType Leaf)) {
+            throw "Direct Turbo Pascal BoardDrawBorder session $sessionIndex did not write BORDRPR.OUT."
+        }
+        Copy-Item -LiteralPath $probeOutput -Destination (Join-Path $stageRoot "BORDRPR$sessionIndex.OUT") -Force
+    }
+    $firstCapture = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BORDRPR1.OUT'))
+    $secondCapture = [IO.File]::ReadAllBytes((Join-Path $stageRoot 'BORDRPR2.OUT'))
+    if ($firstCapture.Length -ne $secondCapture.Length -or
+        [Convert]::ToBase64String($firstCapture) -cne [Convert]::ToBase64String($secondCapture)) {
+        throw 'Direct Pascal BoardDrawBorder capture differed across two fresh DOSBox-X sessions.'
+    }
+
+    Push-Location $repoRoot
+    try {
+        & '.\tools\runtime-compat\verify.ps1'
+        if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+        & node 'tools/pascal-compat/compare-board-border-output.js' `
+            (Join-Path $stageRoot 'BORDRPR1.OUT') `
+            (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+        if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BoardDrawBorder comparison failed with exit code $LASTEXITCODE." }
+    } finally {
+        Pop-Location
+    }
+    Write-Host 'All 680 ordered direct Pascal BoardDrawBorder events repeated and matched production D/DP.'
+    return
+}
+
 if ($ScrollTouchOnly) {
     Set-ScrollPascalUnitHooks
     Write-Host 'Compiling and running the focused direct Turbo Pascal Scroll text-window probe.'
@@ -8037,7 +8086,7 @@ foreach ($probe in $probeFiles) {
     # can alter this unchecked malformed-file load result. Three fresh sessions
     # return the same -1 record length. Max cycles only reduces host wait time
     # for this non-clock-dependent file-load probe.
-    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'TILEOUT', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'FWDNNIL', 'SELZERO', 'SELNNIL')) {
+    if ($probe.Program -in @('NEGLEN', 'NEGBRD', 'SHORTRD', 'STARPRB', 'STARBPRB', 'CENTIPR', 'PUSHDUP', 'PUSHTCH', 'BINDPROB', 'SLIMEPRB', 'DRAWPRB', 'TILEOUT', 'BORDRPR', 'MSGTIK', 'TORCHPR', 'HILODPRB', 'BOARDRLE', 'PLAYERBR', 'BOARDENT', 'ZNEGZERO', 'NNEGZERO', 'FWDZERO', 'FWDNNIL', 'SELZERO', 'SELNNIL')) {
         $sessionPrefix = $probe.Program
         Invoke-DosboxSession "$sessionPrefix-COMPILE" @($compile) 'max'
         if (-not (Test-Path -LiteralPath (Join-Path $stageBin "$($probe.Program).EXE") -PathType Leaf)) {
@@ -8053,8 +8102,9 @@ foreach ($probe in $probeFiles) {
         # it opens the output file. PUSHDUP performs repeated board/stat
         # allocation and callback cycles, and BINDPROB checks #BIND pointer
         # alias state. SLIMEPRB rebuilds the board between five callback
-        # cases, DRAWPRB repeatedly captures draw/tick output, and TILEOUT
-        # captures every BoardDrawTile element ID and darkness branch. MSGTIK
+        # cases, DRAWPRB repeatedly captures draw/tick output, TILEOUT captures
+        # BoardDrawTile element/darkness branches, and BORDRPR captures ordered
+        # BoardDrawBorder events. MSGTIK
         # captures seven message-timer render/decrement cases. TORCHPR writes
         # no output when run in the compiler's allocation history; a fresh
         # runtime session produces both expected rows. HILODPRB creates a world
@@ -10986,6 +11036,10 @@ try {
         (Join-Path $stageRoot 'TILEOUT.OUT') `
         (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
     if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BoardDrawTile comparison failed with exit code $LASTEXITCODE." }
+    & node 'tools/pascal-compat/compare-board-border-output.js' `
+        (Join-Path $stageRoot 'BORDRPR.OUT') `
+        (Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+    if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production BoardDrawBorder comparison failed with exit code $LASTEXITCODE." }
     & node 'tools/pascal-compat/compare-message-timer.js' `
         (Join-Path $stageRoot 'MSGTIK.OUT') `
         (Join-Path $stageRoot 'MSGCEL.OUT') `
