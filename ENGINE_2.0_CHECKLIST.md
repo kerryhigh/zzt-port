@@ -291,6 +291,8 @@ Scope note: `GamePrintRegisterMessage` is called by `ZZT.PAS` after `SoundUninst
 
 - [x] Supplemental E2-05-AC002 direct D/DP: extend the existing entry-push differential with an actual `#TRY` Boulder push into open space and a Solid-blocked push followed by same-line `#CYCLE 5`. Two focused runs matched 6/6 snapshots and 150/150 fields per run; two fresh Pascal outputs repeated byte-identically and the runtime suite passed 2/2. No new acceptance ID, E2-10 fixture, or clean-suite credit; E2-05-AC002 remains partial. See [#TRY push evidence](tools/compatibility/evidence/2026-12-09-e2-05-oop-try-push.md).
 
+- [~] Supplemental E2-05-AC002 duplicate same-object label case: two fresh compiled-Pascal captures repeat byte-identically; two focused D/DP comparisons match the first `#SEND GO` label at byte 23, execute its `#CYCLE 17` body, and terminate with 127/127 complete comparison fields (8/8 for the two new routes) per run; shared runtime suite passes 2/2. This does not add an acceptance ID, integrated fixture, clean-suite credit, or blocker closure. The full command cursor/state matrix and other compound cases remain open. See [duplicate same-object label evidence](tools/compatibility/evidence/2026-12-09-e2-05-oop-send-duplicate-labels.md).
+
 ### E2-06 — Stat operations, heap, text-window allocations, and `#BIND` — [~]
 
 - [ ] Compare `AddStat`, `RemoveStat`, `MoveStat`, board preparation, board cleanup, and all `#BIND` selectors under controlled source-faithful startup allocation and free histories.

@@ -1,5 +1,7 @@
 # Door touch sound producer comparison
 
+> **Superseded message result:** this sound-only comparison deliberately omitted message bytes. Its three Black-door message-length differences were resolved by the later full D/DP capture in [`2026-11-29-e2-04-black-colorname-alias.md`](2026-11-29-e2-04-black-colorname-alias.md), which compares all 17 door routes and all 1,054 message fields, including the explicitly modeled 46-byte `ColorNames[0]` alias. The remaining caveat is whether that reconstructed-toolchain alias matches the authentic shipped `ZZT.EXE`; the older 388/391 result below is historical, not a current production mismatch.
+
 **Date:** 2026-11-29  
 **Evidence:** direct compiled-Pascal / production differential (**D+DP**)  
 **Acceptance:** E2-08-AC003 supplemental producer coverage; no acceptance status or E2-10 fixture credit changes.

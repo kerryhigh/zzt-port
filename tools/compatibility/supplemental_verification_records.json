@@ -5496,6 +5496,84 @@
       "published_parent": "a17c5a118c077d5601fc77679f431f3f8191e618",
       "published_checkpoint_verified": true,
       "published_file_read_verified": true
+    },
+    {
+      "id": "2026-12-09-e2-05-oop-send-duplicate-labels",
+      "date": "2026-12-09",
+      "blocker": "E2-05",
+      "acceptance_case": "E2-05-AC002",
+      "routine": "OopSend and OopExecute duplicate same-object label dispatch / aliased self-send cursor",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "a4f01b26a4b274026120e95dd770c7d4a8cb08d2",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 342,
+      "direct_pascal_raw_output_sha256": "92DF662E57B9614072910A544F8198F5E339741CFFED6138F75736004038B537",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-09-e2-05-oop-send-duplicate-labels.out",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "cases_matched": 15,
+      "cases_total": 15,
+      "fields_matched": 127,
+      "fields_total": 127,
+      "metrics_are_per_run": true,
+      "new_route_cases_matched": 2,
+      "new_route_cases_total": 2,
+      "new_route_fields_matched": 8,
+      "new_route_fields_total": 8,
+      "runtime_suite_runs": 2,
+      "runtime_suite_runs_passed": 2,
+      "runtime_suite_exit_codes": [
+        0,
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-05-oop-send-duplicate-labels.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "Supplemental E2-05 AC002 duplicate same-object label behavior: two direct Pascal captures repeat byte-identically; two D/DP comparisons match the first self-label target at byte 23, run its #CYCLE 17 body, and match all 15 capture rows / 127 fields per run; runtime suite passes 2/2. No acceptance, integrated-fixture, clean-suite, or blocker-closure credit.",
+      "detail": "The two added cases are direct OopSend lookup and parsed #SEND through the aliased stat DataPos. In both, the first same-object :GO is selected; the later duplicate is not. Direct output rows U/V are 1 23 62 and 17 -1 62 0 1. Each run matches 2/2 new cases and 8/8 new fields, plus all prior OOP SEND rows. The complete AC002 command cursor/state matrix and remaining parser/lock/recursion/termination interactions remain open.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_label.wasm (ignored generated artifact)",
+        "bytes": 100897,
+        "sha256": "9172E463D4F968F9FA9DC67269DF8D9DFB0F4468D7BBD6127528C3BD57DD475C"
+      },
+      "source_hashes": {
+        "pascal_reference_oop_pas_sha256": "D67E00AB15A25FCD95DA92D7297AB90BAD5D1F02D55C18327B8F952295998C50",
+        "production_oop_source_sha256": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "pascal_fixture_oopsend_sha256": "BD418E118F4AB31B6C644D28E2709E024BFC75C21DE152BBDA5535CC37BFB487",
+        "production_harness_oop_label_c_sha256": "58EE40204F80EC0AA88DD8A4F9206CEA383EC5CA22316FA2F19C9FFECCD8D259",
+        "differential_comparator_sha256": "B47FE4DAAE95EEE85D4989D9D836AE6C03BC0C678C58C881E0190D3EF0DFAA12",
+        "pascal_runner_sha256": "2B40CCAD96FDD49756434A15F0FB5AA2DB777EAE7453930355C03B5CF93258ED",
+        "frozen_acceptance_inventory_sha256": "4FC3BE8BA61447F89C7215A6C92BE865EE9FA8A22A4026877F7A85CC1F38C4A4"
+      },
+      "verification_commands": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -OopSendCursorOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (run twice; both exit 0)"
+      ],
+      "oracle_interventions": "The Pascal fixture installs one deterministic script and invokes the real OopSend and OopExecute routines. VideoWriteText remains the established no-op capture hook. No Pascal gameplay semantics were modified. The production capture invokes shared zoo_oop_send and zoo_oop_execute. No RNG, clock, allocator-order, sound hardware, or UI output was substituted.",
+      "blocker_closure_credit": false,
+      "differential_comparisons_passed": 2,
+      "verification_exit_code": 0,
+      "source_tree_sha": "62d5d77dbd76a7a4c4fa9f86000495b5c46edb1b",
+      "published_source_commit": "8f0eea0fafc915f37344b312d10b7f7706f08983",
+      "published_source_tree_sha": "62d5d77dbd76a7a4c4fa9f86000495b5c46edb1b",
+      "published_parent": "86d41a0f51706ecc5ce3e7df02d654f138e4af3e",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true
     }
   ]
 }
