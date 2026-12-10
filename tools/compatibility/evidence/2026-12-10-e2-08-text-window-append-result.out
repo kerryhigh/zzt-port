@@ -1,0 +1,4 @@
+empty 1 1 0 0
+full50 1 1 50 255
+over50 1 1 50 255
+multiple 3 2 9 101

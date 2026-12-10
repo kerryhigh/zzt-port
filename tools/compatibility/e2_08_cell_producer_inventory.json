@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 25,
-    "partial_direct_evidence": 55,
+    "verified_direct_D_DP": 29,
+    "partial_direct_evidence": 51,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -4301,7 +4301,28 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text",
+          "tools/runtime-compat/window_append.c::run_window_draw_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNAPPEND.PAS",
+          "tools/pascal-compat/compare-window-append.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowAppendOnly",
+          "tools/runtime-compat/window_append.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-screens.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-call-sites.md",
+        "verification_result": "Two fresh direct Pascal sessions repeated byte-identical four-case captures; two current D/DP comparisons passed: 4/4 cases, 3403/3403 ordered cell writes, 13612/13612 event fields, and 16000/16000 final screen bytes matched. The runtime compatibility suite passed 2/2 runs. These cases verify the selected-row, unselected-row, formatted text, and boundary-separator writes at TXTWIND.PAS:155, 157, 185, and 190; other formatting, no-formatting, and file-view hint branches remain open. AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0157",
@@ -4316,7 +4337,28 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text",
+          "tools/runtime-compat/window_append.c::run_window_draw_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNAPPEND.PAS",
+          "tools/pascal-compat/compare-window-append.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowAppendOnly",
+          "tools/runtime-compat/window_append.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-screens.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-call-sites.md",
+        "verification_result": "Two fresh direct Pascal sessions repeated byte-identical four-case captures; two current D/DP comparisons passed: 4/4 cases, 3403/3403 ordered cell writes, 13612/13612 event fields, and 16000/16000 final screen bytes matched. The runtime compatibility suite passed 2/2 runs. These cases verify the selected-row, unselected-row, formatted text, and boundary-separator writes at TXTWIND.PAS:155, 157, 185, and 190; other formatting, no-formatting, and file-view hint branches remain open. AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0160",
@@ -4361,7 +4403,28 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text",
+          "tools/runtime-compat/window_append.c::run_window_draw_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNAPPEND.PAS",
+          "tools/pascal-compat/compare-window-append.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowAppendOnly",
+          "tools/runtime-compat/window_append.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-screens.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-call-sites.md",
+        "verification_result": "Two fresh direct Pascal sessions repeated byte-identical four-case captures; two current D/DP comparisons passed: 4/4 cases, 3403/3403 ordered cell writes, 13612/13612 event fields, and 16000/16000 final screen bytes matched. The runtime compatibility suite passed 2/2 runs. These cases verify the selected-row, unselected-row, formatted text, and boundary-separator writes at TXTWIND.PAS:155, 157, 185, and 190; other formatting, no-formatting, and file-view hint branches remain open. AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0190",
@@ -4376,7 +4439,28 @@
       "evidence_group": "text_window_draw",
       "scope": "shared_engine_output",
       "evidence_class": "D+DP",
-      "status": "partial"
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line",
+          "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text",
+          "tools/runtime-compat/window_append.c::run_window_draw_checks"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/WNAPPEND.PAS",
+          "tools/pascal-compat/compare-window-append.js",
+          "tools/pascal-compat/verify.ps1 -TextWindowAppendOnly",
+          "tools/runtime-compat/window_append.c"
+        ],
+        "oracle_output": [
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-result.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-events.out",
+          "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-screens.out"
+        ],
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-call-sites.md",
+        "verification_result": "Two fresh direct Pascal sessions repeated byte-identical four-case captures; two current D/DP comparisons passed: 4/4 cases, 3403/3403 ordered cell writes, 13612/13612 event fields, and 16000/16000 final screen bytes matched. The runtime compatibility suite passed 2/2 runs. These cases verify the selected-row, unselected-row, formatted text, and boundary-separator writes at TXTWIND.PAS:155, 157, 185, and 190; other formatting, no-formatting, and file-view hint branches remain open. AC002 remains partial and AC005 remains pending."
+      }
     },
     {
       "id": "E2-08-CELL-TXTWIND-0192",

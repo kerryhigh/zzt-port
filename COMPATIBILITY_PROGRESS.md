@@ -634,7 +634,7 @@ Total unclassified source inventory entries: **653**; explicitly excluded: **112
 
 ### Current E2-08 cell-output source inventory
 
-- Frozen source-call inventory: **264** logical cell-output sites (**58** `BoardDrawTile` requests; **206** direct `VideoWriteText` leaves). Status: **25** directly verified; **55** partial D/DP; **184** source-classified presentation-only; **0** pending. S classifications and call-site counts are not test totals: [`e2_08_cell_producer_inventory.json`](tools/compatibility/e2_08_cell_producer_inventory.json).
+- Frozen source-call inventory: **264** logical cell-output sites (**58** `BoardDrawTile` requests; **206** direct `VideoWriteText` leaves). Status: **29** directly verified; **51** partial D/DP; **184** source-classified presentation-only; **0** pending. S classifications and call-site counts are not test totals: [`e2_08_cell_producer_inventory.json`](tools/compatibility/e2_08_cell_producer_inventory.json).
 - E2-08-AC002 remains **partial** for broader cell-write coverage; E2-08-AC005 remains **pending** until pending and partial producers are resolved. No probe or integrated-fixture credit is added by this static source audit.
 
 ## Recent progress (latest 8 recorded entries)

@@ -155,3 +155,6 @@ tools/compatibility/evidence/2026-12-10-e2-08-text-window-close-frames.out -text
 tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-result.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-events.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-10-e2-08-text-window-open-screen.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-result.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-events.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-screens.out -text whitespace=cr-at-eol

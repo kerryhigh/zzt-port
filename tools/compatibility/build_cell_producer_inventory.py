@@ -249,6 +249,34 @@ DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION = {
         "This is caller-slice evidence only and provides no integrated-fixture or AC005 completion credit."
     ),
 }
+TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_line",
+        "third_party/libzoo/src/libzoo/zoo_window_classic.c::zoo_window_draw_text",
+        "tools/runtime-compat/window_append.c::run_window_draw_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/WNAPPEND.PAS",
+        "tools/pascal-compat/compare-window-append.js",
+        "tools/pascal-compat/verify.ps1 -TextWindowAppendOnly",
+        "tools/runtime-compat/window_append.c",
+    ],
+    "oracle_output": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-result.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-events.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-text-window-append-screens.out",
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-text-window-line-call-sites.md",
+    "verification_result": (
+        "Two fresh direct Pascal sessions repeated byte-identical four-case captures; two current D/DP comparisons passed: "
+        "4/4 cases, 3403/3403 ordered cell writes, 13612/13612 event fields, and 16000/16000 final screen bytes matched. "
+        "The runtime compatibility suite passed 2/2 runs. These cases verify the selected-row, unselected-row, "
+        "formatted text, and boundary-separator writes at TXTWIND.PAS:155, 157, 185, and 190; other formatting, "
+        "no-formatting, and file-view hint branches remain open. AC002 remains partial and AC005 remains pending."
+    ),
+}
+
 TEXT_WINDOW_OPEN_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -323,6 +351,10 @@ DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 396): BOARD_DRAW_TILE_LEAF_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1291): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 1298): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 155): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 157): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 185): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
+    ("TXTWIND.PAS", 190): TEXT_WINDOW_APPEND_LINE_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 104): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 105): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
     ("TXTWIND.PAS", 117): TEXT_WINDOW_OPEN_DIRECT_VERIFICATION,
