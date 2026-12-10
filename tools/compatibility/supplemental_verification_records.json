@@ -6553,6 +6553,213 @@
       ],
       "oracle_interventions": "Two fresh DOSBox-X sessions compile and run unmodified reconstructed TXTWIND.PAS TextWindowDraw and TextWindowDrawLine logic against a staged deterministic VIDEO.PAS framebuffer/capture hook. The probe starts inside TextWindowDrawLine and does not run VideoMove, input, or auto-Escape. Production invokes LibZoo actual zoo_window_draw_text and line renderer. No reference gameplay or drawing semantics are patched.",
       "blocker_closure_credit": false
+    },
+    {
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-08-AC005"
+      ],
+      "source_revision": "4b84bc4ac865cfd88e91206a5da2892be7af7537",
+      "source_tree_sha": "c844d8244931ac8b7d413ebc99a1c2533b30a0f9",
+      "local_source_commit": "f05ed2a8cd6e650aa63cf787c631500a00d44324",
+      "local_source_tree_sha": "563d4a45a2a33b0f020ec67b6b15a81e10bb4542",
+      "published_revision": "754ceb62261445848bca07f25f52a33f5d9e6848",
+      "published_parent": "d627237dac539bc6a1407c5edbbc2c695acca731",
+      "published_tree_sha": "563d4a45a2a33b0f020ec67b6b15a81e10bb4542",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "e82691feaad6928f412a2fa1d3778a7876da4697",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 300448,
+        "sha256": "7ade0b43507984ceea5188c5153b5499ece5fe418914e0bdfc7d672ace264a88"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "runtime_oop_movement_sha256": "a8cb8509069d607abdf57f86a954effbb84cb5035c870dbaeb8241e17f7a325f",
+        "pascal_verify_script_sha256": "1861685b28f2b6a3f4e4d57e19f7e1cb595ee22ff4d06e1ce6f59e24d5885f9c",
+        "frozen_acceptance_inventory_sha256": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+        "cell_producer_inventory_sha256": "e82691feaad6928f412a2fa1d3778a7876da4697",
+        "reference_source_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+      },
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md",
+      "blocker_closure_credit": false,
+      "id": "2026-12-10-e2-08-conveyor-cell-writes-current-source",
+      "routine": "ElementConveyorCWTick/ElementConveyorCCWTick BoardDrawTile cell writes",
+      "evidence_class": "D+DP",
+      "result": "passed_current_source_direct_Pascal_production_differential; AC002 remains partial; AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0524",
+        "E2-08-DRAW-ELEMENTS-0541"
+      ],
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_repeated_identically": false,
+      "direct_pascal_output_matches_existing_pin": true,
+      "direct_pascal_capture_bytes": 2794,
+      "direct_pascal_capture_files": [
+        {
+          "path": "tools/pascal-compat/CONV-TICK.EXPECTED",
+          "bytes": 2794,
+          "sha256": "46e8bd185cafb56e22cec7b79f7148e635baf18aecad364591f74b687e4b4ea0",
+          "git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782"
+        }
+      ],
+      "oracle_capture": "tools/pascal-compat/CONV-TICK.EXPECTED",
+      "oracle_capture_files": [
+        "tools/pascal-compat/CONV-TICK.EXPECTED"
+      ],
+      "oracle_git_blob_sha": "68c0df08694a7951e18e1c7acf787a302b8d8782",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 7,
+      "cases_total": 7,
+      "fields_matched": 1015,
+      "fields_total": 1015,
+      "ordered_cell_writes_matched": 53,
+      "ordered_cell_writes_total": 53,
+      "event_fields_matched": 265,
+      "event_fields_total": 265,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 300448,
+      "production_wasm_sha256": "7ade0b43507984ceea5188c5153b5499ece5fe418914e0bdfc7d672ace264a88",
+      "summary": "One fresh current-source Pascal session matched the pinned output and current production across 7/7 conveyor routes, 1015/1015 output fields, and 53/53 ordered cell writes (265/265 write fields); runtime suite passed.",
+      "detail": "The clockwise callback source site ELEMENTS.PAS:524 ran in routes 1 and 3-7; the counterclockwise site at line 541 ran in route 2. Current production has newer zoo_board_draw_tile and conveyor draw changes than the older evidence, so this run validates the current implementation. One fresh Pascal capture; no second fresh repeat. No integrated fixture, clean-suite, acceptance closure, or blocker closure.",
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -ConveyorTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (1 fresh run; exit 0)"
+      ],
+      "oracle_interventions": "The Pascal probe enables only its capture-only QuietWrite logger around the original conveyor TickProc. The production capture logger records VideoWriteText events while invoking the actual shared callback. No Pascal gameplay routines were modified."
+    },
+    {
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "related_acceptance_cases": [
+        "E2-08-AC005"
+      ],
+      "source_revision": "4b84bc4ac865cfd88e91206a5da2892be7af7537",
+      "source_tree_sha": "c844d8244931ac8b7d413ebc99a1c2533b30a0f9",
+      "local_source_commit": "f05ed2a8cd6e650aa63cf787c631500a00d44324",
+      "local_source_tree_sha": "563d4a45a2a33b0f020ec67b6b15a81e10bb4542",
+      "published_revision": "754ceb62261445848bca07f25f52a33f5d9e6848",
+      "published_parent": "d627237dac539bc6a1407c5edbbc2c695acca731",
+      "published_tree_sha": "563d4a45a2a33b0f020ec67b6b15a81e10bb4542",
+      "published_checkpoint_verified": true,
+      "published_file_read_verified": true,
+      "worktree_changes_included_in_checkpoint": false,
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "e82691feaad6928f412a2fa1d3778a7876da4697",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683fc993653ad7076a0fa2b7d269d8838f4725f424b791f43dc56a909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 b028a4d328302ea270722dec69f3ec3a10ebf76beba72a51970db33a88df2bf6",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 300448,
+        "sha256": "7ade0b43507984ceea5188c5153b5499ece5fe418914e0bdfc7d672ace264a88"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "runtime_oop_movement_sha256": "a8cb8509069d607abdf57f86a954effbb84cb5035c870dbaeb8241e17f7a325f",
+        "pascal_verify_script_sha256": "1861685b28f2b6a3f4e4d57e19f7e1cb595ee22ff4d06e1ce6f59e24d5885f9c",
+        "frozen_acceptance_inventory_sha256": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+        "cell_producer_inventory_sha256": "e82691feaad6928f412a2fa1d3778a7876da4697",
+        "reference_source_hash_manifest_sha256": "e9fcbb6ad5557c63cb07d884091d0e76bba22e58f136aaa120f1bcd9e3266538"
+      },
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-element-tick-cell-writes.md",
+      "blocker_closure_credit": false,
+      "id": "2026-12-10-e2-08-centipede-cell-writes-current-source",
+      "routine": "ElementCentipedeHeadTick BoardDrawTile cell write",
+      "evidence_class": "D+DP",
+      "result": "passed_current_source_direct_Pascal_production_differential; AC002 remains partial; AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0260"
+      ],
+      "direct_pascal_sessions": 1,
+      "direct_pascal_sessions_passed": 1,
+      "direct_pascal_output_repeated_identically": false,
+      "direct_pascal_output_matches_existing_pin": true,
+      "direct_pascal_capture_bytes": 2219,
+      "direct_pascal_capture_files": [
+        {
+          "path": "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+          "bytes": 2219,
+          "sha256": "dc84f7bf77fcfbce2aef7c5f2365cf3adaf226a0b591bfa350f98f0a299a2ac9",
+          "git_blob_sha": "25650bf651aadc4c27d07cb043cf7f8867ad0e6c"
+        }
+      ],
+      "oracle_capture": "tools/pascal-compat/CENTIP-TICK.EXPECTED",
+      "oracle_capture_files": [
+        "tools/pascal-compat/CENTIP-TICK.EXPECTED"
+      ],
+      "oracle_git_blob_sha": "25650bf651aadc4c27d07cb043cf7f8867ad0e6c",
+      "direct_differential_comparisons": 2,
+      "direct_differential_comparisons_passed": 2,
+      "differential_comparisons_passed": 2,
+      "cases_matched": 11,
+      "cases_total": 11,
+      "fields_matched": 440,
+      "fields_total": 440,
+      "ordered_cell_writes_matched": 36,
+      "ordered_cell_writes_total": 36,
+      "event_fields_matched": 180,
+      "event_fields_total": 180,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 300448,
+      "production_wasm_sha256": "7ade0b43507984ceea5188c5153b5499ece5fe418914e0bdfc7d672ace264a88",
+      "summary": "One fresh current-source Pascal session matched the pinned output and current production across 11/11 Centipede tick routes, 440/440 state fields, and 36/36 ordered cell writes (180/180 write fields); runtime suite passed.",
+      "detail": "The ElementCentipedeHeadTick cell-write source site ELEMENTS.PAS:260 was exercised in the Head callback routes. The current shared zoo_board_draw_tile renderer had changed since the older D/DP evidence. The same focused run also passed an auxiliary 3/3 head-attack comparison with 261/261 fields; the cell-write metrics here count only the 11-route tick comparator. One fresh Pascal capture; no second fresh repeat. No integrated fixture, clean-suite, acceptance closure, or blocker closure.",
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -CentipedeTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:\\DOSBox-X\\dosbox-x.exe' (1 fresh run; exit 0)"
+      ],
+      "oracle_interventions": "The Pascal probe enables its capture-only QuietWrite logger only around the original Head/Segment TickProc calls. The production logger captures VideoWriteText events while invoking the real shared callbacks. No Pascal gameplay routines were modified."
     }
   ]
 }
