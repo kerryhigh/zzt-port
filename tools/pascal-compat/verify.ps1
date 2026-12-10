@@ -52,6 +52,7 @@ param(
 	[switch]$LionTickOnly,
 	[switch]$RuffianTickOnly,
 	[switch]$PlayerBranchesOnly,
+	[switch]$DebugPromptOnly,
 	[switch]$PlayerMoveSoundOnly,
 	[switch]$SoundPlayOnly,
 	[switch]$SoundShootOnly,
@@ -264,7 +265,7 @@ if (-not $DosboxExecutable -or -not (Test-Path -LiteralPath $DosboxExecutable -P
 $DosboxExecutable = (Resolve-Path -LiteralPath $DosboxExecutable).Path
 
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'build'))
-$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($TransporterTouchOnly) { 'pascal-compat-transporter-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($ElementDefinitionsOnly) { 'pascal-compat-element-definitions' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($TorchTouchOnly) { 'pascal-compat-torch-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
+$stageName = if ($OopErrorsOnly) { 'pascal-compat-oop-errors' } elseif ($DebugPromptOnly) { 'pascal-compat-debug-prompt' } elseif ($OopThenOnly) { 'pascal-compat-oop-then' } elseif ($OopBecomeDieOnly) { 'pascal-compat-oop-become-die' } elseif ($OopZapRestoreOnly) { 'pascal-compat-oop-zap-restore' } elseif ($OopThrowstarOnly) { 'pascal-compat-oop-throwstar' } elseif ($OopPlaceTileOnly) { 'pascal-compat-oop-place-tile' } elseif ($OopPutPushOnly) { 'pascal-compat-oop-put-push' } elseif ($OopShootBoardOnly) { 'pascal-compat-oop-shoot-board' } elseif ($OopRestartLabelOnly) { 'pascal-compat-oop-restart-label' } elseif ($OopScriptEntryOnly) { 'pascal-compat-oop-script-entry' } elseif ($OopTextWindowDispatchOnly) { 'pascal-compat-oop-window-dispatch' } elseif ($OopDirectionsOnly) { 'pascal-compat-oop-directions' } elseif ($OopParserOnly) { 'pascal-compat-oop-parser' } elseif ($SoundQueueOnly) { 'pascal-compat-sound-queue' } elseif ($SoundParseOnly) { 'pascal-compat-sound-parse' } elseif ($SoundTickOnly) { 'pascal-compat-sound-tick' } elseif ($DefaultCallbacksOnly) { 'pascal-compat-default-callbacks' } elseif ($DamagingTouchOnly) { 'pascal-compat-damaging-touch' } elseif ($PassageTouchOnly) { 'pascal-compat-passage-touch' } elseif ($PushableTouchOnly) { 'pascal-compat-pushable-touch' } elseif ($ElementDrawOnly) { 'pascal-compat-element-draw' } elseif ($ElementDefinitionsOnly) { 'pascal-compat-element-definitions' } elseif ($DrawSurroundingsBreakableOnly) { 'pascal-compat-draw-breakable-bomb' } elseif ($DrawSurroundingsStarOnly) { 'pascal-compat-draw-star-damage' } elseif ($StarTickOnly) { 'pascal-compat-star-tick' } elseif ($BlinkWallTickOnly) { 'pascal-compat-blink-wall-tick' } elseif ($SpinningGunTickOnly) { 'pascal-compat-spinning-gun-tick' } elseif ($ConveyorTickOnly) { 'pascal-compat-conveyor-tick' } elseif ($PusherDuplicatorTickOnly) { 'pascal-compat-pusher-duplicator-tick' } elseif ($CentipedeTickOnly) { 'pascal-compat-centipede-tick' } elseif ($BearTickOnly) { 'pascal-compat-bear-tick' } elseif ($SharkTickOnly) { 'pascal-compat-shark-tick' } elseif ($LionTickOnly) { 'pascal-compat-lion-tick' } elseif ($RuffianTickOnly) { 'pascal-compat-ruffian-tick' } elseif ($PlayerBranchesOnly) { 'pascal-compat-player-branches' } elseif ($PlayerMoveSoundOnly) { 'pascal-compat-player-move-sound' } elseif ($SoundPlayOnly) { 'pascal-compat-sound-play' } elseif ($SoundShootOnly) { 'pascal-compat-sound-shoot' } elseif ($BulletSoundOnly) { 'pascal-compat-bullet-sound' } elseif ($DoorSoundOnly) { 'pascal-compat-door-sound' } elseif ($BombTouchOnly) { 'pascal-compat-bomb-touch' } elseif ($EnergizerTouchOnly) { 'pascal-compat-energizer-touch' } elseif ($TerrainTouchOnly) { 'pascal-compat-terrain-touch' } elseif ($TextWindowCloseOnly) { 'pascal-compat-window-close' } elseif ($TextWindowAppendOnly) { 'pascal-compat-window-append' } elseif ($TextWindowLabelOnly) { 'pascal-compat-window-label' } elseif ($ScrollTouchOnly) { 'pascal-compat-scroll-window' } elseif ($BoardEdgeOnly) { 'pascal-compat-board-edge' } elseif ($EditorAppendOnly) { 'pascal-compat-editor-append' } else { 'pascal-compat-verification' }
 if ($BoardEnterOnly) { $stageName = 'pascal-compat-board-enter' }
 if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
 if ($OopScriptEntryPushOnly) { $stageName = 'pascal-compat-oop-script-entry-push' }
@@ -670,6 +671,51 @@ function Set-TextWindowLabelPascalHooks {
         "`t`t`t`tend;"
     $stagedTxtWind = $stagedTxtWind.Insert($inputUpdateEnd, $inputShim)
     [IO.File]::WriteAllText($stagedTxtWindPath, $stagedTxtWind, [Text.UTF8Encoding]::new($false))
+}
+
+function Set-GameDebugPromptInputHook {
+    # Replace only the PromptString keyboard wait with a fixed test command.
+    # GameDebugPrompt and every command mutation remain original Pascal source.
+    $stagedGamePath = Join-Path $stageSource 'GAME.PAS'
+    $stagedGame = [IO.File]::ReadAllText($stagedGamePath)
+    $newline = if ($stagedGame.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $interfaceAnchor = 'procedure GameDebugPrompt;'
+    $interfaceIndex = $stagedGame.IndexOf($interfaceAnchor, [StringComparison]::Ordinal)
+    if ($interfaceIndex -lt 0) { throw 'Could not find the GameDebugPrompt interface declaration.' }
+    $interfaceInsert = $interfaceIndex + $interfaceAnchor.Length
+    $stagedGame = $stagedGame.Insert($interfaceInsert, $newline + "`tprocedure GameDebugPromptSetProbeInput(input: TString50);")
+
+    $usesAnchor = 'uses Dos, Crt, Video, Sounds, Input, Elements, Editor, Oop;'
+    $implementationHook = @'
+var
+  GameDebugProbeInput: TString50;
+  GameDebugProbeInputEnabled: boolean;
+
+procedure GameDebugPromptSetProbeInput(input: TString50);
+begin
+  GameDebugProbeInput := input;
+  GameDebugProbeInputEnabled := true;
+end;
+'@
+    $implementationHook = $implementationHook -replace '\r?\n', $newline
+    if (-not $stagedGame.Contains($usesAnchor)) { throw 'Could not find the Game implementation uses clause.' }
+    $stagedGame = $stagedGame.Replace($usesAnchor, $usesAnchor + $newline + $implementationHook)
+
+    $promptAnchor = 'procedure PromptString(x, y, arrowColor, color, width: integer; mode: byte; var buffer: TString50);'
+    $promptImplementation = $stagedGame.LastIndexOf($promptAnchor, [StringComparison]::Ordinal)
+    if ($promptImplementation -lt 0) { throw 'Could not find the PromptString implementation.' }
+    $promptBegin = $stagedGame.IndexOf('begin', $promptImplementation, [StringComparison]::Ordinal)
+    if ($promptBegin -lt 0) { throw 'Could not find the PromptString implementation body.' }
+    $promptHook = @'
+if GameDebugProbeInputEnabled then begin
+  buffer := GameDebugProbeInput;
+  GameDebugProbeInputEnabled := false;
+  Exit;
+end;
+'@
+    $promptHook = $promptHook -replace '\r?\n', $newline
+    $stagedGame = $stagedGame.Insert($promptBegin + 5, $newline + $promptHook)
+    [IO.File]::WriteAllText($stagedGamePath, $stagedGame, [Text.UTF8Encoding]::new($false))
 }
 
 function Set-TitleRestoreEscapeInputHook {
@@ -5091,6 +5137,63 @@ if ($SoundShootOnly) {
 		Pop-Location
 	}
 	Write-Host 'Focused OOP #SHOOT producer direct Pascal and D/DP comparison passed.'
+	return
+}
+
+if ($DebugPromptOnly) {
+	Set-GameDebugPromptInputHook
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'DEBUGPR.PAS') -Destination (Join-Path $stageRoot 'DEBUGPR.PAS')
+	Invoke-DosboxSession 'DEBUGPR-COMPILE' @(
+		'TPC.EXE /B /EBIN /ISRC /USRC DEBUGPR.PAS > DEBUGPR.LOG'
+	) 'max'
+	$debugCompileLog = Join-Path $stageRoot 'DEBUGPR.LOG'
+	$debugExe = Join-Path $stageBin 'DEBUGPR.EXE'
+	if (-not (Test-Path -LiteralPath $debugExe -PathType Leaf) -or
+		[IO.File]::ReadAllText($debugCompileLog) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal GameDebugPrompt probe compilation failed. See $debugCompileLog."
+	}
+	$debugOutput = Join-Path $stageRoot 'DEBUGPR.OUT'
+	$firstCapture = $null
+	foreach ($runName in @('DEBUGPR-RUN-A', 'DEBUGPR-RUN-B')) {
+		if (Test-Path -LiteralPath $debugOutput) { Remove-Item -LiteralPath $debugOutput -Force }
+		Invoke-DosboxSession $runName @('BIN\DEBUGPR.EXE') 'max'
+		if (-not (Test-Path -LiteralPath $debugOutput -PathType Leaf)) {
+			throw "GameDebugPrompt probe did not write DEBUGPR.OUT in $runName."
+		}
+		$capture = [IO.File]::ReadAllBytes($debugOutput)
+		if ($null -eq $firstCapture) {
+			$firstCapture = $capture
+		} elseif (-not [Linq.Enumerable]::SequenceEqual([byte[]]$firstCapture, [byte[]]$capture)) {
+			throw 'Direct GameDebugPrompt captures differ between fresh DOSBox-X sessions.'
+		}
+	}
+	$pinnedDebugOutput = Join-Path $PSScriptRoot 'oracle-outputs\DEBUGPR.OUT'
+	if (-not (Test-Path -LiteralPath $pinnedDebugOutput -PathType Leaf)) {
+		throw "Pinned direct-Pascal GameDebugPrompt oracle is missing: $pinnedDebugOutput."
+	}
+	$normalizedDebugCapture = [Text.Encoding]::ASCII.GetString([byte[]]$firstCapture).Replace("`r`n", "`n")
+	$normalizedDebugCaptureBytes = [Text.Encoding]::ASCII.GetBytes($normalizedDebugCapture)
+	$pinnedDebugBytes = [IO.File]::ReadAllBytes($pinnedDebugOutput)
+	$debugOracleHasher = [Security.Cryptography.SHA256]::Create()
+	$debugOracleHash = [BitConverter]::ToString($debugOracleHasher.ComputeHash([byte[]]$pinnedDebugBytes)).Replace('-', '')
+	if ($debugOracleHash -ne 'E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3') {
+		throw "Pinned direct-Pascal GameDebugPrompt oracle hash changed: $debugOracleHash."
+	}
+	if (-not [Linq.Enumerable]::SequenceEqual([byte[]]$normalizedDebugCaptureBytes, [byte[]]$pinnedDebugBytes)) {
+		throw 'Direct GameDebugPrompt capture differs from the pinned Pascal oracle.'
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-game-debug-prompt.js' `
+			$debugOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\world_reload.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production GameDebugPrompt comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused GameDebugPrompt direct Pascal and D/DP comparison passed.'
 	return
 }
 

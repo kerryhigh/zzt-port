@@ -5095,7 +5095,11 @@
       "aggregate_fields_total": 768,
       "runtime_suite_runs": 3,
       "runtime_suite_runs_passed": 3,
-      "runtime_suite_exit_codes": [0, 0, 0],
+      "runtime_suite_exit_codes": [
+        0,
+        0,
+        0
+      ],
       "new_acceptance_cases": 0,
       "integrated_fixture_credit": 0,
       "clean_suite_credit": false,
@@ -5140,6 +5144,165 @@
       ],
       "differential_comparisons_passed": 3,
       "verification_status": "passed; supplemental only"
+    },
+    {
+      "id": "2026-12-09-e2-03-game-debug-prompt",
+      "date": "2026-12-09",
+      "blocker": "E2-03",
+      "acceptance_case": "E2-03-AC001",
+      "source_inventory_ids": [
+        "E2-03-BR-GAME-1365",
+        "E2-03-BR-GAME-1369",
+        "E2-03-BR-GAME-1370",
+        "E2-03-BR-GAME-1374",
+        "E2-03-BR-GAME-1382",
+        "E2-03-BR-GAME-1384",
+        "E2-03-BR-GAME-1386",
+        "E2-03-BR-GAME-1387",
+        "E2-03-BR-GAME-1388",
+        "E2-03-BR-GAME-1390",
+        "E2-03-BR-GAME-1392",
+        "E2-03-BR-GAME-1394",
+        "E2-03-BR-GAME-1397",
+        "E2-03-BR-GAME-1398"
+      ],
+      "routine": "GameDebugPrompt command-state branches",
+      "evidence_class": "D+DP+P",
+      "result": "passed_supplemental_direct_pascal_production_differential; prompt UI remains unverified",
+      "acceptance_case_status": "partial",
+      "source_revision": "3abcc6d45e143d13570cdc956e290ef48d7e74aa",
+      "source_tree_sha": "499be63b70f739ca89ef9030c68ac374c95ba446",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_capture_bytes": 8487,
+      "direct_pascal_capture_sha256": "4831FDDCC7806725133726AE5188091E49BC14594BF4BADD1F395BF22DA12F9A",
+      "oracle_capture": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+      "normalized_oracle_bytes": 8471,
+      "normalized_oracle_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "cases_matched": 16,
+      "cases_total": 16,
+      "fields_matched": 4000,
+      "fields_total": 4000,
+      "metrics_are_per_run": true,
+      "branch_rows_updated": 14,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "production_wasm": "Android NDK 27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "pascal_verify_shell": "Windows PowerShell 5.1",
+        "android_ndk": "27.2.12479018 / Clang 18.0.3"
+      },
+      "source_hashes": {
+        "third_party/reconstruction-of-zzt/SRC/GAME.PAS": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "third_party/reconstruction-of-zzt/SRC/GAMEVARS.PAS": "95F0F75261840F15297465E23A40F7C7DF592292C810A53A4FAA144AC318E1E0",
+        "third_party/libzoo/src/libzoo/zoo_game.c": "7B72235BA2F1E87C793FC5A307827EC29D85AD48F4A89939A7BD46C781798CF9",
+        "third_party/libzoo/src/libzoo/zoo_oop.c": "25C4EA0B5865ED67D6B8A78032A47CDE138D932C623BD5FDD6EFB0C35971211F",
+        "third_party/libzoo/src/libzoo/zoo_sound.c": "46E45F98D94DD0E6D4D9147A1757DD65D95D7F338BB5FB5E717A4D372BC287E1",
+        "tools/pascal-compat/DEBUGPR.PAS": "91003E40DEEC8BD3E4AC190B8C0DA24B253A9F98D63A02E52FEFC2779BA91A79",
+        "tools/pascal-compat/compare-game-debug-prompt.js": "1A9732D85D9D9F859D7C1E877DB914AD88246F7746A85089D2227461B1FF5CCB",
+        "tools/pascal-compat/verify.ps1": "2BF6D3170623DACFDC81F4035A01F37FE9C91A5D7490E4DCAE28A782F25F477D",
+        "tools/runtime-compat/world_reload.c": "1636781AD1B38952328035F68FCE4813165017B0F556014EFF8C7E9B6D75F645",
+        "tools/runtime-compat/run.js": "BA129FE82BF8E0E8F0E1F332D80E6A284A14DC0DA613D25209F676E5C870DC7F",
+        "tools/runtime-compat/verify.ps1": "806A219B02F5C04AF1856C1C85E7D464AC232BC247742250FF18016A0451559F"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/world_reload.wasm (ignored generated artifact)",
+        "bytes": 21813,
+        "sha256": "F26BF2FD7169FA2B0D89998F914389F8A471AB53E5E1EA5C3A3540A56EDA51DE"
+      },
+      "oracle_interventions": [
+        "The clean reconstructed GAME.PAS is not edited. The verification script applies a reviewable input-only hook to its staging copy: a setter stores one TString50 value and the hook returns it once from PromptString before the normal keyboard read.",
+        "The probe calls the original GameDebugPrompt routine; command normalization, prefix handling, flag operations, command branches, ZAP tile handling, sound queueing, and sidebar update calls are not replaced.",
+        "VideoWriteText is replaced by a no-op callback to suppress screen output. The probe seeds player/world/tile/sound state and captures the resulting state; it does not compare pixels or UI cells."
+      ],
+      "branch_mapping": [
+        {
+          "inventory_id": "E2-03-BR-GAME-1365",
+          "mapping": "Cases 1-16 execute the uppercase loop; case 12 starts lowercase and matches the uppercase HEALTH route."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1369",
+          "mapping": "Prefix branch true: cases 8, 10, 11, 13, 14, 15. False: remaining unprefixed commands."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1370",
+          "mapping": "Minus true: cases 8, 10, 14. Plus-prefix false route: cases 11, 13, 15."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1374",
+          "mapping": "WorldSetFlag route: cases 11, 13, 15. WorldClearFlag route: cases 8, 10, 14."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1382",
+          "mapping": "HEALTH route: cases 1, 12, 13 after the original prefix removal and byte upcase operations."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1384",
+          "mapping": "AMMO route: case 2; neighboring false routes are covered by the other command cases."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1386",
+          "mapping": "KEYS route: case 3; neighboring false routes are covered by the other command cases."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1387",
+          "mapping": "KEYS case 3 executes all seven key assignments; key bytes are captured after the command."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1388",
+          "mapping": "TORCHES route: case 4."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1390",
+          "mapping": "TIME route: case 5."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1392",
+          "mapping": "GEMS route: case 6."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1394",
+          "mapping": "DARK route: cases 7 and 8, covering positive and negative toggle states after prefix stripping."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1397",
+          "mapping": "ZAP route: case 9; all four adjacent element/color pairs are captured after damage and clearing."
+        },
+        {
+          "inventory_id": "E2-03-BR-GAME-1398",
+          "mapping": "ZAP case 9 visits all four Pascal neighbor deltas; resulting tile elements and colors are compared."
+        }
+      ],
+      "known_unresolved_routes": [
+        "PromptString keyboard editing, cancel/backspace behavior, and visible prompt contents",
+        "keyboard ? dispatch into GameDebugPrompt",
+        "sidebar cell writes and physical sound output"
+      ],
+      "verification_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -DebugPromptOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe",
+      "verification_exit_code": 0,
+      "summary": "Two fresh Turbo Pascal 5.5/DOSBox-X sessions repeat byte-identically; one D/DP comparison matches all 16 GameDebugPrompt state routes and 4,000 fields. The focused production runtime suite exits 0. Fourteen existing E2-03 branch rows are mapped. PromptString editing, ? dispatch, visual sidebar output, and physical sound remain unverified; E2-03-AC001 stays partial, with no new acceptance case, E2-10 fixture, clean-suite credit, or blocker closure.",
+      "detail": "Direct state differential only. The input hook bypasses PromptString keyboard entry in the staged copy but leaves GameDebugPrompt and its called engine behavior intact. See the Markdown evidence for per-branch route mapping and limits.",
+      "differential_comparisons_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "production_harness_notes": "The test-only WASM capture provides libc compatibility shims to link the actual shared game, flag, and sound functions. Its memmove shim orders integer address representations through uintptr_t and handles overlapping copies without relational pointer comparisons."
     }
   ]
 }

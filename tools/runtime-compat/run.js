@@ -174,6 +174,14 @@ function pascalSoundParse(input) {
   }
   console.log('WorldCreate: world name and ten flag strings clear their lengths while preserving all 220 stale tail bytes');
 
+  const debugCommandResult = reloadInstance.exports.run_game_debug_command_checks();
+  if (debugCommandResult !== 0) throw new Error(`Game debug-command state capture returned ${debugCommandResult}`);
+  if (reloadInstance.exports.game_debug_command_case_count() !== 16
+      || reloadInstance.exports.game_debug_command_fields_per_case() !== 250) {
+    throw new Error('Game debug-command capture dimensions changed from the frozen 16 x 250 matrix');
+  }
+  console.log('Game debug commands: 16 controlled Pascal-state cases are ready for direct differential comparison');
+
   const soundModule = await WebAssembly.compile(fs.readFileSync(process.argv[5]));
   const soundInstance = await WebAssembly.instantiate(soundModule, {});
   const soundResult = soundInstance.exports.run_sound_parse_checks();

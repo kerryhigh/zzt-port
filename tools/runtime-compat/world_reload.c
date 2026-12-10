@@ -21,6 +21,9 @@ static int16_t world_create_editor_settings_output[WORLD_CREATE_EDITOR_SETTINGS_
 static int16_t world_create_message_flags_output[11];
 #define WORLD_CREATE_STRING_TAILS_OUTPUT_COUNT (11 * 21)
 static int16_t world_create_string_tails_output[WORLD_CREATE_STRING_TAILS_OUTPUT_COUNT];
+#define GAME_DEBUG_CASE_COUNT 16
+#define GAME_DEBUG_FIELDS_PER_CASE 250
+static int16_t game_debug_command_output[GAME_DEBUG_CASE_COUNT * GAME_DEBUG_FIELDS_PER_CASE];
 
 void *memcpy(void *dest, const void *src, size_t count) {
     uint8_t *d = (uint8_t *) dest;
@@ -55,11 +58,41 @@ int strcmp(const char *left, const char *right) {
     return (uint8_t) *left - (uint8_t) *right;
 }
 
+int memcmp(const void *left, const void *right, size_t count) {
+    const uint8_t *a = (const uint8_t *) left;
+    const uint8_t *b = (const uint8_t *) right;
+    size_t i;
+    for (i = 0; i < count; i++) {
+        if (a[i] != b[i]) return (int) a[i] - (int) b[i];
+    }
+    return 0;
+}
+
+size_t strnlen(const char *str, size_t limit) {
+    size_t length = 0;
+    while (length < limit && str[length] != '\0') length++;
+    return length;
+}
+
 char *strncat(char *dest, const char *src, size_t count) {
     size_t offset = strlen(dest);
     size_t i = 0;
     while (i < count && src[i] != '\0') { dest[offset + i] = src[i]; i++; }
     dest[offset + i] = '\0';
+    return dest;
+}
+
+void *memmove(void *dest, const void *src, size_t count) {
+    uint8_t *d = (uint8_t *) dest;
+    const uint8_t *s = (const uint8_t *) src;
+    uintptr_t dest_address = (uintptr_t) dest;
+    uintptr_t src_address = (uintptr_t) src;
+    size_t i;
+    if (dest_address < src_address) {
+        for (i = 0; i < count; i++) d[i] = s[i];
+    } else if (dest_address > src_address) {
+        for (i = count; i > 0; i--) d[i - 1] = s[i - 1];
+    }
     return dest;
 }
 
@@ -337,4 +370,123 @@ uint32_t world_reload_missing_output_ptr(void) {
 
 int32_t world_reload_missing_output_count(void) {
     return 19;
+}
+
+int32_t run_game_debug_command_checks(void) {
+    static const char *commands[GAME_DEBUG_CASE_COUNT] = {
+        "HEALTH", "AMMO", "KEYS", "TORCHES", "TIME", "GEMS", "DARK", "-DARK",
+        "ZAP", "-DEBUG", "+DEBUG", "health", "+HEALTH", "-FLAG", "+FLAG", "NO-SUCH-COMMAND"
+    };
+    static const int16_t neighbor_x[4] = { 30, 30, 29, 31 };
+    static const int16_t neighbor_y[4] = { 11, 13, 12, 12 };
+    static const uint8_t neighbor_elements[4] = {
+        ZOO_E_SOLID, ZOO_E_BREAKABLE, ZOO_E_WATER, ZOO_E_NORMAL
+    };
+    static const uint8_t neighbor_colors[4] = { 0x1E, 0x2D, 0x3C, 0x4B };
+    int case_index, i, j, offset, flag_length;
+    int16_t *out;
+
+    for (case_index = 0; case_index < GAME_DEBUG_CASE_COUNT; case_index++) {
+        zoo_state_init(&state);
+        state.board.stat_count = 0;
+        state.board.stats[0].x = 30;
+        state.board.stats[0].y = 12;
+        state.board.stats[0].under.element = ZOO_E_EMPTY;
+        state.board.stats[0].under.color = 0;
+        state.board.tiles[30][12].element = ZOO_E_PLAYER;
+        state.board.tiles[30][12].color = zoo_element_defs[ZOO_E_PLAYER].color;
+        state.world.info.health = 100;
+        state.world.info.ammo = 11;
+        state.world.info.gems = 9;
+        state.world.info.torches = 2;
+        state.world.info.torch_ticks = 3;
+        state.world.info.energizer_ticks = 4;
+        state.world.info.board_time_sec = 123;
+        state.world.info.board_time_hsec = 45;
+        state.world.info.keys[0] = true;
+        for (i = 1; i < 7; i++) state.world.info.keys[i] = false;
+        state.board.info.is_dark = false;
+        state.debug_enabled = false;
+        for (i = 0; i < 4; i++) {
+            state.board.tiles[neighbor_x[i]][neighbor_y[i]].element = neighbor_elements[i];
+            state.board.tiles[neighbor_x[i]][neighbor_y[i]].color = neighbor_colors[i];
+        }
+        state.sound.enabled = false;
+        state.sound.block_queueing = false;
+        state.sound.current_priority = -1;
+        state.sound.is_playing = false;
+        state.sound.buffer_len = 0;
+        state.sound.buffer_pos = 0;
+
+        if (case_index == 9) {
+            zoo_flag_set(&state, "DEBUG");
+            state.debug_enabled = true;
+        }
+        if (case_index == 13 || case_index == 14) {
+            zoo_flag_set(&state, "ALPHA");
+            zoo_flag_set(&state, "FLAG");
+            zoo_flag_set(&state, "OMEGA");
+        }
+
+        zoo_game_debug_command(&state, commands[case_index]);
+
+        offset = case_index * GAME_DEBUG_FIELDS_PER_CASE;
+        out = game_debug_command_output + offset;
+#define DEBUG_OUT(value) do { out[offset++] = (int16_t) (value); } while (0)
+        offset = 0;
+        DEBUG_OUT(state.world.info.health);
+        DEBUG_OUT(state.world.info.ammo);
+        DEBUG_OUT(state.world.info.gems);
+        DEBUG_OUT(state.world.info.torches);
+        DEBUG_OUT(state.world.info.torch_ticks);
+        DEBUG_OUT(state.world.info.energizer_ticks);
+        DEBUG_OUT(state.world.info.board_time_sec);
+        DEBUG_OUT(state.world.info.board_time_hsec);
+        DEBUG_OUT(state.board.info.is_dark ? 1 : 0);
+        DEBUG_OUT(state.debug_enabled ? 1 : 0);
+        DEBUG_OUT(state.world.info.current_board);
+        DEBUG_OUT(state.world.info.is_save ? 1 : 0);
+        DEBUG_OUT(state.board.stat_count);
+        DEBUG_OUT(state.board.stats[0].x);
+        DEBUG_OUT(state.board.stats[0].y);
+        for (i = 0; i < 7; i++) DEBUG_OUT(state.world.info.keys[i] ? 1 : 0);
+        for (i = 0; i < ZOO_MAX_FLAG; i++) {
+            flag_length = state.world.info.io_flag_valid[i]
+                ? state.world.info.io_flag_lengths[i]
+                : (int) strnlen(state.world.info.flags[i], ZOO_LEN_FLAG);
+            DEBUG_OUT(flag_length);
+            for (j = 0; j < ZOO_LEN_FLAG; j++) {
+                uint8_t ch = state.world.info.io_flag_valid[i]
+                    ? state.world.info.io_flag_data[i][j]
+                    : (uint8_t) state.world.info.flags[i][j];
+                DEBUG_OUT(j < flag_length ? ch : 0);
+            }
+        }
+        for (i = 0; i < 4; i++) {
+            DEBUG_OUT(state.board.tiles[neighbor_x[i]][neighbor_y[i]].element);
+            DEBUG_OUT(state.board.tiles[neighbor_x[i]][neighbor_y[i]].color);
+        }
+        DEBUG_OUT(state.sound.current_priority);
+        DEBUG_OUT(state.sound.enabled ? 1 : 0);
+        DEBUG_OUT(state.sound.block_queueing ? 1 : 0);
+        DEBUG_OUT(state.sound.is_playing ? 1 : 0);
+        DEBUG_OUT(state.sound.buffer_len);
+        DEBUG_OUT(state.sound.buffer_pos + 1);
+        for (i = 0; i < 4; i++) DEBUG_OUT(i < state.sound.buffer_len ? state.sound.buffer[i] : 0);
+#undef DEBUG_OUT
+        if (offset != GAME_DEBUG_FIELDS_PER_CASE) return case_index + 1;
+    }
+    return 0;
+}
+
+uint32_t game_debug_command_output_ptr(void) {
+    return (uint32_t) (uintptr_t) game_debug_command_output;
+}
+
+int32_t game_debug_command_case_count(void) {
+    return GAME_DEBUG_CASE_COUNT;
+}
+
+int32_t game_debug_command_fields_per_case(void) {
+    return GAME_DEBUG_FIELDS_PER_CASE;
 }

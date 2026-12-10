@@ -24367,9 +24367,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1365",
         "source_text": "for i := 1 to Length(input) do",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: Cases 1-16 execute the uppercase loop; case 12 starts lowercase and matches the uppercase HEALTH route. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1369",
@@ -24381,9 +24421,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1369",
         "source_text": "if (input[1] = '+') or (input[1] = '-') then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: Prefix branch true: cases 8, 10, 11, 13, 14, 15. False: remaining unprefixed commands. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1370",
@@ -24395,9 +24475,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1370",
         "source_text": "if input[1] = '-' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: Minus true: cases 8, 10, 14. Plus-prefix false route: cases 11, 13, 15. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1374",
@@ -24409,9 +24529,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1374",
         "source_text": "if toggle = true then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: WorldSetFlag route: cases 11, 13, 15. WorldClearFlag route: cases 8, 10, 14. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1382",
@@ -24423,9 +24583,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1382",
         "source_text": "if input = 'HEALTH' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: HEALTH route: cases 1, 12, 13 after the original prefix removal and byte upcase operations. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1384",
@@ -24437,9 +24637,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1384",
         "source_text": "else if input = 'AMMO' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: AMMO route: case 2; neighboring false routes are covered by the other command cases. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1386",
@@ -24451,9 +24691,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1386",
         "source_text": "else if input = 'KEYS' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: KEYS route: case 3; neighboring false routes are covered by the other command cases. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1387",
@@ -24465,9 +24745,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1387",
         "source_text": "for i := 1 to 7 do World.Info.Keys[i] := true",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: KEYS case 3 executes all seven key assignments; key bytes are captured after the command. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1388",
@@ -24479,9 +24799,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1388",
         "source_text": "else if input = 'TORCHES' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: TORCHES route: case 4. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1390",
@@ -24493,9 +24853,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1390",
         "source_text": "else if input = 'TIME' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: TIME route: case 5. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1392",
@@ -24507,9 +24907,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1392",
         "source_text": "else if input = 'GEMS' then",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: GEMS route: case 6. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1394",
@@ -24521,9 +24961,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1394",
         "source_text": "else if input = 'DARK' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: DARK route: cases 7 and 8, covering positive and negative toggle states after prefix stripping. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1397",
@@ -24535,9 +25015,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1397",
         "source_text": "end else if input = 'ZAP' then begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: ZAP route: case 9; all four adjacent element/color pairs are captured after damage and clearing. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1398",
@@ -24549,9 +25069,49 @@
         "routine": "GameDebugPrompt",
         "source_location": "third_party/reconstruction-of-zzt/SRC/GAME.PAS:1398",
         "source_text": "for i := 0 to 3 do begin",
-        "evidence_class": null,
-        "test_fixture": [],
-        "verification_result": "unclassified"
+        "evidence_class": "D+DP",
+        "test_fixture": [
+          "tools/pascal-compat/DEBUGPR.PAS",
+          "tools/pascal-compat/compare-game-debug-prompt.js",
+          "tools/pascal-compat/verify.ps1::DebugPromptOnly",
+          "tools/runtime-compat/world_reload.c::run_game_debug_command_checks",
+          "tools/runtime-compat/run.js",
+          "tools/runtime-compat/verify.ps1",
+          "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md"
+        ],
+        "verification_result": "D/DP: ZAP case 9 visits all four Pascal neighbor deltas; resulting tile elements and colors are compared. All 16 controlled command cases match the direct compiled-Pascal capture across 4,000 state fields; see focused evidence.",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_game_debug_command",
+          "third_party/libzoo/src/libzoo/zoo_oop.c::zoo_flag_set/zoo_flag_clear",
+          "third_party/libzoo/src/libzoo/zoo_sound.c::zoo_sound_queue"
+        ],
+        "oracle_output": {
+          "probe": "tools/pascal-compat/DEBUGPR.PAS",
+          "direct_pascal_file": "tools/pascal-compat/oracle-outputs/DEBUGPR.OUT",
+          "normalized_lf_sha256": "E0B199F39BD303ED05F9037B68E0414CD108E7F75A437C8CD468DD79013C00E3",
+          "case_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "fields_matched": 4000,
+          "comparison_class": "D+DP"
+        },
+        "evidence": "tools/compatibility/evidence/2026-12-09-e2-03-game-debug-prompt.md",
+        "last_evidence_date": "2026-12-09"
       },
       {
         "id": "E2-03-BR-GAME-1429",
@@ -37128,22 +37688,22 @@
           "tools/pascal-compat/PAUSEMV.PAS",
           "tools/pascal-compat/compare-player-tick.js",
           "tools/runtime-compat/oop_movement.c::run_player_tick_capture_checks",
-        "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
-        "tools/pascal-compat/PLAYERTR.PAS",
-        "tools/pascal-compat/compare-player-transporter.js",
-        "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
-        "tools/runtime-compat/oop_movement.c::check_player_transporter_tick",
-        "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter.md"
+          "tools/compatibility/evidence/2026-11-28-e2-07-player-control-actions.md",
+          "tools/pascal-compat/PLAYERTR.PAS",
+          "tools/pascal-compat/compare-player-transporter.js",
+          "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+          "tools/runtime-compat/oop_movement.c::check_player_transporter_tick",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter.md"
         ],
-      "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c:zoo_e_transporter_touch -> zoo_e_transporter_move, exercised with the zoo_e_player_tick continuation by tools/runtime-compat/oop_movement.c::check_player_transporter_tick",
-      "oracle_output": {
-        "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-1.out",
-        "bytes": 126,
-        "sha256": "0827bf270bd3b9a44c5aca435c1f28c9088ae531e2d336fe3c9b58eff982224d",
-        "repeat_path": "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-2.out",
-        "repeat_sha256": "0827bf270bd3b9a44c5aca435c1f28c9088ae531e2d336fe3c9b58eff982224d"
-      },
-      "verification_result": "supplemental direct-Pascal and production differential passed: reverse transporter touch leaves both movement deltas zero, transports the player from x=10 to x=13, and the PlayerTick post-touch movement condition is false; 23/23 captured fields matched in two runs. E2-04-AC001 and E2-04 remain partial; no integrated-fixture or clean-suite credit."
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c:zoo_e_transporter_touch -> zoo_e_transporter_move, exercised with the zoo_e_player_tick continuation by tools/runtime-compat/oop_movement.c::check_player_transporter_tick",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-1.out",
+          "bytes": 126,
+          "sha256": "0827bf270bd3b9a44c5aca435c1f28c9088ae531e2d336fe3c9b58eff982224d",
+          "repeat_path": "tools/compatibility/evidence/2026-12-09-e2-04-player-transporter-2.out",
+          "repeat_sha256": "0827bf270bd3b9a44c5aca435c1f28c9088ae531e2d336fe3c9b58eff982224d"
+        },
+        "verification_result": "supplemental direct-Pascal and production differential passed: reverse transporter touch leaves both movement deltas zero, transports the player from x=10 to x=13, and the PlayerTick post-touch movement condition is false; 23/23 captured fields matched in two runs. E2-04-AC001 and E2-04 remain partial; no integrated-fixture or clean-suite credit."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1394",
@@ -37633,22 +38193,22 @@
         "test_fixture": [
           "tools/pascal-compat/DARKIN.PAS",
           "tools/pascal-compat/compare-integrated-gameplay.js::dark-room-torch-energizer-timers-death",
-        "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
-        "tools/pascal-compat/PLAYERTH.PAS",
-        "tools/pascal-compat/compare-player-torch-mod40.js",
-        "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
-        "tools/runtime-compat/oop_movement.c::check_player_torch_mod40_tick",
-        "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40.md"
+          "tools/compatibility/evidence/2026-11-25-e2-10-dark-room-torch-energizer-timer-death.md",
+          "tools/pascal-compat/PLAYERTH.PAS",
+          "tools/pascal-compat/compare-player-torch-mod40.js",
+          "tools/pascal-compat/verify.ps1::PlayerBranchesOnly",
+          "tools/runtime-compat/oop_movement.c::check_player_torch_mod40_tick",
+          "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40.md"
         ],
-      "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c:zoo_e_player_tick Torch countdown -> func_draw_sidebar(ZOO_SIDEBAR_UPDATE_TORCHES)",
-      "oracle_output": {
-        "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40-1.out",
-        "bytes": 229,
-        "sha256": "cd477dff5c5bdada31f9f5814f66310b3218a6580ccbcc0ad8f2c14e6ee300fe",
-        "repeat_path": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40-2.out",
-        "repeat_sha256": "cd477dff5c5bdada31f9f5814f66310b3218a6580ccbcc0ad8f2c14e6ee300fe"
-      },
-      "verification_result": "direct Pascal and production differential passed both sides of the existing modulo-40 branch: initial TorchTicks=41 decrements to 40 and updates the sidebar; 42 decrements to 41 without a sidebar update. Two runs matched 2/2 routes and 30/30 captured fields each; existing integrated timer evidence remains. E2-04-AC001 remains partial."
+        "production_implementation": "third_party/libzoo/src/libzoo/zoo_elements.c:zoo_e_player_tick Torch countdown -> func_draw_sidebar(ZOO_SIDEBAR_UPDATE_TORCHES)",
+        "oracle_output": {
+          "path": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40-1.out",
+          "bytes": 229,
+          "sha256": "cd477dff5c5bdada31f9f5814f66310b3218a6580ccbcc0ad8f2c14e6ee300fe",
+          "repeat_path": "tools/compatibility/evidence/2026-12-09-e2-04-player-torch-mod40-2.out",
+          "repeat_sha256": "cd477dff5c5bdada31f9f5814f66310b3218a6580ccbcc0ad8f2c14e6ee300fe"
+        },
+        "verification_result": "direct Pascal and production differential passed both sides of the existing modulo-40 branch: initial TorchTicks=41 decrements to 40 and updates the sidebar; 42 decrements to 41 without a sidebar update. Two runs matched 2/2 routes and 30/30 captured fields each; existing integrated timer evidence remains. E2-04-AC001 remains partial."
       },
       {
         "id": "E2-04-BR-ELEMENTS-1470",
