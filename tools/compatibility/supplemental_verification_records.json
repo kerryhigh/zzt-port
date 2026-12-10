@@ -9538,6 +9538,99 @@
       "published_revision": "2696a350e794e609afee21f1c872ad7602ec7534",
       "published_parent": "da423a026b033b8253c88cc7560c12b37d365e66",
       "published_tree_sha": "b22af9381b67f25a194cdd49ab0215d7a8b7c48e"
+    },
+    {
+      "id": "2026-12-10-e2-08-board-tile-color-cross-product",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "BoardDrawTile element/color-byte output matrix at GAME.PAS:366",
+      "evidence_class": "D+DP",
+      "result": "passed_full_tile_color_cross_product; E2-08-AC002 remains partial",
+      "acceptance_case_status": "partial",
+      "source_revision": "8ebeb98b0013be2d4a6d2039876ce60716ef52c1",
+      "source_tree_sha": "c194020bf28fd7057aac8ba2814977d4dfe61de5",
+      "local_source_commit": "8ebeb98b0013be2d4a6d2039876ce60716ef52c1",
+      "local_source_tree_sha": "c194020bf28fd7057aac8ba2814977d4dfe61de5",
+      "worktree_changes_included_in_checkpoint": false,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_output_matches_pin": true,
+      "direct_pascal_raw_output_bytes": 449500,
+      "direct_pascal_raw_output_sha256": "38FFEEBB14C8F31A3B369F6751D2CDE89184E527738097388AE8DACCF4CB4203",
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-board-tile/TILEOUT1.OUT (fresh session A)",
+        "build/pascal-compat-board-tile/TILEOUT2.OUT (fresh session B)"
+      ],
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-color-crossproduct.out",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "element_color_cross_product_cases": 13824,
+      "additional_branch_cases": 17,
+      "cases_matched": 13841,
+      "cases_total": 13841,
+      "fields_matched": 124569,
+      "fields_total": 124569,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 309697,
+      "production_wasm_sha256": "A193270F9D2334F410F91844DC9B345F8A2CFE2B1E4594FF005DFB967FD97E1E",
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored)",
+        "bytes": 309697,
+        "sha256": "A193270F9D2334F410F91844DC9B345F8A2CFE2B1E4594FF005DFB967FD97E1E"
+      },
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "blocker_closure_credit": false,
+      "acceptance_status_changed": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-board-draw-tile-color-crossproduct.md",
+      "detail": "D/DP matched 13,841/13,841 BoardDrawTile cases and 124,569/124,569 fields, including all 54 ElementDefs slots crossed with all 256 tile color bytes; two fresh Pascal sessions repeated byte-exactly; focused runtime suite passed (exit 0); AC002 remains partial.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "source_hashes": {
+        "pascal_reference_game_sha256": "38FFCD9A3FD10AF6EBFA7C457D957A3737BBDDE69A081E3B3C3C7043ABA09596",
+        "pascal_reference_elements_sha256": "9850C7C2F3B8BFA16B2D4842BB85B1FE5100630C3C7D3C73C5007EBC095C4F71",
+        "pascal_probe_sha256": "AC24BE97F17ED334E09E2407A6D9FC0688AD1ABADE728398AF9C806270F1A3E6",
+        "comparator_sha256": "E5AD1760308973D0CD1A5A8583E9F101EF79B3C4BCDDBA3AA20DF2109F754D02",
+        "pascal_verifier_sha256": "950C838A144F52F5D352B89C46836215991260FF2433A674F6F9839C48B4EB3C",
+        "production_capture_harness_sha256": "393AC62E706FEA5AB4E8E68E05350A7B6AC271A7AD840465D24B8366294B99C4",
+        "production_zoo_game_sha256": "C7015A92DE656529F82463128C7E611660578E9E308709E55F03279EB4AF5606"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -BoardTileOnly -PascalToolchain build/pascal-compat-run/Z -DosboxExecutable C:/DOSBox-X/dosbox-x.exe (exit 0; two fresh direct Pascal sessions, shared runtime suite, D/DP differential)"
+      ],
+      "oracle_interventions": "The direct probe allocates IoTmpBuf required by WorldCreate, calls original WorldCreate and BoardCreate, sets deterministic board/stat/player fields and color/display/tick inputs, and assigns an output-only VideoWriteText callback. ElementDefs[E_PLAYER].Character is set to its original CP437 player glyph value. Production calls real zoo_board_draw_tile and captures its actual video callback. No Pascal gameplay routine, production gameplay semantics, expected output, numeric pointer value, or hardware output was modified.",
+      "explained_test_harness_diagnostic_failures": 1,
+      "initial_diagnostic": "The first expanded comparator attempt stopped at a stale expected case-count assertion before the Pascal/production comparison; corrected contiguous case IDs/count passed. This was a harness bookkeeping failure, not a compatibility mismatch.",
+      "published_checkpoint_verified": true,
+      "publication_status": "verified_via_GitHub_integration",
+      "differential_comparisons_passed": 1,
+      "published_file_read_verified": true,
+      "published_source_commit": "cf561ab67fcefa3134d8f9de2fdf9dc9a13731dd",
+      "published_revision": "cf561ab67fcefa3134d8f9de2fdf9dc9a13731dd",
+      "published_parent": "40eb8901d3aa0f23e50a64299beef2bd852e50b6",
+      "published_tree_sha": "c194020bf28fd7057aac8ba2814977d4dfe61de5",
+      "final_raw_evidence_commit": "3970d224d3ddc05b82b553ef2129e0a7abbde954",
+      "final_raw_evidence_blob_sha": "b6cea1e2df2b2618daee854742ea8ae9365fb22f",
+      "final_raw_evidence_verified": true
     }
   ]
 }
