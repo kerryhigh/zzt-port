@@ -112,6 +112,15 @@ static bool terrain_touch_cell_capture_enabled;
 static int terrain_touch_cell_case_index;
 static int terrain_touch_cell_event_count;
 static int terrain_touch_cell_event_overflow;
+#define DOOR_TOUCH_CELL_CASE_COUNT 17
+#define DOOR_TOUCH_CELL_MAX_EVENTS 4
+#define DOOR_TOUCH_CELL_EVENT_FIELDS 4
+#define DOOR_TOUCH_CELL_OUTPUT_STRIDE (3 + DOOR_TOUCH_CELL_MAX_EVENTS * DOOR_TOUCH_CELL_EVENT_FIELDS)
+static int16_t door_touch_cell_outputs[DOOR_TOUCH_CELL_CASE_COUNT * DOOR_TOUCH_CELL_OUTPUT_STRIDE];
+static bool door_touch_cell_capture_enabled;
+static int door_touch_cell_case_index;
+static int door_touch_cell_event_count;
+static int door_touch_cell_event_overflow;
 static int16_t door_touch_sound_outputs[17 * 23];
 static int16_t door_touch_message_outputs[17 * 62];
 static int16_t black_key_message_outputs[2 * 63];
@@ -689,6 +698,22 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 		slime_tick_cell_event_count++;
 		slime_tick_cell_outputs[offset + 1] = (int16_t) slime_tick_cell_event_count;
 		slime_tick_cell_outputs[offset + 2] = (int16_t) slime_tick_cell_event_overflow;
+	}
+	/* BoardDrawTile(10, 10) emits the controlled cell at screen coordinate (9, 9). */
+	if (door_touch_cell_capture_enabled && x == 9 && y == 9) {
+		int offset = door_touch_cell_case_index * DOOR_TOUCH_CELL_OUTPUT_STRIDE;
+		if (door_touch_cell_event_count < DOOR_TOUCH_CELL_MAX_EVENTS) {
+			int event_offset = offset + 3 + door_touch_cell_event_count * DOOR_TOUCH_CELL_EVENT_FIELDS;
+			door_touch_cell_outputs[event_offset] = x;
+			door_touch_cell_outputs[event_offset + 1] = y;
+			door_touch_cell_outputs[event_offset + 2] = color;
+			door_touch_cell_outputs[event_offset + 3] = character;
+		} else {
+			door_touch_cell_event_overflow = 1;
+		}
+		door_touch_cell_event_count++;
+		door_touch_cell_outputs[offset + 1] = (int16_t) door_touch_cell_event_count;
+		door_touch_cell_outputs[offset + 2] = (int16_t) door_touch_cell_event_overflow;
 	}
 	if (spinning_gun_cell_capture_enabled
 		&& x == spinning_gun_cell_target_x && y == spinning_gun_cell_target_y) {
@@ -7441,6 +7466,21 @@ static int check_colored_key_indices(void) {
 	return 0;
 }
 
+static void begin_door_touch_cell_capture(int case_id) {
+	int offset = (case_id - 1) * DOOR_TOUCH_CELL_OUTPUT_STRIDE;
+	door_touch_cell_case_index = case_id - 1;
+	door_touch_cell_event_count = 0;
+	door_touch_cell_event_overflow = 0;
+	door_touch_cell_outputs[offset] = (int16_t) case_id;
+	door_touch_cell_outputs[offset + 1] = 0;
+	door_touch_cell_outputs[offset + 2] = 0;
+	door_touch_cell_capture_enabled = true;
+}
+
+static void end_door_touch_cell_capture(void) {
+	door_touch_cell_capture_enabled = false;
+}
+
 static void capture_door_touch_sound_case(int16_t *out, int16_t *message_out,
 		int case_id, int key_index, int opened, int16_t gems) {
 	int16_t dx = 0;
@@ -7461,9 +7501,10 @@ static void capture_door_touch_sound_case(int16_t *out, int16_t *message_out,
 			state.world.info.io_key_bytes[key_index - 1] = 1;
 		}
 	}
-	/* Keep the probe door beside the test object's stat at (10,10). */
-	state.board.tiles[11][10].element = ZOO_E_DOOR;
-	state.board.tiles[11][10].color = (uint8_t) (key_index << 4);
+	/* Match DOORPRB.PAS: the controlled door is at (10,10), with no object stat. */
+	state.board.stat_count = 0;
+	state.board.tiles[10][10].element = ZOO_E_DOOR;
+	state.board.tiles[10][10].color = (uint8_t) (key_index << 4);
 	state.func_draw_sidebar = test_sidebar_update;
 	sidebar_update_count = 0;
 	sidebar_update_flags = 0;
@@ -7471,7 +7512,9 @@ static void capture_door_touch_sound_case(int16_t *out, int16_t *message_out,
 	state.sound.is_playing = false;
 	state.sound.buffer_len = 0;
 	memset(state.sound.buffer, 0, sizeof(state.sound.buffer));
-	zoo_element_defs[ZOO_E_DOOR].touch_func(&state, 11, 10, 0, &dx, &dy);
+	begin_door_touch_cell_capture(case_id);
+	zoo_element_defs[ZOO_E_DOOR].touch_func(&state, 10, 10, 0, &dx, &dy);
+	end_door_touch_cell_capture();
 	message_length = state.board.info.io_message_length;
 	for (i = 0; i < 58; i++) {
 		message_snapshot[i] = i < message_length ? (uint8_t) state.board.info.message[i] : 0;
@@ -7484,7 +7527,7 @@ static void capture_door_touch_sound_case(int16_t *out, int16_t *message_out,
 	*out++ = (int16_t) case_id;
 	*out++ = (int16_t) key_index;
 	*out++ = (int16_t) opened;
-	*out++ = state.board.tiles[11][10].element;
+	*out++ = state.board.tiles[10][10].element;
 	*out++ = state.world.info.gems;
 	*out++ = (int16_t) key_after;
 	*out++ = state.board.info.io_message_length;
@@ -7534,6 +7577,10 @@ uint32_t door_touch_sound_output_ptr(void) {
 
 uint32_t door_touch_message_output_ptr(void) {
 	return (uint32_t) (uintptr_t) door_touch_message_outputs;
+}
+
+uint32_t door_touch_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) door_touch_cell_outputs;
 }
 
 static void capture_black_key_message_case(int16_t *out, int case_id, int duplicate) {

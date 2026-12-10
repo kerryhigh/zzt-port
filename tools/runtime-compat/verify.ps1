@@ -529,7 +529,7 @@ $oopMovementArgs = @(
     '-Wl,--export=run_bullet_tick_capture_checks', '-Wl,--export=bullet_tick_output_ptr',
     '-Wl,--export=run_bomb_tick_capture_checks', '-Wl,--export=bomb_tick_output_ptr', '-Wl,--export=bomb_tick_cell_output_ptr',
 	'-Wl,--export=run_bomb_touch_capture_checks', '-Wl,--export=bomb_touch_output_ptr', '-Wl,--export=bomb_touch_cell_output_ptr',
-	'-Wl,--export=run_door_touch_sound_capture_checks', '-Wl,--export=door_touch_sound_output_ptr', '-Wl,--export=door_touch_message_output_ptr',
+	'-Wl,--export=run_door_touch_sound_capture_checks', '-Wl,--export=door_touch_sound_output_ptr', '-Wl,--export=door_touch_message_output_ptr', '-Wl,--export=door_touch_cell_output_ptr',
 	'-Wl,--export=run_black_key_message_capture_checks', '-Wl,--export=black_key_message_output_ptr',
 	'-Wl,--export=run_key_touch_message_capture_checks', '-Wl,--export=key_touch_message_output_ptr',
 	'-Wl,--export=run_torch_touch_capture_checks', '-Wl,--export=torch_touch_message_output_ptr', '-Wl,--export=torch_touch_repeat_output_ptr', '-Wl,--export=torch_touch_cell_output_ptr',

@@ -755,6 +755,32 @@ SLIME_TICK_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+DOOR_TOUCH_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_door_touch",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_door_touch_sound_capture_checks",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/DOORCEL.PAS",
+        "tools/pascal-compat/compare-door-touch-cells.js",
+        "tools/pascal-compat/verify.ps1 -DoorSoundOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-door-touch-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-door-touch-cell-writes.md",
+    "verification_result": (
+        "Two focused DoorSoundOnly runs each used two fresh TP 5.5/DOSBox-X sessions for the isolated door-cell "
+        "probe; each pair repeated the 235-byte DOORCE.OUT capture byte-for-byte. Both D/DP comparisons matched "
+        "all 17 route headers and nine ordered successful-open writes (87/87 fields per comparison). Each write "
+        "is one empty-cell byte at screen (9,9), attribute $0F, CP437 $20. The unchanged DOORPRB sound/message "
+        "checks and shared runtime suite passed in both runs. This verifies ELEMENTS.PAS:1105 for these routes; "
+        "AC002 remains partial, AC005 remains pending, and no integrated replay or blocker-closure credit is claimed."
+    ),
+}
+
 BOMB_TOUCH_CELL_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -836,6 +862,7 @@ SLIME_TOUCH_CELL_DIRECT_VERIFICATION = {
 DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 747): SLIME_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 762): SLIME_TICK_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1105): DOOR_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 656): TRANSPORTER_TICK_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 923): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 947): ADD_REMOVE_STAT_CELL_DIRECT_VERIFICATION,

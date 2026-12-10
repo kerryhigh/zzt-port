@@ -6082,6 +6082,7 @@ if ($BulletSoundOnly) {
 
 if ($DoorSoundOnly) {
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'DOORPRB.PAS') -Destination (Join-Path $stageRoot 'DOORPRB.PAS')
+	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'DOORCEL.PAS') -Destination (Join-Path $stageRoot 'DOORCEL.PAS')
 	Write-Host 'Compiling the reconstructed Pascal engine units for the focused colored-door sound probe.'
 	Invoke-DosboxSession 'DOOR-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
 	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
@@ -6130,6 +6131,34 @@ if ($DoorSoundOnly) {
 		throw "Repeated Pascal key/door probe output changed between fresh sessions (sound $firstDoorSoundHash/$repeatDoorSoundHash; door text $firstDoorTextHash/$repeatDoorTextHash; Black-key text $firstBlackKeyTextHash/$repeatBlackKeyTextHash; colored-key text $firstKeyTouchTextHash/$repeatKeyTouchTextHash)."
 	}
 	Write-Host "Key/door probe outputs repeated exactly in separate DOSBox-X sessions (door text SHA-256 $firstDoorTextHash; Black-key text SHA-256 $firstBlackKeyTextHash; colored-key text SHA-256 $firstKeyTouchTextHash)."
+	Write-Host 'Compiling the isolated direct Pascal door-cell callback probe.'
+	Invoke-DosboxSession 'DOOR-CELL-COMPILE' @('TPC.EXE /B /EBIN /UBIN DOORCEL.PAS > DOORCEL.LOG') 'max'
+	$doorCellCompileLog = Join-Path $stageRoot 'DOORCEL.LOG'
+	if (-not (Test-Path -LiteralPath $doorCellCompileLog -PathType Leaf) -or
+	    [IO.File]::ReadAllText($doorCellCompileLog) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal door-cell probe compilation failed. See $doorCellCompileLog."
+	}
+	$doorCellOutput = Join-Path $stageRoot 'DOORCE.OUT'
+	$doorCellCaptures = [Collections.Generic.List[byte[]]]::new()
+	$doorCellFirstOutput = Join-Path $stageRoot 'DOORCE-FIRST.OUT'
+	foreach ($runName in @('DOOR-CELL-A', 'DOOR-CELL-B')) {
+		if (Test-Path -LiteralPath $doorCellOutput -PathType Leaf) {
+			Remove-Item -LiteralPath $doorCellOutput -Force
+		}
+		Invoke-DosboxSession $runName @('BIN\DOORCEL.EXE') '5000'
+		if (-not (Test-Path -LiteralPath $doorCellOutput -PathType Leaf)) {
+			throw "Focused door-cell probe did not write DOORCE.OUT in $runName. See $stageRoot\$runName.LOG."
+		}
+		$doorCellCaptures.Add([IO.File]::ReadAllBytes($doorCellOutput))
+		if ($runName -eq 'DOOR-CELL-A') {
+			Copy-Item -LiteralPath $doorCellOutput -Destination $doorCellFirstOutput
+		}
+	}
+	if ([Convert]::ToBase64String($doorCellCaptures[0]) -cne [Convert]::ToBase64String($doorCellCaptures[1])) {
+		throw 'Direct Turbo Pascal door-cell captures differ across two fresh DOSBox-X sessions.'
+	}
+	$firstDoorCellHash = (Get-FileHash -LiteralPath $doorCellFirstOutput -Algorithm SHA256).Hash
+	Write-Host "Direct Pascal door-cell outputs repeated exactly in separate sessions (SHA-256 $firstDoorCellHash)."
 
 	Push-Location $repoRoot
 	try {
@@ -6153,6 +6182,10 @@ if ($DoorSoundOnly) {
 			$keyTouchTextOutput `
 			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
 		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production key-touch message comparison failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-door-touch-cells.js' `
+			$doorCellFirstOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production door-touch cell comparison failed with exit code $LASTEXITCODE." }
 	} finally {
 		Pop-Location
 	}
