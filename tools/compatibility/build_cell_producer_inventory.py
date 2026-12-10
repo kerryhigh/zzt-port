@@ -201,11 +201,40 @@ BOARD_BORDER_DIRECT_VERIFICATION = {
         "including duplicate corners, the strict torch boundary, ForceDarknessOff, and color/monochrome text."
     ),
 }
+DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_draw_player_surroundings",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::run_draw_surroundings_rng_caller_checks",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/DRAWRNG.PAS",
+        "tools/pascal-compat/compare-draw-surroundings-rng.js",
+        "tools/pascal-compat/verify.ps1 -DrawSurroundingsRngOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-rng.out",
+        "tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-cells.out",
+    ],
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-call-sites.md",
+    "verification_result": (
+        "Verified in 2/2 fresh, byte-identical direct Pascal captures and 1 current D/DP comparison: "
+        "7/7 cases and 7035/7035 combined RNG/state and ordered-cell fields matched. "
+        "The 1736 cell-write events matched in order across 6958 fields; the separate RNG/final-tile output matched 77 fields. "
+        "The controlled Empty tile exercises the conditional BoardDrawTile at ELEMENTS.PAS:1291; the captured loop exercises "
+        "the unconditional BoardDrawTile at ELEMENTS.PAS:1298. The production runtime suite also passed. "
+        "This is caller-slice evidence only and provides no integrated-fixture or AC005 completion credit."
+    ),
+}
 DRAW_SITE_VERIFICATION = {
     ("GAME.PAS", 406): BOARD_BORDER_DIRECT_VERIFICATION,
     ("GAME.PAS", 407): BOARD_BORDER_DIRECT_VERIFICATION,
     ("GAME.PAS", 411): BOARD_BORDER_DIRECT_VERIFICATION,
     ("GAME.PAS", 412): BOARD_BORDER_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1291): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 1298): DRAW_SURROUNDINGS_RNG_DIRECT_VERIFICATION,
 }
 
 

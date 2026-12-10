@@ -128,6 +128,8 @@ tools/compatibility/evidence/2026-12-09-e2-04-tiger-branch-outcomes-1.out -text 
 tools/compatibility/evidence/2026-12-09-e2-04-tiger-branch-outcomes-2.out -text !eol whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-breakable-cells.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-rng.out -text whitespace=cr-at-eol
+tools/compatibility/evidence/2026-12-10-e2-08-draw-surroundings-cells.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-09-e2-03-board-attack-current.out -text whitespace=cr-at-eol
 tools/compatibility/evidence/2026-12-05-e2-04-draw-phase2-nonbreakable-cells.out -text whitespace=cr-at-eol

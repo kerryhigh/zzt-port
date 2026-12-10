@@ -42,6 +42,7 @@ param(
 	[switch]$GamePromptEndPlayOnly,
 	[switch]$DrawSurroundingsStarOnly,
 	[switch]$DrawSurroundingsBreakableOnly,
+	[switch]$DrawSurroundingsRngOnly,
 	[switch]$DrawSurroundingsPhaseTwoOnly,
 	[switch]$DrawSurroundingsPhaseTwoNonBreakableOnly,
 	[switch]$TigerTickOnly,
@@ -278,6 +279,7 @@ if ($OopIfOnly) { $stageName = 'pascal-compat-oop-if' }
 if ($OopScriptEntryPushOnly) { $stageName = 'pascal-compat-oop-script-entry-push' }
 if ($DrawSurroundingsPhaseTwoOnly) { $stageName = 'pascal-compat-draw-phase2-breakable' }
 if ($DrawSurroundingsPhaseTwoNonBreakableOnly) { $stageName = 'pascal-compat-draw-phase2-nonbreakable' }
+if ($DrawSurroundingsRngOnly) { $stageName = 'pascal-compat-draw-surroundings-rng' }
 if ($OopFlowOnly) { $stageName = 'pascal-compat-oop-flow' }
 if ($OopSendCursorOnly) { $stageName = 'pascal-compat-oop-send-cursor' }
 if ($OopUnknownCounterOnly) { $stageName = 'pascal-compat-oop-unknown-counter' }
@@ -4687,6 +4689,56 @@ if ($BoardEdgeOnly) {
     }
     Write-Host 'Focused BoardEdgeTouch Pascal, callback, and full-transition comparisons passed.'
     return
+}
+
+if ($DrawSurroundingsRngOnly) {
+	Write-Host 'Compiling the reconstructed Pascal engine units for the DrawPlayerSurroundings seeded cell-event probe.'
+	Invoke-DosboxSession 'DRAWRNG-ENGINE' @('TPC.EXE /B /EBIN /GD /ISRC /USRC SRC\ZZT.PAS > ENGINE.LOG')
+	$engineLogPath = Join-Path $stageRoot 'ENGINE.LOG'
+	if (-not (Test-Path -LiteralPath $engineLogPath -PathType Leaf) -or
+		[IO.File]::ReadAllText($engineLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
+	}
+	Write-Host 'Compiling and running the direct Turbo Pascal DrawPlayerSurroundings probe twice.'
+	Invoke-DosboxSession 'DRAWRNG-COMPILE' @('TPC.EXE /B /EBIN /UBIN DRAWRNG.PAS > DRAWRNG.LOG')
+	$probeLogPath = Join-Path $stageRoot 'DRAWRNG.LOG'
+	if (-not (Test-Path -LiteralPath (Join-Path $stageBin 'DRAWRNG.EXE') -PathType Leaf) -or
+		[IO.File]::ReadAllText($probeLogPath) -match 'Error\s+\d+:') {
+		throw "Turbo Pascal DrawPlayerSurroundings probe compilation failed. See $probeLogPath."
+	}
+	Invoke-DosboxSession 'DRAWRNG-CAPTURE-A' @('BIN\DRAWRNG.EXE') 'max'
+	$rngOutput = Join-Path $stageRoot 'DRAWRNG.OUT'
+	$cellOutput = Join-Path $stageRoot 'DRAWCEL.OUT'
+	if (-not (Test-Path -LiteralPath $rngOutput -PathType Leaf) -or
+		-not (Test-Path -LiteralPath $cellOutput -PathType Leaf)) {
+		throw "First direct DrawPlayerSurroundings capture did not write both output files. See $stageRoot\DRAWRNG-CAPTURE-A.LOG."
+	}
+	$rngFirst = [IO.File]::ReadAllBytes($rngOutput)
+	$cellFirst = [IO.File]::ReadAllBytes($cellOutput)
+	Invoke-DosboxSession 'DRAWRNG-CAPTURE-B' @('BIN\DRAWRNG.EXE') 'max'
+	$rngSecond = [IO.File]::ReadAllBytes($rngOutput)
+	$cellSecond = [IO.File]::ReadAllBytes($cellOutput)
+	$rngFirstHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rngFirst))
+	$rngSecondHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($rngSecond))
+	$cellFirstHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($cellFirst))
+	$cellSecondHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($cellSecond))
+	if ($rngFirstHash -cne $rngSecondHash -or $cellFirstHash -cne $cellSecondHash) {
+		throw 'Repeated direct Pascal DrawPlayerSurroundings captures were not byte-identical.'
+	}
+	Push-Location $repoRoot
+	try {
+		& '.\tools\runtime-compat\verify.ps1'
+		if ($LASTEXITCODE -ne 0) { throw "Runtime compatibility suite failed with exit code $LASTEXITCODE." }
+		& node 'tools/pascal-compat/compare-draw-surroundings-rng.js' `
+			$rngOutput `
+			$cellOutput `
+			(Join-Path $repoRoot 'build\runtime-compatibility\oop_movement.wasm')
+		if ($LASTEXITCODE -ne 0) { throw "Turbo Pascal/production DrawPlayerSurroundings RNG comparison failed with exit code $LASTEXITCODE." }
+	} finally {
+		Pop-Location
+	}
+	Write-Host 'Focused DrawPlayerSurroundings seeded RNG and cell-event direct Pascal, repeatability, and current D/DP comparison passed.'
+	return
 }
 
 if ($DrawSurroundingsStarOnly) {
