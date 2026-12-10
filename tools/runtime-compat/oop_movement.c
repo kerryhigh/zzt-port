@@ -115,8 +115,16 @@ static int conveyor_tick_write_overflow;
 static int16_t conveyor_tick_write_events[CONVEYOR_TICK_WRITE_CAPACITY * CONVEYOR_TICK_WRITE_FIELD_COUNT];
 #define STAR_TICK_BRANCH_CASE_COUNT 6
 #define STAR_TICK_BRANCH_OUTPUT_STRIDE 29
+#define STAR_TICK_CELL_CASE_COUNT 2
+#define STAR_TICK_CELL_EVENT_CAPACITY 8
+#define STAR_TICK_CELL_OUTPUT_STRIDE (2 + (STAR_TICK_CELL_EVENT_CAPACITY * 4))
 static int16_t star_tick_outputs[4 * 13];
 static int32_t star_tick_branch_outputs[STAR_TICK_BRANCH_CASE_COUNT * STAR_TICK_BRANCH_OUTPUT_STRIDE];
+static int16_t star_tick_cell_outputs[STAR_TICK_CELL_CASE_COUNT * STAR_TICK_CELL_OUTPUT_STRIDE];
+static bool star_tick_cell_capture_enabled;
+static int star_tick_cell_case_index;
+static int star_tick_cell_event_count;
+static int star_tick_cell_event_overflow;
 static int16_t tiger_tick_outputs[4 * 25];
 #define CENTIPEDE_TICK_CASE_COUNT 11
 #define CENTIPEDE_TICK_STATE_FIELD_COUNT 40
@@ -722,6 +730,19 @@ static void test_video_write(zoo_video_driver *driver, int16_t x, int16_t y,
 			}
 			energizer_touch_cell_event_count++;
 		}
+	}
+	if (star_tick_cell_capture_enabled) {
+		int base = star_tick_cell_case_index * STAR_TICK_CELL_OUTPUT_STRIDE;
+		if (star_tick_cell_event_count < STAR_TICK_CELL_EVENT_CAPACITY) {
+			int offset = base + 2 + (star_tick_cell_event_count * 4);
+			star_tick_cell_outputs[offset] = x;
+			star_tick_cell_outputs[offset + 1] = y;
+			star_tick_cell_outputs[offset + 2] = color;
+			star_tick_cell_outputs[offset + 3] = character;
+		} else {
+			star_tick_cell_event_overflow = 1;
+		}
+		star_tick_cell_event_count++;
 	}
 	if (duplicator_tick_cell_capture_enabled) {
 		int case_base = duplicator_tick_cell_case_index * DUPLICATOR_TICK_CELL_OUTPUT_STRIDE;
@@ -5769,6 +5790,21 @@ static void capture_star_tick_state(int16_t case_id) {
 	*out++ = state.board.stat_count;
 }
 
+static void begin_star_tick_cell_capture(int case_index) {
+	star_tick_cell_case_index = case_index;
+	star_tick_cell_event_count = 0;
+	star_tick_cell_event_overflow = 0;
+	star_tick_cell_capture_enabled = true;
+}
+
+static int finish_star_tick_cell_capture(void) {
+	int base = star_tick_cell_case_index * STAR_TICK_CELL_OUTPUT_STRIDE;
+	star_tick_cell_capture_enabled = false;
+	star_tick_cell_outputs[base] = star_tick_cell_event_count;
+	star_tick_cell_outputs[base + 1] = star_tick_cell_event_overflow;
+	return star_tick_cell_event_count == 1 && !star_tick_cell_event_overflow ? 0 : 1;
+}
+
 int32_t run_star_tick_capture_checks(void) {
 	int16_t i;
 	reset_movement_state("");
@@ -5788,7 +5824,9 @@ int32_t run_star_tick_capture_checks(void) {
 	state.world.info.energizer_ticks = 0;
 
 	for (i = 1; i <= 4; i++) {
+		if (i == 1 || i == 3) begin_star_tick_cell_capture(i == 1 ? 0 : 1);
 		zoo_element_defs[ZOO_E_STAR].tick_func(&state, 1);
+		if ((i == 1 || i == 3) && finish_star_tick_cell_capture() != 0) return 20 + i;
 		capture_star_tick_state(i);
 	}
 	return 0;
@@ -5796,6 +5834,10 @@ int32_t run_star_tick_capture_checks(void) {
 
 uint32_t star_tick_output_ptr(void) {
 	return (uint32_t) (uintptr_t) star_tick_outputs;
+}
+
+uint32_t star_tick_cell_output_ptr(void) {
+	return (uint32_t) (uintptr_t) star_tick_cell_outputs;
 }
 
 static void capture_star_tick_branch_state(int16_t case_id) {

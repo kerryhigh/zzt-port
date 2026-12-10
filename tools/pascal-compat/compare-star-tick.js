@@ -7,6 +7,17 @@ if (!pascalPath || !wasmPath || !branchPath) {
 
 const rows = fs.readFileSync(pascalPath, 'ascii').trim().split(/\r?\n/)
   .filter((row) => /^tick[1-4] /.test(row));
+const cellRows = ['star-tick1-cell', 'star-tick3-cell'].map((label) => {
+  const row = fs.readFileSync(pascalPath, 'ascii').split(/\r?\n/)
+    .find((candidate) => candidate.startsWith(`${label} `));
+  if (!row) throw new Error(`Missing Turbo Pascal Star cell-output row ${label}`);
+  const values = row.slice(label.length).trim().split(/\s+/).map(Number);
+  const storedEvents = Math.min(values[0], 8);
+  if (values.length !== 2 + (storedEvents * 4) || values.some(Number.isNaN)) {
+    throw new Error(`Malformed Turbo Pascal Star cell-output row ${label}: ${row}`);
+  }
+  return { label, values };
+});
 const branchLabels = [
   'branch-empty', 'branch-breakable', 'branch-wall', 'branch-player',
   'branch-push-open', 'branch-push-blocked'
@@ -96,5 +107,24 @@ pascalValues.push(4, -1, -1, -1, -1, -1, -1, -1,
     }
   }
 
-  console.log('Turbo Pascal versus production Star tick: 10/10 cases and 226/226 fields match; cadence, water, empty movement, Player and Breakable attacks, successful and blocked Boulder pushes, Wall blocking, sound queue state, color, under-tile, and expiry are covered.');
+  const cellPointer = instance.exports.star_tick_cell_output_ptr();
+  const cellStride = 2 + (8 * 4);
+  const productionCells = new Int16Array(
+    instance.exports.memory.buffer,
+    cellPointer,
+    cellRows.length * cellStride
+  );
+  let matchedCellFields = 0;
+  for (let caseIndex = 0; caseIndex < cellRows.length; caseIndex++) {
+    const { label, values } = cellRows[caseIndex];
+    for (let field = 0; field < values.length; field++) {
+      const productionValue = productionCells[(caseIndex * cellStride) + field];
+      if (productionValue !== values[field]) {
+        throw new Error(`Star tick ${label} output field ${field + 1} differs: production ${productionValue}, Turbo Pascal ${values[field]}`);
+      }
+      matchedCellFields++;
+    }
+  }
+
+  console.log(`Turbo Pascal versus production Star tick: 10/10 cases and 226/226 state/branch fields match, plus 2/2 ordered BoardDrawTile redraws (${matchedCellFields}/${matchedCellFields} event fields); cadence, water, empty movement, Player and Breakable attacks, successful and blocked Boulder pushes, Wall blocking, sound queue state, color, under-tile, and expiry are covered.`);
 })();

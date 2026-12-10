@@ -15,8 +15,8 @@
     "source_callsites_total": 264,
     "board_draw_tile_callsites": 58,
     "video_write_text_callsites": 206,
-    "verified_direct_D_DP": 59,
-    "partial_direct_evidence": 21,
+    "verified_direct_D_DP": 60,
+    "partial_direct_evidence": 20,
     "presentation_only_S": 184,
     "pending": 0,
     "AC005_complete": false
@@ -2752,8 +2752,25 @@
       ],
       "evidence_group": "shared_board_draw_calls",
       "scope": "shared_engine_output",
-      "evidence_class": "D+DP+I",
-      "status": "partial"
+      "evidence_class": "D+DP",
+      "status": "verified",
+      "direct_verification": {
+        "evidence_class": "D+DP",
+        "production_implementation": [
+          "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick",
+          "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+          "tools/runtime-compat/oop_movement.c::test_video_write"
+        ],
+        "test_fixture": [
+          "tools/pascal-compat/STARPRB.PAS",
+          "tools/pascal-compat/compare-star-tick.js",
+          "tools/pascal-compat/verify.ps1 -StarTickOnly",
+          "tools/runtime-compat/oop_movement.c"
+        ],
+        "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-star-tick-cell-events.out",
+        "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-star-tick-cell-writes.md",
+        "verification_result": "Two fresh TP 5.5/DOSBox-X sessions repeated the complete 330-byte STARPRB.OUT capture byte-for-byte. One current D/DP comparison matches the two odd-countdown ElementStarTick redraws at ELEMENTS.PAS:697 (12/12 event fields), at screen coordinates (9,9) and (10,9), with attributes $09/$0A and CP437 glyph $B3. Existing cadence and six-branch comparisons match 226/226 fields. The focused runtime suite passes. AC002 remains partial, AC005 remains pending, and no integrated replay credit is claimed."
+      }
     },
     {
       "id": "E2-08-DRAW-ELEMENTS-0713",

@@ -543,7 +543,7 @@ $oopMovementArgs = @(
 	'-Wl,--export=run_player_damage_sound_capture_checks', '-Wl,--export=player_damage_sound_output_ptr',
 	'-Wl,--export=run_passage_touch_capture_checks', '-Wl,--export=passage_touch_output_ptr',
 	'-Wl,--export=run_conveyor_tick_capture_checks', '-Wl,--export=conveyor_tick_output_ptr',
-	'-Wl,--export=run_star_tick_capture_checks', '-Wl,--export=star_tick_output_ptr',
+	'-Wl,--export=run_star_tick_capture_checks', '-Wl,--export=star_tick_output_ptr', '-Wl,--export=star_tick_cell_output_ptr',
 	'-Wl,--export=run_star_tick_branch_capture_checks', '-Wl,--export=star_tick_branch_output_ptr',
 	'-Wl,--export=run_tiger_tick_capture_checks', '-Wl,--export=tiger_tick_output_ptr',
 	'-Wl,--export=run_centipede_tick_capture_checks', '-Wl,--export=centipede_tick_output_ptr',

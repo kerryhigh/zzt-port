@@ -1,0 +1,6 @@
+tick1 p2 3 pos 10 10 step 0 0 under 0 112 tiles 15 9 19 19 count 1 seed 0
+star-tick1-cell 1 0 9 9 9 179
+tick2 p2 2 pos 11 10 step 1 0 under 19 19 tiles 0 112 15 9 count 1 seed 1
+tick3 p2 1 pos 11 10 step 1 0 under 19 19 tiles 0 112 15 10 count 1 seed 1
+star-tick3-cell 1 0 10 9 10 179
+tick4 count 0 tiles 0 112 19 19 seed 1

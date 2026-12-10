@@ -648,6 +648,30 @@ ENERGIZER_TOUCH_CELL_DIRECT_VERIFICATION = {
     ),
 }
 
+STAR_TICK_CELL_DIRECT_VERIFICATION = {
+    "evidence_class": "D+DP",
+    "production_implementation": [
+        "third_party/libzoo/src/libzoo/zoo_elements.c::zoo_e_star_tick",
+        "third_party/libzoo/src/libzoo/zoo_game.c::zoo_board_draw_tile",
+        "tools/runtime-compat/oop_movement.c::test_video_write",
+    ],
+    "test_fixture": [
+        "tools/pascal-compat/STARPRB.PAS",
+        "tools/pascal-compat/compare-star-tick.js",
+        "tools/pascal-compat/verify.ps1 -StarTickOnly",
+        "tools/runtime-compat/oop_movement.c",
+    ],
+    "oracle_output": "tools/compatibility/evidence/2026-12-10-e2-08-star-tick-cell-events.out",
+    "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-star-tick-cell-writes.md",
+    "verification_result": (
+        "Two fresh TP 5.5/DOSBox-X sessions repeated the complete 330-byte STARPRB.OUT capture byte-for-byte. "
+        "One current D/DP comparison matches the two odd-countdown ElementStarTick redraws at ELEMENTS.PAS:697 "
+        "(12/12 event fields), at screen coordinates (9,9) and (10,9), with attributes $09/$0A and CP437 glyph "
+        "$B3. Existing cadence and six-branch comparisons match 226/226 fields. The focused runtime suite passes. "
+        "AC002 remains partial, AC005 remains pending, and no integrated replay credit is claimed."
+    ),
+}
+
 BOMB_TOUCH_CELL_DIRECT_VERIFICATION = {
     "evidence_class": "D+DP",
     "production_implementation": [
@@ -737,6 +761,7 @@ DRAW_SITE_VERIFICATION = {
     ("ELEMENTS.PAS", 562): BOMB_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 776): SLIME_TOUCH_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 713): ENERGIZER_TOUCH_CELL_DIRECT_VERIFICATION,
+    ("ELEMENTS.PAS", 697): STAR_TICK_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 494): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("ELEMENTS.PAS", 498): CONVEYOR_TICK_NESTED_CELL_DIRECT_VERIFICATION,
     ("GAME.PAS", 1034): MOVE_STAT_PLAYER_CELL_DIRECT_VERIFICATION,

@@ -5559,14 +5559,24 @@ if ($StarTickOnly) {
 		throw "Turbo Pascal engine compilation reported an error. See $engineLogPath."
 	}
 	Write-Host 'Compiling and running the direct Turbo Pascal Star tick probe.'
-	Invoke-DosboxSession 'STARTICK-ONLY' @(
-		'TPC.EXE /B /EBIN /UBIN STARPRB.PAS > STARPRB.LOG',
-		'BIN\STARPRB.EXE'
-	) '5000'
+	Invoke-DosboxSession 'STARTICK-COMPILE' @('TPC.EXE /B /EBIN /UBIN STARPRB.PAS > STARPRB.LOG') 'max'
 	$starOutput = Join-Path $stageRoot 'STARPRB.OUT'
-	if (-not (Test-Path -LiteralPath $starOutput -PathType Leaf)) {
-		throw "Focused Star tick probe did not write STARPRB.OUT. See $stageRoot\STARTICK-ONLY.LOG."
+	$starCaptures = [Collections.Generic.List[byte[]]]::new()
+	foreach ($runName in @('STARTICK-RUN-A', 'STARTICK-RUN-B')) {
+		if (Test-Path -LiteralPath $starOutput -PathType Leaf) {
+			Remove-Item -LiteralPath $starOutput -Force
+		}
+		Write-Host "Running direct Turbo Pascal Star tick capture in fresh session $runName."
+		Invoke-DosboxSession $runName @('BIN\STARPRB.EXE') '5000'
+		if (-not (Test-Path -LiteralPath $starOutput -PathType Leaf)) {
+			throw "Focused Star tick probe did not write STARPRB.OUT in $runName. See $stageRoot\$runName.LOG."
+		}
+		$starCaptures.Add([IO.File]::ReadAllBytes($starOutput))
 	}
+	if ([Convert]::ToBase64String($starCaptures[0]) -cne [Convert]::ToBase64String($starCaptures[1])) {
+		throw 'Direct Turbo Pascal Star tick captures differ across two fresh DOSBox-X sessions.'
+	}
+	Write-Host 'Direct Turbo Pascal Star tick capture repeated byte-identically in two fresh DOSBox-X sessions.'
 	Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'STARBPRB.PAS') -Destination (Join-Path $stageRoot 'STARBPRB.PAS')
 	Write-Host 'Compiling the separate direct Turbo Pascal Star branch probe.'
 	Invoke-DosboxSession 'STARTICK-BRANCH-COMPILE' @('TPC.EXE /B /EBIN /UBIN STARBPRB.PAS > STARBPRB.LOG') 'max'

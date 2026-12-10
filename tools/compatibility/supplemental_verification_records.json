@@ -8053,6 +8053,119 @@
       "initial_diagnostic": "The first capture draft filtered all three routes at x=10,y=9 and missed the repeat route at x=11,y=9. The route-aware test callback was corrected; the final focused run passed with zero unexplained mismatches.",
       "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
       "cell_producer_inventory_sha256_at_test_time": "942de4ed2352ab84d408e55efa49b69f049909bf72b79ca20a7563591e6ea5d5"
+    },
+    {
+      "id": "2026-12-10-e2-08-star-tick-cell-writes",
+      "date": "2026-12-10",
+      "blocker": "E2-08",
+      "acceptance_case": "E2-08-AC002",
+      "routine": "ElementStarTick BoardDrawTile odd-countdown call at ELEMENTS.PAS:697",
+      "evidence_class": "D+DP",
+      "result": "passed_supplemental_direct_Pascal_production_differential; AC002 remains partial and AC005 remains pending",
+      "acceptance_case_status": "partial",
+      "source_revision": "1228af40c063d889f1bf6a3dfb2adc7070f18dec plus recorded uncommitted Star cell-capture probe and harness changes",
+      "worktree_changes_included_in_checkpoint": true,
+      "direct_pascal_sessions": 2,
+      "direct_pascal_sessions_passed": 2,
+      "direct_pascal_output_repeated_identically": true,
+      "direct_pascal_raw_output_bytes": 330,
+      "direct_pascal_raw_output_sha256": "921a97c9e2c3d8614d9138a5e4d8bff54ed8223e569fcae0f159f073715260e8",
+      "oracle_capture": "tools/compatibility/evidence/2026-12-10-e2-08-star-tick-cell-events.out",
+      "direct_differential_comparisons": 1,
+      "direct_differential_comparisons_passed": 1,
+      "differential_comparisons_passed": 1,
+      "cases_matched": 10,
+      "cases_total": 10,
+      "fields_matched": 238,
+      "fields_total": 238,
+      "state_branch_fields_matched": 226,
+      "state_branch_fields_total": 226,
+      "ordered_cell_writes_matched": 2,
+      "ordered_cell_writes_total": 2,
+      "event_fields_matched": 12,
+      "event_fields_total": 12,
+      "metrics_are_per_run": true,
+      "runtime_suite_runs": 1,
+      "runtime_suite_runs_passed": 1,
+      "runtime_suite_exit_code": 0,
+      "runtime_suite_exit_codes": [
+        0
+      ],
+      "runtime_suite_rerun_for_this_record": true,
+      "production_wasm_bytes": 305531,
+      "production_wasm_sha256": "22f63f299c3cfbb41397d49075aaa5d5471766be934a3bbfd2ecbf2392be1562",
+      "new_acceptance_cases": 0,
+      "integrated_fixture_credit": 0,
+      "clean_suite_credit": false,
+      "unexplained_mismatches": 0,
+      "evidence": "tools/compatibility/evidence/2026-12-10-e2-08-star-tick-cell-writes.md",
+      "inventory_revision": "engine-2.0-initial-freeze-correction-24",
+      "inventory_case_count": 58,
+      "summary": "ElementStarTick now compares its direct Pascal BoardDrawTile redraw at ELEMENTS.PAS:697 on both odd-countdown phases. Two fresh Turbo Pascal/DOSBox-X sessions repeated the 330-byte capture byte-for-byte; the direct differential matched all 10 existing tick/branch routes and 226/226 state/branch fields plus two ordered cell writes, 238/238 fields total. The focused runtime suite passed. AC002 remains partial, AC005 pending; no acceptance, integrated replay, clean-suite, or blocker-closure credit.",
+      "detail": "The original call emits one cell event on tick 1 at screen (9,9), attribute $09, CP437 $B3; on tick 3 it emits one event at (10,9), attribute $0A, CP437 $B3. The probe captures all video callback events only during these two exact ElementStarTick calls.",
+      "toolchain": {
+        "turbo_pascal": "5.5; TPC.EXE SHA-256 3155758683FC993653AD7076A0FA2B7D269D8838F4725F424B791F43DC56A909",
+        "dosbox_x_file_version": "2022.09.0; dosbox-x.exe SHA-256 B028A4D328302EA270722DEC69F3EC3A10EBF76BEBA72A51970DB33A88DF2BF6",
+        "ndk_clang": "27.2.12479018 / Clang 18.0.3",
+        "android_ndk_wasm_harness": "27.2.12479018 / Clang 18.0.3",
+        "node": "v22.19.0",
+        "python": "3.13.7",
+        "powershell": "7.6.9"
+      },
+      "production_capture": {
+        "path": "build/runtime-compatibility/oop_movement.wasm (ignored generated artifact)",
+        "bytes": 305531,
+        "sha256": "22f63f299c3cfbb41397d49075aaa5d5471766be934a3bbfd2ecbf2392be1562"
+      },
+      "source_hashes": {
+        "pascal_reference_elements_sha256": "9850c7c2f3b8bfa16b2d4842bb85b1fe5100630c3c7d3c73c5007ebc095c4f71",
+        "production_zoo_elements_sha256": "507f742c07739db55c8a81ab4b151dd85bbbe828bd7cf16f62740e19f43e9aac",
+        "production_zoo_game_sha256": "c7015a92de656529f82463128c7e611660578e9e308709e55f03279eb4af5606",
+        "pascal_probe_sha256": "64ea9e76e735245482dbf2d803cec32ce531c1eea2ab591fc34ce58de870704f",
+        "comparator_sha256": "45fbd1d0b85d59927c6fced5a86651ebde222d53fd52efb13a662121a2f8afac",
+        "pascal_verifier_sha256": "ce0dd3e2afd98b20d30229405bd616f06252f9ecd96cd7969997269e0d6b472c",
+        "production_capture_harness_sha256": "19a986899cbbdc74f45918ebc5eed1b871fdb4877e6b54aa68cd5cbbaa6e2e1d",
+        "runtime_verifier_sha256": "9af9e52803d1fa0d2b0de265bbae7455751d14da4846d1556ff9229e04149fcb"
+      },
+      "verification_commands": [
+        "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/pascal-compat/verify.ps1 -StarTickOnly -PascalToolchain 'build/pascal-compat-run/Z' -DosboxExecutable 'C:/DOSBox-X/dosbox-x.exe' (exit 0; two fresh STARPRB.OUT captures byte-identical; runtime suite and Star tick/branch differential pass)",
+        "py tools/compatibility/build_cell_producer_inventory.py (exit 0; frozen 264 source sites: 60 verified, 20 partial, 184 S-only, 0 pending)"
+      ],
+      "oracle_interventions": "STARPRB.PAS prepares the existing Star/countdown/player/water state, assigns a capture-only VideoWriteText callback, and enables recording only around the original ElementDefs[E_STAR].TickProc calls for ticks 1 and 3. The callback captures ordered video writes and suppresses physical output. Production enables its callback capture around the corresponding calls through the actual zoo_e_star_tick, zoo_board_draw_tile, and test_video_write paths. No gameplay semantics, RNG initialization, clock, allocator outcome, pointer value, audio output, or framebuffer is substituted.",
+      "blocker_closure_credit": false,
+      "source_callsite_ids": [
+        "E2-08-DRAW-ELEMENTS-0697"
+      ],
+      "related_acceptance_cases": [
+        "E2-08-AC002",
+        "E2-08-AC005"
+      ],
+      "direct_pascal_capture_bytes": 330,
+      "direct_pascal_capture_files": [
+        "build/pascal-compat-star-tick/STARPRB.OUT"
+      ],
+      "oracle_capture_files": [
+        "tools/compatibility/evidence/2026-12-10-e2-08-star-tick-cell-events.out"
+      ],
+      "oracle_git_blob_sha": "efd426c205abc5c0c67f1f97f8a4677be64a071b",
+      "oracle_output_line_endings_normalized": false,
+      "direct_pascal_output_matches_pin": true,
+      "direct_differential_exit_codes": [
+        0
+      ],
+      "source_tree_sha": "33d2016c706137fad15bb55699b28293fa40ce7f",
+      "local_source_commit": "1228af40c063d889f1bf6a3dfb2adc7070f18dec",
+      "local_source_tree_sha": "33d2016c706137fad15bb55699b28293fa40ce7f",
+      "published_source_commit": null,
+      "published_revision": null,
+      "published_parent": null,
+      "published_tree_sha": null,
+      "published_checkpoint_verified": null,
+      "published_file_read_verified": null,
+      "explained_test_harness_diagnostic_failures": 0,
+      "initial_diagnostic": null,
+      "frozen_acceptance_inventory_sha256_at_test_time": "1e4a67fb2b9292adcf7f17dabc30ce6ecaf6aa7625d75089d32a5db15cfb3067",
+      "cell_producer_inventory_sha256_at_test_time": "5c170136e51e7c877067e947c70fb0b2511f44c3f95a3f61014aa3565ad1ba98"
     }
   ]
 }
